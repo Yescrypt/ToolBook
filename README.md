@@ -313,7 +313,7 @@ Technical specification: [SPEC.md](SPEC.md)
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 **outis (Yescrypt)**
+[MIT](LICENSE) © 2026 **Omadbek Xusanboyev (Yescrypt)**
 
 Simple Icons are CC0; brand marks belong to their owners.
 
