@@ -313,7 +313,7 @@ Texnik topshiriq: [SPEC.md](SPEC.md)
 
 ## 📄 Litsenziya
 
-[MIT](LICENSE) © 2026 **outis (Yescrypt)**
+[MIT](LICENSE) © 2026/2027 **Omadbek Xusanboyev (Yescrypt)**
 
 Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli.
 
