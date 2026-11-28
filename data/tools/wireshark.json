@@ -1,0 +1,1348 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "wireshark",
+    "name": "Wireshark",
+    "section": "scanning",
+    "extra_sections": [
+      "recon"
+    ],
+    "description": {
+      "uz": "Tarmoq trafigini ushlash va tahlil qilish uchun eng mashhur vosita. Bu yerda display filtrlar (tshark -Y bilan ham ishlaydi).",
+      "en": "The most popular network traffic capture and analysis tool. Display filters here also work with tshark -Y."
+    },
+    "homepage": "https://www.wireshark.org",
+    "repo": "https://github.com/wireshark/wireshark",
+    "icon": {
+      "type": "simpleicons",
+      "value": "wireshark"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y wireshark tshark"
+      },
+      {
+        "method": "brew",
+        "command": "brew install --cask wireshark"
+      },
+      {
+        "method": "choco",
+        "command": "choco install wireshark"
+      },
+      {
+        "method": "winget",
+        "command": "winget install WiresharkFoundation.Wireshark"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "ip-filters",
+      "order": 10,
+      "name": {
+        "uz": "IP manzil filtrlari",
+        "en": "IP address filters"
+      }
+    },
+    {
+      "slug": "protocols",
+      "order": 20,
+      "name": {
+        "uz": "Protokollar",
+        "en": "Protocols"
+      }
+    },
+    {
+      "slug": "tcp",
+      "order": 30,
+      "name": {
+        "uz": "TCP filtrlari",
+        "en": "TCP filters"
+      }
+    },
+    {
+      "slug": "http-dns-tls",
+      "order": 40,
+      "name": {
+        "uz": "HTTP, DNS va TLS",
+        "en": "HTTP, DNS and TLS"
+      }
+    },
+    {
+      "slug": "layer2-dhcp",
+      "order": 50,
+      "name": {
+        "uz": "Ethernet, VLAN va DHCP",
+        "en": "Ethernet, VLAN and DHCP"
+      }
+    },
+    {
+      "slug": "content",
+      "order": 60,
+      "name": {
+        "uz": "Paket mazmuni va hajmi",
+        "en": "Packet content and size"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8HFGNXW0Z8SK793PTC673PH",
+      "category": "ip-filters",
+      "title": {
+        "uz": "IP bo'yicha barcha trafik",
+        "en": "All traffic for an IP"
+      },
+      "command": "ip.addr == {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Manba yoki manzil sifatida shu IP qatnashgan barcha paketlarni ko'rsatadi. Bitta hostning trafigini ajratib olishning eng oson yo'li.",
+          "flags": [
+            {
+              "flag": "ip.addr",
+              "desc": "Manba yoki manzil IP manzili (ikkalasini ham tekshiradi)."
+            }
+          ],
+          "example": "ip.addr == 10.0.0.1",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows every packet where this IP is the source or the destination. The easiest way to isolate one host's traffic.",
+          "flags": [
+            {
+              "flag": "ip.addr",
+              "desc": "Source or destination IP address (matches either)."
+            }
+          ],
+          "example": "ip.addr == 10.0.0.1",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNXXTC9ZYHCJK7VH9E24",
+      "category": "ip-filters",
+      "title": {
+        "uz": "Subnet bo'yicha trafik",
+        "en": "Traffic for a subnet"
+      },
+      "command": "ip.addr == {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan subnetdagi istalgan manzilga yoki undan ketayotgan trafikni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "ip.addr",
+              "desc": "CIDR qiymat bilan ishlatilsa butun subnetni qamraydi."
+            }
+          ],
+          "example": "ip.addr == 10.0.0.0/24",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows traffic to or from any address in the given subnet.",
+          "flags": [
+            {
+              "flag": "ip.addr",
+              "desc": "With a CIDR value it covers the whole subnet."
+            }
+          ],
+          "example": "ip.addr == 10.0.0.0/24",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNXYC8TAM2KKM3C0CKA1",
+      "category": "ip-filters",
+      "title": {
+        "uz": "Bir hostdan ikkinchisiga trafik",
+        "en": "Traffic from one host to another"
+      },
+      "command": "ip.src == {{IP}} && ip.dst == 10.0.0.2",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat bir yo'nalishdagi trafik: birinchi IP'dan ikkinchi IP'ga yuborilgan paketlar.",
+          "flags": [
+            {
+              "flag": "ip.src",
+              "desc": "Paketni yuborgan IP."
+            },
+            {
+              "flag": "ip.dst",
+              "desc": "Paket boradigan IP."
+            },
+            {
+              "flag": "&&",
+              "desc": "Ikkala shart ham bajarilishi kerak (AND)."
+            }
+          ],
+          "example": "ip.src == 10.0.0.1 && ip.dst == 10.0.0.2",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "One direction only: packets sent from the first IP to the second.",
+          "flags": [
+            {
+              "flag": "ip.src",
+              "desc": "Sender IP."
+            },
+            {
+              "flag": "ip.dst",
+              "desc": "Destination IP."
+            },
+            {
+              "flag": "&&",
+              "desc": "Both conditions must match (AND)."
+            }
+          ],
+          "example": "ip.src == 10.0.0.1 && ip.dst == 10.0.0.2",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNXZ6YJX0PW5QZJ3VHW1",
+      "category": "ip-filters",
+      "title": {
+        "uz": "IP'ni chiqarib tashlash",
+        "en": "Exclude an IP"
+      },
+      "command": "!(ip.addr == {{IP}})",
+      "explanation": {
+        "uz": {
+          "summary": "Shu IP qatnashgan barcha trafikni ro'yxatdan olib tashlaydi. Shovqinli hostni (masalan o'zingizni) yashirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "!( … )",
+              "desc": "Ichidagi shartni inkor qiladi (NOT). `ip.addr != X` o'rniga shu shakl to'g'ri ishlaydi."
+            }
+          ],
+          "example": "!(ip.addr == 10.0.0.1)",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Hides all traffic to or from this IP. Handy for removing a noisy host, such as your own machine.",
+          "flags": [
+            {
+              "flag": "!( … )",
+              "desc": "Negates the condition (NOT). Use this form instead of `ip.addr != X`, which behaves unexpectedly."
+            }
+          ],
+          "example": "!(ip.addr == 10.0.0.1)",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY0NZ5PKJTNSHZG4EC2",
+      "category": "protocols",
+      "title": {
+        "uz": "ICMP \"destination unreachable\"",
+        "en": "ICMP \"destination unreachable\""
+      },
+      "command": "icmp.type == 3",
+      "explanation": {
+        "uz": {
+          "summary": "Manzilga yetib bo'lmagani haqidagi ICMP xabarlarini ko'rsatadi: yopiq UDP portlar yoki marshrut muammolarini topishda foydali.",
+          "flags": [
+            {
+              "flag": "icmp.type",
+              "desc": "ICMP xabar turi; 3 = destination unreachable."
+            }
+          ],
+          "example": "icmp.type == 3",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows ICMP destination-unreachable messages: useful for spotting closed UDP ports or routing problems.",
+          "flags": [
+            {
+              "flag": "icmp.type",
+              "desc": "ICMP message type; 3 = destination unreachable."
+            }
+          ],
+          "example": "icmp.type == 3",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY1YP2D8ZYAFCX51AB4",
+      "category": "protocols",
+      "title": {
+        "uz": "TCP yoki UDP trafik",
+        "en": "TCP or UDP traffic"
+      },
+      "command": "tcp or udp",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat TCP va UDP paketlarini qoldiradi (ARP, ICMP va boshqalar yashiriladi).",
+          "flags": [
+            {
+              "flag": "or",
+              "desc": "Shartlardan biri bajarilsa yetarli (OR)."
+            }
+          ],
+          "example": "tcp or udp",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Keeps only TCP and UDP packets (ARP, ICMP and others are hidden).",
+          "flags": [
+            {
+              "flag": "or",
+              "desc": "Either condition matches (OR)."
+            }
+          ],
+          "example": "tcp or udp",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY2FVC262MEW708WPAH",
+      "category": "protocols",
+      "title": {
+        "uz": "HTTP yoki DNS trafik",
+        "en": "HTTP or DNS traffic"
+      },
+      "command": "http or dns",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha HTTP va DNS paketlarini ko'rsatadi: qaysi domenlar so'ralgani va qaysi sahifalar ochilganini tez ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "http",
+              "desc": "HTTP protokoli (shifrlanmagan)."
+            },
+            {
+              "flag": "dns",
+              "desc": "DNS so'rov va javoblari."
+            }
+          ],
+          "example": "http or dns",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows all HTTP and DNS packets: a quick view of which domains were resolved and which pages were requested.",
+          "flags": [
+            {
+              "flag": "http",
+              "desc": "HTTP protocol (unencrypted)."
+            },
+            {
+              "flag": "dns",
+              "desc": "DNS queries and responses."
+            }
+          ],
+          "example": "http or dns",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY3FQJTZFEVS6P4T7WS",
+      "category": "protocols",
+      "title": {
+        "uz": "Fon trafikni olib tashlash",
+        "en": "Filter out background traffic"
+      },
+      "command": "!(arp or icmp or stp)",
+      "explanation": {
+        "uz": {
+          "summary": "ARP, ICMP va STP kabi fon trafikni yashiradi, shunda asosiy ilova trafigini ko'rish osonlashadi.",
+          "flags": [
+            {
+              "flag": "arp",
+              "desc": "Manzil aniqlash protokoli."
+            },
+            {
+              "flag": "stp",
+              "desc": "Spanning Tree Protocol (switch'lar orasidagi xizmat trafigi)."
+            }
+          ],
+          "example": "!(arp or icmp or stp)",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Hides background noise such as ARP, ICMP and STP so the application traffic is easier to read.",
+          "flags": [
+            {
+              "flag": "arp",
+              "desc": "Address Resolution Protocol."
+            },
+            {
+              "flag": "stp",
+              "desc": "Spanning Tree Protocol (switch housekeeping traffic)."
+            }
+          ],
+          "example": "!(arp or icmp or stp)",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY4PW2RXAQ2VMTJNE25",
+      "category": "tcp",
+      "title": {
+        "uz": "TCP port bo'yicha trafik",
+        "en": "TCP traffic on a port"
+      },
+      "command": "tcp.port == {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Manba yoki manzil porti shu bo'lgan TCP trafikni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "tcp.port",
+              "desc": "Manba yoki manzil TCP porti."
+            }
+          ],
+          "example": "tcp.port == 80",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows TCP traffic where this is the source or destination port.",
+          "flags": [
+            {
+              "flag": "tcp.port",
+              "desc": "Source or destination TCP port."
+            }
+          ],
+          "example": "tcp.port == 80",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY5Z91AHJ2JBZH2P8XC",
+      "category": "tcp",
+      "title": {
+        "uz": "Manba porti diapazoni",
+        "en": "Source port range"
+      },
+      "command": "tcp.srcport < 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Manba porti 1000 dan kichik bo'lgan TCP paketlarni ko'rsatadi (odatda server tomonidan yuborilgan javoblar).",
+          "flags": [
+            {
+              "flag": "tcp.srcport",
+              "desc": "Faqat manba porti."
+            },
+            {
+              "flag": "<",
+              "desc": "Kichik (taqqoslash operatori)."
+            }
+          ],
+          "example": "tcp.srcport < 1000",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows TCP packets whose source port is below 1000 (usually server-side replies).",
+          "flags": [
+            {
+              "flag": "tcp.srcport",
+              "desc": "Source port only."
+            },
+            {
+              "flag": "<",
+              "desc": "Less than (comparison operator)."
+            }
+          ],
+          "example": "tcp.srcport < 1000",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY67GC7MXDBNBDKGT8Y",
+      "category": "tcp",
+      "title": {
+        "uz": "SYN flagli paketlar",
+        "en": "Packets with the SYN flag"
+      },
+      "command": "tcp.flags.syn == 1",
+      "explanation": {
+        "uz": {
+          "summary": "SYN flagi o'rnatilgan paketlar: ulanish boshlanishlari. Port skanlarni aniqlashda juda foydali.",
+          "flags": [
+            {
+              "flag": "tcp.flags.syn",
+              "desc": "SYN bit (1 = o'rnatilgan)."
+            }
+          ],
+          "example": "tcp.flags.syn == 1",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Packets with the SYN flag set: connection attempts. Very useful for spotting port scans.",
+          "flags": [
+            {
+              "flag": "tcp.flags.syn",
+              "desc": "SYN bit (1 = set)."
+            }
+          ],
+          "example": "tcp.flags.syn == 1",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY7QW9GZ01116ETGP8R",
+      "category": "tcp",
+      "title": {
+        "uz": "SYN+ACK paketlar",
+        "en": "SYN+ACK packets"
+      },
+      "command": "tcp.flags == 0x012",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat SYN va ACK flaglari birga o'rnatilgan paketlar: server ulanishni qabul qilgan, ya'ni port ochiq.",
+          "flags": [
+            {
+              "flag": "tcp.flags",
+              "desc": "Barcha TCP flaglari bitta son sifatida; 0x012 = SYN (0x002) + ACK (0x010)."
+            }
+          ],
+          "example": "tcp.flags == 0x012",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Only packets with both SYN and ACK set: the server accepted the connection, so the port is open.",
+          "flags": [
+            {
+              "flag": "tcp.flags",
+              "desc": "All TCP flags as one number; 0x012 = SYN (0x002) + ACK (0x010)."
+            }
+          ],
+          "example": "tcp.flags == 0x012",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY8KRVV0GKMD72BVPEC",
+      "category": "tcp",
+      "title": {
+        "uz": "Qayta yuborilgan TCP paketlar",
+        "en": "Retransmitted TCP packets"
+      },
+      "command": "tcp.analysis.retransmission",
+      "explanation": {
+        "uz": {
+          "summary": "Qayta yuborilgan TCP paketlarni ko'rsatadi: tarmoq sekinligi yoki paket yo'qolishini tahlil qilish uchun.",
+          "flags": [
+            {
+              "flag": "tcp.analysis.retransmission",
+              "desc": "Wireshark'ning o'zi hisoblaydigan tahlil maydoni."
+            }
+          ],
+          "example": "tcp.analysis.retransmission",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows retransmitted TCP packets: useful for diagnosing slow networks or packet loss.",
+          "flags": [
+            {
+              "flag": "tcp.analysis.retransmission",
+              "desc": "An analysis field computed by Wireshark itself."
+            }
+          ],
+          "example": "tcp.analysis.retransmission",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNY9EM8KVQ99WN8D3QC2",
+      "category": "http-dns-tls",
+      "title": {
+        "uz": "HTTP GET so'rovlari",
+        "en": "HTTP GET requests"
+      },
+      "command": "http.request.method == \"GET\"",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat HTTP GET so'rovlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "http.request.method",
+              "desc": "HTTP metodi (GET, POST, PUT …), qo'shtirnoq ichida."
+            }
+          ],
+          "example": "http.request.method == \"GET\"",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows only HTTP GET requests.",
+          "flags": [
+            {
+              "flag": "http.request.method",
+              "desc": "HTTP method (GET, POST, PUT …), in quotes."
+            }
+          ],
+          "example": "http.request.method == \"GET\"",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYAXN30VCAGHRJP2JNF",
+      "category": "http-dns-tls",
+      "title": {
+        "uz": "HTTP 404 javoblari",
+        "en": "HTTP 404 responses"
+      },
+      "command": "http.response.code == 404",
+      "explanation": {
+        "uz": {
+          "summary": "\"Not Found\" (404) qaytargan HTTP javoblarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "http.response.code",
+              "desc": "HTTP javob status kodi."
+            }
+          ],
+          "example": "http.response.code == 404",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows HTTP responses with status 404 (Not Found).",
+          "flags": [
+            {
+              "flag": "http.response.code",
+              "desc": "HTTP response status code."
+            }
+          ],
+          "example": "http.response.code == 404",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYB9KG40PN0E0E0Q8R7",
+      "category": "http-dns-tls",
+      "title": {
+        "uz": "Host header bo'yicha HTTP",
+        "en": "HTTP by Host header"
+      },
+      "command": "http.host == \"{{DOMAIN}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Host header'i shu domenga teng bo'lgan HTTP trafikni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "http.host",
+              "desc": "HTTP so'rovdagi Host header qiymati."
+            }
+          ],
+          "example": "http.host == \"example.com\"",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows HTTP traffic whose Host header equals this domain.",
+          "flags": [
+            {
+              "flag": "http.host",
+              "desc": "Value of the Host header in the HTTP request."
+            }
+          ],
+          "example": "http.host == \"example.com\"",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYCEY5DY30VDPNN20BY",
+      "category": "http-dns-tls",
+      "title": {
+        "uz": "TLS handshake paketlari",
+        "en": "TLS handshake packets"
+      },
+      "command": "tls.handshake",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat TLS handshake paketlarini ko'rsatadi: qaysi serverlar bilan shifrlangan ulanish o'rnatilganini ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "tls.handshake",
+              "desc": "TLS handshake qatlami bor paketlar."
+            }
+          ],
+          "example": "tls.handshake",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows only TLS handshake packets: see which servers encrypted connections were set up with.",
+          "flags": [
+            {
+              "flag": "tls.handshake",
+              "desc": "Packets containing a TLS handshake layer."
+            }
+          ],
+          "example": "tls.handshake",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYDAZMF9M3PV3N1D5RS",
+      "category": "http-dns-tls",
+      "title": {
+        "uz": "TLS Client Hello",
+        "en": "TLS Client Hello"
+      },
+      "command": "tls.handshake.type == 1",
+      "explanation": {
+        "uz": {
+          "summary": "TLS Client Hello paketlarini ko'rsatadi; ichida SNI (qaysi domenga ulanilayotgani) ko'rinadi.",
+          "flags": [
+            {
+              "flag": "tls.handshake.type",
+              "desc": "Handshake xabar turi; 1 = Client Hello, 2 = Server Hello."
+            }
+          ],
+          "example": "tls.handshake.type == 1",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows TLS Client Hello packets; the SNI inside reveals which domain the client is connecting to.",
+          "flags": [
+            {
+              "flag": "tls.handshake.type",
+              "desc": "Handshake message type; 1 = Client Hello, 2 = Server Hello."
+            }
+          ],
+          "example": "tls.handshake.type == 1",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYEPCKQA82SM5J4TV4P",
+      "category": "http-dns-tls",
+      "title": {
+        "uz": "Domen bo'yicha DNS javoblari",
+        "en": "DNS responses for a domain"
+      },
+      "command": "dns.resp.name == \"{{DOMAIN}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Nomi shu domenga teng bo'lgan DNS javoblarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "dns.resp.name",
+              "desc": "DNS javobidagi resurs yozuvi nomi."
+            }
+          ],
+          "example": "dns.resp.name == \"example.com\"",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows DNS responses whose name field equals this domain.",
+          "flags": [
+            {
+              "flag": "dns.resp.name",
+              "desc": "Name of the resource record in the DNS response."
+            }
+          ],
+          "example": "dns.resp.name == \"example.com\"",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYFT23MZRSA8S31N4HA",
+      "category": "layer2-dhcp",
+      "title": {
+        "uz": "Subnetdagi DHCP trafik",
+        "en": "DHCP traffic in a subnet"
+      },
+      "command": "dhcp and ip.addr == {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan subnet bilan bog'liq DHCP paketlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "dhcp",
+              "desc": "DHCP protokoli (eski versiyalarda `bootp`)."
+            },
+            {
+              "flag": "and",
+              "desc": "AND operatori, `&&` bilan bir xil."
+            }
+          ],
+          "example": "dhcp and ip.addr == 10.0.0.0/24",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows DHCP packets related to the given subnet.",
+          "flags": [
+            {
+              "flag": "dhcp",
+              "desc": "DHCP protocol (`bootp` in older versions)."
+            },
+            {
+              "flag": "and",
+              "desc": "AND operator, same as `&&`."
+            }
+          ],
+          "example": "dhcp and ip.addr == 10.0.0.0/24",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYGJWJQTDFKMFBQA5K3",
+      "category": "layer2-dhcp",
+      "title": {
+        "uz": "MAC bo'yicha DHCP",
+        "en": "DHCP for a client MAC"
+      },
+      "command": "dhcp.hw.mac_addr == 00:11:22:33:44:55",
+      "explanation": {
+        "uz": {
+          "summary": "Shu MAC manzilli klientning DHCP paketlarini ko'rsatadi: qurilma qanday IP olganini bilish uchun.",
+          "flags": [
+            {
+              "flag": "dhcp.hw.mac_addr",
+              "desc": "DHCP so'rovidagi klient MAC manzili."
+            }
+          ],
+          "example": "dhcp.hw.mac_addr == 00:11:22:33:44:55",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows DHCP packets for the client with this MAC address: find out which IP a device was given.",
+          "flags": [
+            {
+              "flag": "dhcp.hw.mac_addr",
+              "desc": "Client MAC address in the DHCP request."
+            }
+          ],
+          "example": "dhcp.hw.mac_addr == 00:11:22:33:44:55",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYHP4CNAKQZ15GX0XJ6",
+      "category": "layer2-dhcp",
+      "title": {
+        "uz": "MAC bo'yicha barcha trafik",
+        "en": "All traffic for a MAC"
+      },
+      "command": "eth.addr == 00:11:22:33:44:55",
+      "explanation": {
+        "uz": {
+          "summary": "Shu MAC manzilga yoki undan ketayotgan barcha Ethernet trafikni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "eth.addr",
+              "desc": "Manba yoki manzil MAC manzili."
+            }
+          ],
+          "example": "eth.addr == 00:11:22:33:44:55",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows all Ethernet traffic to or from this MAC address.",
+          "flags": [
+            {
+              "flag": "eth.addr",
+              "desc": "Source or destination MAC address."
+            }
+          ],
+          "example": "eth.addr == 00:11:22:33:44:55",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYJMQ67GVMMB53V0G79",
+      "category": "layer2-dhcp",
+      "title": {
+        "uz": "Ethernet ofset bo'yicha baytlar",
+        "en": "Ethernet bytes at an offset"
+      },
+      "command": "eth[0x47:2] == 01:80",
+      "explanation": {
+        "uz": {
+          "summary": "Ethernet freymning 0x47 ofsetidagi 2 bayti 01:80 ga teng bo'lgan paketlarni topadi. Maxsus protokol belgilarini qidirish uchun.",
+          "flags": [
+            {
+              "flag": "eth[ofset:uzunlik]",
+              "desc": "Slice operatori: berilgan ofsetdan boshlab n bayt."
+            }
+          ],
+          "example": "eth[0x47:2] == 01:80",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Matches Ethernet frames whose 2 bytes at offset 0x47 equal 01:80. Useful for hunting custom protocol markers.",
+          "flags": [
+            {
+              "flag": "eth[ofset:uzunlik]",
+              "desc": "Slice operator: n bytes starting at the given offset."
+            }
+          ],
+          "example": "eth[0x47:2] == 01:80",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYK3S4CDMMS3AH42K2M",
+      "category": "layer2-dhcp",
+      "title": {
+        "uz": "VLAN ID bo'yicha",
+        "en": "By VLAN ID"
+      },
+      "command": "vlan.id == 100",
+      "explanation": {
+        "uz": {
+          "summary": "VLAN ID 100 bo'lgan paketlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "vlan.id",
+              "desc": "802.1Q VLAN identifikatori."
+            }
+          ],
+          "example": "vlan.id == 100",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows packets tagged with VLAN ID 100.",
+          "flags": [
+            {
+              "flag": "vlan.id",
+              "desc": "802.1Q VLAN identifier."
+            }
+          ],
+          "example": "vlan.id == 100",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYMJNW0GK4ZX5XQNKWN",
+      "category": "content",
+      "title": {
+        "uz": "Kalit so'z bo'yicha qidirish",
+        "en": "Search for a keyword"
+      },
+      "command": "frame contains \"keyword\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ichida \"keyword\" so'zi bor barcha paketlarni topadi. Parol, token yoki maxsus satrlarni qidirishda foydali.",
+          "flags": [
+            {
+              "flag": "frame contains",
+              "desc": "Butun freym ichida satr qidiradi (katta-kichik harfga sezgir)."
+            }
+          ],
+          "example": "frame contains \"password\"",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Finds every packet containing the word \"keyword\". Useful for hunting passwords, tokens or specific strings.",
+          "flags": [
+            {
+              "flag": "frame contains",
+              "desc": "Searches the whole frame for a string (case-sensitive)."
+            }
+          ],
+          "example": "frame contains \"password\"",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    },
+    {
+      "id": "01M8HFGNYNEAVBD0RBNV6834BZ",
+      "category": "content",
+      "title": {
+        "uz": "Katta paketlar",
+        "en": "Large packets"
+      },
+      "command": "frame.len > 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Umumiy uzunligi 1000 baytdan katta paketlarni ko'rsatadi: katta fayl uzatish yoki ma'lumot chiqib ketishini tez ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "frame.len",
+              "desc": "Freymning to'liq uzunligi (bayt)."
+            }
+          ],
+          "example": "frame.len > 1000",
+          "notes": "Wireshark'da yuqoridagi \"Display filter\" maydoniga yozing. Terminalda: tshark -r capture.pcap -Y '<filter>'."
+        },
+        "en": {
+          "summary": "Shows packets longer than 1000 bytes: a quick way to spot large transfers or data exfiltration.",
+          "flags": [
+            {
+              "flag": "frame.len",
+              "desc": "Total frame length in bytes."
+            }
+          ],
+          "example": "frame.len > 1000",
+          "notes": "Type it into the \"Display filter\" bar in Wireshark. In a terminal: tshark -r capture.pcap -Y '<filter>'."
+        }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-28",
+      "updated": "2026-11-28"
+    }
+  ]
+}

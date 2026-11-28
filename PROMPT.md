@@ -165,9 +165,12 @@ saralash/moslik filtri query'si. tester: vektor testlari Go+TS, E2E target → c
 
 ### P5 — Qo'shish/tahrirlash, ikonlar, i18n
 ```text
-P5 ni boshla (SPEC §9.5, §10.6, §11, §6.8, §12.5, §20 P5). O'zing: CommandForm, ToolForm, IconPicker dizayni, SVG sanitizer,
-override/tombstone UX. builder: icons paketi (simple-icons embed, letter avatar SVG), icon endpointlari, forma submit logikasi.
-micro: barcha UI satrlarining en/uz to'liqligi. tester: SVG XSS vektorlari, forma E2E, persistence (restart) testi. Oxirida reviewer, PR p5-editing.
+P5 ni boshla (SPEC §9.5, §10.6, §11, §6.8, §12.5, §14.1, §20 P5). O'zing: CommandForm, ToolForm, IconPicker dizayni, SVG sanitizer,
+override/tombstone UX, /import sahifasi dizayni (editor, preview jadval, AI prompt paneli), tolerant JSON repair parseri (internal/importer/repair —
+xavfsizlik va to'g'rilik muhim, o'zing yoz). builder: icons paketi (simple-icons embed, letter avatar SVG), icon endpointlari, forma submit logikasi,
+normalizatsiya alias jadvallari, /import/* endpointlari, `toolbook import-json`, aiprompt.tmpl (docs/AI_IMPORT_PROMPT.md bilan bir xil).
+micro: barcha UI satrlarining en/uz to'liqligi. tester: SVG XSS vektorlari, repair golden testlari (§14.1.2 har qatori), buzilgan wireshark.json
+round-trip, 5000 buyruqli import benchmark, forma va import E2E, persistence (restart) testi. Oxirida reviewer, PR p5-editing.
 ```
 
 ### P6 — Workflow, sevimlilar, tarix, backup, cheat-sheet
