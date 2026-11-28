@@ -320,10 +320,10 @@ Simple Icons are CC0; brand marks belong to their owners.
 ---
 
 <p align="center">
-  <a target="_blank" href="https://github.com/Yescrypt"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"></a>
-  <a target="_blank" href="https://www.linkedin.com/in/yescrypt"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-  <a target="_blank" href="https://t.me/Altroon_agent"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
-  <a target="_blank href="https://t.me/CyberSecurityVakansiya"><img alt="Telegram Channel" src="https://img.shields.io/badge/Telegram%20Channel-229ED9?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://github.com/Yescrypt" target="_blank" rel="noopener noreferrer"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/yescrypt" target="_blank" rel="noopener noreferrer"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="https://t.me/Altroon_agent" target="_blank" rel="noopener noreferrer"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://t.me/CyberSecurityVakansiya" target="_blank" rel="noopener noreferrer"><img alt="Telegram Channel" src="https://img.shields.io/badge/Telegram%20Channel-229ED9?style=for-the-badge&logo=telegram&logoColor=white"></a>
 </p>
 
 <h3 align="center">✨ Yorqin Fikir, Yorqin Jamiyat ✨</h3>
