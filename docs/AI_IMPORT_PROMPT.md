@@ -39,6 +39,8 @@ QOIDALAR:
 8. "tags" faqat: "real", "beginner", "noisy", "stealth".
 9. "targets" faqat: "ip", "cidr", "domain", "subdomain", "url", "file" (buyruqdagi placeholder'larga mos); target kerak bo'lmasa [].
 10. Kategoriya "slug" — kichik harf, lotin, chiziqcha bilan (masalan "ip-filters").
+11. Faqat formatda ko'rsatilgan kalitlarni ishlat, kalitlarni takrorlama, kalit nomlarini o'zgartirma. null yozma — qiymat yo'q bo'lsa kalitni tashlab ket.
+12. Agar tool'ning o'z sintaksisida {{...}} bo'lsa (masalan nuclei {{BaseURL}}, SSTI {{7*7}}), uni o'zgartirma va buyruqqa "literal_braces": true qo'sh.
 
 FORMAT:
 {
@@ -47,6 +49,7 @@ FORMAT:
   "tool_info": {
     "name": "<Tool nomi>",
     "section": "recon | scanning | web | exploitation | bugbounty | workflows | basic | wordlists",
+    "default_kind": "bash | powershell | cmd | filter | msfconsole | sql | payload | regex | config | gui",
     "description": { "uz": "...", "en": "..." },
     "homepage": "https://...",
     "os": ["linux", "macos", "windows"],
@@ -97,6 +100,8 @@ RULES:
 8. "tags" only from: "real", "beginner", "noisy", "stealth".
 9. "targets" only from: "ip", "cidr", "domain", "subdomain", "url", "file" (matching the placeholders used); [] if no target is needed.
 10. Category "slug": lowercase Latin with hyphens (e.g. "ip-filters").
+11. Use only the keys shown in the format; never repeat or rename a key. Never write null: leave the key out if there is no value.
+12. If the tool's own syntax contains {{...}} (e.g. nuclei {{BaseURL}}, SSTI {{7*7}}), keep it as is and add "literal_braces": true to that command.
 
 FORMAT:
 {
@@ -105,6 +110,7 @@ FORMAT:
   "tool_info": {
     "name": "<Tool name>",
     "section": "recon | scanning | web | exploitation | bugbounty | workflows | basic | wordlists",
+    "default_kind": "bash | powershell | cmd | filter | msfconsole | sql | payload | regex | config | gui",
     "description": { "uz": "...", "en": "..." },
     "homepage": "https://...",
     "os": ["linux", "macos", "windows"],
