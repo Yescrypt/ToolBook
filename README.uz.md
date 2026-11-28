@@ -322,8 +322,8 @@ Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli
 <p align="center">
   <b>Built by outis / Yescrypt</b><br><br>
   <a href="https://github.com/Yescrypt"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Yescrypt-181717?style=for-the-badge&logo=github&logoColor=white"></a>
-  <a href="https://www.linkedin.com/in/LINKEDIN_USERNAME"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-outis-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-  <a href="https://t.me/TELEGRAM_USERNAME"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-outis-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://www.linkedin.com/in/yescrypt"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-outis-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="https://t.me/Altroon_agent"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-outis-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 </p>
 
 <h3 align="center">✨ Yorqin Fikir, Yorqin Jamiyat ✨</h3>
