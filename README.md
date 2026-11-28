@@ -4,15 +4,17 @@
 -->
 
 <p align="center">
-  <!-- BANNER: generatsiya qilingan rasmni assets/banner.png ga qo'ying va pastdagi src ni banner.png ga almashtiring (tavsiya: 1280×400) -->
+  <!-- BANNER: put the generated image at assets/banner.png and change the src below to banner.png (recommended 1280×400) -->
   <img src="assets/banner.svg" alt="ToolBook banner" width="100%">
 </p>
 
 <h1 align="center">📚 ToolBook</h1>
 
+<p align="center"><a href="README.uz.md">🇺🇿 O'zbekcha</a> · <b>🇬🇧 English</b></p>
+
 <p align="center">
-  <b>Pentest, bug bounty va kundalik CLI toollar uchun lokal buyruqlar kitobi.</b><br>
-  Minglab buyruq · o'zbekcha tushuntirish · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
+  <b>A local command book for pentest, bug bounty and everyday CLI tools.</b><br>
+  Thousands of commands · readable explanations · one-click copy · everything on your own machine.
 </p>
 
 <p align="center">
@@ -33,84 +35,83 @@
 </p>
 
 <p align="center">
-  <a href="#-imkoniyatlar">Imkoniyatlar</a> ·
-  <a href="#-ornatish">O'rnatish</a> ·
-  <a href="#-foydalanish">Foydalanish</a> ·
-  <a href="#-bolimlar">Bo'limlar</a> ·
-  <a href="#-xavfsizlik">Xavfsizlik</a> ·
-  <a href="#-hissa-qoshish">Hissa qo'shish</a> ·
-  <a href="#-english">English</a>
+  <a href="#-features">Features</a> ·
+  <a href="#-installation">Installation</a> ·
+  <a href="#-usage">Usage</a> ·
+  <a href="#%EF%B8%8F-sections">Sections</a> ·
+  <a href="#-security">Security</a> ·
+  <a href="#-contributing">Contributing</a>
 </p>
 
 ---
 
 > [!WARNING]
-> **Faqat ruxsat etilgan foydalanish uchun.** ToolBook'dagi buyruqlarni faqat o'zingizga tegishli yoki yozma ruxsat olgan tizimlarda ishlating. Ruxsatsiz foydalanish qonunga zid, javobgarlik foydalanuvchining o'zida.
+> **For authorized use only.** Use the commands in ToolBook only on systems you own or have written permission to test. Unauthorized use is illegal, and responsibility lies with the user.
 
-## 💡 ToolBook nima?
+## 💡 What is ToolBook?
 
-`nmap`ning yuzlab flaglari, `ffuf`ning filtrlari, `sqlmap`ning tamper'lari, `git`ning unutilgan buyruqlari… Ularni eslab qolish shart emas.
+Hundreds of `nmap` flags, `ffuf` filters, `sqlmap` tampers, forgotten `git` commands… You don't have to memorize them.
 
-**ToolBook** — kompyuteringizda ishlaydigan chiroyli veb-ilova. Har bir tool uchun alohida sahifa, ichida kategoriyalar va minglab tayyor buyruqlar. Har bir buyruqning **o'zbekcha tushuntirishi** bor: nima qiladi, har bir flag nimani bildiradi, misol qanday. Targetni bir marta kiritasiz, buyruqlar avtomatik to'ldiriladi, siz esa faqat **Copy** bosasiz.
+**ToolBook** is a polished web app that runs on your own computer. Every tool gets its own page with categories and thousands of ready-made commands. Each command comes with a **readable explanation** in English and Uzbek: what it does, what every flag means, and an example. Enter your target once, the commands fill themselves in, and you just hit **Copy**.
 
 ```text
 🎯 Target: example.com
 
-  nmap › Port skanerlash                                         🟡 noisy
+  nmap › Port scanning                                           🟡 noisy
   ┌─────────────────────────────────────────────────────────────────────┐
   │ $ nmap -sV -p 1-1000 example.com                                    │
   └─────────────────────────────────────────────────────────────────────┘
                                               ☆   ⓘ Info   ⧉ Copy
-  ⓘ  Ochiq portlarda qaysi servis va versiya ishlayotganini aniqlaydi.
-     -sV  Servis versiyasini aniqlash
-     -p   Skanerlanadigan portlar
+  ⓘ  Identifies which service and version runs on each open port.
+     -sV  Service/version detection
+     -p   Ports to scan
 ```
 
-<!-- SCREENSHOTS: assets/screenshot-dark.png va assets/screenshot-light.png tayyor bo'lganda shu yerga qo'shing -->
+<!-- SCREENSHOTS: add assets/screenshot-dark.png and assets/screenshot-light.png here when ready -->
 
-## ✨ Imkoniyatlar
+## ✨ Features
 
-| | Imkoniyat | Tavsif |
+| | Feature | Description |
 |---|---|---|
-| ♾️ | **Cheksiz buyruqlar** | Bitta toolda 1000–2000+, jami ~1 000 000 tagacha. SQLite FTS5 bilan bir zumda qidiruv. |
-| 🇺🇿 | **O'zbekcha tushuntirish** | Har bir buyruq va flag o'zbek tilida izohlangan. Inglizcha ham bor, UI'da `UZ / EN` toggle. |
-| 🎯 | **Avto-to'ldirish** | IP, domen, subdomen yoki `domains.txt` kiriting: `{{DOMAIN}}`, `{{IP}}` kabi placeholder'lar o'zi to'ladi. |
-| 🔎 | **Targetga mos saralash** | Kiritilgan target turiga mos buyruqlar ro'yxat boshida chiqadi. |
-| ⧉ | **Copy-only** | Buyruqlar faqat nusxalanadi, ilova hech qachon ularni ishga tushirmaydi. |
-| ⓘ | **Info tugmasi** | Har bir qatorda tushuntirish: nima qiladi, flaglar, misol, eslatma. |
-| 🟢🟡🔴 | **Risk belgisi** | `passive` / `noisy` / `attack`: buyruq qanchalik "shovqinli" ekanini darhol ko'rasiz. |
-| 🏷️ | **Teglar** | `real`, `beginner`, `noisy`, `stealth` bo'yicha filtr. |
-| 🔗 | **Workflow'lar** | Tartiblangan zanjirlar: subdomenlar → tirik hostlar → nuclei. Hammasini bir bosishda nusxalash. |
-| 🧰 | **Tool kartasi** | O'rnatish buyruqlari (`apt`, `brew`, `go install` …), rasmiy sayt, GitHub, qo'llab-quvvatlanadigan OS. |
-| 🖼️ | **Ikonlar** | O'zingiz yuklagan ikon, Simple Icons'dan avtomatik ikon yoki chiroyli harfli avatar. |
-| ➕ | **O'z buyruqlaringiz** | Ilovaning o'zida qo'shing va tahrirlang, hammasi bazada saqlanadi, yo'qolmaydi. |
-| ☁️ | **GitHub'ga kunlik sync** | Yangi buyruqlar har kuni alohida branch'ga push qilinib, PR ochiladi. Kompyuter buzilsa ham ma'lumot GitHub'da qoladi. |
-| 💾 | **Backup va eksport** | Bitta zip bilan zaxira va tiklash, Markdown/PDF cheat-sheet. |
-| ⭐ | **Sevimlilar va tarix** | Ko'p ishlatiladigan buyruqlar doim qo'l ostida. |
-| 📄 | **Pagination** | Har sahifada 100 ta buyruq, raqamli sahifalar. Cheksiz scroll yo'q, adashib qolmaysiz. |
-| ⌨️ | **Klaviatura** | `/` qidiruv, `j`/`k` qatorlar, `c` nusxalash, `i` info, `f` sevimli. |
-| 🌗 | **Dark va light** | "Odyssey" palitrasi: chuqur ko'k fon, bronza-oltin va dengiz ko'ki aksentlar. |
-| 📱 | **Responsive** | Kompyuter, planshet va telefonda qulay. |
+| ♾️ | **Unlimited commands** | 1,000–2,000+ per tool, up to ~1,000,000 in total. Instant search with SQLite FTS5. |
+| 🌍 | **Bilingual explanations** | Every command and flag explained in English and Uzbek, with a `UZ / EN` toggle in the UI. |
+| 🎯 | **Auto-fill** | Enter an IP, domain, subdomain or `domains.txt`, and placeholders like `{{DOMAIN}}` and `{{IP}}` fill themselves in. |
+| 🔎 | **Target-aware sorting** | Commands that match your target type come first. |
+| ⧉ | **Copy-only** | Commands are only copied; the app never runs them. |
+| ⓘ | **Info button** | Each row expands into an explanation: what it does, flags, example, notes. |
+| 🟢🟡🔴 | **Risk badge** | `passive` / `noisy` / `attack`: see at a glance how loud a command is. |
+| 🏷️ | **Tags** | Filter by `real`, `beginner`, `noisy`, `stealth`. |
+| 🔗 | **Workflows** | Ordered chains: subdomains → live hosts → nuclei. Copy the whole chain in one click. |
+| 🧰 | **Tool card** | Install commands (`apt`, `brew`, `go install` …), official site, GitHub, supported OS. |
+| 🖼️ | **Icons** | Your own uploaded icon, an automatic Simple Icons logo, or a clean letter avatar. |
+| ➕ | **Your own commands** | Add and edit commands right in the app; everything is stored in the database and never lost. |
+| ☁️ | **Daily GitHub sync** | New commands are pushed to a separate branch every day and a PR is opened. Your data survives even if your computer doesn't. |
+| 💾 | **Backup & export** | Backup and restore with a single zip, plus Markdown/PDF cheat sheets. |
+| ⭐ | **Favorites & history** | Your most-used commands are always at hand. |
+| 📄 | **Pagination** | 100 commands per page with numbered pages. No endless scroll, you never lose your place. |
+| ⌨️ | **Keyboard-first** | `/` search, `j`/`k` rows, `c` copy, `i` info, `f` favorite. |
+| 🌗 | **Dark & light** | The "Odyssey" palette: deep navy background with bronze-gold and sea-blue accents. |
+| 📱 | **Responsive** | Comfortable on desktop, tablet and phone. |
 
-## 💻 Qo'llab-quvvatlanadigan OS
+## 💻 Supported platforms
 
-| OS | Arxitektura | Fayl |
+| OS | Architecture | File |
 |---|---|---|
-| 🐧 **Linux** (Ubuntu, Debian, Kali, Parrot, Arch, Fedora …) | `amd64`, `arm64` | `toolbook_<versiya>_linux_<arch>.tar.gz` |
-| 🍎 **macOS** 12+ (Intel va Apple Silicon) | `amd64`, `arm64` | `toolbook_<versiya>_darwin_<arch>.tar.gz` |
-| 🪟 **Windows** 10 / 11 | `amd64` | `toolbook_<versiya>_windows_amd64.zip` |
+| 🐧 **Linux** (Ubuntu, Debian, Kali, Parrot, Arch, Fedora …) | `amd64`, `arm64` | `toolbook_<version>_linux_<arch>.tar.gz` |
+| 🍎 **macOS** 12+ (Intel and Apple Silicon) | `amd64`, `arm64` | `toolbook_<version>_darwin_<arch>.tar.gz` |
+| 🪟 **Windows** 10 / 11 | `amd64` | `toolbook_<version>_windows_amd64.zip` |
 | 🐳 **Docker** | `amd64`, `arm64` | `ghcr.io/yescrypt/toolbook` |
 
-Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
+Browsers: Chrome, Edge, Firefox, Safari, Brave (latest versions).
 
-## 📦 O'rnatish
+## 📦 Installation
 
-ToolBook bitta fayl: hech qanday Node.js, Python yoki baza o'rnatish shart emas.
+ToolBook is a single file: no Node.js, Python or database to install.
 
 ### 🐧 Linux
 
 ```bash
-# amd64 uchun; arm64 bo'lsa nomdagi amd64 ni arm64 ga almashtiring
+# for amd64; on arm64 replace amd64 with arm64 in the file name
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
 curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64.tar.gz"
 tar -xzf "toolbook_${VERSION}_linux_amd64.tar.gz"
@@ -121,11 +122,11 @@ toolbook --version
 ### 🍎 macOS
 
 ```bash
-# Apple Silicon (M1/M2/M3/M4) uchun arm64, Intel uchun amd64
+# arm64 for Apple Silicon (M1/M2/M3/M4), amd64 for Intel
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | sed -n 's/.*"tag_name": "v\([^"]*\)".*/\1/p')
 curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_darwin_arm64.tar.gz"
 tar -xzf "toolbook_${VERSION}_darwin_arm64.tar.gz"
-xattr -d com.apple.quarantine toolbook 2>/dev/null   # Gatekeeper ogohlantirishini olib tashlash
+xattr -d com.apple.quarantine toolbook 2>/dev/null   # clear the Gatekeeper warning
 sudo install -m 755 toolbook /usr/local/bin/toolbook
 toolbook --version
 ```
@@ -139,7 +140,7 @@ Expand-Archive toolbook.zip -DestinationPath "$env:LOCALAPPDATA\ToolBook"
 & "$env:LOCALAPPDATA\ToolBook\toolbook.exe" --version
 ```
 
-Istasangiz `%LOCALAPPDATA%\ToolBook` papkasini `PATH` ga qo'shing.
+Optionally add `%LOCALAPPDATA%\ToolBook` to your `PATH`.
 
 ### 🐳 Docker
 
@@ -150,91 +151,91 @@ docker run -d --name toolbook \
   ghcr.io/yescrypt/toolbook:latest
 ```
 
-> Port faqat `127.0.0.1` ga ochiladi: ToolBook tarmoqqa chiqmaydi.
+> The port is published on `127.0.0.1` only: ToolBook is never exposed to the network.
 
-### 🛠️ Manba koddan yig'ish
+### 🛠️ Build from source
 
-Kerak bo'ladi: Go (oxirgi stable), Node.js 22+, pnpm.
+Requires: Go (latest stable), Node.js 22+, pnpm.
 
 ```bash
 git clone https://github.com/Yescrypt/ToolBook.git
 cd ToolBook
-make build          # web interfeysni yig'adi va bitta binary ichiga joylaydi
+make build          # builds the web UI and embeds it into a single binary
 ./toolbook --version
 ```
 
-### ✅ Yuklab olingan faylni tekshirish
+### ✅ Verify your download
 
 ```bash
 sha256sum -c checksums.txt --ignore-missing
 ```
 
-## 🚀 Foydalanish
+## 🚀 Usage
 
-### 1. Ishga tushirish
+### 1. Start
 
 ```bash
 toolbook serve --open
 ```
 
-Brauzerda **http://127.0.0.1:7777** ochiladi. Birinchi marta "faqat ruxsat etilgan foydalanish" ogohlantirishini qabul qilasiz va tilni tanlaysiz.
+Your browser opens **http://127.0.0.1:7777**. On first launch you accept the "authorized use only" notice and pick a language.
 
-### 2. Target kiritish
+### 2. Set a target
 
-Yuqoridagi **🎯 Target** maydoniga kiriting:
+Type it into the **🎯 Target** field at the top:
 
-| Tur | Misol |
+| Type | Example |
 |---|---|
 | IP | `10.0.0.1` |
 | CIDR | `10.0.0.0/24` |
-| Domen | `example.com` |
-| Subdomen | `api.example.com` |
+| Domain | `example.com` |
+| Subdomain | `api.example.com` |
 | URL | `https://example.com/login` |
-| Fayl | `domains.txt` yuklang (har qatorda bitta domen) |
+| File | upload `domains.txt` (one domain per line) |
 
-Shu zahoti barcha buyruqlarda `{{IP}}`, `{{DOMAIN}}`, `{{FILE}}` va boshqalar to'ldiriladi. Mos buyruqlar ro'yxat boshiga chiqadi.
+Every command instantly fills in `{{IP}}`, `{{DOMAIN}}`, `{{FILE}}` and the rest. Matching commands move to the top.
 
-### 3. Topish, o'qish, nusxalash
+### 3. Find, read, copy
 
-- Chap paneldan bo'lim → tool → kategoriyani tanlang yoki `/` bosib qidiring.
-- **ⓘ Info** bosing va tushuntirishni o'qing.
-- **⧉ Copy** bosing va terminalga qo'ying.
+- Pick a section → tool → category from the sidebar, or press `/` to search.
+- Click **ⓘ Info** to read the explanation.
+- Click **⧉ Copy** and paste it into your terminal.
 
-### 4. O'z buyrug'ingizni qo'shish
+### 4. Add your own command
 
-**➕ Qo'shish** tugmasini bosing, tool va kategoriyani tanlang, buyruq, tushuntirish (o'zbekcha yoki inglizcha), risk va teglarni kiriting. Dublikat bo'lsa ToolBook darhol aytadi.
+Click **➕ Add**, choose the tool and category, then enter the command, an explanation (English or Uzbek), the risk level and tags. ToolBook tells you right away if it's a duplicate.
 
-### ⌨️ Klaviatura
+### ⌨️ Keyboard shortcuts
 
-| Tugma | Amal | Tugma | Amal |
+| Key | Action | Key | Action |
 |---|---|---|---|
-| `/` | Qidiruv | `c` | Nusxalash |
-| `j` / `k` | Keyingi / oldingi qator | `i` | Info |
-| `[` / `]` | Oldingi / keyingi sahifa | `f` | Sevimli |
-| `t` | Target | `?` | Barcha shortcutlar |
-| `Esc` | Yopish | | |
+| `/` | Search | `c` | Copy |
+| `j` / `k` | Next / previous row | `i` | Info |
+| `[` / `]` | Previous / next page | `f` | Favorite |
+| `t` | Target | `?` | All shortcuts |
+| `Esc` | Close | | |
 
 ### 🧑‍💻 CLI
 
-| Buyruq | Vazifa |
+| Command | Purpose |
 |---|---|
-| `toolbook serve [--port 7777] [--open]` | Ilovani ishga tushirish |
-| `toolbook validate data/` | Data fayllarni tekshirish |
-| `toolbook export --out backup.zip` | Zaxira nusxa |
-| `toolbook import backup.zip` | Zaxiradan tiklash |
-| `toolbook sync [--dry-run]` | GitHub'ga sync |
-| `toolbook new-id` | Yangi buyruq ID |
-| `toolbook --version` | Versiya |
+| `toolbook serve [--port 7777] [--open]` | Start the app |
+| `toolbook validate data/` | Validate data files |
+| `toolbook export --out backup.zip` | Create a backup |
+| `toolbook import backup.zip` | Restore from a backup |
+| `toolbook sync [--dry-run]` | Sync to GitHub |
+| `toolbook new-id` | Generate a new command ID |
+| `toolbook --version` | Show the version |
 
-### ☁️ GitHub'ga kunlik sync
+### ☁️ Daily GitHub sync
 
-1. Repo'ni (yoki fork'ingizni) clone qiling: `git clone https://github.com/<siz>/ToolBook`.
-2. **Settings → Sync** bo'limida repo papkasini tanlang va GitHub tokenni kiriting (u faqat OS keyring'da saqlanadi).
-3. Sync'ni yoqing va vaqtni belgilang (default 21:00).
+1. Clone the repo (or your fork): `git clone https://github.com/<you>/ToolBook`.
+2. In **Settings → Sync**, choose the repo folder and enter a GitHub token (it is stored only in your OS keyring).
+3. Turn sync on and pick a time (default 21:00).
 
-ToolBook har kuni yangi va o'zgargan buyruqlarni `data/tools/<tool>.json` fayllariga yozadi, `data-sync` branch'ga push qiladi va PR ochadi. `main` ga to'g'ridan-to'g'ri hech narsa tushmaydi. Targetlar, tarix va sozlamalar **hech qachon** GitHub'ga chiqmaydi.
+Every day ToolBook writes new and edited commands to `data/tools/<tool>.json`, pushes them to the `data-sync` branch and opens a PR. Nothing is ever pushed straight to `main`. Targets, history and settings **never** leave your machine.
 
-Ilova yopiq bo'lsa ham sync ishlashini istasangiz:
+To sync even when the app is closed:
 
 ```bash
 # Linux/macOS: crontab -e
@@ -246,81 +247,75 @@ Ilova yopiq bo'lsa ham sync ishlashini istasangiz:
 schtasks /Create /SC DAILY /ST 21:00 /TN ToolBookSync /TR "%LOCALAPPDATA%\ToolBook\toolbook.exe sync"
 ```
 
-## 🗂️ Bo'limlar
+## 🗂️ Sections
 
-| | Bo'lim | Nimalar bor |
+| | Section | What's inside |
 |---|---|---|
 | 🛰️ | **Recon** | subfinder, amass, assetfinder, dnsx, theHarvester, waybackurls, gau, katana |
 | 📡 | **Scanning** | nmap, masscan, rustscan, naabu, httpx |
 | 🌐 | **Web** | ffuf, gobuster, feroxbuster, dirsearch, nikto, whatweb, wpscan, sqlmap |
 | 💥 | **Exploitation & Post-exploitation** | metasploit, msfvenom, hydra, john, hashcat, netcat, impacket, linpeas |
 | 🐞 | **Bug Bounty** | nuclei, dalfox, arjun, gf, qsreplace, interactsh |
-| 🔗 | **Workflows** | Tayyor bosqichma-bosqich zanjirlar |
+| 🔗 | **Workflows** | Ready-made step-by-step chains |
 | 🧰 | **Basic tools** | linux, git, docker, curl, jq, tmux, ssh |
-| 📜 | **Wordlists & payloads** | SecLists, Assetnote, XSS / SQLi / SSTI namunalari |
+| 📜 | **Wordlists & payloads** | SecLists, Assetnote, XSS / SQLi / SSTI samples |
 
-Hierarxiya: **Tool → Kategoriya → Buyruq**. Har bir buyruqda risk belgisi:
-🟢 `passive` — targetga tegmaydi · 🟡 `noisy` — aktiv skan · 🔴 `attack` — ekspluatatsiya / brute-force.
+Hierarchy: **Tool → Category → Command**. Every command carries a risk badge:
+🟢 `passive` — doesn't touch the target · 🟡 `noisy` — active scanning · 🔴 `attack` — exploitation / brute force.
 
-## 🔐 Xavfsizlik
+## 🔐 Security
 
-- 🏠 Faqat `127.0.0.1`: ToolBook tashqi tarmoqqa ochilmaydi.
-- 🚫 Buyruqlar hech qachon ishga tushirilmaydi, faqat nusxalanadi.
-- 📵 Telemetriya, analytics, CDN yo'q: fontlar va ikonlar binary ichida, internetsiz ishlaydi.
-- 🛡️ Qattiq CSP, CSRF himoyasi, DNS rebinding himoyasi (Host tekshiruvi).
-- 🧼 Har qanday matn va yuklangan SVG XSS'dan tozalanadi.
-- 🎯 Target qiymatlari shell injection'ga qarshi tekshiriladi.
-- 🔑 GitHub token faqat OS keyring'da saqlanadi.
-- 📦 Har bir release'da checksum, SBOM va build provenance.
+- 🏠 `127.0.0.1` only: ToolBook is never exposed to the network.
+- 🚫 Commands are never executed, only copied.
+- 📵 No telemetry, analytics or CDNs: fonts and icons are embedded, it works fully offline.
+- 🛡️ Strict CSP, CSRF protection, DNS-rebinding protection (Host header check).
+- 🧼 All text and uploaded SVGs are sanitized against XSS.
+- 🎯 Target values are validated against shell injection.
+- 🔑 The GitHub token lives only in your OS keyring.
+- 📦 Every release ships with checksums, an SBOM and build provenance.
 
-Zaiflik topsangiz: [SECURITY.md](SECURITY.md) (GitHub Security Advisories orqali yopiq xabar).
+Found a vulnerability? See [SECURITY.md](SECURITY.md) (private report via GitHub Security Advisories).
 
-## 🤝 Hissa qo'shish
+## 🤝 Contributing
 
-Yangi buyruq yoki tool qo'shmoqchimisiz? Juda yaxshi!
+Want to add a command or a tool? Great!
 
-1. Repo'ni **fork** qiling.
-2. `data/tools/<tool>.json` ga buyruq qo'shing (yoki ToolBook'da qo'shib, `toolbook export --data-repo .` qiling).
-3. Lokal tekshiring: `make validate`.
-4. **Pull Request** oching.
+1. **Fork** the repo.
+2. Add commands to `data/tools/<tool>.json` (or add them in ToolBook and run `toolbook export --data-repo .`).
+3. Validate locally: `make validate`.
+4. Open a **Pull Request**.
 
-CI avtomatik tekshiradi: JSON schema, kategoriya, dublikatlar, tushuntirish borligi, xavfli buyruqlar, real IP/domen/tokenlar. Misollarda faqat `example.com` va `10.0.0.1` ishlatiladi. Har bir PR'ni loyiha egasi ko'rib chiqib, qo'lda merge qiladi.
+CI checks automatically: JSON schema, categories, duplicates, required explanations, dangerous commands, and real IPs/domains/tokens. Examples use only `example.com` and `10.0.0.1`. The project owner reviews every PR and merges it by hand.
 
-Batafsil: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+More: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
-## 🏗️ Texnologiyalar
+## 🏗️ Tech stack
 
-| Qatlam | Texnologiya |
+| Layer | Technology |
 |---|---|
 | Backend | Go (stdlib `net/http`) |
-| Baza | SQLite + FTS5 (pure Go driver) |
+| Database | SQLite + FTS5 (pure Go driver) |
 | Frontend | Next.js (static export) + TypeScript + Tailwind CSS |
-| Fontlar | Inter, JetBrains Mono (lokal) |
-| Ikonlar | Simple Icons, Lucide |
+| Fonts | Inter, JetBrains Mono (bundled) |
+| Icons | Simple Icons, Lucide |
 | Release | GoReleaser + GitHub Actions |
 
-Texnik topshiriq: [SPEC.md](SPEC.md)
+Technical specification: [SPEC.md](SPEC.md)
 
-## 🗺️ Yo'l xaritasi
+## 🗺️ Roadmap
 
-- [ ] P0: asos, xavfsizlik, design system
-- [ ] P1–P2: ma'lumot modeli, validator, API
-- [ ] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
-- [ ] P6–P7: workflow'lar, backup, GitHub sync
-- [ ] P8–P9: contribution CI, 30+ tool seed data
+- [ ] P0: foundation, security, design system
+- [ ] P1–P2: data model, validator, API
+- [ ] P3–P5: UI, targets, adding commands, icons
+- [ ] P6–P7: workflows, backup, GitHub sync
+- [ ] P8–P9: contribution CI, seed data for 30+ tools
 - [ ] P10: v1.0.0 release
 
-## 🇬🇧 English
-
-**ToolBook** is a local, offline command book for pentest, bug bounty and everyday CLI tools. Thousands of commands per tool, each with a readable explanation (Uzbek and English), placeholders auto-filled from your target (IP, domain, subdomain or `domains.txt`), one-click copy, risk badges, workflows, favorites, and a daily GitHub sync through a pull request. It is a single Go binary with an embedded web UI. It binds to `127.0.0.1` only, has no telemetry and never executes commands. Runs on Linux, macOS and Windows. Install from [Releases](https://github.com/Yescrypt/ToolBook/releases), then run `toolbook serve --open`.
-
-**For authorized use only.**
-
-## 📄 Litsenziya
+## 📄 License
 
 [MIT](LICENSE) © 2026 **outis (Yescrypt)**
 
-Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli.
+Simple Icons are CC0; brand marks belong to their owners.
 
 ---
 
@@ -332,3 +327,4 @@ Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli
 </p>
 
 <h3 align="center">✨ Yorqin Fikir, Yorqin Jamiyat ✨</h3>
+<p align="center"><sub>Bright Mind, Bright Society</sub></p>
