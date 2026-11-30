@@ -6,19 +6,24 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
 	"flag"
 	"fmt"
+	"io"
 	"log/slog"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"sort"
 	"syscall"
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/app"
 	"github.com/Yescrypt/ToolBook/internal/server"
+	"github.com/Yescrypt/ToolBook/internal/validate"
 	"github.com/Yescrypt/ToolBook/internal/version"
+	"github.com/oklog/ulid/v2"
 )
 
 func main() {
@@ -30,6 +35,10 @@ func main() {
 	switch os.Args[1] {
 	case "serve":
 		os.Exit(runServe(os.Args[2:]))
+	case "validate":
+		os.Exit(runValidate(os.Args[2:]))
+	case "new-id":
+		fmt.Println(ulid.MustNew(ulid.Timestamp(time.Now()), ulid.Monotonic(rand.Reader, 0)).String())
 	case "version", "--version":
 		fmt.Println(version.Banner())
 	default:
@@ -40,7 +49,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|version> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|validate|new-id|version> [flags]")
 }
 
 func runServe(args []string) int {
@@ -111,6 +120,58 @@ func runServe(args []string) int {
 		if err := httpSrv.Shutdown(shutdownCtx); err != nil {
 			log.Error("graceful shutdown", "error", err)
 		}
+	}
+	return 0
+}
+
+// loadList opens a ci/ list file; a missing file is skipped (nil, nil).
+func loadList[T any](path string, load func(io.Reader) (T, error)) (T, error) {
+	var zero T
+	f, err := os.Open(path)
+	if os.IsNotExist(err) {
+		return zero, nil
+	}
+	if err != nil {
+		return zero, err
+	}
+	defer func() { _ = f.Close() }()
+	return load(f)
+}
+
+func runValidate(args []string) int {
+	if len(args) == 0 {
+		fmt.Fprintln(os.Stderr, "Usage: toolbook validate PATH...")
+		return 1
+	}
+	var opts validate.Options
+	var err error
+	if opts.AllowedDomains, err = loadList("ci/allowed-domains.txt", validate.LoadAllowedDomains); err != nil {
+		fmt.Fprintln(os.Stderr, "validate: allowed-domains:", err)
+		return 1
+	}
+	if opts.Forbidden, err = loadList("ci/forbidden-patterns.txt", validate.LoadForbiddenPatterns); err != nil {
+		fmt.Fprintln(os.Stderr, "validate: forbidden-patterns:", err)
+		return 1
+	}
+	var lines []string
+	failed := false
+	for _, p := range args {
+		rep, err := validate.Dir(p, opts)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "validate:", err)
+			return 1
+		}
+		for _, f := range rep.Findings {
+			lines = append(lines, f.String())
+		}
+		failed = failed || rep.HasErrors()
+	}
+	sort.Strings(lines)
+	for _, l := range lines {
+		fmt.Println(l)
+	}
+	if failed {
+		return 1
 	}
 	return 0
 }
