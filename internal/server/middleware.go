@@ -48,7 +48,12 @@ func (s *Server) csrfCheck(next http.Handler) http.Handler {
 			return
 		}
 		if origin := r.Header.Get("Origin"); origin != "" {
-			if _, ok := s.cfg.AllowedHosts[strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://")]; !ok {
+			host := strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://")
+			_, allowed := s.cfg.AllowedHosts[host]
+			if !allowed {
+				_, allowed = s.cfg.DevOrigins[host]
+			}
+			if !allowed {
 				http.Error(w, "forbidden", http.StatusForbidden)
 				return
 			}

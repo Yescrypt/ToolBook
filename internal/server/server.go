@@ -26,6 +26,10 @@ type Config struct {
 	// accepts (DNS-rebinding protection, SPEC §12.1). Requests with any
 	// other Host get 421 Misdirected Request.
 	AllowedHosts map[string]struct{}
+	// DevOrigins extends the CSRF Origin check (never the Host check) for
+	// local dev against `next dev`'s proxy (see app.DevOrigins). Nil in
+	// production — the single exported binary is same-origin with itself.
+	DevOrigins map[string]struct{}
 	// Version is the banner string returned by /api/v1/health.
 	Version string
 	// Store backs the /api/v1 data endpoints (nil only in tests that don't

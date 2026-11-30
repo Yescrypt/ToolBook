@@ -104,11 +104,17 @@ func runServe(args []string) int {
 		return 1
 	}
 
+	var devOrigins map[string]struct{}
+	if *dataDirRepo != "" {
+		devOrigins = app.DevOrigins()
+	}
+
 	assets := app.WebAssets()
 	hashes := server.LoadHashes(assets)
 	srv := server.New(server.Config{
 		Addr:         addr,
 		AllowedHosts: app.AllowedHosts(*port),
+		DevOrigins:   devOrigins,
 		Version:      version.Version,
 		Store:        st,
 	}, assets, hashes, log)

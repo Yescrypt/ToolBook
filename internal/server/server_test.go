@@ -148,6 +148,57 @@ func TestCSRF(t *testing.T) {
 	})
 }
 
+// TestCSRFDevOrigins locks in the `next dev` proxy escape hatch (SPEC
+// §16.1): an Origin in DevOrigins passes the CSRF check even though it's
+// never in AllowedHosts (the Host-header check stays untouched).
+func TestCSRFDevOrigins(t *testing.T) {
+	cfg := Config{
+		Addr:         allowedHost,
+		AllowedHosts: map[string]struct{}{allowedHost: {}},
+		DevOrigins:   map[string]struct{}{"localhost:3000": {}},
+		Version:      "test",
+	}
+	s := New(cfg, nil, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	ts := httptest.NewServer(s.Handler())
+	defer ts.Close()
+
+	t.Run("dev origin passes", func(t *testing.T) {
+		resp := doRequest(t, ts, http.MethodPost, "/api/v1/session", strings.NewReader("{}"), map[string]string{
+			"Content-Type":    "application/json",
+			"X-ToolBook-CSRF": s.csrfToken,
+			"Origin":          "http://localhost:3000",
+		})
+		if resp.StatusCode == http.StatusForbidden {
+			t.Errorf("got 403, want the dev origin to pass CSRF")
+		}
+	})
+
+	t.Run("other origins still rejected", func(t *testing.T) {
+		resp := doRequest(t, ts, http.MethodPost, "/api/v1/session", strings.NewReader("{}"), map[string]string{
+			"Content-Type":    "application/json",
+			"X-ToolBook-CSRF": s.csrfToken,
+			"Origin":          "https://evil.com",
+		})
+		if resp.StatusCode != http.StatusForbidden {
+			t.Errorf("got %d, want 403", resp.StatusCode)
+		}
+	})
+
+	t.Run("a production config (nil DevOrigins) never widens", func(t *testing.T) {
+		prod := testServer(t) // DevOrigins is nil here, as in a real --port-only run
+		pts := httptest.NewServer(prod.Handler())
+		defer pts.Close()
+		resp := doRequest(t, pts, http.MethodPost, "/api/v1/session", strings.NewReader("{}"), map[string]string{
+			"Content-Type":    "application/json",
+			"X-ToolBook-CSRF": prod.csrfToken,
+			"Origin":          "http://localhost:3000",
+		})
+		if resp.StatusCode != http.StatusForbidden {
+			t.Errorf("got %d, want 403 — the dev origin must never pass without --data-dir-repo setting DevOrigins", resp.StatusCode)
+		}
+	})
+}
+
 func TestSecurityHeaders(t *testing.T) {
 	s := testServer(t)
 	ts := httptest.NewServer(s.Handler())
