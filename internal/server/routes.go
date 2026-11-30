@@ -1,0 +1,36 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+package server
+
+import (
+	"encoding/json"
+	"net/http"
+)
+
+func (s *Server) routes() {
+	s.mux.HandleFunc("GET /api/v1/health", s.handleHealth)
+	s.mux.HandleFunc("GET /api/v1/session", s.handleSession)
+	s.mountStatic()
+}
+
+func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]string{
+		"status":  "ok",
+		"version": s.cfg.Version,
+	})
+}
+
+func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]any{
+		"csrf":                s.csrfToken,
+		"first_run":           false,
+		"disclaimer_accepted": false,
+	})
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}
