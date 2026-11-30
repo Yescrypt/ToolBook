@@ -1,0 +1,1549 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "ffuf",
+    "name": "ffuf",
+    "section": "web",
+    "description": {
+      "uz": "Tez veb-fuzzer: katalog, vhost, parametr va subdomain'larni wordlist orqali qidiradi.",
+      "en": "Fast web fuzzer for directories, vhosts, parameters and subdomains."
+    },
+    "homepage": "https://github.com/ffuf/ffuf",
+    "repo": "https://github.com/ffuf/ffuf",
+    "icon": {
+      "type": "letter",
+      "value": "F"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install github.com/ffuf/ffuf/v2@latest"
+      },
+      {
+        "method": "brew",
+        "command": "brew install ffuf"
+      },
+      {
+        "method": "apt",
+        "command": "sudo apt install -y ffuf"
+      },
+      {
+        "method": "docker",
+        "command": "docker run --rm -it secsi/ffuf -h"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "directory-fuzzing",
+      "order": 10,
+      "name": {
+        "uz": "Katalog va fayl fuzz",
+        "en": "Directory & file fuzzing"
+      }
+    },
+    {
+      "slug": "vhost-subdomain",
+      "order": 20,
+      "name": {
+        "uz": "Vhost va subdomain",
+        "en": "Vhost & subdomain"
+      }
+    },
+    {
+      "slug": "parameter-fuzzing",
+      "order": 30,
+      "name": {
+        "uz": "Parametr va so'rov fuzz",
+        "en": "Parameter & request fuzzing"
+      }
+    },
+    {
+      "slug": "filtering-matching",
+      "order": 40,
+      "name": {
+        "uz": "Moslash va filtrlash",
+        "en": "Matching & filtering"
+      }
+    },
+    {
+      "slug": "timing-output",
+      "order": 50,
+      "name": {
+        "uz": "Tezlik va chiqish",
+        "en": "Timing & output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01HZFFFF000000000000000001",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Oddiy katalog va fayllarni topish",
+        "en": "Basic directory and file discovery"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist'dagi har bir so'zni URL oxiriga qo'yib, serverda mavjud yo'l va fayllarni qidiradi. Veb-ilovani birinchi marta o'rganishda ishlating.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator FUZZ o'rniga qo'yiladi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL; FUZZ almashtiriladigan joyni bildiradi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Requests every wordlist entry as a path and reports which exist. A good first step when exploring a web app.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist; each line replaces FUZZ."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL; FUZZ marks the injection point."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000002",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Kengaytmalar bilan fayl qidirish",
+        "en": "Fuzz files with extensions"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -e .php,.txt,.bak,.zip",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'zni kengaytmasiz ham, berilgan kengaytmalar bilan ham sinaydi. Zaxira nusxa va konfiguratsiya fayllarini topishda foydali.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Vergul bilan ajratilgan kengaytmalar; har bir so'zga qo'shib sinaydi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -e .php,.txt,.bak",
+          "notes": "Kengaytmalar soni so'rovlar sonini ko'paytiradi."
+        },
+        "en": {
+          "summary": "Tries each word bare and with each extension. Useful for finding backups and config files.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Comma-separated extensions appended to each word."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -e .php,.txt,.bak"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000003",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Rekursiv katalog skanerlash",
+        "en": "Recursive directory scan"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -recursion -recursion-depth 2 -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan katalog ichiga ham kirib, qayta fuzz qiladi. Chuqur tuzilmani ochish uchun; so'rovlar soni tez o'sadi, shuning uchun chuqurlikni cheklang.",
+          "flags": [
+            {
+              "flag": "-recursion",
+              "desc": "Topilgan katalog ichida yangi fuzz boshlaydi."
+            },
+            {
+              "flag": "-recursion-depth",
+              "desc": "Rekursiya chuqurligi chegarasi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -recursion -recursion-depth 2 -t 50"
+        },
+        "en": {
+          "summary": "Descends into discovered directories and fuzzes them again. Cap the depth since request count grows fast.",
+          "flags": [
+            {
+              "flag": "-recursion",
+              "desc": "Start a new fuzz inside each found directory."
+            },
+            {
+              "flag": "-recursion-depth",
+              "desc": "Maximum recursion depth."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -recursion -recursion-depth 2 -t 50"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000004",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Maxsus nomli kalit so'z",
+        "en": "Custom keyword for a wordlist"
+      },
+      "command": "ffuf -w {{WORDLIST}}:DIR -u {{URL}}/DIR/",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist'ga FUZZ o'rniga o'zingiz tanlagan nom beradi. Bir nechta wordlist ishlatganda o'qishni osonlashtiradi.",
+          "flags": [
+            {
+              "flag": "-w fayl:KEY",
+              "desc": "Wordlist'ni KEY nomli kalit so'zga bog'laydi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt:DIR -u https://example.com/DIR/"
+        },
+        "en": {
+          "summary": "Assigns a custom keyword to a wordlist instead of FUZZ; handy with multiple wordlists.",
+          "flags": [
+            {
+              "flag": "-w fayl:KEY",
+              "desc": "Binds the wordlist to the keyword KEY."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt:DIR -u https://example.com/DIR/"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000005",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Sessiya cookie bilan fuzz",
+        "en": "Fuzz with a session cookie"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -b 'session=YOUR_TOKEN'",
+      "explanation": {
+        "uz": {
+          "summary": "Login qilingan sessiya cookie'si bilan so'rov yuboradi, shunda faqat tizimga kirganlarga ko'rinadigan yo'llar topiladi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Cookie qiymati (name=value)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -b 'session=YOUR_TOKEN'",
+          "notes": "Haqiqiy tokenni faqat o'z terminalingizda qo'ying."
+        },
+        "en": {
+          "summary": "Sends a session cookie so paths visible only to logged-in users are discovered.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Cookie header value (name=value)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -b 'session=YOUR_TOKEN'"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000006",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Maxsus header'lar bilan fuzz",
+        "en": "Fuzz with custom headers"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/api/FUZZ -H 'Authorization: Bearer YOUR_TOKEN' -H 'Accept: application/json'",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rovga qo'shimcha HTTP header qo'shadi, masalan API token. API endpoint'larni fuzz qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha header; bir necha marta berish mumkin."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/api/FUZZ -H 'Authorization: Bearer YOUR_TOKEN'"
+        },
+        "en": {
+          "summary": "Adds extra HTTP headers such as an API token to every request. Needed for fuzzing API endpoints.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Extra header; may be repeated."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/api/FUZZ -H 'Authorization: Bearer YOUR_TOKEN'"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000007",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Natijalarni proxy'ga qayta yuborish",
+        "en": "Replay matches through a proxy"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -replay-proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat mos kelgan so'rovlarni Burp kabi proxy'ga qayta yuboradi. Katta fuzzdan so'ng topilganlarni qo'lda ko'rish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-replay-proxy",
+              "desc": "Faqat mos kelgan so'rovlar yuboriladigan proxy."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -replay-proxy http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Replays only matched requests through a proxy such as Burp, for manual review after a big run.",
+          "flags": [
+            {
+              "flag": "-replay-proxy",
+              "desc": "Proxy receiving only matched requests."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -replay-proxy http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000008",
+      "category": "directory-fuzzing",
+      "title": {
+        "uz": "Redirect'larga ergashish",
+        "en": "Follow redirects"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -r",
+      "explanation": {
+        "uz": {
+          "summary": "Redirect'larga ergashadi, shunda yakuniy sahifa statusi ko'rinadi. Login sahifasiga yo'naltiruvchi yo'llarni ajratishda foydali.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "HTTP redirect'larga ergashish (default o'chiq)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -r"
+        },
+        "en": {
+          "summary": "Follows redirects so the final status is reported. Helps separate paths that bounce to a login page.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Follow redirects (off by default)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -r"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000009",
+      "category": "vhost-subdomain",
+      "title": {
+        "uz": "Virtual host (vhost) fuzz",
+        "en": "Virtual host fuzzing"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u http://{{IP}}/ -H 'Host: FUZZ.{{DOMAIN}}' -fs 0",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta IP ustidagi yashirin virtual host'larni Host header orqali qidiradi. Default javob o'lchamini -fs bilan filtrlab tashlang.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Host header ichiga FUZZ qo'yiladi."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Berilgan o'lchamdagi javoblarni yashiradi; avval default o'lchamni aniqlang."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u http://10.0.0.1/ -H 'Host: FUZZ.example.com' -fs 1234",
+          "notes": "-fs qiymatini avval oddiy so'rov bilan aniqlang."
+        },
+        "en": {
+          "summary": "Finds hidden virtual hosts on one IP by fuzzing the Host header. Filter the default response size with -fs.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "FUZZ is placed in the Host header."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Hide responses of this size; find the default size first."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u http://10.0.0.1/ -H 'Host: FUZZ.example.com' -fs 1234"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000010",
+      "category": "vhost-subdomain",
+      "title": {
+        "uz": "Subdomain'larni HTTP orqali topish",
+        "en": "Subdomain discovery over HTTP"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u https://FUZZ.{{DOMAIN}}/ -mc 200,301,302,401,403",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain nomlarini URL ichiga qo'yib, javob beradiganlarini ro'yxatlaydi. Wildcard DNS bo'lmagan domenlarda yaxshi ishlaydi.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Faqat shu status kodli javoblarni ko'rsatadi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u https://FUZZ.example.com/ -mc 200,301,302,401,403"
+        },
+        "en": {
+          "summary": "Puts candidate names into the hostname and lists those that respond over HTTP(S). Works best without wildcard DNS.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Show only these status codes."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u https://FUZZ.example.com/ -mc 200,301,302,401,403"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000011",
+      "category": "vhost-subdomain",
+      "title": {
+        "uz": "HTTPS'da vhost fuzz, so'zlar soni bilan filtr",
+        "en": "HTTPS vhost fuzz filtered by word count"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u https://{{IP}}/ -H 'Host: FUZZ.{{DOMAIN}}' -fw 20 -mc all",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS servisda vhost qidiradi, barcha status kodlarni ko'rib, so'zlar soni bo'yicha filtrlaydi. Noto'g'ri vhost ham bir xil sahifa qaytarganda qulay.",
+          "flags": [
+            {
+              "flag": "-fw",
+              "desc": "Berilgan so'zlar soniga ega javoblarni yashiradi."
+            },
+            {
+              "flag": "-mc all",
+              "desc": "Barcha status kodlarni ko'rsatadi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u https://10.0.0.1/ -H 'Host: FUZZ.example.com' -fw 20 -mc all"
+        },
+        "en": {
+          "summary": "Vhost fuzzing over HTTPS, accepting all status codes and filtering by word count.",
+          "flags": [
+            {
+              "flag": "-fw",
+              "desc": "Hide responses with this word count."
+            },
+            {
+              "flag": "-mc all",
+              "desc": "Match every status code."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -u https://10.0.0.1/ -H 'Host: FUZZ.example.com' -fw 20 -mc all"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000012",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "GET parametr nomlarini topish",
+        "en": "Discover GET parameter names"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u '{{URL}}/page?FUZZ=test' -fs 0",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifa qabul qiladigan yashirin GET parametrlarini nomi bo'yicha qidiradi. Javob o'lchami o'zgargan parametr qiziqarli hisoblanadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL; FUZZ almashtiriladigan joyni bildiradi."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Oddiy javob o'lchamini filtrlaydi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt -u 'https://example.com/page?FUZZ=test' -fs 4242",
+          "notes": "-fs qiymatini avval oddiy so'rov bilan aniqlang."
+        },
+        "en": {
+          "summary": "Looks for hidden GET parameters by name; a response size change signals an accepted parameter.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL; FUZZ marks the injection point."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filter the baseline response size."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt -u 'https://example.com/page?FUZZ=test' -fs 4242"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000013",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "GET parametr qiymatlarini fuzz qilish",
+        "en": "Fuzz GET parameter values"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u '{{URL}}/item?id=FUZZ' -mc 200",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lum parametrning qiymatlarini sinaydi, masalan ID yoki fayl nomlari. IDOR kabi holatlarni qidirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-mc 200",
+              "desc": "Faqat 200 javoblarni ko'rsatadi."
+            }
+          ],
+          "example": "ffuf -w ids.txt -u 'https://example.com/item?id=FUZZ' -mc 200"
+        },
+        "en": {
+          "summary": "Fuzzes the value of a known parameter, e.g. IDs; useful when hunting IDOR-style issues.",
+          "flags": [
+            {
+              "flag": "-mc 200",
+              "desc": "Show only 200 responses."
+            }
+          ],
+          "example": "ffuf -w ids.txt -u 'https://example.com/item?id=FUZZ' -mc 200"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000014",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "POST tanasini fuzz qilish",
+        "en": "Fuzz POST body parameters"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/search -X POST -d 'q=FUZZ' -H 'Content-Type: application/x-www-form-urlencoded'",
+      "explanation": {
+        "uz": {
+          "summary": "POST so'rov tanasidagi qiymatni almashtirib yuboradi. Forma maydonlarini tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rov tanasi (data)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/search -X POST -d 'q=FUZZ' -H 'Content-Type: application/x-www-form-urlencoded'"
+        },
+        "en": {
+          "summary": "Sends POST requests with FUZZ in the body, to test form fields.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-d",
+              "desc": "Request body."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/search -X POST -d 'q=FUZZ' -H 'Content-Type: application/x-www-form-urlencoded'"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000015",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "JSON tanasini fuzz qilish",
+        "en": "Fuzz a JSON body"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/api/v1/lookup -X POST -d '{\"name\":\"FUZZ\"}' -H 'Content-Type: application/json'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON API'ga yuboriladigan maydon qiymatini almashtiradi. REST API'larni sinashda kerak.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "JSON uchun Content-Type: application/json kerak."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/api/v1/lookup -X POST -d '{\"name\":\"FUZZ\"}' -H 'Content-Type: application/json'"
+        },
+        "en": {
+          "summary": "Substitutes a field value in a JSON payload sent to an API.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "JSON needs Content-Type: application/json."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/api/v1/lookup -X POST -d '{\"name\":\"FUZZ\"}' -H 'Content-Type: application/json'"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000016",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "HTTP metodlarni sinash",
+        "en": "Fuzz HTTP methods"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/admin -X FUZZ -mc all -fc 404",
+      "explanation": {
+        "uz": {
+          "summary": "Endpoint qaysi HTTP metodlarni (PUT, DELETE, PATCH...) qabul qilishini ko'radi. Wordlist'ga metod nomlarini yozing.",
+          "flags": [
+            {
+              "flag": "-X FUZZ",
+              "desc": "Metod nomi wordlist'dan olinadi."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Berilgan status kodlarni yashiradi."
+            }
+          ],
+          "example": "ffuf -w methods.txt -u https://example.com/admin -X FUZZ -mc all -fc 404"
+        },
+        "en": {
+          "summary": "Checks which HTTP methods an endpoint accepts. Use a wordlist of method names.",
+          "flags": [
+            {
+              "flag": "-X FUZZ",
+              "desc": "Method name taken from the wordlist."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Hide these status codes."
+            }
+          ],
+          "example": "ffuf -w methods.txt -u https://example.com/admin -X FUZZ -mc all -fc 404"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000017",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "Ikki wordlist (clusterbomb)",
+        "en": "Two wordlists (clusterbomb)"
+      },
+      "command": "ffuf -w {{WORDLIST}}:W1 -w {{WORDLIST}}:W2 -u '{{URL}}/W1/W2' -mode clusterbomb -mc 200",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki pozitsiyani birdaniga fuzz qiladi, barcha kombinatsiyalarni sinaydi. Masalan katalog va fayl nomi juftligi.",
+          "flags": [
+            {
+              "flag": "-mode",
+              "desc": "clusterbomb: barcha kombinatsiyalar; pitchfork: qatorma-qator juftlash."
+            },
+            {
+              "flag": "-w fayl:W2",
+              "desc": "Ikkinchi wordlist uchun alohida kalit so'z."
+            }
+          ],
+          "example": "ffuf -w dirs.txt:W1 -w files.txt:W2 -u 'https://example.com/W1/W2' -mode clusterbomb -mc 200",
+          "notes": "So'rovlar soni ikki ro'yxat uzunligining ko'paytmasiga teng; ehtiyot bo'ling."
+        },
+        "en": {
+          "summary": "Fuzzes two positions at once, trying every combination, e.g. directory plus file name.",
+          "flags": [
+            {
+              "flag": "-mode",
+              "desc": "clusterbomb: all combinations; pitchfork: line-by-line pairing."
+            },
+            {
+              "flag": "-w fayl:W2",
+              "desc": "Separate keyword for the second wordlist."
+            }
+          ],
+          "example": "ffuf -w dirs.txt:W1 -w files.txt:W2 -u 'https://example.com/W1/W2' -mode clusterbomb -mc 200"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000018",
+      "category": "parameter-fuzzing",
+      "title": {
+        "uz": "Request faylidan fuzz (Burp)",
+        "en": "Fuzz from a raw request file"
+      },
+      "command": "ffuf -request {{FILE}} -request-proto https -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Burp'dan saqlangan to'liq HTTP so'rovni o'qiydi; FUZZ so'rov ichiga qo'yiladi. Murakkab header va cookie'li so'rovlar uchun qulay.",
+          "flags": [
+            {
+              "flag": "-request",
+              "desc": "FUZZ belgisi bor xom so'rov fayli."
+            },
+            {
+              "flag": "-request-proto",
+              "desc": "Protokol (http yoki https); so'rovda yozilmaydi."
+            }
+          ],
+          "example": "ffuf -request req.txt -request-proto https -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Reads a full saved HTTP request (e.g. from Burp) containing FUZZ. Convenient for complex headers and cookies.",
+          "flags": [
+            {
+              "flag": "-request",
+              "desc": "Raw request file containing FUZZ."
+            },
+            {
+              "flag": "-request-proto",
+              "desc": "Protocol (http or https); not in the file."
+            }
+          ],
+          "example": "ffuf -request req.txt -request-proto https -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000019",
+      "category": "filtering-matching",
+      "title": {
+        "uz": "Status kod bo'yicha moslash",
+        "en": "Match by status code"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -mc 200,204,301,302,307,401,403",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan status kodli javoblarni chiqaradi. Default kodlarga 401/403 ham kiritish uchun.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Moslashadigan status kodlar (all - hammasi)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -mc 200,301,403"
+        },
+        "en": {
+          "summary": "Prints only responses with the listed status codes.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Status codes to match (all for everything)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -mc 200,301,403"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000020",
+      "category": "filtering-matching",
+      "title": {
+        "uz": "Javob o'lchami bo'yicha filtrlash",
+        "en": "Filter by response size"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -fs 4242",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil o'lchamli (masalan custom 404) javoblarni yashiradi. Soft-404 sahifalarda natijani tozalash uchun.",
+          "flags": [
+            {
+              "flag": "-fs",
+              "desc": "Yashiriladigan javob o'lchami (bayt); vergul bilan bir nechta."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -fs 4242"
+        },
+        "en": {
+          "summary": "Hides responses of a given size, e.g. a custom 404 page, to clean up noisy results.",
+          "flags": [
+            {
+              "flag": "-fs",
+              "desc": "Response size in bytes to hide; comma-separated list."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -fs 4242"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000021",
+      "category": "filtering-matching",
+      "title": {
+        "uz": "Satrlar va so'zlar soni bo'yicha filtr",
+        "en": "Filter by lines and words"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -fl 10 -fw 50",
+      "explanation": {
+        "uz": {
+          "summary": "Javobdagi satr yoki so'zlar soni bo'yicha filtrlaydi. Hajmi o'zgaruvchan (masalan vaqt yoki CSRF token bor) sahifalarda -fs ishlamaganda foydali.",
+          "flags": [
+            {
+              "flag": "-fl",
+              "desc": "Shu satr sonli javoblarni yashiradi."
+            },
+            {
+              "flag": "-fw",
+              "desc": "Shu so'z sonli javoblarni yashiradi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -fl 10 -fw 50"
+        },
+        "en": {
+          "summary": "Filters by line or word count. Useful when response size varies (timestamps, tokens) and -fs fails.",
+          "flags": [
+            {
+              "flag": "-fl",
+              "desc": "Hide responses with this line count."
+            },
+            {
+              "flag": "-fw",
+              "desc": "Hide responses with this word count."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -fl 10 -fw 50"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000022",
+      "category": "filtering-matching",
+      "title": {
+        "uz": "Regex bilan moslash va filtrlash",
+        "en": "Match and filter by regex"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -mr 'Index of' -fr 'Not Found'",
+      "explanation": {
+        "uz": {
+          "summary": "Javob matniga regex qo'llaydi. Masalan 'Index of' bilan ochiq katalog ro'yxatlarini topish.",
+          "flags": [
+            {
+              "flag": "-mr",
+              "desc": "Shu regex mos kelgan javoblarni ko'rsatadi."
+            },
+            {
+              "flag": "-fr",
+              "desc": "Shu regex mos kelgan javoblarni yashiradi."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -mr 'Index of'"
+        },
+        "en": {
+          "summary": "Applies a regex to the response body, e.g. 'Index of' to find open directory listings.",
+          "flags": [
+            {
+              "flag": "-mr",
+              "desc": "Show responses matching the regex."
+            },
+            {
+              "flag": "-fr",
+              "desc": "Hide responses matching the regex."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -mr 'Index of'"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000023",
+      "category": "filtering-matching",
+      "title": {
+        "uz": "Avtomatik kalibrovka",
+        "en": "Auto-calibration"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -ac",
+      "explanation": {
+        "uz": {
+          "summary": "Ffuf avval tasodifiy yo'llarni yuborib, 'yo'q' javob naqshini o'zi aniqlaydi va filtrlaydi. Qo'lda -fs tanlamaslik uchun eng qulay yo'l.",
+          "flags": [
+            {
+              "flag": "-ac",
+              "desc": "Avtomatik kalibrovka."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -ac"
+        },
+        "en": {
+          "summary": "ffuf first probes random paths to learn the 'not found' pattern and filters it out automatically.",
+          "flags": [
+            {
+              "flag": "-ac",
+              "desc": "Automatic calibration."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -ac"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000024",
+      "category": "timing-output",
+      "title": {
+        "uz": "Tezlikni cheklash",
+        "en": "Rate limiting"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -rate 20 -t {{THREADS}} -p 0.1",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar tezligini cheklaydi, WAF yoki rate-limit'ga tushmaslik uchun. Maqsad serverini ortiqcha yuklamaslik uchun ham foydali.",
+          "flags": [
+            {
+              "flag": "-rate",
+              "desc": "Soniyasiga maksimal so'rovlar."
+            },
+            {
+              "flag": "-p",
+              "desc": "So'rovlar orasidagi pauza (soniya, diapazon ham mumkin: 0.1-1.0)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -rate 20 -t 10 -p 0.1"
+        },
+        "en": {
+          "summary": "Caps request speed to avoid WAFs and rate limits and to avoid overloading the server.",
+          "flags": [
+            {
+              "flag": "-rate",
+              "desc": "Maximum requests per second."
+            },
+            {
+              "flag": "-p",
+              "desc": "Delay between requests in seconds (ranges like 0.1-1.0 allowed)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -rate 20 -t 10 -p 0.1"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000025",
+      "category": "timing-output",
+      "title": {
+        "uz": "Vaqt chegaralari",
+        "en": "Timeouts and max time"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -timeout 5 -maxtime 600 -maxtime-job 120",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rov va butun skan uchun vaqt chegarasi qo'yadi. Sekin serverlarda yoki rekursiyada skanning osilib qolishini oldini oladi.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "Bitta so'rov uchun kutish (soniya)."
+            },
+            {
+              "flag": "-maxtime",
+              "desc": "Butun skan uchun maksimal vaqt."
+            },
+            {
+              "flag": "-maxtime-job",
+              "desc": "Har bir job (rekursiya darajasi) uchun maksimal vaqt."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -timeout 5 -maxtime 600 -maxtime-job 120"
+        },
+        "en": {
+          "summary": "Sets per-request and overall time limits so scans do not hang on slow servers or deep recursion.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "Per-request timeout in seconds."
+            },
+            {
+              "flag": "-maxtime",
+              "desc": "Maximum total runtime."
+            },
+            {
+              "flag": "-maxtime-job",
+              "desc": "Maximum time per job (recursion level)."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -timeout 5 -maxtime 600 -maxtime-job 120"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000026",
+      "category": "timing-output",
+      "title": {
+        "uz": "Natijani JSON faylga saqlash",
+        "en": "Save results as JSON"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -o {{OUTPUT}}.json -of json",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni fayl va formatni tanlab saqlaydi, keyin jq yoki boshqa skriptlar bilan qayta ishlash mumkin.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natija fayli nomi."
+            },
+            {
+              "flag": "-of",
+              "desc": "Format: json, ejson, html, md, csv, ecsv, all."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -o out.json -of json"
+        },
+        "en": {
+          "summary": "Writes results to a file in the chosen format for later processing with jq or scripts.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            },
+            {
+              "flag": "-of",
+              "desc": "Format: json, ejson, html, md, csv, ecsv, all."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -o out.json -of json"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000027",
+      "category": "timing-output",
+      "title": {
+        "uz": "Toza chiqish (skript uchun)",
+        "en": "Clean output for scripting"
+      },
+      "command": "ffuf -w {{WORDLIST}} -u {{URL}}/FUZZ -s -mc 200 | tee {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va progress'siz faqat topilgan so'zlarni chiqaradi. Boshqa buyruqlarga pipe qilish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silent rejim: faqat natijalar."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -s -mc 200 | tee out.txt"
+        },
+        "en": {
+          "summary": "Prints only the matched words, without banner or progress. Handy for piping.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silent mode: results only."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/common.txt -u https://example.com/FUZZ -s -mc 200 | tee out.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01HZFFFF000000000000000028",
+      "category": "timing-output",
+      "title": {
+        "uz": "Versiya va yordam",
+        "en": "Version and help"
+      },
+      "command": "ffuf -V",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan ffuf versiyasini chiqaradi. Flag mavjudligini tekshirishdan oldin foydali.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Versiyani ko'rsatish."
+            },
+            {
+              "flag": "-h",
+              "desc": "To'liq yordam ro'yxati."
+            }
+          ],
+          "example": "ffuf -V"
+        },
+        "en": {
+          "summary": "Prints the installed ffuf version. Useful before relying on newer flags.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Show version."
+            },
+            {
+              "flag": "-h",
+              "desc": "Full help."
+            }
+          ],
+          "example": "ffuf -V"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    }
+  ]
+}
