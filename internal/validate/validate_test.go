@@ -352,6 +352,41 @@ func TestWorkflowRiskBelowStepRisk(t *testing.T) {
 	}
 }
 
+func TestValidateCommand_SingleCommandAPIPath(t *testing.T) {
+	cmd := baseTool().Commands[0]
+	cmd.Command = "testtool google.com" // real domain, should fail
+	findings := ValidateCommand("/command", cmd, map[string]bool{"cat1": true}, Options{})
+	if !hasCode(findings, ERealDomain) {
+		t.Errorf("findings = %v, want E_REAL_DOMAIN", findings)
+	}
+}
+
+func TestValidateCommand_ValidSingleCommandHasNoErrors(t *testing.T) {
+	cmd := baseTool().Commands[0]
+	findings := ValidateCommand("/command", cmd, map[string]bool{"cat1": true}, Options{})
+	for _, f := range findings {
+		if f.Severity == SeverityError {
+			t.Errorf("unexpected error on a valid command: %s", f)
+		}
+	}
+}
+
+func TestValidateToolMeta_UnknownSection(t *testing.T) {
+	tool := baseTool().Tool
+	tool.Section = "bogus"
+	findings := ValidateToolMeta(tool)
+	if !hasCode(findings, ESection) {
+		t.Errorf("findings = %v, want E_SECTION", findings)
+	}
+}
+
+func TestValidateCategory_Duplicate(t *testing.T) {
+	findings := ValidateCategory(model.Category{Slug: "cat1"}, map[string]bool{"cat1": true})
+	if !hasCode(findings, ECategory) {
+		t.Errorf("findings = %v, want E_CATEGORY", findings)
+	}
+}
+
 func TestEIDChanged(t *testing.T) {
 	base := baseTool()
 	head := baseTool()

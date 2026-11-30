@@ -6,11 +6,22 @@ package server
 import (
 	"encoding/json"
 	"net/http"
+
+	"github.com/Yescrypt/ToolBook/internal/api"
 )
 
 func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/v1/health", s.handleHealth)
 	s.mux.HandleFunc("GET /api/v1/session", s.handleSession)
+
+	if s.cfg.Store != nil {
+		deps := &api.Deps{Store: s.cfg.Store}
+		api.RegisterToolRoutes(s.mux, deps)
+		api.RegisterCommandRoutes(s.mux, deps)
+		api.RegisterSearchRoutes(s.mux, deps)
+		api.RegisterFavoriteRoutes(s.mux, deps)
+	}
+
 	s.mountStatic()
 }
 

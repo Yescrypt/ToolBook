@@ -218,3 +218,34 @@ func redact(secret string) string {
 	}
 	return secret[:4] + strings.Repeat("*", len(secret)-8) + secret[len(secret)-4:]
 }
+
+// ValidateCommand runs every per-command business rule (description,
+// placeholder, real IP/domain/secret/forbidden/HTML, length — everything
+// rules_tool.go checks per command except the file-level duplicate scan,
+// which needs sibling commands) against a single command. The live API's
+// POST/PATCH command handlers call this before writing to the store, so a
+// submission through the app is held to the same bar as a data/ PR.
+// pointer is a JSON-pointer-ish label for the Finding (e.g. the command's
+// id, or "/command" for a not-yet-saved one).
+func ValidateCommand(pointer string, cmd model.Command, catSlugs map[string]bool, opts Options) []Finding {
+	return validateCommand("api", pointer, cmd, catSlugs, opts)
+}
+
+// ValidateToolMeta runs the tool-level section rules against a single
+// tool (SPEC §6.1) for the live API's POST/PATCH tool handlers. It does
+// not check slug-vs-filename (there is no file) or categories (checked
+// separately via ValidateCategory).
+func ValidateToolMeta(tool model.Tool) []Finding {
+	return validateSections("api", tool)
+}
+
+// ValidateCategory checks one category for duplication against the
+// tool's existing category slugs (SPEC §15.3 E_CATEGORY), for the live
+// API's POST /tools/{slug}/categories handler. existingSlugs must not
+// already contain cat.Slug when adding a new category.
+func ValidateCategory(cat model.Category, existingSlugs map[string]bool) []Finding {
+	if existingSlugs[cat.Slug] {
+		return []Finding{newFinding("api", "/category", ECategory, "kategoriya %q allaqachon mavjud", cat.Slug)}
+	}
+	return nil
+}
