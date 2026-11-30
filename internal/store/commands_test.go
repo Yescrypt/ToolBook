@@ -76,7 +76,8 @@ func TestCommandsCRUDAndFilters(t *testing.T) {
 		{"category", CommandFilter{Category: "none"}, 0},
 		{"tags any", CommandFilter{Tags: []model.Tag{model.TagStealth, model.TagBeginner}}, 1},
 		{"risk", CommandFilter{Risk: &risk}, 1},
-		{"target", CommandFilter{Target: model.TargetURL}, 1},
+		{"target orders only", CommandFilter{Target: model.TargetURL}, 2},
+		{"target match_only", CommandFilter{Target: model.TargetURL, MatchOnly: true}, 1},
 		{"fts", CommandFilter{Query: "nmap -p-"}, 1},
 		{"blank q ignored", CommandFilter{Query: "  "}, 2},
 		{"adversarial q", CommandFilter{Query: `") OR title:x NEAR(`}, 0},
@@ -88,6 +89,14 @@ func TestCommandsCRUDAndFilters(t *testing.T) {
 				t.Fatalf("got %d/%d err=%v, want %d", len(items), total, err, tt.want)
 			}
 		})
+	}
+
+	// target match sorts first (01B is url; 01A would win on id alone).
+	if items, _, err := s.ListCommands(ctx, "nmap", CommandFilter{Target: model.TargetURL}, 100, 0); err != nil || items[0].ID != "01B" {
+		t.Fatalf("target order: %v %v", items, err)
+	}
+	if hits, _, err := s.Search(ctx, CommandFilter{Query: "nmap", Target: model.TargetURL}, 100, 0); err != nil || len(hits) == 0 {
+		t.Fatalf("search with target: %v", err)
 	}
 
 	hits, total, err := s.Search(ctx, CommandFilter{Query: "nmap"}, 100, 0)

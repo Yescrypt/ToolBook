@@ -27,13 +27,14 @@ const maxSearchResults = 100 * 100
 // CommandFilter holds the optional list/search filters. Empty fields are
 // ignored. Tags is matched with ANY semantics.
 type CommandFilter struct {
-	Category string
-	Query    string // raw user text; blank means no FTS
-	Tags     []model.Tag
-	Risk     *model.Risk
-	Target   model.TargetKind // filters only when non-empty
-	Section  string           // search only
-	Tool     string           // search only
+	Category  string
+	Query     string // raw user text; blank means no FTS
+	Tags      []model.Tag
+	Risk      *model.Risk
+	Target    model.TargetKind // orders matches first; filters only with MatchOnly
+	MatchOnly bool             // with Target: hide commands that need a different target
+	Section   string           // search only
+	Tool      string           // search only
 }
 
 // SearchHit is a command plus its owning tool, for global search.
@@ -109,11 +110,20 @@ func (f CommandFilter) where() (string, []any) {
 		sb.WriteString(" AND commands.risk=?")
 		args = append(args, riskInt(*f.Risk))
 	}
-	if b := targetBits[f.Target]; b != 0 {
-		sb.WriteString(" AND commands.target_mask & ? != 0")
+	if b := targetBits[f.Target]; f.MatchOnly && b != 0 {
+		sb.WriteString(" AND (commands.target_mask & ? != 0 OR commands.target_mask = 0)")
 		args = append(args, b)
 	}
 	return sb.String(), args
+}
+
+// targetOrderTerm is the ORDER BY term that sorts target-matching rows first
+// (false/0 sorts first); empty when no valid target is set.
+func (f CommandFilter) targetOrderTerm() (string, []any) {
+	if b := targetBits[f.Target]; b != 0 {
+		return "(commands.target_mask & ?) = 0", []any{b}
+	}
+	return "", nil
 }
 
 func tagMaskOf(tags []model.Tag) int {
@@ -173,12 +183,17 @@ func (s *Store) ListCommands(ctx context.Context, toolSlug string, f CommandFilt
 		return nil, 0, err
 	}
 	tail, args := f.where()
-	from := `FROM commands`
-	order := `commands.id`
+	const catJoin = ` JOIN categories ON categories.tool_slug=commands.tool_slug AND categories.slug=commands.category`
+	from := `FROM commands` + catJoin
+	term, orderArgs := f.targetOrderTerm()
+	if term != "" {
+		term += ", "
+	}
+	order := term + `categories.ord, commands.id`
 	var base []any
 	if match != "" {
-		from = `FROM commands_fts JOIN commands ON commands.pk=commands_fts.rowid`
-		order = `bm25(commands_fts), commands.id`
+		from = `FROM commands_fts JOIN commands ON commands.pk=commands_fts.rowid` + catJoin
+		order = `bm25(commands_fts), ` + term + `commands.id`
 	}
 	cond := ` WHERE commands.tool_slug=? AND commands.deleted=0`
 	base = append(base, toolSlug)
@@ -194,7 +209,7 @@ func (s *Store) ListCommands(ctx context.Context, toolSlug string, f CommandFilt
 		return nil, 0, fmt.Errorf("store: count commands: %w", err)
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT `+cmdCols+` `+from+cond+` ORDER BY `+order+` LIMIT ? OFFSET ?`,
-		append(base, limit, offset)...)
+		append(append(append([]any{}, base...), orderArgs...), limit, offset)...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("store: list commands: %w", err)
 	}
@@ -237,14 +252,18 @@ func (s *Store) Search(ctx context.Context, f CommandFilter, limit, offset int) 
 	// global search past 10,000 results, so counting further is wasted
 	// work on a broad/low-selectivity query — cap it at one past the
 	// truncation threshold, just enough to set Truncated correctly.
+	term, orderArgs := f.targetOrderTerm()
+	if term != "" {
+		term += ", "
+	}
 	const searchCountCap = maxSearchResults + 1
 	var total int
 	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM (SELECT 1`+cond+` LIMIT ?)`,
 		append(append([]any{}, base...), searchCountCap)...).Scan(&total); err != nil {
 		return nil, 0, fmt.Errorf("store: count search: %w", err)
 	}
-	rows, err := s.db.QueryContext(ctx, `SELECT `+cmdCols+`, tools.name`+cond+` ORDER BY bm25(commands_fts), commands.id LIMIT ? OFFSET ?`,
-		append(base, limit, offset)...)
+	rows, err := s.db.QueryContext(ctx, `SELECT `+cmdCols+`, tools.name`+cond+` ORDER BY bm25(commands_fts), `+term+`commands.id LIMIT ? OFFSET ?`,
+		append(append(append([]any{}, base...), orderArgs...), limit, offset)...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("store: search: %w", err)
 	}

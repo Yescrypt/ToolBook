@@ -170,6 +170,8 @@ func commandFilter(r *http.Request) store.CommandFilter {
 	if tk := model.TargetKind(q.Get("target")); model.ValidTargetKind(tk) {
 		f.Target = tk
 	}
+	mo := q.Get("match_only")
+	f.MatchOnly = mo == "true" || mo == "1"
 	return f
 }
 
@@ -179,10 +181,6 @@ func (d *Deps) handleListCommands(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	f := commandFilter(r)
-	// P2 scope cut: target only filters with match_only; otherwise it is reserved for client-side highlighting (P4).
-	if mo := r.URL.Query().Get("match_only"); mo != "true" && mo != "1" {
-		f.Target = ""
-	}
 	page := ParsePage(r)
 	items, total, err := d.Store.ListCommands(r.Context(), slug, f, PerPage, Offset(page))
 	if err != nil {

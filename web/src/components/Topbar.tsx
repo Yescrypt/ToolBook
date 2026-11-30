@@ -13,6 +13,7 @@ import { Input } from '@/components/ui/Input';
 import { IconButton } from '@/components/ui/IconButton';
 import { ThemeToggle } from './ThemeToggle';
 import { LangToggle } from './LangToggle';
+import { TargetBar } from './TargetBar';
 
 export const SEARCH_INPUT_ID = 'topbar-search';
 
@@ -51,6 +52,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
           className="pl-9"
         />
       </div>
+      <TargetBar />
       <ThemeToggle />
       <LangToggle />
       <Link

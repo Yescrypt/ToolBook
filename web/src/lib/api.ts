@@ -48,7 +48,12 @@ async function doFetch(path: string, method: string, init: RequestInit, csrf?: s
   const headers = new Headers(init.headers);
   if (csrf !== undefined) {
     headers.set(CSRF_HEADER, csrf);
-    if (init.body !== undefined && !headers.has('Content-Type')) {
+    // The server's CSRF check requires a Content-Type on every mutating
+    // request, even a bodyless DELETE/PUT (SPEC §12.2) — so this is set
+    // unconditionally, not just when init.body is present. FormData bodies
+    // must keep the browser-generated multipart boundary instead, so they
+    // never get this header forced on them.
+    if (!(init.body instanceof FormData) && !headers.has('Content-Type')) {
       headers.set('Content-Type', 'application/json');
     }
   }
@@ -88,8 +93,16 @@ export function apiPatch<T>(path: string, body: unknown): Promise<T> {
   return request<T>(path, { method: 'PATCH', body: JSON.stringify(body) });
 }
 
+export function apiPut<T>(path: string, body?: unknown): Promise<T> {
+  return request<T>(path, { method: 'PUT', body: body !== undefined ? JSON.stringify(body) : undefined });
+}
+
 export function apiDelete<T>(path: string): Promise<T> {
   return request<T>(path, { method: 'DELETE' });
+}
+
+export function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  return request<T>(path, { method: 'POST', body: form });
 }
 
 /** Builds a query string from a plain object, skipping empty/undefined values. */

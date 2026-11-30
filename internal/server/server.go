@@ -35,6 +35,8 @@ type Config struct {
 	// Store backs the /api/v1 data endpoints (nil only in tests that don't
 	// exercise them).
 	Store *store.Store
+	// DataDir is the resolved data directory, used for uploaded file targets.
+	DataDir string
 }
 
 // Server is the wired ToolBook HTTP server.

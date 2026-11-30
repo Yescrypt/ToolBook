@@ -10,14 +10,15 @@ import { Info, Star } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText, needsTranslation, riskKey, tagKey } from '@/lib/labels';
 import { useAddFavorite, useLogHistory, useRemoveFavorite } from '@/hooks/useFavorites';
+import { useActiveTarget } from '@/hooks/useTargets';
+import { usePlaceholderDefaults } from '@/hooks/useSettings';
 import { useToast } from '@/components/ui/Toast';
 import { IconButton } from '@/components/ui/IconButton';
 import { RiskBadge } from '@/components/ui/RiskBadge';
 import { TagChip } from '@/components/ui/TagChip';
 import { CommandInfo } from './CommandInfo';
+import { fillCommand, splitCommand, valuesFor } from '@/lib/placeholders';
 import type { Command } from '@/lib/types';
-
-const PLACEHOLDER_RE = /\{\{([A-Z_]+)\}\}/;
 
 function isTypingTarget(el: EventTarget | null): boolean {
   const tag = (el as HTMLElement | null)?.tagName;
@@ -50,6 +51,10 @@ export function CommandRow({
   const addFavorite = useAddFavorite();
   const removeFavorite = useRemoveFavorite();
   const logHistory = useLogHistory();
+  const activeTarget = useActiveTarget();
+  const placeholderDefaults = usePlaceholderDefaults();
+  const placeholderValues = valuesFor(activeTarget, placeholderDefaults);
+  const segments = splitCommand(command.command, placeholderValues);
 
   useEffect(() => {
     return () => {
@@ -58,10 +63,12 @@ export function CommandRow({
   }, []);
 
   async function handleCopy() {
-    const text = command.command;
+    // SPEC §7.3: filling only ever happens client-side — the API always
+    // returns the raw template.
+    const { filled, unfilled } = fillCommand(command.command, placeholderValues);
     let succeeded = true;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(filled);
       setCopyState('copied');
     } catch {
       succeeded = false;
@@ -79,9 +86,8 @@ export function CommandRow({
     // Only log a copy that actually reached the clipboard — the fallback
     // path still needs the user to press Ctrl+C themselves.
     if (succeeded) logHistory.mutate(command.id);
-    const placeholder = text.match(PLACEHOLDER_RE);
-    if (placeholder) {
-      show(`{{${placeholder[1]}}} ${t('command.placeholder_unfilled')}`);
+    if (unfilled.length > 0) {
+      show(`{{${unfilled[0]}}} ${t('command.placeholder_unfilled')}`);
     } else if (succeeded) {
       show(t('code.copied'));
     }
@@ -160,7 +166,23 @@ export function CommandRow({
           ref={preRef}
           className="flex-1 overflow-x-auto whitespace-pre rounded-md bg-surface-2 px-3 py-2 font-mono text-sm text-text"
         >
-          {command.command}
+          {segments.map((seg, i) =>
+            seg.kind === 'text' ? (
+              <span key={i}>{seg.text}</span>
+            ) : (
+              <span
+                key={i}
+                title={`{{${seg.name}}}`}
+                className={
+                  seg.filled
+                    ? 'text-secondary'
+                    : 'text-primary underline decoration-dashed underline-offset-4'
+                }
+              >
+                {seg.text}
+              </span>
+            ),
+          )}
         </pre>
       </div>
 

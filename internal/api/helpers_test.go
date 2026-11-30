@@ -12,6 +12,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -38,6 +39,7 @@ type env struct {
 	st   *store.Store
 	db   *sql.DB // second read handle on the same file, for row-state checks
 	csrf string
+	dir  string
 }
 
 func seedCmd(id, cat, title, command string, risk model.Risk, tg model.TargetKind, tag model.Tag) model.Command {
@@ -90,13 +92,17 @@ func newEnv(t *testing.T) *env {
 	}
 	t.Cleanup(func() { _ = db.Close() })
 
+	dataDir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dataDir, "targets"), 0o700); err != nil {
+		t.Fatal(err)
+	}
 	srv := server.New(server.Config{
-		Addr: testHost, AllowedHosts: map[string]struct{}{testHost: {}}, Version: "test", Store: st,
+		Addr: testHost, AllowedHosts: map[string]struct{}{testHost: {}}, Version: "test", Store: st, DataDir: dataDir,
 	}, nil, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	ts := httptest.NewServer(srv.Handler())
 	t.Cleanup(ts.Close)
 
-	e := &env{t: t, ts: ts, st: st, db: db}
+	e := &env{t: t, ts: ts, st: st, db: db, dir: dataDir}
 	var sess struct {
 		CSRF string `json:"csrf"`
 	}
