@@ -21,7 +21,7 @@ func TestSearch(t *testing.T) {
 		{"tool", "?q=probe&tool=nmap", []string{idScan, idSweep}},
 		{"tags", "?q=probe&tags=beginner", []string{idSweep}},
 		{"risk", "?q=probe&risk=noisy", []string{idScan}},
-		{"target is a filter here", "?q=probe&target=url", []string{idCurl}},
+		{"target filters only with match_only", "?q=probe&target=url&match_only=1", []string{idCurl}},
 		{"command text token", "?q=curl", []string{idCurl}},
 		{"prefix", "?q=vulnera", []string{idVuln}},
 		{"no match", "?q=zzzzzz", []string{}},

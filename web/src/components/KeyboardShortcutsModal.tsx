@@ -13,6 +13,7 @@ const SHORTCUTS: { keys: string[]; labelKey: string }[] = [
   { keys: ['i'], labelKey: 'shortcuts.info' },
   { keys: ['f'], labelKey: 'shortcuts.favorite' },
   { keys: ['[', ']'], labelKey: 'shortcuts.prev_next_page' },
+  { keys: ['t'], labelKey: 'shortcuts.target_bar' },
   { keys: ['?'], labelKey: 'shortcuts.show_this' },
 ];
 

@@ -129,6 +129,28 @@ export interface FieldError {
   message: string;
 }
 
+export interface Target {
+  id: number;
+  kind: TargetKind;
+  value: string;
+  label?: string;
+  active: boolean;
+  created: string;
+}
+
+export interface PlaceholderDefaults {
+  port?: string;
+  ports?: string;
+  wordlist?: string;
+  output?: string;
+  lhost?: string;
+  lport?: string;
+  user?: string;
+  userlist?: string;
+  passlist?: string;
+  threads?: string;
+}
+
 export interface Problem {
   type: string;
   title: string;

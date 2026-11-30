@@ -117,6 +117,7 @@ func runServe(args []string) int {
 		DevOrigins:   devOrigins,
 		Version:      version.Version,
 		Store:        st,
+		DataDir:      dir,
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
 

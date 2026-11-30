@@ -10,6 +10,7 @@ import { Search as SearchIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useSearch, searchQueryOptions } from '@/hooks/useCommands';
 import { useFavoriteIds } from '@/hooks/useFavorites';
+import { useActiveTarget } from '@/hooks/useTargets';
 import { usePageShortcuts } from '@/components/CommandList';
 import { CommandRow } from '@/components/CommandRow';
 import { Input } from '@/components/ui/Input';
@@ -28,7 +29,9 @@ export function SearchPageClient() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const queryClient = useQueryClient();
 
-  const { data, isLoading, isError, refetch } = useSearch(q, {}, page);
+  const activeTarget = useActiveTarget();
+  const searchFilters = { target: activeTarget?.kind };
+  const { data, isLoading, isError, refetch } = useSearch(q, searchFilters, page);
   const favoriteIds = useFavoriteIds();
 
   // Keep the input in sync when `q` changes from outside this component
@@ -72,9 +75,9 @@ export function SearchPageClient() {
 
   useEffect(() => {
     if (!data || page >= data.pages) return;
-    void queryClient.prefetchQuery(searchQueryOptions(q, {}, page + 1));
+    void queryClient.prefetchQuery(searchQueryOptions(q, searchFilters, page + 1));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, page, data?.pages]);
+  }, [q, page, data?.pages, activeTarget?.kind]);
 
   return (
     <div className="space-y-4">

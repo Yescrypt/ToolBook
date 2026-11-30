@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useI18n } from '@/lib/i18n';
 import { useTool } from '@/hooks/useTools';
+import { useActiveTarget } from '@/hooks/useTargets';
 import { ToolHeader } from '@/components/ToolHeader';
 import { CategoryTabs } from '@/components/CategoryTabs';
 import { FilterBar } from '@/components/FilterBar';
@@ -26,7 +27,9 @@ export function ToolPageClient() {
   const [q, setQ] = useState('');
   const [tags, setTags] = useState<Tag[]>([]);
   const [risk, setRisk] = useState<Risk | undefined>(undefined);
+  const [matchOnly, setMatchOnly] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeTarget = useActiveTarget();
 
   useEffect(() => {
     return () => {
@@ -99,10 +102,12 @@ export function ToolPageClient() {
         onTagsChange={handleFilterChange(setTags)}
         risk={risk}
         onRiskChange={handleFilterChange(setRisk)}
+        matchOnly={matchOnly}
+        onMatchOnlyChange={handleFilterChange(setMatchOnly)}
       />
       <CommandList
         toolSlug={slug}
-        filters={{ category: cat, q, tags, risk }}
+        filters={{ category: cat, q, tags, risk, target: activeTarget?.kind, matchOnly }}
         page={page}
         onPageChange={handlePageChange}
       />

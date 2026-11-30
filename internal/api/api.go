@@ -13,4 +13,6 @@ import "github.com/Yescrypt/ToolBook/internal/store"
 // the call sites.
 type Deps struct {
 	Store *store.Store
+	// DataDir is the resolved data directory (file-target uploads live under targets/).
+	DataDir string
 }

@@ -8,6 +8,8 @@ import clsx from 'clsx';
 import { useI18n } from '@/lib/i18n';
 import { riskKey, tagKey } from '@/lib/labels';
 import { Input } from '@/components/ui/Input';
+import { Switch } from '@/components/ui/Switch';
+import { useActiveTarget } from '@/hooks/useTargets';
 import type { Risk, Tag } from '@/lib/types';
 
 const ALL_TAGS: Tag[] = ['real', 'beginner', 'noisy', 'stealth'];
@@ -23,6 +25,8 @@ export function FilterBar({
   onTagsChange,
   risk,
   onRiskChange,
+  matchOnly,
+  onMatchOnlyChange,
 }: {
   q: string;
   onQChange: (q: string) => void;
@@ -30,8 +34,11 @@ export function FilterBar({
   onTagsChange: (tags: Tag[]) => void;
   risk: Risk | undefined;
   onRiskChange: (risk: Risk | undefined) => void;
+  matchOnly: boolean;
+  onMatchOnlyChange: (matchOnly: boolean) => void;
 }) {
   const { t } = useI18n();
+  const activeTarget = useActiveTarget();
 
   function toggleTag(tag: Tag) {
     onTagsChange(tags.includes(tag) ? tags.filter((x) => x !== tag) : [...tags, tag]);
@@ -85,6 +92,13 @@ export function FilterBar({
           </button>
         ))}
       </div>
+      <Switch
+        checked={matchOnly}
+        onChange={onMatchOnlyChange}
+        label={t('filter.match_only')}
+        className={activeTarget ? undefined : 'opacity-50'}
+      />
+      <span className="text-xs text-text-muted">{t('filter.match_only')}</span>
     </div>
   );
 }
