@@ -1,0 +1,16 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+package api
+
+import "github.com/Yescrypt/ToolBook/internal/store"
+
+// Deps is the shared dependency set every handler group needs. Handlers
+// are methods on *Deps so they can all share one struct without a big
+// constructor; each handler group (tools, commands/search,
+// favorites/history) registers its own routes via its own
+// Register*Routes(mux, deps) function — see internal/server/routes.go for
+// the call sites.
+type Deps struct {
+	Store *store.Store
+}

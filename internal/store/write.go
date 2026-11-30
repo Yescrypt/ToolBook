@@ -109,7 +109,8 @@ WHERE tools.source='core'`,
 	for _, c := range f.Categories {
 		if _, err := tx.ExecContext(ctx, `
 INSERT INTO categories (tool_slug,slug,name_uz,name_en,ord) VALUES (?,?,?,?,?)
-ON CONFLICT(tool_slug,slug) DO UPDATE SET name_uz=excluded.name_uz, name_en=excluded.name_en, ord=excluded.ord`,
+ON CONFLICT(tool_slug,slug) DO UPDATE SET name_uz=excluded.name_uz, name_en=excluded.name_en, ord=excluded.ord
+WHERE (SELECT source FROM tools WHERE slug=excluded.tool_slug)='core'`,
 			t.Slug, c.Slug, nullable(c.Name.UZ), nullable(c.Name.EN), c.Order); err != nil {
 			return fmt.Errorf("store: upsert category %s/%s: %w", t.Slug, c.Slug, err)
 		}

@@ -9,18 +9,20 @@ import (
 	"crypto/rand"
 	"flag"
 	"fmt"
-	"io"
 	"log/slog"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"sort"
 	"syscall"
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/app"
+	"github.com/Yescrypt/ToolBook/internal/importer"
 	"github.com/Yescrypt/ToolBook/internal/server"
+	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/validate"
 	"github.com/Yescrypt/ToolBook/internal/version"
 	"github.com/oklog/ulid/v2"
@@ -56,10 +58,10 @@ func runServe(args []string) int {
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
 	port := fs.Int("port", 7777, "listen port (127.0.0.1 only)")
 	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
-	// shortcut: --open and --data-dir-repo are accepted but not wired up yet
-	// (no browser store/importer exists before P1/P2); upgrade once those land.
+	dataDirRepo := fs.String("data-dir-repo", "", "load data/*.json from this repo path on start (dev)")
+	// shortcut: --open is accepted but not wired up yet (no reason to open a
+	// browser automatically until the web UI exists, P3+); upgrade then.
 	_ = fs.Bool("open", false, "open the browser on start")
-	_ = fs.String("data-dir-repo", "", "load data/*.json from this repo path instead of embedded seed data (dev)")
 	if err := fs.Parse(args); err != nil {
 		return 1
 	}
@@ -79,6 +81,20 @@ func runServe(args []string) int {
 		return 1
 	}
 
+	st, err := store.Open(filepath.Join(dir, "toolbook.db"))
+	if err != nil {
+		log.Error("open store", "error", err)
+		return 1
+	}
+	defer func() { _ = st.Close() }()
+
+	if *dataDirRepo != "" {
+		if err := importer.Dir(context.Background(), st, filepath.Join(*dataDirRepo, "data")); err != nil {
+			log.Error("import data-dir-repo", "error", err)
+			return 1
+		}
+	}
+
 	host := app.ListenHost()
 	addr := net.JoinHostPort(host, fmt.Sprintf("%d", *port))
 
@@ -94,6 +110,7 @@ func runServe(args []string) int {
 		Addr:         addr,
 		AllowedHosts: app.AllowedHosts(*port),
 		Version:      version.Version,
+		Store:        st,
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
 
@@ -124,33 +141,14 @@ func runServe(args []string) int {
 	return 0
 }
 
-// loadList opens a ci/ list file; a missing file is skipped (nil, nil).
-func loadList[T any](path string, load func(io.Reader) (T, error)) (T, error) {
-	var zero T
-	f, err := os.Open(path)
-	if os.IsNotExist(err) {
-		return zero, nil
-	}
-	if err != nil {
-		return zero, err
-	}
-	defer func() { _ = f.Close() }()
-	return load(f)
-}
-
 func runValidate(args []string) int {
 	if len(args) == 0 {
 		fmt.Fprintln(os.Stderr, "Usage: toolbook validate PATH...")
 		return 1
 	}
-	var opts validate.Options
-	var err error
-	if opts.AllowedDomains, err = loadList("ci/allowed-domains.txt", validate.LoadAllowedDomains); err != nil {
-		fmt.Fprintln(os.Stderr, "validate: allowed-domains:", err)
-		return 1
-	}
-	if opts.Forbidden, err = loadList("ci/forbidden-patterns.txt", validate.LoadForbiddenPatterns); err != nil {
-		fmt.Fprintln(os.Stderr, "validate: forbidden-patterns:", err)
+	opts, err := validate.DefaultOptions()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "validate: load ci/ lists:", err)
 		return 1
 	}
 	var lines []string

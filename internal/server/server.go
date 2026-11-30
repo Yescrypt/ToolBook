@@ -12,6 +12,8 @@ import (
 	"log/slog"
 	"net/http"
 	"time"
+
+	"github.com/Yescrypt/ToolBook/internal/store"
 )
 
 // Config holds the server's runtime settings.
@@ -26,6 +28,9 @@ type Config struct {
 	AllowedHosts map[string]struct{}
 	// Version is the banner string returned by /api/v1/health.
 	Version string
+	// Store backs the /api/v1 data endpoints (nil only in tests that don't
+	// exercise them).
+	Store *store.Store
 }
 
 // Server is the wired ToolBook HTTP server.
