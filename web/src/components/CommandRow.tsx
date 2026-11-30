@@ -1,0 +1,200 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import Link from 'next/link';
+import { Info, Star } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
+import { langText, needsTranslation, riskKey, tagKey } from '@/lib/labels';
+import { useAddFavorite, useLogHistory, useRemoveFavorite } from '@/hooks/useFavorites';
+import { useToast } from '@/components/ui/Toast';
+import { IconButton } from '@/components/ui/IconButton';
+import { RiskBadge } from '@/components/ui/RiskBadge';
+import { TagChip } from '@/components/ui/TagChip';
+import { CommandInfo } from './CommandInfo';
+import type { Command } from '@/lib/types';
+
+const PLACEHOLDER_RE = /\{\{([A-Z_]+)\}\}/;
+
+function isTypingTarget(el: EventTarget | null): boolean {
+  const tag = (el as HTMLElement | null)?.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+}
+
+function focusSibling(current: HTMLElement, direction: 1 | -1) {
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-command-row]'));
+  const index = rows.indexOf(current);
+  const next = rows[index + direction];
+  next?.focus();
+}
+
+export function CommandRow({
+  command,
+  isFavorite,
+  toolContext,
+}: {
+  command: Command;
+  isFavorite: boolean;
+  /** Shown as a link badge when this row is rendered outside its own tool page (search, favorites, history). */
+  toolContext?: { slug: string; name: string };
+}) {
+  const { t, lang } = useI18n();
+  const { show } = useToast();
+  const [infoOpen, setInfoOpen] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle');
+  const preRef = useRef<HTMLPreElement>(null);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const addFavorite = useAddFavorite();
+  const removeFavorite = useRemoveFavorite();
+  const logHistory = useLogHistory();
+
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    };
+  }, []);
+
+  async function handleCopy() {
+    const text = command.command;
+    let succeeded = true;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyState('copied');
+    } catch {
+      succeeded = false;
+      const range = document.createRange();
+      if (preRef.current) {
+        range.selectNodeContents(preRef.current);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+      setCopyState('fallback');
+    }
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setCopyState('idle'), 1500);
+    // Only log a copy that actually reached the clipboard — the fallback
+    // path still needs the user to press Ctrl+C themselves.
+    if (succeeded) logHistory.mutate(command.id);
+    const placeholder = text.match(PLACEHOLDER_RE);
+    if (placeholder) {
+      show(`{{${placeholder[1]}}} ${t('command.placeholder_unfilled')}`);
+    } else if (succeeded) {
+      show(t('code.copied'));
+    }
+  }
+
+  function handleToggleFavorite() {
+    if (isFavorite) removeFavorite.mutate(command.id);
+    else addFavorite.mutate(command.id);
+  }
+
+  function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (isTypingTarget(e.target)) return;
+    // A modifier means the browser/OS owns this key (Ctrl/Cmd+C copy,
+    // Cmd+F find, …) — never hijack it as a single-letter row shortcut.
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.key) {
+      case 'j':
+        e.preventDefault();
+        focusSibling(e.currentTarget, 1);
+        break;
+      case 'k':
+        e.preventDefault();
+        focusSibling(e.currentTarget, -1);
+        break;
+      case 'c':
+        e.preventDefault();
+        void handleCopy();
+        break;
+      case 'i':
+        e.preventDefault();
+        setInfoOpen((v) => !v);
+        break;
+      case 'f':
+        e.preventDefault();
+        handleToggleFavorite();
+        break;
+      case 'Escape':
+        setInfoOpen(false);
+        break;
+      default:
+        break;
+    }
+  }
+
+  const title = langText(command.title, lang) || command.command;
+  const translationNeeded = needsTranslation(command.title, lang);
+
+  return (
+    <div
+      data-command-row
+      data-command-id={command.id}
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      className="rounded-lg border border-border bg-surface shadow-[var(--shadow-card)]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <RiskBadge risk={command.risk} label={t(riskKey(command.risk))} />
+          {toolContext && (
+            <Link href={`/tool?slug=${toolContext.slug}`} className="text-sm text-secondary hover:underline">
+              {toolContext.name}
+            </Link>
+          )}
+          <span className="font-medium text-text">{title}</span>
+          {translationNeeded && (
+            <TagChip className="text-text-muted">{t('translation.needed')}</TagChip>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {command.tags?.map((tag) => <TagChip key={tag}>{t(tagKey(tag))}</TagChip>)}
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2 px-4 py-2">
+        <pre
+          ref={preRef}
+          className="flex-1 overflow-x-auto whitespace-pre rounded-md bg-surface-2 px-3 py-2 font-mono text-sm text-text"
+        >
+          {command.command}
+        </pre>
+      </div>
+
+      <div className="flex items-center justify-end gap-1 px-3 pb-2">
+        <IconButton
+          aria-label={t(isFavorite ? 'command.unfavorite' : 'command.favorite')}
+          aria-pressed={isFavorite}
+          onClick={handleToggleFavorite}
+          size="sm"
+        >
+          <Star size={16} fill={isFavorite ? 'currentColor' : 'none'} className={isFavorite ? 'text-primary' : ''} />
+        </IconButton>
+        <IconButton
+          aria-label={t('command.info')}
+          aria-expanded={infoOpen}
+          onClick={() => setInfoOpen((v) => !v)}
+          size="sm"
+        >
+          <Info size={16} />
+        </IconButton>
+        <button
+          type="button"
+          onClick={() => void handleCopy()}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"
+        >
+          {copyState === 'idle' && t('code.copy')}
+          {copyState === 'copied' && `✓ ${t('code.copied')}`}
+          {copyState === 'fallback' && t('code.copy_fallback')}
+        </button>
+      </div>
+
+      {/* shortcut: no open/close animation yet (SPEC §10.5 wants <=150ms) —
+          revisit once a project-wide motion utility exists. */}
+      {infoOpen && <CommandInfo command={command} />}
+    </div>
+  );
+}

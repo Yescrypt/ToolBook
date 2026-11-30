@@ -45,6 +45,21 @@ func AllowedHosts(port int) map[string]struct{} {
 	}
 }
 
+// DevOrigins is the Origin allow-list for CSRF checking when running
+// against `next dev`'s proxy (`make dev`, `toolbook serve --data-dir-repo`):
+// the browser's real origin is the Next dev server (SPEC §16.1's fixed
+// convention, port 3000), not the Go server's own, so the CSRF Origin
+// check needs this in addition to AllowedHosts. It must never widen
+// hostCheck's Host-header allow-list (DNS-rebinding protection) — only the
+// separate Origin check that csrfCheck performs.
+func DevOrigins() map[string]struct{} {
+	return map[string]struct{}{
+		"127.0.0.1:3000": {},
+		"localhost:3000": {},
+		"[::1]:3000":     {},
+	}
+}
+
 // ListenHost returns the host part of the listen address: "127.0.0.1"
 // unless TOOLBOOK_IN_DOCKER=1 is set, in which case "0.0.0.0" (SPEC §16.3).
 // The --listen flag does not exist by design — this is the only escape

@@ -3,7 +3,10 @@
 
 'use client';
 
+import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Menu, Search } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { Input } from '@/components/ui/Input';
@@ -11,8 +14,20 @@ import { IconButton } from '@/components/ui/IconButton';
 import { ThemeToggle } from './ThemeToggle';
 import { LangToggle } from './LangToggle';
 
+export const SEARCH_INPUT_ID = 'topbar-search';
+
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const { t } = useI18n();
+  const router = useRouter();
+  const [value, setValue] = useState('');
+
+  function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter' && value.trim() !== '') {
+      router.push(`/search?q=${encodeURIComponent(value.trim())}`);
+    } else if (e.key === 'Escape') {
+      e.currentTarget.blur();
+    }
+  }
 
   return (
     <header className="flex items-center gap-3 border-b border-border bg-surface px-3 py-2">
@@ -25,13 +40,15 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
           aria-hidden="true"
         />
-        {/* shortcut: not wired to the search API yet (SPEC §8.4 /search is P2); upgrade then. */}
         <Input
+          id={SEARCH_INPUT_ID}
           name="search"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={handleKeyDown}
           aria-label={t('topbar.search_placeholder')}
           placeholder={t('topbar.search_placeholder')}
           className="pl-9"
-          disabled
         />
       </div>
       <ThemeToggle />

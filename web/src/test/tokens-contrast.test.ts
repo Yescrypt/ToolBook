@@ -13,6 +13,7 @@ const DARK = {
   primary: '#e0a84f',
   primaryFg: '#0b1220',
   secondary: '#38bdf8',
+  riskAttack: '#ef4444',
 };
 
 const LIGHT = {
@@ -24,6 +25,7 @@ const LIGHT = {
   primary: '#9c6310',
   primaryFg: '#ffffff',
   secondary: '#0369a1',
+  riskAttack: '#b91c1c',
 };
 
 function srgbChannel(c: number): number {
@@ -62,9 +64,36 @@ describe.each([
     ['surface vs text-muted', palette.surface, palette.textMuted],
     ['primary vs primary-fg', palette.primary, palette.primaryFg],
     ['bg vs secondary', palette.bg, palette.secondary],
+    // server-unreachable banner (AppShell) — primary-fg happens to flip
+    // dark/light exactly right for this pairing too; locked in so a future
+    // token change can't silently break it.
+    ['risk-attack vs primary-fg', palette.riskAttack, palette.primaryFg],
   ];
 
   it.each(pairs)('%s meets AA', (_label, fg, bg) => {
     expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+  });
+});
+
+// Letter avatars (SPEC §10.6) render at several sizes (36-48px in this
+// phase's components) — small enough, at semibold weight, that axe-core
+// and a strict WCAG reading both treat them as normal text, so hold them
+// to the 4.5:1 floor rather than the large-text 3:1 one (caught by a real
+// axe serious violation on avatar-6 at 36px during P3's E2E pass).
+const AVATAR_FG = '#ffffff';
+const AVATAR_COLORS = [
+  '#2563eb',
+  '#7c3aed',
+  '#be185d',
+  '#dc2626',
+  '#b45309',
+  '#047857',
+  '#0e7490',
+  '#4f46e5',
+];
+
+describe('letter-avatar palette contrast (WCAG AA, normal text >= 4.5:1)', () => {
+  it.each(AVATAR_COLORS)('avatar color %s vs white text meets AA', (bg) => {
+    expect(contrastRatio(AVATAR_FG, bg)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
   });
 });
