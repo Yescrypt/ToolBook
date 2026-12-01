@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Menu, Search } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { useSyncStatus } from '@/hooks/useSync';
 import { Input } from '@/components/ui/Input';
 import { IconButton } from '@/components/ui/IconButton';
 import { ThemeToggle } from './ThemeToggle';
@@ -16,6 +17,21 @@ import { LangToggle } from './LangToggle';
 import { TargetBar } from './TargetBar';
 
 export const SEARCH_INPUT_ID = 'topbar-search';
+
+// A small dot next to Settings when the last GitHub sync failed (SPEC §13.2).
+function SyncWarningDot() {
+  const { t } = useI18n();
+  const status = useSyncStatus(true);
+  if (status.data?.last?.status !== 'error') return null;
+  return (
+    <Link
+      href="/settings"
+      title={t('sync.warning')}
+      aria-label={t('sync.warning')}
+      className="h-2 w-2 rounded-full bg-risk-attack"
+    />
+  );
+}
 
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   const { t } = useI18n();
@@ -53,6 +69,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
         />
       </div>
       <TargetBar />
+      <SyncWarningDot />
       <ThemeToggle />
       <LangToggle />
       <Link

@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/store"
+	"github.com/Yescrypt/ToolBook/internal/sync"
 )
 
 // Config holds the server's runtime settings.
@@ -37,6 +38,9 @@ type Config struct {
 	Store *store.Store
 	// DataDir is the resolved data directory, used for uploaded file targets.
 	DataDir string
+	// Sync runs GitHub sync in the background (nil disables /sync and
+	// /settings/sync — only the CLI's own serve command sets it).
+	Sync *sync.Service
 }
 
 // Server is the wired ToolBook HTTP server.
