@@ -4,12 +4,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import clsx from 'clsx';
 import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { Info, Star } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText, needsTranslation, riskKey, tagKey } from '@/lib/labels';
 import { useAddFavorite, useLogHistory, useRemoveFavorite } from '@/hooks/useFavorites';
+import { useReveal } from '@/hooks/useReveal';
 import { useActiveTarget } from '@/hooks/useTargets';
 import { usePlaceholderDefaults } from '@/hooks/useSettings';
 import { useToast } from '@/components/ui/Toast';
@@ -25,6 +27,12 @@ function isTypingTarget(el: EventTarget | null): boolean {
   const tag = (el as HTMLElement | null)?.tagName;
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 }
+
+const RISK_EDGE: Record<Command['risk'], string> = {
+  passive: 'bg-risk-passive',
+  noisy: 'bg-risk-noisy',
+  attack: 'bg-risk-attack',
+};
 
 function focusSibling(current: HTMLElement, direction: 1 | -1) {
   const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-command-row]'));
@@ -51,6 +59,7 @@ export function CommandRow({
   const [infoOpen, setInfoOpen] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'fallback'>('idle');
   const preRef = useRef<HTMLPreElement>(null);
+  const revealRef = useReveal<HTMLDivElement>();
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const addFavorite = useAddFavorite();
   const removeFavorite = useRemoveFavorite();
@@ -141,17 +150,28 @@ export function CommandRow({
 
   return (
     <div
+      ref={revealRef}
       data-command-row
       data-command-id={command.id}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="rounded-lg border border-border bg-surface shadow-[var(--shadow-card)]"
+      className="group relative rounded-lg border border-border bg-surface/90 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-lift focus-within:border-primary/50 focus-visible:border-primary/60"
     >
+      <span
+        aria-hidden="true"
+        className={clsx(
+          'absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full opacity-70 transition-opacity group-hover:opacity-100',
+          RISK_EDGE[command.risk],
+        )}
+      />
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
         <div className="flex flex-wrap items-center gap-2">
           <RiskBadge risk={command.risk} label={t(riskKey(command.risk))} />
           {toolContext && (
-            <Link href={`/tool?slug=${toolContext.slug}`} className="text-sm text-secondary hover:underline">
+            <Link
+              href={`/tool?slug=${toolContext.slug}`}
+              className="text-sm text-secondary hover:underline"
+            >
               {toolContext.name}
             </Link>
           )}
@@ -161,14 +181,22 @@ export function CommandRow({
           )}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {command.tags?.map((tag) => <TagChip key={tag}>{t(tagKey(tag))}</TagChip>)}
+          {command.tags?.map((tag) => (
+            <TagChip key={tag}>{t(tagKey(tag))}</TagChip>
+          ))}
         </div>
       </div>
 
-      <div className="flex items-center gap-2 px-4 py-2">
+      <div className="flex items-start px-4 py-2">
+        <span
+          aria-hidden="true"
+          className="select-none rounded-l-md border-r border-border/60 bg-surface-2 py-2 pr-2 pl-3 font-mono text-sm text-primary"
+        >
+          $
+        </span>
         <pre
           ref={preRef}
-          className="flex-1 overflow-x-auto whitespace-pre rounded-md bg-surface-2 px-3 py-2 font-mono text-sm text-text"
+          className="min-w-0 flex-1 overflow-x-auto whitespace-pre rounded-r-md bg-surface-2 px-3 py-2 font-mono text-sm text-text"
         >
           {segments.map((seg, i) =>
             seg.kind === 'text' ? (
@@ -197,7 +225,11 @@ export function CommandRow({
           onClick={handleToggleFavorite}
           size="sm"
         >
-          <Star size={16} fill={isFavorite ? 'currentColor' : 'none'} className={isFavorite ? 'text-primary' : ''} />
+          <Star
+            size={16}
+            fill={isFavorite ? 'currentColor' : 'none'}
+            className={isFavorite ? 'text-primary' : ''}
+          />
         </IconButton>
         <IconButton
           aria-label={t('command.info')}

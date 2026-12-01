@@ -9,7 +9,13 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { osKey } from '@/lib/labels';
 import { ApiError } from '@/lib/api';
-import { useCreateTool, useDeleteTool, usePatchTool, useSections, useSetToolIcon } from '@/hooks/useTools';
+import {
+  useCreateTool,
+  useDeleteTool,
+  usePatchTool,
+  useSections,
+  useSetToolIcon,
+} from '@/hooks/useTools';
 import type { CreateToolInput } from '@/hooks/useTools';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
@@ -22,7 +28,19 @@ import type { Icon, OS, ToolDetail } from '@/lib/types';
 
 const ALL_OS: OS[] = ['linux', 'macos', 'windows'];
 const INSTALL_METHODS = [
-  'apt', 'brew', 'go', 'pip', 'pipx', 'cargo', 'npm', 'docker', 'choco', 'scoop', 'winget', 'binary', 'source',
+  'apt',
+  'brew',
+  'go',
+  'pip',
+  'pipx',
+  'cargo',
+  'npm',
+  'docker',
+  'choco',
+  'scoop',
+  'winget',
+  'binary',
+  'source',
 ] as const;
 
 function slugify(name: string): string {
@@ -174,14 +192,16 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
         <div>
           <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
           <div className="flex flex-wrap gap-3">
-            {sections?.filter((s) => s.slug !== section).map((s) => (
-              <Checkbox
-                key={s.slug}
-                label={s.uz}
-                checked={extraSections.includes(s.slug)}
-                onChange={() => toggleExtraSection(s.slug)}
-              />
-            ))}
+            {sections
+              ?.filter((s) => s.slug !== section)
+              .map((s) => (
+                <Checkbox
+                  key={s.slug}
+                  label={s.uz}
+                  checked={extraSections.includes(s.slug)}
+                  onChange={() => toggleExtraSection(s.slug)}
+                />
+              ))}
           </div>
         </div>
       </div>
@@ -191,13 +211,23 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-desc-uz">
             {t('form.description')} (UZ)
           </label>
-          <Textarea id="tool-desc-uz" rows={3} value={descUz} onChange={(e) => setDescUz(e.target.value)} />
+          <Textarea
+            id="tool-desc-uz"
+            rows={3}
+            value={descUz}
+            onChange={(e) => setDescUz(e.target.value)}
+          />
         </div>
         <div>
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-desc-en">
             {t('form.description')} (EN)
           </label>
-          <Textarea id="tool-desc-en" rows={3} value={descEn} onChange={(e) => setDescEn(e.target.value)} />
+          <Textarea
+            id="tool-desc-en"
+            rows={3}
+            value={descEn}
+            onChange={(e) => setDescEn(e.target.value)}
+          />
         </div>
       </div>
       {errors.description && <p className="text-xs text-risk-attack">{errors.description}</p>}
@@ -207,7 +237,11 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-homepage">
             {t('form.homepage')}
           </label>
-          <Input id="tool-homepage" value={homepage} onChange={(e) => setHomepage(e.target.value)} />
+          <Input
+            id="tool-homepage"
+            value={homepage}
+            onChange={(e) => setHomepage(e.target.value)}
+          />
         </div>
         <div>
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-repo">
@@ -221,7 +255,12 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
         <p className="mb-1 text-sm text-text-muted">{t('form.os')}</p>
         <div className="flex flex-wrap gap-3">
           {ALL_OS.map((o) => (
-            <Checkbox key={o} label={t(osKey(o))} checked={os.includes(o)} onChange={() => toggleOs(o)} />
+            <Checkbox
+              key={o}
+              label={t(osKey(o))}
+              checked={os.includes(o)}
+              onChange={() => toggleOs(o)}
+            />
           ))}
         </div>
       </div>
@@ -247,7 +286,11 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
                 onChange={(e) => updateInstallRow(i, { command: e.target.value })}
                 className="h-9 flex-1 font-mono"
               />
-              <IconButton aria-label={t('form.remove_row')} size="sm" onClick={() => removeInstallRow(i)}>
+              <IconButton
+                aria-label={t('form.remove_row')}
+                size="sm"
+                onClick={() => removeInstallRow(i)}
+              >
                 <Trash2 size={16} />
               </IconButton>
             </div>

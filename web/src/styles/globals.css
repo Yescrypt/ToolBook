@@ -22,6 +22,11 @@
   --color-risk-noisy: var(--color-risk-noisy);
   --color-risk-attack: var(--color-risk-attack);
   --color-focus: var(--color-focus);
+  --color-glow: var(--color-glow);
+  --color-scrim: var(--color-scrim);
+
+  --shadow-lift: var(--shadow-lift);
+  --ease-out: var(--ease-out);
 
   --color-avatar-1: var(--color-avatar-1);
   --color-avatar-2: var(--color-avatar-2);
@@ -50,9 +55,111 @@ html {
 
 body {
   background-color: var(--color-bg);
+  /* Dot-grid "field manual" texture, fixed so it doesn't scroll with content. */
+  background-image: radial-gradient(var(--color-grid) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
   line-height: 1.5;
+}
+
+/* Soft amber light leaking in from the top-left corner. */
+.tb-glow {
+  position: fixed;
+  inset: -20vh auto auto -10vw;
+  width: 60vw;
+  height: 60vh;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--color-glow), transparent);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+/* Terminal-flavoured display type: headings and micro-labels in the mono face. */
+.font-display {
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
+  font-feature-settings: 'calt' 0;
+}
+.tb-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+.tb-eyebrow::before {
+  content: '// ';
+  color: var(--color-primary);
+}
+
+.tb-cursor::after {
+  content: '_';
+  margin-left: 0.1em;
+  color: var(--color-primary);
+  animation: tb-blink 1.1s steps(1) infinite;
+}
+@keyframes tb-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* "Tilt in" scroll reveal. Only elements the reveal hook has marked
+   pending are hidden, so server HTML / no-JS stays fully visible. */
+[data-reveal] {
+  transform-origin: 50% 0%;
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+}
+/* will-change (and any transform) would make each row its own stacking
+   context and trap the row's dropdown menu under the next row, so both
+   are dropped once the row has revealed. */
+[data-reveal='pending'] {
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: perspective(900px) rotateX(-14deg) translateY(22px) scale(0.98);
+}
+[data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrance for page-level blocks (cards, headers). */
+.tb-rise {
+  animation: tb-rise 600ms var(--ease-out) both;
+}
+@keyframes tb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Desktop sidebar collapse is driven by an attribute on <html> set before
+   paint (see THEME_INIT_SCRIPT), so there's no width flash on reload. */
+.tb-sidebar {
+  width: var(--sidebar-width);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+[data-sidebar='collapsed'] .tb-sidebar {
+  width: var(--sidebar-width-collapsed);
+}
+[data-sidebar='collapsed'] .tb-sidebar .tb-sidebar-label {
+  display: none;
+}
+[data-sidebar='collapsed'] .tb-sidebar .tb-sidebar-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Thin, themed scrollbars instead of the chunky OS default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 code,
@@ -80,6 +187,10 @@ pre,
     background: #fff !important;
     color: #000 !important;
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -91,4 +202,14 @@ pre,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Every page title shares the terminal display face. */
+main h1 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
 }

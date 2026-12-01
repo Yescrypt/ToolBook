@@ -60,7 +60,11 @@ export function FilterBar({
           className="h-9 pl-9"
         />
       </div>
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('filter.tags')}>
+      <div
+        className="flex flex-wrap items-center gap-1.5"
+        role="group"
+        aria-label={t('filter.tags')}
+      >
         {ALL_TAGS.map((tag) => (
           <button
             key={tag}
@@ -69,14 +73,21 @@ export function FilterBar({
             onClick={() => toggleTag(tag)}
             className={clsx(
               'rounded-sm px-2 py-1 text-xs',
-              tags.includes(tag) ? 'bg-primary text-primary-fg' : 'bg-surface-2 text-text-muted hover:text-text',
+              tags.includes(tag)
+                ? 'bg-primary text-primary-fg'
+                : 'bg-surface-2 text-text-muted hover:text-text',
             )}
           >
             {t(tagKey(tag))}
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('filter.risk')}>
+      <span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
+      <div
+        className="flex flex-wrap items-center gap-1.5"
+        role="group"
+        aria-label={t('filter.risk')}
+      >
         {ALL_RISKS.map((r) => (
           <button
             key={r}
@@ -85,7 +96,9 @@ export function FilterBar({
             onClick={() => onRiskChange(risk === r ? undefined : r)}
             className={clsx(
               'rounded-sm px-2 py-1 text-xs',
-              risk === r ? 'bg-primary text-primary-fg' : 'bg-surface-2 text-text-muted hover:text-text',
+              risk === r
+                ? 'bg-primary text-primary-fg'
+                : 'bg-surface-2 text-text-muted hover:text-text',
             )}
           >
             {t(riskKey(r))}

@@ -15,8 +15,12 @@ import { Button } from '@/components/ui/Button';
 
 export default function HomePage() {
   const { t, lang } = useI18n();
-  const { data: sections, isLoading: sectionsLoading, isError: sectionsError, refetch: refetchSections } =
-    useSections();
+  const {
+    data: sections,
+    isLoading: sectionsLoading,
+    isError: sectionsError,
+    refetch: refetchSections,
+  } = useSections();
   const { data: favorites, isError: favoritesError, refetch: refetchFavorites } = useFavorites(1);
   const { data: history, isError: historyError, refetch: refetchHistory } = useHistory(1);
   const favoriteIds = useFavoriteIds();
@@ -26,22 +30,36 @@ export default function HomePage() {
   const recentHistory = history?.items.slice(0, 10) ?? [];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-semibold text-text">{t('app.name')}</h1>
-        <p className="mt-1 text-text-muted">{t('app.tagline')}</p>
-        <div className="mt-3 flex flex-wrap gap-4 text-sm text-text-muted">
-          <span>
-            {t('dashboard.stats_tools')}: <span className="font-medium text-text">{toolCount}</span>
-          </span>
-          <span>
-            {t('dashboard.stats_favorites')}: <span className="font-medium text-text">{favorites?.total ?? 0}</span>
-          </span>
-          <span>
-            {t('dashboard.stats_history')}: <span className="font-medium text-text">{history?.total ?? 0}</span>
-          </span>
+    <div className="space-y-10">
+      <header className="tb-rise relative">
+        <p className="tb-eyebrow">{t('dashboard.eyebrow')}</p>
+        <h1 className="tb-cursor font-display mt-2 text-3xl font-semibold text-text sm:text-4xl">
+          {t('app.name')}
+        </h1>
+        <p className="mt-2 max-w-2xl text-text-muted">{t('app.tagline')}</p>
+        <div className="mt-6 grid max-w-xl grid-cols-3 gap-3">
+          {[
+            { label: t('dashboard.stats_tools'), value: toolCount, href: '/section?s=recon' },
+            {
+              label: t('dashboard.stats_favorites'),
+              value: favorites?.total ?? 0,
+              href: '/favorites',
+            },
+            { label: t('dashboard.stats_history'), value: history?.total ?? 0, href: '/history' },
+          ].map((stat) => (
+            <Link
+              key={stat.label}
+              href={stat.href}
+              className="group rounded-lg border border-border bg-surface/70 px-4 py-3 transition-colors duration-150 hover:border-primary/50"
+            >
+              <span className="block text-xs text-text-muted">{stat.label}</span>
+              <span className="font-display block text-2xl font-semibold text-text group-hover:text-primary">
+                {stat.value}
+              </span>
+            </Link>
+          ))}
         </div>
-      </div>
+      </header>
 
       <section>
         {sectionsLoading ? (
@@ -56,9 +74,15 @@ export default function HomePage() {
             action={<Button onClick={() => void refetchSections()}>{t('error.retry')}</Button>}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {sections?.map((section) => (
-              <SectionCard key={section.slug} section={section} lang={lang} />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {sections?.map((section, i) => (
+              <SectionCard
+                key={section.slug}
+                section={section}
+                lang={lang}
+                index={i}
+                countLabel={t('section.tools_label')}
+              />
             ))}
           </div>
         )}
@@ -66,7 +90,7 @@ export default function HomePage() {
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-medium text-text">{t('dashboard.favorites')}</h2>
+          <h2 className="tb-eyebrow">{t('dashboard.favorites')}</h2>
           <Link href="/favorites" className="text-sm text-secondary hover:underline">
             {t('dashboard.see_all')}
           </Link>
@@ -95,7 +119,7 @@ export default function HomePage() {
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-lg font-medium text-text">{t('dashboard.history')}</h2>
+          <h2 className="tb-eyebrow">{t('dashboard.history')}</h2>
           <Link href="/history" className="text-sm text-secondary hover:underline">
             {t('dashboard.see_all')}
           </Link>

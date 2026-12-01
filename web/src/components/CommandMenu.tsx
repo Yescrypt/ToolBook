@@ -37,12 +37,23 @@ export function CommandMenu({ command, toolSlug }: { command: Command; toolSlug:
 
   return (
     <div className="relative">
-      <IconButton aria-label={t('command.menu')} aria-expanded={open} size="sm" onClick={() => setOpen((v) => !v)}>
+      <IconButton
+        aria-label={t('command.menu')}
+        aria-expanded={open}
+        size="sm"
+        onClick={() => setOpen((v) => !v)}
+      >
         <MoreVertical size={16} />
       </IconButton>
       {open && (
         <>
-          <button type="button" tabIndex={-1} aria-hidden="true" onClick={close} className="fixed inset-0 z-10 cursor-default" />
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={close}
+            className="fixed inset-0 z-10 cursor-default"
+          />
           <div className="absolute right-0 top-full z-20 mt-1 w-44 rounded-md border border-border bg-surface py-1 shadow-[var(--shadow-card)]">
             <Link
               href={`/edit?id=${encodeURIComponent(command.id)}&tool=${encodeURIComponent(toolSlug)}`}

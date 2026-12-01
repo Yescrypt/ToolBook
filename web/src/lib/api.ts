@@ -44,7 +44,12 @@ async function getCsrf(): Promise<string> {
   return csrfPromise;
 }
 
-async function doFetch(path: string, method: string, init: RequestInit, csrf?: string): Promise<Response> {
+async function doFetch(
+  path: string,
+  method: string,
+  init: RequestInit,
+  csrf?: string,
+): Promise<Response> {
   const headers = new Headers(init.headers);
   if (csrf !== undefined) {
     headers.set(CSRF_HEADER, csrf);
@@ -75,7 +80,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     throw new ApiError(
-      (data as Problem | null) ?? { type: 'about:blank', title: res.statusText, status: res.status },
+      (data as Problem | null) ?? {
+        type: 'about:blank',
+        title: res.statusText,
+        status: res.status,
+      },
     );
   }
   return data as T;
@@ -86,7 +95,10 @@ export function apiGet<T>(path: string): Promise<T> {
 }
 
 export function apiPost<T>(path: string, body?: unknown): Promise<T> {
-  return request<T>(path, { method: 'POST', body: body !== undefined ? JSON.stringify(body) : undefined });
+  return request<T>(path, {
+    method: 'POST',
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
 }
 
 export function apiPatch<T>(path: string, body: unknown): Promise<T> {
@@ -94,7 +106,10 @@ export function apiPatch<T>(path: string, body: unknown): Promise<T> {
 }
 
 export function apiPut<T>(path: string, body?: unknown): Promise<T> {
-  return request<T>(path, { method: 'PUT', body: body !== undefined ? JSON.stringify(body) : undefined });
+  return request<T>(path, {
+    method: 'PUT',
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
 }
 
 export function apiDelete<T>(path: string): Promise<T> {

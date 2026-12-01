@@ -14,18 +14,23 @@ export function ToolCard({ tool }: { tool: ToolListItem }) {
   return (
     <Link
       href={`/tool?slug=${tool.slug}`}
-      className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-colors duration-150 hover:bg-surface-2"
+      className="tb-rise group flex flex-col gap-2 rounded-lg border border-border bg-surface/85 p-4 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift"
     >
       <div className="flex items-center gap-3">
         <ToolIcon slug={tool.slug} name={tool.name} size={36} />
-        <span className="font-medium text-text">{tool.name}</span>
+        <span className="font-medium text-text transition-colors group-hover:text-primary">
+          {tool.name}
+        </span>
       </div>
       {description && <p className="line-clamp-2 text-sm text-text-muted">{description}</p>}
       <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
         {tool.os.map((os) => (
           <Badge key={os}>{t(osKey(os))}</Badge>
         ))}
-        <span className="ml-auto text-xs text-text-muted">{tool.command_count}</span>
+        <span className="ml-auto font-mono text-xs text-text-muted">
+          <span className="font-semibold text-text">{tool.command_count}</span>{' '}
+          {t('tool.commands_label')}
+        </span>
       </div>
     </Link>
   );

@@ -4,6 +4,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
@@ -11,6 +12,7 @@ import { useSections, useTools } from '@/hooks/useTools';
 import { ToolCard } from '@/components/ToolCard';
 import { Input } from '@/components/ui/Input';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { NotFoundState } from '@/components/NotFoundState';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
@@ -55,11 +57,16 @@ export function SectionPageClient() {
     }, 300);
   }
 
-  if (!slug) return <EmptyState title={t('section.not_found')} />;
+  if (!slug || (sections && !section)) return <NotFoundState title={t('section.not_found')} />;
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold text-text">{section ? (lang === 'en' ? section.en : section.uz) : slug}</h1>
+      <header className="tb-rise">
+        <p className="tb-eyebrow">{t('sidebar.sections')}</p>
+        <h1 className="mt-1 text-3xl font-semibold text-text">
+          {section ? (lang === 'en' ? section.en : section.uz) : slug}
+        </h1>
+      </header>
       <div className="relative max-w-xs">
         <Search
           size={16}
@@ -90,7 +97,20 @@ export function SectionPageClient() {
         />
       )}
 
-      {data && data.items.length === 0 && <EmptyState title={t('tools.empty')} />}
+      {data && data.items.length === 0 && (
+        <EmptyState
+          title={t('tools.empty')}
+          description={t('tools.empty_hint')}
+          action={
+            <Link
+              href="/new?type=tool"
+              className="mt-2 inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-fg"
+            >
+              {t('tool.new')}
+            </Link>
+          }
+        />
+      )}
 
       {data && data.items.length > 0 && (
         <>

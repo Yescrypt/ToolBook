@@ -15,7 +15,16 @@ import type { Icon } from '@/lib/types';
 
 type Mode = 'letter' | 'simpleicons' | 'upload';
 
-const AVATAR_COLORS = ['#2563eb', '#7c3aed', '#be185d', '#dc2626', '#b45309', '#047857', '#0e7490', '#4f46e5'];
+const AVATAR_COLORS = [
+  '#2563eb',
+  '#7c3aed',
+  '#be185d',
+  '#dc2626',
+  '#b45309',
+  '#047857',
+  '#0e7490',
+  '#4f46e5',
+];
 
 function fnv32(s: string): number {
   let hash = 0x811c9dc5;
@@ -40,7 +49,12 @@ function LetterPreview({ slug, name, size }: { slug: string; name: string; size:
     <span
       aria-hidden="true"
       className="inline-flex shrink-0 items-center justify-center rounded-md font-semibold text-white"
-      style={{ width: size, height: size, fontSize: size * 0.4, backgroundColor: AVATAR_COLORS[fnv32(slug) % 8] }}
+      style={{
+        width: size,
+        height: size,
+        fontSize: size * 0.4,
+        backgroundColor: AVATAR_COLORS[fnv32(slug) % 8],
+      }}
     >
       {initials(name)}
     </span>
@@ -93,7 +107,12 @@ export function IconPicker({
           <ToolIcon slug={slug} name={name} size={48} />
         ) : value.type === 'simpleicons' && value.value ? (
           // eslint-disable-next-line @next/next/no-img-element -- icon bytes come from our own API, not next/image's remote loader
-          <img src={`${API_BASE}/icons/simpleicons/${encodeURIComponent(value.value)}`} alt="" width={48} height={48} />
+          <img
+            src={`${API_BASE}/icons/simpleicons/${encodeURIComponent(value.value)}`}
+            alt=""
+            width={48}
+            height={48}
+          />
         ) : (
           <LetterPreview slug={slug || name || 'preview'} name={name} size={48} />
         )}
@@ -133,7 +152,12 @@ export function IconPicker({
                   aria-pressed={value.type === 'simpleicons' && value.value === iconSlug}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${API_BASE}/icons/simpleicons/${encodeURIComponent(iconSlug)}`} alt={iconSlug} width={24} height={24} />
+                  <img
+                    src={`${API_BASE}/icons/simpleicons/${encodeURIComponent(iconSlug)}`}
+                    alt={iconSlug}
+                    width={24}
+                    height={24}
+                  />
                 </button>
               ))}
             </div>
@@ -156,7 +180,9 @@ export function IconPicker({
                 onChange={(e) => handleFile(e.target.files?.[0])}
               />
               <p className="mt-1 text-xs text-text-muted">{t('icon.upload_hint')}</p>
-              {upload.isError && <p className="mt-1 text-xs text-risk-attack">{t('error.load_failed')}</p>}
+              {upload.isError && (
+                <p className="mt-1 text-xs text-risk-attack">{t('error.load_failed')}</p>
+              )}
             </>
           ) : (
             <p className="text-sm text-text-muted">{t('icon.upload_requires_saved_tool')}</p>

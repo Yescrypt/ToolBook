@@ -11,7 +11,12 @@ import { useI18n } from '@/lib/i18n';
 import { osKey, riskKey, tagKey, targetKey } from '@/lib/labels';
 import { ApiError } from '@/lib/api';
 import { useTool, useCreateCategory } from '@/hooks/useTools';
-import { useCreateCommand, usePatchCommand, useDeleteCommand, useCheckDuplicate } from '@/hooks/useCommands';
+import {
+  useCreateCommand,
+  usePatchCommand,
+  useDeleteCommand,
+  useCheckDuplicate,
+} from '@/hooks/useCommands';
 import type { CommandInput } from '@/hooks/useCommands';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
@@ -84,7 +89,8 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
         { tool: toolSlug, command: next },
         {
           onSuccess: (res) => {
-            if (res.duplicate && res.duplicate !== command?.id) setDupWarning(t('form.duplicate_warning'));
+            if (res.duplicate && res.duplicate !== command?.id)
+              setDupWarning(t('form.duplicate_warning'));
           },
         },
       );
@@ -118,7 +124,11 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
 
   async function handleCreateCategory() {
     if (!newCategoryName.trim()) return;
-    const slug = newCategoryName.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const slug = newCategoryName
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
     const created = await createCategory.mutateAsync({
       slug,
       order: tool?.categories.length ?? 0,
@@ -166,7 +176,9 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
 
   function handleDelete() {
     if (!command) return;
-    remove.mutate(command.id, { onSuccess: () => router.push(`/tool?slug=${encodeURIComponent(toolSlug)}`) });
+    remove.mutate(command.id, {
+      onSuccess: () => router.push(`/tool?slug=${encodeURIComponent(toolSlug)}`),
+    });
   }
 
   const pending = create.isPending || patch.isPending;
@@ -174,7 +186,9 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="text-xl font-semibold text-text">{t(isEdit ? 'command.edit' : 'command.new')}</h1>
+      <h1 className="text-xl font-semibold text-text">
+        {t(isEdit ? 'command.edit' : 'command.new')}
+      </h1>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -182,7 +196,12 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
             {t('form.category')}
           </label>
           <div className="flex gap-2">
-            <Select id="cmd-category" value={category} onChange={(e) => setCategory(e.target.value)} className="flex-1">
+            <Select
+              id="cmd-category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="flex-1"
+            >
               <option value="">{t('form.select_placeholder')}</option>
               {tool?.categories.map((c) => (
                 <option key={c.slug} value={c.slug}>
@@ -198,7 +217,12 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
               placeholder={t('form.new_category_placeholder')}
               className="h-8 text-sm"
             />
-            <Button type="button" size="sm" variant="secondary" onClick={() => void handleCreateCategory()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() => void handleCreateCategory()}
+            >
               {t('form.add')}
             </Button>
           </div>
@@ -208,7 +232,13 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           <p className="mb-1 text-sm text-text-muted">{t('form.risk')}</p>
           <div className="flex flex-wrap gap-3">
             {ALL_RISKS.map((r) => (
-              <Radio key={r} name="risk" label={t(riskKey(r))} checked={risk === r} onChange={() => setRisk(r)} />
+              <Radio
+                key={r}
+                name="risk"
+                label={t(riskKey(r))}
+                checked={risk === r}
+                onChange={() => setRisk(r)}
+              />
             ))}
           </div>
           {errors.risk && <p className="mt-1 text-xs text-risk-attack">{errors.risk}</p>}
@@ -277,7 +307,11 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
                   onChange={(e) => updateFlag(lang, i, { desc: e.target.value })}
                   className="h-8 flex-1 text-sm"
                 />
-                <IconButton aria-label={t('form.remove_row')} size="sm" onClick={() => removeFlag(lang, i)}>
+                <IconButton
+                  aria-label={t('form.remove_row')}
+                  size="sm"
+                  onClick={() => removeFlag(lang, i)}
+                >
                   <Trash2 size={16} />
                 </IconButton>
               </div>
@@ -320,7 +354,12 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           <p className="mb-1 text-sm text-text-muted">{t('filter.tags')}</p>
           <div className="flex flex-wrap gap-3">
             {ALL_TAGS.map((tag) => (
-              <Checkbox key={tag} label={t(tagKey(tag))} checked={tags.includes(tag)} onChange={() => toggle(tags, tag, setTags)} />
+              <Checkbox
+                key={tag}
+                label={t(tagKey(tag))}
+                checked={tags.includes(tag)}
+                onChange={() => toggle(tags, tag, setTags)}
+              />
             ))}
           </div>
         </div>
@@ -328,7 +367,12 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           <p className="mb-1 text-sm text-text-muted">{t('command.os')}</p>
           <div className="flex flex-wrap gap-3">
             {ALL_OS.map((o) => (
-              <Checkbox key={o} label={t(osKey(o))} checked={os.includes(o)} onChange={() => toggle(os, o, setOs)} />
+              <Checkbox
+                key={o}
+                label={t(osKey(o))}
+                checked={os.includes(o)}
+                onChange={() => toggle(os, o, setOs)}
+              />
             ))}
           </div>
         </div>
@@ -338,7 +382,12 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
         <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-author">
           {t('command.author')}
         </label>
-        <Input id="cmd-author" value={author} onChange={(e) => setAuthor(e.target.value)} className="max-w-xs" />
+        <Input
+          id="cmd-author"
+          value={author}
+          onChange={(e) => setAuthor(e.target.value)}
+          className="max-w-xs"
+        />
       </div>
 
       <div className="flex items-center justify-between border-t border-border pt-4">

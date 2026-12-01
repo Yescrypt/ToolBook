@@ -54,7 +54,8 @@ export function useUpdateSyncSettings() {
 export function useSetGithubToken() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (token: string) => apiPut<{ has_token: boolean }>('/settings/github-token', { token }),
+    mutationFn: (token: string) =>
+      apiPut<{ has_token: boolean }>('/settings/github-token', { token }),
     onSuccess: () => qc.invalidateQueries({ queryKey: SYNC_SETTINGS_KEY }),
   });
 }

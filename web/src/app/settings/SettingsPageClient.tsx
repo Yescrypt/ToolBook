@@ -38,7 +38,9 @@ function BackupExport() {
         checked={includeLocalOnly}
         onChange={(e) => setIncludeLocalOnly(e.target.checked)}
       />
-      {includeLocalOnly && <p className="text-xs text-risk-noisy">{t('settings.include_local_only_warning')}</p>}
+      {includeLocalOnly && (
+        <p className="text-xs text-risk-noisy">{t('settings.include_local_only_warning')}</p>
+      )}
       <a
         href={`${API_BASE}/export/backup?include_local_only=${includeLocalOnly ? '1' : '0'}`}
         className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"
@@ -55,10 +57,12 @@ function ReportSummary({ report }: { report: ImportReport }) {
   return (
     <ul className="space-y-1 text-sm text-text-muted">
       <li>
-        {t('settings.tools_added')}: {report.tools_added} · {t('settings.tools_updated')}: {report.tools_updated}
+        {t('settings.tools_added')}: {report.tools_added} · {t('settings.tools_updated')}:{' '}
+        {report.tools_updated}
       </li>
       <li>
-        {t('settings.workflows_added')}: {report.workflows_added} · {t('settings.workflows_updated')}: {report.workflows_updated}
+        {t('settings.workflows_added')}: {report.workflows_added} ·{' '}
+        {t('settings.workflows_updated')}: {report.workflows_updated}
       </li>
       <li>
         {t('settings.icons_restored')}: {report.icons_restored}
@@ -113,7 +117,13 @@ function BackupImport() {
         <Upload size={16} aria-hidden="true" />
         {t('settings.choose_backup_file')}
       </Button>
-      <input ref={fileRef} type="file" accept=".zip" className="hidden" onChange={(e) => handleFile(e.target.files?.[0])} />
+      <input
+        ref={fileRef}
+        type="file"
+        accept=".zip"
+        className="hidden"
+        onChange={(e) => handleFile(e.target.files?.[0])}
+      />
       {preview && (
         <div className="space-y-2">
           <ReportSummary report={preview} />
@@ -134,7 +144,11 @@ function SyncSettingsSection() {
   return <SyncSettingsForm key={JSON.stringify(data)} data={data} />;
 }
 
-function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyncSettings>['data']> }) {
+function SyncSettingsForm({
+  data,
+}: {
+  data: NonNullable<ReturnType<typeof useSyncSettings>['data']>;
+}) {
   const { t } = useI18n();
   const { show } = useToast();
   const status = useSyncStatus(true);
@@ -159,7 +173,10 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
   }
 
   function handleSave() {
-    update.mutate(draft, { onSuccess: () => show(t('targets.saved')), onError: () => show(t('error.load_failed')) });
+    update.mutate(draft, {
+      onSuccess: () => show(t('targets.saved')),
+      onError: () => show(t('error.load_failed')),
+    });
   }
 
   function handleSetToken() {
@@ -174,7 +191,10 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
   }
 
   function handleSyncNow() {
-    triggerSync.mutate(undefined, { onSuccess: () => show(t('sync.started')), onError: () => show(t('error.load_failed')) });
+    triggerSync.mutate(undefined, {
+      onSuccess: () => show(t('sync.started')),
+      onError: () => show(t('error.load_failed')),
+    });
   }
 
   const last = status.data?.last;
@@ -182,7 +202,11 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
   return (
     <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
       <h2 className="font-medium text-text">{t('sync.title')}</h2>
-      <Switch checked={draft.enabled ?? false} onChange={(v) => field('enabled', v)} label={t('sync.enabled')} />
+      <Switch
+        checked={draft.enabled ?? false}
+        onChange={(v) => field('enabled', v)}
+        label={t('sync.enabled')}
+      />
       <label className="block text-sm text-text-muted">
         {t('sync.repo_path')}
         <Input
@@ -195,19 +219,36 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
       <div className="grid grid-cols-2 gap-3">
         <label className="block text-sm text-text-muted">
           {t('sync.remote')}
-          <Input value={draft.remote ?? ''} onChange={(e) => field('remote', e.target.value)} className="mt-1" />
+          <Input
+            value={draft.remote ?? ''}
+            onChange={(e) => field('remote', e.target.value)}
+            className="mt-1"
+          />
         </label>
         <label className="block text-sm text-text-muted">
           {t('sync.base')}
-          <Input value={draft.base ?? ''} onChange={(e) => field('base', e.target.value)} className="mt-1" />
+          <Input
+            value={draft.base ?? ''}
+            onChange={(e) => field('base', e.target.value)}
+            className="mt-1"
+          />
         </label>
         <label className="block text-sm text-text-muted">
           {t('sync.branch')}
-          <Input value={draft.branch ?? ''} onChange={(e) => field('branch', e.target.value)} className="mt-1" />
+          <Input
+            value={draft.branch ?? ''}
+            onChange={(e) => field('branch', e.target.value)}
+            className="mt-1"
+          />
         </label>
         <label className="block text-sm text-text-muted">
           {t('sync.time')}
-          <Input value={draft.time ?? ''} onChange={(e) => field('time', e.target.value)} placeholder="21:00" className="mt-1" />
+          <Input
+            value={draft.time ?? ''}
+            onChange={(e) => field('time', e.target.value)}
+            placeholder="21:00"
+            className="mt-1"
+          />
         </label>
       </div>
       <label className="block text-sm text-text-muted">
@@ -224,7 +265,9 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
       </Button>
 
       <div className="space-y-2 border-t border-border pt-3">
-        <p className="text-sm text-text-muted">{data?.has_token ? t('sync.token_set') : t('sync.token_unset')}</p>
+        <p className="text-sm text-text-muted">
+          {data?.has_token ? t('sync.token_set') : t('sync.token_unset')}
+        </p>
         <div className="flex gap-2">
           <Input
             type="password"
@@ -233,11 +276,19 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
             placeholder={t('sync.token_placeholder')}
             className="flex-1"
           />
-          <Button variant="secondary" onClick={handleSetToken} disabled={setToken.isPending || !tokenInput}>
+          <Button
+            variant="secondary"
+            onClick={handleSetToken}
+            disabled={setToken.isPending || !tokenInput}
+          >
             {t('sync.save_token')}
           </Button>
           {data?.has_token && (
-            <Button variant="danger" onClick={() => clearToken.mutate()} disabled={clearToken.isPending}>
+            <Button
+              variant="danger"
+              onClick={() => clearToken.mutate()}
+              disabled={clearToken.isPending}
+            >
               {t('sync.clear_token')}
             </Button>
           )}
@@ -249,12 +300,23 @@ function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyn
           {status.data?.running ? t('sync.running') : t('sync.run_now')}
         </Button>
         {last && (
-          <p className={clsx('text-sm', last.status === 'error' ? 'text-risk-attack' : 'text-text-muted')}>
-            {last.status === 'success' ? t('sync.last_success') : t('sync.last_error')}: {new Date(last.finished).toLocaleString()}
+          <p
+            className={clsx(
+              'text-sm',
+              last.status === 'error' ? 'text-risk-attack' : 'text-text-muted',
+            )}
+          >
+            {last.status === 'success' ? t('sync.last_success') : t('sync.last_error')}:{' '}
+            {new Date(last.finished).toLocaleString()}
             {last.pr_url && (
               <>
                 {' · '}
-                <a href={last.pr_url} target="_blank" rel="noopener noreferrer nofollow" className="text-secondary hover:underline">
+                <a
+                  href={last.pr_url}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="text-secondary hover:underline"
+                >
                   {t('sync.view_pr')}
                 </a>
               </>

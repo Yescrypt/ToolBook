@@ -91,7 +91,12 @@ export function CommandList({
     <div className="space-y-4">
       <div className="space-y-3">
         {data.items.map((command) => (
-          <CommandRow key={command.id} command={command} isFavorite={favoriteIds.has(command.id)} toolSlug={toolSlug} />
+          <CommandRow
+            key={command.id}
+            command={command}
+            isFavorite={favoriteIds.has(command.id)}
+            toolSlug={toolSlug}
+          />
         ))}
       </div>
       <Pagination page={data.page} totalPages={data.pages} onPageChange={changePage} />

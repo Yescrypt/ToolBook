@@ -7,7 +7,7 @@ import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Menu, Search } from 'lucide-react';
+import { Menu, Plus, Search } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useSyncStatus } from '@/hooks/useSync';
 import { Input } from '@/components/ui/Input';
@@ -47,11 +47,11 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   }
 
   return (
-    <header className="flex items-center gap-3 border-b border-border bg-surface px-3 py-2">
+    <header className="flex h-(--topbar-height) items-center gap-2 border-b border-border bg-bg/75 px-3 backdrop-blur-md sm:gap-3 sm:px-5">
       <IconButton aria-label={t('sidebar.toggle_open')} onClick={onMenuClick} className="lg:hidden">
         <Menu size={20} />
       </IconButton>
-      <div className="relative flex-1">
+      <div className="relative min-w-0 flex-1">
         <Search
           size={16}
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
@@ -71,12 +71,16 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       <TargetBar />
       <SyncWarningDot />
       <ThemeToggle />
-      <LangToggle />
+      <div className="hidden sm:block">
+        <LangToggle />
+      </div>
       <Link
         href="/new"
-        className="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"
+        aria-label={t('topbar.add')}
+        className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md bg-primary px-2.5 text-sm font-medium text-primary-fg shadow-[0_0_20px_var(--color-glow)] transition-transform duration-150 hover:-translate-y-px hover:opacity-95 sm:px-3"
       >
-        {t('topbar.add')}
+        <Plus size={16} aria-hidden="true" className="sm:hidden" />
+        <span className="hidden sm:inline">{t('topbar.add')}</span>
       </Link>
     </header>
   );

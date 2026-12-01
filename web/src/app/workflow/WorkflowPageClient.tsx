@@ -14,6 +14,7 @@ import { usePlaceholderDefaults } from '@/hooks/useSettings';
 import { fillCommand, valuesFor } from '@/lib/placeholders';
 import { useToast } from '@/components/ui/Toast';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { NotFoundState } from '@/components/NotFoundState';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
@@ -30,7 +31,9 @@ export function WorkflowPageClient() {
   const activeTarget = useActiveTarget();
   const placeholderDefaults = usePlaceholderDefaults();
 
-  const commandIds = (workflow?.steps ?? []).map((s) => s.command_id).filter((id): id is string => !!id);
+  const commandIds = (workflow?.steps ?? [])
+    .map((s) => s.command_id)
+    .filter((id): id is string => !!id);
   const commandQueries = useQueries({
     queries: commandIds.map((id) => ({
       queryKey: ['command', id],
@@ -38,9 +41,9 @@ export function WorkflowPageClient() {
     })),
   });
 
-  if (!slug) return <EmptyState title={t('workflow.not_found')} />;
+  if (!slug) return <NotFoundState title={t('workflow.not_found')} />;
   if (isLoading) return <Skeleton className="h-64 w-full" />;
-  if (isError || !workflow) return <EmptyState title={t('workflow.not_found')} />;
+  if (isError || !workflow) return <NotFoundState title={t('workflow.not_found')} />;
 
   function handleCopyAll() {
     if (!workflow) return;
@@ -71,7 +74,9 @@ export function WorkflowPageClient() {
         {description && <p className="text-text-muted">{description}</p>}
         <div className="flex flex-wrap items-center gap-1.5">
           <RiskBadge risk={workflow.risk} label={t(riskKey(workflow.risk))} />
-          {workflow.targets?.map((tk) => <Badge key={tk}>{t(targetKey(tk))}</Badge>)}
+          {workflow.targets?.map((tk) => (
+            <Badge key={tk}>{t(targetKey(tk))}</Badge>
+          ))}
         </div>
         <Button size="sm" onClick={handleCopyAll}>
           {t('workflow.copy_all')}

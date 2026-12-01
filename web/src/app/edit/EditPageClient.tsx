@@ -10,6 +10,7 @@ import { useCommand } from '@/hooks/useCommands';
 import { CommandForm } from '@/components/CommandForm';
 import { ToolForm } from '@/app/new/ToolForm';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { NotFoundState } from '@/components/NotFoundState';
 import { EmptyState } from '@/components/ui/EmptyState';
 
 function EditCommand({ id, toolSlug }: { id: string; toolSlug: string }) {
@@ -24,7 +25,7 @@ function EditTool({ slug }: { slug: string }) {
   const { t } = useI18n();
   const { data: tool, isLoading, isError } = useTool(slug);
   if (isLoading) return <Skeleton className="h-64 w-full max-w-2xl" />;
-  if (isError || !tool) return <EmptyState title={t('tool.not_found')} />;
+  if (isError || !tool) return <NotFoundState title={t('tool.not_found')} />;
   return <ToolForm tool={tool} />;
 }
 

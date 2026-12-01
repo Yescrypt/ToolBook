@@ -3,7 +3,18 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, toQuery } from '@/lib/api';
-import type { Category, Icon, Install, LangText, OS, Page, SectionSummary, Tag, ToolDetail, ToolListItem } from '@/lib/types';
+import type {
+  Category,
+  Icon,
+  Install,
+  LangText,
+  OS,
+  Page,
+  SectionSummary,
+  Tag,
+  ToolDetail,
+  ToolListItem,
+} from '@/lib/types';
 
 export function useSections() {
   return useQuery({
@@ -63,7 +74,8 @@ export function useCreateTool() {
 export function usePatchTool(slug: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: PatchToolInput) => apiPatch<ToolDetail>(`/tools/${encodeURIComponent(slug)}`, input),
+    mutationFn: (input: PatchToolInput) =>
+      apiPatch<ToolDetail>(`/tools/${encodeURIComponent(slug)}`, input),
     onSuccess: () => invalidateToolQueries(qc, slug),
   });
 }
@@ -91,7 +103,10 @@ export function useUploadToolIcon(slug: string) {
     mutationFn: (file: File) => {
       const form = new FormData();
       form.append('file', file);
-      return apiUpload<{ type: string; value: string }>(`/tools/${encodeURIComponent(slug)}/icon`, form);
+      return apiUpload<{ type: string; value: string }>(
+        `/tools/${encodeURIComponent(slug)}/icon`,
+        form,
+      );
     },
     onSuccess: () => invalidateToolQueries(qc, slug),
   });
@@ -100,7 +115,8 @@ export function useUploadToolIcon(slug: string) {
 export function useSetToolIcon(slug: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (icon: Icon) => apiPatch<ToolDetail>(`/tools/${encodeURIComponent(slug)}`, { icon }),
+    mutationFn: (icon: Icon) =>
+      apiPatch<ToolDetail>(`/tools/${encodeURIComponent(slug)}`, { icon }),
     onSuccess: () => invalidateToolQueries(qc, slug),
   });
 }
@@ -108,7 +124,8 @@ export function useSetToolIcon(slug: string) {
 export function useSearchSimpleIcons(query: string) {
   return useQuery({
     queryKey: ['simpleicons-search', query],
-    queryFn: () => apiGet<{ items: string[] }>(`/icons/simpleicons/search${toQuery({ q: query, limit: 24 })}`),
+    queryFn: () =>
+      apiGet<{ items: string[] }>(`/icons/simpleicons/search${toQuery({ q: query, limit: 24 })}`),
     enabled: query.trim() !== '',
     staleTime: 60_000,
   });

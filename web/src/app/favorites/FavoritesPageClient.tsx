@@ -39,10 +39,15 @@ export function FavoritesPageClient() {
       )}
 
       {isError && (
-        <EmptyState title={t('error.load_failed')} action={<Button onClick={() => void refetch()}>{t('error.retry')}</Button>} />
+        <EmptyState
+          title={t('error.load_failed')}
+          action={<Button onClick={() => void refetch()}>{t('error.retry')}</Button>}
+        />
       )}
 
-      {data && data.items.length === 0 && <EmptyState icon={<Star size={32} />} title={t('dashboard.no_favorites')} />}
+      {data && data.items.length === 0 && (
+        <EmptyState icon={<Star size={32} />} title={t('dashboard.no_favorites')} />
+      )}
 
       {data && data.items.length > 0 && (
         <div className="space-y-4">

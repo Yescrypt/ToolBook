@@ -21,7 +21,10 @@ export function CategoryTabs({
   const total = categories.reduce((sum, c) => sum + c.command_count, 0);
   const items = [
     { id: '', label: `${t('category.all')} (${total})` },
-    ...categories.map((c) => ({ id: c.slug, label: `${langText(c.name, lang)} (${c.command_count})` })),
+    ...categories.map((c) => ({
+      id: c.slug,
+      label: `${langText(c.name, lang)} (${c.command_count})`,
+    })),
   ];
   return <Tabs items={items} activeId={activeCategory} onChange={onChange} />;
 }

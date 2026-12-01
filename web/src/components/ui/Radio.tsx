@@ -17,7 +17,13 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
 ) {
   return (
     <label className={clsx('inline-flex items-center gap-2 text-text', className)} htmlFor={id}>
-      <input ref={ref} id={id} type="radio" className="h-4 w-4 border-border accent-primary" {...props} />
+      <input
+        ref={ref}
+        id={id}
+        type="radio"
+        className="h-4 w-4 border-border accent-primary"
+        {...props}
+      />
       {label}
     </label>
   );

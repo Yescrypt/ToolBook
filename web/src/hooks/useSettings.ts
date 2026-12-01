@@ -25,7 +25,8 @@ export function usePlaceholderDefaults(): PlaceholderDefaults {
 export function useUpdateSettings() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: Partial<PlaceholderDefaults>) => apiPut<PlaceholderDefaults>('/settings', input),
+    mutationFn: (input: Partial<PlaceholderDefaults>) =>
+      apiPut<PlaceholderDefaults>('/settings', input),
     onSuccess: () => qc.invalidateQueries({ queryKey: SETTINGS_KEY }),
   });
 }

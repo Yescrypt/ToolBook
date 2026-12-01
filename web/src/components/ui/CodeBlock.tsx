@@ -39,11 +39,20 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
         className,
       )}
     >
-      <pre ref={preRef} className="flex-1 overflow-x-auto whitespace-pre font-mono text-sm text-text">
+      <pre
+        ref={preRef}
+        className="flex-1 overflow-x-auto whitespace-pre font-mono text-sm text-text"
+      >
         {code}
       </pre>
       <IconButton
-        aria-label={state === 'idle' ? t('code.copy') : state === 'copied' ? t('code.copied') : t('code.copy_fallback')}
+        aria-label={
+          state === 'idle'
+            ? t('code.copy')
+            : state === 'copied'
+              ? t('code.copied')
+              : t('code.copy_fallback')
+        }
         onClick={handleCopy}
       >
         {state === 'idle' ? '⧉' : '✓'}
