@@ -1,0 +1,50 @@
+# ToolBook — https://github.com/Yescrypt/ToolBook
+# Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+name: Command request
+description: Suggest a command to add to an existing tool.
+labels: ["content", "command-request"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Which tool's data/tools/<slug>.json this belongs in
+      placeholder: nmap
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: Use `{{PLACEHOLDER}}` for anything target-specific (IP, domain, port, wordlist, …) — see SPEC §7 for the full placeholder list.
+      placeholder: "nmap -sV -Pn {{IP}}"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: What it does and why it's useful
+      description: In your own words — not a copy of the man page.
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - passive (doesn't touch the target)
+        - noisy (active scanning)
+        - attack (exploitation / brute force)
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This is for authorized use only.
+          required: true
+        - label: This isn't a near-duplicate of an existing command that only differs by a port/thread count.
+          required: true

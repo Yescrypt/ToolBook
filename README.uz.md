@@ -219,11 +219,9 @@ Shu zahoti barcha buyruqlarda `{{IP}}`, `{{DOMAIN}}`, `{{FILE}}` va boshqalar to
 
 | Buyruq | Vazifa |
 |---|---|
-| `toolbook serve [--port 7777] [--open]` | Ilovani ishga tushirish |
-| `toolbook validate data/` | Data fayllarni tekshirish |
-| `toolbook export --out backup.zip` | Zaxira nusxa |
-| `toolbook import backup.zip` | Zaxiradan tiklash |
-| `toolbook sync [--dry-run]` | GitHub'ga sync |
+| `toolbook serve [--port 7777] [--data-dir DIR]` | Ilovani ishga tushirish |
+| `toolbook validate data/ [--base-dir DIR]` | Data fayllarni tekshirish (`--base-dir` — PR base'ning tekshirilgan nusxasi bilan solishtirib, buyruq ID'sining o'zgarganini ham ushlaydi) |
+| `toolbook sync [--data-dir DIR]` | Bir martalik GitHub sync (cron/systemd timer uchun); zaxira/tiklash — ilovada Settings → Backup |
 | `toolbook new-id` | Yangi buyruq ID |
 | `toolbook --version` | Versiya |
 
@@ -281,7 +279,7 @@ Zaiflik topsangiz: [SECURITY.md](SECURITY.md) (GitHub Security Advisories orqali
 Yangi buyruq yoki tool qo'shmoqchimisiz? Juda yaxshi!
 
 1. Repo'ni **fork** qiling.
-2. `data/tools/<tool>.json` ga buyruq qo'shing (yoki ToolBook'da qo'shib, `toolbook export --data-repo .` qiling).
+2. `data/tools/<tool>.json` ga buyruq qo'shing (yoki ToolBook'da qo'shib, Settings → Sync orqali PR ochilishini kutib turing, yoki yuklab olingan backup ichidan faylni chiqarib oling — [CONTRIBUTING.md](CONTRIBUTING.md) ga qarang).
 3. Lokal tekshiring: `make validate`.
 4. **Pull Request** oching.
 
@@ -304,10 +302,10 @@ Texnik topshiriq: [SPEC.md](SPEC.md)
 
 ## 🗺️ Yo'l xaritasi
 
-- [ ] P0: asos, xavfsizlik, design system
-- [ ] P1–P2: ma'lumot modeli, validator, API
-- [ ] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
-- [ ] P6–P7: workflow'lar, backup, GitHub sync
+- [x] P0: asos, xavfsizlik, design system
+- [x] P1–P2: ma'lumot modeli, validator, API
+- [x] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
+- [x] P6–P7: workflow'lar, backup, GitHub sync
 - [ ] P8–P9: contribution CI, 30+ tool seed data
 - [ ] P10: v1.0.0 release
 

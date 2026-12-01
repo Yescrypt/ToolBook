@@ -1,0 +1,76 @@
+# ToolBook — https://github.com/Yescrypt/ToolBook
+# Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+name: Data validate
+
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'schema/**'
+      - 'ci/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+
+      # A plain checkout of the PR base's data/ for E_ID_CHANGED (SPEC
+      # §15.3) — toolbook validate itself never execs git (CLAUDE.md
+      # restricts that to internal/sync), so the comparison tree is
+      # produced here, in the workflow, instead.
+      - name: Export base data/ for E_ID_CHANGED
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          mkdir -p /tmp/base-data
+          git archive "origin/$BASE_REF" -- data 2>/dev/null \
+            | tar -x -C /tmp/base-data || true
+
+      - name: Run toolbook validate
+        id: validate
+        run: |
+          if go run ./cmd/toolbook validate --base-dir /tmp/base-data data/ > /tmp/validate-output.txt; then
+            echo "exit_code=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "exit_code=1" >> "$GITHUB_OUTPUT"
+          fi
+          cat /tmp/validate-output.txt
+
+      - name: Turn findings into PR annotations
+        if: always()
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib
+          import re
+
+          pattern = re.compile(r'^([^:]+):([^:]*): ([EW]_[A-Z_]+): (.*)$')
+          for line in pathlib.Path('/tmp/validate-output.txt').read_text().splitlines():
+              m = pattern.match(line)
+              if not m:
+                  continue
+              file, pointer, code, message = m.groups()
+              level = 'warning' if code.startswith('W_') else 'error'
+              path = f'data/tools/{file}'
+              if not pathlib.Path(path).exists():
+                  path = f'data/workflows/{file}'
+              pointer_suffix = f' ({pointer})' if pointer else ''
+              print(f'::{level} file={path},title={code}::{message}{pointer_suffix}')
+          PYEOF
+
+      - name: Fail the job if validation found errors
+        if: steps.validate.outputs.exit_code != '0'
+        run: exit 1
+
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
