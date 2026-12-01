@@ -7,7 +7,7 @@ import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Menu, Plus, Search } from 'lucide-react';
+import { Menu, Search } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useSyncStatus } from '@/hooks/useSync';
 import { Input } from '@/components/ui/Input';
@@ -15,6 +15,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { ThemeToggle } from './ThemeToggle';
 import { LangToggle } from './LangToggle';
 import { TargetBar } from './TargetBar';
+import { AddMenu } from './AddMenu';
 
 export const SEARCH_INPUT_ID = 'topbar-search';
 
@@ -74,14 +75,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       <div className="hidden sm:block">
         <LangToggle />
       </div>
-      <Link
-        href="/new"
-        aria-label={t('topbar.add')}
-        className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-full bg-primary px-2.5 text-sm font-medium text-primary-fg shadow-[0_0_20px_var(--color-glow)] transition-transform duration-150 hover:-translate-y-px hover:opacity-95 sm:px-3"
-      >
-        <Plus size={16} aria-hidden="true" className="sm:hidden" />
-        <span className="hidden sm:inline">{t('topbar.add')}</span>
-      </Link>
+      <AddMenu />
     </header>
   );
 }

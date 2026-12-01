@@ -2,7 +2,7 @@
 // Copyright (c) 2026 outis (Yescrypt). MIT License.
 
 import Link from 'next/link';
-import { ExternalLink, FolderGit2, Pencil, Plus, Printer } from 'lucide-react';
+import { ExternalLink, FileJson, FolderGit2, Pencil, Plus, Printer } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText, osKey } from '@/lib/labels';
 import { useSections } from '@/hooks/useTools';
@@ -38,6 +38,13 @@ export function ToolHeader({ tool }: { tool: ToolDetail }) {
           >
             <Plus size={14} aria-hidden="true" />
             {t('command.new')}
+          </Link>
+          <Link
+            href={`/import?tool=${encodeURIComponent(tool.slug)}`}
+            className="inline-flex items-center gap-1.5 text-sm text-secondary hover:underline print:hidden"
+          >
+            <FileJson size={14} aria-hidden="true" />
+            {t('add.import')}
           </Link>
           <Link
             href={`/edit?tool=${encodeURIComponent(tool.slug)}`}
