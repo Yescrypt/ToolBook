@@ -1,0 +1,3463 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "gobuster",
+    "name": "Gobuster",
+    "section": "web",
+    "description": {
+      "uz": "Go'da yozilgan ko'p rejimli brute-force vositasi: katalog/fayl (dir), DNS subdomain (dns), virtual host (vhost), S3 bucket, TFTP va boshqalar.",
+      "en": "A multi-mode brute-forcer written in Go: directories/files (dir), DNS subdomains (dns), virtual hosts (vhost), S3 buckets, TFTP and more."
+    },
+    "homepage": "https://github.com/OJ/gobuster",
+    "repo": "https://github.com/OJ/gobuster",
+    "icon": {
+      "type": "letter",
+      "value": "G"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y gobuster"
+      },
+      {
+        "method": "brew",
+        "command": "brew install gobuster"
+      },
+      {
+        "method": "go",
+        "command": "go install github.com/OJ/gobuster/v3@latest"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "dir-mode",
+      "order": 10,
+      "name": {
+        "uz": "Katalog va fayl topish (dir)",
+        "en": "Directory & file discovery (dir)"
+      }
+    },
+    {
+      "slug": "dns-mode",
+      "order": 20,
+      "name": {
+        "uz": "Subdomain topish (dns)",
+        "en": "Subdomain discovery (dns)"
+      }
+    },
+    {
+      "slug": "vhost-mode",
+      "order": 30,
+      "name": {
+        "uz": "Virtual host topish (vhost)",
+        "en": "Virtual host discovery (vhost)"
+      }
+    },
+    {
+      "slug": "other-modes",
+      "order": 40,
+      "name": {
+        "uz": "Boshqa rejimlar (s3, gcs, tftp, fuzz)",
+        "en": "Other modes (s3, gcs, tftp, fuzz)"
+      }
+    },
+    {
+      "slug": "filtering-output",
+      "order": 50,
+      "name": {
+        "uz": "Filtrlash va chiqish",
+        "en": "Filtering & output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RF4GK2J20K7XP24ZA3S26X",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Oddiy katalog va fayl qidirish",
+        "en": "Basic directory and file brute-force"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist'dagi har bir so'zni yo'l sifatida sinab, mavjud katalog va fayllarni topadi. Veb-ilovani birinchi marta o'rganishda ishlating.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Tries each wordlist entry as a path and reports the ones that exist. A good first pass on a web app.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4J8SBFNEN2Z4JF6YJF8C",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Kengaytmalar bilan qidirish",
+        "en": "Search with file extensions"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -x php,txt,bak",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'zni berilgan kengaytmalar bilan ham sinaydi. Server tilini bilsangiz (php, asp) mos kengaytma tanlang.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Har bir so'zga qo'shiladigan kengaytmalar ro'yxati (vergul bilan)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x php,txt,bak"
+        },
+        "en": {
+          "summary": "Also tries each word with the given extensions. Pick extensions that match the server stack.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Comma-separated extensions appended to each word."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x php,txt,bak"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4KYBBSZECDY6CTE9F6Q5",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Veb-ilova fayllari kengaytmalari",
+        "en": "Web app source and data extensions"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -x html,js,json,xml -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Statik va ma'lumot fayllarini (html, js, json, xml) qidiradi; JS fayllardan keyin endpoint'lar topish mumkin.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Har bir so'zga qo'shiladigan kengaytmalar ro'yxati (vergul bilan)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x html,js,json,xml -t 50"
+        },
+        "en": {
+          "summary": "Looks for static and data files (html, js, json, xml); JS files often reveal further endpoints.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Comma-separated extensions appended to each word."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x html,js,json,xml -t 50"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4NT9CZC244E02GXXG29E",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Zaxira va eski fayllar",
+        "en": "Backup and leftover files"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -x bak,old,orig,zip,tar,gz,swp",
+      "explanation": {
+        "uz": {
+          "summary": "Dasturchi qoldirgan zaxira nusxalarni qidiradi; ular ba'zan manba kod yoki maxfiy ma'lumot beradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Har bir so'zga qo'shiladigan kengaytmalar ro'yxati (vergul bilan)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x bak,old,orig,zip,tar,gz,swp"
+        },
+        "en": {
+          "summary": "Hunts for backup copies developers left behind; they can expose source code or secrets.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Comma-separated extensions appended to each word."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x bak,old,orig,zip,tar,gz,swp"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4QHT7J9W7KXF7TBEAK58",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Konfiguratsiya fayllarini qidirish",
+        "en": "Find configuration files"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -x conf,config,yml,xml,ini",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq qolgan sozlama fayllarini qidiradi; ularda ulanish ma'lumotlari bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Har bir so'zga qo'shiladigan kengaytmalar ro'yxati (vergul bilan)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x conf,config,yml,xml,ini"
+        },
+        "en": {
+          "summary": "Looks for exposed config files that may hold connection details.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Comma-separated extensions appended to each word."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x conf,config,yml,xml,ini"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4S75X0NV2KW8CKNEZK59",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Backup variantlarini avtomatik sinash",
+        "en": "Auto-probe backup variants"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -d",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan har bir fayl uchun .bak, ~ kabi zaxira variantlarini ham tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Backup fayllarni (.bak, ~ kabi) ham qidiradi (dir); dns'da -d domen."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -d"
+        },
+        "en": {
+          "summary": "For every found item, also probes common backup variants such as .bak or a trailing tilde.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Also probes backup variants (dir); in dns mode, -d is the domain."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -d"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4TSMWY23GHGPY56HKY1S",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Faqat kerakli status kodlarni ko'rsatish",
+        "en": "Show only chosen status codes"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -s 200,204,301,302,307,401,403 -b \"\"",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat tanlangan status kodlarni chiqaradi. -s ishlatilganda standart blacklist'ni -b \"\" bilan bo'shatish kerak.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Ko'rsatiladigan status kodlar; ishlatilganda -b \"\" ham berilishi kerak."
+            },
+            {
+              "flag": "-b",
+              "desc": "Yashiriladigan (blacklist) status kodlar."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -s 200,204,301,302,307,401,403 -b \"\""
+        },
+        "en": {
+          "summary": "Prints only the chosen status codes. The default blacklist must be emptied with -b \"\" when -s is used.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Status codes to show; must be paired with -b \"\" when used."
+            },
+            {
+              "flag": "-b",
+              "desc": "Status codes to hide (blacklist)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -s 200,204,301,302,307,401,403 -b \"\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4WJ29CNG7GJE5EWDDV4W",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Status kodlarni yashirish",
+        "en": "Hide unwanted status codes"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -b 404,403",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatmoqchi bo'lmagan kodlarni (masalan 403) blacklist'ga qo'shadi; chiqish toza bo'ladi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Yashiriladigan (blacklist) status kodlar."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -b 404,403"
+        },
+        "en": {
+          "summary": "Adds codes you do not care about (e.g. 403) to the blacklist for a cleaner output.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Status codes to hide (blacklist)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -b 404,403"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4YBTQA0QF66ARP126RG7",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Self-signed HTTPS'ni skanerlash",
+        "en": "Scan HTTPS with a bad certificate"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -k",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat xato bo'lsa ham ulanadi. Ichki stend va CTF mashinalarida kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "TLS sertifikat tekshiruvini o'chiradi (self-signed uchun)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -k"
+        },
+        "en": {
+          "summary": "Connects even if the certificate is invalid. Common on internal hosts and CTF boxes.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Skips TLS certificate verification (self-signed certs)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -k"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF504NSG9BRBC88M4SY2NJ",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Thread sonini sozlash",
+        "en": "Tune thread count"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel so'rovlar sonini o'zgartiradi. Ko'p bo'lsa tez, lekin server sekinlashishi yoki bloklashi mumkin.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50"
+        },
+        "en": {
+          "summary": "Changes the number of parallel requests. More is faster but may overload or trigger blocking.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF51YA88X1VC1YKW5JD4P1",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Redirect'larga ergashish",
+        "en": "Follow redirects"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -r",
+      "explanation": {
+        "uz": {
+          "summary": "301/302 javoblarga ergashib, yakuniy sahifa statusini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Redirect'larga ergashadi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -r"
+        },
+        "en": {
+          "summary": "Follows 301/302 responses and reports the final page status.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Follows redirects."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -r"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF53R1RJ9EE9G6RG5VVKRY",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Wildcard javobda davom etish",
+        "en": "Continue on wildcard responses"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} --wildcard",
+      "explanation": {
+        "uz": {
+          "summary": "Server har qanday yo'lga bir xil javob qaytarsa, gobuster to'xtaydi; bu flag majburan davom ettiradi.",
+          "flags": [
+            {
+              "flag": "--wildcard",
+              "desc": "Wildcard javob aniqlansa ham ishni davom ettiradi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --wildcard"
+        },
+        "en": {
+          "summary": "If the server answers every path the same way, gobuster stops; this forces it to continue.",
+          "flags": [
+            {
+              "flag": "--wildcard",
+              "desc": "Keeps going even when a wildcard response is detected."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --wildcard"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF55J1JSYB04T6N4DM6SCA",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Maxsus User-Agent",
+        "en": "Custom User-Agent"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -a \"Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "Standart gobuster User-Agent'ini brauzerga o'xshatadi; oddiy filtrlardan o'tishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maxsus User-Agent sarlavhasi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -a \"Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0\""
+        },
+        "en": {
+          "summary": "Replaces the default gobuster User-Agent with a browser-like one to pass simple filters.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Custom User-Agent header."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -a \"Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF578MY6WX54V9FDCA19SP",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Maxsus sarlavha qo'shish",
+        "en": "Add a custom header"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -H \"X-Forwarded-For: 127.0.0.1\"",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovga qo'shimcha sarlavha qo'shadi. Takrorlash mumkin: -H ni bir necha marta bering.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha (\"Nom: qiymat\")."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -H \"X-Forwarded-For: 127.0.0.1\""
+        },
+        "en": {
+          "summary": "Adds an extra header to every request. Repeat -H for several headers.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Extra HTTP header (\"Name: value\")."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -H \"X-Forwarded-For: 127.0.0.1\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF58X0T95PRTW1X1YB37HP",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Cookie bilan autentifikatsiyalangan skan",
+        "en": "Authenticated scan with a cookie"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -c \"session=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Login qilingan sessiya cookie'si bilan faqat kirgandan keyin ko'rinadigan yo'llarni topadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Cookie qiymati (dir/vhost'da) yoki CNAME ko'rsatish (dns'da)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -c \"session=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Uses a session cookie to discover paths visible only after login.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Cookie value (dir/vhost) or show CNAME records (dns)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -c \"session=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5AFNX32V0MAQSJ9HGEWJ",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Basic auth bilan skan",
+        "en": "Scan behind basic auth"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -U {{USER}} -P <PASSWORD>",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP Basic autentifikatsiya orqasidagi yo'llarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Basic auth uchun foydalanuvchi nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Basic auth uchun parol."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -U admin -P <PASSWORD>"
+        },
+        "en": {
+          "summary": "Brute-forces paths protected by HTTP Basic authentication.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Username for basic auth."
+            },
+            {
+              "flag": "-P",
+              "desc": "Password for basic auth."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -U admin -P <PASSWORD>"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5C33ZXM9GC0XVGG9HJ21",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Natijani faylga saqlash",
+        "en": "Save results to a file"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan yo'llarni faylga yozadi; keyin hisobot yoki boshqa vositalarga berish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -o gobuster.txt"
+        },
+        "en": {
+          "summary": "Writes findings to a file for later reporting or piping into other tools.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -o gobuster.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5DPEYJ896GV1EV5DBHME",
+      "category": "dir-mode",
+      "title": {
+        "uz": "So'rovlar orasiga kechikish",
+        "en": "Add delay between requests"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -t 5 --delay 200ms",
+      "explanation": {
+        "uz": {
+          "summary": "Thread'ni kamaytirib va kechikish qo'shib, rate-limit yoki WAF'ga tushmaslikka harakat qiladi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kutish (masalan 200ms)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 5 --delay 200ms"
+        },
+        "en": {
+          "summary": "Lowers threads and adds a delay to stay under rate limits or WAF thresholds.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Pause between requests (e.g. 200ms)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 5 --delay 200ms"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5F8H58J7XSCM1XGH93R5",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Progress'siz toza chiqish",
+        "en": "Clean output without progress"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -z",
+      "explanation": {
+        "uz": {
+          "summary": "Progress satrini o'chiradi; log yoki fayl bilan ishlaganda chiqish toza bo'ladi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Progress ko'rsatkichini o'chiradi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -z"
+        },
+        "en": {
+          "summary": "Disables the progress line, giving clean output for logs and files.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Disables the progress output."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -z"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5GV8SRFG9K4TSNFP1E2M",
+      "category": "filtering-output",
+      "title": {
+        "uz": "To'liq URL chiqarish",
+        "en": "Print full URLs"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -e",
+      "explanation": {
+        "uz": {
+          "summary": "Natijada faqat yo'l emas, to'liq URL'ni chiqaradi; boshqa vositalarga nusxalash oson.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "To'liq URL'ni chiqaradi (expanded)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -e"
+        },
+        "en": {
+          "summary": "Prints full URLs instead of relative paths, easy to feed into other tools.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Prints full URLs (expanded mode)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -e"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5JM5084AQWB71W3RQZHZ",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Javob uzunligini ko'rsatish",
+        "en": "Show response length"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -l",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir natija yonida javob hajmini ko'rsatadi; soxta (bir xil o'lchamli) javoblarni ajratishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Natijada javob uzunligini ko'rsatadi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -l"
+        },
+        "en": {
+          "summary": "Shows the response size next to each hit, helping spot fake same-size responses.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Shows response length in the output."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -l"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5MA75C4477TAW5XTRM9R",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Aniq uzunlikdagi javoblarni yashirish",
+        "en": "Exclude responses by length"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} --exclude-length 1234",
+      "explanation": {
+        "uz": {
+          "summary": "Soft-404 sahifalar bir xil o'lchamda bo'lsa, shu o'lchamni chiqarib tashlaydi (1234 o'rniga o'z qiymatingiz).",
+          "flags": [
+            {
+              "flag": "--exclude-length",
+              "desc": "Berilgan javob uzunligidagi natijalarni yashiradi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --exclude-length 1234"
+        },
+        "en": {
+          "summary": "When soft-404 pages share one size, this filters that size out (replace 1234 with your value).",
+          "flags": [
+            {
+              "flag": "--exclude-length",
+              "desc": "Hides results with the given response length."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --exclude-length 1234"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5NWE8EES8J0DZEHA7WG6",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Burp orqali proxy",
+        "en": "Route through an intercepting proxy"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -p http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikni Burp yoki ZAP kabi proxy orqali o'tkazadi; so'rovlarni ko'rib chiqish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "HTTP proxy manzili."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -p http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Sends traffic through Burp or ZAP so you can inspect the requests.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "HTTP proxy address."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -p http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5QEREFPNJ047670J7ZH6",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Timeout va qayta urinish",
+        "en": "Timeout and retries"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} --timeout 30s --retry --retry-attempts 3",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin yoki beqaror serverlarda so'rov vaqtini oshiradi va xatoda qayta urinadi.",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Har bir so'rov uchun kutish vaqti."
+            },
+            {
+              "flag": "--retry",
+              "desc": "Xato bo'lganda so'rovni qayta urinadi."
+            },
+            {
+              "flag": "--retry-attempts",
+              "desc": "Qayta urinishlar soni."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --timeout 30s --retry --retry-attempts 3"
+        },
+        "en": {
+          "summary": "For slow or flaky servers: longer timeout and automatic retries on errors.",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Per-request timeout."
+            },
+            {
+              "flag": "--retry",
+              "desc": "Retries failed requests."
+            },
+            {
+              "flag": "--retry-attempts",
+              "desc": "Number of retry attempts."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --timeout 30s --retry --retry-attempts 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5S692BCQ1DDYENGXKS8Y",
+      "category": "dir-mode",
+      "title": {
+        "uz": "POST metodi bilan qidirish",
+        "en": "Brute-force with POST"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -m POST",
+      "explanation": {
+        "uz": {
+          "summary": "GET o'rniga POST yuboradi; faqat POST qabul qiladigan endpoint'larni topishda foydali.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metod (dir/fuzz'da) yoki maksimal fayl soni (s3/gcs'da)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -m POST"
+        },
+        "en": {
+          "summary": "Sends POST instead of GET; useful for endpoints that only accept POST.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method (dir/fuzz) or max files to list (s3/gcs)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -m POST"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5TTRH2SSG0ZH87M3CRY3",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Katalog oxiriga / qo'shish",
+        "en": "Append trailing slash"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -f",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'zga / qo'shadi; katalog va fayl farqini aniqroq ko'rish mumkin.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Har bir so'rovga oxirida / qo'shadi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -f"
+        },
+        "en": {
+          "summary": "Appends / to each word, which helps tell directories from files.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Appends a trailing slash to each request."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -f"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5WCT79QK4RKY1YET30E9",
+      "category": "filtering-output",
+      "title": {
+        "uz": "Xato xabarlarisiz va statussiz chiqish",
+        "en": "Minimal output without errors or status"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} -q --no-error -n",
+      "explanation": {
+        "uz": {
+          "summary": "Banner, xato va status kodlarni yashirib, faqat topilgan yo'llar ro'yxatini beradi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Banner va ortiqcha chiqishni o'chiradi."
+            },
+            {
+              "flag": "--no-error",
+              "desc": "Xato xabarlarini ko'rsatmaydi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Natijada status kodni ko'rsatmaydi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -q --no-error -n"
+        },
+        "en": {
+          "summary": "Hides banner, errors and status codes, leaving a plain list of found paths.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Hides the banner and extra output."
+            },
+            {
+              "flag": "--no-error",
+              "desc": "Suppresses error messages."
+            },
+            {
+              "flag": "-n",
+              "desc": "Hides status codes in the output."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -q --no-error -n"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5Y3H3CVNSXGWKHMR3DCH",
+      "category": "dir-mode",
+      "title": {
+        "uz": "API yo'llarini qidirish",
+        "en": "Enumerate API paths"
+      },
+      "command": "gobuster dir -u {{URL}}/api/ -w {{WORDLIST}} -s 200,201,204,401,403,405 -b \"\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki yo'ldagi API endpoint'larni qidiradi; 401/403/405 ham endpoint mavjudligini bildiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Ko'rsatiladigan status kodlar; ishlatilganda -b \"\" ham berilishi kerak."
+            },
+            {
+              "flag": "-b",
+              "desc": "Yashiriladigan (blacklist) status kodlar."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com/api/ -w /usr/share/seclists/Discovery/Web-Content/common.txt -s 200,201,204,401,403,405 -b \"\""
+        },
+        "en": {
+          "summary": "Brute-forces a sub-path for API endpoints; 401/403/405 also reveal that an endpoint exists.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Status codes to show; must be paired with -b \"\" when used."
+            },
+            {
+              "flag": "-b",
+              "desc": "Status codes to hide (blacklist)."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com/api/ -w /usr/share/seclists/Discovery/Web-Content/common.txt -s 200,201,204,401,403,405 -b \"\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5ZNJFKC1XFNDAQXWSJ7Y",
+      "category": "dir-mode",
+      "title": {
+        "uz": "Pattern fayli bilan skan",
+        "en": "Scan using a pattern file"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{WORDLIST}} --pattern {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Pattern fayldagi shablonlar bo'yicha so'zni o'zgartiradi ({GOBUSTER} o'rniga so'z qo'yiladi).",
+          "flags": [
+            {
+              "flag": "--pattern",
+              "desc": "Pattern fayli; {GOBUSTER} o'rniga so'z qo'yiladi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --pattern urls.txt"
+        },
+        "en": {
+          "summary": "Expands each word through templates in the pattern file ({GOBUSTER} is replaced by the word).",
+          "flags": [
+            {
+              "flag": "--pattern",
+              "desc": "Pattern file; {GOBUSTER} is replaced by each word."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --pattern urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF618PNBQFDZ1CZFB4XJ4D",
+      "category": "dns-mode",
+      "title": {
+        "uz": "Subdomain'larni topish",
+        "en": "Subdomain brute-force"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist so'zlarini subdomain sifatida DNS orqali tekshiradi. Recon'ning boshlang'ich bosqichi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt"
+        },
+        "en": {
+          "summary": "Resolves each wordlist entry as a subdomain over DNS. A common first recon step.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF62VK2SNS5D4RKT4Q071B",
+      "category": "dns-mode",
+      "title": {
+        "uz": "IP manzillar bilan",
+        "en": "Show resolved IPs"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -i",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'larning IP manzillarini ham ko'rsatadi; hostlarni guruhlash uchun qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-i",
+              "desc": "Topilgan subdomain IP manzillarini ko'rsatadi."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -i"
+        },
+        "en": {
+          "summary": "Prints IP addresses for each found subdomain, useful for grouping hosts.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-i",
+              "desc": "Shows IP addresses for found subdomains."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -i"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF64KFC3KJ3WV038PSAVVG",
+      "category": "dns-mode",
+      "title": {
+        "uz": "CNAME yozuvlarini ko'rsatish",
+        "en": "Show CNAME records"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -c",
+      "explanation": {
+        "uz": {
+          "summary": "CNAME ko'rsatadi; uchinchi tomon xizmatga yo'naltirilgan subdomain'lar takeover uchun belgi bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie qiymati (dir/vhost'da) yoki CNAME ko'rsatish (dns'da)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -c"
+        },
+        "en": {
+          "summary": "Shows CNAMEs; subdomains pointing to third-party services can hint at takeover candidates.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie value (dir/vhost) or show CNAME records (dns)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -c"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF667CKACVEXGBC5SN3YCJ",
+      "category": "dns-mode",
+      "title": {
+        "uz": "Maxsus DNS resolver",
+        "en": "Use a custom resolver"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -r 192.0.2.53:53",
+      "explanation": {
+        "uz": {
+          "summary": "Tizim resolver o'rniga o'zingiz ko'rsatgan DNS serverdan foydalanadi; ichki DNS yoki tez resolver uchun.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-r",
+              "desc": "Maxsus DNS resolver (host:port)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -r 192.0.2.53:53"
+        },
+        "en": {
+          "summary": "Queries a DNS server you choose instead of the system resolver; handy for internal or faster DNS.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-r",
+              "desc": "Custom DNS resolver (host:port)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -r 192.0.2.53:53"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF67VP4PRT9TJEPT0M82V2",
+      "category": "dns-mode",
+      "title": {
+        "uz": "Wildcard DNS'da davom etish",
+        "en": "Continue past wildcard DNS"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} --wildcard",
+      "explanation": {
+        "uz": {
+          "summary": "Domen har qanday nomga javob bersa ham skanni davom ettiradi; natijalarni qo'lda filtrlash kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--wildcard",
+              "desc": "Wildcard javob aniqlansa ham ishni davom ettiradi."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --wildcard"
+        },
+        "en": {
+          "summary": "Keeps scanning even when the zone answers for any name; you must filter results manually.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--wildcard",
+              "desc": "Keeps going even when a wildcard response is detected."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --wildcard"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF69GDV1SQDFJ1NSKC2BBH",
+      "category": "dns-mode",
+      "title": {
+        "uz": "DNS thread va timeout",
+        "en": "DNS threads and timeout"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -t {{THREADS}} --timeout 5s",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel so'rovlar sonini va javob kutish vaqtini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Har bir so'rov uchun kutish vaqti."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 50 --timeout 5s"
+        },
+        "en": {
+          "summary": "Controls DNS concurrency and per-query timeout.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Per-request timeout."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 50 --timeout 5s"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6B3MXKRPSSXZAD11AASW",
+      "category": "dns-mode",
+      "title": {
+        "uz": "DNS so'rovlariga kechikish",
+        "en": "Throttle DNS queries"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -t 5 --delay 100ms",
+      "explanation": {
+        "uz": {
+          "summary": "Resolver'ni haddan ortiq yuklamaslik va rate-limit'ga tushmaslik uchun sekinroq ishlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kutish (masalan 200ms)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 5 --delay 100ms"
+        },
+        "en": {
+          "summary": "Slows queries to avoid hammering the resolver or hitting rate limits.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Pause between requests (e.g. 200ms)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 5 --delay 100ms"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6CRH0NEGQJA8RX9B60P8",
+      "category": "dns-mode",
+      "title": {
+        "uz": "Faqat subdomain nomlarini chiqarish",
+        "en": "Output bare subdomain names"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -q -z -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va progress'siz faqat topilganlarni faylga yozadi; boshqa vositalarga berish oson.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-q",
+              "desc": "Banner va ortiqcha chiqishni o'chiradi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Progress ko'rsatkichini o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -q -z -o gobuster.txt"
+        },
+        "en": {
+          "summary": "Writes only hits to a file without banner or progress, ready for other tools.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-q",
+              "desc": "Hides the banner and extra output."
+            },
+            {
+              "flag": "-z",
+              "desc": "Disables the progress output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -q -z -o gobuster.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6EGESEATHY06Z1Y5P3W6",
+      "category": "dns-mode",
+      "title": {
+        "uz": "Subdomain'ga qo'shimcha pattern",
+        "en": "Apply a pattern to words"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} --pattern {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Pattern fayl orqali so'zlarni o'zgartiradi, masalan dev-{GOBUSTER} yoki {GOBUSTER}-api kabi nomlar uchun.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--pattern",
+              "desc": "Pattern fayli; {GOBUSTER} o'rniga so'z qo'yiladi."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --pattern urls.txt"
+        },
+        "en": {
+          "summary": "Rewrites words through a pattern file, e.g. dev-{GOBUSTER} or {GOBUSTER}-api style names.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--pattern",
+              "desc": "Pattern file; {GOBUSTER} is replaced by each word."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt --pattern urls.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6G6K6MA15EJ4QA2XB3W8",
+      "category": "dns-mode",
+      "title": {
+        "uz": "Ichki zona uchun subdomain skan",
+        "en": "Internal zone subdomain scan"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{WORDLIST}} -r 192.0.2.53 -i -c",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki DNS serverga IP va CNAME bilan birga so'rov yuboradi; ichki infratuzilmani xaritalash uchun.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-r",
+              "desc": "Maxsus DNS resolver (host:port)."
+            },
+            {
+              "flag": "-i",
+              "desc": "Topilgan subdomain IP manzillarini ko'rsatadi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie qiymati (dir/vhost'da) yoki CNAME ko'rsatish (dns'da)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -r 192.0.2.53 -i -c"
+        },
+        "en": {
+          "summary": "Queries an internal DNS server and shows IPs and CNAMEs to map internal infrastructure.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to enumerate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-r",
+              "desc": "Custom DNS resolver (host:port)."
+            },
+            {
+              "flag": "-i",
+              "desc": "Shows IP addresses for found subdomains."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie value (dir/vhost) or show CNAME records (dns)."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -r 192.0.2.53 -i -c"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6HV690HVEFQ4AS6TRJDY",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "Virtual host topish",
+        "en": "Virtual host discovery"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta IP ortidagi virtual host'larni Host sarlavhasini o'zgartirib qidiradi. DNS'da yo'q ichki sayt nomlarini topadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain"
+        },
+        "en": {
+          "summary": "Finds virtual hosts behind one IP by changing the Host header, including names missing from DNS.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6KCN49TAJ9B6JKDG78ZB",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "IP manzil va domen bilan vhost",
+        "en": "Vhost against an IP with a domain"
+      },
+      "command": "gobuster vhost -u http://10.0.0.1 -w {{WORDLIST}} --append-domain --domain {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Server IP'siga so'rov yuborib, Host sarlavhasiga so'z va domen birikmasini qo'yadi. Domen DNS'da bo'lmagan CTF/ichki tarmoqlarda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "--domain",
+              "desc": "Vhost uchun domen (Host sarlavhasida ishlatiladi)."
+            }
+          ],
+          "example": "gobuster vhost -u http://10.0.0.1 -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain --domain example.com"
+        },
+        "en": {
+          "summary": "Hits the server IP while setting Host to the word plus domain. Useful on CTFs or internal nets without DNS.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "--domain",
+              "desc": "Domain used for the Host header in vhost mode."
+            }
+          ],
+          "example": "gobuster vhost -u http://10.0.0.1 -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain --domain example.com"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6MXX3F3ZTZQ10CA8RA5G",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "Vhost'da soxta natijalarni olib tashlash",
+        "en": "Filter vhost false positives"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain --exclude-length 612",
+      "explanation": {
+        "uz": {
+          "summary": "Standart (mavjud bo'lmagan host) javobi o'lchamini yashiradi; faqat haqiqiy vhost'lar qoladi (612 o'rniga o'z qiymatingiz).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "--exclude-length",
+              "desc": "Berilgan javob uzunligidagi natijalarni yashiradi."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain --exclude-length 612"
+        },
+        "en": {
+          "summary": "Hides the default (non-existent host) response size so only real vhosts remain (use your own value for 612).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "--exclude-length",
+              "desc": "Hides results with the given response length."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain --exclude-length 612"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6PG6E67PCCAF5TJ1KWJ2",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "HTTPS vhost skan",
+        "en": "Vhost over HTTPS"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain -k",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS serverda self-signed sertifikatni e'tiborsiz qoldirib vhost qidiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "-k",
+              "desc": "TLS sertifikat tekshiruvini o'chiradi (self-signed uchun)."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -k"
+        },
+        "en": {
+          "summary": "Brute-forces vhosts on an HTTPS server while ignoring certificate errors.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "-k",
+              "desc": "Skips TLS certificate verification (self-signed certs)."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -k"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6R20D7C0G4QV07VCHTF8",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "Vhost tezligini sozlash",
+        "en": "Tune vhost speed"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain -t {{THREADS}} --delay 100ms",
+      "explanation": {
+        "uz": {
+          "summary": "Thread va kechikishni sozlaydi; barqaror skan uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kutish (masalan 200ms)."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -t 50 --delay 100ms"
+        },
+        "en": {
+          "summary": "Adjusts threads and delay for a steadier scan.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Pause between requests (e.g. 200ms)."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -t 50 --delay 100ms"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6SMEFKTK59DV65X2YH8C",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "Vhost'da redirect va sarlavhalar",
+        "en": "Vhost with redirects and headers"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain -r -H \"X-Forwarded-For: 127.0.0.1\"",
+      "explanation": {
+        "uz": {
+          "summary": "Redirect'larga ergashadi va maxsus sarlavha qo'shadi; ba'zi proxy orqasidagi host'lar uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "-r",
+              "desc": "Redirect'larga ergashadi."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha (\"Nom: qiymat\")."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -r -H \"X-Forwarded-For: 127.0.0.1\""
+        },
+        "en": {
+          "summary": "Follows redirects and adds a custom header; handy behind some reverse proxies.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "-r",
+              "desc": "Follows redirects."
+            },
+            {
+              "flag": "-H",
+              "desc": "Extra HTTP header (\"Name: value\")."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -r -H \"X-Forwarded-For: 127.0.0.1\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6VB1GR6Z7FH7QAA04PWG",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "Vhost natijasini saqlash",
+        "en": "Save vhost results"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain -q -z -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Toza chiqish bilan natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "-q",
+              "desc": "Banner va ortiqcha chiqishni o'chiradi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Progress ko'rsatkichini o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -q -z -o gobuster.txt"
+        },
+        "en": {
+          "summary": "Writes clean results to a file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "-q",
+              "desc": "Hides the banner and extra output."
+            },
+            {
+              "flag": "-z",
+              "desc": "Disables the progress output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -q -z -o gobuster.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6WWPH1JCCB4FFJWTNFYG",
+      "category": "vhost-mode",
+      "title": {
+        "uz": "Vhost'ni Cookie bilan skan",
+        "en": "Vhost scan with cookie"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{WORDLIST}} --append-domain -c \"session=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya cookie'si talab qiladigan muhitda vhost qidiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Wordlist so'ziga domenni qo'shadi (so'z va domen birikmasi); zamonaviy versiyalarda vhost uchun shart."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie qiymati (dir/vhost'da) yoki CNAME ko'rsatish (dns'da)."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -c \"session=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Searches for vhosts in environments that require a session cookie.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends the domain to each word (word plus domain); needed for vhost in current versions."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie value (dir/vhost) or show CNAME records (dns)."
+            }
+          ],
+          "example": "gobuster vhost -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --append-domain -c \"session=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6YFY8DT8SY2GH0739E9X",
+      "category": "other-modes",
+      "title": {
+        "uz": "S3 bucket nomlarini topish",
+        "en": "Enumerate S3 buckets"
+      },
+      "command": "gobuster s3 -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist'dagi nomlar bo'yicha ochiq S3 bucket'larni qidiradi. Kompaniya nomiga asoslangan wordlist ishlating.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            }
+          ],
+          "example": "gobuster s3 -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Probes bucket names from the wordlist for exposed S3 buckets. Use a company-based wordlist.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            }
+          ],
+          "example": "gobuster s3 -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF702KE00DKNQ965D0KD5G",
+      "category": "other-modes",
+      "title": {
+        "uz": "S3 bucket - thread va fayl limiti",
+        "en": "S3 buckets with threads and file limit"
+      },
+      "command": "gobuster s3 -w {{WORDLIST}} -t {{THREADS}} -m 10",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar bilan tezlashtiradi va har bir bucket'dan ro'yxatga olinadigan fayllar sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP metod (dir/fuzz'da) yoki maksimal fayl soni (s3/gcs'da)."
+            }
+          ],
+          "example": "gobuster s3 -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50 -m 10"
+        },
+        "en": {
+          "summary": "Speeds up the scan and caps how many files are listed per bucket.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP method (dir/fuzz) or max files to list (s3/gcs)."
+            }
+          ],
+          "example": "gobuster s3 -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50 -m 10"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF71P6MM3824NKF5ND6AVV",
+      "category": "other-modes",
+      "title": {
+        "uz": "Google Cloud Storage bucket qidirish",
+        "en": "Enumerate GCS buckets"
+      },
+      "command": "gobuster gcs -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist bo'yicha ochiq Google Cloud Storage bucket'larini qidiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            }
+          ],
+          "example": "gobuster gcs -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Probes wordlist names for exposed Google Cloud Storage buckets.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            }
+          ],
+          "example": "gobuster gcs -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF736YJ63F6K003RKZZ3V8",
+      "category": "other-modes",
+      "title": {
+        "uz": "GCS bucket - natijani saqlash",
+        "en": "GCS buckets saved to a file"
+      },
+      "command": "gobuster gcs -w {{WORDLIST}} -t {{THREADS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "GCS bucket skanini tezlashtirib, natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar (thread) soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "gobuster gcs -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50 -o gobuster.txt"
+        },
+        "en": {
+          "summary": "Runs the GCS scan with more threads and saves the output.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "gobuster gcs -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50 -o gobuster.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF74S1QGZMT2R4N39NPJ3Y",
+      "category": "other-modes",
+      "title": {
+        "uz": "TFTP server fayllarini topish",
+        "en": "Enumerate TFTP files"
+      },
+      "command": "gobuster tftp -s 10.0.0.1 -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "TFTP serverda mavjud fayl nomlarini sinaydi. Konfiguratsiya yoki firmware fayllari topilishi mumkin.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TFTP server manzili."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            }
+          ],
+          "example": "gobuster tftp -s 10.0.0.1 -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Tries file names on a TFTP server, which may leak config or firmware files.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TFTP server address."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            }
+          ],
+          "example": "gobuster tftp -s 10.0.0.1 -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF767FJ0D9HQDM0HTHPFAC",
+      "category": "other-modes",
+      "title": {
+        "uz": "TFTP - timeout bilan",
+        "en": "TFTP with timeout"
+      },
+      "command": "gobuster tftp -s 10.0.0.1 -w {{WORDLIST}} --timeout 3s",
+      "explanation": {
+        "uz": {
+          "summary": "UDP asosidagi TFTP sekin javob bersa, kutish vaqtini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TFTP server manzili."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Har bir so'rov uchun kutish vaqti."
+            }
+          ],
+          "example": "gobuster tftp -s 10.0.0.1 -w /usr/share/seclists/Discovery/Web-Content/common.txt --timeout 3s"
+        },
+        "en": {
+          "summary": "Tunes the wait time because TFTP over UDP can answer slowly.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TFTP server address."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Per-request timeout."
+            }
+          ],
+          "example": "gobuster tftp -s 10.0.0.1 -w /usr/share/seclists/Discovery/Web-Content/common.txt --timeout 3s"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF77SWD492DK8KDVCTFXBX",
+      "category": "other-modes",
+      "title": {
+        "uz": "Fuzz rejimi: URL ichida FUZZ",
+        "en": "Fuzz mode with FUZZ keyword"
+      },
+      "command": "gobuster fuzz -u {{URL}}/FUZZ -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "FUZZ so'zi o'rniga wordlist qiymatlarini qo'yadi. URL'ning istalgan qismini fuzz qilish mumkin.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Replaces the FUZZ keyword with wordlist values, so any part of the request can be fuzzed.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF79FDKHN10V8GGGYWJN39",
+      "category": "other-modes",
+      "title": {
+        "uz": "Parametr qiymatini fuzz qilish",
+        "en": "Fuzz a parameter value"
+      },
+      "command": "gobuster fuzz -u \"{{URL}}/item?id=FUZZ\" -w {{WORDLIST}} -b 404",
+      "explanation": {
+        "uz": {
+          "summary": "Query parametr qiymatlarini sinaydi va 404 javoblarni yashiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-b",
+              "desc": "Yashiriladigan (blacklist) status kodlar."
+            }
+          ],
+          "example": "gobuster fuzz -u \"https://example.com/item?id=FUZZ\" -w /usr/share/seclists/Discovery/Web-Content/common.txt -b 404"
+        },
+        "en": {
+          "summary": "Tries values for a query parameter and hides 404 responses.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-b",
+              "desc": "Status codes to hide (blacklist)."
+            }
+          ],
+          "example": "gobuster fuzz -u \"https://example.com/item?id=FUZZ\" -w /usr/share/seclists/Discovery/Web-Content/common.txt -b 404"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7B1SXFBNNZR6AF8HVA14",
+      "category": "other-modes",
+      "title": {
+        "uz": "Fuzz'da uzunlik bo'yicha filtr",
+        "en": "Fuzz with length filter"
+      },
+      "command": "gobuster fuzz -u {{URL}}/FUZZ -w {{WORDLIST}} --exclude-length 1234",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil o'lchamdagi soxta javoblarni yashiradi (1234 o'rniga o'z qiymatingiz).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "--exclude-length",
+              "desc": "Berilgan javob uzunligidagi natijalarni yashiradi."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt --exclude-length 1234"
+        },
+        "en": {
+          "summary": "Hides fake responses of the same size (use your own value for 1234).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "--exclude-length",
+              "desc": "Hides results with the given response length."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt --exclude-length 1234"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7CME2NP6C5VK89FG04XN",
+      "category": "other-modes",
+      "title": {
+        "uz": "Fuzz sarlavha va metod bilan",
+        "en": "Fuzz with header and method"
+      },
+      "command": "gobuster fuzz -u {{URL}}/FUZZ -w {{WORDLIST}} -m POST -H \"X-Requested-With: XMLHttpRequest\"",
+      "explanation": {
+        "uz": {
+          "summary": "POST metodi va maxsus sarlavha bilan fuzz qiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL (yoki fuzz rejimida FUZZ belgisi bor URL)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli; har bir qator bitta urinish."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP metod (dir/fuzz'da) yoki maksimal fayl soni (s3/gcs'da)."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha (\"Nom: qiymat\")."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt -m POST -H \"X-Requested-With: XMLHttpRequest\""
+        },
+        "en": {
+          "summary": "Fuzzes using POST and a custom header.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL (or URL containing FUZZ in fuzz mode)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file; each line is one attempt."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP method (dir/fuzz) or max files to list (s3/gcs)."
+            },
+            {
+              "flag": "-H",
+              "desc": "Extra HTTP header (\"Name: value\")."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/FUZZ -w /usr/share/seclists/Discovery/Web-Content/common.txt -m POST -H \"X-Requested-With: XMLHttpRequest\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7E7DY8KHNRH90NDQMHQP",
+      "category": "other-modes",
+      "title": {
+        "uz": "Yordam va versiyani ko'rish",
+        "en": "Help and version"
+      },
+      "command": "gobuster help dir",
+      "explanation": {
+        "uz": {
+          "summary": "Dir rejimining barcha flag'larini ko'rsatadi; mavjud versiyada qaysi flag borligini tekshirish uchun.",
+          "flags": [],
+          "example": "gobuster help dir"
+        },
+        "en": {
+          "summary": "Lists every flag of dir mode, handy to check what your installed version supports.",
+          "flags": [],
+          "example": "gobuster help dir"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7FSDK2HQG0A1AKJ31XN9",
+      "category": "other-modes",
+      "title": {
+        "uz": "Versiyani tekshirish",
+        "en": "Check installed version"
+      },
+      "command": "gobuster version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan gobuster versiyasini chiqaradi; flag farqlari versiyaga bog'liq bo'lgani uchun foydali.",
+          "flags": [],
+          "example": "gobuster version"
+        },
+        "en": {
+          "summary": "Prints the installed gobuster version; flag availability depends on it.",
+          "flags": [],
+          "example": "gobuster version"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}

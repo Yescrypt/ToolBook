@@ -1,0 +1,3702 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "httpx",
+    "name": "httpx",
+    "section": "scanning",
+    "description": {
+      "uz": "ProjectDiscovery'ning tez ko'p maqsadli HTTP tekshiruv vositasi: hostlar tirikligini, sarlavha, status kod, texnologiya va skrinshotlarni oladi. subfinder/naabu/dnsx'dan keyin standart pipe nishoni.",
+      "en": "A fast, multi-purpose HTTP probing toolkit by ProjectDiscovery: checks which hosts are alive and grabs titles, status codes, tech stack and screenshots. A standard pipe target after subfinder, naabu and dnsx."
+    },
+    "homepage": "https://github.com/projectdiscovery/httpx",
+    "repo": "https://github.com/projectdiscovery/httpx",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "probing",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy tekshiruv",
+        "en": "Probing"
+      }
+    },
+    {
+      "slug": "fingerprinting",
+      "order": 20,
+      "name": {
+        "uz": "Texnologiya va meta ma'lumot",
+        "en": "Fingerprinting & metadata"
+      }
+    },
+    {
+      "slug": "filtering",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlash",
+        "en": "Filtering"
+      }
+    },
+    {
+      "slug": "chaining",
+      "order": 40,
+      "name": {
+        "uz": "Birlashtirish va natija",
+        "en": "Chaining & output"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 50,
+      "name": {
+        "uz": "Tezlik va yordamchi",
+        "en": "Performance & misc"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RF3X83N5G3PSGYKRJVTVN6",
+      "category": "probing",
+      "title": {
+        "uz": "Bitta domenni tekshirish",
+        "en": "Probe one domain"
+      },
+      "command": "httpx -u {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen HTTP/HTTPS'da javob beradimi, shuni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host."
+            }
+          ],
+          "example": "httpx -u example.com"
+        },
+        "en": {
+          "summary": "Checks whether the domain answers over HTTP/HTTPS.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host."
+            }
+          ],
+          "example": "httpx -u example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3YVYQAGM8PPTWS4SPVAC",
+      "category": "probing",
+      "title": {
+        "uz": "URL'ni tekshirish",
+        "en": "Probe a URL"
+      },
+      "command": "httpx -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniq URL'ni so'raydi va javob berishini tasdiqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host."
+            }
+          ],
+          "example": "httpx -u https://example.com/login"
+        },
+        "en": {
+          "summary": "Requests an exact URL and confirms it responds.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host."
+            }
+          ],
+          "example": "httpx -u https://example.com/login"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF40JVCZCFH2FZXAMP6M3H",
+      "category": "probing",
+      "title": {
+        "uz": "Fayldagi hostlar",
+        "en": "Hosts from a file"
+      },
+      "command": "httpx -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi barcha hostlarni parallel tekshiradi, tirik veb-xizmatlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            }
+          ],
+          "example": "httpx -l subdomains.txt"
+        },
+        "en": {
+          "summary": "Probes all hosts in the list in parallel and keeps the live web services.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            }
+          ],
+          "example": "httpx -l subdomains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF428VWVR9JQET9GAXC02P",
+      "category": "probing",
+      "title": {
+        "uz": "Stdin orqali",
+        "en": "Read from stdin"
+      },
+      "command": "cat {{FILE}} | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Hostlarni pipe orqali oladi va faqat tirik URL'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            }
+          ],
+          "example": "cat subdomains.txt | httpx -silent"
+        },
+        "en": {
+          "summary": "Takes hosts through a pipe and prints only live URLs.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            }
+          ],
+          "example": "cat subdomains.txt | httpx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF43Z15H832FZ1Q408K07F",
+      "category": "probing",
+      "title": {
+        "uz": "Tirik hostlarni topish (probe)",
+        "en": "Show probe status"
+      },
+      "command": "httpx -l {{FILE}} -probe",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir host uchun muvaffaqiyat yoki xatolik holatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-probe",
+              "desc": "Probe natijasini (SUCCESS/FAILED) chiqaradi."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -probe"
+        },
+        "en": {
+          "summary": "Shows a success or failure status for each host.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-probe",
+              "desc": "Prints the probe result (SUCCESS/FAILED)."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -probe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF45JYVM1QQ91HSDMJHA7V",
+      "category": "probing",
+      "title": {
+        "uz": "Maxsus portlar",
+        "en": "Custom ports"
+      },
+      "command": "httpx -l {{FILE}} -ports {{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir host uchun ko'rsatilgan portlarni HTTP(S) sifatida tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-ports",
+              "desc": "Tekshiriladigan portlar."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ports 80,443,8080,8443"
+        },
+        "en": {
+          "summary": "Probes the given ports as HTTP(S) on every host.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-ports",
+              "desc": "Ports to probe."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ports 80,443,8080,8443"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF47S6MG5JFQ80PRPX5T6N",
+      "category": "probing",
+      "title": {
+        "uz": "Sxemani majburlash",
+        "en": "Force a scheme"
+      },
+      "command": "httpx -u https://{{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat HTTPS sxemasi bilan tekshiradi (standartda ikkalasini sinaydi).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host."
+            }
+          ],
+          "example": "httpx -u https://example.com"
+        },
+        "en": {
+          "summary": "Probes with the HTTPS scheme only (by default both are tried).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host."
+            }
+          ],
+          "example": "httpx -u https://example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF49AM26GJX1QJ52BX5253",
+      "category": "probing",
+      "title": {
+        "uz": "Yo'l (path) bilan tekshirish",
+        "en": "Probe a path"
+      },
+      "command": "httpx -l {{FILE}} -path /admin",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir hostda berilgan yo'l mavjudligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-path",
+              "desc": "So'raladigan yo'l (ro'yxat ham bo'ladi)."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -path /admin"
+        },
+        "en": {
+          "summary": "Checks whether the given path exists on each host.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-path",
+              "desc": "Path to request (a list is allowed)."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -path /admin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4AT7FAAWZPRJG3064JA7",
+      "category": "probing",
+      "title": {
+        "uz": "Yo'llar ro'yxati",
+        "en": "Path list"
+      },
+      "command": "httpx -l {{FILE}} -path {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist'dagi yo'llarni har bir hostda sinaydi: yengil kontent topish.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-path",
+              "desc": "Yo'llar yozilgan fayl."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -path paths.txt"
+        },
+        "en": {
+          "summary": "Tries each wordlist path on every host: lightweight content discovery.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-path",
+              "desc": "File containing paths."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -path paths.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4CD0VYEY4TF9KJY4RF8R",
+      "category": "probing",
+      "title": {
+        "uz": "Redirect'larga ergashish",
+        "en": "Follow redirects"
+      },
+      "command": "httpx -l {{FILE}} -follow-redirects",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'naltirishlar bo'ylab oxirgi manzilgacha boradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-follow-redirects",
+              "desc": "Redirect'larga ergashish."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -follow-redirects"
+        },
+        "en": {
+          "summary": "Follows redirects to the final destination.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-follow-redirects",
+              "desc": "Follow redirects."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -follow-redirects"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4DYGFPVJ6745CSBJRX3P",
+      "category": "probing",
+      "title": {
+        "uz": "Faqat host ichida redirect",
+        "en": "Follow same-host redirects"
+      },
+      "command": "httpx -l {{FILE}} -follow-host-redirects",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat shu host ichidagi redirect'larga ergashadi, tashqi saytlarga chiqmaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-follow-host-redirects",
+              "desc": "Faqat bir xil host redirect'lari."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -follow-host-redirects"
+        },
+        "en": {
+          "summary": "Follows redirects within the same host only and never leaves to other sites.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-follow-host-redirects",
+              "desc": "Same-host redirects only."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -follow-host-redirects"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4FM7HKQNTNXGX8YF19RY",
+      "category": "probing",
+      "title": {
+        "uz": "Maxsus HTTP metod",
+        "en": "Custom HTTP method"
+      },
+      "command": "httpx -l {{FILE}} -x GET,POST",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta HTTP metod bilan so'raydi: metod bo'yicha javob farqini ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-x",
+              "desc": "HTTP metodlar ro'yxati (yoki all)."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -x GET,POST"
+        },
+        "en": {
+          "summary": "Requests with several HTTP methods to see response differences by method.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-x",
+              "desc": "List of HTTP methods (or all)."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -x GET,POST"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4HEJCTRW25PBG78KNG9B",
+      "category": "probing",
+      "title": {
+        "uz": "Maxsus header",
+        "en": "Custom header"
+      },
+      "command": "httpx -l {{FILE}} -H 'X-Forwarded-For: 127.0.0.1'",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovga qo'shimcha header qo'shadi. Bir necha marta ishlatish mumkin.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha header."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -H 'X-Forwarded-For: 127.0.0.1'"
+        },
+        "en": {
+          "summary": "Adds an extra header to requests. Can be repeated.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-H",
+              "desc": "Extra header."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -H 'X-Forwarded-For: 127.0.0.1'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4K22Z2627HJ1KZYPABA4",
+      "category": "probing",
+      "title": {
+        "uz": "Cookie bilan",
+        "en": "With a cookie"
+      },
+      "command": "httpx -u {{URL}} -H 'Cookie: session=<TOKEN>' -sc -title",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiyalangan sessiya bilan sahifani tekshiradi. Faqat o'zingizning sessiyangizni ishlating.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host."
+            },
+            {
+              "flag": "-H",
+              "desc": "Cookie header."
+            }
+          ],
+          "example": "httpx -u https://example.com/dashboard -H 'Cookie: session=<TOKEN>' -sc -title"
+        },
+        "en": {
+          "summary": "Probes a page with an authenticated session. Use only your own session.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host."
+            },
+            {
+              "flag": "-H",
+              "desc": "Cookie header."
+            }
+          ],
+          "example": "httpx -u https://example.com/dashboard -H 'Cookie: session=<TOKEN>' -sc -title"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4MQH76SJH3P6GW6YKGHT",
+      "category": "probing",
+      "title": {
+        "uz": "Random User-Agent",
+        "en": "Random User-Agent"
+      },
+      "command": "httpx -l {{FILE}} -random-agent",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rovda tasodifiy User-Agent ishlatadi: oddiy filtrlarni chetlab o'tishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-random-agent",
+              "desc": "Tasodifiy User-Agent."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -random-agent"
+        },
+        "en": {
+          "summary": "Uses a random User-Agent per request, helping to pass simple filters.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-random-agent",
+              "desc": "Random User-Agent."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -random-agent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4PNG0FE7EDT0P0EZMHP6",
+      "category": "probing",
+      "title": {
+        "uz": "Proxy orqali",
+        "en": "Via proxy"
+      },
+      "command": "httpx -l {{FILE}} -http-proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikni proxy (masalan, Burp) orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-http-proxy",
+              "desc": "HTTP/SOCKS5 proxy manzili."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -http-proxy http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Sends traffic through a proxy (such as Burp).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-http-proxy",
+              "desc": "HTTP/SOCKS5 proxy address."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -http-proxy http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4RCA0A7E83EZHVPJW32J",
+      "category": "probing",
+      "title": {
+        "uz": "Virtual host tekshiruvi",
+        "en": "Virtual host probe"
+      },
+      "command": "httpx -u {{IP}} -vhost",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzildagi virtual host'larni aniqlashga urinadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host."
+            },
+            {
+              "flag": "-vhost",
+              "desc": "Virtual host tekshiruvi."
+            }
+          ],
+          "example": "httpx -u 192.0.2.1 -vhost"
+        },
+        "en": {
+          "summary": "Tries to identify virtual hosts on an IP address.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host."
+            },
+            {
+              "flag": "-vhost",
+              "desc": "Virtual host probe."
+            }
+          ],
+          "example": "httpx -u 192.0.2.1 -vhost"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4T0F9VRJGPTT39GH6VMC",
+      "category": "probing",
+      "title": {
+        "uz": "Maxsus Host header (SNI)",
+        "en": "Custom Host/SNI"
+      },
+      "command": "httpx -u {{IP}} -sni-name {{DOMAIN}} -H 'Host: {{DOMAIN}}'",
+      "explanation": {
+        "uz": {
+          "summary": "IP'ga ulanib, domen nomi bilan so'raydi: CDN'ni chetlab o'tgan origin tekshiruvi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host."
+            },
+            {
+              "flag": "-sni-name",
+              "desc": "TLS SNI qiymati."
+            },
+            {
+              "flag": "-H",
+              "desc": "Host header."
+            }
+          ],
+          "example": "httpx -u https://192.0.2.1 -sni-name example.com -H 'Host: example.com'"
+        },
+        "en": {
+          "summary": "Connects to an IP but requests with a domain name, for origin checks that bypass the CDN.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host."
+            },
+            {
+              "flag": "-sni-name",
+              "desc": "TLS SNI value."
+            },
+            {
+              "flag": "-H",
+              "desc": "Host header."
+            }
+          ],
+          "example": "httpx -u https://192.0.2.1 -sni-name example.com -H 'Host: example.com'"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4VP4YSCGX7G54RHABHDA",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Status kod",
+        "en": "Status code"
+      },
+      "command": "httpx -l {{FILE}} -sc",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir javobning HTTP status kodini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status kod (status-code)."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -sc"
+        },
+        "en": {
+          "summary": "Shows the HTTP status code of each response.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status code."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -sc"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4XG5HM8ZKDX8PY5SW73M",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Sahifa sarlavhasi",
+        "en": "Page title"
+      },
+      "command": "httpx -l {{FILE}} -title",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifa title matnini chiqaradi: qiziqarli panellarni tez topish.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-title",
+              "desc": "Sahifa sarlavhasi."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -title"
+        },
+        "en": {
+          "summary": "Prints the page title text, a fast way to spot interesting panels.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-title",
+              "desc": "Page title."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -title"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF4Z994G0HF2AKTDDX4M4V",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Texnologiyani aniqlash",
+        "en": "Technology detection"
+      },
+      "command": "httpx -l {{FILE}} -tech-detect",
+      "explanation": {
+        "uz": {
+          "summary": "Wappalyzer asosida CMS, framework va server texnologiyalarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-tech-detect",
+              "desc": "Texnologiya aniqlash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -tech-detect"
+        },
+        "en": {
+          "summary": "Detects CMS, frameworks and server technologies using Wappalyzer data.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-tech-detect",
+              "desc": "Technology detection."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -tech-detect"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF510THBPSANFFZPPBGC0Z",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Klassik recon to'plami",
+        "en": "Classic recon bundle"
+      },
+      "command": "httpx -l {{FILE}} -sc -title -tech-detect -server -cl",
+      "explanation": {
+        "uz": {
+          "summary": "Status, sarlavha, texnologiya, server nomi va hajmni bitta qatorda ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-server",
+              "desc": "Server header (web server)."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Content-Length."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -sc -title -tech-detect -server -cl"
+        },
+        "en": {
+          "summary": "Shows status, title, technologies, server name and size on one line.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-server",
+              "desc": "Server header."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Content-Length."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -sc -title -tech-detect -server -cl"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF52VJHVNFH9SEWBC4TTPD",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Content-Length",
+        "en": "Content length"
+      },
+      "command": "httpx -l {{FILE}} -cl",
+      "explanation": {
+        "uz": {
+          "summary": "Javob hajmini ko'rsatadi: bir xil o'lchamli sahifalarni guruhlash uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Content-Length."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -cl"
+        },
+        "en": {
+          "summary": "Shows response size, useful for grouping same-size pages.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Content-Length."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -cl"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF54MMBXYTY18WDR6VJWVT",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Content-Type",
+        "en": "Content type"
+      },
+      "command": "httpx -l {{FILE}} -ct",
+      "explanation": {
+        "uz": {
+          "summary": "Javob Content-Type qiymatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-ct",
+              "desc": "Content-Type."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ct"
+        },
+        "en": {
+          "summary": "Shows the response Content-Type value.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-ct",
+              "desc": "Content-Type."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ct"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF56EVNXN6GY7A4ZJXW6HJ",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Redirect manzili",
+        "en": "Redirect location"
+      },
+      "command": "httpx -l {{FILE}} -location",
+      "explanation": {
+        "uz": {
+          "summary": "Redirect bo'lsa, Location header'dagi manzilni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-location",
+              "desc": "Location header."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -location"
+        },
+        "en": {
+          "summary": "Shows the Location header target when a redirect occurs.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-location",
+              "desc": "Location header."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -location"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF584DGK6NW88KCH2AWN85",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Redirect zanjiri",
+        "en": "Redirect chain"
+      },
+      "command": "httpx -l {{FILE}} -follow-redirects -include-chain",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha redirect bosqichlarini chiqishga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-follow-redirects",
+              "desc": "Redirect'larga ergashish."
+            },
+            {
+              "flag": "-include-chain",
+              "desc": "Redirect zanjirini ko'rsatish."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -follow-redirects -include-chain"
+        },
+        "en": {
+          "summary": "Includes every redirect hop in the output.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-follow-redirects",
+              "desc": "Follow redirects."
+            },
+            {
+              "flag": "-include-chain",
+              "desc": "Show the redirect chain."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -follow-redirects -include-chain"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF59QH37GTWFS3FQ78CDEX",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "IP manzil",
+        "en": "Resolved IP"
+      },
+      "command": "httpx -l {{FILE}} -ip",
+      "explanation": {
+        "uz": {
+          "summary": "Host resolve bo'lgan IP manzilni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Resolve qilingan IP."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ip"
+        },
+        "en": {
+          "summary": "Shows the IP address the host resolved to.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Resolved IP."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ip"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5BAF5YGYK5D5VTKZWV5S",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "CNAME yozuvlari",
+        "en": "CNAME records"
+      },
+      "command": "httpx -l {{FILE}} -cname",
+      "explanation": {
+        "uz": {
+          "summary": "Host CNAME'ini ko'rsatadi: subdomain takeover izlashda foydali.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-cname",
+              "desc": "CNAME yozuvi."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -cname"
+        },
+        "en": {
+          "summary": "Shows the host's CNAME, useful when hunting for subdomain takeovers.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-cname",
+              "desc": "CNAME record."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -cname"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5CX3CMH1EENSZ0P2RT50",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "ASN ma'lumoti",
+        "en": "ASN info"
+      },
+      "command": "httpx -l {{FILE}} -asn",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir IP'ning ASN va tashkilot ma'lumotini qo'shadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-asn",
+              "desc": "ASN ma'lumoti."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -asn"
+        },
+        "en": {
+          "summary": "Adds ASN and organization info for each IP.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-asn",
+              "desc": "ASN info."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -asn"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5EF2SN309MSVKCNC638W",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "CDN/WAF aniqlash",
+        "en": "CDN detection"
+      },
+      "command": "httpx -l {{FILE}} -cdn",
+      "explanation": {
+        "uz": {
+          "summary": "Host CDN yoki WAF ortida ekanini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-cdn",
+              "desc": "CDN/WAF aniqlash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -cdn"
+        },
+        "en": {
+          "summary": "Detects whether a host sits behind a CDN or WAF.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-cdn",
+              "desc": "CDN/WAF detection."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -cdn"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5G2VQXZFB103QDXKBMCJ",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Favicon hash",
+        "en": "Favicon hash"
+      },
+      "command": "httpx -l {{FILE}} -favicon",
+      "explanation": {
+        "uz": {
+          "summary": "Favicon'ning mmh3 hash'ini hisoblaydi: Shodan'da o'xshash serverlarni qidirish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-favicon",
+              "desc": "Favicon hash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -favicon"
+        },
+        "en": {
+          "summary": "Computes the favicon's mmh3 hash for finding similar servers on Shodan.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-favicon",
+              "desc": "Favicon hash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -favicon"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5HMVZ4B5906SY1SG1VA1",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "JARM barmoq izi",
+        "en": "JARM fingerprint"
+      },
+      "command": "httpx -l {{FILE}} -jarm",
+      "explanation": {
+        "uz": {
+          "summary": "TLS serverning JARM barmoq izini oladi: infratuzilmani guruhlash uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-jarm",
+              "desc": "JARM barmoq izi."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -jarm"
+        },
+        "en": {
+          "summary": "Gets the TLS server's JARM fingerprint for clustering infrastructure.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-jarm",
+              "desc": "JARM fingerprint."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -jarm"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5KG5SPCW7J6FRFQMM9CC",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "TLS sertifikat ma'lumoti",
+        "en": "TLS certificate info"
+      },
+      "command": "httpx -l {{FILE}} -tls-grab",
+      "explanation": {
+        "uz": {
+          "summary": "TLS sertifikatdagi nomlar (SAN) va emitentni oladi: yangi domenlar topishda yordam beradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-tls-grab",
+              "desc": "TLS sertifikat ma'lumotini olish."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -tls-grab"
+        },
+        "en": {
+          "summary": "Pulls names (SANs) and issuer from the TLS certificate, which can reveal new domains.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-tls-grab",
+              "desc": "Grab TLS certificate data."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -tls-grab"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5N34K12N8T54EHMR6255",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Hash'lar (body/header)",
+        "en": "Response hashes"
+      },
+      "command": "httpx -l {{FILE}} -hash md5",
+      "explanation": {
+        "uz": {
+          "summary": "Javob tanasining hash'ini hisoblaydi: bir xil sahifalarni topish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-hash",
+              "desc": "Hash turi: md5, sha1, sha256, mmh3."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -hash md5"
+        },
+        "en": {
+          "summary": "Hashes the response body to find identical pages.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-hash",
+              "desc": "Hash type: md5, sha1, sha256, mmh3."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -hash md5"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5PPHAN69TF0BT5BAJSD0",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Javob vaqti",
+        "en": "Response time"
+      },
+      "command": "httpx -l {{FILE}} -rt",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovning javob vaqtini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-rt",
+              "desc": "Response time."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -rt"
+        },
+        "en": {
+          "summary": "Shows the response time of each request.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-rt",
+              "desc": "Response time."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -rt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5RAWG965VN1JPG2ZRC6Y",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "So'zlar va qatorlar soni",
+        "en": "Word and line counts"
+      },
+      "command": "httpx -l {{FILE}} -wc -lc",
+      "explanation": {
+        "uz": {
+          "summary": "Javobdagi so'z va qatorlar sonini ko'rsatadi: bir xil 'soft 404' sahifalarni ajratish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-wc",
+              "desc": "So'zlar soni."
+            },
+            {
+              "flag": "-lc",
+              "desc": "Qatorlar soni."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -wc -lc"
+        },
+        "en": {
+          "summary": "Shows word and line counts in the response, to separate identical soft-404 pages.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-wc",
+              "desc": "Word count."
+            },
+            {
+              "flag": "-lc",
+              "desc": "Line count."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -wc -lc"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5T1BEDXQN3EQDHS5D94W",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Ekran rasmi (screenshot)",
+        "en": "Screenshot"
+      },
+      "command": "httpx -l {{FILE}} -screenshot",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir veb-sahifaning skrinshotini oladi. Chromium kerak.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-screenshot",
+              "desc": "Headless brauzer bilan skrinshot."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -screenshot"
+        },
+        "en": {
+          "summary": "Takes a screenshot of every web page. Requires Chromium.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-screenshot",
+              "desc": "Screenshot via headless browser."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -screenshot"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5VKMBGR0S81RJP3JVJAD",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Javob tanasini saqlash",
+        "en": "Store responses"
+      },
+      "command": "httpx -l {{FILE}} -sr -srd responses",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP javoblarini diskka saqlaydi: keyin grep bilan qidirish mumkin.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-sr",
+              "desc": "Javoblarni saqlash."
+            },
+            {
+              "flag": "-srd",
+              "desc": "Saqlash papkasi."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -sr -srd responses"
+        },
+        "en": {
+          "summary": "Saves HTTP responses to disk so you can grep them later.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-sr",
+              "desc": "Store responses."
+            },
+            {
+              "flag": "-srd",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -sr -srd responses"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5X8EDWZHQZWQXZBW1JC4",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Tanadan regex bilan ajratish",
+        "en": "Extract with regex"
+      },
+      "command": "httpx -l {{FILE}} -er 'api[_-]?version[\"=: ]+[0-9.]+'",
+      "explanation": {
+        "uz": {
+          "summary": "Javob tanasidan regex bo'yicha qiymat ajratib oladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-er",
+              "desc": "Ajratib olish uchun regex."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -er 'version[\"=: ]+[0-9]+'"
+        },
+        "en": {
+          "summary": "Extracts values from the response body using a regex.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-er",
+              "desc": "Regex to extract."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -er 'version[\"=: ]+[0-9]+'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF5YWN5EZV4DACC6WS3MEC",
+      "category": "fingerprinting",
+      "title": {
+        "uz": "Javobda matn qidirish",
+        "en": "Match string in body"
+      },
+      "command": "httpx -l {{FILE}} -ms 'Index of /'",
+      "explanation": {
+        "uz": {
+          "summary": "Javob tanasida matn bo'lgan hostlarni qoldiradi (masalan, directory listing).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Tanadagi matn bo'yicha filtr."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ms 'Index of /'"
+        },
+        "en": {
+          "summary": "Keeps hosts whose body contains the string (such as a directory listing).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Body string match."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ms 'Index of /'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF60F81NRX4RSBJRTCTKJ6",
+      "category": "filtering",
+      "title": {
+        "uz": "Status kod bo'yicha moslash",
+        "en": "Match status codes"
+      },
+      "command": "httpx -l {{FILE}} -mc 200,301,302",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan status kodli javoblarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Moslanadigan status kodlar."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -mc 200,301,302"
+        },
+        "en": {
+          "summary": "Keeps only responses with the given status codes.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Status codes to match."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -mc 200,301,302"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF621399GZ5FR5K73BF0MK",
+      "category": "filtering",
+      "title": {
+        "uz": "Status kodni chiqarib tashlash",
+        "en": "Filter status codes"
+      },
+      "command": "httpx -l {{FILE}} -fc 404,403",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan status kodli javoblarni natijadan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Chiqarib tashlanadigan kodlar."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fc 404,403"
+        },
+        "en": {
+          "summary": "Drops responses with the given status codes.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Status codes to filter out."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fc 404,403"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF63SKXHGYWTDYV35W8B18",
+      "category": "filtering",
+      "title": {
+        "uz": "Hajm bo'yicha filtr",
+        "en": "Filter by length"
+      },
+      "command": "httpx -l {{FILE}} -fl 0",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan Content-Length'dagi javoblarni yashiradi (bo'sh sahifalar).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Chiqarib tashlanadigan hajm."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fl 0"
+        },
+        "en": {
+          "summary": "Hides responses with the given content length (empty pages).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Content length to filter out."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fl 0"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF65DYZR6ARPVV4QXTREJ5",
+      "category": "filtering",
+      "title": {
+        "uz": "Regex bilan moslash",
+        "en": "Match by regex"
+      },
+      "command": "httpx -l {{FILE}} -mr 'admin|login'",
+      "explanation": {
+        "uz": {
+          "summary": "Tanasi regex'ga mos javoblarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Moslanadigan regex."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -mr 'admin|login'"
+        },
+        "en": {
+          "summary": "Keeps responses whose body matches the regex.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Regex to match."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -mr 'admin|login'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF670DVZBBRPJHYPBK4MSD",
+      "category": "filtering",
+      "title": {
+        "uz": "Matn bo'yicha chiqarib tashlash",
+        "en": "Filter by string"
+      },
+      "command": "httpx -l {{FILE}} -fs 'Not Found'",
+      "explanation": {
+        "uz": {
+          "summary": "Tanasida berilgan matn bo'lgan javoblarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Chiqarib tashlanadigan matn."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fs 'Not Found'"
+        },
+        "en": {
+          "summary": "Drops responses whose body contains the string.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-fs",
+              "desc": "String to filter out."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fs 'Not Found'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF68NR48EQBGMXCFATC0QQ",
+      "category": "filtering",
+      "title": {
+        "uz": "Texnologiya bo'yicha moslash",
+        "en": "Match by technology"
+      },
+      "command": "httpx -l {{FILE}} -tech-detect -mdc 'technologies contains wordpress'",
+      "explanation": {
+        "uz": {
+          "summary": "DSL shart bilan faqat kerakli texnologiyali hostlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-mdc",
+              "desc": "Moslash uchun DSL sharti."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -tech-detect -mdc 'contains(body,\"wp-content\")'"
+        },
+        "en": {
+          "summary": "Uses a DSL condition to keep only hosts with the wanted technology.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-mdc",
+              "desc": "DSL condition to match."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -tech-detect -mdc 'contains(body,\"wp-content\")'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6A9QCC851Q8XPTFYTQ37",
+      "category": "filtering",
+      "title": {
+        "uz": "Sarlavha bo'yicha moslash",
+        "en": "Match by title"
+      },
+      "command": "httpx -l {{FILE}} -title -mr '(Dashboard|Admin)'",
+      "explanation": {
+        "uz": {
+          "summary": "Sarlavhasida kerakli so'z bor sahifalarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Regex bilan moslash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -title -mr 'Dashboard|Admin'"
+        },
+        "en": {
+          "summary": "Keeps pages whose title contains a wanted word.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Match using a regex."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -title -mr 'Dashboard|Admin'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6BXAE44MKPVR8676VW5B",
+      "category": "filtering",
+      "title": {
+        "uz": "Faqat bir xil bo'lmagan natijalar",
+        "en": "Skip duplicate responses"
+      },
+      "command": "httpx -l {{FILE}} -fd",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil javoblarni (dublikat) filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-fd",
+              "desc": "Dublikat javoblarni olib tashlash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fd"
+        },
+        "en": {
+          "summary": "Filters out duplicate responses.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-fd",
+              "desc": "Filter duplicate responses."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -fd"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6DJBFNBAAVJV5N35WA1F",
+      "category": "filtering",
+      "title": {
+        "uz": "Faqat IP bo'yicha takrorlanmas",
+        "en": "One host per IP"
+      },
+      "command": "httpx -l {{FILE}} -ip -sc -title | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni tartiblab, takrorlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ip -sc -title | sort -u"
+        },
+        "en": {
+          "summary": "Sorts results and removes repeats.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -ip -sc -title | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6FDGTBKQZWR6PR5QXR80",
+      "category": "chaining",
+      "title": {
+        "uz": "Subfinder dan httpx ga",
+        "en": "subfinder to httpx"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'lardan faqat tirik veb-xizmatlarni ajratadi: eng ko'p ishlatiladigan pipeline.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Subfinder uchun domen."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "Picks only live web services from discovered subdomains: the most common pipeline.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain for subfinder."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6H1FQ07ENPG0W5868G5Q",
+      "category": "chaining",
+      "title": {
+        "uz": "Subfinder, dnsx, httpx",
+        "en": "subfinder, dnsx, httpx"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | dnsx -silent | httpx -silent -sc -title",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain topadi, resolve bo'lganlarini oladi va ularni status/sarlavha bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status kod."
+            },
+            {
+              "flag": "-title",
+              "desc": "Sarlavha."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | dnsx -silent | httpx -silent -sc -title"
+        },
+        "en": {
+          "summary": "Finds subdomains, keeps resolving ones and probes them with status and title.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status code."
+            },
+            {
+              "flag": "-title",
+              "desc": "Title."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | dnsx -silent | httpx -silent -sc -title"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6JKNWFXFDT7460BC4CBD",
+      "category": "chaining",
+      "title": {
+        "uz": "Naabu dan httpx ga",
+        "en": "naabu to httpx"
+      },
+      "command": "naabu -list {{FILE}} -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Port skandan chiqqan host:port'larni HTTP bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Naabu nishonlar fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "Probes the host:port results of a port scan over HTTP.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Naabu target file."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6M5TH63KQ6Z4QYGDBYE8",
+      "category": "chaining",
+      "title": {
+        "uz": "Katana bilan crawl",
+        "en": "Crawl with katana"
+      },
+      "command": "httpx -l {{FILE}} -silent | katana -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik hostlarni katana crawler'iga uzatadi va URL'larni yig'adi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent | katana -silent"
+        },
+        "en": {
+          "summary": "Passes live hosts to the katana crawler to collect URLs.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent | katana -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6NP5Y1TE0GFXJ3ZYNX21",
+      "category": "chaining",
+      "title": {
+        "uz": "Nuclei bilan skan",
+        "en": "Scan with nuclei"
+      },
+      "command": "httpx -l {{FILE}} -silent | nuclei -severity high,critical",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik hostlarni nuclei'ga beradi. Faqat ruxsat etilgan scope uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            },
+            {
+              "flag": "-severity",
+              "desc": "nuclei xavf filtri."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent | nuclei -severity high,critical"
+        },
+        "en": {
+          "summary": "Feeds live hosts to nuclei. Authorized scope only.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            },
+            {
+              "flag": "-severity",
+              "desc": "nuclei severity filter."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent | nuclei -severity high,critical"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6Q9HKSE0TSNRSRAG4XDF",
+      "category": "chaining",
+      "title": {
+        "uz": "Waybackurls va status",
+        "en": "waybackurls with status"
+      },
+      "command": "echo {{DOMAIN}} | waybackurls | httpx -silent -mc 200 -sc",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivdagi URL'larning hozir ham 200 qaytarayotganlarini ajratadi.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Status kod filtri."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            }
+          ],
+          "example": "echo example.com | waybackurls | httpx -silent -mc 200 -sc"
+        },
+        "en": {
+          "summary": "Finds archived URLs that still return 200 today.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Status code filter."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Show status code."
+            }
+          ],
+          "example": "echo example.com | waybackurls | httpx -silent -mc 200 -sc"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6RV88TKMDJFV47WVZ4YQ",
+      "category": "chaining",
+      "title": {
+        "uz": "Gau bilan tirik URL'lar",
+        "en": "gau live URLs"
+      },
+      "command": "gau {{DOMAIN}} | httpx -silent -mc 200,301,302",
+      "explanation": {
+        "uz": {
+          "summary": "Tarixiy URL'lardan faqat javob berayotganlarini qoldiradi.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Status kod filtri."
+            }
+          ],
+          "example": "gau example.com | httpx -silent -mc 200,301,302"
+        },
+        "en": {
+          "summary": "Keeps only the responding ones among historical URLs.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Status code filter."
+            }
+          ],
+          "example": "gau example.com | httpx -silent -mc 200,301,302"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6TDSPAES69X6MPFKNG1C",
+      "category": "chaining",
+      "title": {
+        "uz": "Sarlavha bo'yicha IP guruhlash",
+        "en": "IP and title report"
+      },
+      "command": "cat {{FILE}} | httpx -silent -ip -title -sc -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hisobot uchun IP, sarlavha va status'ni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-ip",
+              "desc": "IP."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "cat subdomains.txt | httpx -silent -ip -title -sc -o live.txt"
+        },
+        "en": {
+          "summary": "Writes IP, title and status to a file for reporting.",
+          "flags": [
+            {
+              "flag": "-ip",
+              "desc": "IP."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "cat subdomains.txt | httpx -silent -ip -title -sc -o live.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6W3KX0XYG4AXJ2VBEY73",
+      "category": "chaining",
+      "title": {
+        "uz": "Tirik URL'lar ro'yxati",
+        "en": "Live URL list"
+      },
+      "command": "httpx -l {{FILE}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat tirik URL'larni faylga saqlaydi: keyingi vositalarga kiritish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija, banner yo'q."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent -o live.txt"
+        },
+        "en": {
+          "summary": "Saves only live URLs to a file to feed other tools.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Results only, no banner."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent -o live.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6XPQRN9CX8HZ5ED6JEVX",
+      "category": "chaining",
+      "title": {
+        "uz": "JSON chiqish",
+        "en": "JSON output"
+      },
+      "command": "httpx -l {{FILE}} -json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "To'liq natijani JSON qatorlari sifatida yozadi. jq bilan qayta ishlash qulay.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -json -o results.json"
+        },
+        "en": {
+          "summary": "Writes the full result as JSON lines, easy to process with jq.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-json",
+              "desc": "JSON output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -json -o results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF6Z8PFN08WEKKCHXW194A",
+      "category": "chaining",
+      "title": {
+        "uz": "JSON'dan URL ajratish",
+        "en": "Extract URLs from JSON"
+      },
+      "command": "httpx -l {{FILE}} -json -silent | jq -r '.url'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON natijadan faqat URL maydonini oladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -json -silent | jq -r '.url'"
+        },
+        "en": {
+          "summary": "Pulls only the URL field out of the JSON result.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-json",
+              "desc": "JSON output."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -json -silent | jq -r '.url'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF70X62F009WQV2YTGTJTK",
+      "category": "chaining",
+      "title": {
+        "uz": "CSV hisobot",
+        "en": "CSV report"
+      },
+      "command": "httpx -l {{FILE}} -csv -sc -title -tech-detect -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani CSV'ga yozadi: jadvalda ko'rish va hisobot uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-csv",
+              "desc": "CSV chiqish."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -csv -sc -title -tech-detect -o report.csv"
+        },
+        "en": {
+          "summary": "Writes results to CSV for spreadsheets and reports.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-csv",
+              "desc": "CSV output."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -csv -sc -title -tech-detect -o report.csv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF72F4NJETJF918SJKP77V",
+      "category": "chaining",
+      "title": {
+        "uz": "Texnologiya bo'yicha statistika",
+        "en": "Tech summary"
+      },
+      "command": "httpx -l {{FILE}} -silent -tech-detect -json | jq -r '.tech[]?' | sort | uniq -c | sort -rn",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha hostlardagi texnologiyalarni sanab, eng ko'p uchraganini birinchi chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-tech-detect",
+              "desc": "Texnologiya aniqlash."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent -tech-detect -json | jq -r '.tech[]?' | sort | uniq -c | sort -rn"
+        },
+        "en": {
+          "summary": "Counts technologies across all hosts, most common first.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-tech-detect",
+              "desc": "Technology detection."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -silent -tech-detect -json | jq -r '.tech[]?' | sort | uniq -c | sort -rn"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF73YXKXBTM7SCAV9KBQ0B",
+      "category": "performance",
+      "title": {
+        "uz": "Oqimlar soni",
+        "en": "Threads"
+      },
+      "command": "httpx -l {{FILE}} -threads {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar sonini belgilaydi (standart 50). Katta ro'yxatlarda oshiring.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-threads",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -threads 100"
+        },
+        "en": {
+          "summary": "Sets the number of parallel threads (default 50). Raise for large lists.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-threads",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -threads 100"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF75GQRQCSA39RWZWH3PSR",
+      "category": "performance",
+      "title": {
+        "uz": "So'rovlar tezligi",
+        "en": "Rate limit"
+      },
+      "command": "httpx -l {{FILE}} -rl 100",
+      "explanation": {
+        "uz": {
+          "summary": "Soniyadagi so'rovlar sonini cheklaydi: WAF yoki ban'dan saqlanish.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Soniyadagi maksimal so'rovlar."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -rl 100"
+        },
+        "en": {
+          "summary": "Caps requests per second to avoid WAFs and bans.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Max requests per second."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -rl 100"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF770XMEXCEXHSFVQJ1959",
+      "category": "performance",
+      "title": {
+        "uz": "Timeout",
+        "en": "Timeout"
+      },
+      "command": "httpx -l {{FILE}} -timeout 10",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rov uchun kutish vaqti (soniya). Sekin hostlar uchun oshiring.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Kutish vaqti, soniya."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -timeout 10"
+        },
+        "en": {
+          "summary": "Per-request wait in seconds. Raise it for slow hosts.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Wait time in seconds."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -timeout 10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF78KMKRYWARPG03Y15H7A",
+      "category": "performance",
+      "title": {
+        "uz": "Qayta urinishlar",
+        "en": "Retries"
+      },
+      "command": "httpx -l {{FILE}} -retries 2",
+      "explanation": {
+        "uz": {
+          "summary": "Muvaffaqiyatsiz so'rovlarni qayta yuboradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Qayta urinishlar soni."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -retries 2"
+        },
+        "en": {
+          "summary": "Retries failed requests.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Number of retries."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -retries 2"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7AA9KGX70N6W305PFHXJ",
+      "category": "performance",
+      "title": {
+        "uz": "So'rovlar orasida kechikish",
+        "en": "Delay between requests"
+      },
+      "command": "httpx -l {{FILE}} -delay 1s -threads 1",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rov orasida pauza qo'yadi: juda ehtiyotkor, past tezlikli tekshiruv.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-delay",
+              "desc": "So'rovlar orasidagi kechikish."
+            },
+            {
+              "flag": "-threads",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -delay 1s -threads 1"
+        },
+        "en": {
+          "summary": "Pauses between requests for a very careful, low-speed probe.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-delay",
+              "desc": "Delay between requests."
+            },
+            {
+              "flag": "-threads",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -delay 1s -threads 1"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7BTN66XZHSGSF9W0EBA1",
+      "category": "performance",
+      "title": {
+        "uz": "Maks. hajmni cheklash",
+        "en": "Limit response size"
+      },
+      "command": "httpx -l {{FILE}} -rstr 2048",
+      "explanation": {
+        "uz": {
+          "summary": "O'qiladigan javob tanasi hajmini baytda cheklaydi: tezlik va xotira tejaladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-rstr",
+              "desc": "Maksimal o'qiladigan bayt."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -rstr 2048"
+        },
+        "en": {
+          "summary": "Caps the response body read in bytes, saving time and memory.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-rstr",
+              "desc": "Max bytes to read."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -rstr 2048"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7DD2N2FBJ1KGD0CNG2BG",
+      "category": "performance",
+      "title": {
+        "uz": "Maxsus DNS resolver",
+        "en": "Custom resolvers"
+      },
+      "command": "httpx -l {{FILE}} -r 192.0.2.53",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar uchun o'z DNS serveringizdan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolver."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -r 192.0.2.53"
+        },
+        "en": {
+          "summary": "Uses your own DNS server for lookups.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolver."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -r 192.0.2.53"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7F1RVH0GHW8YHPFHRF8Z",
+      "category": "performance",
+      "title": {
+        "uz": "HTTP/2 majburlash",
+        "en": "Force HTTP/2"
+      },
+      "command": "httpx -l {{FILE}} -pipeline -http2",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP/2 va pipelining qo'llab-quvvatlashini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-pipeline",
+              "desc": "HTTP/1.1 pipelining tekshiruvi."
+            },
+            {
+              "flag": "-http2",
+              "desc": "HTTP/2 tekshiruvi."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -pipeline -http2"
+        },
+        "en": {
+          "summary": "Checks HTTP/2 and pipelining support.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with the list of targets."
+            },
+            {
+              "flag": "-pipeline",
+              "desc": "HTTP/1.1 pipelining probe."
+            },
+            {
+              "flag": "-http2",
+              "desc": "HTTP/2 probe."
+            }
+          ],
+          "example": "httpx -l subdomains.txt -pipeline -http2"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7GMB04PB3TW4BBM0X11G",
+      "category": "performance",
+      "title": {
+        "uz": "Versiyani ko'rsatish",
+        "en": "Show version"
+      },
+      "command": "httpx -version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan httpx versiyasini chiqaradi. Nishonga so'rov yubormaydi.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Versiyani ko'rsatish."
+            }
+          ],
+          "example": "httpx -version"
+        },
+        "en": {
+          "summary": "Prints the installed httpx version. Sends no requests.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Show version."
+            }
+          ],
+          "example": "httpx -version"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF7JKNJSDFYQZ115P9VEGX",
+      "category": "performance",
+      "title": {
+        "uz": "Yangilanishni tekshirish",
+        "en": "Check for updates"
+      },
+      "command": "httpx -up",
+      "explanation": {
+        "uz": {
+          "summary": "httpx'ni eng so'nggi versiyaga yangilaydi.",
+          "flags": [
+            {
+              "flag": "-up",
+              "desc": "O'z-o'zini yangilash."
+            }
+          ],
+          "example": "httpx -up"
+        },
+        "en": {
+          "summary": "Updates httpx to the latest version.",
+          "flags": [
+            {
+              "flag": "-up",
+              "desc": "Self update."
+            }
+          ],
+          "example": "httpx -up"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}
