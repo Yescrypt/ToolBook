@@ -33,7 +33,7 @@
 11. [Ikki tillilik (i18n)](#11-ikki-tillilik-i18n)
 12. [Xavfsizlik](#12-xavfsizlik)
 13. [GitHub'ga kunlik sinxronizatsiya](#13-githubga-kunlik-sinxronizatsiya)
-14. [Backup, import/export, cheat-sheet](#14-backup-importexport-cheat-sheet)
+14. [Backup, import/export, cheat-sheet, ommaviy JSON import](#14-backup-importexport-cheat-sheet-ommaviy-json-import)
 15. [Hissa qo'shish (contribution) va CI](#15-hissa-qoshish-contribution-va-ci)
 16. [Build va release](#16-build-va-release)
 17. [Unumdorlik talablari](#17-unumdorlik-talablari)
@@ -170,7 +170,7 @@ ToolBook/
 │   ├── validate/             # schema + qoidalar (CI ham shuni ishlatadi)
 │   ├── sanitize/             # matn/markdown/SVG tozalash
 │   ├── placeholder/          # target validatsiya va to'ldirish
-│   ├── importer/             # data/*.json → SQLite
+│   ├── importer/             # data/*.json → SQLite; repair/ (tolerant JSON), bulk import, aiprompt.tmpl
 │   ├── exporter/             # SQLite → data/*.json (deterministik), md cheat-sheet
 │   ├── sync/                 # git + GitHub API
 │   ├── icons/                # simple-icons lookup, letter avatar
@@ -183,11 +183,15 @@ ToolBook/
 │   ├── src/styles/{tokens.css,globals.css}
 │   └── scripts/csp-hashes.mjs
 ├── data/
+│   ├── registry.json            # placeholder'lar, install usullari, command_kinds (§6.9.2)
 │   ├── tools/<tool-slug>.json   # har bir tool alohida fayl
 │   └── workflows/<slug>.json
 ├── schema/
 │   ├── tool.v1.json
-│   └── workflow.v1.json
+│   ├── workflow.v1.json
+│   └── import.v1.json        # ommaviy import bundle (§14.1)
+├── docs/
+│   └── AI_IMPORT_PROMPT.md   # AI uchun tayyor prompt (§14.1.6)
 ├── ci/
 │   ├── allowed-domains.txt
 │   └── forbidden-patterns.txt
@@ -304,7 +308,7 @@ Bitta fayl = bitta tool (kategoriyalari va barcha buyruqlari bilan). Fayl **dete
 | `tool.homepage`, `tool.repo` | ixtiyoriy, faqat `https://`. |
 | `tool.icon.type` | `simpleicons` \| `upload` \| `letter`. `upload` faqat lokal (repo'ga chiqmaydi, eksportda `simpleicons`/`letter` ga tushadi). |
 | `tool.os` | `linux` \| `macos` \| `windows`, kamida bitta. |
-| `tool.install[].method` | `apt` \| `brew` \| `go` \| `pip` \| `pipx` \| `cargo` \| `npm` \| `docker` \| `choco` \| `scoop` \| `winget` \| `binary` \| `source`. |
+| `tool.install[].method` | `data/registry.json` dagi `install_methods` dan biri (§6.9.2). |
 | `categories[].slug` | tool ichida unikal, slug regex. `order` butun son. |
 | `commands[].id` | ULID (26 belgi, Crockford base32), global unikal, **hech qachon o'zgarmaydi**. |
 | `commands[].category` | shu fayldagi `categories[].slug` dan biri. |
@@ -316,6 +320,11 @@ Bitta fayl = bitta tool (kategoriyalari va barcha buyruqlari bilan). Fayl **dete
 | `commands[].risk` | majburiy, §6.2. |
 | `commands[].os` | ixtiyoriy; bo'lmasa `tool.os` olinadi. |
 | `author` | GitHub login yoki ism, ≤ 64. |
+| `tool.default_kind`, `commands[].kind` | ixtiyoriy, registrdagi `command_kinds`; default `bash` (§6.9.3). |
+| `tool.aliases` | ixtiyoriy, qidiruv uchun boshqa nomlar, global unikal (§6.9.6). |
+| `tool.version_tested`, `commands[].min_version`, `max_version`, `deprecated` | ixtiyoriy (§6.9.5). |
+| `commands[].literal_braces` | ixtiyoriy boolean, tool'ning o'z `{{…}}` sintaksisi uchun (§6.9.4). |
+| `x_*` | ixtiyoriy kengaytma maydonlar, round-trip saqlanadi (§6.9.1). Boshqa noma'lum kalit — xato. |
 | `created`, `updated` | `YYYY-MM-DD`. |
 
 Fayl hajmi: 2000 buyruqli tool ~ 2–5 MB. Bu qabul qilinadi. Agar bitta fayl 20 MB dan oshsa, CI ogohlantiradi.
@@ -399,6 +408,8 @@ CREATE TABLE commands (
   tag_mask     INTEGER NOT NULL DEFAULT 0,        -- real=1 beginner=2 noisy=4 stealth=8
   risk         INTEGER NOT NULL,                  -- 0 passive, 1 noisy, 2 attack
   os           TEXT,
+  kind         TEXT,                              -- NULL = tool.default_kind
+  extra        TEXT NOT NULL DEFAULT '{}',        -- x_* maydonlar, min/max_version, deprecated, literal_braces (JSON)
   author       TEXT,
   source       TEXT NOT NULL,                     -- core|local|override
   deleted      INTEGER NOT NULL DEFAULT 0,
@@ -462,9 +473,102 @@ CREATE TABLE sync_log  (id INTEGER PRIMARY KEY, started TEXT, finished TEXT, sta
 - Agar override qilingan buyruq core'da ham o'zgargan bo'lsa: lokal versiya qoladi, UI'da "Upstream'da yangilangan" belgisi va "Upstream versiyasini olish" tugmasi ko'rsatiladi.
 - `toolbook serve --data-dir-repo <path>` (MAY): embed o'rniga diskdagi repo `data/` papkasidan o'qish (development uchun).
 
+### 6.9 Kengaytiriluvchanlik va kalit-qiymat qoidalari
+
+Maqsad: yangi tool yoki tool'ning yangi versiyasi kelganda sxema "sinib" qolmasin, va JSON'dagi kalit-qiymat xatolari jimgina noto'g'ri ma'lumotga aylanmasin.
+
+#### 6.9.1 Kalit (key) qoidalari (MUST)
+
+| Muammo | Qoida | Validator kodi |
+|---|---|---|
+| **Takrorlangan kalit** `{"risk":"passive","risk":"attack"}` — Go `encoding/json` jimgina oxirgisini oladi | Takroriy kalit **xato**. Parser token-darajada tekshiradi (`json.Decoder.Token()`), qaysi biri to'g'ri ekanini taxmin qilmaydi. | `E_DUP_KEY` |
+| **Noma'lum kalit / imlo xatosi** `"comand"`, `"Risk"` | Schema'da `additionalProperties: false`. Noma'lum kalit — xato va eng yaqin to'g'ri kalit taklif qilinadi (Levenshtein ≤ 2: "`comand` → `command`?"). | `E_UNKNOWN_KEY` |
+| **Kalit uslubi** | Data fayllarda barcha kalitlar faqat kichik harf `snake_case`, ASCII. Alias'lar (`cmd`, `desc` …) **faqat** import normalizatsiyasida (§14.1.3) qabul qilinadi, data fayllarga hech qachon yozilmaydi. | `E_UNKNOWN_KEY` |
+| **Kengaytma maydonlar** | Kelajakdagi yoki tajriba maydonlari uchun faqat `x_` prefiksli kalitlar ruxsat (`"x_mitre": "T1046"`). Ular validatsiyadan o'tadi (qiymat ≤ 4 KB, ichida HTML yo'q), DB'da `extra` JSON ustunida saqlanadi va eksportda **o'zgarishsiz qaytariladi** (round-trip yo'qolmaydi), UI ularni ko'rsatmaydi. | `E_EXTRA_FIELD` |
+| **Bo'sh qiymatlar** | `null` ruxsat etilmaydi; maydon yo'q bo'lsa — kalitni yozmang. `""`, `[]`, `{}` ixtiyoriy maydonlarda "yo'q" deb hisoblanadi va eksportda olib tashlanadi; majburiy maydonda — xato. | `E_SCHEMA` |
+| **Tip moslik** | Qat'iy tiplar: `order` — butun son, `schema_version` — butun son, qolgan skalyarlar — satr. `"order": "10"` data faylda xato (importda avtomatik songa aylantiriladi va 🔧 deb belgilanadi). | `E_SCHEMA` |
+| **Enum katta-kichik harf** | Enum qiymatlari (`risk`, `tags`, `os`, `section`, `targets`, `kind`) faqat kichik harf. | `E_SCHEMA` |
+| **Unicode** | Barcha matn NFC'ga normallashtiriladi. O'zbek apostroflari `ʻ ʼ ’ ‘ \`` qidiruv indeksida `'` ga tenglashtiriladi (`oʻzbek` = `o'zbek` = `o’zbek`); saqlangan matn o'zgarmaydi. | — |
+| **Chuqurlik va hajm** | JSON chuqurligi ≤ 16, bitta satr ≤ 64 KB, massiv ≤ 50 000 element. | `E_LENGTH` |
+
+`settings` jadvali ham kalit-qiymat: kalitlar oq ro'yxatda (`internal/app/settings_keys.go`, har biri uchun tip va validator), noma'lum kalitni `PUT /settings` rad etadi (`400`). i18n fayllarida kalitlar to'plami `uz` va `en` da bir xil bo'lishi CI'da tekshiriladi (§11).
+
+#### 6.9.2 Registr: kengayadigan ro'yxatlar kodda emas, ma'lumotda (`data/registry.json`)
+
+Yangi tool ko'pincha yangi placeholder (`{{INTERFACE}}`, `{{HASH}}`, `{{PCAP}}`), yangi o'rnatish usuli yoki yangi buyruq turi talab qiladi. Bular uchun kod o'zgartirish shart emas:
+
+```json
+{
+  "schema_version": 1,
+  "placeholders": [
+    { "name": "IP",        "validator": "ip",       "source": "target",  "target": "ip",   "example": "10.0.0.1" },
+    { "name": "INTERFACE", "validator": "ident",    "source": "setting", "default": "eth0", "example": "eth0",
+      "description": { "uz": "Tarmoq interfeysi", "en": "Network interface" } },
+    { "name": "PCAP",      "validator": "path",     "source": "setting", "default": "capture.pcap", "example": "capture.pcap" }
+  ],
+  "install_methods": ["apt", "brew", "go", "pip", "pipx", "cargo", "npm", "docker", "choco", "scoop", "winget", "snap", "gem", "binary", "source"],
+  "command_kinds": ["bash", "powershell", "cmd", "filter", "msfconsole", "sql", "payload", "regex", "config", "gui"]
+}
+```
+
+- **Validatorlar ro'yxati kodda qat'iy** (xavfsizlik shu yerda): `ip`, `cidr`, `domain`, `subdomain`, `url`, `port`, `port_list`, `int`, `ident` (`^[A-Za-z0-9_.-]{1,64}$`), `path` (§7.2 settings qoidasi), `word` (`^[A-Za-z0-9_-]{1,64}$`), `email`, `hex`. Registrdagi yangi placeholder faqat shulardan birini tanlay oladi — shuning uchun yangi placeholder shell injection teshigini ochmaydi.
+- Registr o'zgarishi oddiy data PR (CODEOWNERS review) — SPEC o'zgarishi kerak emas. `section`, `tags`, `risk`, `targets`, `os` esa UI va mantiqqa bog'liq, ular kodda qat'iy qoladi.
+- Validator, importer, AI prompt (§14.1.6) va frontend placeholder ro'yxatini registrdan oladi (frontend uni `GET /api/v1/registry` orqali).
+- Registrdan placeholder o'chirish faqat hech bir buyruq uni ishlatmasa mumkin (CI tekshiradi).
+
+#### 6.9.3 Buyruq turi (`kind`) — har narsa ham shell buyrug'i emas
+
+Wireshark display filtri, Metasploit konsol buyrug'i, SQLi payload, PowerShell — ular bash emas. Shuning uchun:
+
+- `tool.default_kind` (default `bash`) va ixtiyoriy `commands[].kind` (registrdagi `command_kinds` dan).
+- `kind` ta'sir qiladi: UI'dagi prompt belgisi (`$`, `PS>`, `msf6 >`, filtr uchun belgisiz), sintaksis rangi, `forbidden-patterns.txt` qaysi qoidalari qo'llanishi (shell qoidalari `filter`/`sql`/`payload` ga qo'llanmaydi, ularning o'z qoidalari bor), va eksport qilingan cheat-sheet'dagi kod bloki tili.
+- `gui` — GUI qadamlari (masalan Burp menyusi): `command` matn sifatida ko'rsatiladi, Copy tugmasi bor, lekin prompt belgisi va placeholder to'ldirish ham ishlaydi.
+
+#### 6.9.4 Placeholder bilan to'qnashuv: tool'ning o'z `{{…}}` sintaksisi
+
+Ba'zi tool va payloadlar `{{ }}` ni o'zi ishlatadi: nuclei shablonlari `{{BaseURL}}`, SSTI payload `{{7*7}}`, Jinja/Go/Helm shablonlari.
+
+- Placeholder deb **faqat registrda bor nom** tanib olinadi: `{{` + registr nomi + `}}` (aniq moslik, bo'shliqsiz, katta harf). Boshqa har qanday `{{…}}` oddiy matn: to'ldirilmaydi, o'zgartirilmaydi.
+- Registrda yo'q, lekin placeholderga o'xshash (`^\{\{[A-Z][A-Z0-9_]*\}\}$`, masalan `{{RHOST}}`) — validator ogohlantiradi va eng yaqinini taklif qiladi (`{{RHOST}}` → `{{IP}}`?). Agar bu haqiqatan tool sintaksisi bo'lsa, buyruqqa `"literal_braces": true` qo'yiladi — u holda ogohlantirish bo'lmaydi va faqat registr nomlari to'ldiriladi.
+- Escape: `\{{IP}}` — matnda aynan `{{IP}}` bo'lib qoladi (to'ldirilmaydi).
+- Import normalizatsiyasi (§14.1.3) `{IP}`/`<IP>` ni `{{IP}}` ga aylantirishni `kind` = `payload`/`config` va `literal_braces: true` bo'lgan buyruqlarda **qilmaydi**.
+
+| Kod | Tekshiruv | Daraja |
+|---|---|---|
+| `W_UNKNOWN_PLACEHOLDER` | `{{UPPER_CASE}}` registrda yo'q va `literal_braces` yo'q | warning |
+| `E_PLACEHOLDER` | registr nomi noto'g'ri shaklda (`{{ IP }}`, `{{ip}}`) — tuzatish taklifi bilan | error |
+
+#### 6.9.5 Tool versiyalari o'zgarganda
+
+Tool'lar yangilanadi: flaglar o'zgaradi yoki olib tashlanadi (amass v4, nuclei v3, Wireshark'da `bootp` → `dhcp`). Buyruq yolg'on ma'lumotga aylanmasligi uchun:
+
+- `tool.version_tested` (ixtiyoriy satr, masalan `"4.4"`) — ma'lumot qaysi versiyada tekshirilgani.
+- Buyruqda ixtiyoriy `min_version` / `max_version` (SemVer-ga o'xshash satr; taqqoslash `internal/model/version.go`, noma'lum format → faqat ko'rsatiladi, taqqoslanmaydi).
+- Buyruqda ixtiyoriy `deprecated`: `{ "since": "4.0", "replaced_by": "<command id>", "note": { "uz": "…", "en": "…" } }`. UI'da kulrang "Eskirgan" badge, Info'da almashtiruvchi buyruqqa havola, qidiruvda pastroqda. O'chirilmaydi (eski versiya ishlatuvchilar uchun kerak).
+- CommandRow'dagi `⋯` menyusida **"Ishlamayapti / eskirgan"** — GitHub issue sahifasini oldindan to'ldirilgan shablon bilan ochadi (tool, buyruq ID, versiya maydoni); ToolBook o'zi hech narsa yubormaydi.
+- `W_DEPRECATED_NO_REPLACEMENT`: `deprecated` bor, lekin `replaced_by` ham, `note` ham yo'q — warning.
+
+#### 6.9.6 Nom o'zgarishlari va barqarorlik
+
+- `tool.slug`, `category.slug`, `command.id` — **o'zgarmas identifikatorlar**. Ko'rinadigan nomlar (`name`, `title`) erkin o'zgaradi.
+- `tool.aliases` (ixtiyoriy massiv, masalan wireshark uchun `["tshark"]`, metasploit uchun `["msfconsole", "msfvenom"]`): qidiruvda topiladi, slug sifatida ishlatilmaydi, global unikal.
+- Tool nomi o'zgarsa yoki ikki tool birlashsa: eski fayl o'chirilmaydi, `"moved_to": "<new-slug>"` bilan bo'sh qoldiriladi (bitta major versiya davomida), importer buyruqlarni yangi tool'ga ko'chiradi, ID'lar saqlanadi, favorites/history buzilmaydi.
+- Kategoriya o'chirilsa — undagi buyruqlar avval boshqa kategoriyaga ko'chiriladi (§8.4: bo'sh bo'lmagan kategoriyani o'chirish → 409).
+
+#### 6.9.7 Sxema versiyasi orqaga va oldinga moslik
+
+- Yangi **ixtiyoriy** maydon qo'shish = minor o'zgarish, `schema_version` o'zgarmaydi, lekin eski ToolBook bu maydonni bilmasa `E_UNKNOWN_KEY` bermasligi uchun: ilova o'z versiyasidan **yangi** data'ni o'qiganda (`registry.json` dagi `min_app_version` > joriy versiya) noma'lum kalitlarni xato emas, ogohlantirish deb hisoblaydi va `extra` ga saqlaydi; UI'da "ToolBook'ni yangilang" banneri.
+- Majburiy maydon qo'shish, nom o'zgartirish yoki ma'nosini o'zgartirish = `schema_version` +1 + importer'da migratsiya funksiyasi (§6.5) + golden test.
+- `schema_version` ilova bilganidan katta bo'lsa — fayl o'tkazib yuboriladi, aniq xabar: "Bu ma'lumot ToolBook vX+ uchun, yangilang". Boshqa fayllar ishlashda davom etadi (bitta fayl butun ilovani to'xtatmaydi).
+
+#### 6.9.8 Bir tool'dagi buzilgan fayl boshqalariga ta'sir qilmaydi
+
+- Importer har bir faylni alohida tranzaksiyada yuklaydi. Xato bo'lgan fayl o'tkazib yuboriladi, xato `/settings` → "Ma'lumot holati" bo'limida va ishga tushish logida ko'rsatiladi; qolgan tool'lar ishlaydi.
+- CI'da esa har qanday xato = fail (main'ga buzilgan ma'lumot tushmaydi).
+
 ## 7. Target va placeholder tizimi
 
-### 7.1 Placeholder'lar (qat'iy ro'yxat)
+### 7.1 Placeholder'lar (boshlang'ich ro'yxat, `data/registry.json` da — §6.9.2)
 
 | Placeholder | Manba | Misol (data'da faqat shu kabi) |
 |---|---|---|
@@ -481,7 +585,7 @@ CREATE TABLE sync_log  (id INTEGER PRIMARY KEY, started TEXT, finished TEXT, sta
 | `{{USER}}`, `{{USERLIST}}`, `{{PASSLIST}}` | sozlamalar | `admin`, `users.txt` |
 | `{{THREADS}}` | sozlamalar (default `50`) | `50` |
 
-Sintaksis: `\{\{[A-Z_]+\}\}`. Ro'yxatda yo'q placeholder — validator xatosi. Yangi placeholder qo'shish = SPEC o'zgarishi.
+Sintaksis: `{{NAME}}`, NAME registrda bo'lishi kerak. Yangi placeholder (`{{INTERFACE}}`, `{{HASH}}`, `{{PCAP}}` …) `data/registry.json` ga qo'shiladi va kodda qat'iy belgilangan validatorlardan birini tanlaydi (§6.9.2); SPEC o'zgarishi kerak emas. Tool'ning o'z `{{…}}` sintaksisi bilan to'qnashuv qoidalari — §6.9.4.
 
 ### 7.2 Target turlari va validatsiya
 
@@ -515,6 +619,7 @@ Settings placeholder'lari (`{{WORDLIST}}`, `{{OUTPUT}}` …) uchun ham xuddi shu
 toolbook serve    [--port 7777] [--data-dir DIR] [--open] [--data-dir-repo PATH]
 toolbook validate PATH...           # data fayllarni tekshiradi (CI shuni ishlatadi), exit 1 xatoda
 toolbook import   FILE.zip          # backup'ni tiklash
+toolbook import-json FILE.json [--tool SLUG] [--dry-run] [--fix-only --out F]  # §14.1
 toolbook export   --out FILE.zip [--include-local-only]
 toolbook export   --data-repo PATH  # data/*.json ni deterministik yozadi
 toolbook sync     [--dry-run]       # §13
@@ -580,6 +685,7 @@ Log: stdlib `log/slog`, text format stderr'ga; target qiymatlari va so'rov body'
 | GET | `/export/backup` | zip yuklab olish |
 | POST | `/import/backup` | zip yuklash (avval `?dry_run=1` bilan preview) |
 | GET | `/export/cheatsheet?tool=&category=&lang=&format=md` | Markdown cheat-sheet |
+| POST | `/import/parse`, `/import/format`, `/import/commit` · GET `/import/ai-prompt` | Ommaviy JSON import (§14.1.7) |
 
 Qidiruv: foydalanuvchi so'rovi FTS5 sintaksisiga **xavfsiz** aylantiriladi (har bir token qo'shtirnoqqa olinadi, oxirgi tokenga prefiks `*`), xom FTS sintaksisi qabul qilinmaydi. Natija `bm25()` bo'yicha saralanadi, keyin target mosligi.
 
@@ -597,6 +703,7 @@ Qidiruv: foydalanuvchi so'rovi FTS5 sintaksisiga **xavfsiz** aylantiriladi (har 
 | `/favorites`, `/history` | 100 ta/sahifa pagination bilan. |
 | `/targets` | Targetlar boshqaruvi, `domains.txt` yuklash. |
 | `/new?type=command&tool=nmap`, `/new?type=tool`, `/edit?id=` | Formalar (§9.5). |
+| `/import` | Ommaviy JSON import: editor, auto-repair, formatlash, preview jadval, AI prompt (§14.1). |
 | `/settings` | Til, tema, placeholder default'lari, sync, backup/restore. |
 | `/about` | Loyiha haqida, **"Built by outis / Yescrypt"**, GitHub havolasi, litsenziya, disclaimer, versiya. |
 
@@ -643,6 +750,9 @@ Qidiruv: foydalanuvchi so'rovi FTS5 sintaksisiga **xavfsiz** aylantiriladi (har 
 - Tarjima yo'q bo'lsa: boshqa til matni ko'rsatiladi + `Tarjima kerak` / `Translation needed` badge.
 
 ### 9.5 Formalar
+
+Buyruq qo'shishning ikki usuli bor: shu forma (bittalab) va `/import` (ommaviy JSON, §14.1).
+
 
 - **Buyruq qo'shish/tahrirlash:** tool (select), kategoriya (select + "yangi"), sarlavha uz/en, buyruq (mono textarea, placeholder autocomplete `{{`), tushuntirish uz/en (summary, flaglar — dinamik qatorlar, misol, eslatma), targetlar (checkbox), teglar, risk (radio, majburiy), OS.
 - Real vaqtda: dublikat tekshiruvi (debounce 400ms), placeholder validatsiyasi, taqiqlangan pattern tekshiruvi (§15.3 bilan bir xil qoidalar, API orqali), "kamida bitta til" qoidasi.
@@ -846,12 +956,153 @@ Maqsad: foydalanuvchi ilovada qo'shgan/o'zgartirgan ma'lumot GitHub'da saqlanib 
 - 2 bo'shliq indent, LF, UTF-8, oxirida bitta `\n`, HTML escape **o'chiq** (`SetEscapeHTML(false)`).
 - Bir xil DB holati → bayt-bayt bir xil fayllar (golden test).
 
-## 14. Backup, import/export, cheat-sheet
+## 14. Backup, import/export, cheat-sheet, ommaviy JSON import
 
 - **Backup** (`/export/backup`, `toolbook export --out`): zip ichida `manifest.json` (`{ app_version, schema_version, created, includes_local_only }`), `data/tools/*.json`, `data/workflows/*.json`, `icons/` (yuklangan ikonlar), ixtiyoriy `local/{favorites,history,targets,settings}.json` (faqat "local-only ma'lumotni ham qo'shish" belgilansa, UI'da ogohlantirish bilan).
 - **Import:** avval dry-run preview: qancha qo'shiladi/yangilanadi/dublikat/xato. Keyin tasdiq. Zip-slip himoyasi (yo'llar `data/`, `icons/`, `local/` dan tashqariga chiqmaydi), maksimal ochilgan hajm 1 GB, maksimal fayllar soni 100 000. Har bir fayl validator'dan o'tadi.
 - **Markdown cheat-sheet:** tool yoki kategoriya bo'yicha, tanlangan tilda: sarlavha, har buyruq uchun `### title`, kod bloki, summary, flaglar jadvali. Placeholder'lar to'ldirilmagan holda (targetlar sizmasligi uchun). Fayl nomi `toolbook-<tool>-<lang>.md`.
 - **PDF:** alohida kutubxona yo'q; `/tool?...&print=1` print-friendly ko'rinish (`@media print` uslublari, sidebar/tugmalarsiz, oq fon) va "PDF sifatida saqlash" tugmasi `window.print()` chaqiradi.
+
+### 14.1 Ommaviy JSON import (bulk import) — buyruqlarni bittalab emas, to'plab kiritish
+
+**Muammo:** rasm, PDF yoki cheat-sheet'dagi 20–500 ta buyruqni formadan bittalab kiritish juda sekin. **Yechim:** foydalanuvchi bitta JSON'ni (qo'lda yozilgan yoki AI generatsiya qilgan) joylashtiradi yoki fayl sifatida yuklaydi; ToolBook uni avtomatik tuzatadi, formatlaydi, tekshiradi, jadvalda ko'rsatadi va bitta tugma bilan saqlaydi.
+
+**Ikkala usul ham bor (MUST):** (a) **bittalab** — §9.5 forma orqali bitta buyruq qo'shish/tahrirlash (tez, kichik o'zgarishlar uchun); (b) **ommaviy** — shu bo'limdagi JSON import (ko'p buyruq uchun). "➕ Qo'shish" tugmasi menyu ochadi: "Bitta buyruq" / "JSON import (ko'p buyruq)". Ikkalasi bir xil validator, dublikat tekshiruvi va saqlash kodidan foydalanadi. Bitta buyruq formasida ham "JSON'dan to'ldirish" kichik tugmasi bor: bitta buyruq JSON'ini joylashtirsa, forma maydonlari to'ladi.
+
+Oqim (`/import` sahifasi, topbar'dagi "➕ Qo'shish" menyusida **"JSON import"**):
+
+```
+[1. Kiritish]  →  [2. Tuzatish + formatlash]  →  [3. Tekshirish (preview jadval)]  →  [4. Saqlash]
+ paste / .json      tolerant parser, auto-fix       ✓ / 🔧 / ⚠ / ✗ har qator          bitta tranzaksiya
+ drag&drop          pretty-print, saralash          tahrirlash, belgilash              hisobot
+```
+
+#### 14.1.1 Qabul qilinadigan formatlar (`schema/import.v1.json`)
+
+Importer quyidagi uch shakldan istalganini taniydi (avtomatik aniqlanadi):
+
+1. **To'liq tool fayli** — §6.3 formati (`tool` + `categories` + `commands`). `id` bo'lmagan buyruqlarga server yangi ULID beradi.
+2. **Import bundle** (asosiy, AI uchun tavsiya etilgan format):
+   ```json
+   {
+     "toolbook_import": 1,
+     "tool": "wireshark",
+     "tool_info": { "name": "Wireshark", "section": "scanning", "description": { "uz": "…", "en": "…" } },
+     "categories": [ { "slug": "ip-filters", "name": { "uz": "IP filtrlar", "en": "IP filters" } } ],
+     "commands": [
+       {
+         "category": "ip-filters",
+         "title": { "uz": "…", "en": "…" },
+         "command": "ip.addr == {{IP}}",
+         "explanation": { "uz": { "summary": "…", "example": "ip.addr == 10.0.0.1" }, "en": { "summary": "…" } },
+         "targets": ["ip"], "tags": ["beginner"], "risk": "passive"
+       }
+     ]
+   }
+   ```
+   `tool_info` faqat tool hali mavjud bo'lmasa kerak. `categories` ixtiyoriy: buyruqdagi noma'lum kategoriya slug'i "yangi kategoriya" sifatida taklif qilinadi.
+3. **Yalang'och massiv** — `[ {command…}, {command…} ]`. Tool va default kategoriya UI'da (yoki CLI flaglarida) tanlanadi.
+
+Buyruq ichida faqat `command` majburiy. Qolganlari ixtiyoriy va default'ga ega: `category` → tanlangan default, `risk` → tanlangan default (UI'da majburiy tanlanadi, default `noisy` emas — foydalanuvchi o'zi belgilaydi), `tags`/`targets` → `[]` (targets placeholder'lardan avtomatik aniqlanadi: `{{IP}}` → `ip`, `{{DOMAIN}}` → `domain` …), `title` → bo'sh bo'lsa `explanation.*.summary` ning birinchi 80 belgisi. `id`, `created`, `updated`, `author` ni server qo'yadi (author = Settings'dagi ism).
+
+Limitlar: kiritilgan matn ≤ 5 MB, bitta importda ≤ 5000 buyruq.
+
+#### 14.1.2 Avtomatik tuzatish (auto-repair) — `internal/importer/repair`
+
+Oddiy `json.Unmarshal` xato bersa, **tolerant parser** ishlaydi. Har bir tuzatish yozib boriladi va foydalanuvchiga ko'rsatiladi (qator:ustun + nima qilindi). Tuzatishlar tartibi:
+
+| # | Muammo | Tuzatish |
+|---|---|---|
+| 1 | BOM, `\r\n`, nazorat belgilari | olib tashlanadi / `\n` |
+| 2 | Markdown kod bloki (```` ```json … ``` ````), JSON'dan oldin/keyin matn (AI javoblari) | birinchi `{`/`[` dan mos yopilishgacha bo'lgan qism ajratib olinadi |
+| 3 | `//` va `/* */` izohlar | olib tashlanadi (satr ichidagilarga tegilmaydi) |
+| 4 | "Aqlli" qo'shtirnoqlar `“ ” „ ‘ ’` (struktura qismida) | `"` / `'` |
+| 5 | Bitta qo'shtirnoqli satrlar `'abc'` | `"abc"` (ichidagi `"` escape qilinadi) |
+| 6 | Qo'shtirnoqsiz kalitlar `{command: "…"}` | `{"command": "…"}` |
+| 7 | Ortiqcha vergul `[1,2,]`, `{"a":1,}` | olib tashlanadi |
+| 8 | Tushib qolgan vergul `} {`, `" "` (qatorlar orasida) | `},{` / `","` |
+| 9 | Ketma-ket ob'ektlar massivsiz (`{…}{…}` yoki har qatorda bitta — JSON Lines) | `[ {…}, {…} ]` ga o'raladi |
+| 10 | **Qavslar balansi**: yopilmagan `{` `[` yoki ortiqcha `}` `]` | stack bilan tekshiriladi: ortiqcha yopuvchi olib tashlanadi; yetishmagan yopuvchi eng mantiqiy joyga (keyingi ob'ekt boshlanishidan oldin yoki oxirga) qo'yiladi |
+| 11 | Satr ichidagi escape qilinmagan `"` yoki haqiqiy yangi qator | `\"` / `\n` |
+| 12 | `True/False/None/NaN` | `true/false/null`, `NaN` → xato |
+
+Qoidalar:
+- Repair faqat **sintaksisni** tuzatadi, ma'noni taxmin qilmaydi. Agar bitta joyda bir nechta tuzatish varianti bo'lsa yoki 50 tadan ortiq tuzatish kerak bo'lsa — to'xtaydi va xato joyini ko'rsatadi (qator:ustun, atrofidagi 3 qator, `^` ko'rsatkich).
+- Repair natijasi har doim qayta `json.Unmarshal` dan o'tadi. Repair'dan keyin ham parse bo'lmasa — aniq xato xabari.
+- Repair Go'da (backend). Frontend xuddi shu endpoint'ni chaqiradi (`/import/parse`), bir xil mantiqni ikki joyda yozmaslik uchun.
+- Testlar: `internal/importer/repair/testdata/` da har bir # uchun `in.txt` → `out.json` + kutilgan tuzatishlar ro'yxati (golden).
+
+#### 14.1.3 Normalizatsiya (ma'no darajasida auto-fix)
+
+Parse'dan keyin har bir buyruq normalizatsiya qilinadi; har bir o'zgarish qator holatini `🔧 fixed` qiladi va sababi ko'rsatiladi:
+
+| Kiritilgan | Natija |
+|---|---|
+| Kalitlar boshqacha: `cmd`, `syntax`, `filter` / `desc`, `description` / `name` | `command` / `explanation.<lang>.summary` / `title` (alias jadvali `internal/importer/aliases.go`) |
+| Til ko'rsatilmagan oddiy satr: `"title": "Show TCP"` | tilni aniqlash (lotin o'zbek belgilari `o'`, `g'`, `sh`, `ch` chastotasi + lug'at) → `{ "en": "Show TCP" }`; aniqlanmasa — UI'da tanlanadi |
+| `risk`: `low`, `safe`, `info` / `medium`, `active` / `high`, `exploit`, `dangerous` | `passive` / `noisy` / `attack` |
+| Teglar katta harf / sinonim: `Beginner`, `easy`, `quiet` | `beginner`, `beginner`, `stealth`; noma'lum teg — olib tashlanadi + ogohlantirish |
+| Placeholder variantlari: `{IP}`, `<IP>`, `$IP`, `[ip]`, `{{ ip }}`, `<target>`, `TARGET_IP` | `{{IP}}`; `<domain>`/`example.com`-ga o'xshash → `{{DOMAIN}}` (faqat buyruq maydonida va faqat aniq moslikda) |
+| Real IP/domen misollarda (`8.8.8.8`, `cnn.com`, `www.abc.com`) | buyruqda → mos placeholder'ga (`{{IP}}`, `{{DOMAIN}}`); misollarda → `10.0.0.1` / `example.com`. Har biri alohida ko'rsatiladi, foydalanuvchi bekor qilishi mumkin |
+| Bo'shliqlar, `$ ` prompt prefiksi, satr boshidagi `• - *` belgilar | olib tashlanadi |
+| `targets` yo'q | placeholder'lardan aniqlanadi |
+| Kategoriya nomi slug emas: `"IP Filters"` | slug `ip-filters` + nom `{ en: "IP Filters" }` |
+
+#### 14.1.4 Formatlash va tartiblash
+
+- **"Formatlash" tugmasi** (editor'da): repair + normalizatsiya natijasini chiroyli JSON qilib qaytaradi — 2 bo'shliq indent, kalitlar §6.3 tartibida, buyruqlar kategoriya `order` → kiritilgan tartib bo'yicha. Editor matni shu natija bilan almashtiriladi (Undo bilan qaytarish mumkin).
+- Editor: mono shrift, qator raqamlari, xato qatorlari qizil chiziq bilan, qavslar juftligini ajratib ko'rsatish (oddiy textarea + overlay; og'ir kod-editor kutubxonasi qo'shilmaydi).
+- **"Yuklab olish"**: tuzatilgan JSON'ni `.json` fayl sifatida saqlash (contributor uni to'g'ridan-to'g'ri PR'ga qo'yishi mumkin).
+
+#### 14.1.5 Preview jadval va saqlash
+
+Har bir buyruq bitta qator: `#`, holat, kategoriya, sarlavha, buyruq (mono, qisqartirilgan), risk, teglar, "sabablar" (ochiladigan).
+
+| Holat | Ma'nosi | Default amal |
+|---|---|---|
+| ✓ `valid` | o'zgarishsiz o'tdi | saqlanadi |
+| 🔧 `fixed` | avtomatik tuzatildi (sabablar ro'yxati) | saqlanadi |
+| ⚠ `duplicate` | bazada (`norm_hash`) yoki shu importning o'zida bor; mavjud buyruqqa havola | o'tkazib yuboriladi; tanlov: o'tkazib yuborish / ustidan yozish / baribir qo'shish (faqat near-duplicate uchun) |
+| ⚠ `warning` | near-duplicate, tarjima yo'q, noma'lum teg olib tashlandi | saqlanadi |
+| ✗ `error` | validator xatosi (§15.3: `E_FORBIDDEN`, `E_SECRET`, `E_PLACEHOLDER`, …) | saqlanmaydi; qatorni joyida tahrirlash mumkin |
+
+- Yuqorida xulosa: "120 ta: 98 ✓ · 15 🔧 · 4 ⚠ · 3 ✗".
+- Filtr (holat bo'yicha), har qatorni belgilash/olib tashlash, inline tahrirlash (o'zgarishdan keyin shu qator qayta tekshiriladi).
+- Ommaviy amallar: tanlanganlarga kategoriya / risk / teg berish.
+- **Saqlash** — bitta SQLite tranzaksiyasi; yangi kategoriyalar ham yaratiladi; yozuvlar `source=local`, `dirty=1` (keyingi sync'da GitHub'ga ketadi). Natija: "112 ta qo'shildi, 5 ta o'tkazildi, 3 ta xato" + "Tool sahifasiga o'tish".
+- Import qilingan matn va preview faqat xotirada/sessiyada; serverda vaqtinchalik fayl qolmaydi.
+
+#### 14.1.6 AI uchun tayyor prompt
+
+Rasm, PDF yoki saytdagi cheat-sheet'ni JSON'ga aylantirishning eng tez yo'li — AI. Shuning uchun `/import` sahifasida **"AI prompt"** paneli bor:
+
+- Tool tanlanadi (yoki yangi tool nomi yoziladi) → ToolBook tayyor promptni generatsiya qiladi: unga tool slug'i, **mavjud kategoriyalar ro'yxati**, ruxsat etilgan section/teg/risk/placeholder/target qiymatlari, xavfsizlik qoidalari (real IP/domen/token yo'q) va §14.1.1 bundle formati namunasi bilan avtomatik qo'shiladi.
+- Til: `uz` / `en` (prompt matni tili; natijada ikkala tilda tavsif so'raladi).
+- **"Nusxalash"** tugmasi. Foydalanuvchi promptni + rasm/PDF'ni istalgan AI'ga (Claude, ChatGPT, Gemini …) beradi, javobni `/import` ga joylaydi — qolganini repair + preview hal qiladi.
+- Prompt shabloni repoda: `docs/AI_IMPORT_PROMPT.md` (uz + en, qo'lda ishlatish uchun ham). Backend shabloni `internal/importer/aiprompt.tmpl` (Go `text/template`), `docs/` dagi fayl bilan bir xil matn — CI ular mosligini tekshiradi.
+- ToolBook o'zi hech qanday AI API'ga murojaat qilmaydi (§2 telemetriya yo'q tamoyili). Hammasi copy/paste orqali.
+
+#### 14.1.7 API va CLI
+
+| Metod | Yo'l | Vazifa |
+|---|---|---|
+| POST | `/api/v1/import/parse` | `{ text, tool?, default_category?, default_risk? }` → `{ format, repaired_text, fixes[], items[{ index, status, command, reasons[], duplicate_of? }], summary }`. Hech narsa saqlamaydi. |
+| POST | `/api/v1/import/format` | `{ text }` → `{ formatted_text, fixes[] }` (faqat repair + pretty-print) |
+| POST | `/api/v1/import/commit` | `{ tool, items[] (preview'dan tanlanganlar, tahrirlangan holda), on_duplicate: "skip"\|"overwrite" }` → `{ added, overwritten, skipped, errors[] }`. Server **qayta** to'liq validatsiya qiladi (frontend'ga ishonmaydi). |
+| GET | `/api/v1/import/ai-prompt?tool=&lang=` | generatsiya qilingan prompt matni |
+
+CLI (contributor va skriptlar uchun):
+
+```
+toolbook import-json FILE.json [--tool SLUG] [--category SLUG] [--risk passive|noisy|attack] [--dry-run] [--fix-only --out FIXED.json]
+```
+`--fix-only` faqat repair + format qilib faylga yozadi (bazaga tegmaydi) — PR tayyorlash uchun qulay. `--dry-run` preview'ni jadval ko'rinishida terminalga chiqaradi.
+
+#### 14.1.8 Xavfsizlik
+
+- Kiritilgan matn faqat ma'lumot: hech qachon bajarilmaydi, `eval` qilinmaydi; repair o'zi yozilgan parser (regex bilan butun faylni "tuzatish" emas), kirish hajmi va chuqurlik (≤ 64 daraja) cheklangan — ReDoS/stack overflow yo'q.
+- Barcha maydonlar odatdagi yo'l bilan sanitize va validatsiya qilinadi (§12.4, §15.3). Import validator'ni chetlab o'tmaydi.
+- `/import/*` endpointlari CSRF himoyasida (§12.2), body limiti 5 MB.
 
 ## 15. Hissa qo'shish (contribution) va CI
 
@@ -893,6 +1144,13 @@ Har bir xato: `fayl:JSON-pointer: kod: xabar`. Kodlar:
 | `E_LENGTH` | uzunlik limiti | error |
 | `W_FILE_SIZE` | fayl > 20 MB | warning |
 | `E_WORKFLOW_REF` | workflow qadami mavjud bo'lmagan buyruqqa havola | error |
+| `E_DUP_KEY` | bitta ob'ektda takrorlangan kalit (§6.9.1) | error |
+| `E_UNKNOWN_KEY` | noma'lum kalit, tuzatish taklifi bilan (§6.9.1) | error |
+| `E_EXTRA_FIELD` | `x_*` maydon limiti yoki HTML | error |
+| `W_UNKNOWN_PLACEHOLDER` | registrda yo'q `{{UPPER}}` (§6.9.4) | warning |
+| `E_REGISTRY` | registr buzilgan / ishlatilayotgan placeholder o'chirilgan / noma'lum validator | error |
+| `E_SCHEMA_FUTURE` | `schema_version` ilova bilganidan katta (§6.9.7) | error |
+| `W_DEPRECATED_NO_REPLACEMENT` | `deprecated` da `replaced_by` ham `note` ham yo'q | warning |
 
 **IP qoidasi:** buyruq, misol va eslatmalarda faqat: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.0/8`, `0.0.0.0`, RFC 5737 (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`), IPv6 `::1`, `fe80::/10`, `2001:db8::/32`. Tavsiya etilgan misol: `10.0.0.1`. Versiya raqamlari (`1.2.3`) IP deb hisoblanmasligi uchun faqat to'liq 4 oktetli va so'z chegarasidagi qiymatlar tekshiriladi.
 
@@ -993,7 +1251,7 @@ Har bir bosqich = alohida branch + PR. Bosqich tugashi uchun: barcha qabul mezon
 - **Qabul:** `make build` bitta binary beradi; `curl -H 'Host: evil.com' 127.0.0.1:7777/` → 421; CSRF'siz POST → 403; brauzer konsolida CSP xatosi yo'q; `0.0.0.0` ga bog'lanib bo'lmaydi; ikkala temada AA kontrast testlari o'tadi.
 
 ### P1 — Ma'lumot modeli, validator, importer
-- `schema/*.json`, `internal/model`, migratsiyalar, `validate` (§15.3 barcha kodlar), `sanitize`, `importer`, `exporter` (deterministik), `toolbook validate/new-id`, 3 ta namunaviy tool (nmap, ffuf, git) har birida 20+ sifatli buyruq.
+- `schema/*.json`, `data/registry.json` va uning schema'si, kalit-qiymat qoidalari (§6.9: takroriy kalit, noma'lum kalit + taklif, `x_*` round-trip, `kind`, `literal_braces`, versiya maydonlari), `internal/model`, migratsiyalar, `validate` (§15.3 barcha kodlar), `sanitize`, `importer`, `exporter` (deterministik), `toolbook validate/new-id`, 3 ta namunaviy tool (nmap, ffuf, git) har birida 20+ sifatli buyruq.
 - **Qabul:** validator barcha xato kodlarini testdata'da ushlaydi; import → export → bayt-bayt bir xil; dublikat DB'ga tushmaydi.
 
 ### P2 — Core API
@@ -1010,7 +1268,8 @@ Har bir bosqich = alohida branch + PR. Bosqich tugashi uchun: barcha qabul mezon
 
 ### P5 — Qo'shish/tahrirlash, ikonlar, i18n
 - CommandForm, ToolForm, IconPicker (upload/Simple Icons/letter), override/tombstone UI, "Upstream'da yangilangan", tarjima badge'lari va filtr, to'liq uz/en UI.
-- **Qabul:** yangi buyruq qayta ishga tushirishdan keyin saqlanib qoladi; SVG XSS vektorlari zararsizlanadi; i18n kalitlar tengligi testi.
+- **Ommaviy JSON import (§14.1):** `/import` sahifasi, repair, normalizatsiya, formatlash, preview jadval, commit, AI prompt paneli, `toolbook import-json`, `schema/import.v1.json`, `docs/AI_IMPORT_PROMPT.md`.
+- **Qabul:** yangi buyruq qayta ishga tushirishdan keyin saqlanib qoladi; SVG XSS vektorlari zararsizlanadi; i18n kalitlar tengligi testi; repair golden testlari (§14.1.2 jadvalining har bir qatori) o'tadi; `data/tools/wireshark.json` ni qasddan buzilgan (qavs/vergul tushirilgan, aqlli qo'shtirnoq, real IP) holda import qilish uni to'liq tiklaydi va preview to'g'ri holatlarni ko'rsatadi; 5000 buyruqli import < 5 s.
 
 ### P6 — Workflow, sevimlilar, tarix, backup, cheat-sheet
 - Workflow ko'rish/yaratish, `/favorites`, `/history`, backup/restore (dry-run), Markdown cheat-sheet, print/PDF ko'rinishi.
@@ -1034,7 +1293,7 @@ Har bir bosqich = alohida branch + PR. Bosqich tugashi uchun: barcha qabul mezon
 ### 20.1 Seed tool'lar (P9 boshlang'ich ro'yxati)
 
 - **recon:** subfinder, amass, assetfinder, dnsx, whois/dig (`dns-basics`), theHarvester, waybackurls, gau, katana
-- **scanning:** nmap, masscan, rustscan, naabu, httpx
+- **scanning:** nmap, masscan, rustscan, naabu, httpx, wireshark/tshark (display filtrlar — namuna fayl `data/tools/wireshark.json` allaqachon bor)
 - **web:** ffuf, gobuster, feroxbuster, dirsearch, nikto, whatweb, wpscan, sqlmap, burp-cli-tips (`curl` bilan)
 - **exploitation:** metasploit (msfconsole, msfvenom), hydra, john, hashcat, netcat, impacket, linpeas/winpeas
 - **bugbounty:** nuclei, dalfox, arjun, gf + qsreplace, interactsh-client
