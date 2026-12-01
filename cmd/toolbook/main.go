@@ -156,8 +156,16 @@ func runServe(args []string) int {
 }
 
 func runValidate(args []string) int {
-	if len(args) == 0 {
-		fmt.Fprintln(os.Stderr, "Usage: toolbook validate PATH...")
+	fs := flag.NewFlagSet("validate", flag.ExitOnError)
+	baseDir := fs.String("base-dir", "", "also flag E_ID_CHANGED by comparing against this directory — a plain,\n"+
+		"already-checked-out copy of the PR base's data/ (CI produces it itself,\n"+
+		"e.g. via `git show origin/main:data > ...`; this command never execs git)")
+	if err := fs.Parse(args); err != nil {
+		return 1
+	}
+	paths := fs.Args()
+	if len(paths) == 0 {
+		fmt.Fprintln(os.Stderr, "Usage: toolbook validate [--base-dir DIR] PATH...")
 		return 1
 	}
 	opts, err := validate.DefaultOptions()
@@ -167,11 +175,19 @@ func runValidate(args []string) int {
 	}
 	var lines []string
 	failed := false
-	for _, p := range args {
+	for _, p := range paths {
 		rep, err := validate.Dir(p, opts)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "validate:", err)
 			return 1
+		}
+		if *baseDir != "" {
+			idFindings, err := validate.CompareBase(p, *baseDir)
+			if err != nil {
+				fmt.Fprintln(os.Stderr, "validate:", err)
+				return 1
+			}
+			rep.Findings = append(rep.Findings, idFindings...)
 		}
 		for _, f := range rep.Findings {
 			lines = append(lines, f.String())

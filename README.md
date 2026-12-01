@@ -219,11 +219,9 @@ Click **➕ Add**, choose the tool and category, then enter the command, an expl
 
 | Command | Purpose |
 |---|---|
-| `toolbook serve [--port 7777] [--open]` | Start the app |
-| `toolbook validate data/` | Validate data files |
-| `toolbook export --out backup.zip` | Create a backup |
-| `toolbook import backup.zip` | Restore from a backup |
-| `toolbook sync [--dry-run]` | Sync to GitHub |
+| `toolbook serve [--port 7777] [--data-dir DIR]` | Start the app |
+| `toolbook validate data/ [--base-dir DIR]` | Validate data files (`--base-dir` also catches an edited command's `id` changing, by comparing against a checked-out copy of the PR base) |
+| `toolbook sync [--data-dir DIR]` | Run one GitHub sync pass and exit — for cron/systemd timers; backup/restore itself is Settings → Backup in the UI |
 | `toolbook new-id` | Generate a new command ID |
 | `toolbook --version` | Show the version |
 
@@ -281,7 +279,7 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md) (private report via GitHub
 Want to add a command or a tool? Great!
 
 1. **Fork** the repo.
-2. Add commands to `data/tools/<tool>.json` (or add them in ToolBook and run `toolbook export --data-repo .`).
+2. Add commands to `data/tools/<tool>.json` (or add them in ToolBook and either let Settings → Sync open a PR, or copy the file out of a downloaded backup — see [CONTRIBUTING.md](CONTRIBUTING.md)).
 3. Validate locally: `make validate`.
 4. Open a **Pull Request**.
 
@@ -304,10 +302,10 @@ Technical specification: [SPEC.md](SPEC.md)
 
 ## 🗺️ Roadmap
 
-- [ ] P0: foundation, security, design system
-- [ ] P1–P2: data model, validator, API
-- [ ] P3–P5: UI, targets, adding commands, icons
-- [ ] P6–P7: workflows, backup, GitHub sync
+- [x] P0: foundation, security, design system
+- [x] P1–P2: data model, validator, API
+- [x] P3–P5: UI, targets, adding commands, icons
+- [x] P6–P7: workflows, backup, GitHub sync
 - [ ] P8–P9: contribution CI, seed data for 30+ tools
 - [ ] P10: v1.0.0 release
 
