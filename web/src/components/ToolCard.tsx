@@ -14,7 +14,7 @@ export function ToolCard({ tool }: { tool: ToolListItem }) {
   return (
     <Link
       href={`/tool?slug=${tool.slug}`}
-      className="tb-rise group flex flex-col gap-2 rounded-lg border border-border bg-surface/85 p-4 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift"
+      className="tb-rise group flex flex-col gap-2 tb-card rounded-lg border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift"
     >
       <div className="flex items-center gap-3">
         <ToolIcon slug={tool.slug} name={tool.name} size={36} />

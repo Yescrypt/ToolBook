@@ -27,7 +27,7 @@ export function SectionCard({
       href={sectionHref(section.slug)}
       style={{ animationDelay: `${index * 55}ms` }}
       className={clsx(
-        'tb-rise group relative flex min-h-28 flex-col justify-between gap-4 overflow-hidden rounded-lg border border-border bg-surface/85 p-4 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift',
+        'tb-rise group relative flex min-h-28 flex-col justify-between gap-4 overflow-hidden tb-card rounded-lg border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift',
         empty && 'opacity-60 hover:opacity-100',
       )}
     >
