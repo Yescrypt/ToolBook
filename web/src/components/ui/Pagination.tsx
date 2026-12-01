@@ -60,7 +60,10 @@ export function Pagination({
   }
 
   return (
-    <nav aria-label="Pagination" className={clsx('flex flex-wrap items-center gap-1 print:hidden', className)}>
+    <nav
+      aria-label="Pagination"
+      className={clsx('flex flex-wrap items-center gap-1 print:hidden', className)}
+    >
       <button
         type="button"
         disabled={page === 1}

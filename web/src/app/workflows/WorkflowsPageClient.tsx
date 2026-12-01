@@ -29,7 +29,10 @@ export function WorkflowsPageClient() {
 
   if (isError) {
     return (
-      <EmptyState title={t('error.load_failed')} action={<Button onClick={() => void refetch()}>{t('error.retry')}</Button>} />
+      <EmptyState
+        title={t('error.load_failed')}
+        action={<Button onClick={() => void refetch()}>{t('error.retry')}</Button>}
+      />
     );
   }
 
@@ -49,7 +52,9 @@ export function WorkflowsPageClient() {
           >
             <div>
               <p className="font-medium text-text">{langText(wf.title, lang)}</p>
-              {wf.description && <p className="text-sm text-text-muted">{langText(wf.description, lang)}</p>}
+              {wf.description && (
+                <p className="text-sm text-text-muted">{langText(wf.description, lang)}</p>
+              )}
             </div>
             <RiskBadge risk={wf.risk} label={t(riskKey(wf.risk))} />
           </Link>

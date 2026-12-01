@@ -5,7 +5,12 @@ import { useMutation } from '@tanstack/react-query';
 import { apiUpload } from '@/lib/api';
 
 export interface ImportReport {
-  manifest?: { app_version: string; schema_version: number; created: string; includes_local_only: boolean };
+  manifest?: {
+    app_version: string;
+    schema_version: number;
+    created: string;
+    includes_local_only: boolean;
+  };
   tools_added: number;
   tools_updated: number;
   workflows_added: number;

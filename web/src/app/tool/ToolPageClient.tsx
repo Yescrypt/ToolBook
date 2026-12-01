@@ -13,6 +13,7 @@ import { CategoryTabs } from '@/components/CategoryTabs';
 import { FilterBar } from '@/components/FilterBar';
 import { CommandList } from '@/components/CommandList';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { NotFoundState } from '@/components/NotFoundState';
 import { EmptyState } from '@/components/ui/EmptyState';
 import type { Risk, Tag } from '@/lib/types';
 
@@ -74,7 +75,7 @@ export function ToolPageClient() {
   }
 
   if (!slug) {
-    return <EmptyState title={t('tool.not_found')} />;
+    return <NotFoundState title={t('tool.not_found')} />;
   }
 
   if (isLoading) {
@@ -88,13 +89,17 @@ export function ToolPageClient() {
   }
 
   if (isError || !tool) {
-    return <EmptyState title={t('tool.not_found')} />;
+    return <NotFoundState title={t('tool.not_found')} />;
   }
 
   return (
     <div className="space-y-4">
       <ToolHeader tool={tool} />
-      <CategoryTabs categories={tool.categories} activeCategory={cat} onChange={handleCategoryChange} />
+      <CategoryTabs
+        categories={tool.categories}
+        activeCategory={cat}
+        onChange={handleCategoryChange}
+      />
       <FilterBar
         q={qInput}
         onQChange={handleQChange}

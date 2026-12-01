@@ -9,8 +9,9 @@ import Link from 'next/link';
 import { ChevronDown, Crosshair, FileText, Globe, Network } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { targetKey } from '@/lib/labels';
-import { useActivateTarget, useAddTarget, useTargets } from '@/hooks/useTargets';
-import { validateTargetValue } from '@/lib/placeholders';
+import { useActivateTarget, useTargets } from '@/hooks/useTargets';
+import { useTargetEntry } from '@/hooks/useTargetEntry';
+import type { KindChoice } from '@/hooks/useTargetEntry';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
@@ -27,24 +28,20 @@ const KIND_ICON: Record<TargetKind, typeof Globe> = {
   file: FileText,
 };
 
-const QUICK_KINDS: TargetKind[] = ['ip', 'domain', 'url', 'cidr'];
+const QUICK_KINDS: Exclude<TargetKind, 'file'>[] = ['ip', 'domain', 'subdomain', 'url', 'cidr'];
 
 export function TargetBar() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
-  const [kind, setKind] = useState<TargetKind>('ip');
-  const [value, setValue] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const entry = useTargetEntry();
   const panelRef = useRef<HTMLDivElement>(null);
   const { data: targets } = useTargets();
   const activate = useActivateTarget();
-  const add = useAddTarget();
   const active = targets?.find((item) => item.active) ?? null;
   const Icon = active ? KIND_ICON[active.kind] : Crosshair;
 
   function close() {
     setOpen(false);
-    setError(null);
   }
 
   function handleActivate(target: Target) {
@@ -52,23 +49,7 @@ export function TargetBar() {
   }
 
   function handleQuickAdd() {
-    const trimmed = value.trim();
-    const err = validateTargetValue(kind, trimmed);
-    if (err) {
-      setError(err);
-      return;
-    }
-    add.mutate(
-      { kind, value: trimmed },
-      {
-        onSuccess: (created) => {
-          activate.mutate(created.id);
-          setValue('');
-          close();
-        },
-        onError: () => setError(t('error.load_failed')),
-      },
-    );
+    entry.submit((target) => activate.mutate(target.id, { onSuccess: close }));
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
@@ -83,10 +64,25 @@ export function TargetBar() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 text-sm text-text hover:bg-surface-2"
+        className="flex h-9 items-center gap-2 rounded-md border border-border bg-surface/80 px-3 text-sm text-text transition-colors duration-150 hover:border-primary/50"
       >
-        <Icon size={14} aria-hidden="true" />
-        <span className="max-w-[9rem] truncate">{active ? active.value : t('target.none')}</span>
+        {active ? (
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-risk-passive opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-risk-passive" />
+          </span>
+        ) : (
+          <Icon size={14} aria-hidden="true" className="text-text-muted" />
+        )}
+        <span
+          className={
+            active
+              ? 'max-w-[5.5rem] truncate font-mono text-xs sm:max-w-[10rem]'
+              : 'hidden max-w-[10rem] truncate text-text-muted sm:inline'
+          }
+        >
+          {active ? active.value : t('target.none')}
+        </span>
         <ChevronDown size={12} aria-hidden="true" />
       </button>
 
@@ -118,7 +114,9 @@ export function TargetBar() {
                       >
                         <ItemIcon size={14} className="text-text-muted" aria-hidden="true" />
                         <span className="flex-1 truncate text-text">{item.value}</span>
-                        {item.active && <span className="text-xs text-primary">{t('target.active_label')}</span>}
+                        {item.active && (
+                          <span className="text-xs text-primary">{t('target.active_label')}</span>
+                        )}
                       </button>
                     </li>
                   );
@@ -127,34 +125,62 @@ export function TargetBar() {
             )}
 
             <div className="flex items-center gap-2">
-              <Select
-                value={kind}
-                onChange={(e) => setKind(e.target.value as TargetKind)}
-                aria-label={t('target.kind_label')}
-                className="h-9 w-28 flex-none"
-              >
-                {QUICK_KINDS.map((k) => (
-                  <option key={k} value={k}>
-                    {t(targetKey(k))}
-                  </option>
-                ))}
-              </Select>
+              <div className="w-28 flex-none">
+                <Select
+                  value={entry.choice}
+                  onChange={(e) => entry.setChoice(e.target.value as KindChoice)}
+                  aria-label={t('target.kind_label')}
+                  className="h-9"
+                >
+                  <option value="auto">{t('target.kind_auto')}</option>
+                  {QUICK_KINDS.map((k) => (
+                    <option key={k} value={k}>
+                      {t(targetKey(k))}
+                    </option>
+                  ))}
+                </Select>
+              </div>
               <Input
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
+                value={entry.value}
+                onChange={(e) => entry.setValue(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleQuickAdd()}
                 placeholder={t('target.value_placeholder')}
                 aria-label={t('target.value_placeholder')}
-                className="h-9 flex-1"
+                aria-invalid={entry.error ? true : undefined}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoComplete="off"
+                className="h-9 flex-1 font-mono"
               />
             </div>
-            {error && <p className="mt-1 text-xs text-risk-attack">{error}</p>}
+            {entry.error ? (
+              <p className="mt-1 text-xs text-risk-attack" role="alert">
+                {entry.error}
+              </p>
+            ) : (
+              entry.choice === 'auto' &&
+              entry.detected && (
+                <p className="mt-1 text-xs text-text-muted">
+                  {t('target.detected')}:{' '}
+                  <span className="font-mono text-secondary">{t(targetKey(entry.detected))}</span>
+                </p>
+              )
+            )}
 
             <div className="mt-3 flex items-center justify-between">
-              <Button size="sm" variant="secondary" onClick={handleQuickAdd}>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={handleQuickAdd}
+                disabled={entry.pending}
+              >
                 {t('target.add_cta')}
               </Button>
-              <Link href="/targets" onClick={close} className="text-sm text-secondary hover:underline">
+              <Link
+                href="/targets"
+                onClick={close}
+                className="text-sm text-secondary hover:underline"
+              >
                 {t('target.manage')}
               </Link>
             </div>

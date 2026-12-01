@@ -1,7 +1,17 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026 outis (Yescrypt). MIT License.
 
-import { Bug, Globe, List, Radar, ScanLine, Swords, Terminal, Workflow, type LucideIcon } from 'lucide-react';
+import {
+  Bug,
+  Globe,
+  List,
+  Radar,
+  ScanLine,
+  Swords,
+  Terminal,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react';
 
 export const SECTION_ICONS: Record<string, LucideIcon> = {
   recon: Radar,
@@ -13,3 +23,8 @@ export const SECTION_ICONS: Record<string, LucideIcon> = {
   basic: Terminal,
   wordlists: List,
 };
+
+/** Workflows aren't tools, so their section card/link goes to the workflows page. */
+export function sectionHref(slug: string): string {
+  return slug === 'workflows' ? '/workflows' : `/section?s=${slug}`;
+}

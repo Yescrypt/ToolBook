@@ -12,6 +12,7 @@ import { Drawer } from '@/components/ui/Drawer';
 import { Sidebar, SidebarContent } from './Sidebar';
 import { Topbar } from './Topbar';
 import { Footer } from './Footer';
+import { LangToggle } from './LangToggle';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -21,19 +22,30 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { unreachable } = useServerHealth();
 
   return (
-    <div className="flex min-h-screen">
-      <div className="print:hidden">
+    <div className="relative flex min-h-screen">
+      <div className="tb-glow print:hidden" aria-hidden="true" />
+      <div className="contents print:hidden">
         <Sidebar />
       </div>
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title={t('app.name')}>
-        <SidebarContent />
+        <div className="flex h-full flex-col">
+          <SidebarContent />
+          <div className="mt-3 border-t border-border pt-3 sm:hidden">
+            <LangToggle />
+          </div>
+        </div>
       </Drawer>
-      <div className="flex min-h-screen flex-1 flex-col">
-        <div className="print:hidden">
+      {/* min-w-0 lets wide children (category tabs, long commands) scroll
+          inside their own box instead of pushing the whole page sideways. */}
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col overflow-x-clip">
+        <div className="sticky top-0 z-30 print:hidden">
           <Topbar onMenuClick={() => setDrawerOpen(true)} />
         </div>
         {unreachable && (
-          <div className="bg-risk-attack px-4 py-2 text-center text-sm text-primary-fg print:hidden" role="alert">
+          <div
+            className="bg-risk-attack px-4 py-2 text-center text-sm text-primary-fg print:hidden"
+            role="alert"
+          >
             {t('server.unreachable')}
           </div>
         )}

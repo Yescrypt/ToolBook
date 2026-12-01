@@ -7,10 +7,11 @@ import { useRef, useState } from 'react';
 import { FileText, Globe, Network, Trash2, Upload } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { targetKey } from '@/lib/labels';
-import { validateTargetValue, validateSetting } from '@/lib/placeholders';
+import { validateSetting } from '@/lib/placeholders';
+import { useTargetEntry } from '@/hooks/useTargetEntry';
+import type { KindChoice } from '@/hooks/useTargetEntry';
 import {
   useActivateTarget,
-  useAddTarget,
   useDeleteTarget,
   useTargets,
   useUploadDomainsFile,
@@ -49,49 +50,74 @@ const DEFAULT_FIELDS: { key: keyof PlaceholderDefaults; labelKey: string }[] = [
   { key: 'threads', labelKey: 'target.threads_label' },
 ];
 
-function AddTargetForm() {
+function KindSelect({ value, onChange }: { value: KindChoice; onChange: (v: KindChoice) => void }) {
   const { t } = useI18n();
-  const [kind, setKind] = useState<TargetKind>('ip');
-  const [value, setValue] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const add = useAddTarget();
-
-  function handleSubmit() {
-    const trimmed = value.trim();
-    const err = validateTargetValue(kind, trimmed);
-    if (err) {
-      setError(err);
-      return;
-    }
-    add.mutate({ kind, value: trimmed }, { onSuccess: () => setValue('') });
-    setError(null);
-  }
-
   return (
-    <div className="flex flex-wrap items-start gap-2">
+    <div className="w-36 flex-none">
       <Select
-        value={kind}
-        onChange={(e) => setKind(e.target.value as TargetKind)}
+        value={value}
+        onChange={(e) => onChange(e.target.value as KindChoice)}
         aria-label={t('target.kind_label')}
-        className="h-10 w-32 flex-none"
+        className="h-10"
       >
+        <option value="auto">{t('target.kind_auto')}</option>
         {ADDABLE_KINDS.map((k) => (
           <option key={k} value={k}>
             {t(targetKey(k))}
           </option>
         ))}
       </Select>
+    </div>
+  );
+}
+
+function AddTargetForm() {
+  const { t } = useI18n();
+  const entry = useTargetEntry();
+  const activate = useActivateTarget();
+  const { data: targets } = useTargets();
+  const hasActive = targets?.some((x) => x.active) ?? false;
+
+  function handleSubmit() {
+    // The first target you add becomes active, so placeholders fill straight away.
+    entry.submit((target) => {
+      if (!hasActive) activate.mutate(target.id);
+    });
+  }
+
+  return (
+    <div className="flex flex-wrap items-start gap-2">
+      <KindSelect value={entry.choice} onChange={entry.setChoice} />
       <div className="min-w-[12rem] flex-1">
         <Input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
+          value={entry.value}
+          onChange={(e) => entry.setValue(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
           placeholder={t('target.value_placeholder')}
           aria-label={t('target.value_placeholder')}
+          aria-invalid={entry.error ? true : undefined}
+          spellCheck={false}
+          autoCapitalize="off"
+          autoComplete="off"
+          className="font-mono"
         />
-        {error && <p className="mt-1 text-xs text-risk-attack">{error}</p>}
+        {entry.error ? (
+          <p className="mt-1 text-xs text-risk-attack" role="alert">
+            {entry.error}
+          </p>
+        ) : (
+          entry.choice === 'auto' &&
+          entry.detected && (
+            <p className="mt-1 text-xs text-text-muted">
+              {t('target.detected')}:{' '}
+              <span className="font-mono text-secondary">{t(targetKey(entry.detected))}</span>
+            </p>
+          )
+        )}
       </div>
-      <Button onClick={handleSubmit}>{t('target.add_cta')}</Button>
+      <Button onClick={handleSubmit} disabled={entry.pending}>
+        {t('target.add_cta')}
+      </Button>
     </div>
   );
 }
@@ -116,7 +142,11 @@ function TargetRow({ target }: { target: Target }) {
           {t('target.activate')}
         </Button>
       )}
-      <IconButton aria-label={t('target.delete')} size="sm" onClick={() => remove.mutate(target.id)}>
+      <IconButton
+        aria-label={t('target.delete')}
+        size="sm"
+        onClick={() => remove.mutate(target.id)}
+      >
         <Trash2 size={16} />
       </IconButton>
     </li>
@@ -133,7 +163,9 @@ function UploadDomainsFile() {
     if (!file) return;
     upload.mutate(file, {
       onSuccess: (result) => {
-        show(`${t('target.accepted_count')}: ${result.accepted} · ${t('target.rejected_count')}: ${result.rejected}`);
+        show(
+          `${t('target.accepted_count')}: ${result.accepted} · ${t('target.rejected_count')}: ${result.rejected}`,
+        );
       },
       onError: () => show(t('error.load_failed')),
     });
@@ -221,7 +253,9 @@ export function TargetsPageClient() {
       </div>
 
       {isLoading && <Skeleton className="h-32 w-full" />}
-      {!isLoading && (!targets || targets.length === 0) && <EmptyState title={t('targets.empty')} />}
+      {!isLoading && (!targets || targets.length === 0) && (
+        <EmptyState title={t('targets.empty')} />
+      )}
       {targets && targets.length > 0 && (
         <ul className="space-y-2">
           {targets.map((target) => (

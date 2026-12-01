@@ -28,7 +28,13 @@ export type PlaceholderName =
 const TOKEN_RE = /\{\{([A-Z_]+)\}\}/g;
 
 export function defaultSettings(): PlaceholderDefaults {
-  return { port: '80', ports: '1-1000', wordlist: '/usr/share/seclists/Discovery/Web-Content/common.txt', output: 'out', threads: '50' };
+  return {
+    port: '80',
+    ports: '1-1000',
+    wordlist: '/usr/share/seclists/Discovery/Web-Content/common.txt',
+    output: 'out',
+    threads: '50',
+  };
 }
 
 // valuesFor builds the substitution map for the active target plus settings
@@ -38,9 +44,16 @@ export function valuesFor(
   d: PlaceholderDefaults,
 ): Partial<Record<PlaceholderName, string>> {
   const v: Partial<Record<PlaceholderName, string>> = {
-    PORT: d.port, PORTS: d.ports, WORDLIST: d.wordlist, OUTPUT: d.output,
-    LHOST: d.lhost, LPORT: d.lport, USER: d.user, USERLIST: d.userlist,
-    PASSLIST: d.passlist, THREADS: d.threads,
+    PORT: d.port,
+    PORTS: d.ports,
+    WORDLIST: d.wordlist,
+    OUTPUT: d.output,
+    LHOST: d.lhost,
+    LPORT: d.lport,
+    USER: d.user,
+    USERLIST: d.userlist,
+    PASSLIST: d.passlist,
+    THREADS: d.threads,
   };
   if (!target || !target.value) return v;
   switch (target.kind) {
@@ -77,7 +90,10 @@ export interface FillResult {
 
 // fillCommand substitutes every recognized `{{NAME}}` token and reports the
 // distinct unfilled names in first-seen order (SPEC §7.3, §9.4).
-export function fillCommand(command: string, values: Partial<Record<PlaceholderName, string>>): FillResult {
+export function fillCommand(
+  command: string,
+  values: Partial<Record<PlaceholderName, string>>,
+): FillResult {
   const seen = new Set<PlaceholderName>();
   const unfilled: PlaceholderName[] = [];
   const filled = command.replace(TOKEN_RE, (match, name: PlaceholderName) => {
@@ -99,7 +115,10 @@ export type CommandSegment =
 // splitCommand breaks a command into literal-text and placeholder segments
 // for highlighting (SPEC §7.3: filled → secondary color, unfilled → primary
 // with a dashed underline).
-export function splitCommand(command: string, values: Partial<Record<PlaceholderName, string>>): CommandSegment[] {
+export function splitCommand(
+  command: string,
+  values: Partial<Record<PlaceholderName, string>>,
+): CommandSegment[] {
   const segments: CommandSegment[] = [];
   let last = 0;
   for (const m of command.matchAll(TOKEN_RE)) {
@@ -194,27 +213,62 @@ function validURL(s: string): boolean {
   return u.hostname !== '';
 }
 
+export type TargetError =
+  'empty' | 'control' | 'forbidden' | 'ip' | 'cidr' | 'domain' | 'subdomain' | 'url' | 'kind';
+
 // validateTargetValue mirrors internal/placeholder.Validate (SPEC §7.2):
 // the shared shell-injection character set plus per-kind format rules.
-export function validateTargetValue(kind: TargetKind, value: string): string | null {
-  if (!value) return 'empty value';
-  if (hasControlChar(value)) return 'value contains a control character';
+// It returns a short error code (the UI translates it via target.err.*).
+export function validateTargetValue(kind: TargetKind, value: string): TargetError | null {
+  if (!value) return 'empty';
+  if (hasControlChar(value)) return 'control';
   if (kind === 'url') {
-    return validURL(value) ? null : 'invalid url';
+    return validURL(value) ? null : 'url';
   }
-  if (containsAny(value, BASE_FORBIDDEN)) return 'value contains a forbidden character';
+  if (containsAny(value, BASE_FORBIDDEN)) return 'forbidden';
   switch (kind) {
     case 'ip':
-      return validIP(value) ? null : 'invalid ip';
+      return validIP(value) ? null : 'ip';
     case 'cidr':
-      return validCIDR(value) ? null : 'invalid cidr';
+      return validCIDR(value) ? null : 'cidr';
     case 'domain':
-      return validDomain(toASCIIDomain(value)) ? null : 'invalid domain';
+      return validDomain(toASCIIDomain(value)) ? null : 'domain';
     case 'subdomain':
-      return validSubdomain(toASCIIDomain(value)) ? null : 'invalid subdomain';
+      return validSubdomain(toASCIIDomain(value)) ? null : 'subdomain';
     default:
-      return `unsupported target kind "${kind}"`;
+      return 'kind';
   }
+}
+
+function stripTrailingDot(s: string): string {
+  return s.endsWith('.') ? s.slice(0, -1) : s;
+}
+
+/**
+ * Guesses what kind of target a pasted value is, so the user doesn't have
+ * to pick "domain" before typing a domain. Returns null when nothing fits.
+ */
+export function detectTargetKind(raw: string): Exclude<TargetKind, 'file'> | null {
+  const v = raw.trim();
+  if (!v) return null;
+  if (/^https?:\/\//i.test(v)) return validURL(v) ? 'url' : null;
+  if (v.includes('/')) return validCIDR(v) ? 'cidr' : null;
+  if (validIP(v)) return 'ip';
+  const ascii = toASCIIDomain(stripTrailingDot(v));
+  if (validSubdomain(ascii)) return 'subdomain';
+  if (validDomain(ascii)) return 'domain';
+  return null;
+}
+
+/**
+ * Canonical stored form: trimmed; domains lowercased, trailing dot dropped
+ * and IDN labels punycoded, so the value pasted into a shell command is
+ * plain ASCII.
+ */
+export function normalizeTargetValue(kind: TargetKind, raw: string): string {
+  const v = raw.trim();
+  if (kind === 'domain' || kind === 'subdomain') return toASCIIDomain(stripTrailingDot(v));
+  return v;
 }
 
 // validateSetting mirrors internal/placeholder.ValidateSetting: the looser

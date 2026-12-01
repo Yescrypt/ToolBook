@@ -23,13 +23,19 @@ export function targetKey(target: TargetKind): string {
   return `target.${target}`;
 }
 
-export function langText(text: { uz?: string; en?: string } | undefined, lang: 'uz' | 'en'): string {
+export function langText(
+  text: { uz?: string; en?: string } | undefined,
+  lang: 'uz' | 'en',
+): string {
   if (!text) return '';
   return text[lang] || text.uz || text.en || '';
 }
 
 /** True when the preferred language has no text but the other one does. */
-export function needsTranslation(text: { uz?: string; en?: string } | undefined, lang: 'uz' | 'en'): boolean {
+export function needsTranslation(
+  text: { uz?: string; en?: string } | undefined,
+  lang: 'uz' | 'en',
+): boolean {
   if (!text) return false;
   return !text[lang] && !!(text.uz || text.en);
 }

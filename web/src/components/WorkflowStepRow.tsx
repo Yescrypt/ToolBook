@@ -8,7 +8,12 @@ import { Info, Star } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText } from '@/lib/labels';
 import { useCommand } from '@/hooks/useCommands';
-import { useAddFavorite, useFavoriteIds, useLogHistory, useRemoveFavorite } from '@/hooks/useFavorites';
+import {
+  useAddFavorite,
+  useFavoriteIds,
+  useLogHistory,
+  useRemoveFavorite,
+} from '@/hooks/useFavorites';
 import { useActiveTarget } from '@/hooks/useTargets';
 import { usePlaceholderDefaults } from '@/hooks/useSettings';
 import { fillCommand, splitCommand, valuesFor } from '@/lib/placeholders';
@@ -92,7 +97,11 @@ function StepBody({
               <span
                 key={i}
                 title={`{{${seg.name}}}`}
-                className={seg.filled ? 'text-secondary' : 'text-primary underline decoration-dashed underline-offset-4'}
+                className={
+                  seg.filled
+                    ? 'text-secondary'
+                    : 'text-primary underline decoration-dashed underline-offset-4'
+                }
               >
                 {seg.text}
               </span>
@@ -148,12 +157,23 @@ function WorkflowCommandStep({ id, order, note }: { id: string; order: number; n
               <IconButton
                 aria-label={t(isFavorite ? 'command.unfavorite' : 'command.favorite')}
                 aria-pressed={isFavorite}
-                onClick={() => (isFavorite ? removeFavorite.mutate(command.id) : addFavorite.mutate(command.id))}
+                onClick={() =>
+                  isFavorite ? removeFavorite.mutate(command.id) : addFavorite.mutate(command.id)
+                }
                 size="sm"
               >
-                <Star size={16} fill={isFavorite ? 'currentColor' : 'none'} className={isFavorite ? 'text-primary' : ''} />
+                <Star
+                  size={16}
+                  fill={isFavorite ? 'currentColor' : 'none'}
+                  className={isFavorite ? 'text-primary' : ''}
+                />
               </IconButton>
-              <IconButton aria-label={t('command.info')} aria-expanded={infoOpen} onClick={() => setInfoOpen((v) => !v)} size="sm">
+              <IconButton
+                aria-label={t('command.info')}
+                aria-expanded={infoOpen}
+                onClick={() => setInfoOpen((v) => !v)}
+                size="sm"
+              >
                 <Info size={16} />
               </IconButton>
             </>
@@ -180,6 +200,7 @@ function WorkflowInlineStep({ step, order }: { step: WorkflowStep; order: number
 }
 
 export function WorkflowStepRow({ step }: { step: WorkflowStep }) {
-  if (step.command_id) return <WorkflowCommandStep id={step.command_id} order={step.order} note={step.note} />;
+  if (step.command_id)
+    return <WorkflowCommandStep id={step.command_id} order={step.order} note={step.note} />;
   return <WorkflowInlineStep step={step} order={step.order} />;
 }

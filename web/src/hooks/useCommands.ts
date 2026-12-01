@@ -3,7 +3,17 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiDelete, apiGet, apiPatch, apiPost, toQuery } from '@/lib/api';
-import type { Command, Explanation, LangText, OS, Page, Risk, SearchResult, Tag, TargetKind } from '@/lib/types';
+import type {
+  Command,
+  Explanation,
+  LangText,
+  OS,
+  Page,
+  Risk,
+  SearchResult,
+  Tag,
+  TargetKind,
+} from '@/lib/types';
 
 export interface CommandFilters {
   category?: string;
@@ -95,7 +105,11 @@ export interface CommandInput {
   author?: string;
 }
 
-function invalidateCommandQueries(qc: ReturnType<typeof useQueryClient>, toolSlug: string, id?: string) {
+function invalidateCommandQueries(
+  qc: ReturnType<typeof useQueryClient>,
+  toolSlug: string,
+  id?: string,
+) {
   void qc.invalidateQueries({ queryKey: ['commands', toolSlug] });
   void qc.invalidateQueries({ queryKey: ['search'] });
   if (id) void qc.invalidateQueries({ queryKey: ['command', id] });
@@ -113,7 +127,8 @@ export function useCreateCommand(toolSlug: string) {
 export function usePatchCommand(toolSlug: string, id: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: Partial<CommandInput>) => apiPatch<Command>(`/commands/${encodeURIComponent(id)}`, input),
+    mutationFn: (input: Partial<CommandInput>) =>
+      apiPatch<Command>(`/commands/${encodeURIComponent(id)}`, input),
     onSuccess: () => invalidateCommandQueries(qc, toolSlug, id),
   });
 }

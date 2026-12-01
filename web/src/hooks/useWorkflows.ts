@@ -40,7 +40,8 @@ export function useCreateWorkflow() {
 export function usePatchWorkflow(slug: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (input: Partial<WorkflowInput>) => apiPatch<Workflow>(`/workflows/${encodeURIComponent(slug)}`, input),
+    mutationFn: (input: Partial<WorkflowInput>) =>
+      apiPatch<Workflow>(`/workflows/${encodeURIComponent(slug)}`, input),
     onSuccess: () => invalidateWorkflowQueries(qc, slug),
   });
 }
