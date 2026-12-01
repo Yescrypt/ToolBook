@@ -3,28 +3,28 @@
 
 import { describe, expect, it } from 'vitest';
 
-// Kept in sync with web/src/styles/tokens.css (mint-on-charcoal palette, SPEC §10.1 change).
+// Kept in sync with web/src/styles/tokens.css (SPEC §10.1 "Odyssey" palette).
 const DARK = {
-  bg: '#070c0b',
-  surface: '#0e1513',
-  surface2: '#151e1b',
-  text: '#e8efec',
-  textMuted: '#94a59e',
-  primary: '#34d3a3',
-  primaryFg: '#03130d',
-  secondary: '#5fd8c4',
+  bg: '#0b1220',
+  surface: '#111a2e',
+  surface2: '#16213a',
+  text: '#e6edf7',
+  textMuted: '#94a3b8',
+  primary: '#e0a84f',
+  primaryFg: '#0b1220',
+  secondary: '#38bdf8',
   riskAttack: '#ef4444',
 };
 
 const LIGHT = {
-  bg: '#f3f8f6',
+  bg: '#f7f8fb',
   surface: '#ffffff',
-  surface2: '#eaf2ef',
-  text: '#0a1311',
-  textMuted: '#455852',
-  primary: '#0a7558',
+  surface2: '#eef2f7',
+  text: '#0b1220',
+  textMuted: '#475569',
+  primary: '#9c6310',
   primaryFg: '#ffffff',
-  secondary: '#0a6870',
+  secondary: '#0369a1',
   riskAttack: '#b91c1c',
 };
 
