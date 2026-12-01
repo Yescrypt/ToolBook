@@ -1,0 +1,47 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+'use client';
+
+import Link from 'next/link';
+import { Menu, Search } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
+import { Input } from '@/components/ui/Input';
+import { IconButton } from '@/components/ui/IconButton';
+import { ThemeToggle } from './ThemeToggle';
+import { LangToggle } from './LangToggle';
+
+export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
+  const { t } = useI18n();
+
+  return (
+    <header className="flex items-center gap-3 border-b border-border bg-surface px-3 py-2">
+      <IconButton aria-label={t('sidebar.toggle_open')} onClick={onMenuClick} className="lg:hidden">
+        <Menu size={20} />
+      </IconButton>
+      <div className="relative flex-1">
+        <Search
+          size={16}
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+          aria-hidden="true"
+        />
+        {/* shortcut: not wired to the search API yet (SPEC §8.4 /search is P2); upgrade then. */}
+        <Input
+          name="search"
+          aria-label={t('topbar.search_placeholder')}
+          placeholder={t('topbar.search_placeholder')}
+          className="pl-9"
+          disabled
+        />
+      </div>
+      <ThemeToggle />
+      <LangToggle />
+      <Link
+        href="/new"
+        className="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"
+      >
+        {t('topbar.add')}
+      </Link>
+    </header>
+  );
+}

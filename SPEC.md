@@ -697,7 +697,7 @@ Tanlangan palitra: **"Odyssey"** (foydalanuvchi tasdiqlagan, lekin tokenlar orqa
 | `--color-border` | `#1F2A44` | `#DCE3EC` |
 | `--color-text` | `#E6EDF7` | `#0B1220` |
 | `--color-text-muted` | `#94A3B8` | `#475569` |
-| `--color-primary` (bronza-oltin) | `#E0A84F` | `#A86A12` |
+| `--color-primary` (bronza-oltin) | `#E0A84F` | `#9C6310` |
 | `--color-primary-fg` | `#0B1220` | `#FFFFFF` |
 | `--color-secondary` (dengiz ko'ki) | `#38BDF8` | `#0369A1` |
 | `--color-risk-passive` | `#22C55E` | `#15803D` |
