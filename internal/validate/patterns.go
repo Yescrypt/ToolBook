@@ -96,7 +96,7 @@ func init() {
 		"exe", "dll", "so", "dylib", "bin", "out", "o", "obj", "class", "jar", "war",
 		"rb", "php", "c", "cpp", "h", "hpp", "rs", "java", "kt", "swift", "pl", "lua", "vim",
 		"html", "htm", "css", "scss", "less",
-		"bundle", "helper", "gpgsign", "ago", "unstage",
+		"bundle", "helper", "gpgsign", "ago", "unstage", "state",
 	} {
 		commonFileExtensions[ext] = true
 	}

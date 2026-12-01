@@ -1,0 +1,2314 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "rustscan",
+    "name": "RustScan",
+    "section": "scanning",
+    "description": {
+      "uz": "Rust'da yozilgan juda tez port skaneri: ochiq portlarni soniyalarda topadi va ularni batafsil skanerlash uchun nmap'ga uzatadi. Masscan va nmap'ning zamonaviy birikmasi.",
+      "en": "A very fast port scanner written in Rust that finds open ports in seconds and pipes them into nmap for detailed scanning. The modern masscan plus nmap combo."
+    },
+    "homepage": "https://github.com/RustScan/RustScan",
+    "repo": "https://github.com/RustScan/RustScan",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "cargo",
+        "command": "cargo install rustscan"
+      },
+      {
+        "method": "brew",
+        "command": "brew install rustscan"
+      },
+      {
+        "method": "docker",
+        "command": "docker pull rustscan/rustscan"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-scan",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skanerlash",
+        "en": "Basic scanning"
+      }
+    },
+    {
+      "slug": "nmap-integration",
+      "order": 20,
+      "name": {
+        "uz": "Nmap'ga uzatish",
+        "en": "Nmap integration"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 30,
+      "name": {
+        "uz": "Unumdorlik",
+        "en": "Performance"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 40,
+      "name": {
+        "uz": "Natija formati",
+        "en": "Output"
+      }
+    },
+    {
+      "slug": "docker",
+      "order": 50,
+      "name": {
+        "uz": "Docker orqali ishlatish",
+        "en": "Running via Docker"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RF3E358XN8HYS0BD8STPQW",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Bitta IP'ni skanerlash",
+        "en": "Scan a single IP"
+      },
+      "command": "rustscan -a {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hostning barcha 65535 portini tez tekshiradi, ochiq topilganlarini nmap'ga beradi. Eng oddiy ishlatish.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maqsad: IP, domen, CIDR yoki manzillar yozilgan fayl."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1"
+        },
+        "en": {
+          "summary": "Quickly checks all 65535 ports of a host and hands the open ones to nmap. The simplest usage.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target: IP, domain, CIDR or a file of addresses."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E3ZSEGA05EVVTES9WRX",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Domen nomini skanerlash",
+        "en": "Scan a domain name"
+      },
+      "command": "rustscan -a {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domenni IP'ga aylantirib, portlarini skanerlaydi. IP'ni qo'lda qidirish shart emas.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maqsad: IP, domen, CIDR yoki manzillar yozilgan fayl."
+            }
+          ],
+          "example": "rustscan -a example.com"
+        },
+        "en": {
+          "summary": "Resolves the domain to an IP and scans its ports. No need to look the IP up by hand.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target: IP, domain, CIDR or a file of addresses."
+            }
+          ],
+          "example": "rustscan -a example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E4H25VQTQSDKTB8H0F3",
+      "category": "basic-scan",
+      "title": {
+        "uz": "CIDR diapazonini skanerlash",
+        "en": "Scan a CIDR range"
+      },
+      "command": "rustscan -a {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Butun subnetdagi hostlarni ketma-ket skanerlaydi. Katta diapazonda vaqt ko'p ketadi; kerak bo'lsa portlarni cheklang.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maqsad: IP, domen, CIDR yoki manzillar yozilgan fayl."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -p 80,443"
+        },
+        "en": {
+          "summary": "Scans the hosts of a whole subnet one after another. Large ranges take long; limit ports if needed.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target: IP, domain, CIDR or a file of addresses."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -p 80,443"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E57N5BPXR31C727JCHF",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Maqsadlarni fayldan o'qish",
+        "en": "Read targets from a file"
+      },
+      "command": "rustscan -a {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "-a ga fayl yo'li berilsa, RustScan undagi manzillarni (har qatorda bitta) o'qiydi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maqsad: IP, domen, CIDR yoki manzillar yozilgan fayl."
+            }
+          ],
+          "example": "rustscan -a targets.txt"
+        },
+        "en": {
+          "summary": "When -a is given a file path, RustScan reads the addresses inside it, one per line.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target: IP, domain, CIDR or a file of addresses."
+            }
+          ],
+          "example": "rustscan -a targets.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E620KWSFRTAP3KZ7XN4",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Bir nechta maqsadni vergul bilan berish",
+        "en": "Pass several targets, comma-separated"
+      },
+      "command": "rustscan -a {{IP}},{{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir buyruqda bir nechta host yoki domenni vergul bilan ajratib beradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maqsad: IP, domen, CIDR yoki manzillar yozilgan fayl."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1,example.com"
+        },
+        "en": {
+          "summary": "Gives several hosts or domains in one command, separated by commas.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target: IP, domain, CIDR or a file of addresses."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1,example.com"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E6KDC3H24MRNW9Q8BHZ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Aniq portlarni skanerlash",
+        "en": "Scan specific ports"
+      },
+      "command": "rustscan -a {{IP}} -p {{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan portlarni tekshiradi; hamma portni skanerlashdan ancha tez.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Vergul bilan ajratilgan portlar ro'yxati."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 22,80,443"
+        },
+        "en": {
+          "summary": "Checks only the given ports; much faster than scanning every port.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Comma-separated list of ports."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 22,80,443"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E7GPNV25EQJE0235T1G",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Port diapazonini skanerlash",
+        "en": "Scan a port range"
+      },
+      "command": "rustscan -a {{IP}} --range 1-1024",
+      "explanation": {
+        "uz": {
+          "summary": "Port diapazonini boshidan oxirigacha tekshiradi. -p dan farqi: faqat diapazon sintaksisi qabul qilinadi.",
+          "flags": [
+            {
+              "flag": "-r, --range",
+              "desc": "Diapazon: boshlanish-tugash ko'rinishida."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --range 1-1024"
+        },
+        "en": {
+          "summary": "Checks a port range from start to end. Unlike -p, it accepts range syntax only.",
+          "flags": [
+            {
+              "flag": "-r, --range",
+              "desc": "Range in the form start-end."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --range 1-1024"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E83H268PPKR0TPVA60P",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Eng ommabop 1000 portni skanerlash",
+        "en": "Scan the top 1000 ports"
+      },
+      "command": "rustscan -a {{IP}} --top",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap'ning eng ko'p uchraydigan 1000 port ro'yxatini ishlatadi. Tezlik va qamrov o'rtasida yaxshi kelishuv.",
+          "flags": [
+            {
+              "flag": "--top",
+              "desc": "Faqat top 1000 portni skanerlaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --top"
+        },
+        "en": {
+          "summary": "Uses nmap's list of the 1000 most common ports. A good trade-off between speed and coverage.",
+          "flags": [
+            {
+              "flag": "--top",
+              "desc": "Scans only the top 1000 ports."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --top"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E8Y0W1SB2YWYP2XR4VX",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Ba'zi portlarni istisno qilish",
+        "en": "Exclude certain ports"
+      },
+      "command": "rustscan -a {{IP}} --exclude-ports {{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerdan ma'lum portlarni chiqarib tashlaydi, masalan allaqachon ma'lum yoki ruxsat berilmaganlarini.",
+          "flags": [
+            {
+              "flag": "-e, --exclude-ports",
+              "desc": "Skanerlanmaydigan portlar."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --exclude-ports 25,135"
+        },
+        "en": {
+          "summary": "Removes certain ports from the scan, for example ones already known or out of scope.",
+          "flags": [
+            {
+              "flag": "-e, --exclude-ports",
+              "desc": "Ports to skip."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --exclude-ports 25,135"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3E9G1388T5RWQP4TRDA2",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Ba'zi hostlarni istisno qilish",
+        "en": "Exclude certain hosts"
+      },
+      "command": "rustscan -a {{CIDR}} --exclude-addresses {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Diapazon ichidan aniq IP yoki CIDR'larni skanerlashdan chiqaradi. Scope'dan chiqmaslik uchun muhim.",
+          "flags": [
+            {
+              "flag": "-x, --exclude-addresses",
+              "desc": "Skanerlanmaydigan IP/CIDR ro'yxati."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 --exclude-addresses 192.0.2.1"
+        },
+        "en": {
+          "summary": "Removes specific IPs or CIDRs from a range. Important for staying in scope.",
+          "flags": [
+            {
+              "flag": "-x, --exclude-addresses",
+              "desc": "IPs/CIDRs to skip."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 --exclude-addresses 192.0.2.1"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EA5K750C2HV37H6AYTQ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Portlarni tasodifiy tartibda skanerlash",
+        "en": "Scan ports in random order"
+      },
+      "command": "rustscan -a {{IP}} --scan-order random",
+      "explanation": {
+        "uz": {
+          "summary": "Portlarni ketma-ket emas, aralash tartibda tekshiradi. Oddiy ketma-ketlikni qidiradigan IDS qoidalarini chalg'itishi mumkin.",
+          "flags": [
+            {
+              "flag": "--scan-order",
+              "desc": "serial (standart) yoki random."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --scan-order random"
+        },
+        "en": {
+          "summary": "Probes ports in shuffled rather than serial order. May confuse IDS rules that look for sequential sweeps.",
+          "flags": [
+            {
+              "flag": "--scan-order",
+              "desc": "serial (default) or random."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --scan-order random"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "stealth",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EASXY520J4HW7Y0K115",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Konfiguratsiya faylini ko'rsatish",
+        "en": "Use a custom config file"
+      },
+      "command": "rustscan -a {{IP}} --config-path {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart config o'rniga boshqa TOML fayldan sozlamalarni (batch, timeout, ulimit) oladi. Turli loyihalar uchun alohida profil.",
+          "flags": [
+            {
+              "flag": "-c, --config-path",
+              "desc": "TOML konfiguratsiya fayli."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --config-path rustscan.toml"
+        },
+        "en": {
+          "summary": "Loads settings (batch, timeout, ulimit) from a different TOML file instead of the default config. A profile per project.",
+          "flags": [
+            {
+              "flag": "-c, --config-path",
+              "desc": "TOML configuration file."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --config-path rustscan.toml"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EBEZPMFXGWDMGVA5274",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Konfiguratsiyani e'tiborsiz qoldirish",
+        "en": "Ignore the config file"
+      },
+      "command": "rustscan -a {{IP}} --no-config",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchi config faylini yuklamaydi va standart qiymatlar bilan ishlaydi. Natija kutilmaganda sozlamalarni istisno qilish uchun.",
+          "flags": [
+            {
+              "flag": "-n, --no-config",
+              "desc": "Config faylini o'qimaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --no-config"
+        },
+        "en": {
+          "summary": "Skips the user config file and uses defaults. Rules out settings when results look unexpected.",
+          "flags": [
+            {
+              "flag": "-n, --no-config",
+              "desc": "Does not read the config file."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --no-config"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EBZ07XPPFB633MX93G2",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Servis versiyalarini aniqlash",
+        "en": "Detect service versions"
+      },
+      "command": "rustscan -a {{IP}} -- -sV",
+      "explanation": {
+        "uz": {
+          "summary": "RustScan ochiq portlarni topadi, nmap esa faqat shu portlarda -sV bilan servis versiyasini aniqlaydi. `--` dan keyingi hamma narsa nmap'ga beriladi.",
+          "flags": [
+            {
+              "flag": "--",
+              "desc": "Undan keyingi argumentlar to'g'ridan-to'g'ri nmap'ga uzatiladi."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Nmap servis versiyasini aniqlash."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV"
+        },
+        "en": {
+          "summary": "RustScan finds open ports, then nmap runs -sV on just those ports. Everything after `--` goes to nmap.",
+          "flags": [
+            {
+              "flag": "--",
+              "desc": "Arguments after it are passed straight to nmap."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Nmap service version detection."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3ECQPVD71P4JQM6D4DCG",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Standart skriptlar va versiya",
+        "en": "Default scripts and versions"
+      },
+      "command": "rustscan -a {{IP}} -- -sC -sV",
+      "explanation": {
+        "uz": {
+          "summary": "Eng ko'p ishlatiladigan kombinatsiya: tez port topish, keyin standart NSE skriptlar va versiya aniqlash.",
+          "flags": [
+            {
+              "flag": "-sC",
+              "desc": "Standart NSE skriptlarni ishga tushiradi."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Servis versiyasini aniqlaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sC -sV"
+        },
+        "en": {
+          "summary": "The most common combination: fast port discovery, then default NSE scripts and version detection.",
+          "flags": [
+            {
+              "flag": "-sC",
+              "desc": "Runs the default NSE scripts."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Detects service versions."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sC -sV"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EDDGJ9FFB0EWABES723",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Agressiv nmap skani",
+        "en": "Aggressive nmap scan"
+      },
+      "command": "rustscan -a {{IP}} -- -A",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan portlarda nmap -A: OT aniqlash, versiya, skriptlar va traceroute. Juda shovqinli, faqat ruxsat bor joyda.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "OT, versiya, skript va traceroute birgalikda."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -A"
+        },
+        "en": {
+          "summary": "Runs nmap -A on found ports: OS detection, versions, scripts and traceroute. Very noisy; only where authorised.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "OS, version, script and traceroute detection together."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -A"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EE6MBDCWGVANZWZ7VX3",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Ping'siz skanerlash (host o'chiq ko'rinsa)",
+        "en": "Skip host discovery"
+      },
+      "command": "rustscan -a {{IP}} -- -Pn -sV",
+      "explanation": {
+        "uz": {
+          "summary": "ICMP'ni bloklaydigan hostlarda nmap host topishni o'tkazib yuboradi va to'g'ridan-to'g'ri skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-Pn",
+              "desc": "Host tirikligini tekshirmaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -Pn -sV"
+        },
+        "en": {
+          "summary": "On hosts that block ICMP, nmap skips host discovery and scans directly.",
+          "flags": [
+            {
+              "flag": "-Pn",
+              "desc": "Does not check if the host is alive."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -Pn -sV"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EERZQ8BTYTRKHDTE0T6",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Zaifliklarni qidiruvchi NSE skriptlar",
+        "en": "Vulnerability NSE scripts"
+      },
+      "command": "rustscan -a {{IP}} -- -sV --script vuln",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan portlarda nmap'ning 'vuln' kategoriyasidagi skriptlarini ishga tushiradi. Ba'zi skriptlar xizmatga yuk beradi.",
+          "flags": [
+            {
+              "flag": "--script vuln",
+              "desc": "Zaiflik tekshiruvi skriptlari."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV --script vuln"
+        },
+        "en": {
+          "summary": "Runs nmap's 'vuln' category scripts on found ports. Some scripts put load on services.",
+          "flags": [
+            {
+              "flag": "--script vuln",
+              "desc": "Vulnerability check scripts."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV --script vuln"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EFANWGEKH3VDWY31BBA",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Natijani nmap formatida saqlash",
+        "en": "Save nmap output"
+      },
+      "command": "rustscan -a {{IP}} -- -sV -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap natijasini oddiy matn faylga yozadi. Hisobot va keyingi tahlil uchun.",
+          "flags": [
+            {
+              "flag": "-oN",
+              "desc": "Oddiy matnli natija fayli."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -oN rustscan.txt"
+        },
+        "en": {
+          "summary": "Writes nmap's result to a plain text file. For reports and later analysis.",
+          "flags": [
+            {
+              "flag": "-oN",
+              "desc": "Normal text output file."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -oN rustscan.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EG4SXMAB6YVFXFK5D9M",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Natijani barcha nmap formatlarida saqlash",
+        "en": "Save in all nmap formats"
+      },
+      "command": "rustscan -a {{IP}} -- -sC -sV -oA {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir yo'la .nmap, .xml va .gnmap fayllarini yaratadi. Boshqa vositalarga import qilish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "Uch formatda bir xil nom bilan saqlaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sC -sV -oA scan_out"
+        },
+        "en": {
+          "summary": "Creates .nmap, .xml and .gnmap files in one go. Handy for importing into other tools.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "Saves in three formats under one base name."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sC -sV -oA scan_out"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EGYKW6TYCW11H3J6K00",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "XML natija saqlash",
+        "en": "Save XML output"
+      },
+      "command": "rustscan -a {{IP}} -- -sV -oX {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap natijasini XML ko'rinishida yozadi; Metasploit, Faraday kabi vositalarga import qilinadi.",
+          "flags": [
+            {
+              "flag": "-oX",
+              "desc": "XML natija fayli."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -oX scan.xml"
+        },
+        "en": {
+          "summary": "Writes nmap's result as XML; importable into tools such as Metasploit or Faraday.",
+          "flags": [
+            {
+              "flag": "-oX",
+              "desc": "XML output file."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -oX scan.xml"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EHJ7RFR0BSM0J0G3M7X",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Faqat tanlangan portlarda nmap skriptlari",
+        "en": "Nmap scripts on chosen ports only"
+      },
+      "command": "rustscan -a {{IP}} -p {{PORTS}} -- -sC -sV",
+      "explanation": {
+        "uz": {
+          "summary": "Portlarni o'zingiz belgilab, RustScan o'rniga ro'yxatni nmap'ga beradi. Qamrovni nazorat qilish kerak bo'lganda.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Skanerlanadigan portlar."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 80,443,8080 -- -sC -sV"
+        },
+        "en": {
+          "summary": "You choose the ports and they go on to nmap. For when you need to control coverage.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Ports to scan."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 80,443,8080 -- -sC -sV"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EJBCEZNWE17V9YJXD0T",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Butun subnetda servis versiyalari",
+        "en": "Service versions across a subnet"
+      },
+      "command": "rustscan -a {{CIDR}} -- -sV",
+      "explanation": {
+        "uz": {
+          "summary": "Katta diapazonda avval ochiq portlarni tez topib, keyin nmap'ni faqat ularda ishlatadi. Sof nmap'dan ancha tez.",
+          "flags": [
+            {
+              "flag": "-sV",
+              "desc": "Versiya aniqlash."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -- -sV"
+        },
+        "en": {
+          "summary": "On a large range, quickly finds open ports first and runs nmap only on them. Much faster than pure nmap.",
+          "flags": [
+            {
+              "flag": "-sV",
+              "desc": "Version detection."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -- -sV"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EK7GC46G719FS1BD4ZR",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Nmap'ni o'chirib, faqat portlarni topish",
+        "en": "Disable nmap, only find ports"
+      },
+      "command": "rustscan -a {{IP}} --scripts none",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap bosqichini ishga tushirmaydi; RustScan faqat ochiq portlarni chiqaradi. Tez ko'rik uchun.",
+          "flags": [
+            {
+              "flag": "-S, --scripts",
+              "desc": "none: nmap'siz; default: standart skript rejimi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --scripts none"
+        },
+        "en": {
+          "summary": "Skips the nmap stage; RustScan only prints open ports. For a quick look.",
+          "flags": [
+            {
+              "flag": "-S, --scripts",
+              "desc": "none: no nmap; default: default scripting mode."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --scripts none"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EM74MYN4MKQH2ZZCFYA",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "SSL/TLS shifrlarini tekshirish",
+        "en": "Check SSL/TLS ciphers"
+      },
+      "command": "rustscan -a {{IP}} -p 443 -- --script ssl-enum-ciphers",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS portida qo'llab-quvvatlanadigan shifr va protokollarni sanab chiqadi, eskirgan sozlamalarni topishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "--script ssl-enum-ciphers",
+              "desc": "TLS shifrlarini baholaydi."
+            }
+          ],
+          "example": "rustscan -a example.com -p 443 -- --script ssl-enum-ciphers"
+        },
+        "en": {
+          "summary": "Lists the ciphers and protocols the HTTPS port supports, helping find outdated settings.",
+          "flags": [
+            {
+              "flag": "--script ssl-enum-ciphers",
+              "desc": "Rates TLS ciphers."
+            }
+          ],
+          "example": "rustscan -a example.com -p 443 -- --script ssl-enum-ciphers"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EN29T7ZV5NMCTJGXVNK",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "OT'ni aniqlash bilan skanerlash",
+        "en": "Scan with OS detection"
+      },
+      "command": "rustscan -a {{IP}} -- -O -sV",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq portlarni topgach, nmap operatsion tizimni ham taxmin qiladi. Odatda root huquqi talab qilinadi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "Operatsion tizimni aniqlash."
+            }
+          ],
+          "example": "sudo rustscan -a 10.0.0.1 -- -O -sV"
+        },
+        "en": {
+          "summary": "After finding open ports, nmap also guesses the operating system. Usually needs root.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OS detection."
+            }
+          ],
+          "example": "sudo rustscan -a 10.0.0.1 -- -O -sV"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3ENQFNWGNQRNRGY0Y5NV",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Sekin va ehtiyotkor nmap bosqichi",
+        "en": "Slow, careful nmap stage"
+      },
+      "command": "rustscan -a {{IP}} -- -sV -T2",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap bosqichida tezlikni pasaytiradi, shunda xizmatlar va IDS kamroq bezovta bo'ladi.",
+          "flags": [
+            {
+              "flag": "-T2",
+              "desc": "Nmap vaqt shabloni: sekin."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -T2"
+        },
+        "en": {
+          "summary": "Lowers nmap's speed so services and IDS are disturbed less.",
+          "flags": [
+            {
+              "flag": "-T2",
+              "desc": "Nmap timing template: polite."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -T2"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EPGD1GF2H6GDBEPNEH1",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "HTTP sarlavhalarini olish",
+        "en": "Grab HTTP titles"
+      },
+      "command": "rustscan -a {{IP}} -- -sV --script http-title,http-headers",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan veb-portlarning sahifa sarlavhasi va HTTP headerlarini yig'adi. Ko'p portli veb servislarni tezda saralashga yordam beradi.",
+          "flags": [
+            {
+              "flag": "--script",
+              "desc": "Vergul bilan ajratilgan NSE skriptlar."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV --script http-title,http-headers"
+        },
+        "en": {
+          "summary": "Collects page titles and HTTP headers of found web ports. Helps triage many web services fast.",
+          "flags": [
+            {
+              "flag": "--script",
+              "desc": "Comma-separated NSE scripts."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV --script http-title,http-headers"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EQ6JCVNTS3X6RRPNG52",
+      "category": "performance",
+      "title": {
+        "uz": "Batch hajmini oshirish",
+        "en": "Raise the batch size"
+      },
+      "command": "rustscan -a {{IP}} -b 4500 --ulimit 5000",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtda tekshiriladigan portlar sonini (batch) oshiradi. Fayl deskriptorlar limiti (ulimit) ham mos oshirilishi kerak, aks holda xato beradi.",
+          "flags": [
+            {
+              "flag": "-b, --batch-size",
+              "desc": "Bir vaqtdagi ulanishlar soni."
+            },
+            {
+              "flag": "--ulimit",
+              "desc": "Jarayonning ochiq fayl limitini oshiradi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -b 4500 --ulimit 5000"
+        },
+        "en": {
+          "summary": "Increases how many ports are probed at once (batch). The file-descriptor limit (ulimit) must be raised to match, or it errors out.",
+          "flags": [
+            {
+              "flag": "-b, --batch-size",
+              "desc": "Number of concurrent connections."
+            },
+            {
+              "flag": "--ulimit",
+              "desc": "Raises the process open-file limit."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -b 4500 --ulimit 5000"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EQS4G7ZF7YJQHK9HB87",
+      "category": "performance",
+      "title": {
+        "uz": "Sekin tarmoq uchun kichik batch",
+        "en": "Small batch for slow networks"
+      },
+      "command": "rustscan -a {{IP}} -b 500 -t 3000",
+      "explanation": {
+        "uz": {
+          "summary": "VPN yoki sekin kanalda paket yo'qotilishining oldini oladi: kamroq parallel ulanish va uzoqroq kutish vaqti.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Kichik batch = barqaror, lekin sekin."
+            },
+            {
+              "flag": "-t, --timeout",
+              "desc": "Portga javob kutish vaqti, millisekundda."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -b 500 -t 3000"
+        },
+        "en": {
+          "summary": "Prevents packet loss over VPN or slow links with fewer parallel connections and a longer wait time.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "A small batch means stable but slower."
+            },
+            {
+              "flag": "-t, --timeout",
+              "desc": "Time to wait for a port reply, in milliseconds."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -b 500 -t 3000"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3ERK5APQ0CBMTN83H87Q",
+      "category": "performance",
+      "title": {
+        "uz": "Timeout qiymatini sozlash",
+        "en": "Tune the timeout"
+      },
+      "command": "rustscan -a {{IP}} -t 1500",
+      "explanation": {
+        "uz": {
+          "summary": "Javob kutish vaqtini qisqartirib skanerni tezlashtiradi. Tezkor lokal tarmoqda yaxshi, uzoq serverlarda ochiq portlar tushib qolishi mumkin.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Millisekunddagi timeout (standart 1500)."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -t 1500"
+        },
+        "en": {
+          "summary": "Shortens the reply wait to speed things up. Fine on fast local networks, but remote servers may lose open ports.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Timeout in milliseconds (default 1500)."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -t 1500"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3ESD5BSSK3GPGES1TCKH",
+      "category": "performance",
+      "title": {
+        "uz": "Qayta urinishlar sonini belgilash",
+        "en": "Set the number of tries"
+      },
+      "command": "rustscan -a {{IP}} --tries 3",
+      "explanation": {
+        "uz": {
+          "summary": "Javob kelmagan portni necha marta qayta tekshirishni belgilaydi. Yo'qotish ko'p tarmoqlarda aniqlikni oshiradi.",
+          "flags": [
+            {
+              "flag": "--tries",
+              "desc": "Har bir port uchun urinishlar soni."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --tries 3"
+        },
+        "en": {
+          "summary": "Sets how many times an unanswered port is retried. Raises accuracy on lossy networks.",
+          "flags": [
+            {
+              "flag": "--tries",
+              "desc": "Attempts per port."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --tries 3"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3ESZAR1EVNENJYS7SMZX",
+      "category": "performance",
+      "title": {
+        "uz": "Ulimit'ni belgilab skanerlash",
+        "en": "Scan with a raised ulimit"
+      },
+      "command": "rustscan -a {{IP}} --ulimit 5000",
+      "explanation": {
+        "uz": {
+          "summary": "RustScan ishga tushishida ulimit'ni avtomatik ko'taradi. 'Too many open files' xatosi chiqsa shu bilan hal qilinadi.",
+          "flags": [
+            {
+              "flag": "--ulimit",
+              "desc": "Ruxsat etilgan ochiq fayl/ulanishlar soni."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --ulimit 5000"
+        },
+        "en": {
+          "summary": "RustScan raises ulimit automatically at start. This fixes 'Too many open files' errors.",
+          "flags": [
+            {
+              "flag": "--ulimit",
+              "desc": "Allowed number of open files/connections."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --ulimit 5000"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3ETW16YKMGG0WFAXFC8X",
+      "category": "performance",
+      "title": {
+        "uz": "Tez, lekin to'liq skan (barcha portlar)",
+        "en": "Fast full-range scan"
+      },
+      "command": "rustscan -a {{IP}} -r 1-65535 -b 2500 -t 1500",
+      "explanation": {
+        "uz": {
+          "summary": "Hamma portlar ustidan tez o'tish uchun o'rtacha batch va timeout. Odatda kuchli tarmoqda soniyalar ichida tugaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Port diapazoni."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -r 1-65535 -b 2500 -t 1500"
+        },
+        "en": {
+          "summary": "Moderate batch and timeout for a quick pass over every port. Usually finishes in seconds on a strong network.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Port range."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -r 1-65535 -b 2500 -t 1500"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EVF9P375S6P7DQK8GQM",
+      "category": "performance",
+      "title": {
+        "uz": "Katta fayldagi maqsadlar uchun konservativ sozlama",
+        "en": "Conservative settings for big target lists"
+      },
+      "command": "rustscan -a {{FILE}} --top -b 1000 -t 2000 --tries 1",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p hostli ro'yxatda faqat top portlarni, o'rtacha yuk bilan tekshiradi. Uzoq davom etadigan skanlarni barqaror ushlab turadi.",
+          "flags": [
+            {
+              "flag": "--top",
+              "desc": "Faqat top 1000 port."
+            },
+            {
+              "flag": "--tries",
+              "desc": "Bitta urinish: tezroq."
+            }
+          ],
+          "example": "rustscan -a targets.txt --top -b 1000 -t 2000 --tries 1"
+        },
+        "en": {
+          "summary": "Checks only top ports with moderate load over a multi-host list. Keeps long scans stable.",
+          "flags": [
+            {
+              "flag": "--top",
+              "desc": "Top 1000 ports only."
+            },
+            {
+              "flag": "--tries",
+              "desc": "One attempt: faster."
+            }
+          ],
+          "example": "rustscan -a targets.txt --top -b 1000 -t 2000 --tries 1"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EW66E468W0ZZM8WZ2JD",
+      "category": "output",
+      "title": {
+        "uz": "Greppable natija",
+        "en": "Greppable output"
+      },
+      "command": "rustscan -a {{IP}} -g",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap'siz, faqat 'IP -> [portlar]' ko'rinishida toza natija beradi. Skriptlarga uzatish uchun eng qulay rejim.",
+          "flags": [
+            {
+              "flag": "-g, --greppable",
+              "desc": "Faqat portlar ro'yxatini chiqaradi, nmap ishlamaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -g"
+        },
+        "en": {
+          "summary": "Skips nmap and prints a clean 'IP -> [ports]' result. The easiest mode for scripts.",
+          "flags": [
+            {
+              "flag": "-g, --greppable",
+              "desc": "Prints only the port list; nmap does not run."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -g"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EWS1VYG3G38RHXP7BKG",
+      "category": "output",
+      "title": {
+        "uz": "Ko'p maqsad uchun greppable natija",
+        "en": "Greppable output for many targets"
+      },
+      "command": "rustscan -a {{FILE}} -g --top",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsadlar fayli bo'yicha top portlarni skanerlab, har bir host uchun bir qatorlik natija beradi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable chiqish."
+            },
+            {
+              "flag": "--top",
+              "desc": "Top 1000 port."
+            }
+          ],
+          "example": "rustscan -a targets.txt -g --top"
+        },
+        "en": {
+          "summary": "Scans top ports over a targets file and returns a one-line result per host.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable output."
+            },
+            {
+              "flag": "--top",
+              "desc": "Top 1000 ports."
+            }
+          ],
+          "example": "rustscan -a targets.txt -g --top"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EXG2HER6KBDT7VARK14",
+      "category": "output",
+      "title": {
+        "uz": "Aniq portlar uchun greppable natija",
+        "en": "Greppable output for chosen ports"
+      },
+      "command": "rustscan -a {{CIDR}} -p {{PORTS}} -g",
+      "explanation": {
+        "uz": {
+          "summary": "Butun subnetda bitta servis (masalan 445 yoki 3389) ochiq hostlarni ro'yxat qilib beradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Qidirilayotgan portlar."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -p 445 -g"
+        },
+        "en": {
+          "summary": "Lists hosts across a subnet that expose a single service (for example 445 or 3389).",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Ports to look for."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -p 445 -g"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EY39A0S3C2NVW1MTGXY",
+      "category": "output",
+      "title": {
+        "uz": "Banner'siz chiqish",
+        "en": "Run without the banner"
+      },
+      "command": "rustscan -a {{IP}} --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Boshidagi ASCII banner chiqmaydi, log va CI chiqishi toza bo'ladi.",
+          "flags": [
+            {
+              "flag": "--no-banner",
+              "desc": "Banner chiqarmaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --no-banner"
+        },
+        "en": {
+          "summary": "Suppresses the opening ASCII banner, keeping logs and CI output clean.",
+          "flags": [
+            {
+              "flag": "--no-banner",
+              "desc": "Hides the banner."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --no-banner"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EYVV38NCNPXYJG90QTP",
+      "category": "output",
+      "title": {
+        "uz": "Screen reader uchun qulay chiqish",
+        "en": "Accessible output"
+      },
+      "command": "rustscan -a {{IP}} --accessible",
+      "explanation": {
+        "uz": {
+          "summary": "Bezaksiz, ekran o'qish dasturlari va oddiy terminal uchun mos matn chiqaradi.",
+          "flags": [
+            {
+              "flag": "--accessible",
+              "desc": "Dekorativ elementlarsiz chiqish."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --accessible"
+        },
+        "en": {
+          "summary": "Prints plain output suited to screen readers and simple terminals.",
+          "flags": [
+            {
+              "flag": "--accessible",
+              "desc": "Output without decorative elements."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --accessible"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EZH6WVMYKW7883DJ0Q7",
+      "category": "docker",
+      "title": {
+        "uz": "Docker orqali skanerlash",
+        "en": "Scan via Docker"
+      },
+      "command": "docker run -it --rm --network host rustscan/rustscan -a {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RustScan'ni o'rnatmasdan konteynerda ishlatadi. --network host konteyner host tarmog'idan foydalanishi uchun kerak.",
+          "flags": [
+            {
+              "flag": "--rm",
+              "desc": "Tugagach konteynerni o'chiradi."
+            },
+            {
+              "flag": "--network host",
+              "desc": "Host tarmog'ini ulashadi."
+            }
+          ],
+          "example": "docker run -it --rm --network host rustscan/rustscan -a 10.0.0.1"
+        },
+        "en": {
+          "summary": "Runs RustScan in a container without installing it. --network host lets the container use the host network.",
+          "flags": [
+            {
+              "flag": "--rm",
+              "desc": "Removes the container when done."
+            },
+            {
+              "flag": "--network host",
+              "desc": "Shares the host network."
+            }
+          ],
+          "example": "docker run -it --rm --network host rustscan/rustscan -a 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F03PHC30S8BXECC791G",
+      "category": "docker",
+      "title": {
+        "uz": "Docker orqali nmap bilan skanerlash",
+        "en": "Docker scan with nmap follow-up"
+      },
+      "command": "docker run -it --rm --network host rustscan/rustscan -a {{IP}} -- -sV -sC",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner ichida RustScan va nmap birgalikda ishlaydi; ochiq portlarda versiya va skriptlar tekshiriladi.",
+          "flags": [
+            {
+              "flag": "--",
+              "desc": "Keyingi argumentlar nmap'ga beriladi."
+            }
+          ],
+          "example": "docker run -it --rm --network host rustscan/rustscan -a 10.0.0.1 -- -sV -sC"
+        },
+        "en": {
+          "summary": "RustScan and nmap run together inside the container; open ports get version and script checks.",
+          "flags": [
+            {
+              "flag": "--",
+              "desc": "Following arguments go to nmap."
+            }
+          ],
+          "example": "docker run -it --rm --network host rustscan/rustscan -a 10.0.0.1 -- -sV -sC"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F129RRDBHHNJ9VGBY7D",
+      "category": "docker",
+      "title": {
+        "uz": "Docker: maqsadlar faylini ulash",
+        "en": "Docker: mount a targets file"
+      },
+      "command": "docker run -it --rm --network host -v {{FILE}}:/targets.txt rustscan/rustscan -a /targets.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Hostdagi maqsadlar faylini konteynerga ulab, undagi manzillarni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Host fayli:konteyner fayli ko'rinishida ulaydi."
+            }
+          ],
+          "example": "docker run -it --rm --network host -v /home/user/targets.txt:/targets.txt rustscan/rustscan -a /targets.txt"
+        },
+        "en": {
+          "summary": "Mounts a host targets file into the container and scans the addresses in it.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Mounts host file:container file."
+            }
+          ],
+          "example": "docker run -it --rm --network host -v /home/user/targets.txt:/targets.txt rustscan/rustscan -a /targets.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F1WR2GHN81PADAC20KY",
+      "category": "docker",
+      "title": {
+        "uz": "Docker: greppable natija",
+        "en": "Docker: greppable output"
+      },
+      "command": "docker run -it --rm --network host rustscan/rustscan -a {{CIDR}} --top -g",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerda subnetni top portlar bo'yicha skanerlab, skriptga qulay natija chiqaradi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable chiqish."
+            }
+          ],
+          "example": "docker run -it --rm --network host rustscan/rustscan -a 192.0.2.0/24 --top -g"
+        },
+        "en": {
+          "summary": "Scans a subnet's top ports in a container and prints script-friendly output.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable output."
+            }
+          ],
+          "example": "docker run -it --rm --network host rustscan/rustscan -a 192.0.2.0/24 --top -g"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F2KN3XJEBMFRVJ1Z6EZ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Subdomenni skanerlash",
+        "en": "Scan a subdomain"
+      },
+      "command": "rustscan -a {{SUBDOMAIN}} -p {{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomenning kerakli portlarini tekshiradi. Recon natijasidagi hostlarni tezda ko'rib chiqishga qulay.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "rustscan -a dev.example.com -p 80,443,8080"
+        },
+        "en": {
+          "summary": "Checks chosen ports on a discovered subdomain. Handy for quickly triaging hosts from recon.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "List of ports."
+            }
+          ],
+          "example": "rustscan -a dev.example.com -p 80,443,8080"
+        }
+      },
+      "targets": [
+        "subdomain",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F395RHMZEM51MAZZBR8",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Anonim FTP'ni tekshirish",
+        "en": "Check anonymous FTP"
+      },
+      "command": "rustscan -a {{IP}} -p 21 -- --script ftp-anon",
+      "explanation": {
+        "uz": {
+          "summary": "FTP port ochiq bo'lsa, anonim kirish yoqilganligini nmap skripti orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "--script ftp-anon",
+              "desc": "Anonim FTP kirishini tekshiradi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 21 -- --script ftp-anon"
+        },
+        "en": {
+          "summary": "If the FTP port is open, checks through an nmap script whether anonymous login is enabled.",
+          "flags": [
+            {
+              "flag": "--script ftp-anon",
+              "desc": "Tests anonymous FTP login."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 21 -- --script ftp-anon"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F3X5SX17KWJHEGYMKY7",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "SMB ulushlarini sanash",
+        "en": "Enumerate SMB shares"
+      },
+      "command": "rustscan -a {{IP}} -p 445 -- --script smb-enum-shares",
+      "explanation": {
+        "uz": {
+          "summary": "SMB portidagi ochiq ulushlar (share) ro'yxatini nmap skripti bilan oladi. Ichki tarmoq pentestida foydali.",
+          "flags": [
+            {
+              "flag": "--script smb-enum-shares",
+              "desc": "SMB ulushlarini sanaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 445 -- --script smb-enum-shares"
+        },
+        "en": {
+          "summary": "Lists SMB shares on the port with an nmap script. Useful in internal network pentests.",
+          "flags": [
+            {
+              "flag": "--script smb-enum-shares",
+              "desc": "Enumerates SMB shares."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 445 -- --script smb-enum-shares"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F4HCYBKRDS9BWJQ6XRG",
+      "category": "nmap-integration",
+      "title": {
+        "uz": "Bannerlarni yig'ish skripti",
+        "en": "Banner grabbing script"
+      },
+      "command": "rustscan -a {{IP}} -- --script banner",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan har bir ochiq portdan xom banner matnini o'qiydi. Versiya aniqlash ishlamagan nostandart servislar uchun.",
+          "flags": [
+            {
+              "flag": "--script banner",
+              "desc": "Xom bannerni oladi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- --script banner"
+        },
+        "en": {
+          "summary": "Reads the raw banner text from each open port found. For non-standard services where version detection fails.",
+          "flags": [
+            {
+              "flag": "--script banner",
+              "desc": "Grabs the raw banner."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- --script banner"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F530C5XT4JJQMW6K0EG",
+      "category": "output",
+      "title": {
+        "uz": "Nmap natijasini grepable formatda saqlash",
+        "en": "Save nmap grepable output"
+      },
+      "command": "rustscan -a {{IP}} -- -sV -oG {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap bosqichi natijasini bir qatorli grepable faylga yozadi; grep va awk bilan tez qayta ishlash uchun.",
+          "flags": [
+            {
+              "flag": "-oG",
+              "desc": "Grepable natija fayli."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -oG scan_g.txt"
+        },
+        "en": {
+          "summary": "Writes the nmap stage result into a one-line-per-host grepable file for quick grep and awk processing.",
+          "flags": [
+            {
+              "flag": "-oG",
+              "desc": "Grepable output file."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -- -sV -oG scan_g.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3F5VR97YE9TH0YKNCARY",
+      "category": "performance",
+      "title": {
+        "uz": "Past vaqtli lokal tarmoq skani",
+        "en": "Fast LAN scan"
+      },
+      "command": "rustscan -a {{CIDR}} -b 5000 -t 500 --tries 1",
+      "explanation": {
+        "uz": {
+          "summary": "Tez lokal tarmoqda qisqa timeout va katta batch bilan butun subnetni tez aylanib chiqadi. Masofaviy hostlarda ishonchsiz.",
+          "flags": [
+            {
+              "flag": "-b 5000",
+              "desc": "Katta batch: ko'p parallel ulanish."
+            },
+            {
+              "flag": "-t 500",
+              "desc": "Qisqa timeout."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -b 5000 -t 500 --tries 1"
+        },
+        "en": {
+          "summary": "Sweeps a whole subnet on a fast LAN with a short timeout and big batch. Unreliable against remote hosts.",
+          "flags": [
+            {
+              "flag": "-b 5000",
+              "desc": "Large batch: many parallel connections."
+            },
+            {
+              "flag": "-t 500",
+              "desc": "Short timeout."
+            }
+          ],
+          "example": "rustscan -a 192.0.2.0/24 -b 5000 -t 500 --tries 1"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}
