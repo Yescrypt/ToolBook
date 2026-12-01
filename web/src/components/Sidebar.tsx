@@ -53,8 +53,10 @@ function NavItem({
       title={label}
       aria-current={active ? 'page' : undefined}
       className={clsx(
-        'tb-sidebar-item group relative flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors duration-150',
-        active ? 'bg-primary/12 text-text' : 'text-text-muted hover:bg-surface-2 hover:text-text',
+        'tb-sidebar-item group relative flex items-center gap-3 rounded-full px-3 py-2 text-sm transition-colors duration-150',
+        active
+          ? 'border border-border bg-surface-2 text-text shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-text)_6%,transparent)]'
+          : 'border border-transparent text-text-muted hover:bg-surface-2/70 hover:text-text',
       )}
     >
       <span
@@ -132,7 +134,7 @@ function Brand() {
         &gt;_
       </span>
       <span className="tb-sidebar-label flex min-w-0 flex-col leading-tight">
-        <span className="font-display text-base font-semibold text-text">{t('app.name')}</span>
+        <span className="text-base font-medium tracking-tight text-text">{t('app.name')}</span>
         <span className="truncate text-[0.7rem] text-text-muted">{t('app.tagline')}</span>
       </span>
     </Link>
@@ -197,7 +199,7 @@ function CollapseToggle() {
 
 export function Sidebar() {
   return (
-    <aside className="tb-sidebar sticky top-0 z-20 hidden h-screen shrink-0 flex-col border-r border-border bg-surface/80 p-3 backdrop-blur-md lg:flex">
+    <aside className="tb-sidebar tb-slide-in tb-card sticky top-0 z-20 hidden h-screen shrink-0 flex-col border-r border-border bg-surface/80 p-3 backdrop-blur-md lg:flex">
       <SidebarContent />
       <div className="border-t border-border pt-1">
         <CollapseToggle />

@@ -155,7 +155,7 @@ export function CommandRow({
       data-command-id={command.id}
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="group relative rounded-lg border border-border bg-surface/90 shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-lift focus-within:border-primary/50 focus-visible:border-primary/60"
+      className="group relative tb-card rounded-lg border border-border bg-surface shadow-[var(--shadow-card)] transition-[border-color,box-shadow] duration-200 hover:border-primary/40 hover:shadow-lift focus-within:border-primary/50 focus-visible:border-primary/60"
     >
       <span
         aria-hidden="true"

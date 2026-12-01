@@ -77,7 +77,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       <Link
         href="/new"
         aria-label={t('topbar.add')}
-        className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-md bg-primary px-2.5 text-sm font-medium text-primary-fg shadow-[0_0_20px_var(--color-glow)] transition-transform duration-150 hover:-translate-y-px hover:opacity-95 sm:px-3"
+        className="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-full bg-primary px-2.5 text-sm font-medium text-primary-fg shadow-[0_0_20px_var(--color-glow)] transition-transform duration-150 hover:-translate-y-px hover:opacity-95 sm:px-3"
       >
         <Plus size={16} aria-hidden="true" className="sm:hidden" />
         <span className="hidden sm:inline">{t('topbar.add')}</span>
