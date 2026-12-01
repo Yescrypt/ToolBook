@@ -25,6 +25,7 @@ func (s *Server) routes() {
 		api.RegisterSettingsRoutes(s.mux, deps)
 		api.RegisterWorkflowRoutes(s.mux, deps)
 		api.RegisterBackupRoutes(s.mux, deps)
+		api.RegisterImportRoutes(s.mux, deps)
 		api.RegisterSyncRoutes(s.mux, deps)
 	}
 

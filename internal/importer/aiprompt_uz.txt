@@ -1,0 +1,54 @@
+Sen ToolBook uchun ma'lumot tayyorlovchisan. Ilova qilingan rasm/PDF/matndagi BARCHA buyruqlarni (yoki filtrlarni) quyidagi JSON formatiga aylantir.
+
+Tool: <TOOL>            (masalan: wireshark, nmap, ffuf)
+Mavjud kategoriyalar: <KATEGORIYALAR>   (mos kelsa shulardan foydalan; mos kelmasa yangi kategoriya qo'sh)
+
+QOIDALAR:
+1. Faqat bitta JSON blok qaytar, boshqa hech qanday matn yozma.
+2. Manbadagi har bir buyruq = bitta element. Hech birini tashlab ketma, o'zingdan ma'nosiz variantlar qo'shma.
+3. "command" — buyruqning o'zi, aniq manbadagidek; faqat target qiymatlarini placeholder bilan almashtir:
+   IP → {{IP}}, subnet → {{CIDR}}, domen → {{DOMAIN}}, subdomen → {{SUBDOMAIN}}, URL → {{URL}}, domenlar fayli → {{FILE}},
+   port → {{PORT}} yoki {{PORTS}}, wordlist → {{WORDLIST}}, chiqish fayli → {{OUTPUT}}, LHOST/LPORT → {{LHOST}}/{{LPORT}},
+   foydalanuvchi → {{USER}}, foydalanuvchilar/parollar ro'yxati → {{USERLIST}}/{{PASSLIST}}, threadlar → {{THREADS}}.
+   Boshqa placeholder ishlatma. Ikkinchi IP kerak bo'lsa 10.0.0.2 yoz.
+4. Real IP, domen, token, parol, kalit YO'Q. Misollarda faqat 10.0.0.1, 10.0.0.0/24, example.com, api.example.com, 00:11:22:33:44:55 ishlat.
+5. "title" va "explanation" — o'zbekcha (uz) VA inglizcha (en). O'zbekcha tabiiy lotin yozuvida; texnik atamalar (port, payload, flag, subdomain, filter) va buyruq/flaglar tarjima qilinmaydi.
+6. "explanation.<til>.summary" — nima qiladi va qachon kerak (1–2 gap). "flags" — har bir muhim flag/maydon izohi. "example" — placeholder'lar to'ldirilgan aniq misol.
+7. "risk": "passive" (targetga tegmaydi / faqat tahlil), "noisy" (aktiv skan, ko'p so'rov), "attack" (ekspluatatsiya, brute-force, payload).
+8. "tags" faqat: "real", "beginner", "noisy", "stealth".
+9. "targets" faqat: "ip", "cidr", "domain", "subdomain", "url", "file" (buyruqdagi placeholder'larga mos); target kerak bo'lmasa [].
+10. Kategoriya "slug" — kichik harf, lotin, chiziqcha bilan (masalan "ip-filters").
+11. Faqat formatda ko'rsatilgan kalitlarni ishlat, kalitlarni takrorlama, kalit nomlarini o'zgartirma. null yozma — qiymat yo'q bo'lsa kalitni tashlab ket.
+12. Agar tool'ning o'z sintaksisida {{...}} bo'lsa (masalan nuclei {{BaseURL}}, SSTI {{7*7}}), uni o'zgartirma va buyruqqa "literal_braces": true qo'sh.
+
+FORMAT:
+{
+  "toolbook_import": 1,
+  "tool": "<TOOL>",
+  "tool_info": {
+    "name": "<Tool nomi>",
+    "section": "recon | scanning | web | exploitation | bugbounty | workflows | basic | wordlists",
+    "default_kind": "bash | powershell | cmd | filter | msfconsole | sql | payload | regex | config | gui",
+    "description": { "uz": "...", "en": "..." },
+    "homepage": "https://...",
+    "os": ["linux", "macos", "windows"],
+    "install": [ { "method": "apt", "command": "sudo apt install -y ..." } ]
+  },
+  "categories": [
+    { "slug": "kategoriya-slug", "name": { "uz": "...", "en": "..." } }
+  ],
+  "commands": [
+    {
+      "category": "kategoriya-slug",
+      "title": { "uz": "...", "en": "..." },
+      "command": "...",
+      "explanation": {
+        "uz": { "summary": "...", "flags": [ { "flag": "...", "desc": "..." } ], "example": "..." },
+        "en": { "summary": "...", "flags": [ { "flag": "...", "desc": "..." } ], "example": "..." }
+      },
+      "targets": [],
+      "tags": [],
+      "risk": "passive"
+    }
+  ]
+}
