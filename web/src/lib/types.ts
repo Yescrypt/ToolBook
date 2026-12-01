@@ -75,6 +75,31 @@ export interface Command {
   updated?: string;
 }
 
+export interface InlineStep {
+  command: string;
+  title?: LangText;
+}
+
+export interface WorkflowStep {
+  order: number;
+  command_id?: string;
+  inline?: InlineStep;
+  note?: LangText;
+}
+
+export interface Workflow {
+  slug: string;
+  title: LangText;
+  description?: LangText;
+  targets?: TargetKind[];
+  risk: Risk;
+  tags?: Tag[];
+  steps: WorkflowStep[];
+  author?: string;
+  created?: string;
+  updated?: string;
+}
+
 export interface SectionSummary {
   slug: string;
   uz: string;

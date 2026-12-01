@@ -22,21 +22,27 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
+      <div className="print:hidden">
+        <Sidebar />
+      </div>
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title={t('app.name')}>
         <SidebarContent />
       </Drawer>
       <div className="flex min-h-screen flex-1 flex-col">
-        <Topbar onMenuClick={() => setDrawerOpen(true)} />
+        <div className="print:hidden">
+          <Topbar onMenuClick={() => setDrawerOpen(true)} />
+        </div>
         {unreachable && (
-          <div className="bg-risk-attack px-4 py-2 text-center text-sm text-primary-fg" role="alert">
+          <div className="bg-risk-attack px-4 py-2 text-center text-sm text-primary-fg print:hidden" role="alert">
             {t('server.unreachable')}
           </div>
         )}
-        <main className="mx-auto w-full max-w-(--content-max-width) flex-1 px-4 py-6">
+        <main className="mx-auto w-full max-w-(--content-max-width) flex-1 px-4 py-6 print:max-w-none">
           {children}
         </main>
-        <Footer />
+        <div className="print:hidden">
+          <Footer />
+        </div>
       </div>
       <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>

@@ -23,6 +23,8 @@ func (s *Server) routes() {
 		api.RegisterTargetRoutes(s.mux, deps)
 		api.RegisterIconRoutes(s.mux, deps)
 		api.RegisterSettingsRoutes(s.mux, deps)
+		api.RegisterWorkflowRoutes(s.mux, deps)
+		api.RegisterBackupRoutes(s.mux, deps)
 	}
 
 	s.mountStatic()

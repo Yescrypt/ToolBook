@@ -33,7 +33,7 @@ func Dir(ctx context.Context, s *store.Store, root string) error {
 		if err := json.Unmarshal(raw, &f); err != nil {
 			return fmt.Errorf("importer: parse %s: %w", p, err)
 		}
-		if err := s.UpsertToolFile(ctx, sanitizeTool(f)); err != nil {
+		if err := s.UpsertToolFile(ctx, SanitizeTool(f)); err != nil {
 			return fmt.Errorf("importer: %s: %w", p, err)
 		}
 	}
@@ -50,7 +50,7 @@ func Dir(ctx context.Context, s *store.Store, root string) error {
 		if err := json.Unmarshal(raw, &f); err != nil {
 			return fmt.Errorf("importer: parse %s: %w", p, err)
 		}
-		if err := s.UpsertWorkflow(ctx, sanitizeWorkflow(f.Workflow)); err != nil {
+		if err := s.UpsertWorkflow(ctx, SanitizeWorkflow(f.Workflow)); err != nil {
 			return fmt.Errorf("importer: %s: %w", p, err)
 		}
 	}
@@ -76,7 +76,11 @@ func body(b *model.ExplanationBody) *model.ExplanationBody {
 	return &out
 }
 
-func sanitizeTool(f model.ToolFile) model.ToolFile {
+// SanitizeTool cleans every user-supplied text field of a tool file in
+// place (copies slices so the caller's struct is never aliased) — shared
+// by Dir and anything else that writes a tool file's content into the
+// store (e.g. internal/backup's restore path).
+func SanitizeTool(f model.ToolFile) model.ToolFile {
 	f.Tool.Name = sanitize.Text(f.Tool.Name)
 	f.Tool.Description = lang(f.Tool.Description)
 	f.Tool.Install = append([]model.Install(nil), f.Tool.Install...)
@@ -98,7 +102,9 @@ func sanitizeTool(f model.ToolFile) model.ToolFile {
 	return f
 }
 
-func sanitizeWorkflow(w model.Workflow) model.Workflow {
+// SanitizeWorkflow cleans every user-supplied text field of a workflow in
+// place — see SanitizeTool.
+func SanitizeWorkflow(w model.Workflow) model.Workflow {
 	w.Title, w.Description = lang(w.Title), lang(w.Description)
 	w.Author = sanitize.Text(w.Author)
 	w.Steps = append([]model.WorkflowStep(nil), w.Steps...)
