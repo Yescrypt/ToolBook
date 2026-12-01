@@ -96,6 +96,9 @@ func newEnv(t *testing.T) *env {
 	if err := os.Mkdir(filepath.Join(dataDir, "targets"), 0o700); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.MkdirAll(filepath.Join(dataDir, "uploads", "icons"), 0o700); err != nil {
+		t.Fatal(err)
+	}
 	srv := server.New(server.Config{
 		Addr: testHost, AllowedHosts: map[string]struct{}{testHost: {}}, Version: "test", Store: st, DataDir: dataDir,
 	}, nil, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))

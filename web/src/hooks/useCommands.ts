@@ -1,9 +1,9 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026 outis (Yescrypt). MIT License.
 
-import { useQuery } from '@tanstack/react-query';
-import { apiGet, toQuery } from '@/lib/api';
-import type { Command, Page, Risk, SearchResult, Tag, TargetKind } from '@/lib/types';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiDelete, apiGet, apiPatch, apiPost, toQuery } from '@/lib/api';
+import type { Command, Explanation, LangText, OS, Page, Risk, SearchResult, Tag, TargetKind } from '@/lib/types';
 
 export interface CommandFilters {
   category?: string;
@@ -80,5 +80,60 @@ export function useSearch(q: string, filters: SearchFilters, page: number) {
     ...searchQueryOptions(q, filters, page),
     enabled: q.trim() !== '',
     staleTime: 15_000,
+  });
+}
+
+export interface CommandInput {
+  category: string;
+  title: LangText;
+  command: string;
+  explanation: Explanation;
+  targets?: TargetKind[];
+  tags?: Tag[];
+  risk: Risk;
+  os?: OS[];
+  author?: string;
+}
+
+function invalidateCommandQueries(qc: ReturnType<typeof useQueryClient>, toolSlug: string, id?: string) {
+  void qc.invalidateQueries({ queryKey: ['commands', toolSlug] });
+  void qc.invalidateQueries({ queryKey: ['search'] });
+  if (id) void qc.invalidateQueries({ queryKey: ['command', id] });
+}
+
+export function useCreateCommand(toolSlug: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: CommandInput) =>
+      apiPost<Command>(`/tools/${encodeURIComponent(toolSlug)}/commands`, input),
+    onSuccess: () => invalidateCommandQueries(qc, toolSlug),
+  });
+}
+
+export function usePatchCommand(toolSlug: string, id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: Partial<CommandInput>) => apiPatch<Command>(`/commands/${encodeURIComponent(id)}`, input),
+    onSuccess: () => invalidateCommandQueries(qc, toolSlug, id),
+  });
+}
+
+export function useDeleteCommand(toolSlug: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => apiDelete(`/commands/${encodeURIComponent(id)}`),
+    onSuccess: () => invalidateCommandQueries(qc, toolSlug),
+  });
+}
+
+export interface DuplicateCheckResult {
+  duplicate: string | null;
+  near: string[];
+}
+
+export function useCheckDuplicate() {
+  return useMutation({
+    mutationFn: (input: { tool: string; command: string }) =>
+      apiPost<DuplicateCheckResult>('/commands/check-duplicate', input),
   });
 }

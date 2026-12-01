@@ -85,6 +85,7 @@ export default function HomePage() {
                 key={item.id}
                 command={item}
                 isFavorite={favoriteIds.has(item.id)}
+                toolSlug={item.tool_slug}
                 toolContext={{ slug: item.tool_slug, name: item.tool_name }}
               />
             ))}
@@ -113,6 +114,7 @@ export default function HomePage() {
                 key={`${item.history_id}-${item.id}`}
                 command={item}
                 isFavorite={favoriteIds.has(item.id)}
+                toolSlug={item.tool_slug}
                 toolContext={{ slug: item.tool_slug, name: item.tool_name }}
               />
             ))}

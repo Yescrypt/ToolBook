@@ -1,7 +1,8 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026 outis (Yescrypt). MIT License.
 
-import { ExternalLink, FolderGit2 } from 'lucide-react';
+import Link from 'next/link';
+import { ExternalLink, FolderGit2, Pencil, Plus } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText, osKey } from '@/lib/labels';
 import { useSections } from '@/hooks/useTools';
@@ -31,6 +32,20 @@ export function ToolHeader({ tool }: { tool: ToolDetail }) {
           </div>
         </div>
         <div className="flex items-center gap-3">
+          <Link
+            href={`/new?type=command&tool=${encodeURIComponent(tool.slug)}`}
+            className="inline-flex items-center gap-1.5 text-sm text-secondary hover:underline"
+          >
+            <Plus size={14} aria-hidden="true" />
+            {t('command.new')}
+          </Link>
+          <Link
+            href={`/edit?tool=${encodeURIComponent(tool.slug)}`}
+            className="inline-flex items-center gap-1.5 text-sm text-secondary hover:underline"
+          >
+            <Pencil size={14} aria-hidden="true" />
+            {t('tool.edit')}
+          </Link>
           {tool.homepage && (
             <a
               href={tool.homepage}

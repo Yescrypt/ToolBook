@@ -3,7 +3,7 @@
 
 import type { Problem } from './types';
 
-const API_BASE = '/api/v1';
+export const API_BASE = '/api/v1';
 const CSRF_HEADER = 'X-ToolBook-CSRF';
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 

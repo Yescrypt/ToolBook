@@ -17,6 +17,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { RiskBadge } from '@/components/ui/RiskBadge';
 import { TagChip } from '@/components/ui/TagChip';
 import { CommandInfo } from './CommandInfo';
+import { CommandMenu } from './CommandMenu';
 import { fillCommand, splitCommand, valuesFor } from '@/lib/placeholders';
 import type { Command } from '@/lib/types';
 
@@ -35,10 +36,13 @@ function focusSibling(current: HTMLElement, direction: 1 | -1) {
 export function CommandRow({
   command,
   isFavorite,
+  toolSlug,
   toolContext,
 }: {
   command: Command;
   isFavorite: boolean;
+  /** Owning tool's slug — needed for Edit/Delete regardless of whether the tool badge below is shown. */
+  toolSlug: string;
   /** Shown as a link badge when this row is rendered outside its own tool page (search, favorites, history). */
   toolContext?: { slug: string; name: string };
 }) {
@@ -212,6 +216,7 @@ export function CommandRow({
           {copyState === 'copied' && `✓ ${t('code.copied')}`}
           {copyState === 'fallback' && t('code.copy_fallback')}
         </button>
+        <CommandMenu command={command} toolSlug={toolSlug} />
       </div>
 
       {/* shortcut: no open/close animation yet (SPEC §10.5 wants <=150ms) —

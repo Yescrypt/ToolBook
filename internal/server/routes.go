@@ -21,6 +21,7 @@ func (s *Server) routes() {
 		api.RegisterSearchRoutes(s.mux, deps)
 		api.RegisterFavoriteRoutes(s.mux, deps)
 		api.RegisterTargetRoutes(s.mux, deps)
+		api.RegisterIconRoutes(s.mux, deps)
 		api.RegisterSettingsRoutes(s.mux, deps)
 	}
 

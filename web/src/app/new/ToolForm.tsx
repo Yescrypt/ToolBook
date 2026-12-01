@@ -1,0 +1,279 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Plus, Trash2 } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
+import { osKey } from '@/lib/labels';
+import { ApiError } from '@/lib/api';
+import { useCreateTool, useDeleteTool, usePatchTool, useSections, useSetToolIcon } from '@/hooks/useTools';
+import type { CreateToolInput } from '@/hooks/useTools';
+import { Input } from '@/components/ui/Input';
+import { Textarea } from '@/components/ui/Textarea';
+import { Select } from '@/components/ui/Select';
+import { Checkbox } from '@/components/ui/Checkbox';
+import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/ui/IconButton';
+import { IconPicker } from '@/components/IconPicker';
+import type { Icon, OS, ToolDetail } from '@/lib/types';
+
+const ALL_OS: OS[] = ['linux', 'macos', 'windows'];
+const INSTALL_METHODS = [
+  'apt', 'brew', 'go', 'pip', 'pipx', 'cargo', 'npm', 'docker', 'choco', 'scoop', 'winget', 'binary', 'source',
+] as const;
+
+function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 63);
+}
+
+function fieldErrors(err: unknown): Record<string, string> {
+  if (!(err instanceof ApiError) || !err.problem.errors) return {};
+  const out: Record<string, string> = {};
+  for (const e of err.problem.errors) out[e.field] = e.message;
+  return out;
+}
+
+export function ToolForm({ tool }: { tool?: ToolDetail }) {
+  const { t } = useI18n();
+  const router = useRouter();
+  const { data: sections } = useSections();
+  const isEdit = !!tool;
+
+  const [slug, setSlug] = useState(tool?.slug ?? '');
+  const [slugTouched, setSlugTouched] = useState(isEdit);
+  const [name, setName] = useState(tool?.name ?? '');
+  const [section, setSection] = useState(tool?.section ?? '');
+  const [extraSections, setExtraSections] = useState<string[]>(tool?.extra_sections ?? []);
+  const [descUz, setDescUz] = useState(tool?.description.uz ?? '');
+  const [descEn, setDescEn] = useState(tool?.description.en ?? '');
+  const [homepage, setHomepage] = useState(tool?.homepage ?? '');
+  const [repo, setRepo] = useState(tool?.repo ?? '');
+  const [os, setOs] = useState<OS[]>(tool?.os ?? []);
+  const [install, setInstall] = useState(tool?.install ?? []);
+  const [icon, setIcon] = useState<Icon>(tool?.icon ?? { type: 'letter' });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const create = useCreateTool();
+  const patch = usePatchTool(slug);
+  const remove = useDeleteTool();
+  const setToolIcon = useSetToolIcon(slug);
+
+  function handleNameChange(next: string) {
+    setName(next);
+    if (!slugTouched) setSlug(slugify(next));
+  }
+
+  function toggleOs(o: OS) {
+    setOs((prev) => (prev.includes(o) ? prev.filter((x) => x !== o) : [...prev, o]));
+  }
+
+  function toggleExtraSection(s: string) {
+    setExtraSections((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
+  }
+
+  function addInstallRow() {
+    setInstall((prev) => [...prev, { method: INSTALL_METHODS[0]!, command: '' }]);
+  }
+
+  function updateInstallRow(i: number, patchRow: Partial<{ method: string; command: string }>) {
+    setInstall((prev) => prev.map((row, idx) => (idx === i ? { ...row, ...patchRow } : row)));
+  }
+
+  function removeInstallRow(i: number) {
+    setInstall((prev) => prev.filter((_, idx) => idx !== i));
+  }
+
+  function handleSubmit() {
+    setErrors({});
+    const body: CreateToolInput = {
+      slug,
+      name,
+      section,
+      extra_sections: extraSections,
+      description: { uz: descUz || undefined, en: descEn || undefined },
+      homepage: homepage || undefined,
+      repo: repo || undefined,
+      os,
+      install,
+    };
+    if (isEdit) {
+      patch.mutate(body, {
+        onSuccess: () => router.push(`/tool?slug=${encodeURIComponent(slug)}`),
+        onError: (err) => setErrors(fieldErrors(err)),
+      });
+      return;
+    }
+    create.mutate(body, {
+      onSuccess: (created) => {
+        if (icon.type !== 'letter') setToolIcon.mutate(icon);
+        router.push(`/tool?slug=${encodeURIComponent(created.slug)}`);
+      },
+      onError: (err) => setErrors(fieldErrors(err)),
+    });
+  }
+
+  function handleDelete() {
+    if (!tool) return;
+    remove.mutate(tool.slug, { onSuccess: () => router.push('/') });
+  }
+
+  const pending = create.isPending || patch.isPending;
+
+  return (
+    <div className="max-w-2xl space-y-6">
+      <h1 className="text-xl font-semibold text-text">{t(isEdit ? 'tool.edit' : 'tool.new')}</h1>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-name">
+            {t('form.name')}
+          </label>
+          <Input id="tool-name" value={name} onChange={(e) => handleNameChange(e.target.value)} />
+          {errors.name && <p className="mt-1 text-xs text-risk-attack">{errors.name}</p>}
+        </div>
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-slug">
+            {t('form.slug')}
+          </label>
+          <Input
+            id="tool-slug"
+            value={slug}
+            disabled={isEdit}
+            onChange={(e) => {
+              setSlugTouched(true);
+              setSlug(slugify(e.target.value));
+            }}
+          />
+          {errors.slug && <p className="mt-1 text-xs text-risk-attack">{errors.slug}</p>}
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-section">
+            {t('form.section')}
+          </label>
+          <Select id="tool-section" value={section} onChange={(e) => setSection(e.target.value)}>
+            <option value="">{t('form.select_placeholder')}</option>
+            {sections?.map((s) => (
+              <option key={s.slug} value={s.slug}>
+                {s.uz}
+              </option>
+            ))}
+          </Select>
+          {errors.section && <p className="mt-1 text-xs text-risk-attack">{errors.section}</p>}
+        </div>
+        <div>
+          <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
+          <div className="flex flex-wrap gap-3">
+            {sections?.filter((s) => s.slug !== section).map((s) => (
+              <Checkbox
+                key={s.slug}
+                label={s.uz}
+                checked={extraSections.includes(s.slug)}
+                onChange={() => toggleExtraSection(s.slug)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-desc-uz">
+            {t('form.description')} (UZ)
+          </label>
+          <Textarea id="tool-desc-uz" rows={3} value={descUz} onChange={(e) => setDescUz(e.target.value)} />
+        </div>
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-desc-en">
+            {t('form.description')} (EN)
+          </label>
+          <Textarea id="tool-desc-en" rows={3} value={descEn} onChange={(e) => setDescEn(e.target.value)} />
+        </div>
+      </div>
+      {errors.description && <p className="text-xs text-risk-attack">{errors.description}</p>}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-homepage">
+            {t('form.homepage')}
+          </label>
+          <Input id="tool-homepage" value={homepage} onChange={(e) => setHomepage(e.target.value)} />
+        </div>
+        <div>
+          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-repo">
+            {t('form.repo')}
+          </label>
+          <Input id="tool-repo" value={repo} onChange={(e) => setRepo(e.target.value)} />
+        </div>
+      </div>
+
+      <div>
+        <p className="mb-1 text-sm text-text-muted">{t('form.os')}</p>
+        <div className="flex flex-wrap gap-3">
+          {ALL_OS.map((o) => (
+            <Checkbox key={o} label={t(osKey(o))} checked={os.includes(o)} onChange={() => toggleOs(o)} />
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p className="mb-1 text-sm text-text-muted">{t('form.install')}</p>
+        <div className="space-y-2">
+          {install.map((row, i) => (
+            <div key={i} className="flex items-center gap-2">
+              <Select
+                value={row.method}
+                onChange={(e) => updateInstallRow(i, { method: e.target.value })}
+                className="h-9 w-28 flex-none"
+              >
+                {INSTALL_METHODS.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </Select>
+              <Input
+                value={row.command}
+                onChange={(e) => updateInstallRow(i, { command: e.target.value })}
+                className="h-9 flex-1 font-mono"
+              />
+              <IconButton aria-label={t('form.remove_row')} size="sm" onClick={() => removeInstallRow(i)}>
+                <Trash2 size={16} />
+              </IconButton>
+            </div>
+          ))}
+          <Button type="button" size="sm" variant="secondary" onClick={addInstallRow}>
+            <Plus size={14} aria-hidden="true" />
+            {t('form.add_row')}
+          </Button>
+        </div>
+      </div>
+
+      <div>
+        <p className="mb-1 text-sm text-text-muted">{t('form.icon')}</p>
+        <IconPicker slug={slug} name={name} value={icon} onChange={setIcon} canUpload={isEdit} />
+      </div>
+
+      <div className="flex items-center justify-between border-t border-border pt-4">
+        <Button onClick={handleSubmit} disabled={pending}>
+          {t('form.save')}
+        </Button>
+        {isEdit && (
+          <Button type="button" variant="danger" onClick={handleDelete}>
+            {t('form.delete')}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}

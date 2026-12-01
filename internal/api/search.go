@@ -19,6 +19,7 @@ func RegisterSearchRoutes(mux *http.ServeMux, deps *Deps) {
 // SearchResult is a command plus the tool it belongs to.
 type SearchResult struct {
 	model.Command
+	Source   string `json:"source"`
 	ToolSlug string `json:"tool_slug"`
 	ToolName string `json:"tool_name"`
 }
@@ -44,7 +45,7 @@ func (d *Deps) handleSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	items := make([]SearchResult, len(hits))
 	for i, h := range hits {
-		items[i] = SearchResult{Command: h.Command, ToolSlug: h.ToolSlug, ToolName: h.ToolName}
+		items[i] = SearchResult{Command: h.Command, Source: h.Source, ToolSlug: h.ToolSlug, ToolName: h.ToolName}
 	}
 	truncated := total > maxSearchResults
 	if truncated {
