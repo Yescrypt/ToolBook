@@ -125,6 +125,7 @@ export function SearchPageClient() {
                 key={result.id}
                 command={result}
                 isFavorite={favoriteIds.has(result.id)}
+                toolSlug={result.tool_slug}
                 toolContext={{ slug: result.tool_slug, name: result.tool_name }}
               />
             ))}

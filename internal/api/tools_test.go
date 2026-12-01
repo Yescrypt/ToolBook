@@ -335,3 +335,35 @@ func TestCategories(t *testing.T) {
 		}
 	})
 }
+
+func TestToolInstall(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	tests := []struct {
+		name, body string
+		want       int
+	}{
+		{"ok", `{"install":[{"method":"apt","command":"apt install nmap"}]}`, 200},
+		{"bad method", `{"install":[{"method":"curlbash","command":"x"}]}`, 422},
+	}
+	for _, tt := range tests {
+		if code, _ := e.do("PATCH", "/api/v1/tools/nmap", tt.body, nil); code != tt.want {
+			t.Fatalf("%s: got %d", tt.name, code)
+		}
+	}
+	var got struct {
+		Install []map[string]string `json:"install"`
+	}
+	e.do("GET", "/api/v1/tools/nmap", nil, &got)
+	if len(got.Install) != 1 || got.Install[0]["method"] != "apt" {
+		t.Fatalf("install = %v", got.Install)
+	}
+	body := `{"slug":"mine","name":"Mine","section":"web","install":[{"method":"go","command":"go install x@latest"}]}`
+	if code, _ := e.do("POST", "/api/v1/tools", body, nil); code != 201 {
+		t.Fatalf("create = %d", code)
+	}
+	e.do("GET", "/api/v1/tools/mine", nil, &got)
+	if len(got.Install) != 1 || got.Install[0]["method"] != "go" {
+		t.Fatalf("created install = %v", got.Install)
+	}
+}

@@ -40,8 +40,15 @@ type CommandFilter struct {
 // SearchHit is a command plus its owning tool, for global search.
 type SearchHit struct {
 	Command  model.Command
+	Source   string
 	ToolSlug string
 	ToolName string
+}
+
+// CommandDetail is a command plus its row source (core/local/override).
+type CommandDetail struct {
+	model.Command
+	Source string `json:"source"`
 }
 
 // IDCommand is an id/command-text pair for duplicate scans.
@@ -49,21 +56,21 @@ type IDCommand struct{ ID, Command string }
 
 const cmdCols = `commands.id, commands.category, commands.title_uz, commands.title_en, commands.command,
  commands.expl_uz, commands.expl_en, commands.targets, commands.tag_mask, commands.risk, commands.os,
- commands.author, commands.created, commands.updated, commands.tool_slug`
+ commands.author, commands.created, commands.updated, commands.tool_slug, commands.source`
 
 var tagOrder = []model.Tag{model.TagReal, model.TagBeginner, model.TagNoisy, model.TagStealth}
 
 type rowScanner interface{ Scan(dest ...any) error }
 
-func scanCommand(sc rowScanner, extra ...any) (model.Command, string, error) {
+func scanCommand(sc rowScanner, extra ...any) (model.Command, string, string, error) {
 	var c model.Command
 	var tuz, ten, euz, een, tg, osT, author sql.NullString
 	var mask, risk int
-	var slug string
+	var slug, source string
 	dest := append([]any{&c.ID, &c.Category, &tuz, &ten, &c.Command, &euz, &een, &tg, &mask, &risk, &osT,
-		&author, &c.Created, &c.Updated, &slug}, extra...)
+		&author, &c.Created, &c.Updated, &slug, &source}, extra...)
 	if err := sc.Scan(dest...); err != nil {
-		return c, "", err
+		return c, "", "", err
 	}
 	c.Title = model.LangText{UZ: str(tuz), EN: str(ten)}
 	c.Author = str(author)
@@ -75,23 +82,23 @@ func scanCommand(sc rowScanner, extra ...any) (model.Command, string, error) {
 		if p.s.Valid && p.s.String != "" {
 			var b model.ExplanationBody
 			if err := decode(p.s.String, &b); err != nil {
-				return c, "", fmt.Errorf("store: decode explanation %d of %s: %w", i, c.ID, err)
+				return c, "", "", fmt.Errorf("store: decode explanation %d of %s: %w", i, c.ID, err)
 			}
 			*p.pp = &b
 		}
 	}
 	if err := decode(tg.String, &c.Targets); err != nil {
-		return c, "", fmt.Errorf("store: decode targets of %s: %w", c.ID, err)
+		return c, "", "", fmt.Errorf("store: decode targets of %s: %w", c.ID, err)
 	}
 	if err := decode(osT.String, &c.OS); err != nil {
-		return c, "", fmt.Errorf("store: decode os of %s: %w", c.ID, err)
+		return c, "", "", fmt.Errorf("store: decode os of %s: %w", c.ID, err)
 	}
 	for _, t := range tagOrder {
 		if mask&tagBits[t] != 0 {
 			c.Tags = append(c.Tags, t)
 		}
 	}
-	return c, slug, nil
+	return c, slug, source, nil
 }
 
 // where builds the shared WHERE tail (everything after the base conditions).
@@ -177,7 +184,7 @@ func (s *Store) CategorySlugsForTool(ctx context.Context, slug string) (map[stri
 
 // ListCommands returns one page (limit/offset) of a tool's commands and the
 // total match count.
-func (s *Store) ListCommands(ctx context.Context, toolSlug string, f CommandFilter, limit, offset int) ([]model.Command, int, error) {
+func (s *Store) ListCommands(ctx context.Context, toolSlug string, f CommandFilter, limit, offset int) ([]CommandDetail, int, error) {
 	match, err := ftsOrNone(f.Query)
 	if err != nil {
 		return nil, 0, err
@@ -214,13 +221,13 @@ func (s *Store) ListCommands(ctx context.Context, toolSlug string, f CommandFilt
 		return nil, 0, fmt.Errorf("store: list commands: %w", err)
 	}
 	defer func() { _ = rows.Close() }()
-	var out []model.Command
+	var out []CommandDetail
 	for rows.Next() {
-		c, _, err := scanCommand(rows)
+		c, _, src, err := scanCommand(rows)
 		if err != nil {
 			return nil, 0, fmt.Errorf("store: list commands: %w", err)
 		}
-		out = append(out, c)
+		out = append(out, CommandDetail{c, src})
 	}
 	return out, total, rows.Err()
 }
@@ -271,27 +278,27 @@ func (s *Store) Search(ctx context.Context, f CommandFilter, limit, offset int) 
 	var out []SearchHit
 	for rows.Next() {
 		var name string
-		c, slug, err := scanCommand(rows, &name)
+		c, slug, src, err := scanCommand(rows, &name)
 		if err != nil {
 			return nil, 0, fmt.Errorf("store: search: %w", err)
 		}
-		out = append(out, SearchHit{Command: c, ToolSlug: slug, ToolName: name})
+		out = append(out, SearchHit{Command: c, Source: src, ToolSlug: slug, ToolName: name})
 	}
 	return out, total, rows.Err()
 }
 
 // GetCommand returns a non-deleted command and its tool slug, or ErrNotFound.
-func (s *Store) GetCommand(ctx context.Context, id string) (model.Command, string, error) {
-	c, slug, err := scanCommand(s.db.QueryRowContext(ctx,
+func (s *Store) GetCommand(ctx context.Context, id string) (CommandDetail, string, error) {
+	c, slug, src, err := scanCommand(s.db.QueryRowContext(ctx,
 		`SELECT `+cmdCols+` FROM commands JOIN tools ON tools.slug=commands.tool_slug
 WHERE commands.id=? AND commands.deleted=0 AND tools.deleted=0`, id))
 	if errors.Is(err, sql.ErrNoRows) {
-		return c, "", ErrNotFound
+		return CommandDetail{}, "", ErrNotFound
 	}
 	if err != nil {
-		return c, "", fmt.Errorf("store: get command: %w", err)
+		return CommandDetail{}, "", fmt.Errorf("store: get command: %w", err)
 	}
-	return c, slug, nil
+	return CommandDetail{c, src}, slug, nil
 }
 
 // CommandsByTool returns id/command pairs of a tool's non-deleted commands.

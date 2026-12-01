@@ -58,7 +58,7 @@ func TestCommandsCRUDAndFilters(t *testing.T) {
 	}
 
 	got, slug, err := s.GetCommand(ctx, "01A")
-	if err != nil || slug != "nmap" || got.Command != a.Command || got.Risk != model.RiskNoisy ||
+	if err != nil || slug != "nmap" || got.Command.Command != a.Command || got.Risk != model.RiskNoisy ||
 		len(got.Tags) != 1 || got.Explanation.EN == nil || got.Explanation.UZ != nil {
 		t.Fatalf("get: %+v %q %v", got, slug, err)
 	}
@@ -125,7 +125,8 @@ func TestCommandUpdateDelete(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	c, _, _ := s.GetCommand(ctx, "01L")
+	cd, _, _ := s.GetCommand(ctx, "01L")
+	c := cd.Command
 	c.Command, c.Title.EN = "nmap changed", "new"
 	if err := s.UpdateCommand(ctx, c); err != nil {
 		t.Fatal(err)

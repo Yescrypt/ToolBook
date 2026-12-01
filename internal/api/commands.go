@@ -53,6 +53,9 @@ type patchCommandRequest struct {
 	Author      *string             `json:"author"`
 }
 
+// CommandDetail is a command with its row source (core/local/override).
+type CommandDetail = store.CommandDetail
+
 func nowRFC3339() string { return time.Now().UTC().Format(time.RFC3339) }
 
 func serverError(w http.ResponseWriter, r *http.Request, err error) {
@@ -223,7 +226,7 @@ func (d *Deps) handleCreateCommand(w http.ResponseWriter, r *http.Request) {
 		serverError(w, r, err)
 		return
 	}
-	WriteJSON(w, http.StatusCreated, cmd)
+	WriteJSON(w, http.StatusCreated, CommandDetail{Command: cmd, Source: "local"})
 }
 
 func (d *Deps) handleGetCommand(w http.ResponseWriter, r *http.Request) {
@@ -240,7 +243,8 @@ func (d *Deps) handleGetCommand(w http.ResponseWriter, r *http.Request) {
 }
 
 func (d *Deps) handlePatchCommand(w http.ResponseWriter, r *http.Request) {
-	cmd, slug, err := d.Store.GetCommand(r.Context(), r.PathValue("id"))
+	detail, slug, err := d.Store.GetCommand(r.Context(), r.PathValue("id"))
+	cmd := detail.Command
 	if errors.Is(err, store.ErrNotFound) {
 		NotFound(w, "command not found")
 		return
@@ -296,7 +300,11 @@ func (d *Deps) handlePatchCommand(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	WriteJSON(w, http.StatusOK, cmd)
+	src := detail.Source
+	if src == "core" {
+		src = "override" // UpdateCommand flips core rows
+	}
+	WriteJSON(w, http.StatusOK, CommandDetail{Command: cmd, Source: src})
 }
 
 func (d *Deps) handleDeleteCommand(w http.ResponseWriter, r *http.Request) {

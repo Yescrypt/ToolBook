@@ -25,7 +25,8 @@ type SectionSummary struct {
 // ToolListItem is a tool plus its non-deleted command count.
 type ToolListItem struct {
 	model.Tool
-	CommandCount int `json:"command_count"`
+	CommandCount int    `json:"command_count"`
+	Source       string `json:"source"`
 }
 
 // CategoryDetail is a category plus its non-deleted command count.
@@ -99,7 +100,7 @@ func (s *Store) ListTools(ctx context.Context, section, q string, limit, offset 
 		return nil, 0, fmt.Errorf("store: count tools: %w", err)
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT `+toolCols+`,
- (SELECT COUNT(*) FROM commands c WHERE c.tool_slug=tools.slug AND c.deleted=0)
+ (SELECT COUNT(*) FROM commands c WHERE c.tool_slug=tools.slug AND c.deleted=0), source
  FROM tools WHERE `+where+` ORDER BY slug LIMIT ? OFFSET ?`, append(args, limit, offset)...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("store: list tools: %w", err)
@@ -108,11 +109,12 @@ func (s *Store) ListTools(ctx context.Context, section, q string, limit, offset 
 	var out []ToolListItem
 	for rows.Next() {
 		var n int
-		t, err := scanTool(rows, &n)
+		var src string
+		t, err := scanTool(rows, &n, &src)
 		if err != nil {
 			return nil, 0, fmt.Errorf("store: scan tool: %w", err)
 		}
-		out = append(out, ToolListItem{t, n})
+		out = append(out, ToolListItem{t, n, src})
 	}
 	return out, total, rows.Err()
 }
@@ -129,6 +131,19 @@ func (s *Store) GetTool(ctx context.Context, slug string) (model.Tool, error) {
 	return t, nil
 }
 
+// ToolSource returns a non-deleted tool's source (core/local/override) or ErrNotFound.
+func (s *Store) ToolSource(ctx context.Context, slug string) (string, error) {
+	var src string
+	err := s.db.QueryRowContext(ctx, `SELECT source FROM tools WHERE slug=? AND deleted=0`, slug).Scan(&src)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", ErrNotFound
+	}
+	if err != nil {
+		return "", fmt.Errorf("store: tool source: %w", err)
+	}
+	return src, nil
+}
+
 // ToolExists reports whether a tool row exists in any state (incl. tombstones).
 func (s *Store) ToolExists(ctx context.Context, slug string) (bool, error) {
 	var n int
@@ -138,11 +153,11 @@ func (s *Store) ToolExists(ctx context.Context, slug string) (bool, error) {
 	return n > 0, nil
 }
 
-func toolJSON(t model.Tool) (extra, osS, tags string, err error) {
+func toolJSON(t model.Tool) (extra, osS, tags, install string, err error) {
 	for _, p := range []struct {
 		dst *string
 		v   any
-	}{{&extra, orEmpty(t.ExtraSections)}, {&osS, orEmpty(t.OS)}, {&tags, orEmpty(t.Tags)}} {
+	}{{&extra, orEmpty(t.ExtraSections)}, {&osS, orEmpty(t.OS)}, {&tags, orEmpty(t.Tags)}, {&install, orEmpty(t.Install)}} {
 		if *p.dst, err = jsonText(p.v); err != nil {
 			return
 		}
@@ -152,16 +167,16 @@ func toolJSON(t model.Tool) (extra, osS, tags string, err error) {
 
 // CreateTool inserts a new source='local' tool and returns it with its icon set.
 func (s *Store) CreateTool(ctx context.Context, t model.Tool) (model.Tool, error) {
-	extra, osS, tags, err := toolJSON(t)
+	extra, osS, tags, install, err := toolJSON(t)
 	if err != nil {
 		return t, fmt.Errorf("store: encode tool: %w", err)
 	}
 	ts := now()
 	_, err = s.db.ExecContext(ctx, `
 INSERT INTO tools (slug,name,section,extra_sections,desc_uz,desc_en,homepage,repo,icon_type,os,install,tags,source,dirty,created,updated)
-VALUES (?,?,?,?,?,?,?,?,'letter',?,'[]',?,'local',1,?,?)`,
+VALUES (?,?,?,?,?,?,?,?,'letter',?,?,?,'local',1,?,?)`,
 		t.Slug, t.Name, t.Section, extra, nullable(t.Description.UZ), nullable(t.Description.EN),
-		nullable(t.Homepage), nullable(t.Repo), osS, tags, ts, ts)
+		nullable(t.Homepage), nullable(t.Repo), osS, install, tags, ts, ts)
 	if isUnique(err) {
 		return t, ErrDuplicate
 	}
@@ -170,23 +185,34 @@ VALUES (?,?,?,?,?,?,?,?,'letter',?,'[]',?,'local',1,?,?)`,
 	}
 	t.Icon = &model.Icon{Type: model.IconLetter}
 	t.OS = orEmpty(t.OS)
+	t.Install = orEmpty(t.Install)
 	return t, nil
 }
 
 // UpdateTool writes the editable fields of t (name, extra sections,
 // description, homepage, repo, os, tags). Core rows become overrides.
 func (s *Store) UpdateTool(ctx context.Context, t model.Tool) error {
-	extra, osS, tags, err := toolJSON(t)
+	extra, osS, tags, install, err := toolJSON(t)
 	if err != nil {
 		return fmt.Errorf("store: encode tool: %w", err)
 	}
 	res, err := s.db.ExecContext(ctx, `
-UPDATE tools SET name=?, extra_sections=?, desc_uz=?, desc_en=?, homepage=?, repo=?, os=?, tags=?,
+UPDATE tools SET name=?, extra_sections=?, desc_uz=?, desc_en=?, homepage=?, repo=?, os=?, install=?, tags=?,
  updated=?, dirty=1, source=CASE WHEN source='core' THEN 'override' ELSE source END
 WHERE slug=? AND deleted=0`,
 		t.Name, extra, nullable(t.Description.UZ), nullable(t.Description.EN),
-		nullable(t.Homepage), nullable(t.Repo), osS, tags, now(), t.Slug)
+		nullable(t.Homepage), nullable(t.Repo), osS, install, tags, now(), t.Slug)
 	return affected(res, err, "update tool")
+}
+
+// SetToolIcon updates a tool's icon (SPEC §10.6); a core row becomes an
+// override, exactly like UpdateTool.
+func (s *Store) SetToolIcon(ctx context.Context, slug string, icon model.Icon) error {
+	res, err := s.db.ExecContext(ctx, `
+UPDATE tools SET icon_type=?, icon_value=?, updated=?, dirty=1,
+ source=CASE WHEN source='core' THEN 'override' ELSE source END
+WHERE slug=? AND deleted=0`, string(icon.Type), nullable(icon.Value), now(), slug)
+	return affected(res, err, "set tool icon")
 }
 
 func affected(res sql.Result, err error, what string) error {
