@@ -77,10 +77,13 @@ var allowedDomainSuffixes = []string{
 	"example.com", "example.org", "example.net", "test", "local",
 }
 
-// commonFileExtensions are letters-only extensions that would otherwise
-// match domainCandidate's final label (e.g. "results.txt", "main.go",
-// "repo.git") — these are filenames in command-line text, not domains, so
-// they are never treated as E_REAL_DOMAIN candidates at all.
+// commonFileExtensions are letters-only final labels that would otherwise
+// match domainCandidate (e.g. "results.txt", "main.go", "repo.git",
+// "commit.gpgsign") — filenames and dotted config-key names in
+// command-line text, not domains, so they are never treated as
+// E_REAL_DOMAIN candidates. None of these are real TLDs — a genuine
+// (even short) TLD like "co"/"io"/"tv" must never be added here, or a
+// real malicious domain ending in it would slip past the check.
 var commonFileExtensions = map[string]bool{}
 
 func init() {
@@ -93,6 +96,7 @@ func init() {
 		"exe", "dll", "so", "dylib", "bin", "out", "o", "obj", "class", "jar", "war",
 		"rb", "php", "c", "cpp", "h", "hpp", "rs", "java", "kt", "swift", "pl", "lua", "vim",
 		"html", "htm", "css", "scss", "less",
+		"bundle", "helper", "gpgsign", "ago", "unstage",
 	} {
 		commonFileExtensions[ext] = true
 	}

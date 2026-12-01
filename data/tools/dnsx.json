@@ -1,0 +1,2806 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "dnsx",
+    "name": "dnsx",
+    "section": "recon",
+    "description": {
+      "uz": "ProjectDiscovery'ning tez ko'p maqsadli DNS vositasi: host'larni resolve qiladi, yozuv turlarini so'raydi, javob bo'yicha filtrlaydi va wildcard DNS'ni aniqlaydi.",
+      "en": "Fast, multi-purpose DNS toolkit by ProjectDiscovery that resolves hosts, queries specific record types, filters by response and detects wildcards."
+    },
+    "homepage": "https://github.com/projectdiscovery/dnsx",
+    "repo": "https://github.com/projectdiscovery/dnsx",
+    "icon": {
+      "type": "letter",
+      "value": "D"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "resolution",
+      "order": 10,
+      "name": {
+        "uz": "DNS resolve",
+        "en": "DNS resolution"
+      }
+    },
+    {
+      "slug": "record-types",
+      "order": 20,
+      "name": {
+        "uz": "Yozuv turlari",
+        "en": "Record types"
+      }
+    },
+    {
+      "slug": "filtering",
+      "order": 30,
+      "name": {
+        "uz": "Javobga qarab filtrlash",
+        "en": "Filtering by response"
+      }
+    },
+    {
+      "slug": "wildcard-detection",
+      "order": 40,
+      "name": {
+        "uz": "Wildcard aniqlash",
+        "en": "Wildcard detection"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RE824QKR8QR67DS8C00C6D",
+      "category": "resolution",
+      "title": {
+        "uz": "Bitta domenni resolve qilish",
+        "en": "Resolve a single domain"
+      },
+      "command": "echo {{DOMAIN}} | dnsx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domen DNS'da resolve bo'lishini tekshiradi; resolve bo'lsa nomni qaytaradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "echo example.com | dnsx -silent"
+        },
+        "en": {
+          "summary": "Checks whether the domain resolves in DNS; if it does, returns the name.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "No banner or logs; prints only the result."
+            }
+          ],
+          "example": "echo example.com | dnsx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE83NXKRV099SDQSB10MZR",
+      "category": "resolution",
+      "title": {
+        "uz": "Ro'yxatni resolve qilish",
+        "en": "Resolve a list"
+      },
+      "command": "dnsx -l {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir nomni resolve qiladi va faqat ishlaydiganlarini qoldiradi; subdomain ro'yxatini tozalash uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent"
+        },
+        "en": {
+          "summary": "Resolves each name in the file and keeps only the ones that work; for cleaning up a subdomain list.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-silent",
+              "desc": "No banner or logs; prints only the result."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE853E5W4KVNK274BPJTDX",
+      "category": "resolution",
+      "title": {
+        "uz": "A yozuvi bilan resolve",
+        "en": "Resolve with A records"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir nom uchun IPv4 manzilini ham ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-a",
+              "desc": "A yozuvini so'raydi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp"
+        },
+        "en": {
+          "summary": "Also shows the IPv4 address for each name.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-a",
+              "desc": "Queries the A record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE86HGB0NWAZ893XTHSPAX",
+      "category": "resolution",
+      "title": {
+        "uz": "Subdomain brute-force",
+        "en": "Subdomain brute force"
+      },
+      "command": "dnsx -d {{DOMAIN}} -w {{WORDLIST}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist so'zlarini domen oldiga qo'yib, mavjud subdomain'larni topadi. Ko'p DNS so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Brute-force uchun wordlist."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -silent"
+        },
+        "en": {
+          "summary": "Prepends wordlist entries to the domain to find existing subdomains. Sends many DNS queries.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist for brute force."
+            },
+            {
+              "flag": "-silent",
+              "desc": "No banner or logs; prints only the result."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE87XZ9K23BC9Z895VHPNH",
+      "category": "resolution",
+      "title": {
+        "uz": "Brute-force va IP lar",
+        "en": "Brute force with IPs"
+      },
+      "command": "dnsx -d {{DOMAIN}} -w {{WORDLIST}} -a -resp -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist bo'yicha topilgan subdomain'larni IP manzillari bilan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist."
+            },
+            {
+              "flag": "-a",
+              "desc": "A yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -a -resp -silent"
+        },
+        "en": {
+          "summary": "Prints subdomains found via the wordlist along with their IP addresses.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist."
+            },
+            {
+              "flag": "-a",
+              "desc": "A record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -a -resp -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE89ATGHPZM1CYNQSASH78",
+      "category": "resolution",
+      "title": {
+        "uz": "Oqim sonini belgilash",
+        "en": "Set thread count"
+      },
+      "command": "dnsx -l {{FILE}} -t {{THREADS}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar sonini o'zgartiradi; katta ro'yxatda tezlashtiradi, lekin resolver'ni ortiqcha yuklamaslik kerak.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni (default 100)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -t 50 -silent"
+        },
+        "en": {
+          "summary": "Changes the number of parallel threads; speeds up large lists, but the resolver should not be overloaded.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of parallel threads (default 100)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -t 50 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8ASNJK6N77H7JZGDBVV1",
+      "category": "resolution",
+      "title": {
+        "uz": "So'rovlar tezligini cheklash",
+        "en": "Rate limit queries"
+      },
+      "command": "dnsx -l {{FILE}} -rl 100 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Soniyasiga yuboriladigan so'rovlarni cheklaydi; resolver bloklashining oldini oladi.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Soniyasiga maksimal so'rov soni (rate limit)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rl 100 -silent"
+        },
+        "en": {
+          "summary": "Caps the number of queries sent per second; helps avoid resolver blocking.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Maximum queries per second (rate limit)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rl 100 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8C985WA0BBX4AQ9Q8TAD",
+      "category": "resolution",
+      "title": {
+        "uz": "Maxsus resolver ishlatish",
+        "en": "Use a custom resolver"
+      },
+      "command": "dnsx -l {{FILE}} -r 192.0.2.53 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Tizim resolver'i o'rniga ko'rsatilgan DNS serverdan foydalanadi; ichki yoki ishonchli resolver uchun.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Resolver IP manzili yoki fayl yo'li."
+            }
+          ],
+          "example": "dnsx -l domains.txt -r 192.0.2.53 -silent"
+        },
+        "en": {
+          "summary": "Uses the specified DNS server instead of the system resolver; for an internal or trusted resolver.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Resolver IP address or file path."
+            }
+          ],
+          "example": "dnsx -l domains.txt -r 192.0.2.53 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8DP1CNPVMBF0EJ68F15Z",
+      "category": "resolution",
+      "title": {
+        "uz": "Bir nechta resolver",
+        "en": "Multiple resolvers"
+      },
+      "command": "dnsx -l {{FILE}} -r 192.0.2.53,198.51.100.53 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni bir nechta resolver o'rtasida taqsimlaydi; barqarorlik va tezlik uchun.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Vergul bilan ajratilgan resolver'lar."
+            }
+          ],
+          "example": "dnsx -l domains.txt -r 192.0.2.53,198.51.100.53 -silent"
+        },
+        "en": {
+          "summary": "Spreads queries across multiple resolvers for stability and speed.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Comma-separated resolvers."
+            }
+          ],
+          "example": "dnsx -l domains.txt -r 192.0.2.53,198.51.100.53 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8F6QQT0NRCRFN9HQ660J",
+      "category": "resolution",
+      "title": {
+        "uz": "Qayta urinishlar soni",
+        "en": "Retry count"
+      },
+      "command": "dnsx -l {{FILE}} -retry 3 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Javob olinmasa so'rovni qayta yuboradi; beqaror tarmoqda natijani to'liqroq qiladi.",
+          "flags": [
+            {
+              "flag": "-retry",
+              "desc": "Qayta urinishlar soni (default 2)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -retry 3 -silent"
+        },
+        "en": {
+          "summary": "Resends the query if no response arrives; makes results more complete on an unstable network.",
+          "flags": [
+            {
+              "flag": "-retry",
+              "desc": "Number of retries (default 2)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -retry 3 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8GJGX784QSRA9YCA9PYQ",
+      "category": "resolution",
+      "title": {
+        "uz": "Statistikani ko'rish",
+        "en": "Show progress stats"
+      },
+      "command": "dnsx -l {{FILE}} -silent -stats",
+      "explanation": {
+        "uz": {
+          "summary": "Katta ro'yxatda jarayonni (so'rovlar, tezlik) ko'rsatib turadi.",
+          "flags": [
+            {
+              "flag": "-stats",
+              "desc": "Davriy statistikani chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent -stats"
+        },
+        "en": {
+          "summary": "Shows progress (queries, rate) during large runs.",
+          "flags": [
+            {
+              "flag": "-stats",
+              "desc": "Prints periodic statistics."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent -stats"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8J1P7YYXSKCSD2D2Q99G",
+      "category": "resolution",
+      "title": {
+        "uz": "Natijani faylga yozish",
+        "en": "Write results to file"
+      },
+      "command": "dnsx -l {{FILE}} -silent -o {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Resolve bo'lgan nomlarni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent -o out.txt"
+        },
+        "en": {
+          "summary": "Saves resolved names to a file.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Writes the output to a file."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent -o out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8KJPF0Z5E6YPFEYDN1HT",
+      "category": "resolution",
+      "title": {
+        "uz": "JSON chiqish",
+        "en": "JSON output"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp -json -o {{OUTPUT}}.json",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani JSON qatorlari ko'rinishida yozadi; skriptlar va jq bilan qayta ishlash uchun.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSONL formatida chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Faylga yozadi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp -json -o out.json"
+        },
+        "en": {
+          "summary": "Writes results as JSON lines; for scripts and processing with jq.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "Outputs in JSONL format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes to a file."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp -json -o out.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8MZBMMH7X6Y13DXH2Z13",
+      "category": "resolution",
+      "title": {
+        "uz": "DNS jarayonini kuzatish",
+        "en": "Trace DNS resolution"
+      },
+      "command": "dnsx -d {{DOMAIN}} -a -trace",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun ildizdan boshlab delegatsiya yo'lini ko'rsatadi; DNS muammolarini tahlil qilish uchun.",
+          "flags": [
+            {
+              "flag": "-trace",
+              "desc": "Resolve yo'lini kuzatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -a -trace"
+        },
+        "en": {
+          "summary": "Shows the delegation path for the domain starting from the root; for analyzing DNS problems.",
+          "flags": [
+            {
+              "flag": "-trace",
+              "desc": "Traces the resolution path."
+            }
+          ],
+          "example": "dnsx -d example.com -a -trace"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8PGXPM52NHF6SE86G2CA",
+      "category": "resolution",
+      "title": {
+        "uz": "Raw DNS javobi",
+        "en": "Raw DNS response"
+      },
+      "command": "dnsx -d {{DOMAIN}} -a -raw",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov va javobning to'liq xom DNS ko'rinishini chiqaradi (dig'ga o'xshash).",
+          "flags": [
+            {
+              "flag": "-raw",
+              "desc": "To'liq DNS javobini chiqaradi."
+            }
+          ],
+          "example": "dnsx -d example.com -a -raw"
+        },
+        "en": {
+          "summary": "Prints the full raw DNS request and response (dig-like).",
+          "flags": [
+            {
+              "flag": "-raw",
+              "desc": "Prints the full DNS response."
+            }
+          ],
+          "example": "dnsx -d example.com -a -raw"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8QW8MWVRM0GS9DWFED1Y",
+      "category": "resolution",
+      "title": {
+        "uz": "CDN aniqlash",
+        "en": "CDN detection"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp -cdn",
+      "explanation": {
+        "uz": {
+          "summary": "IP'lar qaysi CDN'ga tegishli ekanini belgilaydi; haqiqiy origin'ni CDN dan ajratish uchun.",
+          "flags": [
+            {
+              "flag": "-cdn",
+              "desc": "CDN provayderini aniqlaydi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp -cdn"
+        },
+        "en": {
+          "summary": "Identifies which CDN the IPs belong to; for separating the real origin from the CDN.",
+          "flags": [
+            {
+              "flag": "-cdn",
+              "desc": "Detects the CDN provider."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp -cdn"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8SDZ4AE28KP3S3W48NBC",
+      "category": "resolution",
+      "title": {
+        "uz": "ASN ma'lumoti",
+        "en": "ASN info"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp -asn",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir IP uchun ASN va tashkilot ma'lumotini qo'shadi; infratuzilmani guruhlash uchun.",
+          "flags": [
+            {
+              "flag": "-asn",
+              "desc": "ASN ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp -asn"
+        },
+        "en": {
+          "summary": "Adds ASN and organization info for each IP; for grouping infrastructure.",
+          "flags": [
+            {
+              "flag": "-asn",
+              "desc": "Prints ASN information."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp -asn"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8TVWAGRH6TBZ9J68ZXPX",
+      "category": "resolution",
+      "title": {
+        "uz": "Subfinder'dan keyin resolve",
+        "en": "Resolve subfinder output"
+      },
+      "command": "subfinder -silent -d {{DOMAIN}} | dnsx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv topilgan subdomain'lardan faqat ishlaydiganlarini qoldiradi.",
+          "flags": [
+            {
+              "flag": "subfinder -silent -d",
+              "desc": "Subdomain'larni passiv yig'adi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "subfinder -silent -d example.com | dnsx -silent"
+        },
+        "en": {
+          "summary": "Keeps only the working ones among passively discovered subdomains.",
+          "flags": [
+            {
+              "flag": "subfinder -silent -d",
+              "desc": "Passively collects subdomains."
+            },
+            {
+              "flag": "-silent",
+              "desc": "No banner or logs; prints only the result."
+            }
+          ],
+          "example": "subfinder -silent -d example.com | dnsx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8W8VS11SENT4W836VTDW",
+      "category": "resolution",
+      "title": {
+        "uz": "Assetfinder'dan keyin resolve",
+        "en": "Resolve assetfinder output"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | dnsx -silent -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Assetfinder natijasini DNS orqali tasdiqlab, IP'lari bilan chiqaradi.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'lar."
+            },
+            {
+              "flag": "-a -resp",
+              "desc": "A yozuvi va javob qiymati."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | dnsx -silent -a -resp"
+        },
+        "en": {
+          "summary": "Verifies Assetfinder output via DNS and prints it with the IPs.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Subdomains only."
+            },
+            {
+              "flag": "-a -resp",
+              "desc": "A record and response value."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | dnsx -silent -a -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8XST9445EXTS9AB5EW00",
+      "category": "resolution",
+      "title": {
+        "uz": "Resolve bo'lganlarni httpx ga uzatish",
+        "en": "Pipe resolved hosts to httpx"
+      },
+      "command": "dnsx -l {{FILE}} -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Avval DNS orqali ishlaydigan nomlarni ajratib, keyin faqat ularga HTTP tekshiruv yuboradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            },
+            {
+              "flag": "httpx -silent",
+              "desc": "Tirik veb-host'larni tekshiradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "First picks out names that resolve via DNS, then sends HTTP checks only to those.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "No banner or logs; prints only the result."
+            },
+            {
+              "flag": "httpx -silent",
+              "desc": "Checks live web hosts."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE8ZAFHDMH4EZZ5A36BVTM",
+      "category": "record-types",
+      "title": {
+        "uz": "A yozuvlari",
+        "en": "A records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning IPv4 manzillarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "A yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -a -resp"
+        },
+        "en": {
+          "summary": "Shows the domain's IPv4 addresses.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "A record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -a -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE90RCQ260Q9YGGEXW9V3Q",
+      "category": "record-types",
+      "title": {
+        "uz": "AAAA yozuvlari",
+        "en": "AAAA records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -aaaa -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning IPv6 manzillarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-aaaa",
+              "desc": "AAAA yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -aaaa -resp"
+        },
+        "en": {
+          "summary": "Shows the domain's IPv6 addresses.",
+          "flags": [
+            {
+              "flag": "-aaaa",
+              "desc": "AAAA record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -aaaa -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE927ASHN1DP6MANMQVP70",
+      "category": "record-types",
+      "title": {
+        "uz": "CNAME yozuvlari",
+        "en": "CNAME records"
+      },
+      "command": "dnsx -l {{FILE}} -cname -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Nomlarning CNAME alias'larini ko'rsatadi; uchinchi tomon xizmatlarga ishora qiluvchilarni topish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-cname",
+              "desc": "CNAME yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -cname -resp"
+        },
+        "en": {
+          "summary": "Shows CNAME aliases for names; for finding entries that point to third-party services.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-cname",
+              "desc": "CNAME record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -l domains.txt -cname -resp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE941Y73MBZSRH007ZKBT8",
+      "category": "record-types",
+      "title": {
+        "uz": "MX yozuvlari",
+        "en": "MX records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -mx -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning pochta serverlarini (MX) ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-mx",
+              "desc": "MX yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -mx -resp"
+        },
+        "en": {
+          "summary": "Shows the domain's mail servers (MX).",
+          "flags": [
+            {
+              "flag": "-mx",
+              "desc": "MX record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -mx -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE95KVWZ2T85C93QH1QWNY",
+      "category": "record-types",
+      "title": {
+        "uz": "NS yozuvlari",
+        "en": "NS records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -ns -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning nameserver'larini ko'rsatadi; DNS provayderini aniqlash uchun.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "NS yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -ns -resp"
+        },
+        "en": {
+          "summary": "Shows the domain's nameservers; for identifying the DNS provider.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "NS record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -ns -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE97CR5EWE0F3K2DVWJNFZ",
+      "category": "record-types",
+      "title": {
+        "uz": "TXT yozuvlari",
+        "en": "TXT records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -txt -resp",
+      "explanation": {
+        "uz": {
+          "summary": "TXT yozuvlarini (SPF, tekshiruv kodlari va h.k.) ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-txt",
+              "desc": "TXT yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -txt -resp"
+        },
+        "en": {
+          "summary": "Shows TXT records (SPF, verification tokens, etc.).",
+          "flags": [
+            {
+              "flag": "-txt",
+              "desc": "TXT record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -txt -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE992B31VA7AMVJQ4XZM4G",
+      "category": "record-types",
+      "title": {
+        "uz": "SOA yozuvi",
+        "en": "SOA record"
+      },
+      "command": "dnsx -d {{DOMAIN}} -soa -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Zonaning SOA yozuvini (asosiy NS, admin email, serial) ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-soa",
+              "desc": "SOA yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -soa -resp"
+        },
+        "en": {
+          "summary": "Shows the zone's SOA record (primary NS, admin email, serial).",
+          "flags": [
+            {
+              "flag": "-soa",
+              "desc": "SOA record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -soa -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9AN323FVWBHA66SC5TN1",
+      "category": "record-types",
+      "title": {
+        "uz": "SRV yozuvlari",
+        "en": "SRV records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -srv -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Xizmat (SRV) yozuvlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-srv",
+              "desc": "SRV yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -srv -resp"
+        },
+        "en": {
+          "summary": "Shows service (SRV) records.",
+          "flags": [
+            {
+              "flag": "-srv",
+              "desc": "SRV record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -srv -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9C7R5YJN7GSY4MZXV0P1",
+      "category": "record-types",
+      "title": {
+        "uz": "CAA yozuvlari",
+        "en": "CAA records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -caa -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat berishga ruxsat etilgan CA'larni (CAA) ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-caa",
+              "desc": "CAA yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -caa -resp"
+        },
+        "en": {
+          "summary": "Shows the CAs allowed to issue certificates (CAA).",
+          "flags": [
+            {
+              "flag": "-caa",
+              "desc": "CAA record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -caa -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9DTQ1BEYHC4B9390GWRQ",
+      "category": "record-types",
+      "title": {
+        "uz": "Teskari (PTR) qidiruv",
+        "en": "Reverse (PTR) lookup"
+      },
+      "command": "echo {{IP}} | dnsx -ptr -resp",
+      "explanation": {
+        "uz": {
+          "summary": "IP manziliga bog'langan host nomini topadi.",
+          "flags": [
+            {
+              "flag": "-ptr",
+              "desc": "PTR yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "echo 10.0.0.1 | dnsx -ptr -resp"
+        },
+        "en": {
+          "summary": "Finds the host name associated with an IP address.",
+          "flags": [
+            {
+              "flag": "-ptr",
+              "desc": "PTR record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "echo 10.0.0.1 | dnsx -ptr -resp"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9FEFJPG30VJWY7DG539T",
+      "category": "record-types",
+      "title": {
+        "uz": "CIDR bo'yicha PTR",
+        "en": "PTR over a CIDR"
+      },
+      "command": "echo {{CIDR}} | dnsx -ptr -resp-only",
+      "explanation": {
+        "uz": {
+          "summary": "Diapazondagi IP'larning PTR nomlarini yig'adi; tarmoq egasiga tegishli host nomlarini topish uchun.",
+          "flags": [
+            {
+              "flag": "-ptr",
+              "desc": "PTR yozuvi."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Faqat javob qiymatlarini chiqaradi."
+            }
+          ],
+          "example": "echo 10.0.0.0/24 | dnsx -ptr -resp-only"
+        },
+        "en": {
+          "summary": "Collects PTR names for IPs in the range; for finding host names that belong to the network owner.",
+          "flags": [
+            {
+              "flag": "-ptr",
+              "desc": "PTR record."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Prints only the response values."
+            }
+          ],
+          "example": "echo 10.0.0.0/24 | dnsx -ptr -resp-only"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9H1Y4AZ8ARNZTV70ECX4",
+      "category": "record-types",
+      "title": {
+        "uz": "Fayldagi IP lar uchun PTR",
+        "en": "PTR for an IP list"
+      },
+      "command": "dnsx -l {{FILE}} -ptr -resp-only",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi IP'lar uchun teskari DNS nomlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-ptr",
+              "desc": "PTR yozuvi."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Faqat javob qiymatlarini chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -ptr -resp-only"
+        },
+        "en": {
+          "summary": "Prints reverse DNS names for IPs in the file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-ptr",
+              "desc": "PTR record."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Prints only the response values."
+            }
+          ],
+          "example": "dnsx -l domains.txt -ptr -resp-only"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9JP2F9Y2EFPH7NXBT4MN",
+      "category": "record-types",
+      "title": {
+        "uz": "Bir nechta turni birga so'rash",
+        "en": "Multiple record types"
+      },
+      "command": "dnsx -d {{DOMAIN}} -a -aaaa -cname -mx -ns -txt -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Bir buyruqda bir nechta yozuv turini so'raydi.",
+          "flags": [
+            {
+              "flag": "-a -aaaa -cname -mx -ns -txt",
+              "desc": "So'raladigan yozuv turlari."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "dnsx -d example.com -a -aaaa -cname -mx -ns -txt -resp"
+        },
+        "en": {
+          "summary": "Queries multiple record types in one command.",
+          "flags": [
+            {
+              "flag": "-a -aaaa -cname -mx -ns -txt",
+              "desc": "Record types to query."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "dnsx -d example.com -a -aaaa -cname -mx -ns -txt -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9MH3T3GMRJEF50286AK7",
+      "category": "record-types",
+      "title": {
+        "uz": "Barcha yozuvlar",
+        "en": "All common records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -recon",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun asosiy yozuv turlarining hammasini bir buyruqda so'raydi.",
+          "flags": [
+            {
+              "flag": "-recon",
+              "desc": "Barcha keng tarqalgan yozuvlarni so'raydi."
+            }
+          ],
+          "example": "dnsx -d example.com -recon"
+        },
+        "en": {
+          "summary": "Queries all the main record types for the domain in one command.",
+          "flags": [
+            {
+              "flag": "-recon",
+              "desc": "Queries all common record types."
+            }
+          ],
+          "example": "dnsx -d example.com -recon"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9P41EJH29Y4R914CF0VD",
+      "category": "record-types",
+      "title": {
+        "uz": "Zona ko'chirish (AXFR)",
+        "en": "Zone transfer (AXFR)"
+      },
+      "command": "dnsx -d {{DOMAIN}} -axfr",
+      "explanation": {
+        "uz": {
+          "summary": "DNS'ning standart AXFR so'rovini nameserver'larga yuboradi; to'g'ri sozlangan serverlar uni rad etadi. Faqat ruxsat bor domenlarda.",
+          "flags": [
+            {
+              "flag": "-axfr",
+              "desc": "Zona ko'chirish so'rovini yuboradi."
+            }
+          ],
+          "example": "dnsx -d example.com -axfr"
+        },
+        "en": {
+          "summary": "Sends a standard DNS AXFR zone transfer request to the nameservers; properly configured servers refuse it. Only on domains you are authorized to test.",
+          "flags": [
+            {
+              "flag": "-axfr",
+              "desc": "Sends a zone transfer request."
+            }
+          ],
+          "example": "dnsx -d example.com -axfr"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9QMV6PYC67870XGGGJX0",
+      "category": "record-types",
+      "title": {
+        "uz": "Ro'yxat uchun CNAME",
+        "en": "CNAMEs for a list"
+      },
+      "command": "subfinder -silent -d {{DOMAIN}} | dnsx -silent -cname -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'larning CNAME yozuvlarini bir pipeline'da oladi.",
+          "flags": [
+            {
+              "flag": "-cname",
+              "desc": "CNAME yozuvi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javob qiymatini nom yonida ko'rsatadi."
+            }
+          ],
+          "example": "subfinder -silent -d example.com | dnsx -silent -cname -resp"
+        },
+        "en": {
+          "summary": "Gets CNAME records for discovered subdomains in a single pipeline.",
+          "flags": [
+            {
+              "flag": "-cname",
+              "desc": "CNAME record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows the response value next to the name."
+            }
+          ],
+          "example": "subfinder -silent -d example.com | dnsx -silent -cname -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9S2YSM4NSAVZ8WZ7CGG9",
+      "category": "record-types",
+      "title": {
+        "uz": "Faqat MX qiymatlari",
+        "en": "MX values only"
+      },
+      "command": "dnsx -l {{FILE}} -mx -resp-only | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxatidagi pochta serverlarini nom yozmasdan, takrorsiz chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-mx",
+              "desc": "MX yozuvi."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Faqat javob qiymatlarini chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -mx -resp-only | sort -u"
+        },
+        "en": {
+          "summary": "Prints the mail servers for a list of domains without the names, deduplicated.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-mx",
+              "desc": "MX record."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Prints only the response values."
+            }
+          ],
+          "example": "dnsx -l domains.txt -mx -resp-only | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9TMB3G4X4R6XY9SK06DV",
+      "category": "record-types",
+      "title": {
+        "uz": "Faqat NS qiymatlari",
+        "en": "NS values only"
+      },
+      "command": "dnsx -l {{FILE}} -ns -resp-only | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ishlatadigan nameserver'larning noyob ro'yxatini beradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-ns",
+              "desc": "NS yozuvi."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Faqat javob qiymatlarini chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -ns -resp-only | sort -u"
+        },
+        "en": {
+          "summary": "Gives a unique list of the nameservers used by the domains.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-ns",
+              "desc": "NS record."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Prints only the response values."
+            }
+          ],
+          "example": "dnsx -l domains.txt -ns -resp-only | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9W5AFC8Q76AEH15JBHB4",
+      "category": "record-types",
+      "title": {
+        "uz": "SPF yozuvini ajratish",
+        "en": "Extract SPF records"
+      },
+      "command": "dnsx -d {{DOMAIN}} -txt -resp | grep -i 'v=spf1'",
+      "explanation": {
+        "uz": {
+          "summary": "TXT ichidan faqat SPF siyosatini ajratadi; ruxsat etilgan pochta jo'natuvchilarni ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "-txt",
+              "desc": "TXT yozuvi."
+            },
+            {
+              "flag": "grep -i 'v=spf1'",
+              "desc": "SPF qatorini filtrlaydi."
+            }
+          ],
+          "example": "dnsx -d example.com -txt -resp | grep -i 'v=spf1'"
+        },
+        "en": {
+          "summary": "Extracts only the SPF policy from TXT records; to see the authorized mail senders.",
+          "flags": [
+            {
+              "flag": "-txt",
+              "desc": "TXT record."
+            },
+            {
+              "flag": "grep -i 'v=spf1'",
+              "desc": "Filters the SPF line."
+            }
+          ],
+          "example": "dnsx -d example.com -txt -resp | grep -i 'v=spf1'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9XT9TVJ82S5AAG34PK93",
+      "category": "filtering",
+      "title": {
+        "uz": "Faqat javob qiymatlari",
+        "en": "Response values only"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp-only",
+      "explanation": {
+        "uz": {
+          "summary": "Nom yozmasdan faqat IP'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            },
+            {
+              "flag": "-a",
+              "desc": "A yozuvi."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Faqat javob qiymatlarini chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp-only"
+        },
+        "en": {
+          "summary": "Prints only IPs, without names.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            },
+            {
+              "flag": "-a",
+              "desc": "A record."
+            },
+            {
+              "flag": "-resp-only",
+              "desc": "Prints only the response values."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp-only"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9ZCF548MNMY9Q1885J3S",
+      "category": "filtering",
+      "title": {
+        "uz": "Noyob IP lar",
+        "en": "Unique IPs"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp-only -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha subdomain'lar ko'rsatadigan noyob IP'lar ro'yxatini beradi; keyingi port skan uchun.",
+          "flags": [
+            {
+              "flag": "-resp-only",
+              "desc": "Faqat IP."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlarni o'chiradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp-only -silent | sort -u"
+        },
+        "en": {
+          "summary": "Gives a list of unique IPs that the subdomains point to; for the next port scan.",
+          "flags": [
+            {
+              "flag": "-resp-only",
+              "desc": "IP only."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicates."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp-only -silent | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA0RGJZ40JZJC48V4XB8X",
+      "category": "filtering",
+      "title": {
+        "uz": "NOERROR javoblar",
+        "en": "NOERROR responses"
+      },
+      "command": "dnsx -l {{FILE}} -rcode noerror -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat NOERROR kodi bilan javob bergan nomlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-rcode",
+              "desc": "DNS response kodi bo'yicha filtr."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode noerror -resp"
+        },
+        "en": {
+          "summary": "Keeps only names that responded with the NOERROR code.",
+          "flags": [
+            {
+              "flag": "-rcode",
+              "desc": "Filter by DNS response code."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode noerror -resp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA27TW95EQ9YTZS5EP87H",
+      "category": "filtering",
+      "title": {
+        "uz": "NXDOMAIN javoblar",
+        "en": "NXDOMAIN responses"
+      },
+      "command": "dnsx -l {{FILE}} -rcode nxdomain -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud bo'lmagan (NXDOMAIN) nomlarni ajratadi; eskirgan yozuvlarni aniqlash uchun.",
+          "flags": [
+            {
+              "flag": "-rcode nxdomain",
+              "desc": "Faqat NXDOMAIN."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode nxdomain -resp"
+        },
+        "en": {
+          "summary": "Picks out names that do not exist (NXDOMAIN); for spotting stale records.",
+          "flags": [
+            {
+              "flag": "-rcode nxdomain",
+              "desc": "NXDOMAIN only."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode nxdomain -resp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA3R5AHYMK76ECQCMGJEF",
+      "category": "filtering",
+      "title": {
+        "uz": "SERVFAIL va REFUSED",
+        "en": "SERVFAIL and REFUSED"
+      },
+      "command": "dnsx -l {{FILE}} -rcode servfail,refused -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Xato bilan javob bergan nomlarni topadi; noto'g'ri sozlangan nameserver'lar belgisi bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "-rcode servfail,refused",
+              "desc": "Bir nechta kodni vergul bilan beradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode servfail,refused -resp"
+        },
+        "en": {
+          "summary": "Finds names that returned errors; this may indicate misconfigured nameservers.",
+          "flags": [
+            {
+              "flag": "-rcode servfail,refused",
+              "desc": "Takes multiple codes, comma-separated."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode servfail,refused -resp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA59S2MQ8J6YQCCAZC2AP",
+      "category": "filtering",
+      "title": {
+        "uz": "Bir nechta rcode ni ko'rish",
+        "en": "Show all response codes"
+      },
+      "command": "dnsx -l {{FILE}} -rcode noerror,nxdomain,servfail -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Turli javob kodlari bo'yicha natijalarni bir ro'yxatda chiqaradi.",
+          "flags": [
+            {
+              "flag": "-rcode",
+              "desc": "Vergul bilan ajratilgan kodlar."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode noerror,nxdomain,servfail -resp"
+        },
+        "en": {
+          "summary": "Prints results for different response codes in one list.",
+          "flags": [
+            {
+              "flag": "-rcode",
+              "desc": "Comma-separated codes."
+            }
+          ],
+          "example": "dnsx -l domains.txt -rcode noerror,nxdomain,servfail -resp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA6V2JT8XJKMXP07G0KRX",
+      "category": "filtering",
+      "title": {
+        "uz": "Ichki IP oqishini topish",
+        "en": "Find private IP leaks"
+      },
+      "command": "dnsx -l {{FILE}} -a -resp | grep -E '10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.'",
+      "explanation": {
+        "uz": {
+          "summary": "Ommaviy DNS'da ichki (RFC 1918) IP'ga resolve bo'ladigan nomlarni topadi; ichki tarmoq ma'lumoti oqishi belgisi.",
+          "flags": [
+            {
+              "flag": "grep -E",
+              "desc": "Maxfiy IP diapazonlariga mos qatorlarni ajratadi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp | grep -E '10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.'"
+        },
+        "en": {
+          "summary": "Finds public DNS names that resolve to private (RFC 1918) IPs; a sign of internal network information leaking.",
+          "flags": [
+            {
+              "flag": "grep -E",
+              "desc": "Picks out lines matching private IP ranges."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -resp | grep -E '10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA8E0FEAZRD7REX92QXQC",
+      "category": "filtering",
+      "title": {
+        "uz": "Uchinchi tomon CNAME (takeover belgisi)",
+        "en": "Third-party CNAMEs"
+      },
+      "command": "dnsx -l {{FILE}} -cname -resp | grep -iE 'amazonaws|azure|herokuapp|github\\.io|cloudfront'",
+      "explanation": {
+        "uz": {
+          "summary": "Bulut/hosting xizmatlariga ishora qiluvchi CNAME'larni ajratadi; ularni subdomain takeover uchun keyin tekshirish mumkin.",
+          "flags": [
+            {
+              "flag": "-cname",
+              "desc": "CNAME yozuvi."
+            },
+            {
+              "flag": "grep -iE",
+              "desc": "Xizmat nomlari bo'yicha filtr."
+            }
+          ],
+          "example": "dnsx -l domains.txt -cname -resp | grep -iE 'amazonaws|azure|herokuapp|github\\.io|cloudfront'"
+        },
+        "en": {
+          "summary": "Picks out CNAMEs pointing to cloud/hosting services; they can be checked later for subdomain takeover.",
+          "flags": [
+            {
+              "flag": "-cname",
+              "desc": "CNAME record."
+            },
+            {
+              "flag": "grep -iE",
+              "desc": "Filter by service name."
+            }
+          ],
+          "example": "dnsx -l domains.txt -cname -resp | grep -iE 'amazonaws|azure|herokuapp|github\\.io|cloudfront'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA9TQ0GHJ395AW0X1HXZS",
+      "category": "filtering",
+      "title": {
+        "uz": "Natijalar sonini sanash",
+        "en": "Count resolved hosts"
+      },
+      "command": "dnsx -l {{FILE}} -silent | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Nechta nom resolve bo'lishini sanaydi.",
+          "flags": [
+            {
+              "flag": "wc -l",
+              "desc": "Qatorlarni sanaydi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent | wc -l"
+        },
+        "en": {
+          "summary": "Counts how many names resolve.",
+          "flags": [
+            {
+              "flag": "wc -l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "dnsx -l domains.txt -silent | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAB99E3HBF4EKXK5XKWG5",
+      "category": "filtering",
+      "title": {
+        "uz": "JSON dan host larni olish",
+        "en": "Extract hosts from JSON"
+      },
+      "command": "dnsx -l {{FILE}} -a -json -silent | jq -r '.host'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON natijadan faqat host maydonini oladi.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSONL chiqish."
+            },
+            {
+              "flag": "jq -r '.host'",
+              "desc": "host maydonini matn sifatida chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -json -silent | jq -r '.host'"
+        },
+        "en": {
+          "summary": "Takes only the host field from the JSON output.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSONL output."
+            },
+            {
+              "flag": "jq -r '.host'",
+              "desc": "Prints the host field as plain text."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -json -silent | jq -r '.host'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REACPTRRS2PMFANXZ22CDQ",
+      "category": "filtering",
+      "title": {
+        "uz": "JSON dan A qiymatlari",
+        "en": "Extract A values from JSON"
+      },
+      "command": "dnsx -l {{FILE}} -a -json -silent | jq -r '.a[]?'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON natijadan IP manzillarni qatorma-qator chiqaradi.",
+          "flags": [
+            {
+              "flag": "jq -r '.a[]?'",
+              "desc": "A massivi elementlarini chiqaradi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -json -silent | jq -r '.a[]?'"
+        },
+        "en": {
+          "summary": "Prints the IP addresses from the JSON output, one per line.",
+          "flags": [
+            {
+              "flag": "jq -r '.a[]?'",
+              "desc": "Prints the elements of the A array."
+            }
+          ],
+          "example": "dnsx -l domains.txt -a -json -silent | jq -r '.a[]?'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAE7Q1WNR7MA2HDX81AR1",
+      "category": "filtering",
+      "title": {
+        "uz": "Resolve bo'lmaganlarni ajratish",
+        "en": "Find unresolvable names"
+      },
+      "command": "comm -23 <(sort -u {{FILE}}) <(dnsx -l {{FILE}} -silent | sort -u)",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdan resolve bo'lmagan nomlarni ajratadi (eskirgan yozuvlar).",
+          "flags": [
+            {
+              "flag": "comm -23",
+              "desc": "Faqat birinchi ro'yxatda bor qatorlar."
+            },
+            {
+              "flag": "process substitution",
+              "desc": "Process substitution: saralangan oqimni fayl kabi beradi (bash/zsh)."
+            }
+          ],
+          "example": "comm -23 <(sort -u domains.txt) <(dnsx -l domains.txt -silent | sort -u)"
+        },
+        "en": {
+          "summary": "Picks out names from the list that do not resolve (stale records).",
+          "flags": [
+            {
+              "flag": "comm -23",
+              "desc": "Only lines present in the first list."
+            },
+            {
+              "flag": "process substitution",
+              "desc": "Process substitution: passes the sorted stream as if it were a file (bash/zsh)."
+            }
+          ],
+          "example": "comm -23 <(sort -u domains.txt) <(dnsx -l domains.txt -silent | sort -u)"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAFQ9EEWKJEJ57V5QEGB4",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Wildcard filtri",
+        "en": "Wildcard filter"
+      },
+      "command": "dnsx -l {{FILE}} -wd {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domen wildcard DNS ishlatsa, har qanday nom resolve bo'ladi; bu buyruq soxta natijalarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-wd",
+              "desc": "Wildcard tekshiriladigan domen."
+            },
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxatini fayldan o'qiydi."
+            }
+          ],
+          "example": "dnsx -l domains.txt -wd example.com -silent"
+        },
+        "en": {
+          "summary": "If the domain uses wildcard DNS, any name resolves; this command filters out the false results.",
+          "flags": [
+            {
+              "flag": "-wd",
+              "desc": "Domain to check for a wildcard."
+            },
+            {
+              "flag": "-l",
+              "desc": "Reads the target list from a file."
+            }
+          ],
+          "example": "dnsx -l domains.txt -wd example.com -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAH80JEQXPKR4Z8PVCJSP",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Brute-force'da wildcard filtri",
+        "en": "Wildcard filter in brute force"
+      },
+      "command": "dnsx -d {{DOMAIN}} -w {{WORDLIST}} -wd {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Brute-force paytida wildcard javoblarini avtomatik tashlaydi, soxta subdomain'lar chiqmaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist."
+            },
+            {
+              "flag": "-wd",
+              "desc": "Wildcard filtri."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -wd example.com -silent"
+        },
+        "en": {
+          "summary": "Automatically drops wildcard responses during brute force so false subdomains are not printed.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist."
+            },
+            {
+              "flag": "-wd",
+              "desc": "Wildcard filter."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -wd example.com -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAJTMXTMCXJK2DEHE4SKA",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Wildcard chegarasi",
+        "en": "Wildcard threshold"
+      },
+      "command": "dnsx -l {{FILE}} -wd {{DOMAIN}} -wt 5 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard aniqlash sezgirligini sozlaydi: bir xil javob shuncha marta qaytsa, wildcard hisoblanadi.",
+          "flags": [
+            {
+              "flag": "-wt",
+              "desc": "Wildcard threshold (default 5)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -wd example.com -wt 5 -silent"
+        },
+        "en": {
+          "summary": "Tunes wildcard detection sensitivity: if the same answer comes back this many times, it counts as a wildcard.",
+          "flags": [
+            {
+              "flag": "-wt",
+              "desc": "Wildcard threshold (default 5)."
+            }
+          ],
+          "example": "dnsx -l domains.txt -wd example.com -wt 5 -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAMAZD1CQYDAPSZR6RXHP",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Wildcardni qo'lda tekshirish",
+        "en": "Manual wildcard check"
+      },
+      "command": "echo random-check-12345.{{DOMAIN}} | dnsx -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud bo'lishi dargumon tasodifiy nomni resolve qiladi; javob kelsa domen wildcard ishlatadi.",
+          "flags": [
+            {
+              "flag": "-a -resp",
+              "desc": "IP javobini ko'rsatadi."
+            }
+          ],
+          "example": "echo random-check-12345.example.com | dnsx -a -resp"
+        },
+        "en": {
+          "summary": "Resolves a random name that is unlikely to exist; if it gets an answer, the domain uses a wildcard.",
+          "flags": [
+            {
+              "flag": "-a -resp",
+              "desc": "Shows the IP answer."
+            }
+          ],
+          "example": "echo random-check-12345.example.com | dnsx -a -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REANWMYQCKD1Z9JWSQQS2N",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Subfinder va wildcard filtri",
+        "en": "Subfinder with wildcard filter"
+      },
+      "command": "subfinder -silent -d {{DOMAIN}} | dnsx -wd {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain'larni yig'ib, wildcard sabab soxta bo'lganlarini chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-wd",
+              "desc": "Wildcard filtri."
+            }
+          ],
+          "example": "subfinder -silent -d example.com | dnsx -wd example.com -silent"
+        },
+        "en": {
+          "summary": "Collects subdomains and drops the ones that are false positives caused by a wildcard.",
+          "flags": [
+            {
+              "flag": "-wd",
+              "desc": "Wildcard filter."
+            }
+          ],
+          "example": "subfinder -silent -d example.com | dnsx -wd example.com -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAQMW5JK4GY927VZAV6B6",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Wildcard filtrli A yozuvlar",
+        "en": "Wildcard filter with A records"
+      },
+      "command": "dnsx -l {{FILE}} -wd {{DOMAIN}} -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard'dan tozalangan nomlarni IP'lari bilan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-wd",
+              "desc": "Wildcard filtri."
+            },
+            {
+              "flag": "-a -resp",
+              "desc": "A yozuvi va javob."
+            }
+          ],
+          "example": "dnsx -l domains.txt -wd example.com -a -resp"
+        },
+        "en": {
+          "summary": "Prints wildcard-filtered names along with their IPs.",
+          "flags": [
+            {
+              "flag": "-wd",
+              "desc": "Wildcard filter."
+            },
+            {
+              "flag": "-a -resp",
+              "desc": "A record and response."
+            }
+          ],
+          "example": "dnsx -l domains.txt -wd example.com -a -resp"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REASCB7QN989CRJ87Q0QFV",
+      "category": "wildcard-detection",
+      "title": {
+        "uz": "Wildcard JSON bilan",
+        "en": "Wildcard filter with JSON"
+      },
+      "command": "dnsx -d {{DOMAIN}} -w {{WORDLIST}} -wd {{DOMAIN}} -json -o {{OUTPUT}}.json",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard'dan tozalangan brute-force natijasini JSON'ga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSONL chiqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Faylga yozadi."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -wd example.com -json -o out.json"
+        },
+        "en": {
+          "summary": "Saves the wildcard-filtered brute-force results to JSON.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSONL output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes to a file."
+            }
+          ],
+          "example": "dnsx -d example.com -w words.txt -wd example.com -json -o out.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}
