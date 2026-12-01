@@ -305,6 +305,7 @@ func (s *Store) ToolFiles(ctx context.Context) ([]model.ToolFile, error) {
 			}
 			c.Title = model.LangText{UZ: str(tu), EN: str(te)}
 			c.Risk, c.Author = riskFromInt(risk), str(au)
+			c.Created, c.Updated = dateOnly(c.Created), dateOnly(c.Updated)
 			if eu.Valid {
 				c.Explanation.UZ = &model.ExplanationBody{}
 			}
@@ -360,6 +361,7 @@ func (s *Store) WorkflowFiles(ctx context.Context) ([]model.WorkflowFile, error)
 		w.Title = model.LangText{UZ: str(tu), EN: str(te)}
 		w.Description = model.LangText{UZ: str(du), EN: str(de)}
 		w.Risk, w.Author = riskFromInt(risk), str(au)
+		w.Created, w.Updated = dateOnly(w.Created), dateOnly(w.Updated) // schema wants YYYY-MM-DD
 		for _, d := range []struct {
 			s string
 			v any
@@ -377,4 +379,12 @@ func (s *Store) WorkflowFiles(ctx context.Context) ([]model.WorkflowFile, error)
 		out = append(out, w)
 	}
 	return out, rows.Err()
+}
+
+// dateOnly trims an RFC3339 timestamp to its YYYY-MM-DD prefix.
+func dateOnly(s string) string {
+	if len(s) > 10 {
+		return s[:10]
+	}
+	return s
 }

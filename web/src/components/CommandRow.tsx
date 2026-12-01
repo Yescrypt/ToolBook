@@ -190,7 +190,7 @@ export function CommandRow({
         </pre>
       </div>
 
-      <div className="flex items-center justify-end gap-1 px-3 pb-2">
+      <div className="flex items-center justify-end gap-1 px-3 pb-2 print:hidden">
         <IconButton
           aria-label={t(isFavorite ? 'command.unfavorite' : 'command.favorite')}
           aria-pressed={isFavorite}
