@@ -257,6 +257,26 @@ func TestERealDomain_FileExtensionDoesNotFire(t *testing.T) {
 	}
 }
 
+func TestERealDomain_DottedConfigKeyDoesNotFire(t *testing.T) {
+	f := baseTool()
+	f.Commands[0].Command = "git bundle create repo.bundle --all; git config credential.helper store; git config commit.gpgsign true"
+	_, findings := ValidateToolFile("testtool.json", marshal(t, f), Options{})
+	if hasCode(findings, ERealDomain) {
+		t.Errorf("findings = %v, did not want E_REAL_DOMAIN for dotted config keys", findings)
+	}
+}
+
+// A real, short ccTLD must still be caught — the commonFileExtensions
+// carve-out only lists words that are NOT working TLDs (see its comment).
+func TestERealDomain_ShortTLDStillFires(t *testing.T) {
+	f := baseTool()
+	f.Commands[0].Command = "testtool evil.co"
+	_, findings := ValidateToolFile("testtool.json", marshal(t, f), Options{})
+	if !hasCode(findings, ERealDomain) {
+		t.Errorf("findings = %v, want E_REAL_DOMAIN for a real short TLD", findings)
+	}
+}
+
 func TestESecret(t *testing.T) {
 	f := baseTool()
 	f.Commands[0].Explanation.UZ.Notes = "token: AKIAABCDEFGHIJKLMNOP"

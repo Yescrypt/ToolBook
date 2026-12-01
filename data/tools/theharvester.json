@@ -1,0 +1,1933 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "theharvester",
+    "name": "theHarvester",
+    "section": "recon",
+    "description": {
+      "uz": "OSINT razvedka vositasi: nishon domen bo'yicha email, subdomain, host, xodim ismlari, ochiq port va banner'larni ochiq manbalardan (qidiruv tizimlari, PGP serverlar, certificate transparency log'lari va h.k.) yig'adi.",
+      "en": "An OSINT recon tool that gathers emails, subdomains, hosts, employee names, open ports and banners for a target domain from public sources such as search engines, PGP servers and certificate transparency logs."
+    },
+    "homepage": "https://github.com/laramies/theHarvester",
+    "repo": "https://github.com/laramies/theHarvester",
+    "icon": {
+      "type": "letter",
+      "value": "T"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "pip",
+        "command": "pip install theHarvester"
+      },
+      {
+        "method": "apt",
+        "command": "sudo apt install -y theharvester"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-usage",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy qidiruv",
+        "en": "Basic usage"
+      }
+    },
+    {
+      "slug": "sources",
+      "order": 20,
+      "name": {
+        "uz": "Manba tanlash",
+        "en": "Source selection"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 30,
+      "name": {
+        "uz": "Natijani saqlash",
+        "en": "Saving output"
+      }
+    },
+    {
+      "slug": "dns-options",
+      "order": 40,
+      "name": {
+        "uz": "DNS va aktiv opsiyalar",
+        "en": "DNS and active options"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RE3XEEAD3HR5DS97Z99J6W",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Barcha manbalar bo'yicha qidiruv",
+        "en": "Search all sources"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b all",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun barcha qo'llab-quvvatlanadigan manbalardan email, host va subdomain yig'adi. Boshlash uchun eng oddiy buyruq.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-b",
+              "desc": "Manba; all hamma manbani ishlatadi."
+            }
+          ],
+          "example": "theHarvester -d example.com -b all",
+          "notes": "API kalit talab qiladigan manbalar kalitsiz o'tkazib yuboriladi."
+        },
+        "en": {
+          "summary": "Collects emails, hosts and subdomains for a domain from every supported source.",
+          "example": "theHarvester -d example.com -b all"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE3Z6XEY3CED1WJK7SA0FV",
+      "category": "basic-usage",
+      "title": {
+        "uz": "DuckDuckGo orqali tezkor qidiruv",
+        "en": "Quick search via DuckDuckGo"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b duckduckgo",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat bitta qidiruv tizimidan foydalanib tez natija oladi; kalit talab qilinmaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi."
+            }
+          ],
+          "example": "theHarvester -d example.com -b duckduckgo"
+        },
+        "en": {
+          "summary": "Uses a single search engine for a fast result, no API key needed.",
+          "example": "theHarvester -d example.com -b duckduckgo"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE40RT0EKJP0S80J4C44TK",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Natijalar sonini cheklash",
+        "en": "Limit number of results"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b all -l 200",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir manbadan olinadigan natija sonini 200 ta bilan cheklaydi. Vaqtni tejash uchun foydali.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Natijalar limiti (standart 500)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b all -l 200"
+        },
+        "en": {
+          "summary": "Caps results per source at 200 to save time.",
+          "example": "theHarvester -d example.com -b all -l 200"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE42D9C9K70NNFS2PEPWGD",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Natijalarni ofsetdan boshlash",
+        "en": "Start from a result offset"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b bing -l 200 -S 100",
+      "explanation": {
+        "uz": {
+          "summary": "Qidiruv natijalarini 100-chi o'rindan boshlab oladi; oldin ko'rilgan sahifalarni o'tkazib yuborish uchun.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Boshlang'ich natija raqami (offset)."
+            },
+            {
+              "flag": "-l",
+              "desc": "Natijalar limiti."
+            }
+          ],
+          "example": "theHarvester -d example.com -b bing -l 200 -S 100"
+        },
+        "en": {
+          "summary": "Starts reading results at offset 100, skipping pages already seen.",
+          "example": "theHarvester -d example.com -b bing -l 200 -S 100"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE442HEJXY0DPNT5RR27XS",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Bir nechta manbani birlashtirish",
+        "en": "Combine several sources"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b baidu,yahoo,duckduckgo",
+      "explanation": {
+        "uz": {
+          "summary": "Vergul bilan ajratilgan manbalar ketma-ket ishlatiladi; qidiruv tizimlari natijalarini bitta ishga ulaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Vergul bilan ajratilgan manbalar ro'yxati."
+            }
+          ],
+          "example": "theHarvester -d example.com -b baidu,yahoo,duckduckgo"
+        },
+        "en": {
+          "summary": "Comma-separated sources run in one invocation; merges search engine results.",
+          "example": "theHarvester -d example.com -b baidu,yahoo,duckduckgo"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE45KPG0J8X96DVF3FHQFS",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Passiv subdomain manbalari to'plami",
+        "en": "Passive subdomain source set"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh,hackertarget,rapiddns,otx,urlscan,anubis",
+      "explanation": {
+        "uz": {
+          "summary": "Kalitsiz ishlaydigan subdomain-markazli manbalarni birlashtiradi. Nishonga hech narsa yuborilmaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manbalar ro'yxati."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh,hackertarget,rapiddns,otx,urlscan,anubis"
+        },
+        "en": {
+          "summary": "Combines key-less, subdomain-oriented sources. Nothing is sent to the target.",
+          "example": "theHarvester -d example.com -b crtsh,hackertarget,rapiddns,otx,urlscan,anubis"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4762BRVW3JQ1KC3HZ8Y1",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Faqat emaillarni ajratib olish",
+        "en": "Extract only emails"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b all -l 300 2>/dev/null | grep -E '@{{DOMAIN}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Natijadan faqat domenga tegishli email manzillarni filtrlaydi; xato xabarlarini yashiradi.",
+          "flags": [
+            {
+              "flag": "2>/dev/null",
+              "desc": "Xato chiqishini yashiradi."
+            },
+            {
+              "flag": "grep -E",
+              "desc": "Regex bo'yicha filtrlash."
+            }
+          ],
+          "example": "theHarvester -d example.com -b all -l 300 2>/dev/null | grep -E '@example.com'"
+        },
+        "en": {
+          "summary": "Filters output down to emails of the domain and hides stderr noise.",
+          "example": "theHarvester -d example.com -b all -l 300 2>/dev/null | grep -E '@example.com'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE48KBW6H5K4YHSTVFSBBK",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Proksi orqali qidiruv",
+        "en": "Search through proxies"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b duckduckgo,bing -p",
+      "explanation": {
+        "uz": {
+          "summary": "proxies.yaml faylida ko'rsatilgan proksilardan foydalanadi. Qidiruv tizimlari so'rovni cheklasa foydali.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "proxies.yaml dagi proksilardan foydalanish."
+            }
+          ],
+          "example": "theHarvester -d example.com -b duckduckgo,bing -p"
+        },
+        "en": {
+          "summary": "Uses proxies listed in proxies.yaml, helpful when search engines rate-limit you.",
+          "example": "theHarvester -d example.com -b duckduckgo,bing -p"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE49ZQM2RNJQA4TE1K14RA",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Yordam va manbalar ro'yxati",
+        "en": "Help and source list"
+      },
+      "command": "theHarvester -h",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha flag'lar va qo'llab-quvvatlanadigan -b manbalar ro'yxatini chiqaradi. Versiyaga qarab manbalar o'zgaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordamni ko'rsatish."
+            }
+          ],
+          "example": "theHarvester -h"
+        },
+        "en": {
+          "summary": "Prints all flags and the supported -b sources, which vary by version.",
+          "example": "theHarvester -h"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4BH3ZC4SW7710SDFH7YD",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Topilgan hostlarning skrinshotlari",
+        "en": "Screenshots of found hosts"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh --screenshot {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan hostlarga brauzer bilan kirib skrinshot oladi. Playwright o'rnatilgan bo'lishi kerak.",
+          "flags": [
+            {
+              "flag": "--screenshot",
+              "desc": "Skrinshotlar saqlanadigan papka."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh --screenshot out",
+          "notes": "Bu flag nishon hostlariga to'g'ridan-to'g'ri so'rov yuboradi."
+        },
+        "en": {
+          "summary": "Visits found hosts with a browser and saves screenshots. Requires Playwright.",
+          "example": "theHarvester -d example.com -b crtsh --screenshot out"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4CY65ZH6A8FE8MY9GX0W",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: anubis",
+        "en": "Source: anubis"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b anubis",
+      "explanation": {
+        "uz": {
+          "summary": "Anubis-DB bazasidan subdomain'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (anubis)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b anubis"
+        },
+        "en": {
+          "summary": "Subdomains from the Anubis-DB database.",
+          "example": "theHarvester -d example.com -b anubis"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4ECWKJG6MGDG3WVZJWV4",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: baidu",
+        "en": "Source: baidu"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b baidu",
+      "explanation": {
+        "uz": {
+          "summary": "Baidu qidiruvidan email va hostlar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (baidu)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b baidu"
+        },
+        "en": {
+          "summary": "Emails and hosts from Baidu search.",
+          "example": "theHarvester -d example.com -b baidu"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4FV5PZNGQAV553RY4QC9",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: bing",
+        "en": "Source: bing"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b bing",
+      "explanation": {
+        "uz": {
+          "summary": "Bing qidiruvidan email va hostlar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (bing)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b bing"
+        },
+        "en": {
+          "summary": "Emails and hosts from Bing search.",
+          "example": "theHarvester -d example.com -b bing"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4H842XCCJJHT78A3R3W2",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: brave",
+        "en": "Source: brave"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b brave",
+      "explanation": {
+        "uz": {
+          "summary": "Brave Search natijalaridan host va email.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (brave)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b brave"
+        },
+        "en": {
+          "summary": "Hosts and emails from Brave Search.",
+          "example": "theHarvester -d example.com -b brave"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4JPPEPSGSY8QBGDXCM99",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: certspotter",
+        "en": "Source: certspotter"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b certspotter",
+      "explanation": {
+        "uz": {
+          "summary": "Certspotter sertifikat loglaridan subdomain'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (certspotter)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b certspotter"
+        },
+        "en": {
+          "summary": "Subdomains from Certspotter certificate logs.",
+          "example": "theHarvester -d example.com -b certspotter"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4M7JBM9X8FFB106AX868",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: crtsh",
+        "en": "Source: crtsh"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh",
+      "explanation": {
+        "uz": {
+          "summary": "crt.sh certificate transparency loglaridan subdomain'lar; eng ishonchli passiv manbalardan biri.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (crtsh)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh"
+        },
+        "en": {
+          "summary": "Subdomains from crt.sh certificate transparency logs; one of the most reliable passive sources.",
+          "example": "theHarvester -d example.com -b crtsh"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4NQ0DCZ4CXZWYMTK7WXG",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: dnsdumpster",
+        "en": "Source: dnsdumpster"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b dnsdumpster",
+      "explanation": {
+        "uz": {
+          "summary": "DNSdumpster'dan DNS yozuvlari va hostlar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (dnsdumpster)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b dnsdumpster"
+        },
+        "en": {
+          "summary": "DNS records and hosts from DNSdumpster.",
+          "example": "theHarvester -d example.com -b dnsdumpster"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4Q3S0YB77H5GJKBSPP28",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: hackertarget",
+        "en": "Source: hackertarget"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b hackertarget",
+      "explanation": {
+        "uz": {
+          "summary": "HackerTarget hostsearch xizmatidan hostlar va IP'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (hackertarget)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b hackertarget"
+        },
+        "en": {
+          "summary": "Hosts and IPs from the HackerTarget hostsearch service.",
+          "example": "theHarvester -d example.com -b hackertarget"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4RH695H06123E87MBSF1",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: otx",
+        "en": "Source: otx"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b otx",
+      "explanation": {
+        "uz": {
+          "summary": "AlienVault OTX passiv DNS ma'lumotlaridan hostlar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (otx)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b otx"
+        },
+        "en": {
+          "summary": "Hosts from AlienVault OTX passive DNS.",
+          "example": "theHarvester -d example.com -b otx"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4T0PJ3D6WJQZW31RXGPM",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: rapiddns",
+        "en": "Source: rapiddns"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b rapiddns",
+      "explanation": {
+        "uz": {
+          "summary": "RapidDNS bazasidan subdomain'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (rapiddns)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b rapiddns"
+        },
+        "en": {
+          "summary": "Subdomains from the RapidDNS database.",
+          "example": "theHarvester -d example.com -b rapiddns"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4VEMVMF7KACENBY7XWW8",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: sitedossier",
+        "en": "Source: sitedossier"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b sitedossier",
+      "explanation": {
+        "uz": {
+          "summary": "Sitedossier'dan domenga tegishli hostlar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (sitedossier)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b sitedossier"
+        },
+        "en": {
+          "summary": "Hosts for the domain from Sitedossier.",
+          "example": "theHarvester -d example.com -b sitedossier"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4WYN8YN34A3V6XXKJ2RW",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: subdomaincenter",
+        "en": "Source: subdomaincenter"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b subdomaincenter",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain Center xizmatidan subdomain'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (subdomaincenter)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b subdomaincenter"
+        },
+        "en": {
+          "summary": "Subdomains from the Subdomain Center service.",
+          "example": "theHarvester -d example.com -b subdomaincenter"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4YDTHSZME7C7SVQGBMX2",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: threatminer",
+        "en": "Source: threatminer"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b threatminer",
+      "explanation": {
+        "uz": {
+          "summary": "ThreatMiner passiv DNS ma'lumotidan subdomain'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (threatminer)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b threatminer"
+        },
+        "en": {
+          "summary": "Subdomains from ThreatMiner passive DNS.",
+          "example": "theHarvester -d example.com -b threatminer"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE4ZYYE4N9EB4SS7Y53K39",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: urlscan",
+        "en": "Source: urlscan"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b urlscan",
+      "explanation": {
+        "uz": {
+          "summary": "urlscan skan arxividan hostlar va URL'lar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (urlscan)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b urlscan"
+        },
+        "en": {
+          "summary": "Hosts and URLs from the urlscan scan archive.",
+          "example": "theHarvester -d example.com -b urlscan"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE51F55B73PTRQ75KCDY3C",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: yahoo",
+        "en": "Source: yahoo"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b yahoo",
+      "explanation": {
+        "uz": {
+          "summary": "Yahoo qidiruvidan email va hostlar.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (yahoo)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b yahoo"
+        },
+        "en": {
+          "summary": "Emails and hosts from Yahoo search.",
+          "example": "theHarvester -d example.com -b yahoo"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE53DGJHCEJBXMH873A1NF",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: virustotal",
+        "en": "Source: virustotal"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b virustotal",
+      "explanation": {
+        "uz": {
+          "summary": "VirusTotal'dan subdomain'lar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (virustotal)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b virustotal",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Subdomains from VirusTotal; API key needed.",
+          "example": "theHarvester -d example.com -b virustotal"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5520Z80GHHZBQ02RHE4E",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: securityTrails",
+        "en": "Source: securityTrails"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b securityTrails",
+      "explanation": {
+        "uz": {
+          "summary": "SecurityTrails tarixiy DNS ma'lumotidan subdomain'lar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (securityTrails)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b securityTrails",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Subdomains from SecurityTrails DNS data; API key needed.",
+          "example": "theHarvester -d example.com -b securityTrails"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE56KDGWH8ZC1KJGRP6FRZ",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: shodan",
+        "en": "Source: shodan"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b shodan",
+      "explanation": {
+        "uz": {
+          "summary": "Shodan indeksidan domenga bog'liq hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (shodan)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b shodan",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Hosts tied to the domain from the Shodan index; API key needed.",
+          "example": "theHarvester -d example.com -b shodan"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE584JMGV6ECAMCV7AND1B",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: hunter",
+        "en": "Source: hunter"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b hunter",
+      "explanation": {
+        "uz": {
+          "summary": "Hunter xizmatidan korporativ email manzillar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (hunter)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b hunter",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Corporate emails from the Hunter service; API key needed.",
+          "example": "theHarvester -d example.com -b hunter"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5BDNP3TX917ZGW5D33V0",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: censys",
+        "en": "Source: censys"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b censys",
+      "explanation": {
+        "uz": {
+          "summary": "Censys sertifikat va host ma'lumotlari; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (censys)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b censys",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Censys certificate and host data; API key needed.",
+          "example": "theHarvester -d example.com -b censys"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5CYZ2NFZR8BXKWN7NSHW",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: github-code",
+        "en": "Source: github-code"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b github-code",
+      "explanation": {
+        "uz": {
+          "summary": "GitHub kodidan domenga oid email va hostlar; token kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (github-code)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b github-code",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Emails and hosts for the domain found in GitHub code; token needed.",
+          "example": "theHarvester -d example.com -b github-code"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5EKX5Z8Q62AZM7TTE1TX",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: intelx",
+        "en": "Source: intelx"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b intelx",
+      "explanation": {
+        "uz": {
+          "summary": "Intelligence X bazasidan email va hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (intelx)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b intelx",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Emails and hosts from Intelligence X; API key needed.",
+          "example": "theHarvester -d example.com -b intelx"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5GJPMFRC299RWQEBSSG3",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: fullhunt",
+        "en": "Source: fullhunt"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b fullhunt",
+      "explanation": {
+        "uz": {
+          "summary": "FullHunt attack surface bazasidan hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (fullhunt)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b fullhunt",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Hosts from the FullHunt attack surface database; API key needed.",
+          "example": "theHarvester -d example.com -b fullhunt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5JCG9YB2PMRJMJK4HSV3",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: netlas",
+        "en": "Source: netlas"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b netlas",
+      "explanation": {
+        "uz": {
+          "summary": "Netlas indeksidan hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (netlas)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b netlas",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Hosts from the Netlas index; API key needed.",
+          "example": "theHarvester -d example.com -b netlas"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5MA4ZRN3YSHJD5C55HZ3",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: projectdiscovery",
+        "en": "Source: projectdiscovery"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b projectdiscovery",
+      "explanation": {
+        "uz": {
+          "summary": "ProjectDiscovery Chaos ma'lumotidan subdomain'lar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (projectdiscovery)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b projectdiscovery",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Subdomains from ProjectDiscovery Chaos data; API key needed.",
+          "example": "theHarvester -d example.com -b projectdiscovery"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5P8F8WHPN0PST3H2036B",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: zoomeye",
+        "en": "Source: zoomeye"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b zoomeye",
+      "explanation": {
+        "uz": {
+          "summary": "ZoomEye indeksidan hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (zoomeye)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b zoomeye",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Hosts from the ZoomEye index; API key needed.",
+          "example": "theHarvester -d example.com -b zoomeye"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5R0351DARXDVT8HDWC8M",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: binaryedge",
+        "en": "Source: binaryedge"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b binaryedge",
+      "explanation": {
+        "uz": {
+          "summary": "BinaryEdge'dan host va servis ma'lumoti; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (binaryedge)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b binaryedge",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Host and service data from BinaryEdge; API key needed.",
+          "example": "theHarvester -d example.com -b binaryedge"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5SN9W6DYKKYC4VKJHW7B",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: criminalip",
+        "en": "Source: criminalip"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b criminalip",
+      "explanation": {
+        "uz": {
+          "summary": "Criminal IP'dan hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (criminalip)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b criminalip",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Hosts from Criminal IP; API key needed.",
+          "example": "theHarvester -d example.com -b criminalip"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5VAZQ9WGHR0811JAXFQK",
+      "category": "sources",
+      "title": {
+        "uz": "Manba: bevigil",
+        "en": "Source: bevigil"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b bevigil",
+      "explanation": {
+        "uz": {
+          "summary": "BeVigil'dan mobil ilovalarga bog'liq hostlar; API kalit kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Manba nomi (bevigil)."
+            }
+          ],
+          "example": "theHarvester -d example.com -b bevigil",
+          "notes": "Bu manba ishlashi uchun api-keys.yaml faylida API kalit kerak."
+        },
+        "en": {
+          "summary": "Hosts linked to mobile apps from BeVigil; API key needed.",
+          "example": "theHarvester -d example.com -b bevigil"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5Y0WBTT1TRV76PTKBDK2",
+      "category": "output",
+      "title": {
+        "uz": "Natijani faylga saqlash",
+        "en": "Save results to a file"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh -f {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani out.json va out.xml fayllariga yozadi (-f ga kengaytmasiz nom beriladi).",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Chiqish fayli nomi, kengaytmasiz; json va xml ikkalasi yoziladi."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh -f out"
+        },
+        "en": {
+          "summary": "Writes results to a .json and .xml file; pass the base name to -f without extension.",
+          "example": "theHarvester -d example.com -b crtsh -f out"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5ZYRXAA817Y7RNDESDHB",
+      "category": "output",
+      "title": {
+        "uz": "Hamma manba natijasini saqlash",
+        "en": "Save all-source results"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b all -l 500 -f {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha manbalar bo'yicha to'liq qidiruv va natijani saqlash; keyingi tahlil uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Limit."
+            },
+            {
+              "flag": "-f",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "theHarvester -d example.com -b all -l 500 -f out"
+        },
+        "en": {
+          "summary": "Full all-source run with the results saved for later analysis.",
+          "example": "theHarvester -d example.com -b all -l 500 -f out"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE61KG0VRD976FPDKHG2F6",
+      "category": "output",
+      "title": {
+        "uz": "JSON'dan hostlar ro'yxatini olish",
+        "en": "Extract host list from JSON"
+      },
+      "command": "jq -r '.hosts[]' {{OUTPUT}}.json | cut -d: -f1 | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan JSON'dan hostlarni oladi, IP qismini kesib, takrorlanmaydigan ro'yxat qiladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "jq raw chiqish (qo'shtirnoqsiz)."
+            },
+            {
+              "flag": "cut -d: -f1",
+              "desc": "Host:IP formatida host qismini qoldiradi."
+            }
+          ],
+          "example": "jq -r '.hosts[]' out.json | cut -d: -f1 | sort -u"
+        },
+        "en": {
+          "summary": "Reads hosts from the saved JSON, strips any IP suffix and dedupes.",
+          "example": "jq -r '.hosts[]' out.json | cut -d: -f1 | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE635B2DW37GJE247TJQ3A",
+      "category": "output",
+      "title": {
+        "uz": "JSON'dan emaillarni olish",
+        "en": "Extract emails from JSON"
+      },
+      "command": "jq -r '.emails[]' {{OUTPUT}}.json | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan natijadan email manzillarni ajratib, saralab chiqaradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Raw chiqish."
+            }
+          ],
+          "example": "jq -r '.emails[]' out.json | sort -u"
+        },
+        "en": {
+          "summary": "Pulls email addresses out of saved results, sorted and unique.",
+          "example": "jq -r '.emails[]' out.json | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6501FVHWHZWFA5BEJ90A",
+      "category": "output",
+      "title": {
+        "uz": "JSON'dan IP manzillarni olish",
+        "en": "Extract IPs from JSON"
+      },
+      "command": "jq -r '.ips[]' {{OUTPUT}}.json | sort -uV",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan IP manzillarni tabiiy tartibda (-V) unikal ro'yxatga aylantiradi.",
+          "flags": [
+            {
+              "flag": "sort -V",
+              "desc": "Raqamli (IP) tartibda saralash."
+            }
+          ],
+          "example": "jq -r '.ips[]' out.json | sort -uV"
+        },
+        "en": {
+          "summary": "Turns found IPs into a unique, version-sorted list.",
+          "example": "jq -r '.ips[]' out.json | sort -uV"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE66M871P050ZH6W9ZJ0RT",
+      "category": "output",
+      "title": {
+        "uz": "Hostlarni httpx bilan tekshirish",
+        "en": "Probe hosts with httpx"
+      },
+      "command": "jq -r '.hosts[]' {{OUTPUT}}.json | cut -d: -f1 | sort -u | httpx -silent -sc",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan hostlardan qaysilari HTTP javob berishini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status kodini ko'rsatish."
+            }
+          ],
+          "example": "jq -r '.hosts[]' out.json | cut -d: -f1 | sort -u | httpx -silent -sc",
+          "notes": "httpx nishon hostlariga to'g'ridan-to'g'ri so'rov yuboradi."
+        },
+        "en": {
+          "summary": "Checks which found hosts answer over HTTP.",
+          "example": "jq -r '.hosts[]' out.json | cut -d: -f1 | sort -u | httpx -silent -sc"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE68J3PJ1MD8AG911ZY6QA",
+      "category": "dns-options",
+      "title": {
+        "uz": "Topilgan hostlarni Shodan'da ko'rish",
+        "en": "Look up found hosts on Shodan"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh -s",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan hostlar uchun Shodan'dan ochiq port va banner ma'lumotini oladi. Shodan API kaliti kerak; so'rov nishonga emas, Shodan'ga ketadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Topilgan hostlarni Shodan orqali tekshirish."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh -s"
+        },
+        "en": {
+          "summary": "Fetches open ports and banners for found hosts from Shodan. Needs a Shodan key; queries go to Shodan, not the target.",
+          "example": "theHarvester -d example.com -b crtsh -s"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6AEJF014RSFYW6M36KTZ",
+      "category": "dns-options",
+      "title": {
+        "uz": "DNS orqali hostlarni hal qilish",
+        "en": "Resolve hosts via DNS"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh -n",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan hostlar uchun DNS so'rovi yuborib IP manzillarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "DNS lookup yoqish."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh -n",
+          "notes": "DNS so'rovlari nishon nameserver'ida iz qoldirishi mumkin."
+        },
+        "en": {
+          "summary": "Sends DNS queries for found hosts to resolve their IPs.",
+          "example": "theHarvester -d example.com -b crtsh -n"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6CQH6C0V03VQPXDDDTP8",
+      "category": "dns-options",
+      "title": {
+        "uz": "DNS brute-force",
+        "en": "DNS brute force"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -c",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki so'zlar ro'yxati bilan subdomain nomlarini DNS orqali topishga urinadi. Ko'p so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "DNS brute force."
+            }
+          ],
+          "example": "theHarvester -d example.com -c",
+          "notes": "Ruxsat berilgan nishonlardagina ishlating."
+        },
+        "en": {
+          "summary": "Tries subdomain names from a built-in list through DNS; sends many queries.",
+          "example": "theHarvester -d example.com -c"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6EEM05PM39CWE36BR9P3",
+      "category": "dns-options",
+      "title": {
+        "uz": "Virtual host tekshiruvi",
+        "en": "Virtual host verification"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh -v",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan hostlarni DNS orqali tekshirib, virtual host'larni tasdiqlaydi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Virtual host tekshiruvi."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh -v"
+        },
+        "en": {
+          "summary": "Verifies found hosts through DNS to confirm virtual hosts.",
+          "example": "theHarvester -d example.com -b crtsh -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6GF97WDT3Q95B5TNP7KG",
+      "category": "dns-options",
+      "title": {
+        "uz": "DNS TLD kengaytirish",
+        "en": "DNS TLD expansion"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -t",
+      "explanation": {
+        "uz": {
+          "summary": "Domen nomini boshqa TLD'lar bilan (masalan example.net) tekshirib, bog'liq domenlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "TLD expansion yoqish."
+            }
+          ],
+          "example": "theHarvester -d example.com -t"
+        },
+        "en": {
+          "summary": "Tries the domain name under other TLDs to find related domains.",
+          "example": "theHarvester -d example.com -t"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6J3Z910KZ32SJCBGD8BS",
+      "category": "dns-options",
+      "title": {
+        "uz": "Maxsus DNS server ishlatish",
+        "en": "Use a custom DNS server"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh -n -e 192.0.2.53",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlarini siz ko'rsatgan resolver orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "DNS server manzili."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh -n -e 192.0.2.53"
+        },
+        "en": {
+          "summary": "Sends DNS queries through the resolver you specify.",
+          "example": "theHarvester -d example.com -b crtsh -n -e 192.0.2.53"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6KXRQ25TZ2AK6Q7JQGSF",
+      "category": "dns-options",
+      "title": {
+        "uz": "Subdomain takeover tekshiruvi",
+        "en": "Subdomain takeover check"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -b crtsh -r",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'lar orasidan takeover'ga moyil yozuvlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Takeover tekshiruvi."
+            }
+          ],
+          "example": "theHarvester -d example.com -b crtsh -r"
+        },
+        "en": {
+          "summary": "Checks found subdomains for possible takeover candidates.",
+          "example": "theHarvester -d example.com -b crtsh -r"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6NHPEF3PXPGKAEA0809C",
+      "category": "dns-options",
+      "title": {
+        "uz": "DNS brute va resolver birgalikda",
+        "en": "DNS brute with custom resolver"
+      },
+      "command": "theHarvester -d {{DOMAIN}} -c -e 192.0.2.53",
+      "explanation": {
+        "uz": {
+          "summary": "DNS brute-force'ni o'zingiz tanlagan resolver orqali ishlatadi, shunda nishon nameserver'iga bevosita yuk tushmaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "DNS brute force."
+            },
+            {
+              "flag": "-e",
+              "desc": "Resolver."
+            }
+          ],
+          "example": "theHarvester -d example.com -c -e 192.0.2.53"
+        },
+        "en": {
+          "summary": "Runs DNS brute force via your own resolver.",
+          "example": "theHarvester -d example.com -c -e 192.0.2.53"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}
