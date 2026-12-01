@@ -5,13 +5,25 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import clsx from 'clsx';
 import { Download, Upload } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { API_BASE } from '@/lib/api';
 import { useImportBackup } from '@/hooks/useBackup';
 import type { ImportReport } from '@/hooks/useBackup';
+import {
+  useClearGithubToken,
+  useSetGithubToken,
+  useSyncSettings,
+  useSyncStatus,
+  useTriggerSync,
+  useUpdateSyncSettings,
+} from '@/hooks/useSync';
+import type { SyncSettingsInput } from '@/hooks/useSync';
 import { Button } from '@/components/ui/Button';
 import { Checkbox } from '@/components/ui/Checkbox';
+import { Input } from '@/components/ui/Input';
+import { Switch } from '@/components/ui/Switch';
 import { useToast } from '@/components/ui/Toast';
 
 function BackupExport() {
@@ -114,6 +126,147 @@ function BackupImport() {
   );
 }
 
+function SyncSettingsSection() {
+  const { data } = useSyncSettings();
+  if (!data) return null;
+  // Keyed on the loaded settings so a later external change (e.g. another
+  // tab) remounts the form with fresh initial state instead of fighting it.
+  return <SyncSettingsForm key={JSON.stringify(data)} data={data} />;
+}
+
+function SyncSettingsForm({ data }: { data: NonNullable<ReturnType<typeof useSyncSettings>['data']> }) {
+  const { t } = useI18n();
+  const { show } = useToast();
+  const status = useSyncStatus(true);
+  const update = useUpdateSyncSettings();
+  const setToken = useSetGithubToken();
+  const clearToken = useClearGithubToken();
+  const triggerSync = useTriggerSync();
+
+  const [draft, setDraft] = useState<SyncSettingsInput>({
+    enabled: data.enabled,
+    repo_path: data.repo_path,
+    remote: data.remote,
+    base: data.base,
+    branch: data.branch,
+    upstream: data.upstream,
+    time: data.time,
+  });
+  const [tokenInput, setTokenInput] = useState('');
+
+  function field<K extends keyof SyncSettingsInput>(key: K, value: SyncSettingsInput[K]) {
+    setDraft((d) => ({ ...d, [key]: value }));
+  }
+
+  function handleSave() {
+    update.mutate(draft, { onSuccess: () => show(t('targets.saved')), onError: () => show(t('error.load_failed')) });
+  }
+
+  function handleSetToken() {
+    if (!tokenInput) return;
+    setToken.mutate(tokenInput, {
+      onSuccess: () => {
+        setTokenInput('');
+        show(t('sync.token_saved'));
+      },
+      onError: () => show(t('error.load_failed')),
+    });
+  }
+
+  function handleSyncNow() {
+    triggerSync.mutate(undefined, { onSuccess: () => show(t('sync.started')), onError: () => show(t('error.load_failed')) });
+  }
+
+  const last = status.data?.last;
+
+  return (
+    <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
+      <h2 className="font-medium text-text">{t('sync.title')}</h2>
+      <Switch checked={draft.enabled ?? false} onChange={(v) => field('enabled', v)} label={t('sync.enabled')} />
+      <label className="block text-sm text-text-muted">
+        {t('sync.repo_path')}
+        <Input
+          value={draft.repo_path ?? ''}
+          onChange={(e) => field('repo_path', e.target.value)}
+          placeholder="/home/user/ToolBook"
+          className="mt-1"
+        />
+      </label>
+      <div className="grid grid-cols-2 gap-3">
+        <label className="block text-sm text-text-muted">
+          {t('sync.remote')}
+          <Input value={draft.remote ?? ''} onChange={(e) => field('remote', e.target.value)} className="mt-1" />
+        </label>
+        <label className="block text-sm text-text-muted">
+          {t('sync.base')}
+          <Input value={draft.base ?? ''} onChange={(e) => field('base', e.target.value)} className="mt-1" />
+        </label>
+        <label className="block text-sm text-text-muted">
+          {t('sync.branch')}
+          <Input value={draft.branch ?? ''} onChange={(e) => field('branch', e.target.value)} className="mt-1" />
+        </label>
+        <label className="block text-sm text-text-muted">
+          {t('sync.time')}
+          <Input value={draft.time ?? ''} onChange={(e) => field('time', e.target.value)} placeholder="21:00" className="mt-1" />
+        </label>
+      </div>
+      <label className="block text-sm text-text-muted">
+        {t('sync.upstream')}
+        <Input
+          value={draft.upstream ?? ''}
+          onChange={(e) => field('upstream', e.target.value)}
+          placeholder="Yescrypt/ToolBook"
+          className="mt-1"
+        />
+      </label>
+      <Button onClick={handleSave} disabled={update.isPending}>
+        {t('form.save')}
+      </Button>
+
+      <div className="space-y-2 border-t border-border pt-3">
+        <p className="text-sm text-text-muted">{data?.has_token ? t('sync.token_set') : t('sync.token_unset')}</p>
+        <div className="flex gap-2">
+          <Input
+            type="password"
+            value={tokenInput}
+            onChange={(e) => setTokenInput(e.target.value)}
+            placeholder={t('sync.token_placeholder')}
+            className="flex-1"
+          />
+          <Button variant="secondary" onClick={handleSetToken} disabled={setToken.isPending || !tokenInput}>
+            {t('sync.save_token')}
+          </Button>
+          {data?.has_token && (
+            <Button variant="danger" onClick={() => clearToken.mutate()} disabled={clearToken.isPending}>
+              {t('sync.clear_token')}
+            </Button>
+          )}
+        </div>
+      </div>
+
+      <div className="space-y-2 border-t border-border pt-3">
+        <Button onClick={handleSyncNow} disabled={status.data?.running || triggerSync.isPending}>
+          {status.data?.running ? t('sync.running') : t('sync.run_now')}
+        </Button>
+        {last && (
+          <p className={clsx('text-sm', last.status === 'error' ? 'text-risk-attack' : 'text-text-muted')}>
+            {last.status === 'success' ? t('sync.last_success') : t('sync.last_error')}: {new Date(last.finished).toLocaleString()}
+            {last.pr_url && (
+              <>
+                {' · '}
+                <a href={last.pr_url} target="_blank" rel="noopener noreferrer nofollow" className="text-secondary hover:underline">
+                  {t('sync.view_pr')}
+                </a>
+              </>
+            )}
+            {last.status === 'error' && last.message && <> — {last.message}</>}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function SettingsPageClient() {
   const { t } = useI18n();
   return (
@@ -121,6 +274,7 @@ export function SettingsPageClient() {
       <h1 className="text-xl font-semibold text-text">{t('nav.settings')}</h1>
       <BackupExport />
       <BackupImport />
+      <SyncSettingsSection />
       <p className="text-sm text-text-muted">
         {t('settings.placeholder_defaults_hint')}{' '}
         <Link href="/targets" className="text-secondary hover:underline">

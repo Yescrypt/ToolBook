@@ -23,6 +23,7 @@ import (
 	"github.com/Yescrypt/ToolBook/internal/importer"
 	"github.com/Yescrypt/ToolBook/internal/server"
 	"github.com/Yescrypt/ToolBook/internal/store"
+	"github.com/Yescrypt/ToolBook/internal/sync"
 	"github.com/Yescrypt/ToolBook/internal/validate"
 	"github.com/Yescrypt/ToolBook/internal/version"
 	"github.com/oklog/ulid/v2"
@@ -39,6 +40,8 @@ func main() {
 		os.Exit(runServe(os.Args[2:]))
 	case "validate":
 		os.Exit(runValidate(os.Args[2:]))
+	case "sync":
+		os.Exit(runSync(os.Args[2:]))
 	case "new-id":
 		fmt.Println(ulid.MustNew(ulid.Timestamp(time.Now()), ulid.Monotonic(rand.Reader, 0)).String())
 	case "version", "--version":
@@ -51,7 +54,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|validate|new-id|version> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|validate|sync|new-id|version> [flags]")
 }
 
 func runServe(args []string) int {
@@ -109,6 +112,12 @@ func runServe(args []string) int {
 		devOrigins = app.DevOrigins()
 	}
 
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	syncSvc := sync.NewService(st, log)
+	syncSvc.Start(ctx)
+
 	assets := app.WebAssets()
 	hashes := server.LoadHashes(assets)
 	srv := server.New(server.Config{
@@ -118,14 +127,12 @@ func runServe(args []string) int {
 		Version:      version.Version,
 		Store:        st,
 		DataDir:      dir,
+		Sync:         syncSvc,
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
 
 	fmt.Println(version.Banner())
 	fmt.Printf("ToolBook http://%s (data: %s)\n", addr, dir)
-
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 
 	errCh := make(chan error, 1)
 	go func() {
@@ -176,6 +183,70 @@ func runValidate(args []string) int {
 		fmt.Println(l)
 	}
 	if failed {
+		return 1
+	}
+	return 0
+}
+
+// runSync runs one sync pass and exits — for cron/systemd timer/Task
+// Scheduler setups (SPEC §13.2), as an alternative to the in-app scheduler.
+func runSync(args []string) int {
+	fs := flag.NewFlagSet("sync", flag.ExitOnError)
+	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
+	if err := fs.Parse(args); err != nil {
+		return 1
+	}
+
+	dir := *dataDir
+	if dir == "" {
+		d, err := app.DefaultDataDir()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "sync: resolve data dir:", err)
+			return 1
+		}
+		dir = d
+	}
+
+	st, err := store.Open(filepath.Join(dir, "toolbook.db"))
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "sync: open store:", err)
+		return 1
+	}
+	defer func() { _ = st.Close() }()
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+
+	settings, err := st.GetSyncSettings(ctx)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "sync: load settings:", err)
+		return 1
+	}
+	if settings.RepoPath == "" {
+		fmt.Fprintln(os.Stderr, "sync: Settings → Sync has no repo_path configured")
+		return 1
+	}
+	token, err := sync.GetToken(ctx)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "sync:", err)
+		return 1
+	}
+
+	res, err := sync.Run(ctx, st, sync.Config{
+		RepoPath: settings.RepoPath, Remote: settings.Remote, Base: settings.Base,
+		Branch: settings.Branch, Upstream: settings.Upstream, Token: token,
+	})
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "sync:", err)
+		return 1
+	}
+	switch res.Status {
+	case sync.StatusNoChanges:
+		fmt.Println("sync: no changes")
+	case sync.StatusSuccess:
+		fmt.Printf("sync: success, commit %s, PR %s\n", res.CommitSHA, res.PRURL)
+	default:
+		fmt.Fprintln(os.Stderr, "sync: failed:", res.Message)
 		return 1
 	}
 	return 0
