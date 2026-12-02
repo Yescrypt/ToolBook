@@ -46,7 +46,7 @@ export function FilterBar({
 
   return (
     <div className="flex flex-wrap items-center gap-3 border-b border-border pb-3 print:hidden">
-      <div className="relative max-w-xs flex-1">
+      <div className="relative min-w-56 flex-1 basis-80">
         <Search
           size={16}
           className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"

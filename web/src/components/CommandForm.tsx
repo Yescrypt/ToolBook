@@ -45,7 +45,7 @@ function fieldErrors(err: unknown): Record<string, string> {
 }
 
 export function CommandForm({ toolSlug, command }: { toolSlug: string; command?: Command }) {
-  const { t } = useI18n();
+  const { t, lang: uiLang } = useI18n();
   const router = useRouter();
   const isEdit = !!command;
   const { data: tool } = useTool(toolSlug);
@@ -122,20 +122,30 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
     updateBody(l, { flags: (body.flags ?? []).filter((_, idx) => idx !== i) });
   }
 
-  async function handleCreateCategory() {
-    if (!newCategoryName.trim()) return;
-    const slug = newCategoryName
-      .trim()
+  // Creates the typed category (if any) and returns the slug to use.
+  async function handleCreateCategory(): Promise<string> {
+    const name = newCategoryName.trim();
+    if (!name) return category;
+    const base = name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
+    // Non-latin names (e.g. Cyrillic) slugify to "" — fall back to a unique one.
+    const slug = base || `cat-${(tool?.categories.length ?? 0) + 1}`;
+    const taken = tool?.categories.find((c) => c.slug === slug);
+    if (taken) {
+      setCategory(taken.slug);
+      setNewCategoryName('');
+      return taken.slug;
+    }
     const created = await createCategory.mutateAsync({
       slug,
-      order: tool?.categories.length ?? 0,
-      name: { uz: newCategoryName.trim() },
+      order: (tool?.categories.length ?? 0) * 10 + 10,
+      name: { uz: name, en: name },
     });
     setCategory(created.slug);
     setNewCategoryName('');
+    return created.slug;
   }
 
   function bodyOrUndefined(b: ExplanationBody): ExplanationBody | undefined {
@@ -148,10 +158,18 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
     };
   }
 
-  function handleSubmit() {
+  async function handleSubmit() {
     setErrors({});
+    let chosen = category;
+    try {
+      // Typing a new category and pressing Save must just work.
+      chosen = await handleCreateCategory();
+    } catch (err) {
+      setErrors(fieldErrors(err));
+      return;
+    }
     const body: CommandInput = {
-      category,
+      category: chosen,
       title: { uz: titleUz || undefined, en: titleEn || undefined },
       command: commandText,
       explanation: { uz: bodyOrUndefined(bodyUz), en: bodyOrUndefined(bodyEn) },
@@ -193,7 +211,7 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-category">
-            {t('form.category')}
+            {t('form.category')} *
           </label>
           <div className="flex gap-2">
             <Select
@@ -205,7 +223,7 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
               <option value="">{t('form.select_placeholder')}</option>
               {tool?.categories.map((c) => (
                 <option key={c.slug} value={c.slug}>
-                  {c.name.uz}
+                  {(uiLang === 'en' ? c.name.en : c.name.uz) || c.name.uz || c.name.en || c.slug}
                 </option>
               ))}
             </Select>
@@ -221,7 +239,9 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
               type="button"
               size="sm"
               variant="secondary"
-              onClick={() => void handleCreateCategory()}
+              onClick={() =>
+                void handleCreateCategory().catch((err) => setErrors(fieldErrors(err)))
+              }
             >
               {t('form.add')}
             </Button>
@@ -292,103 +312,120 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
             onChange={(e) => updateBody(lang, { summary: e.target.value })}
             placeholder={t('form.summary_placeholder')}
           />
-          <div className="space-y-1.5">
-            <p className="text-sm text-text-muted">{t('command.flags')}</p>
-            {(activeBody.flags ?? []).map((f, i) => (
-              <div key={i} className="flex gap-2">
-                <Input
-                  value={f.flag}
-                  onChange={(e) => updateFlag(lang, i, { flag: e.target.value })}
-                  placeholder="-sV"
-                  className="h-8 w-28 font-mono text-sm"
-                />
-                <Input
-                  value={f.desc}
-                  onChange={(e) => updateFlag(lang, i, { desc: e.target.value })}
-                  className="h-8 flex-1 text-sm"
-                />
-                <IconButton
-                  aria-label={t('form.remove_row')}
-                  size="sm"
-                  onClick={() => removeFlag(lang, i)}
-                >
-                  <Trash2 size={16} />
-                </IconButton>
+          <details
+            open={isEdit || !!(activeBody.flags?.length || activeBody.example || activeBody.notes)}
+            className="rounded-md border border-border p-3"
+          >
+            <summary className="cursor-pointer text-sm text-primary">
+              {t('command.more_detail')}
+            </summary>
+            <div className="mt-3 space-y-3">
+              <div className="space-y-1.5">
+                <p className="text-sm text-text-muted">{t('command.flags')}</p>
+                {(activeBody.flags ?? []).map((f, i) => (
+                  <div key={i} className="flex gap-2">
+                    <Input
+                      value={f.flag}
+                      onChange={(e) => updateFlag(lang, i, { flag: e.target.value })}
+                      placeholder="-sV"
+                      className="h-8 w-28 font-mono text-sm"
+                    />
+                    <Input
+                      value={f.desc}
+                      onChange={(e) => updateFlag(lang, i, { desc: e.target.value })}
+                      className="h-8 flex-1 text-sm"
+                    />
+                    <IconButton
+                      aria-label={t('form.remove_row')}
+                      size="sm"
+                      onClick={() => removeFlag(lang, i)}
+                    >
+                      <Trash2 size={16} />
+                    </IconButton>
+                  </div>
+                ))}
+                <Button type="button" size="sm" variant="secondary" onClick={() => addFlag(lang)}>
+                  <Plus size={14} aria-hidden="true" />
+                  {t('form.add_row')}
+                </Button>
               </div>
-            ))}
-            <Button type="button" size="sm" variant="secondary" onClick={() => addFlag(lang)}>
-              <Plus size={14} aria-hidden="true" />
-              {t('form.add_row')}
-            </Button>
-          </div>
-          <Input
-            value={activeBody.example ?? ''}
-            onChange={(e) => updateBody(lang, { example: e.target.value })}
-            placeholder={t('command.example')}
-            className="font-mono"
-          />
-          <Textarea
-            rows={2}
-            value={activeBody.notes ?? ''}
-            onChange={(e) => updateBody(lang, { notes: e.target.value })}
-            placeholder={t('command.notes')}
-          />
+              <Input
+                value={activeBody.example ?? ''}
+                onChange={(e) => updateBody(lang, { example: e.target.value })}
+                placeholder={t('command.example')}
+                className="font-mono"
+              />
+              <Textarea
+                rows={2}
+                value={activeBody.notes ?? ''}
+                onChange={(e) => updateBody(lang, { notes: e.target.value })}
+                placeholder={t('command.notes')}
+              />
+            </div>
+          </details>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div>
-          <p className="mb-1 text-sm text-text-muted">{t('command.targets')}</p>
-          <div className="flex flex-wrap gap-3">
-            {ALL_TARGETS.map((tk) => (
-              <Checkbox
-                key={tk}
-                label={t(targetKey(tk))}
-                checked={targets.includes(tk)}
-                onChange={() => toggle(targets, tk, setTargets)}
-              />
-            ))}
+      <details open={isEdit} className="rounded-md border border-border bg-surface p-4">
+        <summary className="cursor-pointer text-sm font-medium text-primary">
+          {t('command.more_options')}
+        </summary>
+        <div className="mt-4 space-y-6">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className="mb-1 text-sm text-text-muted">{t('command.targets')}</p>
+              <div className="flex flex-wrap gap-3">
+                {ALL_TARGETS.map((tk) => (
+                  <Checkbox
+                    key={tk}
+                    label={t(targetKey(tk))}
+                    checked={targets.includes(tk)}
+                    onChange={() => toggle(targets, tk, setTargets)}
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-1 text-sm text-text-muted">{t('filter.tags')}</p>
+              <div className="flex flex-wrap gap-3">
+                {ALL_TAGS.map((tag) => (
+                  <Checkbox
+                    key={tag}
+                    label={t(tagKey(tag))}
+                    checked={tags.includes(tag)}
+                    onChange={() => toggle(tags, tag, setTags)}
+                  />
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-1 text-sm text-text-muted">{t('command.os')}</p>
+              <div className="flex flex-wrap gap-3">
+                {ALL_OS.map((o) => (
+                  <Checkbox
+                    key={o}
+                    label={t(osKey(o))}
+                    checked={os.includes(o)}
+                    onChange={() => toggle(os, o, setOs)}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-        <div>
-          <p className="mb-1 text-sm text-text-muted">{t('filter.tags')}</p>
-          <div className="flex flex-wrap gap-3">
-            {ALL_TAGS.map((tag) => (
-              <Checkbox
-                key={tag}
-                label={t(tagKey(tag))}
-                checked={tags.includes(tag)}
-                onChange={() => toggle(tags, tag, setTags)}
-              />
-            ))}
-          </div>
-        </div>
-        <div>
-          <p className="mb-1 text-sm text-text-muted">{t('command.os')}</p>
-          <div className="flex flex-wrap gap-3">
-            {ALL_OS.map((o) => (
-              <Checkbox
-                key={o}
-                label={t(osKey(o))}
-                checked={os.includes(o)}
-                onChange={() => toggle(os, o, setOs)}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
 
-      <div>
-        <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-author">
-          {t('command.author')}
-        </label>
-        <Input
-          id="cmd-author"
-          value={author}
-          onChange={(e) => setAuthor(e.target.value)}
-          className="max-w-xs"
-        />
-      </div>
+          <div>
+            <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-author">
+              {t('command.author')}
+            </label>
+            <Input
+              id="cmd-author"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              className="max-w-xs"
+            />
+          </div>
+        </div>
+      </details>
 
       <div className="flex items-center justify-between border-t border-border pt-4">
         <Button onClick={handleSubmit} disabled={pending}>

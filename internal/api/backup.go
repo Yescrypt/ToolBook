@@ -22,6 +22,7 @@ const maxBackupUpload = 200 << 20
 func RegisterBackupRoutes(mux *http.ServeMux, deps *Deps) {
 	mux.HandleFunc("GET /api/v1/export/backup", deps.handleExportBackup)
 	mux.HandleFunc("POST /api/v1/import/backup", deps.handleImportBackup)
+	mux.HandleFunc("GET /api/v1/backup/status", deps.handleBackupStatus)
 	mux.HandleFunc("GET /api/v1/export/cheatsheet", deps.handleExportCheatsheet)
 }
 
@@ -36,6 +37,9 @@ func (d *Deps) handleExportBackup(w http.ResponseWriter, r *http.Request) {
 		slog.ErrorContext(r.Context(), "backup export failed", "err", err)
 		InternalError(w, "internal error")
 		return
+	}
+	if err := d.Store.SetSetting(r.Context(), lastExportKey, time.Now().UTC().Format(time.RFC3339)); err != nil {
+		slog.WarnContext(r.Context(), "could not record backup time", "err", err)
 	}
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"toolbook-backup-%s.zip\"", time.Now().UTC().Format("2006-01-02")))
@@ -96,4 +100,36 @@ func (d *Deps) handleExportCheatsheet(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"toolbook-%s-%s.md\"", tool, lang))
 	_, _ = w.Write(data)
+}
+
+const (
+	lastExportKey  = "backup.last_export"
+	backupStaleAge = 30 * 24 * time.Hour
+)
+
+type backupStatusDTO struct {
+	UserCommands int    `json:"user_commands"`
+	UserTools    int    `json:"user_tools"`
+	LastExport   string `json:"last_export"`
+	Remind       bool   `json:"remind"`
+}
+
+// handleBackupStatus tells the UI whether to nudge the user: they own data
+// (own/edited commands or tools) but never exported a backup, or not lately.
+func (d *Deps) handleBackupStatus(w http.ResponseWriter, r *http.Request) {
+	cmds, tools, err := d.Store.UserDataCounts(r.Context())
+	if err != nil {
+		slog.ErrorContext(r.Context(), "backup status store error", "err", err)
+		InternalError(w, "internal error")
+		return
+	}
+	last, _, _ := d.Store.GetSetting(r.Context(), lastExportKey)
+	stale := true
+	if t, err := time.Parse(time.RFC3339, last); err == nil {
+		stale = time.Since(t) > backupStaleAge
+	}
+	WriteJSON(w, http.StatusOK, backupStatusDTO{
+		UserCommands: cmds, UserTools: tools, LastExport: last,
+		Remind: (cmds > 0 || tools > 0) && stale,
+	})
 }

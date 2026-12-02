@@ -1,0 +1,4517 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "nikto",
+    "name": "Nikto",
+    "section": "web",
+    "description": {
+      "uz": "Veb-serverlarni xavfli fayllar, noto'g'ri sozlamalar, eskirgan dasturlar va ma'lum zaifliklar uchun tekshiradigan klassik skaner.",
+      "en": "A classic web server scanner that checks for dangerous files, misconfigurations, outdated software and known issues."
+    },
+    "homepage": "https://cirt.net/Nikto2",
+    "repo": "https://github.com/sullo/nikto",
+    "icon": {
+      "type": "letter",
+      "value": "N"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y nikto"
+      },
+      {
+        "method": "brew",
+        "command": "brew install nikto"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/sullo/nikto && cd nikto/program && perl nikto.pl -Version"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skan",
+        "en": "Basic scans"
+      }
+    },
+    {
+      "slug": "target",
+      "order": 20,
+      "name": {
+        "uz": "Nishon va ulanish",
+        "en": "Target & connection"
+      }
+    },
+    {
+      "slug": "tuning",
+      "order": 30,
+      "name": {
+        "uz": "Tuning (test turlari)",
+        "en": "Tuning (test types)"
+      }
+    },
+    {
+      "slug": "evasion",
+      "order": 40,
+      "name": {
+        "uz": "IDS/WAF'dan yashirinish",
+        "en": "IDS/WAF evasion"
+      }
+    },
+    {
+      "slug": "http",
+      "order": 50,
+      "name": {
+        "uz": "Autentifikatsiya, sarlavha va proksi",
+        "en": "Auth, headers & proxy"
+      }
+    },
+    {
+      "slug": "plugins",
+      "order": 60,
+      "name": {
+        "uz": "Plaginlar va test tanlash",
+        "en": "Plugins & test selection"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 70,
+      "name": {
+        "uz": "Hisobot va chiqish",
+        "en": "Reports & output"
+      }
+    },
+    {
+      "slug": "tweaks",
+      "order": 80,
+      "name": {
+        "uz": "Tezlik, vaqt va 404 sozlamalari",
+        "en": "Speed, time & 404 handling"
+      }
+    },
+    {
+      "slug": "misc",
+      "order": 90,
+      "name": {
+        "uz": "Diagnostika va konfiguratsiya",
+        "en": "Diagnostics & config"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5F8RJVNWM5HPDJFRV94ZW",
+      "category": "basic",
+      "title": {
+        "uz": "Oddiy skan",
+        "en": "Basic scan"
+      },
+      "command": "nikto -host {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nishonga standart Nikto testlarining hammasini ishga tushiradi. Veb-serverni birinchi marta baholashda boshlang'ich nuqta.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            }
+          ],
+          "example": "nikto -host https://example.com"
+        },
+        "en": {
+          "summary": "Runs the full default Nikto test suite against a target. A solid first pass when assessing a web server.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            }
+          ],
+          "example": "nikto -host https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8SG6RH39AB8BDDXKFJZ",
+      "category": "basic",
+      "title": {
+        "uz": "Domen bo'yicha skan",
+        "en": "Scan a hostname"
+      },
+      "command": "nikto -host {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Host nomini berib skan qiladi; sxema berilmasa HTTP 80-port ishlatiladi. Tezkor tekshiruv uchun qulay.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            }
+          ],
+          "example": "nikto -host example.com"
+        },
+        "en": {
+          "summary": "Scans by hostname; without a scheme it uses plain HTTP on port 80. Handy for a quick check.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            }
+          ],
+          "example": "nikto -host example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8TG0DKKMC2TC8WP7D2H",
+      "category": "basic",
+      "title": {
+        "uz": "IP manzilni skan qilish",
+        "en": "Scan an IP address"
+      },
+      "command": "nikto -host {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzil to'g'ridan-to'g'ri skan qilinadi. Domensiz ichki yoki laboratoriya serverlarida ishlating.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1"
+        },
+        "en": {
+          "summary": "Scans an IP address directly. Use it on internal or lab servers that have no hostname.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8VTQGC7V5ZA9RDYJ9H0",
+      "category": "basic",
+      "title": {
+        "uz": "HTTPS saytni skan qilish",
+        "en": "Scan an HTTPS site"
+      },
+      "command": "nikto -host {{URL}} -ssl",
+      "explanation": {
+        "uz": {
+          "summary": "Portda SSL/TLS'ni majburan yoqib skan qiladi. Nikto sxemani aniqlay olmasa foydali.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Portda SSL/TLS'ni majburan yoqadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -ssl"
+        },
+        "en": {
+          "summary": "Forces SSL/TLS on the port while scanning. Useful when Nikto does not detect the scheme itself.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces SSL/TLS on the port."
+            }
+          ],
+          "example": "nikto -host https://example.com -ssl"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8X2G2XSXG75WDV8N6FF",
+      "category": "basic",
+      "title": {
+        "uz": "Faqat HTTP (SSL'siz)",
+        "en": "Plain HTTP only"
+      },
+      "command": "nikto -host {{DOMAIN}} -nossl",
+      "explanation": {
+        "uz": {
+          "summary": "SSL/TLS'ni o'chirib, faqat oddiy HTTP orqali ulanadi. Eski yoki buzilgan TLS'li serverlarda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-nossl",
+              "desc": "SSL/TLS'ni butunlay o'chiradi, faqat oddiy HTTP."
+            }
+          ],
+          "example": "nikto -host example.com -nossl"
+        },
+        "en": {
+          "summary": "Disables SSL/TLS and talks plain HTTP only. Handy for old or broken TLS endpoints.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-nossl",
+              "desc": "Disables SSL/TLS, plain HTTP only."
+            }
+          ],
+          "example": "nikto -host example.com -nossl"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8Y5MWBPMT6EACR6W99G",
+      "category": "basic",
+      "title": {
+        "uz": "Host ro'yxati faylidan skan",
+        "en": "Scan hosts from a file"
+      },
+      "command": "nikto -host {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir qatordan nishonni o'qib ketma-ket skan qiladi. Ko'p hostni bir buyruqda tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            }
+          ],
+          "example": "nikto -host targets.txt",
+          "notes": "Fayl formati: host, host:port yoki to'liq URL, har qatorda bittadan."
+        },
+        "en": {
+          "summary": "Reads targets one per line from a file and scans them in turn. Good for checking many hosts at once.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            }
+          ],
+          "example": "nikto -host targets.txt",
+          "notes": "File format: host, host:port or a full URL, one per line."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8ZCA80EQQFXW075ZBE5",
+      "category": "basic",
+      "title": {
+        "uz": "Nmap natijasini Nikto'ga uzatish",
+        "en": "Pipe Nmap results into Nikto"
+      },
+      "command": "nmap -p80,443 {{CIDR}} -oG - | nikto -host -",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap'ning greppable chiqishidan ochiq veb-portlarni olib, Nikto'ga beradi. Butun tarmoqda veb-serverlarni topib skan qilish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            }
+          ],
+          "example": "nmap -p80,443 10.0.0.0/24 -oG - | nikto -host -",
+          "notes": "Nikto stdin'dan o'qishi uchun -host qiymati '-' bo'lishi kerak."
+        },
+        "en": {
+          "summary": "Feeds open web ports from Nmap's greppable output straight into Nikto. Finds and scans web servers across a whole network.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            }
+          ],
+          "example": "nmap -p80,443 10.0.0.0/24 -oG - | nikto -host -",
+          "notes": "Nikto reads from stdin when -host is set to '-'."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F90JMKF7DCK4V3J2SQF6",
+      "category": "basic",
+      "title": {
+        "uz": "Faqat tezkor tekshiruv (kam testlar)",
+        "en": "Quick low-noise check"
+      },
+      "command": "nikto -host {{URL}} -Tuning b -maxtime 5m",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat dasturiy ta'minotni aniqlash testlarini 5 daqiqa ichida bajaradi. To'liq skanga vaqt yo'q bo'lganda.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            },
+            {
+              "flag": "-maxtime",
+              "desc": "Bitta host uchun maksimal skan vaqti (1h, 60m, 3600s)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning b -maxtime 5m"
+        },
+        "en": {
+          "summary": "Runs only software-identification tests, capped at five minutes. For when a full scan is too slow.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            },
+            {
+              "flag": "-maxtime",
+              "desc": "Maximum scan time per host (1h, 60m, 3600s)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning b -maxtime 5m"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F91MR84VH00KGVC3K0RG",
+      "category": "basic",
+      "title": {
+        "uz": "Skan davomida progressni ko'rish",
+        "en": "Show scan progress"
+      },
+      "command": "nikto -host {{URL}} -Display P",
+      "explanation": {
+        "uz": {
+          "summary": "Skan holatini (progress) STDOUT'ga chiqaradi. Uzoq skanlarda qancha qolganini bilish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Chiqish rejimlari: 1 redirect, 2 cookie, 3 barcha 200, 4 auth talab qiluvchi, D debug, E xatolar, P progress, S yashirish, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display P"
+        },
+        "en": {
+          "summary": "Prints scan progress to STDOUT. Lets you see how far a long scan has got.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Output toggles: 1 redirects, 2 cookies, 3 all 200s, 4 auth-required, D debug, E errors, P progress, S scrub, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display P"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F92XER7SQHZ9JWH04Q6R",
+      "category": "basic",
+      "title": {
+        "uz": "Yo'naltirishlarga ergashib skan",
+        "en": "Follow redirects while scanning"
+      },
+      "command": "nikto -host {{DOMAIN}} -followredirects",
+      "explanation": {
+        "uz": {
+          "summary": "3xx javoblarga ergashib yangi manzilda skan qiladi. HTTP'dan HTTPS'ga yoki www'ga o'tadigan saytlar uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-followredirects",
+              "desc": "3xx yo'naltirishlarga ergashadi."
+            }
+          ],
+          "example": "nikto -host example.com -followredirects"
+        },
+        "en": {
+          "summary": "Follows 3xx responses to the new location. For sites that bounce from HTTP to HTTPS or to www.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-followredirects",
+              "desc": "Follows 3xx redirects."
+            }
+          ],
+          "example": "nikto -host example.com -followredirects"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F93SZTJNAEEVMWH4JPYB",
+      "category": "target",
+      "title": {
+        "uz": "Boshqa portni skan qilish",
+        "en": "Scan a non-default port"
+      },
+      "command": "nikto -host {{IP}} -port {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart 80-portdan boshqa portdagi veb-xizmatni skan qiladi. Admin panel yoki dev serverlar uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-port",
+              "desc": "Port (bir nechtasi vergul bilan: 80,443,8080). Standart 80."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -port 8080"
+        },
+        "en": {
+          "summary": "Scans a web service on a port other than 80. Fits admin panels and dev servers.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-port",
+              "desc": "Port to use (comma-separated for several: 80,443,8080). Default 80."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -port 8080"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F94SR0PDH1E64D2Q0NRF",
+      "category": "target",
+      "title": {
+        "uz": "Bir nechta portni skan qilish",
+        "en": "Scan several ports"
+      },
+      "command": "nikto -host {{IP}} -port 80,443,8080,8443",
+      "explanation": {
+        "uz": {
+          "summary": "Vergul bilan berilgan har bir portni ketma-ket skan qiladi. Bir hostda bir nechta veb-xizmat bo'lganda.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-port",
+              "desc": "Port (bir nechtasi vergul bilan: 80,443,8080). Standart 80."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -port 80,443,8080,8443"
+        },
+        "en": {
+          "summary": "Scans each listed port in turn. Use it when one host runs several web services.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-port",
+              "desc": "Port to use (comma-separated for several: 80,443,8080). Default 80."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -port 80,443,8080,8443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F95RVTPS47SGYWKW82QJ",
+      "category": "target",
+      "title": {
+        "uz": "host:port ko'rinishida nishon",
+        "en": "Target in host:port form"
+      },
+      "command": "nikto -host {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Portni nishon ichida berish — alohida -port yozmasdan. Qisqa va ro'yxat fayllarida ham ishlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Gives the port inside the target instead of a separate -port. Shorter, and works in list files too.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F96SR3XN9HXSZ9DJYNTH",
+      "category": "target",
+      "title": {
+        "uz": "Virtual host nomi bilan skan",
+        "en": "Scan with a virtual host name"
+      },
+      "command": "nikto -host {{IP}} -vhost {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP'ga ulanib, Host sarlavhasida boshqa nom yuboradi. Bir IP'da bir nechta sayt joylashgan bo'lsa kerak.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-vhost",
+              "desc": "Host sarlavhasi uchun virtual host nomi."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -vhost example.com"
+        },
+        "en": {
+          "summary": "Connects to the IP but sends a different name in the Host header. Needed when one IP serves several sites.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-vhost",
+              "desc": "Virtual host name to send in the Host header."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -vhost example.com"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F97XJ3FRMW05BW12C35K",
+      "category": "target",
+      "title": {
+        "uz": "Ilova katalogini ildiz sifatida berish",
+        "en": "Scan under a root directory"
+      },
+      "command": "nikto -host {{DOMAIN}} -root /app",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlar oldiga /app qo'shiladi. Ilova domen ildizida emas, ichki yo'lda bo'lsa.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-root",
+              "desc": "Barcha so'rovlar oldiga shu katalogni qo'shadi, masalan /app."
+            }
+          ],
+          "example": "nikto -host example.com -root /app"
+        },
+        "en": {
+          "summary": "Prepends /app to every request. For apps that live under a sub-path instead of the web root.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-root",
+              "desc": "Prepends this directory to every request, e.g. /app."
+            }
+          ],
+          "example": "nikto -host example.com -root /app"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F98XKJFDWFM4RH97C29P",
+      "category": "target",
+      "title": {
+        "uz": "Faqat IPv4 orqali skan",
+        "en": "Force IPv4"
+      },
+      "command": "nikto -host {{DOMAIN}} -ipv4",
+      "explanation": {
+        "uz": {
+          "summary": "IPv4 manzilga ulanishni majburlaydi. Domenda AAAA yozuvi bor-u IPv6 ishlamasa.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-ipv4",
+              "desc": "Faqat IPv4."
+            }
+          ],
+          "example": "nikto -host example.com -ipv4"
+        },
+        "en": {
+          "summary": "Forces IPv4 connections. Use it when a domain has an AAAA record but IPv6 does not work.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-ipv4",
+              "desc": "IPv4 only."
+            }
+          ],
+          "example": "nikto -host example.com -ipv4"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F99YYMV277X1S7QGJ9HT",
+      "category": "target",
+      "title": {
+        "uz": "Faqat IPv6 orqali skan",
+        "en": "Force IPv6"
+      },
+      "command": "nikto -host {{DOMAIN}} -ipv6",
+      "explanation": {
+        "uz": {
+          "summary": "IPv6 manzilga ulanishni majburlaydi. IPv6 yuzasini alohida tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-ipv6",
+              "desc": "Faqat IPv6."
+            }
+          ],
+          "example": "nikto -host example.com -ipv6"
+        },
+        "en": {
+          "summary": "Forces IPv6 connections. Lets you test the IPv6 attack surface separately.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-ipv6",
+              "desc": "IPv6 only."
+            }
+          ],
+          "example": "nikto -host example.com -ipv6"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9AT4TQ1PBCWR9X8NDZ8",
+      "category": "target",
+      "title": {
+        "uz": "IPv6 ishlashini tekshirish",
+        "en": "Check IPv6 connectivity"
+      },
+      "command": "nikto -check6",
+      "explanation": {
+        "uz": {
+          "summary": "Mashinangizda IPv6 ishlayotganini tekshiradi. IPv6 skanidan oldin muammoni aniqlash uchun.",
+          "flags": [
+            {
+              "flag": "-check6",
+              "desc": "IPv6 ishlayotganini tekshiradi."
+            }
+          ],
+          "example": "nikto -check6"
+        },
+        "en": {
+          "summary": "Checks whether IPv6 works from your machine. Helps rule out local problems before an IPv6 scan.",
+          "flags": [
+            {
+              "flag": "-check6",
+              "desc": "Checks whether IPv6 works."
+            }
+          ],
+          "example": "nikto -check6"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9BP7YP76J0EJQFH9HZS",
+      "category": "target",
+      "title": {
+        "uz": "DNS so'rovlarisiz skan",
+        "en": "Scan without DNS lookups"
+      },
+      "command": "nikto -host {{IP}} -nolookup",
+      "explanation": {
+        "uz": {
+          "summary": "Nikto DNS'ga murojaat qilmaydi. Izolyatsiyalangan tarmoqda yoki DNS izini qoldirmaslik uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-nolookup",
+              "desc": "DNS so'rovlarini o'chiradi."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -nolookup"
+        },
+        "en": {
+          "summary": "Stops Nikto from doing DNS lookups. Useful on isolated networks or to avoid DNS traces.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-nolookup",
+              "desc": "Disables DNS lookups."
+            }
+          ],
+          "example": "nikto -host 10.0.0.1 -nolookup"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9CF89WMZB5FWY714PGX",
+      "category": "target",
+      "title": {
+        "uz": "Klient sertifikati bilan skan",
+        "en": "Scan with a client certificate"
+      },
+      "command": "nikto -host {{URL}} -ssl -RSAcert client.crt -key client.key",
+      "explanation": {
+        "uz": {
+          "summary": "Mutual TLS talab qiladigan serverga klient sertifikati bilan ulanadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Portda SSL/TLS'ni majburan yoqadi."
+            },
+            {
+              "flag": "-RSAcert",
+              "desc": "Klient sertifikati fayli."
+            },
+            {
+              "flag": "-key",
+              "desc": "Klient sertifikati kalit fayli."
+            }
+          ],
+          "example": "nikto -host https://example.com -ssl -RSAcert client.crt -key client.key"
+        },
+        "en": {
+          "summary": "Connects to servers that require mutual TLS using a client certificate and key.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces SSL/TLS on the port."
+            },
+            {
+              "flag": "-RSAcert",
+              "desc": "Client certificate file."
+            },
+            {
+              "flag": "-key",
+              "desc": "Client certificate key file."
+            }
+          ],
+          "example": "nikto -host https://example.com -ssl -RSAcert client.crt -key client.key"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9DB5G03TBN43PRNC08M",
+      "category": "tuning",
+      "title": {
+        "uz": "Faqat ma'lumot oshkor bo'lishi testlari",
+        "en": "Information disclosure tests only"
+      },
+      "command": "nikto -host {{URL}} -Tuning 3",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat axborot sizishi (Information Disclosure) testlarini bajaradi. Versiya, yo'l va konfiguratsiya ma'lumotlarini topish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 3"
+        },
+        "en": {
+          "summary": "Runs only information-disclosure tests. Good for finding versions, paths and config leaks.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9EAEKMNK8CJ01DGTM85",
+      "category": "tuning",
+      "title": {
+        "uz": "Noto'g'ri sozlama va standart fayllar",
+        "en": "Misconfiguration and default files"
+      },
+      "command": "nikto -host {{URL}} -Tuning 2",
+      "explanation": {
+        "uz": {
+          "summary": "Noto'g'ri sozlamalar va standart (default) fayllarni qidiradi: namuna sahifalar, test skriptlar.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 2"
+        },
+        "en": {
+          "summary": "Looks for misconfigurations and default files such as sample pages and test scripts.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9F4RNC406BTXDVZ0Q9K",
+      "category": "tuning",
+      "title": {
+        "uz": "Qiziqarli fayllar (loglarda ko'ringan)",
+        "en": "Interesting files seen in logs"
+      },
+      "command": "nikto -host {{URL}} -Tuning 1",
+      "explanation": {
+        "uz": {
+          "summary": "Real loglarda uchragan qiziqarli fayllarni tekshiradi: zaxira nusxa, eski skriptlar.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 1"
+        },
+        "en": {
+          "summary": "Checks for interesting files commonly seen in logs, like backups and leftover scripts.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9G09KG6BSCPAF55VBKY",
+      "category": "tuning",
+      "title": {
+        "uz": "Injection (XSS/Script/HTML) testlari",
+        "en": "Injection tests (XSS/script/HTML)"
+      },
+      "command": "nikto -host {{URL}} -Tuning 4",
+      "explanation": {
+        "uz": {
+          "summary": "XSS va HTML/skript inyeksiyasiga oid ma'lum testlarni ishlatadi. Aniq natija uchun qo'lda tasdiqlang.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 4"
+        },
+        "en": {
+          "summary": "Runs known XSS and script/HTML injection checks. Confirm hits by hand.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 4"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9GX2F922AR00KB5KBHV",
+      "category": "tuning",
+      "title": {
+        "uz": "SQL injection testlari",
+        "en": "SQL injection tests"
+      },
+      "command": "nikto -host {{URL}} -Tuning 9",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lum SQL injection belgilarini tekshiradi. Faqat ruxsat berilgan nishonlarda ishlating.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 9"
+        },
+        "en": {
+          "summary": "Probes for known SQL injection indicators. Use only on targets you are authorised to test.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 9"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9HRA6S38A0F7YPJ6B8T",
+      "category": "tuning",
+      "title": {
+        "uz": "Ma'muriy konsollarni topish",
+        "en": "Find administrative consoles"
+      },
+      "command": "nikto -host {{URL}} -Tuning e",
+      "explanation": {
+        "uz": {
+          "summary": "Admin panel va boshqaruv konsollarini qidiradi. Qo'shimcha hujum yuzasini aniqlashda.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning e"
+        },
+        "en": {
+          "summary": "Looks for admin panels and management consoles to map extra attack surface.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning e"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9JH19K8H5CF33ZJR6WS",
+      "category": "tuning",
+      "title": {
+        "uz": "Dasturiy ta'minotni aniqlash",
+        "en": "Software identification"
+      },
+      "command": "nikto -host {{URL}} -Tuning b",
+      "explanation": {
+        "uz": {
+          "summary": "Server va ilova dasturlarini aniqlaydi (CMS, framework). Texnologiya steki bo'yicha tezkor ma'lumot.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning b"
+        },
+        "en": {
+          "summary": "Identifies server and application software (CMS, frameworks). Quick tech-stack info.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning b"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9KK5J874Z52B14EXXJ3",
+      "category": "tuning",
+      "title": {
+        "uz": "Autentifikatsiyani aylanib o'tish testlari",
+        "en": "Authentication bypass checks"
+      },
+      "command": "nikto -host {{URL}} -Tuning a",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiyani chetlab o'tishga oid ma'lum holatlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning a"
+        },
+        "en": {
+          "summary": "Tests for known authentication bypass conditions.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning a"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9MCPHWMBWXQ2QR6MBAA",
+      "category": "tuning",
+      "title": {
+        "uz": "Fayl yuklash testlari",
+        "en": "File upload checks"
+      },
+      "command": "nikto -host {{URL}} -Tuning 0",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl yuklash bilan bog'liq ma'lum zaifliklarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 0"
+        },
+        "en": {
+          "summary": "Checks for known file-upload related weaknesses.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 0"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9N65M3NMPFS9CT42F4R",
+      "category": "tuning",
+      "title": {
+        "uz": "Veb-xizmat (WebService) testlari",
+        "en": "WebService checks"
+      },
+      "command": "nikto -host {{URL}} -Tuning d",
+      "explanation": {
+        "uz": {
+          "summary": "SOAP/veb-xizmat endpoint'lari va ularning sozlamalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning d"
+        },
+        "en": {
+          "summary": "Checks web service endpoints (SOAP and similar) and their configuration.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning d"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9NZ6XHZKSHABWJ0HD8H",
+      "category": "tuning",
+      "title": {
+        "uz": "Bir nechta tuning'ni birlashtirish",
+        "en": "Combine several tuning options"
+      },
+      "command": "nikto -host {{URL}} -Tuning 123b",
+      "explanation": {
+        "uz": {
+          "summary": "Bir necha test turini birga beradi: 1, 2, 3 va b. Maqsadli, lekin keng skan uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 123b"
+        },
+        "en": {
+          "summary": "Combines test types 1, 2, 3 and b in one run. A focused yet broad scan.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 123b"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9PP58K31Z7TTYGK3MF5",
+      "category": "tuning",
+      "title": {
+        "uz": "DoS testlaridan tashqari hamma narsa",
+        "en": "Everything except DoS tests"
+      },
+      "command": "nikto -host {{URL}} -Tuning x6",
+      "explanation": {
+        "uz": {
+          "summary": "Boshiga x qo'yilsa, ko'rsatilganlardan tashqari hammasi ishlaydi: bu yerda 6 (DoS) o'chiriladi. Ishlab chiqarish serverida xavfsizroq.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning x6",
+          "notes": "DoS testlari (6) serverni ishdan chiqarishi mumkin; faqat yozma ruxsat bilan ishlating."
+        },
+        "en": {
+          "summary": "A leading x means 'all except': here type 6 (denial of service) is skipped. Safer for production servers.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning x6",
+          "notes": "DoS tests (6) can knock a server over; run them only with written permission."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9QQ53XSE97HGQWYSVX6",
+      "category": "tuning",
+      "title": {
+        "uz": "Masofadan fayl o'qish testlari",
+        "en": "Remote file retrieval checks"
+      },
+      "command": "nikto -host {{URL}} -Tuning 57",
+      "explanation": {
+        "uz": {
+          "summary": "Veb-ildiz ichidagi (5) va serverdagi (7) ixtiyoriy fayl o'qish zaifliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 57"
+        },
+        "en": {
+          "summary": "Checks for file retrieval weaknesses inside the web root (5) and server-wide (7).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 57"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9RGTXXZMZX9ZEE875MW",
+      "category": "tuning",
+      "title": {
+        "uz": "Buyruq bajarish / remote shell testlari",
+        "en": "Command execution checks"
+      },
+      "command": "nikto -host {{URL}} -Tuning 8",
+      "explanation": {
+        "uz": {
+          "summary": "Masofadan buyruq bajarish (command execution) belgilarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Test turlarini tanlash: 1-9, 0, a-e; x oldiga qo'yilsa ko'rsatilganlardan tashqari hammasi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 8"
+        },
+        "en": {
+          "summary": "Checks for known command execution / remote shell indicators.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Tuning",
+              "desc": "Select test types: 1-9, 0, a-e; a leading x means everything except the listed ones."
+            }
+          ],
+          "example": "nikto -host https://example.com -Tuning 8"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9SF8T55M4SYBBVGCCSE",
+      "category": "evasion",
+      "title": {
+        "uz": "Tasodifiy URI kodlash",
+        "en": "Random URI encoding"
+      },
+      "command": "nikto -host {{URL}} -evasion 1",
+      "explanation": {
+        "uz": {
+          "summary": "URI'ni tasodifiy (UTF-8 bo'lmagan) kodlash bilan yuboradi. Oddiy imzoli IDS'ni sinash uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 1"
+        },
+        "en": {
+          "summary": "Sends URIs with random non-UTF8 encoding. Tests simple signature-based IDS rules.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9TEX3PYN7GSQN8CHYD9",
+      "category": "evasion",
+      "title": {
+        "uz": "Katalog o'z-o'ziga havolasi (/./)",
+        "en": "Directory self-reference (/./)"
+      },
+      "command": "nikto -host {{URL}} -evasion 2",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'llarga /./ qo'shib imzoli filtrlarni aylanib o'tishga urinadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 2"
+        },
+        "en": {
+          "summary": "Inserts /./ into paths to slip past signature filters.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9VEHMPE94XWA0HDKSRM",
+      "category": "evasion",
+      "title": {
+        "uz": "Uzun tasodifiy qator qo'shish",
+        "en": "Prepend a long random string"
+      },
+      "command": "nikto -host {{URL}} -evasion 4",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov boshiga uzun tasodifiy qator qo'shadi. Ba'zi WAF/IDS bufer chegarasini sinaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 4"
+        },
+        "en": {
+          "summary": "Prepends a long random string to each request, probing WAF/IDS buffer limits.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 4"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9WBYPHK36Z1PN3JD0P6",
+      "category": "evasion",
+      "title": {
+        "uz": "Soxta parametr qo'shish",
+        "en": "Fake parameter"
+      },
+      "command": "nikto -host {{URL}} -evasion 5",
+      "explanation": {
+        "uz": {
+          "summary": "URL'ga soxta parametr qo'shadi, imzoli moslashuvni buzish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 5"
+        },
+        "en": {
+          "summary": "Adds a fake parameter to the URL to break signature matching.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 5"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9X7RRPQ6NE4SJEH3MEM",
+      "category": "evasion",
+      "title": {
+        "uz": "So'rov ajratuvchisi sifatida TAB",
+        "en": "TAB as request spacer"
+      },
+      "command": "nikto -host {{URL}} -evasion 6",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov satrida probel o'rniga TAB ishlatadi; ayrim serverlar qabul qiladi, filtrlar esa tanimaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 6"
+        },
+        "en": {
+          "summary": "Uses TAB instead of a space in the request line. Some servers accept it while filters miss it.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 6"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9YA2NHS3F4MAP8Y0TNT",
+      "category": "evasion",
+      "title": {
+        "uz": "URL harflarini o'zgartirish",
+        "en": "Change URL case"
+      },
+      "command": "nikto -host {{URL}} -evasion 7",
+      "explanation": {
+        "uz": {
+          "summary": "URL harflari registrini o'zgartiradi. Katta-kichik harfga befarq (Windows) serverlarda ishlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 7"
+        },
+        "en": {
+          "summary": "Changes the case of the URL. Works against case-insensitive servers such as Windows hosts.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 7"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9Z8KJHF4JRB9XR0QSEQ",
+      "category": "evasion",
+      "title": {
+        "uz": "Windows katalog ajratuvchisi (\\)",
+        "en": "Windows directory separator"
+      },
+      "command": "nikto -host {{URL}} -evasion 8",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'llarda / o'rniga \\ ishlatadi. IIS kabi Windows serverlarda filtrni aylanib o'tishi mumkin.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 8"
+        },
+        "en": {
+          "summary": "Uses \\ instead of / in paths. May bypass filters on Windows servers like IIS.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 8"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA063SCDZW47ER0V9EE2",
+      "category": "evasion",
+      "title": {
+        "uz": "Har so'rovda tasodifiy User-Agent",
+        "en": "Random User-Agent per request"
+      },
+      "command": "nikto -host {{URL}} -evasion R",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovda bazadan boshqa User-Agent oladi. Nikto imzosini yashirish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion R"
+        },
+        "en": {
+          "summary": "Picks a different User-Agent from the database for each request, hiding Nikto's fingerprint.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion R"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA15JXZHWDNS4YF0EN0C",
+      "category": "evasion",
+      "title": {
+        "uz": "Bir nechta evasion usulini birlashtirish",
+        "en": "Combine evasion techniques"
+      },
+      "command": "nikto -host {{URL}} -evasion 17R -Pause 2",
+      "explanation": {
+        "uz": {
+          "summary": "URI kodlash, registr almashtirish va tasodifiy User-Agent'ni sekin tezlikda birga qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "IDS/WAF'dan o'tish uchun so'rovni o'zgartirish usuli (1-8, A, B, R)."
+            },
+            {
+              "flag": "-Pause",
+              "desc": "Testlar orasida pauza (soniya)."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 17R -Pause 2"
+        },
+        "en": {
+          "summary": "Combines URI encoding, case change and random User-Agent at a slow pace.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-evasion",
+              "desc": "Request encoding technique to dodge IDS/WAF (1-8, A, B, R)."
+            },
+            {
+              "flag": "-Pause",
+              "desc": "Pause between tests in seconds."
+            }
+          ],
+          "example": "nikto -host https://example.com -evasion 17R -Pause 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA2F226NTKNQY5MDEN8M",
+      "category": "http",
+      "title": {
+        "uz": "Maxsus User-Agent yuborish",
+        "en": "Custom User-Agent"
+      },
+      "command": "nikto -host {{URL}} -useragent 'Mozilla/5.0 (X11; Linux x86_64)'",
+      "explanation": {
+        "uz": {
+          "summary": "Bazadagi o'rniga o'zingiz bergan User-Agent'ni yuboradi. Standart Nikto belgisini bloklaydigan saytlar uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-useragent",
+              "desc": "Bazadagi o'rniga o'zingiz bergan User-Agent'ni yuboradi."
+            }
+          ],
+          "example": "nikto -host https://example.com -useragent 'Mozilla/5.0 (X11; Linux x86_64)'"
+        },
+        "en": {
+          "summary": "Sends your own User-Agent instead of the default. For sites that block Nikto's default one.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-useragent",
+              "desc": "Sends your own User-Agent instead of one from the database."
+            }
+          ],
+          "example": "nikto -host https://example.com -useragent 'Mozilla/5.0 (X11; Linux x86_64)'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA40PHT8SXNGY9FA6YDT",
+      "category": "http",
+      "title": {
+        "uz": "Qo'shimcha HTTP sarlavha",
+        "en": "Add a custom header"
+      },
+      "command": "nikto -host {{URL}} -Add-header 'X-Bug-Bounty: <HANDLE>'",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga qo'shimcha sarlavha qo'shadi. Bug bounty dasturlari talab qiladigan identifikatsiya uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Add-header",
+              "desc": "Qo'shimcha HTTP sarlavha (Nom: qiymat); bir necha marta berish mumkin."
+            }
+          ],
+          "example": "nikto -host https://example.com -Add-header 'X-Bug-Bounty: <HANDLE>'"
+        },
+        "en": {
+          "summary": "Adds an extra header to every request, e.g. the identifier a bug bounty program requires.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Add-header",
+              "desc": "Adds an extra HTTP header (Name: value); can be given several times."
+            }
+          ],
+          "example": "nikto -host https://example.com -Add-header 'X-Bug-Bounty: <HANDLE>'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA52CHMCMEPQY0FDTQ34",
+      "category": "http",
+      "title": {
+        "uz": "Bir nechta sarlavha qo'shish",
+        "en": "Add multiple headers"
+      },
+      "command": "nikto -host {{URL}} -Add-header 'X-Forwarded-For: 127.0.0.1' -Add-header 'Accept-Language: en'",
+      "explanation": {
+        "uz": {
+          "summary": "-Add-header bir necha marta berilib, har biri alohida sarlavha qo'shadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Add-header",
+              "desc": "Qo'shimcha HTTP sarlavha (Nom: qiymat); bir necha marta berish mumkin."
+            }
+          ],
+          "example": "nikto -host https://example.com -Add-header 'X-Forwarded-For: 127.0.0.1' -Add-header 'Accept-Language: en'"
+        },
+        "en": {
+          "summary": "Repeat -Add-header to send several extra headers, one per use.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Add-header",
+              "desc": "Adds an extra HTTP header (Name: value); can be given several times."
+            }
+          ],
+          "example": "nikto -host https://example.com -Add-header 'X-Forwarded-For: 127.0.0.1' -Add-header 'Accept-Language: en'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA62Q9GXBHCCCM2MJZJV",
+      "category": "http",
+      "title": {
+        "uz": "Basic autentifikatsiya bilan skan",
+        "en": "Scan behind HTTP Basic auth"
+      },
+      "command": "nikto -host {{URL}} -id {{USER}}:<PASSWORD>",
+      "explanation": {
+        "uz": {
+          "summary": "Himoyalangan sahifani login:parol bilan skan qiladi. Realm kerak bo'lsa id:parol:realm yozing.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-id",
+              "desc": "HTTP autentifikatsiya, format id:parol yoki id:parol:realm."
+            }
+          ],
+          "example": "nikto -host https://example.com -id admin:<PASSWORD>",
+          "notes": "Parolni buyruq tarixida qoldirmaslik uchun muhit o'zgaruvchisidan foydalaning."
+        },
+        "en": {
+          "summary": "Scans a protected area using HTTP credentials. Add :realm when a realm is required.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-id",
+              "desc": "HTTP authentication, format id:pass or id:pass:realm."
+            }
+          ],
+          "example": "nikto -host https://example.com -id admin:<PASSWORD>",
+          "notes": "Avoid leaving the password in shell history; read it from an environment variable."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA7731WNATBZY0MF3D9E",
+      "category": "http",
+      "title": {
+        "uz": "Burp/ZAP proksi orqali skan",
+        "en": "Scan through an intercepting proxy"
+      },
+      "command": "nikto -host {{URL}} -useproxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarni proksi (Burp, ZAP) orqali yuboradi, shunda trafikni ko'rib tahlil qilish mumkin.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-useproxy",
+              "desc": "nikto.conf'dagi yoki berilgan proksi (http://server:port) orqali ishlaydi."
+            }
+          ],
+          "example": "nikto -host https://example.com -useproxy http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Routes all requests through a proxy such as Burp or ZAP so you can inspect the traffic.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-useproxy",
+              "desc": "Uses the proxy from nikto.conf or the one given (http://server:port)."
+            }
+          ],
+          "example": "nikto -host https://example.com -useproxy http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA84A619N9MNZRFRA7Q9",
+      "category": "http",
+      "title": {
+        "uz": "Cookie'larni ishlatmasdan skan",
+        "en": "Scan without cookies"
+      },
+      "command": "nikto -host {{URL}} -nocookies",
+      "explanation": {
+        "uz": {
+          "summary": "Javobdagi cookie'larni keyingi so'rovlarda ishlatmaydi. Sessiyaga bog'liq o'zgarishlarsiz toza natija uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-nocookies",
+              "desc": "Javobdagi cookie'larni keyingi so'rovlarda ishlatmaydi."
+            }
+          ],
+          "example": "nikto -host https://example.com -nocookies"
+        },
+        "en": {
+          "summary": "Does not reuse cookies from responses. Gives clean results without session side effects.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-nocookies",
+              "desc": "Does not reuse cookies from responses."
+            }
+          ],
+          "example": "nikto -host https://example.com -nocookies"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA9881P0VHK9NWZHBYEH",
+      "category": "http",
+      "title": {
+        "uz": "Cookie va yo'naltirishlarni ko'rsatish",
+        "en": "Show cookies and redirects"
+      },
+      "command": "nikto -host {{URL}} -Display 12",
+      "explanation": {
+        "uz": {
+          "summary": "Qabul qilingan cookie'lar (2) va redirect'lar (1) ham chiqishga yoziladi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Chiqish rejimlari: 1 redirect, 2 cookie, 3 barcha 200, 4 auth talab qiluvchi, D debug, E xatolar, P progress, S yashirish, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display 12"
+        },
+        "en": {
+          "summary": "Includes cookies received (2) and redirects (1) in the output.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Output toggles: 1 redirects, 2 cookies, 3 all 200s, 4 auth-required, D debug, E errors, P progress, S scrub, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display 12"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAAQ7KQVBVR6QK95T0N1",
+      "category": "http",
+      "title": {
+        "uz": "Barcha 200 OK javoblarni ko'rsatish",
+        "en": "Show all 200 OK responses"
+      },
+      "command": "nikto -host {{URL}} -Display 3",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat 'topilmalar' emas, barcha 200 OK javoblarni ko'rsatadi. Yolg'on natijalarni tahlil qilishda.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Chiqish rejimlari: 1 redirect, 2 cookie, 3 barcha 200, 4 auth talab qiluvchi, D debug, E xatolar, P progress, S yashirish, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display 3"
+        },
+        "en": {
+          "summary": "Shows every 200 OK response, not only findings. Helpful when analysing false positives.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Output toggles: 1 redirects, 2 cookies, 3 all 200s, 4 auth-required, D debug, E errors, P progress, S scrub, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAC6V46K6A4G23F5BZXH",
+      "category": "plugins",
+      "title": {
+        "uz": "Mavjud plaginlar ro'yxati",
+        "en": "List available plugins"
+      },
+      "command": "nikto -list-plugins",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha plaginlar va ularning tavsifini chiqaradi, skan qilmaydi. -Plugins uchun nomni bilish kerak bo'lganda.",
+          "flags": [
+            {
+              "flag": "-list-plugins",
+              "desc": "Mavjud plaginlar ro'yxatini chiqaradi, skan qilmaydi."
+            }
+          ],
+          "example": "nikto -list-plugins"
+        },
+        "en": {
+          "summary": "Prints all plugins and descriptions without scanning. Use it to find names for -Plugins.",
+          "flags": [
+            {
+              "flag": "-list-plugins",
+              "desc": "Lists available plugins without scanning."
+            }
+          ],
+          "example": "nikto -list-plugins"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FADXFGSRXYSQ9JGHX3SN",
+      "category": "plugins",
+      "title": {
+        "uz": "Faqat HTTP sarlavhalarini tekshirish",
+        "en": "HTTP headers check only"
+      },
+      "command": "nikto -host {{URL}} -Plugins headers",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat headers plagini ishlaydi: xavfsizlik sarlavhalari va server ma'lumotlari. Juda tez va kam shovqinli.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins headers"
+        },
+        "en": {
+          "summary": "Runs only the headers plugin: security headers and server info. Very fast and quiet.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins headers"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAFF7YY9Q9R032WC7MKB",
+      "category": "plugins",
+      "title": {
+        "uz": "SSL/TLS konfiguratsiyasini tekshirish",
+        "en": "SSL/TLS checks only"
+      },
+      "command": "nikto -host {{DOMAIN}} -port 443 -Plugins ssl",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ssl plagini: sertifikat va shifrlash sozlamalari haqida ma'lumot.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-port",
+              "desc": "Port (bir nechtasi vergul bilan: 80,443,8080). Standart 80."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host example.com -port 443 -Plugins ssl"
+        },
+        "en": {
+          "summary": "Runs only the ssl plugin, reporting on the certificate and cipher setup.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-port",
+              "desc": "Port to use (comma-separated for several: 80,443,8080). Default 80."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host example.com -port 443 -Plugins ssl"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAGZ6N3J8G2J314JE4R5",
+      "category": "plugins",
+      "title": {
+        "uz": "robots.txt va sayt fayllarini tekshirish",
+        "en": "Check robots.txt and site files"
+      },
+      "command": "nikto -host {{URL}} -Plugins 'robots;sitefiles'",
+      "explanation": {
+        "uz": {
+          "summary": "robots.txt'dagi yo'llar va sayt xaritasi kabi fayllarni tekshiradi. Yashirin yo'llarni topishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins 'robots;sitefiles'"
+        },
+        "en": {
+          "summary": "Checks paths in robots.txt and similar site files. Helps uncover hidden paths.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins 'robots;sitefiles'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAJRAZQNGCEGF951D8Z5",
+      "category": "plugins",
+      "title": {
+        "uz": "HTTP metodlarini tekshirish",
+        "en": "Check allowed HTTP methods"
+      },
+      "command": "nikto -host {{URL}} -Plugins httpoptions",
+      "explanation": {
+        "uz": {
+          "summary": "Server qo'llab-quvvatlaydigan HTTP metodlarni (PUT, DELETE, TRACE...) aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins httpoptions"
+        },
+        "en": {
+          "summary": "Finds which HTTP methods (PUT, DELETE, TRACE and more) the server allows.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins httpoptions"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAMF0ATSYKXNKMTWF10D",
+      "category": "plugins",
+      "title": {
+        "uz": "Cookie xavfsizligini tekshirish",
+        "en": "Cookie flags check"
+      },
+      "command": "nikto -host {{URL}} -Plugins cookies",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie'larda HttpOnly va Secure kabi bayroqlar yo'qligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins cookies"
+        },
+        "en": {
+          "summary": "Checks cookies for missing flags such as HttpOnly and Secure.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins cookies"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FANZVS687RR1W6R00D36",
+      "category": "plugins",
+      "title": {
+        "uz": "Eskirgan server versiyasini tekshirish",
+        "en": "Outdated server check"
+      },
+      "command": "nikto -host {{URL}} -Plugins outdated",
+      "explanation": {
+        "uz": {
+          "summary": "Server dasturi eng so'nggi versiya ekanini baza bilan solishtiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins outdated"
+        },
+        "en": {
+          "summary": "Compares the server software version against the latest known in the database.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins outdated"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAQC7XJNZE6Z8TGJB4Y2",
+      "category": "plugins",
+      "title": {
+        "uz": "Spring Boot Actuator endpoint'lari",
+        "en": "Spring Boot Actuator exposure"
+      },
+      "command": "nikto -host {{URL}} -Plugins springboot",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq qolgan Spring Boot Actuator endpoint'larini va ma'lumot sizishini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins springboot"
+        },
+        "en": {
+          "summary": "Detects exposed Spring Boot Actuator endpoints and basic info leaks.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins springboot"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FARG5HKPRX4J1TBNB5ZJ",
+      "category": "plugins",
+      "title": {
+        "uz": "Apache foydalanuvchi nomlarini aniqlash",
+        "en": "Apache user enumeration"
+      },
+      "command": "nikto -host {{URL}} -Plugins apacheusers",
+      "explanation": {
+        "uz": {
+          "summary": "Apache'da /~user so'rovlari orqali tizim foydalanuvchilarini aniqlashga urinadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins apacheusers"
+        },
+        "en": {
+          "summary": "Tries to enumerate system users on Apache via /~user requests.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins apacheusers"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FASGY9FBD0HPGMG9NZDM",
+      "category": "plugins",
+      "title": {
+        "uz": "Shellshock va CGI tekshiruvi",
+        "en": "Shellshock and CGI checks"
+      },
+      "command": "nikto -host {{URL}} -Plugins 'shellshock;cgi'",
+      "explanation": {
+        "uz": {
+          "summary": "CGI skriptlarda Shellshock zaifligini va umumiy CGI muammolarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Faqat ko'rsatilgan plaginlarni ishga tushiradi (; bilan ajratiladi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins 'shellshock;cgi'"
+        },
+        "en": {
+          "summary": "Checks CGI scripts for Shellshock and common CGI issues.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Plugins",
+              "desc": "Runs only the listed plugins (separated by ;)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Plugins 'shellshock;cgi'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FATTZ017WNZ2D00TPHVJ",
+      "category": "plugins",
+      "title": {
+        "uz": "Barcha CGI kataloglarini tekshirish",
+        "en": "Check all CGI directories"
+      },
+      "command": "nikto -host {{URL}} -Cgidirs all",
+      "explanation": {
+        "uz": {
+          "summary": "CGI skriptlarni standart /cgi-bin/ emas, barcha mumkin kataloglarda qidiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Cgidirs",
+              "desc": "Tekshiriladigan CGI kataloglari: none, all yoki '/cgi/ /cgi-a/'."
+            }
+          ],
+          "example": "nikto -host https://example.com -Cgidirs all"
+        },
+        "en": {
+          "summary": "Looks for CGI scripts in every possible directory, not just /cgi-bin/.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Cgidirs",
+              "desc": "CGI dirs to scan: none, all or '/cgi/ /cgi-a/'."
+            }
+          ],
+          "example": "nikto -host https://example.com -Cgidirs all"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAVVRNZDZKK2KB8PAZFY",
+      "category": "plugins",
+      "title": {
+        "uz": "Parol fayllari nomlarini taxmin qilish",
+        "en": "Guess password file names"
+      },
+      "command": "nikto -host {{URL}} -mutate 2",
+      "explanation": {
+        "uz": {
+          "summary": "Parol fayllariga o'xshash nomlarni (passwd, .htpasswd...) sinab ko'radi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-mutate",
+              "desc": "Qo'shimcha fayl nomlarini taxmin qilish: 1-4."
+            }
+          ],
+          "example": "nikto -host https://example.com -mutate 2"
+        },
+        "en": {
+          "summary": "Tries file names that look like password files (passwd, .htpasswd and so on).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-mutate",
+              "desc": "Guess additional file names: 1-4."
+            }
+          ],
+          "example": "nikto -host https://example.com -mutate 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAX13B0EB6C3VCPBT1N3",
+      "category": "plugins",
+      "title": {
+        "uz": "Barcha fayllarni barcha kataloglarda sinash",
+        "en": "Test all files in all directories"
+      },
+      "command": "nikto -host {{URL}} -mutate 1",
+      "explanation": {
+        "uz": {
+          "summary": "Test fayllarini topilgan hamma ildiz kataloglarda sinaydi. Sezilarli sekin va shovqinli.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-mutate",
+              "desc": "Qo'shimcha fayl nomlarini taxmin qilish: 1-4."
+            }
+          ],
+          "example": "nikto -host https://example.com -mutate 1"
+        },
+        "en": {
+          "summary": "Tries every test file against every known root directory. Much slower and louder.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-mutate",
+              "desc": "Guess additional file names: 1-4."
+            }
+          ],
+          "example": "nikto -host https://example.com -mutate 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAY3PXAPGQD3JYB7SBS8",
+      "category": "output",
+      "title": {
+        "uz": "Natijani matn fayliga saqlash",
+        "en": "Save results as text"
+      },
+      "command": "nikto -host {{URL}} -output {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani matn faylga yozadi (format kengaytmadan aniqlanadi).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.txt"
+        },
+        "en": {
+          "summary": "Writes results to a text file; the format comes from the extension.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FAZ692GHNNG4WP0TV5EN",
+      "category": "output",
+      "title": {
+        "uz": "HTML hisobot yaratish",
+        "en": "Create an HTML report"
+      },
+      "command": "nikto -host {{URL}} -output {{OUTPUT}}.html -Format htm",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzerda ko'rsa bo'ladigan HTML hisobot. Mijozga topshirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Hisobot formati: csv, json, htm, sql, sqld, txt, xml. Berilmasa fayl kengaytmasidan olinadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.html -Format htm"
+        },
+        "en": {
+          "summary": "Generates an HTML report you can open in a browser. Convenient for handing to a client.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Report format: csv, json, htm, sql, sqld, txt, xml. Taken from the file extension if omitted."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.html -Format htm"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB0037FQT70CDYVM1M4K",
+      "category": "output",
+      "title": {
+        "uz": "JSON hisobot yaratish",
+        "en": "Create a JSON report"
+      },
+      "command": "nikto -host {{URL}} -output {{OUTPUT}}.json -Format json",
+      "explanation": {
+        "uz": {
+          "summary": "Mashina o'qiy oladigan JSON natija. jq yoki boshqa skriptlar bilan qayta ishlash uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Hisobot formati: csv, json, htm, sql, sqld, txt, xml. Berilmasa fayl kengaytmasidan olinadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.json -Format json"
+        },
+        "en": {
+          "summary": "Machine-readable JSON output for processing with jq or other scripts.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Report format: csv, json, htm, sql, sqld, txt, xml. Taken from the file extension if omitted."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.json -Format json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB10J8APKSEKA6YHV88A",
+      "category": "output",
+      "title": {
+        "uz": "CSV hisobot yaratish",
+        "en": "Create a CSV report"
+      },
+      "command": "nikto -host {{URL}} -output {{OUTPUT}}.csv -Format csv",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani CSV'ga yozadi; jadval dasturlarida ochish yoki filtrlash oson.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Hisobot formati: csv, json, htm, sql, sqld, txt, xml. Berilmasa fayl kengaytmasidan olinadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.csv -Format csv"
+        },
+        "en": {
+          "summary": "Writes CSV that is easy to open and filter in spreadsheet tools.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Report format: csv, json, htm, sql, sqld, txt, xml. Taken from the file extension if omitted."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.csv -Format csv"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB26Z1BH05CAMTCX28Q3",
+      "category": "output",
+      "title": {
+        "uz": "XML hisobot yaratish",
+        "en": "Create an XML report"
+      },
+      "command": "nikto -host {{URL}} -output {{OUTPUT}}.xml -Format xml",
+      "explanation": {
+        "uz": {
+          "summary": "XML natija beradi. Boshqa vositalarga (masalan hisobot generatorlariga) import qilish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Hisobot formati: csv, json, htm, sql, sqld, txt, xml. Berilmasa fayl kengaytmasidan olinadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.xml -Format xml"
+        },
+        "en": {
+          "summary": "Produces XML output for importing into other tools such as report generators.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Report format: csv, json, htm, sql, sqld, txt, xml. Taken from the file extension if omitted."
+            }
+          ],
+          "example": "nikto -host https://example.com -output report.xml -Format xml"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB34W5AN980WFJ6RJ5JC",
+      "category": "output",
+      "title": {
+        "uz": "Avtomatik nomli hisobot",
+        "en": "Auto-named report"
+      },
+      "command": "nikto -host {{URL}} -output . -Format json",
+      "explanation": {
+        "uz": {
+          "summary": "'.' berilsa Nikto fayl nomini o'zi tanlaydi (host va vaqt bo'yicha). Ko'p skanlarni tartibli saqlash uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Hisobot formati: csv, json, htm, sql, sqld, txt, xml. Berilmasa fayl kengaytmasidan olinadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -output . -Format json"
+        },
+        "en": {
+          "summary": "With '.' Nikto picks the file name itself (host and time based). Keeps many scans organised.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            },
+            {
+              "flag": "-Format",
+              "desc": "Report format: csv, json, htm, sql, sqld, txt, xml. Taken from the file extension if omitted."
+            }
+          ],
+          "example": "nikto -host https://example.com -output . -Format json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB449YTKF0MK2CRR3A9W",
+      "category": "output",
+      "title": {
+        "uz": "Ijobiy javoblarni diskka saqlash",
+        "en": "Save positive responses to disk"
+      },
+      "command": "nikto -host {{URL}} -Save evidence/",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan javoblarning to'liq nusxasini katalogga saqlaydi. Dalil sifatida keyin ko'rib chiqish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Save",
+              "desc": "Topilgan (ijobiy) javoblarni shu katalogga saqlaydi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Save evidence/"
+        },
+        "en": {
+          "summary": "Stores the full responses for findings in a directory, handy as evidence for later review.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Save",
+              "desc": "Saves positive responses into this directory."
+            }
+          ],
+          "example": "nikto -host https://example.com -Save evidence/"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB536GJNSNX6VJGHVK3F",
+      "category": "output",
+      "title": {
+        "uz": "Hisobotda host nomlarini yashirish",
+        "en": "Scrub hostnames from output"
+      },
+      "command": "nikto -host {{URL}} -Display S -output {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdagi IP va host nomlarini yashiradi. Natijani ommaviy joyga qo'yishdan oldin.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Chiqish rejimlari: 1 redirect, 2 cookie, 3 barcha 200, 4 auth talab qiluvchi, D debug, E xatolar, P progress, S yashirish, V verbose."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display S -output report.txt"
+        },
+        "en": {
+          "summary": "Scrubs IPs and hostnames from the output. Useful before sharing results more widely.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Output toggles: 1 redirects, 2 cookies, 3 all 200s, 4 auth-required, D debug, E errors, P progress, S scrub, V verbose."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display S -output report.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB5TRVGF4457PPM695V0",
+      "category": "output",
+      "title": {
+        "uz": "Skriptlar uchun interaktivsiz skan",
+        "en": "Non-interactive scan for scripts"
+      },
+      "command": "nikto -host {{URL}} -nointeractive -ask no -output {{OUTPUT}}.json",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv savol va yangilanish so'rovlarisiz ishlaydi. Cron yoki CI'da avtomatik skan uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-nointeractive",
+              "desc": "Interaktiv funksiyalarni o'chiradi (skriptlarda foydali)."
+            },
+            {
+              "flag": "-ask",
+              "desc": "Yangilanishlarni yuborish haqida so'rash: yes, no, auto."
+            },
+            {
+              "flag": "-output",
+              "desc": "Natijani shu faylga yozadi; '.' avtomatik nom beradi."
+            }
+          ],
+          "example": "nikto -host https://example.com -nointeractive -ask no -output report.json"
+        },
+        "en": {
+          "summary": "Runs without prompts or update questions. Suited to cron jobs and CI pipelines.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-nointeractive",
+              "desc": "Disables interactive features (useful in scripts)."
+            },
+            {
+              "flag": "-ask",
+              "desc": "Whether to ask about submitting updates: yes, no, auto."
+            },
+            {
+              "flag": "-output",
+              "desc": "Writes results to this file; '.' picks an automatic name."
+            }
+          ],
+          "example": "nikto -host https://example.com -nointeractive -ask no -output report.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB6V497CWRKB0YAEHS9V",
+      "category": "tweaks",
+      "title": {
+        "uz": "Skan vaqtini cheklash",
+        "en": "Limit scan time"
+      },
+      "command": "nikto -host {{URL}} -maxtime 30m",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta host uchun skan 30 daqiqadan oshmaydi. Katta ro'yxatni oldindan baholanadigan vaqtda tugatish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-maxtime",
+              "desc": "Bitta host uchun maksimal skan vaqti (1h, 60m, 3600s)."
+            }
+          ],
+          "example": "nikto -host https://example.com -maxtime 30m"
+        },
+        "en": {
+          "summary": "Caps the scan at 30 minutes per host. Keeps big host lists within a predictable time.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-maxtime",
+              "desc": "Maximum scan time per host (1h, 60m, 3600s)."
+            }
+          ],
+          "example": "nikto -host https://example.com -maxtime 30m"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB7J54A4RZHEGCAGXQM2",
+      "category": "tweaks",
+      "title": {
+        "uz": "So'rovlar orasiga pauza",
+        "en": "Pause between requests"
+      },
+      "command": "nikto -host {{URL}} -Pause 1",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir test orasida 1 soniya kutadi. Serverga yuk tushmasligi va IDS'ga kam ko'rinish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Pause",
+              "desc": "Testlar orasida pauza (soniya)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Pause 1"
+        },
+        "en": {
+          "summary": "Waits one second between tests. Eases server load and is less visible to an IDS.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Pause",
+              "desc": "Pause between tests in seconds."
+            }
+          ],
+          "example": "nikto -host https://example.com -Pause 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB8BA2RKHCJSSRA1HJ2M",
+      "category": "tweaks",
+      "title": {
+        "uz": "So'rov taymautini oshirish",
+        "en": "Raise the request timeout"
+      },
+      "command": "nikto -host {{URL}} -timeout 30",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin serverlar uchun har bir so'rovga 30 soniya beradi (standart 10).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Har bir so'rov uchun kutish vaqti (soniya, standart 10)."
+            }
+          ],
+          "example": "nikto -host https://example.com -timeout 30"
+        },
+        "en": {
+          "summary": "Gives slow servers 30 seconds per request (default is 10).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Per-request timeout in seconds (default 10)."
+            }
+          ],
+          "example": "nikto -host https://example.com -timeout 30"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FB962JDKCAR7B1BP2GN0",
+      "category": "tweaks",
+      "title": {
+        "uz": "Platformani belgilash (Windows)",
+        "en": "Set target platform"
+      },
+      "command": "nikto -host {{URL}} -Platform win",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat Windows serverlarga tegishli testlarni tanlaydi, nix uchun nix yozing. Ortiqcha testlarni qisqartiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Platform",
+              "desc": "Nishon platformasi: nix, win yoki all."
+            }
+          ],
+          "example": "nikto -host https://example.com -Platform win"
+        },
+        "en": {
+          "summary": "Selects tests for Windows servers only (use nix for Unix-like). Trims irrelevant tests.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Platform",
+              "desc": "Target platform: nix, win or all."
+            }
+          ],
+          "example": "nikto -host https://example.com -Platform win"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBA32H9YMTD9A5P11WGS",
+      "category": "tweaks",
+      "title": {
+        "uz": "404 sahifani taxmin qilmasdan skan",
+        "en": "Scan without 404 guessing"
+      },
+      "command": "nikto -host {{URL}} -no404",
+      "explanation": {
+        "uz": {
+          "summary": "404 sahifani avtomatik aniqlashni o'chiradi: tezroq, lekin yolg'on natija ko'p bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-no404",
+              "desc": "404 sahifani avtomatik taxmin qilishni o'chiradi (tezroq, lekin yolg'on natija ko'proq)."
+            }
+          ],
+          "example": "nikto -host https://example.com -no404"
+        },
+        "en": {
+          "summary": "Disables 404 detection: faster, but expect more false positives.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-no404",
+              "desc": "Turns off 404 guessing (faster, but more false positives)."
+            }
+          ],
+          "example": "nikto -host https://example.com -no404"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBAYB63DYBS2GT09908C",
+      "category": "tweaks",
+      "title": {
+        "uz": "Maxsus 404 kodlarini berish",
+        "en": "Treat custom codes as not-found"
+      },
+      "command": "nikto -host {{URL}} -404code 301,302",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan HTTP kodlarni 'topilmadi' deb hisoblaydi. Hamma narsani yo'naltiradigan saytlarda yolg'on natijalarni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-404code",
+              "desc": "Doim 'topilmadi' deb hisoblanadigan HTTP kodlar, masalan 302,301."
+            }
+          ],
+          "example": "nikto -host https://example.com -404code 301,302"
+        },
+        "en": {
+          "summary": "Treats the listed codes as not-found. Cuts false positives on sites that redirect everything.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-404code",
+              "desc": "HTTP codes always treated as not-found, e.g. 302,301."
+            }
+          ],
+          "example": "nikto -host https://example.com -404code 301,302"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBBW5BZ3NDTCGMDV34V9",
+      "category": "tweaks",
+      "title": {
+        "uz": "404 sahifa matni bo'yicha filtrlash",
+        "en": "Filter by 404 page text"
+      },
+      "command": "nikto -host {{URL}} -404string 'Page not found'",
+      "explanation": {
+        "uz": {
+          "summary": "Javob matnida shu satr bo'lsa 'topilmadi' deb hisoblaydi; maxsus 404 sahifali saytlar uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-404string",
+              "desc": "Javob matnida bo'lsa 'topilmadi' deb hisoblanadigan satr yoki regex."
+            }
+          ],
+          "example": "nikto -host https://example.com -404string 'Page not found'"
+        },
+        "en": {
+          "summary": "Treats responses containing this string as not-found. For sites with custom 404 pages.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-404string",
+              "desc": "String or regex in the body that marks a response as not-found."
+            }
+          ],
+          "example": "nikto -host https://example.com -404string 'Page not found'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBCHSXX9G16X13BQZZPV",
+      "category": "tweaks",
+      "title": {
+        "uz": "Oxiridagi slash'ni olib tashlash",
+        "en": "Strip trailing slash"
+      },
+      "command": "nikto -host {{URL}}/admin/ -noslash",
+      "explanation": {
+        "uz": {
+          "summary": "URL oxiridagi / ni olib tashlaydi (/admin/ -> /admin). Ba'zi serverlar uchun natijani o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-noslash",
+              "desc": "URL oxiridagi / belgisini olib tashlaydi."
+            }
+          ],
+          "example": "nikto -host https://example.com/admin/ -noslash"
+        },
+        "en": {
+          "summary": "Strips the trailing slash (/admin/ becomes /admin). Changes results on some servers.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-noslash",
+              "desc": "Strips the trailing slash from the URL."
+            }
+          ],
+          "example": "nikto -host https://example.com/admin/ -noslash"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBDE5EFTF1VFWBSCENGV",
+      "category": "tweaks",
+      "title": {
+        "uz": "TLS keep-alive'siz skan",
+        "en": "Disable TLS keep-alive"
+      },
+      "command": "nikto -host {{URL}} -ssl -nosslkeepalive",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rovga yangi TLS ulanish ochadi. Keep-alive bilan muammosi bor serverlar uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Portda SSL/TLS'ni majburan yoqadi."
+            },
+            {
+              "flag": "-nosslkeepalive",
+              "desc": "TLS ulanishini qayta ishlatmaydi (keep-alive o'chadi)."
+            }
+          ],
+          "example": "nikto -host https://example.com -ssl -nosslkeepalive"
+        },
+        "en": {
+          "summary": "Opens a fresh TLS connection per request. For servers that misbehave with keep-alive.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces SSL/TLS on the port."
+            },
+            {
+              "flag": "-nosslkeepalive",
+              "desc": "Disables TLS connection reuse (keep-alive)."
+            }
+          ],
+          "example": "nikto -host https://example.com -ssl -nosslkeepalive"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBEF4B6QVYYCTK99SGST",
+      "category": "misc",
+      "title": {
+        "uz": "Versiyalarni ko'rsatish",
+        "en": "Show versions"
+      },
+      "command": "nikto -Version",
+      "explanation": {
+        "uz": {
+          "summary": "Nikto, plaginlar va ma'lumotlar bazasi versiyalarini chiqaradi. Xato haqida yozishdan oldin kerak.",
+          "flags": [
+            {
+              "flag": "-Version",
+              "desc": "Nikto, plagin va baza versiyalarini chiqaradi."
+            }
+          ],
+          "example": "nikto -Version"
+        },
+        "en": {
+          "summary": "Prints Nikto, plugin and database versions. Handy before reporting a bug.",
+          "flags": [
+            {
+              "flag": "-Version",
+              "desc": "Prints Nikto, plugin and database versions."
+            }
+          ],
+          "example": "nikto -Version"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBF7WV95D1JP4VJ3R1T4",
+      "category": "misc",
+      "title": {
+        "uz": "Bazani tekshirish",
+        "en": "Check databases"
+      },
+      "command": "nikto -dbcheck",
+      "explanation": {
+        "uz": {
+          "summary": "Test bazalari va muhim fayllarni sintaksis xatolariga tekshiradi. O'z testlaringizni yozgandan keyin foydali.",
+          "flags": [
+            {
+              "flag": "-dbcheck",
+              "desc": "Baza fayllarida sintaksis xatolarini tekshiradi."
+            }
+          ],
+          "example": "nikto -dbcheck"
+        },
+        "en": {
+          "summary": "Checks databases and key files for syntax errors. Useful after writing custom tests.",
+          "flags": [
+            {
+              "flag": "-dbcheck",
+              "desc": "Checks database files for syntax errors."
+            }
+          ],
+          "example": "nikto -dbcheck"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBGDBBR06NE34SNCMZMT",
+      "category": "misc",
+      "title": {
+        "uz": "Boshqa konfiguratsiya fayli bilan skan",
+        "en": "Use an alternative config"
+      },
+      "command": "nikto -host {{URL}} -config ./nikto.conf",
+      "explanation": {
+        "uz": {
+          "summary": "Standart nikto.conf o'rniga o'zingizning sozlamalar faylingizni ishlatadi (proksi, User-Agent...).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-config",
+              "desc": "Boshqa konfiguratsiya faylidan foydalanadi."
+            }
+          ],
+          "example": "nikto -host https://example.com -config ./nikto.conf"
+        },
+        "en": {
+          "summary": "Uses your own config file instead of the default nikto.conf (proxy, User-Agent and so on).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-config",
+              "desc": "Uses an alternative config file."
+            }
+          ],
+          "example": "nikto -host https://example.com -config ./nikto.conf"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBHKPA5DXRNNDK82PW30",
+      "category": "misc",
+      "title": {
+        "uz": "Konfiguratsiya sozlamasini vaqtincha o'zgartirish",
+        "en": "Override a config option"
+      },
+      "command": "nikto -host {{URL}} -Option USERAGENT=Custom",
+      "explanation": {
+        "uz": {
+          "summary": "nikto.conf'dagi bitta sozlamani faqat shu skan uchun o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Option",
+              "desc": "nikto.conf'dagi sozlamani vaqtincha o'zgartiradi."
+            }
+          ],
+          "example": "nikto -host https://example.com -Option USERAGENT=Custom"
+        },
+        "en": {
+          "summary": "Overrides a single nikto.conf setting for this run only.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Option",
+              "desc": "Overrides a nikto.conf setting for this run."
+            }
+          ],
+          "example": "nikto -host https://example.com -Option USERAGENT=Custom"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBJN598T9FB96157TA86",
+      "category": "misc",
+      "title": {
+        "uz": "Yangilanishni tekshirmasdan ishga tushirish",
+        "en": "Skip the update check"
+      },
+      "command": "nikto -host {{URL}} -nocheck",
+      "explanation": {
+        "uz": {
+          "summary": "Ishga tushganda yangilanish tekshiruvini o'tkazib yuboradi; oflayn muhitda tezroq boshlanadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-nocheck",
+              "desc": "Ishga tushganda yangilanish tekshiruvini o'tkazib yuboradi."
+            }
+          ],
+          "example": "nikto -host https://example.com -nocheck"
+        },
+        "en": {
+          "summary": "Skips the update check at startup, so offline runs start faster.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-nocheck",
+              "desc": "Skips the update check on startup."
+            }
+          ],
+          "example": "nikto -host https://example.com -nocheck"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBKME81WHYBXSMSJKZHK",
+      "category": "misc",
+      "title": {
+        "uz": "Faqat foydalanuvchi bazalari bilan skan",
+        "en": "Scan with user databases only"
+      },
+      "command": "nikto -host {{URL}} -Userdbs all",
+      "explanation": {
+        "uz": {
+          "summary": "Standart bazalarni o'chirib, faqat o'zingizning udb_* fayllaringizni yuklaydi. Maxsus testlarni alohida sinash uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Userdbs",
+              "desc": "Faqat foydalanuvchi bazalarini yuklaydi (all yoki tests)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Userdbs all"
+        },
+        "en": {
+          "summary": "Disables the standard databases and loads only your own user databases. Lets you test custom checks in isolation.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Userdbs",
+              "desc": "Loads only user databases (all or tests)."
+            }
+          ],
+          "example": "nikto -host https://example.com -Userdbs all"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBMPY93FHAK27TXME1SJ",
+      "category": "misc",
+      "title": {
+        "uz": "Debug rejimida skan",
+        "en": "Debug output"
+      },
+      "command": "nikto -host {{URL}} -Display D",
+      "explanation": {
+        "uz": {
+          "summary": "Nikto ichki ishini debug chiqishda ko'rsatadi. Nima uchun test ishlamayotganini tushunish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Chiqish rejimlari: 1 redirect, 2 cookie, 3 barcha 200, 4 auth talab qiluvchi, D debug, E xatolar, P progress, S yashirish, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display D"
+        },
+        "en": {
+          "summary": "Prints debug output of Nikto's internals. Helps figure out why a test misbehaves.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Output toggles: 1 redirects, 2 cookies, 3 all 200s, 4 auth-required, D debug, E errors, P progress, S scrub, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display D"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBNJX5EWYMVFZW562NB2",
+      "category": "misc",
+      "title": {
+        "uz": "HTTP xatolarini ko'rsatish",
+        "en": "Display HTTP errors"
+      },
+      "command": "nikto -host {{URL}} -Display E",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha HTTP xatolarini chiqaradi, ulanish muammolarini aniqlashda yordam beradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon: host nomi, IP, URL yoki host ro'yxati fayli."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Chiqish rejimlari: 1 redirect, 2 cookie, 3 barcha 200, 4 auth talab qiluvchi, D debug, E xatolar, P progress, S yashirish, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display E"
+        },
+        "en": {
+          "summary": "Shows all HTTP errors, which helps diagnose connection problems.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target: hostname, IP, URL or a file with a list of hosts."
+            },
+            {
+              "flag": "-Display",
+              "desc": "Output toggles: 1 redirects, 2 cookies, 3 all 200s, 4 auth-required, D debug, E errors, P progress, S scrub, V verbose."
+            }
+          ],
+          "example": "nikto -host https://example.com -Display E"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

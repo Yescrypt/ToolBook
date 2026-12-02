@@ -28,7 +28,7 @@ func TestLetter(t *testing.T) {
 	if fnv32("") != 0x811c9dc5 || fnv32("a") != 0xe40c292c {
 		t.Fatalf("fnv32 mismatch: %x %x", fnv32(""), fnv32("a"))
 	}
-	if string(Letter("nmap", "Nmap")) != string(Letter("nmap", "Nmap")) {
+	if a, b := Letter("nmap", "Nmap"), Letter("nmap", "Nmap"); string(a) != string(b) {
 		t.Fatal("not deterministic")
 	}
 }

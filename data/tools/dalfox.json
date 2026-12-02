@@ -1,0 +1,3287 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "dalfox",
+    "name": "Dalfox",
+    "section": "bugbounty",
+    "description": {
+      "uz": "XSS zaifliklarini topishga ixtisoslashgan skaner: parametr mining, reflected/DOM/stored/blind XSS, custom payload'lar va PoC chiqarish bilan.",
+      "en": "A scanner specialised in finding XSS: parameter mining, reflected, DOM, stored and blind XSS, custom payloads and PoC output."
+    },
+    "homepage": "https://dalfox.hahwul.com",
+    "repo": "https://github.com/hahwul/dalfox",
+    "icon": {
+      "type": "letter",
+      "value": "D"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install github.com/hahwul/dalfox/v2@latest"
+      },
+      {
+        "method": "brew",
+        "command": "brew install dalfox"
+      },
+      {
+        "method": "docker",
+        "command": "docker run --rm hahwul/dalfox --help"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "modes",
+      "order": 10,
+      "name": {
+        "uz": "Skan rejimlari",
+        "en": "Scan modes"
+      }
+    },
+    {
+      "slug": "input",
+      "order": 20,
+      "name": {
+        "uz": "Parametr va so'rov sozlash",
+        "en": "Parameters & request control"
+      }
+    },
+    {
+      "slug": "headers",
+      "order": 30,
+      "name": {
+        "uz": "Header, cookie va autentifikatsiya",
+        "en": "Headers, cookies & auth"
+      }
+    },
+    {
+      "slug": "payloads",
+      "order": 40,
+      "name": {
+        "uz": "Payload'lar",
+        "en": "Payloads"
+      }
+    },
+    {
+      "slug": "blind",
+      "order": 50,
+      "name": {
+        "uz": "Blind va stored XSS",
+        "en": "Blind & stored XSS"
+      }
+    },
+    {
+      "slug": "mining",
+      "order": 60,
+      "name": {
+        "uz": "Parametr mining va discovery",
+        "en": "Parameter mining & discovery"
+      }
+    },
+    {
+      "slug": "tuning",
+      "order": 70,
+      "name": {
+        "uz": "Tezlik, WAF va cheklovlar",
+        "en": "Speed, WAF & limits"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 80,
+      "name": {
+        "uz": "Chiqish va PoC",
+        "en": "Output & PoC"
+      }
+    },
+    {
+      "slug": "integration",
+      "order": 90,
+      "name": {
+        "uz": "Zanjir va server rejimi",
+        "en": "Pipelines & server mode"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5J90B08VXN526VJSF8184",
+      "category": "payloads",
+      "title": {
+        "uz": "Payload'larni ro'yxatlash: umumiy",
+        "en": "Enumerate common payloads"
+      },
+      "command": "dalfox payload --enum-common",
+      "explanation": {
+        "uz": {
+          "summary": "Skan qilmasdan umumiy XSS payload'lar ro'yxatini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--enum-common",
+              "desc": "Umumiy payload'lar."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Prints a list of common XSS payloads without scanning anything.",
+          "flags": [
+            {
+              "flag": "--enum-common",
+              "desc": "Common payloads."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B0AE0R94AJWFADT60",
+      "category": "input",
+      "title": {
+        "uz": "Scope tashqarisidagi domenlarni chiqarish",
+        "en": "Exclude out-of-scope domains"
+      },
+      "command": "dalfox file {{FILE}} --out-of-scope 'stg.example.com' --out-of-scope '*.cdn.example.com'",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domenlar (wildcard bilan) skanga kirmaydi; scope'dan chiqmaslik uchun muhim.",
+          "flags": [
+            {
+              "flag": "--out-of-scope",
+              "desc": "Chiqariladigan domen; takrorlash mumkin."
+            }
+          ],
+          "example": "dalfox file urls.txt --out-of-scope 'stg.example.com'"
+        },
+        "en": {
+          "summary": "Keeps the listed domains (wildcards allowed) out of the scan, important for respecting program scope.",
+          "flags": [
+            {
+              "flag": "--out-of-scope",
+              "desc": "Domain to exclude; can be repeated."
+            }
+          ],
+          "example": "dalfox file urls.txt --out-of-scope 'stg.example.com'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B0XVQH10TF5PZSY7Q",
+      "category": "modes",
+      "title": {
+        "uz": "URL ro'yxatini skanerlash",
+        "en": "Scan a URL list"
+      },
+      "command": "dalfox file {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URL'ni ketma-ket skanerlaydi.",
+          "flags": [
+            {
+              "flag": "file",
+              "desc": "Fayl rejimi: nishonlar ro'yxati."
+            }
+          ],
+          "example": "dalfox file urls.txt"
+        },
+        "en": {
+          "summary": "Scans every URL in a file one after another.",
+          "flags": [
+            {
+              "flag": "file",
+              "desc": "File mode: list of targets."
+            }
+          ],
+          "example": "dalfox file urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B15QVP54Y25P7MKBQ",
+      "category": "mining",
+      "title": {
+        "uz": "Basic Another Vulnerability tahlili",
+        "en": "Enable BAV checks"
+      },
+      "command": "dalfox url {{URL}} --use-bav",
+      "explanation": {
+        "uz": {
+          "summary": "XSS bilan birga SQLi, SSTI, open redirect kabi oddiy tekshiruvlarni ham bajaradi.",
+          "flags": [
+            {
+              "flag": "--use-bav",
+              "desc": "BAV tahlilini yoqadi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --use-bav"
+        },
+        "en": {
+          "summary": "Runs basic extra checks (SQLi, SSTI, open redirect and similar) alongside XSS.",
+          "flags": [
+            {
+              "flag": "--use-bav",
+              "desc": "Enable BAV analysis."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --use-bav"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B2JBSEKRW14NQP7MX",
+      "category": "integration",
+      "title": {
+        "uz": "katana bilan URL yig'ib skan qilish",
+        "en": "Crawl with katana then scan"
+      },
+      "command": "katana -u {{URL}} -silent | grep '=' | dalfox pipe",
+      "explanation": {
+        "uz": {
+          "summary": "Saytni crawl qilib, parametrli URL'larni dalfox'ga uzatadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "katana uchun nishon."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija."
+            }
+          ],
+          "example": "katana -u https://example.com -silent | grep '=' | dalfox pipe"
+        },
+        "en": {
+          "summary": "Crawls the site and hands parameterised URLs to dalfox.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target for katana."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Results only."
+            }
+          ],
+          "example": "katana -u https://example.com -silent | grep '=' | dalfox pipe"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B2QD1J254Z7JCT3ZP",
+      "category": "modes",
+      "title": {
+        "uz": "Konfiguratsiya fayli bilan ishlash",
+        "en": "Load a config file"
+      },
+      "command": "dalfox url {{URL}} --config {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart sozlamalarni JSON fayldan oladi, shunda har safar uzun flaglar yozilmaydi.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "JSON sozlama fayli."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --config config.json"
+        },
+        "en": {
+          "summary": "Reads default options from a JSON file so you do not retype long flag lists.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "JSON configuration file."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --config config.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B3DRHKSVZX86WDGDM",
+      "category": "headers",
+      "title": {
+        "uz": "Request timeout",
+        "en": "Set request timeout"
+      },
+      "command": "dalfox url {{URL}} --timeout 20",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin serverlar uchun so'rov kutish vaqtini oshiradi (standart 10 soniya).",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Soniyalarda."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --timeout 20"
+        },
+        "en": {
+          "summary": "Raises the request timeout for slow servers (default 10 seconds).",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "In seconds."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --timeout 20"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B3KRVKVS1ARWQQ4T0",
+      "category": "integration",
+      "title": {
+        "uz": "REST API server",
+        "en": "Start the REST API server"
+      },
+      "command": "dalfox server --host 127.0.0.1 --port 6664 --api-key <TOKEN>",
+      "explanation": {
+        "uz": {
+          "summary": "Dalfox'ni HTTP API sifatida ishga tushiradi; boshqa vositalar skan so'rovlarini yuborishi mumkin. Faqat loopback'ga bog'lang.",
+          "flags": [
+            {
+              "flag": "--host",
+              "desc": "Bog'lanish manzili (standart 0.0.0.0)."
+            },
+            {
+              "flag": "--port",
+              "desc": "Port (standart 6664)."
+            },
+            {
+              "flag": "--api-key",
+              "desc": "API kalit."
+            }
+          ],
+          "example": "dalfox server --host 127.0.0.1 --port 6664 --api-key <TOKEN>"
+        },
+        "en": {
+          "summary": "Runs dalfox as an HTTP API so other tools can submit scan jobs. Bind it to loopback only.",
+          "flags": [
+            {
+              "flag": "--host",
+              "desc": "Bind address (default 0.0.0.0)."
+            },
+            {
+              "flag": "--port",
+              "desc": "Port (default 6664)."
+            },
+            {
+              "flag": "--api-key",
+              "desc": "API key."
+            }
+          ],
+          "example": "dalfox server --host 127.0.0.1 --port 6664 --api-key <TOKEN>"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B4HPQPD0RKC0BNYG6",
+      "category": "tuning",
+      "title": {
+        "uz": "Katta ro'yxat uchun tez rejim",
+        "en": "Fast scan for large lists"
+      },
+      "command": "dalfox file {{FILE}} --fast-scan",
+      "explanation": {
+        "uz": {
+          "summary": "URL ro'yxatlarida skanni tezlashtiruvchi yengil rejim.",
+          "flags": [
+            {
+              "flag": "--fast-scan",
+              "desc": "Tez skan."
+            }
+          ],
+          "example": "dalfox file urls.txt --fast-scan"
+        },
+        "en": {
+          "summary": "A lighter mode that speeds up scanning of URL lists.",
+          "flags": [
+            {
+              "flag": "--fast-scan",
+              "desc": "Fast scan mode."
+            }
+          ],
+          "example": "dalfox file urls.txt --fast-scan"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B659N1ZTQXJBZQEEA",
+      "category": "blind",
+      "title": {
+        "uz": "Custom blind payload'lar",
+        "en": "Custom blind payloads"
+      },
+      "command": "dalfox url {{URL}} -b https://example.com/callback --custom-blind-xss-payload {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Blind XSS uchun o'zingizning payload shablonlaringizni ishlatadi.",
+          "flags": [
+            {
+              "flag": "--custom-blind-xss-payload",
+              "desc": "Blind payload'lar fayli."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/contact?msg=hi\" -b https://example.com/callback --custom-blind-xss-payload blind.txt"
+        },
+        "en": {
+          "summary": "Uses your own payload templates for blind XSS.",
+          "flags": [
+            {
+              "flag": "--custom-blind-xss-payload",
+              "desc": "Blind payload file."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/contact?msg=hi\" -b https://example.com/callback --custom-blind-xss-payload blind.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B6Q3FB21W34AKVYVX",
+      "category": "headers",
+      "title": {
+        "uz": "Maxsus User-Agent",
+        "en": "Custom User-Agent"
+      },
+      "command": "dalfox url {{URL}} --user-agent 'Mozilla/5.0 (X11; Linux x86_64) researcher'",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarda o'zingiz belgilagan User-Agent yuboradi.",
+          "flags": [
+            {
+              "flag": "--user-agent",
+              "desc": "User-Agent qiymati."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --user-agent 'Mozilla/5.0 researcher'"
+        },
+        "en": {
+          "summary": "Sends the User-Agent you choose with every request.",
+          "flags": [
+            {
+              "flag": "--user-agent",
+              "desc": "User-Agent value."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --user-agent 'Mozilla/5.0 researcher'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B6RF24X3W1D32P9YT",
+      "category": "output",
+      "title": {
+        "uz": "Faqat tasdiqlangan PoC",
+        "en": "Only verified PoC"
+      },
+      "command": "dalfox url {{URL}} --only-poc v",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat tasdiqlangan (v) PoC'larni qoldiradi; g (grep) va r (reflected) ham mavjud.",
+          "flags": [
+            {
+              "flag": "--only-poc",
+              "desc": "g, r yoki v."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --only-poc v"
+        },
+        "en": {
+          "summary": "Keeps only verified (v) PoCs. g (grep) and r (reflected) are also available.",
+          "flags": [
+            {
+              "flag": "--only-poc",
+              "desc": "g, r or v."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --only-poc v"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B6YQX0QH4CSFJQFZK",
+      "category": "payloads",
+      "title": {
+        "uz": "Payload'larni URL-kodlash",
+        "en": "URL-encode payload output"
+      },
+      "command": "dalfox payload --enum-common --encoder-url",
+      "explanation": {
+        "uz": {
+          "summary": "Payload'larni URL-encode qilingan holda chiqaradi, to'g'ridan-to'g'ri so'rovga qo'yish uchun.",
+          "flags": [
+            {
+              "flag": "--encoder-url",
+              "desc": "URL kodlash."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Prints payloads URL-encoded so they can go straight into a request.",
+          "flags": [
+            {
+              "flag": "--encoder-url",
+              "desc": "URL encoding."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B7K8ZWQ6MSJ5960ZG",
+      "category": "blind",
+      "title": {
+        "uz": "Stored XSS tekshiruvi",
+        "en": "Stored XSS check"
+      },
+      "command": "dalfox sxss {{URL}} --trigger https://example.com/profile -X POST -d 'bio=test'",
+      "explanation": {
+        "uz": {
+          "summary": "Payload'ni formaga yuboradi va keyin trigger sahifasida chiqish-chiqmasligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "sxss",
+              "desc": "Stored XSS rejimi."
+            },
+            {
+              "flag": "--trigger",
+              "desc": "Natija tekshiriladigan sahifa."
+            }
+          ],
+          "example": "dalfox sxss https://example.com/profile/update --trigger https://example.com/profile -X POST -d 'bio=test'"
+        },
+        "en": {
+          "summary": "Submits a payload through a form and then checks a trigger page to see if it is rendered.",
+          "flags": [
+            {
+              "flag": "sxss",
+              "desc": "Stored XSS mode."
+            },
+            {
+              "flag": "--trigger",
+              "desc": "Page to check after injection."
+            }
+          ],
+          "example": "dalfox sxss https://example.com/profile/update --trigger https://example.com/profile -X POST -d 'bio=test'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B7WBHVGCCWFZYGTPV",
+      "category": "integration",
+      "title": {
+        "uz": "Wayback URL'larini skanerlash",
+        "en": "Scan archived URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '=' | dalfox pipe --silence-force",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivdagi parametrli URL'lardan XSS qidiradi; faqat PoC chiqadi.",
+          "flags": [
+            {
+              "flag": "--silence-force",
+              "desc": "Faqat PoC kodlari."
+            }
+          ],
+          "example": "waybackurls example.com | grep '=' | dalfox pipe --silence-force"
+        },
+        "en": {
+          "summary": "Looks for XSS in archived parameterised URLs, printing only PoCs.",
+          "flags": [
+            {
+              "flag": "--silence-force",
+              "desc": "Only PoC output."
+            }
+          ],
+          "example": "waybackurls example.com | grep '=' | dalfox pipe --silence-force"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B84NCR315X7K953DC",
+      "category": "payloads",
+      "title": {
+        "uz": "Custom alert qiymati",
+        "en": "Custom alert value"
+      },
+      "command": "dalfox url {{URL}} --custom-alert-value 'location' --custom-alert-type 'none'",
+      "explanation": {
+        "uz": {
+          "summary": "Tasdiqlash payload'idagi alert() argumentini o'zgartiradi; qaysi domen kontekstida ishlaganini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--custom-alert-value",
+              "desc": "alert ichidagi qiymat."
+            },
+            {
+              "flag": "--custom-alert-type",
+              "desc": "Qiymat turi: none, str."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --custom-alert-value 'location'"
+        },
+        "en": {
+          "summary": "Changes the argument of the verification alert(), for example to show the location that executed it.",
+          "flags": [
+            {
+              "flag": "--custom-alert-value",
+              "desc": "Value inside alert."
+            },
+            {
+              "flag": "--custom-alert-type",
+              "desc": "Value type: none or str."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --custom-alert-value 'location'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B8BBJANYP0S6JX7Q2",
+      "category": "blind",
+      "title": {
+        "uz": "Blind XSS ro'yxat bo'yicha",
+        "en": "Blind XSS across a list"
+      },
+      "command": "dalfox file {{FILE}} -b https://example.com/callback",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p URL'larga blind payload yuboradi. Callback tizimida qaysi URL ishlaganini ajratish uchun noyob yo'l ishlating.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Callback manzili."
+            }
+          ],
+          "example": "dalfox file urls.txt -b https://example.com/callback"
+        },
+        "en": {
+          "summary": "Sends blind payloads to many URLs. Use a unique path in the callback so you can tell which URL fired.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Callback URL."
+            }
+          ],
+          "example": "dalfox file urls.txt -b https://example.com/callback"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B8K0HAYR6GP57SPMQ",
+      "category": "tuning",
+      "title": {
+        "uz": "Parallel host skani (mass)",
+        "en": "Parallel host scanning"
+      },
+      "command": "dalfox file {{FILE}} --mass --mass-worker 10",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p hostlarni parallel skan qiladi va faqat PoC'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "--mass",
+              "desc": "Parallel N*Host rejimi."
+            },
+            {
+              "flag": "--mass-worker",
+              "desc": "Parallel hostlar soni."
+            }
+          ],
+          "example": "dalfox file urls.txt --mass --mass-worker 10"
+        },
+        "en": {
+          "summary": "Scans many hosts in parallel and prints only PoCs.",
+          "flags": [
+            {
+              "flag": "--mass",
+              "desc": "Parallel N*Host mode."
+            },
+            {
+              "flag": "--mass-worker",
+              "desc": "Parallel host workers."
+            }
+          ],
+          "example": "dalfox file urls.txt --mass --mass-worker 10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B937VPGP9W4JXKGT6",
+      "category": "output",
+      "title": {
+        "uz": "JSON formatda chiqarish",
+        "en": "JSON output"
+      },
+      "command": "dalfox file {{FILE}} --format json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni JSON'da beradi; jq yoki boshqa vositalarga uzatish uchun.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "plain, json yoki jsonl."
+            }
+          ],
+          "example": "dalfox file urls.txt --format json -o dalfox-json"
+        },
+        "en": {
+          "summary": "Writes results as JSON for jq or other tooling.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "plain, json or jsonl."
+            }
+          ],
+          "example": "dalfox file urls.txt --format json -o dalfox-json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B9JHDHFQK2PM14BVT",
+      "category": "mining",
+      "title": {
+        "uz": "Remote wordlist bilan mining",
+        "en": "Remote wordlist mining"
+      },
+      "command": "dalfox url {{URL}} --remote-wordlists burp",
+      "explanation": {
+        "uz": {
+          "summary": "Burp yoki Assetnote'ning tayyor parametr lug'atini internetdan olib ishlatadi.",
+          "flags": [
+            {
+              "flag": "--remote-wordlists",
+              "desc": "burp yoki assetnote."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search\" --remote-wordlists assetnote"
+        },
+        "en": {
+          "summary": "Downloads and uses a ready-made parameter wordlist from Burp or Assetnote.",
+          "flags": [
+            {
+              "flag": "--remote-wordlists",
+              "desc": "burp or assetnote."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search\" --remote-wordlists assetnote"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BA4YGRA529BKTM3FW",
+      "category": "output",
+      "title": {
+        "uz": "Faqat PoC kodlarini chiqarish",
+        "en": "Print only PoC lines"
+      },
+      "command": "dalfox url {{URL}} -S",
+      "explanation": {
+        "uz": {
+          "summary": "Progress'siz, faqat PoC va asosiy xabarlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Silence rejimi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -S"
+        },
+        "en": {
+          "summary": "Shows only PoC code and key progress, with less noise.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Silence mode."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -S"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BABB1ZEX2VYHHNH3W",
+      "category": "mining",
+      "title": {
+        "uz": "Mining'ni butunlay o'chirish",
+        "en": "Disable all parameter mining"
+      },
+      "command": "dalfox url {{URL}} --skip-mining-all",
+      "explanation": {
+        "uz": {
+          "summary": "Parametr topishni o'chiradi; faqat URL'dagi mavjud parametrlar sinaladi. Tezroq va kam shovqin.",
+          "flags": [
+            {
+              "flag": "--skip-mining-all",
+              "desc": "Hamma mining o'chiq."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-mining-all"
+        },
+        "en": {
+          "summary": "Turns off parameter mining so only the parameters already in the URL are tested. Faster and quieter.",
+          "flags": [
+            {
+              "flag": "--skip-mining-all",
+              "desc": "Skip all mining."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-mining-all"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BAFBF63MJXAGEYX0D",
+      "category": "integration",
+      "title": {
+        "uz": "gau + gf + dalfox",
+        "en": "gau, gf and dalfox"
+      },
+      "command": "gau {{DOMAIN}} | gf xss | dalfox pipe",
+      "explanation": {
+        "uz": {
+          "summary": "gau URL'larini gf xss andozasi bilan filtrlab, XSS ehtimoli yuqori parametrlarni skan qiladi.",
+          "flags": [
+            {
+              "flag": "gf xss",
+              "desc": "XSS'ga mos parametrlarni tanlaydi."
+            }
+          ],
+          "example": "gau example.com | gf xss | dalfox pipe"
+        },
+        "en": {
+          "summary": "Filters gau URLs with the gf xss pattern and scans the likely candidates.",
+          "flags": [
+            {
+              "flag": "gf xss",
+              "desc": "Selects XSS-prone parameters."
+            }
+          ],
+          "example": "gau example.com | gf xss | dalfox pipe"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BATC9C1J4CQH5GSY6",
+      "category": "mining",
+      "title": {
+        "uz": "Faqat DOM mining",
+        "en": "DOM mining only"
+      },
+      "command": "dalfox url {{URL}} --skip-mining-dict",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at asosidagi miningni o'chirib, DOM'dan topilgan parametrlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "--skip-mining-dict",
+              "desc": "Lug'at mining'ini o'chiradi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-mining-dict"
+        },
+        "en": {
+          "summary": "Disables dictionary mining but keeps DOM-based parameter mining.",
+          "flags": [
+            {
+              "flag": "--skip-mining-dict",
+              "desc": "Skip dictionary mining."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-mining-dict"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BBP2ZMDRJNRTBGB8Z",
+      "category": "payloads",
+      "title": {
+        "uz": "PortSwigger payload'larini faqat ro'yxatlash",
+        "en": "List remote PortSwigger payloads"
+      },
+      "command": "dalfox payload --remote-portswigger",
+      "explanation": {
+        "uz": {
+          "summary": "PortSwigger cheat sheet payload'larini skan qilmasdan chiqaradi.",
+          "flags": [
+            {
+              "flag": "--remote-portswigger",
+              "desc": "PortSwigger ro'yxati."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Prints the PortSwigger cheat-sheet payloads without scanning.",
+          "flags": [
+            {
+              "flag": "--remote-portswigger",
+              "desc": "PortSwigger list."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BBQJNX64BZPC45VWF",
+      "category": "input",
+      "title": {
+        "uz": "POST body bilan skan",
+        "en": "Scan a POST body"
+      },
+      "command": "dalfox url {{URL}} -X POST -d 'user=test&comment=hello'",
+      "explanation": {
+        "uz": {
+          "summary": "POST so'rov bodysidagi parametrlarni sinaydi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rov body'si."
+            }
+          ],
+          "example": "dalfox url https://example.com/comment -X POST -d 'user=test&comment=hello'"
+        },
+        "en": {
+          "summary": "Tests parameters in a POST request body.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-d",
+              "desc": "Request body."
+            }
+          ],
+          "example": "dalfox url https://example.com/comment -X POST -d 'user=test&comment=hello'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BCEP86GAEJHJH537S",
+      "category": "output",
+      "title": {
+        "uz": "Natijani faylga yozish",
+        "en": "Write results to a file"
+      },
+      "command": "dalfox file {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan zaifliklarni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "dalfox file urls.txt -o dalfox-out"
+        },
+        "en": {
+          "summary": "Saves findings to a file.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "dalfox file urls.txt -o dalfox-out"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BCVFJT1TXYJYV1K62",
+      "category": "output",
+      "title": {
+        "uz": "Debug rejimi",
+        "en": "Debug mode"
+      },
+      "command": "dalfox url {{URL}} --debug",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil log yozadi va faylga saqlaydi; skan kutilgandek ishlamasa foydali.",
+          "flags": [
+            {
+              "flag": "--debug",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --debug"
+        },
+        "en": {
+          "summary": "Writes verbose logs and saves them, useful when a scan does not behave as expected.",
+          "flags": [
+            {
+              "flag": "--debug",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --debug"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BCZV2NQ5H0JQP8QRV",
+      "category": "integration",
+      "title": {
+        "uz": "Topilmada buyruq bajarish",
+        "en": "Run a command on finding"
+      },
+      "command": "dalfox file {{FILE}} --found-action './notify.sh'",
+      "explanation": {
+        "uz": {
+          "summary": "Zaiflik topilganda berilgan skriptni ishga tushiradi, masalan xabarnoma yuborish uchun. Skriptni o'zingiz yozasiz.",
+          "flags": [
+            {
+              "flag": "--found-action",
+              "desc": "Bajariladigan buyruq."
+            },
+            {
+              "flag": "--found-action-shell",
+              "desc": "Ishlatiladigan shell (standart bash)."
+            }
+          ],
+          "example": "dalfox file urls.txt --found-action './notify.sh'"
+        },
+        "en": {
+          "summary": "Runs a script of your own when a vulnerability is found, for example to send a notification.",
+          "flags": [
+            {
+              "flag": "--found-action",
+              "desc": "Command to run."
+            },
+            {
+              "flag": "--found-action-shell",
+              "desc": "Shell to use (default bash)."
+            }
+          ],
+          "example": "dalfox file urls.txt --found-action './notify.sh'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BD5KEXRY79ESH9EMP",
+      "category": "payloads",
+      "title": {
+        "uz": "Payload'larni ro'yxatlash: HTML, atribut, JS",
+        "en": "Enumerate by context"
+      },
+      "command": "dalfox payload --enum-html --enum-attr --enum-injs",
+      "explanation": {
+        "uz": {
+          "summary": "HTML, atribut ichi va JS ichi kontekstlari uchun payload'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "--enum-html",
+              "desc": "HTML kontekst."
+            },
+            {
+              "flag": "--enum-attr",
+              "desc": "Atribut kontekst."
+            },
+            {
+              "flag": "--enum-injs",
+              "desc": "JS kontekst."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Lists payloads for HTML, in-attribute and in-JavaScript contexts.",
+          "flags": [
+            {
+              "flag": "--enum-html",
+              "desc": "HTML context."
+            },
+            {
+              "flag": "--enum-attr",
+              "desc": "Attribute context."
+            },
+            {
+              "flag": "--enum-injs",
+              "desc": "In-JS context."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BDDF323PJA3H9AFM3",
+      "category": "mining",
+      "title": {
+        "uz": "Headless brauzer tekshiruvini o'tkazib yuborish",
+        "en": "Skip headless verification"
+      },
+      "command": "dalfox url {{URL}} --skip-headless",
+      "explanation": {
+        "uz": {
+          "summary": "DOM XSS va inJS tekshiruvida brauzerdan foydalanmaydi. Brauzer yo'q muhitlarda kerak.",
+          "flags": [
+            {
+              "flag": "--skip-headless",
+              "desc": "Headless tekshiruvni o'chiradi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-headless"
+        },
+        "en": {
+          "summary": "Does not use a browser for DOM XSS and in-JS verification. Needed in environments without a browser.",
+          "flags": [
+            {
+              "flag": "--skip-headless",
+              "desc": "Skip headless-browser checks."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-headless"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BDK6A3Z3SCQQFSCPY",
+      "category": "output",
+      "title": {
+        "uz": "Batafsil hisobot",
+        "en": "Detailed report"
+      },
+      "command": "dalfox url {{URL}} --report --report-format md",
+      "explanation": {
+        "uz": {
+          "summary": "Skan oxirida batafsil hisobot beradi; formatlar: plain, json, markdown.",
+          "flags": [
+            {
+              "flag": "--report",
+              "desc": "Hisobotni yoqadi."
+            },
+            {
+              "flag": "--report-format",
+              "desc": "plain, json, markdown yoki md."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --report --report-format md"
+        },
+        "en": {
+          "summary": "Prints a detailed report at the end of the scan. Formats: plain, json, markdown.",
+          "flags": [
+            {
+              "flag": "--report",
+              "desc": "Enable report."
+            },
+            {
+              "flag": "--report-format",
+              "desc": "plain, json, markdown or md."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --report --report-format md"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BDNX2BVD80Y5ZJBFV",
+      "category": "input",
+      "title": {
+        "uz": "Redirect'larga ergashish",
+        "en": "Follow redirects"
+      },
+      "command": "dalfox url {{URL}} -F",
+      "explanation": {
+        "uz": {
+          "summary": "Server redirect qaytarsa, yangi manzilga ergashadi.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Redirect'larga ergashadi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -F"
+        },
+        "en": {
+          "summary": "Follows redirects when the server responds with one.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Follow HTTP redirects."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -F"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BE002ZSX1TE1CQTVP",
+      "category": "input",
+      "title": {
+        "uz": "Muayyan status kodlarni e'tiborsiz qoldirish",
+        "en": "Ignore HTTP status codes"
+      },
+      "command": "dalfox url {{URL}} --ignore-return 302,403,404",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan status kodli javoblarni tahlil qilmaydi, vaqtni tejaydi.",
+          "flags": [
+            {
+              "flag": "--ignore-return",
+              "desc": "Vergul bilan status kodlar."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --ignore-return 302,403,404"
+        },
+        "en": {
+          "summary": "Skips analysing responses with the given status codes, saving time.",
+          "flags": [
+            {
+              "flag": "--ignore-return",
+              "desc": "Comma-separated status codes."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --ignore-return 302,403,404"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BEHXPP0GKBM9N20YW",
+      "category": "payloads",
+      "title": {
+        "uz": "PortSwigger payload'lari",
+        "en": "PortSwigger payloads"
+      },
+      "command": "dalfox url {{URL}} --remote-payloads portswigger",
+      "explanation": {
+        "uz": {
+          "summary": "PortSwigger XSS cheat sheet'dagi payload'larni internetdan olib sinaydi. Internet kerak.",
+          "flags": [
+            {
+              "flag": "--remote-payloads",
+              "desc": "portswigger yoki payloadbox."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --remote-payloads portswigger"
+        },
+        "en": {
+          "summary": "Fetches payloads from the PortSwigger XSS cheat sheet and tests them. Requires internet access.",
+          "flags": [
+            {
+              "flag": "--remote-payloads",
+              "desc": "portswigger or payloadbox."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --remote-payloads portswigger"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BF948ZWAQ6M1GK4BN",
+      "category": "mining",
+      "title": {
+        "uz": "Batafsil parametr tahlili",
+        "en": "Detailed parameter analysis"
+      },
+      "command": "dalfox url {{URL}} --detailed-analysis",
+      "explanation": {
+        "uz": {
+          "summary": "Parametrlar uchun chuqurroq tahlil qiladi; sekinroq, lekin ko'proq ma'lumot.",
+          "flags": [
+            {
+              "flag": "--detailed-analysis",
+              "desc": "Chuqur tahlil."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --detailed-analysis"
+        },
+        "en": {
+          "summary": "Performs deeper per-parameter analysis. Slower but gives more information.",
+          "flags": [
+            {
+              "flag": "--detailed-analysis",
+              "desc": "Detailed analysis."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --detailed-analysis"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BG2TAS5TNRPXZP6QB",
+      "category": "mining",
+      "title": {
+        "uz": "Headless tasdiqlashni majburlash",
+        "en": "Force headless verification"
+      },
+      "command": "dalfox url {{URL}} --force-headless-verification",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik aniqlash ishlamasa, brauzer orqali tasdiqlashni majburan yoqadi.",
+          "flags": [
+            {
+              "flag": "--force-headless-verification",
+              "desc": "Brauzer tasdiqlash."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --force-headless-verification"
+        },
+        "en": {
+          "summary": "Forces browser-based verification when automatic detection does not work.",
+          "flags": [
+            {
+              "flag": "--force-headless-verification",
+              "desc": "Force headless verification."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --force-headless-verification"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BGS711Z07NQK8K0PQ",
+      "category": "headers",
+      "title": {
+        "uz": "Cookie bilan skan",
+        "en": "Scan with a cookie"
+      },
+      "command": "dalfox url {{URL}} -C 'session=<TOKEN>'",
+      "explanation": {
+        "uz": {
+          "summary": "Login qilingan sahifalarni test akkaunt cookie'si bilan skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Cookie qiymati."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/account?tab=1\" -C 'session=<TOKEN>'"
+        },
+        "en": {
+          "summary": "Scans authenticated pages using a test account's cookie.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Cookie value."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/account?tab=1\" -C 'session=<TOKEN>'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BGXNBJYKC72C7H676",
+      "category": "headers",
+      "title": {
+        "uz": "Cookie'ni raw so'rov faylidan olish",
+        "en": "Take cookies from a raw request"
+      },
+      "command": "dalfox url {{URL}} --cookie-from-raw {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Burp'dan saqlangan so'rov faylidan cookie'larni avtomatik oladi, qo'lda nusxalash shart emas.",
+          "flags": [
+            {
+              "flag": "--cookie-from-raw",
+              "desc": "Raw so'rov fayli."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/account?tab=1\" --cookie-from-raw request.txt"
+        },
+        "en": {
+          "summary": "Pulls cookies out of a saved Burp request file so you do not copy them by hand.",
+          "flags": [
+            {
+              "flag": "--cookie-from-raw",
+              "desc": "Raw request file."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/account?tab=1\" --cookie-from-raw request.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BHF364ZQ2NR259YSK",
+      "category": "input",
+      "title": {
+        "uz": "Aniq parametrni tekshirish",
+        "en": "Test a specific parameter"
+      },
+      "command": "dalfox url {{URL}} -p q",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan parametrni sinaydi; boshqalarini o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan parametr; takrorlash mumkin."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test&page=1\" -p q"
+        },
+        "en": {
+          "summary": "Tests only the named parameter and ignores the rest.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Parameter to test; can be repeated."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test&page=1\" -p q"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BJJXVCR0DZKTV1E5E",
+      "category": "modes",
+      "title": {
+        "uz": "Quvur (pipe) rejimi",
+        "en": "Pipeline mode"
+      },
+      "command": "cat {{FILE}} | dalfox pipe",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa vositalardan kelgan URL'larni stdin orqali qabul qiladi.",
+          "flags": [
+            {
+              "flag": "pipe",
+              "desc": "Pipe rejimi."
+            }
+          ],
+          "example": "cat urls.txt | dalfox pipe"
+        },
+        "en": {
+          "summary": "Accepts URLs from other tools through stdin.",
+          "flags": [
+            {
+              "flag": "pipe",
+              "desc": "Pipe mode."
+            }
+          ],
+          "example": "cat urls.txt | dalfox pipe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BK2T857BC245H68HY",
+      "category": "payloads",
+      "title": {
+        "uz": "Payloadbox payload'lari",
+        "en": "Payloadbox payloads"
+      },
+      "command": "dalfox url {{URL}} --remote-payloads payloadbox",
+      "explanation": {
+        "uz": {
+          "summary": "Payloadbox ro'yxatidagi XSS payload'lardan foydalanadi.",
+          "flags": [
+            {
+              "flag": "--remote-payloads",
+              "desc": "payloadbox manbasi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --remote-payloads payloadbox"
+        },
+        "en": {
+          "summary": "Uses the XSS payload list from Payloadbox.",
+          "flags": [
+            {
+              "flag": "--remote-payloads",
+              "desc": "payloadbox source."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --remote-payloads payloadbox"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BK3M6B9W554AH3Z0Q",
+      "category": "blind",
+      "title": {
+        "uz": "Blind XSS callback",
+        "en": "Blind XSS callback"
+      },
+      "command": "dalfox url {{URL}} -b https://example.com/callback",
+      "explanation": {
+        "uz": {
+          "summary": "Payload'larga callback URL qo'shadi; admin panel kabi keyinroq ochiladigan joyda ishlasa, serveringizga signal keladi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Blind XSS callback manzili (masalan interactsh yoki XSS Hunter)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/contact?msg=hi\" -b https://example.com/callback"
+        },
+        "en": {
+          "summary": "Adds a callback URL to payloads so you get a hit when they later fire somewhere else, such as an admin panel.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Blind XSS callback URL (for example Interactsh or XSS Hunter)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/contact?msg=hi\" -b https://example.com/callback"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BMG3WSSJ4P12Y15RR",
+      "category": "output",
+      "title": {
+        "uz": "Ranglarsiz chiqish",
+        "en": "Plain output without colors"
+      },
+      "command": "dalfox url {{URL}} --no-color --no-spinner",
+      "explanation": {
+        "uz": {
+          "summary": "Log fayllari va CI uchun ranglar va spinner'ni o'chiradi.",
+          "flags": [
+            {
+              "flag": "--no-color",
+              "desc": "Ranglarsiz."
+            },
+            {
+              "flag": "--no-spinner",
+              "desc": "Spinner'siz."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --no-color --no-spinner"
+        },
+        "en": {
+          "summary": "Turns off colors and the spinner for log files and CI.",
+          "flags": [
+            {
+              "flag": "--no-color",
+              "desc": "No colors."
+            },
+            {
+              "flag": "--no-spinner",
+              "desc": "No spinner."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --no-color --no-spinner"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BN3BMF8W7TYTRKW5H",
+      "category": "integration",
+      "title": {
+        "uz": "MCP server rejimi",
+        "en": "MCP server mode"
+      },
+      "command": "dalfox server --type mcp",
+      "explanation": {
+        "uz": {
+          "summary": "Dalfox'ni MCP server sifatida ishga tushiradi, AI agentlar uni vosita sifatida chaqirishi mumkin.",
+          "flags": [
+            {
+              "flag": "--type",
+              "desc": "rest yoki mcp."
+            }
+          ],
+          "example": "dalfox server --type mcp --host 127.0.0.1"
+        },
+        "en": {
+          "summary": "Runs dalfox as an MCP server so AI agents can call it as a tool.",
+          "flags": [
+            {
+              "flag": "--type",
+              "desc": "rest or mcp."
+            }
+          ],
+          "example": "dalfox server --type mcp --host 127.0.0.1"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BNHGFNP9B2JJ38Z58",
+      "category": "input",
+      "title": {
+        "uz": "HTTP metodni o'zgartirish",
+        "en": "Override the HTTP method"
+      },
+      "command": "dalfox url {{URL}} -X PUT -d 'bio=test'",
+      "explanation": {
+        "uz": {
+          "summary": "GET dan boshqa metodlar (PUT, PATCH, DELETE) bilan so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Metod nomi."
+            }
+          ],
+          "example": "dalfox url https://example.com/profile -X PUT -d 'bio=test'"
+        },
+        "en": {
+          "summary": "Sends requests with a method other than GET, such as PUT or PATCH.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Method name."
+            }
+          ],
+          "example": "dalfox url https://example.com/profile -X PUT -d 'bio=test'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BNKZAMJ9DJ0YMWRN9",
+      "category": "output",
+      "title": {
+        "uz": "PoC'ni curl ko'rinishida olish",
+        "en": "PoC as curl command"
+      },
+      "command": "dalfox url {{URL}} --poc-type curl",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir topilma uchun takrorlash mumkin bo'lgan curl buyrug'ini beradi; hisobotga qo'yish oson.",
+          "flags": [
+            {
+              "flag": "--poc-type",
+              "desc": "plain, curl, httpie yoki http-request."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --poc-type curl"
+        },
+        "en": {
+          "summary": "Produces a reproducible curl command for each finding, easy to paste into a report.",
+          "flags": [
+            {
+              "flag": "--poc-type",
+              "desc": "plain, curl, httpie or http-request."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --poc-type curl"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BP9ZZRZFJHSW8W3DZ",
+      "category": "payloads",
+      "title": {
+        "uz": "Faqat o'z payload'lar",
+        "en": "Only custom payloads"
+      },
+      "command": "dalfox url {{URL}} --custom-payload {{FILE}} --only-custom-payload",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki payload'larni o'chirib, faqat fayldagilarni sinaydi. Aniq filtrni aylanib o'tish ssenariylarini tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "--only-custom-payload",
+              "desc": "Faqat custom payload'lar."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --custom-payload payloads.txt --only-custom-payload"
+        },
+        "en": {
+          "summary": "Disables built-in payloads and tests only those from your file. Good for probing one specific filter-bypass idea.",
+          "flags": [
+            {
+              "flag": "--only-custom-payload",
+              "desc": "Only custom payloads."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --custom-payload payloads.txt --only-custom-payload"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BQAW91BVHY0PNNBBF",
+      "category": "modes",
+      "title": {
+        "uz": "Bitta URL, faqat tasdiqlangan topilmalar",
+        "en": "Stop at the first verified finding"
+      },
+      "command": "dalfox url {{URL}} --limit-result 1 --limit-result-type v",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi tasdiqlangan (verified) XSS topilgach to'xtaydi. Tez tekshiruv uchun.",
+          "flags": [
+            {
+              "flag": "--limit-result",
+              "desc": "Shuncha topilmadan keyin to'xtaydi."
+            },
+            {
+              "flag": "--limit-result-type",
+              "desc": "all, v (verified) yoki r (reflected)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --limit-result 1 --limit-result-type v"
+        },
+        "en": {
+          "summary": "Stops after the first verified XSS. Good for quick checks.",
+          "flags": [
+            {
+              "flag": "--limit-result",
+              "desc": "Stop after N findings."
+            },
+            {
+              "flag": "--limit-result-type",
+              "desc": "all, v (verified) or r (reflected)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --limit-result 1 --limit-result-type v"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BQHHJT080DYM5H67R",
+      "category": "input",
+      "title": {
+        "uz": "JSON body'ni skanerlash",
+        "en": "Scan a JSON body"
+      },
+      "command": "dalfox url {{URL}} -X POST -d '{\"name\":\"test\"}' -H 'Content-Type: application/json'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON API endpoint'larida maydon qiymatlarini XSS uchun tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "JSON body."
+            },
+            {
+              "flag": "-H",
+              "desc": "Content-Type header'i."
+            }
+          ],
+          "example": "dalfox url https://example.com/api/profile -X POST -d '{\"name\":\"test\"}' -H 'Content-Type: application/json'"
+        },
+        "en": {
+          "summary": "Tests field values of JSON API endpoints for XSS.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "JSON body."
+            },
+            {
+              "flag": "-H",
+              "desc": "Content-Type header."
+            }
+          ],
+          "example": "dalfox url https://example.com/api/profile -X POST -d '{\"name\":\"test\"}' -H 'Content-Type: application/json'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BREMKHXHQT23F50K9",
+      "category": "mining",
+      "title": {
+        "uz": "Faqat parametr tahlili",
+        "en": "Parameter discovery only"
+      },
+      "command": "dalfox url {{URL}} --only-discovery",
+      "explanation": {
+        "uz": {
+          "summary": "XSS payload yubormasdan faqat parametrlar va reflektsiyani aniqlaydi. Yengilroq razvedka.",
+          "flags": [
+            {
+              "flag": "--only-discovery",
+              "desc": "Skan o'rniga faqat tahlil."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --only-discovery"
+        },
+        "en": {
+          "summary": "Only analyses parameters and reflection without sending XSS payloads. A lighter reconnaissance pass.",
+          "flags": [
+            {
+              "flag": "--only-discovery",
+              "desc": "Analyse only, skip XSS scanning."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --only-discovery"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRF8HBMAGAJB7Y9MR",
+      "category": "headers",
+      "title": {
+        "uz": "Bearer token bilan API skani",
+        "en": "Scan with a bearer token"
+      },
+      "command": "dalfox url {{URL}} -H 'Authorization: Bearer <TOKEN>'",
+      "explanation": {
+        "uz": {
+          "summary": "Token bilan himoyalangan API endpoint'ni test akkaunt ma'lumotlari bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Authorization header'i."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/api/items?name=x\" -H 'Authorization: Bearer <TOKEN>'"
+        },
+        "en": {
+          "summary": "Tests a token-protected API endpoint with test-account credentials.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Authorization header."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/api/items?name=x\" -H 'Authorization: Bearer <TOKEN>'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRG68THJ3YX0E1BVX",
+      "category": "integration",
+      "title": {
+        "uz": "Versiyani tekshirish",
+        "en": "Check version"
+      },
+      "command": "dalfox version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan dalfox versiyasini ko'rsatadi.",
+          "flags": []
+        },
+        "en": {
+          "summary": "Prints the installed dalfox version.",
+          "flags": []
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRT3DYJRGNHX4AQE8",
+      "category": "headers",
+      "title": {
+        "uz": "Burp orqali proksi",
+        "en": "Send through Burp proxy"
+      },
+      "command": "dalfox url {{URL}} --proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarni proksi orqali yuboradi, shunda topilgan payload'ni Burp'da ko'rish mumkin.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proksi manzili."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --proxy http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Routes all requests through a proxy so you can inspect payloads in Burp.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proxy address."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --proxy http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRTVGWWG32JCNGF3Z",
+      "category": "output",
+      "title": {
+        "uz": "HAR faylga saqlash",
+        "en": "Save requests to HAR"
+      },
+      "command": "dalfox url {{URL}} --har-file-path scan-capture",
+      "explanation": {
+        "uz": {
+          "summary": "Skan so'rovlarini HAR faylga yozadi; keyin brauzer yoki Burp'da qayta ko'rish mumkin.",
+          "flags": [
+            {
+              "flag": "--har-file-path",
+              "desc": "HAR fayl yo'li."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --har-file-path scan-capture"
+        },
+        "en": {
+          "summary": "Writes scan requests to a HAR file for later review in a browser or Burp.",
+          "flags": [
+            {
+              "flag": "--har-file-path",
+              "desc": "HAR file path."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --har-file-path scan-capture"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRZ57AFK1JH14KKDE",
+      "category": "input",
+      "title": {
+        "uz": "Parametrlarni o'tkazib yuborish",
+        "en": "Ignore parameters"
+      },
+      "command": "dalfox url {{URL}} --ignore-param csrf_token --ignore-param session_id",
+      "explanation": {
+        "uz": {
+          "summary": "Token yoki sessiya kabi sinash kerak bo'lmagan parametrlarni chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "--ignore-param",
+              "desc": "O'tkazib yuboriladigan parametr."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test&csrf_token=abc\" --ignore-param csrf_token"
+        },
+        "en": {
+          "summary": "Skips parameters that should not be fuzzed, such as tokens or session identifiers.",
+          "flags": [
+            {
+              "flag": "--ignore-param",
+              "desc": "Parameter to skip."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test&csrf_token=abc\" --ignore-param csrf_token"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSBB67PA5VM6GWH8H",
+      "category": "blind",
+      "title": {
+        "uz": "Stored XSS: tartib raqamli trigger",
+        "en": "Stored XSS with sequence trigger"
+      },
+      "command": "dalfox sxss {{URL}} --trigger 'https://example.com/view?id=SEQNC' --sequence 1 --request-method POST -d 'title=test'",
+      "explanation": {
+        "uz": {
+          "summary": "Har yaratilgan yozuv raqami ortib boruvchi sahifalarda SEQNC o'rniga ketma-ket raqam qo'yadi.",
+          "flags": [
+            {
+              "flag": "--sequence",
+              "desc": "Boshlang'ich raqam."
+            },
+            {
+              "flag": "--request-method",
+              "desc": "Yuboriladigan metod."
+            }
+          ],
+          "example": "dalfox sxss https://example.com/post/new --trigger 'https://example.com/view?id=SEQNC' --sequence 1 --request-method POST -d 'title=test'"
+        },
+        "en": {
+          "summary": "For pages whose ID increases per created record, SEQNC is replaced with an incrementing number.",
+          "flags": [
+            {
+              "flag": "--sequence",
+              "desc": "Starting sequence number."
+            },
+            {
+              "flag": "--request-method",
+              "desc": "Method used for injection."
+            }
+          ],
+          "example": "dalfox sxss https://example.com/post/new --trigger 'https://example.com/view?id=SEQNC' --sequence 1 --request-method POST -d 'title=test'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BTE336NPGVRE5SEWS",
+      "category": "output",
+      "title": {
+        "uz": "Raw request/response bilan chiqarish",
+        "en": "Include raw request and response"
+      },
+      "command": "dalfox url {{URL}} --output-request --output-response",
+      "explanation": {
+        "uz": {
+          "summary": "Natijaga to'liq HTTP so'rov va javobni qo'shadi; dalil sifatida.",
+          "flags": [
+            {
+              "flag": "--output-request",
+              "desc": "Raw so'rovni qo'shadi."
+            },
+            {
+              "flag": "--output-response",
+              "desc": "Raw javobni qo'shadi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --output-request --output-response"
+        },
+        "en": {
+          "summary": "Adds the full HTTP request and response to the output as evidence.",
+          "flags": [
+            {
+              "flag": "--output-request",
+              "desc": "Include raw request."
+            },
+            {
+              "flag": "--output-response",
+              "desc": "Include raw response."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --output-request --output-response"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BVK182748M5821W1S",
+      "category": "payloads",
+      "title": {
+        "uz": "Kontekstga mos payload tanlash",
+        "en": "Context-aware payloads"
+      },
+      "command": "dalfox url {{URL}} --context-aware",
+      "explanation": {
+        "uz": {
+          "summary": "Reflektsiya joyiga (atribut, JS, HTML) qarab mos payload tanlaydi; kamroq so'rov bilan aniqroq natija.",
+          "flags": [
+            {
+              "flag": "--context-aware",
+              "desc": "Kontekstga mos payload tanlash."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --context-aware"
+        },
+        "en": {
+          "summary": "Picks payloads based on where the input is reflected (attribute, JS, HTML), giving more precise results with fewer requests.",
+          "flags": [
+            {
+              "flag": "--context-aware",
+              "desc": "Context-aware payload selection."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --context-aware"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BW2B7N3KQVGDV0PHB",
+      "category": "tuning",
+      "title": {
+        "uz": "WAF aniqlanganda sekinlashish",
+        "en": "Slow down when a WAF is detected"
+      },
+      "command": "dalfox url {{URL}} --waf-evasion",
+      "explanation": {
+        "uz": {
+          "summary": "WAF aniqlansa avtomatik ravishda worker=1 va 3 soniya kechikishga o'tadi.",
+          "flags": [
+            {
+              "flag": "--waf-evasion",
+              "desc": "WAF aniqlanganda tezlikni pasaytiradi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --waf-evasion"
+        },
+        "en": {
+          "summary": "Automatically drops to one worker and a 3 second delay when a WAF is detected.",
+          "flags": [
+            {
+              "flag": "--waf-evasion",
+              "desc": "Slow down on WAF detection."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --waf-evasion"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BW5BWPSZXWNGFM9C9",
+      "category": "payloads",
+      "title": {
+        "uz": "O'z payload'lar fayli",
+        "en": "Use a custom payload file"
+      },
+      "command": "dalfox url {{URL}} --custom-payload {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart payload'larga qo'shimcha ravishda o'zingizning payload ro'yxatingizni ishlatadi.",
+          "flags": [
+            {
+              "flag": "--custom-payload",
+              "desc": "Payload'lar fayli, har qatorda bittadan."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --custom-payload payloads.txt"
+        },
+        "en": {
+          "summary": "Adds your own payload list on top of the built-in ones.",
+          "flags": [
+            {
+              "flag": "--custom-payload",
+              "desc": "Payload file, one per line."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --custom-payload payloads.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BWDAJX119AGNS1QEB",
+      "category": "input",
+      "title": {
+        "uz": "Scope tashqarisi ro'yxati fayli",
+        "en": "Out-of-scope list from a file"
+      },
+      "command": "dalfox file {{FILE}} --out-of-scope-file {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqariladigan domenlarni fayldan o'qiydi, har qatorda bittadan.",
+          "flags": [
+            {
+              "flag": "--out-of-scope-file",
+              "desc": "Istisnolar fayli."
+            }
+          ],
+          "example": "dalfox file urls.txt --out-of-scope-file exclusions.txt"
+        },
+        "en": {
+          "summary": "Reads domains to exclude from a file, one per line.",
+          "flags": [
+            {
+              "flag": "--out-of-scope-file",
+              "desc": "File of excluded domains."
+            }
+          ],
+          "example": "dalfox file urls.txt --out-of-scope-file exclusions.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BWHHQJNY4F1DFVXP2",
+      "category": "headers",
+      "title": {
+        "uz": "Maxsus header qo'shish",
+        "en": "Add custom headers"
+      },
+      "command": "dalfox url {{URL}} -H 'X-Bug-Bounty: researcher' -H 'Accept-Language: en'",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovga header qo'shadi; dasturlar talab qiladigan identifikator header'lari uchun.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Header; takrorlash mumkin."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -H 'X-Bug-Bounty: researcher'"
+        },
+        "en": {
+          "summary": "Adds headers to every request, for example identification headers some programs require.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Header; can be repeated."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -H 'X-Bug-Bounty: researcher'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BWME1JS4GPZQTYDKZ",
+      "category": "modes",
+      "title": {
+        "uz": "HAR faylini skanerlash",
+        "en": "Scan a HAR file"
+      },
+      "command": "dalfox file {{FILE}} --har",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzer yoki proksidan olingan HAR fayldagi so'rovlarni skan qiladi.",
+          "flags": [
+            {
+              "flag": "--har",
+              "desc": "Faylni HAR formatida o'qiydi."
+            }
+          ],
+          "example": "dalfox file traffic-capture --har"
+        },
+        "en": {
+          "summary": "Scans requests recorded in a HAR file from a browser or proxy.",
+          "flags": [
+            {
+              "flag": "--har",
+              "desc": "Read the file as HAR."
+            }
+          ],
+          "example": "dalfox file traffic-capture --har"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BX36TDBEVGDW2WAWA",
+      "category": "payloads",
+      "title": {
+        "uz": "Event handler va teglar ro'yxati",
+        "en": "Enumerate event handlers and tags"
+      },
+      "command": "dalfox payload --entity-event-handler --entity-useful-tags",
+      "explanation": {
+        "uz": {
+          "summary": "Payload yasash uchun event handler va foydali teglar ro'yxatini beradi.",
+          "flags": [
+            {
+              "flag": "--entity-event-handler",
+              "desc": "Event handler'lar."
+            },
+            {
+              "flag": "--entity-useful-tags",
+              "desc": "Foydali teglar."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Lists event handlers and useful tags for building payloads.",
+          "flags": [
+            {
+              "flag": "--entity-event-handler",
+              "desc": "Event handlers."
+            },
+            {
+              "flag": "--entity-useful-tags",
+              "desc": "Useful tags."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BX8S9VJDK1AXQ39N9",
+      "category": "payloads",
+      "title": {
+        "uz": "Chuqur DOM XSS tekshiruvi",
+        "en": "Deep DOM XSS testing"
+      },
+      "command": "dalfox url {{URL}} --deep-domxss",
+      "explanation": {
+        "uz": {
+          "summary": "DOM XSS uchun ko'proq payload sinaydi; sekinroq, lekin chuqurroq.",
+          "flags": [
+            {
+              "flag": "--deep-domxss",
+              "desc": "Chuqur DOM XSS rejimi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/app?redirect=home\" --deep-domxss"
+        },
+        "en": {
+          "summary": "Tries more payloads for DOM XSS. Slower but more thorough.",
+          "flags": [
+            {
+              "flag": "--deep-domxss",
+              "desc": "Deep DOM XSS mode."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/app?redirect=home\" --deep-domxss"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BX9JEM89NYTBCC478",
+      "category": "modes",
+      "title": {
+        "uz": "Burp/ZAP raw so'rov faylini skanerlash",
+        "en": "Scan a raw Burp/ZAP request"
+      },
+      "command": "dalfox file {{FILE}} --rawdata",
+      "explanation": {
+        "uz": {
+          "summary": "Burp yoki ZAP'dan saqlangan to'liq HTTP so'rovni (metod, header, body) o'z holicha skan qiladi. Murakkab POST so'rovlar uchun qulay.",
+          "flags": [
+            {
+              "flag": "--rawdata",
+              "desc": "Faylni raw HTTP so'rov sifatida o'qiydi."
+            }
+          ],
+          "example": "dalfox file request.txt --rawdata"
+        },
+        "en": {
+          "summary": "Scans a full HTTP request saved from Burp or ZAP, keeping method, headers and body. Handy for complex POST requests.",
+          "flags": [
+            {
+              "flag": "--rawdata",
+              "desc": "Treat the file as raw HTTP request data."
+            }
+          ],
+          "example": "dalfox file request.txt --rawdata"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BXBBMTYNGRSJQ6QF1",
+      "category": "input",
+      "title": {
+        "uz": "Parametrlarni topishni o'tkazib yuborish",
+        "en": "Skip discovery phase"
+      },
+      "command": "dalfox url {{URL}} -p q --skip-discovery",
+      "explanation": {
+        "uz": {
+          "summary": "Discovery bosqichini tashlab, to'g'ridan-to'g'ri -p bilan berilgan parametrni sinaydi. -p majburiy.",
+          "flags": [
+            {
+              "flag": "--skip-discovery",
+              "desc": "Discovery bosqichini o'tkazib yuboradi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr (majburiy)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -p q --skip-discovery"
+        },
+        "en": {
+          "summary": "Skips discovery and tests the parameter given with -p directly. Requires -p.",
+          "flags": [
+            {
+              "flag": "--skip-discovery",
+              "desc": "Skip the discovery phase."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parameter (required)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -p q --skip-discovery"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BXPZD87KJQ04F7S0P",
+      "category": "modes",
+      "title": {
+        "uz": "Raw so'rovni HTTP orqali yuborish",
+        "en": "Force HTTP for raw data"
+      },
+      "command": "dalfox file {{FILE}} --rawdata --http",
+      "explanation": {
+        "uz": {
+          "summary": "Raw so'rov faylida sxema bo'lmasa, HTTPS o'rniga oddiy HTTP ishlatadi.",
+          "flags": [
+            {
+              "flag": "--http",
+              "desc": "Raw rejimda HTTP'ni majburlaydi."
+            }
+          ],
+          "example": "dalfox file request.txt --rawdata --http"
+        },
+        "en": {
+          "summary": "Uses plain HTTP instead of HTTPS when the raw request has no scheme.",
+          "flags": [
+            {
+              "flag": "--http",
+              "desc": "Force HTTP in raw data mode."
+            }
+          ],
+          "example": "dalfox file request.txt --rawdata --http"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BXTYSHMA8BCHNYZJN",
+      "category": "output",
+      "title": {
+        "uz": "JSONL formatda chiqarish",
+        "en": "JSONL output"
+      },
+      "command": "dalfox file {{FILE}} --format jsonl -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir topilma alohida JSON qator: oqim sifatida qayta ishlash qulay.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "jsonl formati."
+            }
+          ],
+          "example": "dalfox file urls.txt --format jsonl -o dalfox-jsonl"
+        },
+        "en": {
+          "summary": "Each finding is a separate JSON line, convenient for stream processing.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "jsonl format."
+            }
+          ],
+          "example": "dalfox file urls.txt --format jsonl -o dalfox-jsonl"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BXX9X08Q4P4XBZA5R",
+      "category": "tuning",
+      "title": {
+        "uz": "Parallel worker soni",
+        "en": "Set worker count"
+      },
+      "command": "dalfox url {{URL}} -w 20",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtdagi worker sonini kamaytiradi (standart 100). Serverni bosib qo'ymaslik uchun.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -w 20"
+        },
+        "en": {
+          "summary": "Lowers the number of concurrent workers (default 100) so the server is not overloaded.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Number of workers."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" -w 20"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BYJ86KC6NY471DXW5",
+      "category": "tuning",
+      "title": {
+        "uz": "Grepping'ni o'chirish",
+        "en": "Skip built-in grepping"
+      },
+      "command": "dalfox url {{URL}} --skip-grepping",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki grep qoidalarini o'chiradi (sezgir ma'lumot izlash), faqat XSS'ga e'tibor beradi.",
+          "flags": [
+            {
+              "flag": "--skip-grepping",
+              "desc": "Grep'ni o'chirish."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-grepping"
+        },
+        "en": {
+          "summary": "Disables built-in grep rules (sensitive data patterns) and focuses on XSS only.",
+          "flags": [
+            {
+              "flag": "--skip-grepping",
+              "desc": "Skip grepping."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --skip-grepping"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BYMQ80CC9DC9FQFWN",
+      "category": "modes",
+      "title": {
+        "uz": "Bitta URL'ni skanerlash",
+        "en": "Scan a single URL"
+      },
+      "command": "dalfox url {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL'dagi parametrlarni topib, reflected, DOM va boshqa XSS turlarini tekshiradi. Eng oddiy boshlanish nuqtasi.",
+          "flags": [
+            {
+              "flag": "url",
+              "desc": "Bitta nishon rejimi."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\""
+        },
+        "en": {
+          "summary": "Finds parameters on the given URL and tests for reflected, DOM and other XSS. The simplest place to start.",
+          "flags": [
+            {
+              "flag": "url",
+              "desc": "Single-target mode."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZ0HRRZGNTMZ7ARMF",
+      "category": "payloads",
+      "title": {
+        "uz": "Magic belgilarni sinash",
+        "en": "Magic character test"
+      },
+      "command": "dalfox url {{URL}} --magic-char-test",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi maxsus belgilar filtrlanishini (<, \", ' ...) ko'rsatadi; qo'lda payload tuzishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "--magic-char-test",
+              "desc": "Belgilar tahlili."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --magic-char-test"
+        },
+        "en": {
+          "summary": "Shows which special characters are filtered or encoded, helping you craft payloads manually.",
+          "flags": [
+            {
+              "flag": "--magic-char-test",
+              "desc": "Special-character analysis."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --magic-char-test"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZTNWJF8GSE04JNDM",
+      "category": "tuning",
+      "title": {
+        "uz": "So'rovlar orasida kechikish",
+        "en": "Add delay between requests"
+      },
+      "command": "dalfox url {{URL}} --delay 1000 -w 1",
+      "explanation": {
+        "uz": {
+          "summary": "Bir hostga so'rovlar orasida millisekund kechikish qo'shadi. Rate limit va WAF bloklaridan qochish uchun.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Millisekund."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --delay 1000 -w 1"
+        },
+        "en": {
+          "summary": "Adds a delay in milliseconds between requests to the same host, helping avoid rate limits and WAF blocks.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Milliseconds."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker count."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search?q=test\" --delay 1000 -w 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZZSHMQSVP9TEC4MX",
+      "category": "mining",
+      "title": {
+        "uz": "Mining uchun o'z wordlist",
+        "en": "Custom mining wordlist"
+      },
+      "command": "dalfox url {{URL}} --mining-dict-word {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yashirin parametrlarni topish uchun o'zingizning lug'atingizdan foydalanadi.",
+          "flags": [
+            {
+              "flag": "--mining-dict-word",
+              "desc": "Lug'at fayli (qisqa: -W)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search\" -W params.txt"
+        },
+        "en": {
+          "summary": "Uses your own wordlist to find hidden parameters.",
+          "flags": [
+            {
+              "flag": "--mining-dict-word",
+              "desc": "Wordlist file (short form -W)."
+            }
+          ],
+          "example": "dalfox url \"https://example.com/search\" -W params.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

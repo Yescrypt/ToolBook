@@ -1,0 +1,2117 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "john",
+    "name": "John the Ripper",
+    "section": "exploitation",
+    "description": {
+      "uz": "Offline parol auditi uchun klassik hash-cracking vositasi: lug'at, qoida, maska va incremental rejimlarni qo'llab-quvvatlaydi.",
+      "en": "The classic offline password-auditing tool: cracks hashes with wordlist, rule, mask and incremental attack modes."
+    },
+    "homepage": "https://www.openwall.com/john/",
+    "repo": "https://github.com/openwall/john",
+    "icon": {
+      "type": "letter",
+      "value": "J"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y john"
+      },
+      {
+        "method": "brew",
+        "command": "brew install john-jumbo"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/openwall/john"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy buyruqlar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "wordlist-attacks",
+      "order": 20,
+      "name": {
+        "uz": "Lug'at hujumlari",
+        "en": "Wordlist attacks"
+      }
+    },
+    {
+      "slug": "rules-mangling",
+      "order": 30,
+      "name": {
+        "uz": "Qoidalar (rules) va single crack",
+        "en": "Rules and single-crack mode"
+      }
+    },
+    {
+      "slug": "mask-bruteforce",
+      "order": 40,
+      "name": {
+        "uz": "Maska va brute-force",
+        "en": "Mask and brute-force"
+      }
+    },
+    {
+      "slug": "other-modes",
+      "order": 50,
+      "name": {
+        "uz": "Boshqa rejimlar (incremental, PRINCE, subsets)",
+        "en": "Other modes (incremental, PRINCE, subsets)"
+      }
+    },
+    {
+      "slug": "hash-prep",
+      "order": 60,
+      "name": {
+        "uz": "Hashlarni tayyorlash (*2john)",
+        "en": "Hash extraction (*2john helpers)"
+      }
+    },
+    {
+      "slug": "session-perf",
+      "order": 70,
+      "name": {
+        "uz": "Sessiya va unumdorlik",
+        "en": "Sessions and performance"
+      }
+    },
+    {
+      "slug": "filtering-tuning",
+      "order": 80,
+      "name": {
+        "uz": "Filtrlash va sozlash",
+        "en": "Filtering and tuning"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V51RJDZX0D4TT94C4SJSM9",
+      "category": "basics",
+      "title": {
+        "uz": "Standart rejimda cracking (avtomatik)",
+        "en": "Crack with default mode chain"
+      },
+      "command": "john {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Format ko'rsatilmasa, John hash fayldagi formatni avtomatik aniqlaydi va navbatma-navbat single-crack, wordlist va incremental rejimlarni ishga tushiradi. Ruxsat berilgan hash to'plamini tez tekshirish uchun birinchi qadam.",
+          "flags": [],
+          "example": "john hashes.txt"
+        },
+        "en": {
+          "summary": "Without an explicit format, John auto-detects the hash type and runs single-crack, wordlist and incremental modes in sequence. A good first step on an authorized hash dump.",
+          "flags": [],
+          "example": "john hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V51TRV2Z0B9X9EKMZNS8QK",
+      "category": "basics",
+      "title": {
+        "uz": "Hash formatini qo'lda belgilash",
+        "en": "Force a specific hash format"
+      },
+      "command": "john --format=raw-md5 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik aniqlash chalkashganda yoki bir faylda bir nechta format bo'lsa, formatni qo'lda belgilang. Format nomlarini --list=formats bilan ko'rish mumkin.",
+          "flags": [
+            {
+              "flag": "--format=NAME",
+              "desc": "Hash turini majburan belgilaydi (masalan raw-md5, nt, sha512crypt)."
+            }
+          ],
+          "example": "john --format=raw-md5 hashes.txt"
+        },
+        "en": {
+          "summary": "Forces the hash type when auto-detection is ambiguous or a file mixes multiple formats. List available names with --list=formats.",
+          "flags": [
+            {
+              "flag": "--format=NAME",
+              "desc": "Forces the hash type (e.g. raw-md5, nt, sha512crypt)."
+            }
+          ],
+          "example": "john --format=raw-md5 hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V51WRZXAKX3JC1T2HZG23S",
+      "category": "basics",
+      "title": {
+        "uz": "Qo'llab-quvvatlanadigan formatlarni sanash",
+        "en": "List supported hash formats"
+      },
+      "command": "john --list=formats",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan John qaysi hash/format nomlarini tushunishini ko'rsatadi. --format= bilan ishlatish uchun to'g'ri nomni topishda foydali.",
+          "flags": [
+            {
+              "flag": "--list=formats",
+              "desc": "Barcha qo'llab-quvvatlanadigan format nomlarini chop etadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Shows every hash/format name this John build understands. Useful for finding the exact name to pass to --format=.",
+          "flags": [
+            {
+              "flag": "--list=formats",
+              "desc": "Prints every supported format name."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V51Z03S01BWQ55DFTWHCMM",
+      "category": "basics",
+      "title": {
+        "uz": "Topilgan parollarni ko'rsatish",
+        "en": "Show cracked passwords"
+      },
+      "command": "john --show {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Pot-faylga (john's pot file) saqlangan natijalarni asl hash fayliga moslab chop etadi. Cracking tugagach yoki jarayonda natijani tekshirish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--show",
+              "desc": "john's pot file dagi topilgan parollarni hash fayl bilan solishtirib ko'rsatadi."
+            }
+          ],
+          "example": "john --show hashes.txt"
+        },
+        "en": {
+          "summary": "Matches already-cracked results in the pot file (john's pot file) against the original hash file. Use it during or after a run to review progress.",
+          "flags": [
+            {
+              "flag": "--show",
+              "desc": "Shows cracked passwords from john's pot file matched against the hash file."
+            }
+          ],
+          "example": "john --show hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5217FWWBWN037TEK6S9XS",
+      "category": "basics",
+      "title": {
+        "uz": "Hali ochilmagan hashlarni ko'rsatish",
+        "en": "Show only the uncracked hashes"
+      },
+      "command": "john --show=left {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "john's pot file da topilmagan qolgan hashlarni ro'yxatlaydi, shunda qolgan nishonlarga boshqa strategiya (masalan maska yoki boshqa lug'at) qo'llash mumkin.",
+          "flags": [
+            {
+              "flag": "--show=left",
+              "desc": "Faqat hali ochilmagan yozuvlarni chop etadi."
+            }
+          ],
+          "example": "john --show=left hashes.txt"
+        },
+        "en": {
+          "summary": "Lists the entries still missing from john's pot file, so you can target the remainder with a different wordlist or a mask attack.",
+          "flags": [
+            {
+              "flag": "--show=left",
+              "desc": "Prints only entries that are not yet cracked."
+            }
+          ],
+          "example": "john --show=left hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V523H67S2EGS6357H38KZF",
+      "category": "basics",
+      "title": {
+        "uz": "Hash fayl haqida formatlar ma'lumoti (JSON)",
+        "en": "Inspect hash formats in a file (JSON)"
+      },
+      "command": "john --show=formats {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni yuklamasdan, undagi qatorlar qaysi formatlarga mos kelishini JSON ko'rinishda chiqaradi. Hash fayl noma'lum manbadan bo'lsa, formatni avval shu bilan tekshirish qulay.",
+          "flags": [
+            {
+              "flag": "--show=formats",
+              "desc": "Fayldagi har bir qatorga mos keladigan format(lar)ni JSON sifatida chiqaradi."
+            }
+          ],
+          "example": "john --show=formats hashes.txt"
+        },
+        "en": {
+          "summary": "Reports, in JSON, which formats match the lines in a file without actually loading it for cracking. A quick sanity check before running a long attack.",
+          "flags": [
+            {
+              "flag": "--show=formats",
+              "desc": "Prints the matching format(s) for each line as JSON."
+            }
+          ],
+          "example": "john --show=formats hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V525HNQJSN243H7DK76TYB",
+      "category": "basics",
+      "title": {
+        "uz": "Benchmark/self-test o'tkazish",
+        "en": "Run a self-test benchmark"
+      },
+      "command": "john --test=30",
+      "explanation": {
+        "uz": {
+          "summary": "Mahalliy mashina har bir format uchun soniyada necha hash tekshira olishini o'lchaydi. Qancha vaqt ketishini baholash uchun hujumdan oldin ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--test=TIME",
+              "desc": "Har bir formatni shuncha soniya davomida benchmark qiladi."
+            }
+          ],
+          "example": "john --test=30"
+        },
+        "en": {
+          "summary": "Measures how many hashes per second this machine can try for each format. Run it before a long attack to estimate how long it will take.",
+          "flags": [
+            {
+              "flag": "--test=TIME",
+              "desc": "Benchmarks each format for the given number of seconds."
+            }
+          ],
+          "example": "john --test=30"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V527QYT3QZR6MSH5HGB3SR",
+      "category": "wordlist-attacks",
+      "title": {
+        "uz": "Oddiy lug'at hujumi",
+        "en": "Plain wordlist attack"
+      },
+      "command": "john --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan lug'atdagi so'zlarni to'g'ridan-to'g'ri, hech qanday o'zgartirishsiz kandidat sifatida sinaydi. Oson/ko'p uchraydigan parollarni tez topish uchun eng tezkor usul.",
+          "flags": [
+            {
+              "flag": "--wordlist=FILE",
+              "desc": "So'zlarni shu fayldan o'qiydi."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Tries every word in the wordlist as a candidate, unmodified. The fastest way to catch weak or reused passwords.",
+          "flags": [
+            {
+              "flag": "--wordlist=FILE",
+              "desc": "Reads candidate words from this file."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V529TJNPJGWYA5J2D6NDTQ",
+      "category": "wordlist-attacks",
+      "title": {
+        "uz": "Lug'at + standart qoidalar",
+        "en": "Wordlist with default mangling rules"
+      },
+      "command": "john --wordlist={{WORDLIST}} --rules {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir lug'at so'ziga john.conf dagi standart mangling qoidalarini (katta-kichik harf, raqam qo'shish, leet almashtirish va h.k.) qo'llab, variantlarni ham sinaydi. Sof lug'atdan ko'proq hash topadi.",
+          "flags": [
+            {
+              "flag": "--rules",
+              "desc": "Standart (Wordlist) qoida bo'limidan mangling qoidalarini yoqadi."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules hashes.txt"
+        },
+        "en": {
+          "summary": "Applies john.conf's default mangling rules (case changes, appended digits, leet substitutions, etc.) on top of each wordlist word. Catches more hashes than a plain wordlist run.",
+          "flags": [
+            {
+              "flag": "--rules",
+              "desc": "Enables mangling rules from the default (Wordlist) rule section."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52BX0EW0MMGK3AJ4S94PJ",
+      "category": "wordlist-attacks",
+      "title": {
+        "uz": "Jumbo qoidalar to'plami bilan lug'at hujumi",
+        "en": "Wordlist attack with the Jumbo rule set"
+      },
+      "command": "john --wordlist={{WORDLIST}} --rules=Jumbo {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "jumbo nashridagi keng qamrovli \"Jumbo\" qoida to'plamini qo'llaydi: standart qoidalardan ko'proq variant yaratadi, ammo sekinroq ishlaydi. Vaqt ko'proq bo'lganda standart --rules o'rniga ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--rules=SECTION",
+              "desc": "john.conf dagi ko'rsatilgan qoida bo'limini (bu yerda Jumbo) ishlatadi."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules=Jumbo hashes.txt"
+        },
+        "en": {
+          "summary": "Applies jumbo's broader \"Jumbo\" rule set, generating many more candidate variants than the default rules at the cost of speed. Use it when you have more time to spend.",
+          "flags": [
+            {
+              "flag": "--rules=SECTION",
+              "desc": "Uses the named rule section from john.conf (here, Jumbo)."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules=Jumbo hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52E51TGTPFDZ6R2S6M9JR",
+      "category": "wordlist-attacks",
+      "title": {
+        "uz": "Darhol qoidani belgilab lug'atni ishlatish",
+        "en": "Apply an immediate inline rule to a wordlist"
+      },
+      "command": "john --wordlist={{WORDLIST}} --rules=:'c $1 $2 $3' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "john.conf ni tahrirlamasdan, bir martalik mangling qoidasini to'g'ridan-to'g'ri buyruq qatorida beradi (bu misolda so'zning bosh harfini katta qilib, oxiriga \"123\" qo'shadi). Tez tajriba o'tkazish uchun qulay.",
+          "flags": [
+            {
+              "flag": "--rules=:rule",
+              "desc": "Fayl bo'limiga murojaat qilmasdan, bitta \"immediate\" qoidani o'qiydi."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules=:'c $1 $2 $3' hashes.txt"
+        },
+        "en": {
+          "summary": "Passes a one-off mangling rule on the command line without editing john.conf (this example capitalizes the first letter and appends \"123\"). Handy for quick experiments.",
+          "flags": [
+            {
+              "flag": "--rules=:rule",
+              "desc": "Reads a single \"immediate\" rule instead of referencing a config section."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules=:'c $1 $2 $3' hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52HT8GDYN834DM90ANT20",
+      "category": "wordlist-attacks",
+      "title": {
+        "uz": "Lug'atni standart kirishdan (stdin) o'qish",
+        "en": "Read wordlist candidates from stdin"
+      },
+      "command": "{{FILE}} --wordlist --stdin",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlar faylda emas, boshqa buyruqning chiqishida bo'lsa (masalan kombinator yoki maxsus generator), uni quvur orqali to'g'ridan-to'g'ri John ga uzatadi. Komanda nomini amaldagi hash faylga almashtirib ishlating.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "So'zlarni fayldan emas, standart kirishdan o'qiydi."
+            }
+          ],
+          "example": "crunch 4 6 | john --wordlist --stdin hashes.txt"
+        },
+        "en": {
+          "summary": "When candidates come from another program's output (a combinator or custom generator) rather than a file, pipe them straight into John. Replace the placeholder with the real hash file.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Reads candidate words from standard input instead of a file."
+            }
+          ],
+          "example": "crunch 4 6 | john --wordlist --stdin hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52MX0GJ2KBV98ZR5BBKHF",
+      "category": "rules-mangling",
+      "title": {
+        "uz": "Single-crack rejimi (foydalanuvchi nomidan parol taxmin qilish)",
+        "en": "Single-crack mode (guess from account/GECOS data)"
+      },
+      "command": "john --single {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hash fayldagi foydalanuvchi nomi, to'liq ism va boshqa GECOS maydonlaridan parol kandidatlari hosil qiladi (masalan \"ali\" uchun \"ali123\"). Juda tez va ko'pincha /etc/passwd uslubidagi fayllarda samarali bo'lgan dastlabki qadam.",
+          "flags": [
+            {
+              "flag": "--single",
+              "desc": "Standart bo'lim bilan single-crack rejimini yoqadi."
+            }
+          ],
+          "example": "john --single passwd.txt"
+        },
+        "en": {
+          "summary": "Derives candidate passwords from usernames, full names and other GECOS fields in the hash file (e.g. \"ali\" yields \"ali123\"). Very fast, and often effective against passwd-style files, as a first pass.",
+          "flags": [
+            {
+              "flag": "--single",
+              "desc": "Enables single-crack mode with the default section."
+            }
+          ],
+          "example": "john --single passwd.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52RS6GQGMCVW07R1DFB7E",
+      "category": "rules-mangling",
+      "title": {
+        "uz": "Single-crack + statik seed so'zlar",
+        "en": "Single-crack with static seed words"
+      },
+      "command": "john --single --single-seed={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "GECOS maydonlaridan tashqari, har bir foydalanuvchi uchun qo'shimcha umumiy seed so'zlar (masalan kompaniya nomi, mavsum) qo'shadi. Kontekstga mos qisqa so'zlar ro'yxati bo'lganda single-crack samarasini oshiradi.",
+          "flags": [
+            {
+              "flag": "--single-seed=WORD[,WORD]",
+              "desc": "Barcha foydalanuvchilar uchun statik seed so'z(lar)ni qo'shadi; WORD o'rniga faylni belgilash ham mumkin."
+            }
+          ],
+          "example": "john --single --single-seed=seeds.txt passwd.txt"
+        },
+        "en": {
+          "summary": "Adds extra shared seed words (e.g. a company name or season) on top of each account's GECOS fields. Boosts single-crack when you have a short list of context-relevant words.",
+          "flags": [
+            {
+              "flag": "--single-seed=WORD[,WORD]",
+              "desc": "Adds static seed word(s) for every account; can also point at a file."
+            }
+          ],
+          "example": "john --single --single-seed=seeds.txt passwd.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52VXE2D32525AD2D03RM5",
+      "category": "rules-mangling",
+      "title": {
+        "uz": "Pot-fayldan loopback (topilgan parollarni qayta ishlatish)",
+        "en": "Loopback mode (reuse cracked passwords as seeds)"
+      },
+      "command": "john --loopback {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldingi seansda john's pot file ga yozilgan topilgan parollarni yangi lug'at sifatida qayta ishlatadi (odatda qoidalar bilan birga). Katta hash to'plamida bir foydalanuvchida topilgan naqsh boshqalarida ham ishlashini tekshirish uchun foydali.",
+          "flags": [
+            {
+              "flag": "--loopback[=FILE]",
+              "desc": "Pot-fayldan (yoki ko'rsatilgan fayldan) so'zlarni ajratib, lug'at sifatida ishlatadi."
+            }
+          ],
+          "example": "john --loopback --rules hashes.txt"
+        },
+        "en": {
+          "summary": "Feeds back already-cracked passwords from john's pot file as a fresh wordlist, usually combined with rules. Useful on a large hash set where one person's pattern might also match others.",
+          "flags": [
+            {
+              "flag": "--loopback[=FILE]",
+              "desc": "Extracts words from the pot file (or a given file) and uses them as a wordlist."
+            }
+          ],
+          "example": "john --loopback --rules hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V52YX1TNW4BP0Z0FT5E82N",
+      "category": "rules-mangling",
+      "title": {
+        "uz": "Boshqa rejim ustiga qo'shimcha (stack) qoidalar",
+        "en": "Stacked rules on top of another mode"
+      },
+      "command": "john --mask=?u?l?l?l?l?d?d --rules-stack=Jumbo {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qoidalarni asosiy rejimning o'ziga qo'shib emas, uning natijasiga ustiga qo'shib (stack) qo'llaydi. Bu, odatda qoidalarni qo'llab bo'lmaydigan maska yoki incremental kabi rejimlarga ham mangling qo'shish imkonini beradi.",
+          "flags": [
+            {
+              "flag": "--rules-stack=SECTION",
+              "desc": "Asosiy rejim kandidatlariga, oldin boshqa qoidalar qo'llanganidan keyin, qo'shimcha qoidalarni qo'llaydi."
+            }
+          ],
+          "example": "john --mask=?u?l?l?l?l?d?d --rules-stack=Jumbo hashes.txt"
+        },
+        "en": {
+          "summary": "Applies rules on top of whatever mode is already producing candidates, instead of replacing its logic. This lets you add mangling to modes, like mask or incremental, that otherwise don't support rules on their own.",
+          "flags": [
+            {
+              "flag": "--rules-stack=SECTION",
+              "desc": "Applies additional rules to a mode's candidates after any rules it already used."
+            }
+          ],
+          "example": "john --mask=?u?l?l?l?l?d?d --rules-stack=Jumbo hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V534ZH172B6MFPMQMQNNEV",
+      "category": "mask-bruteforce",
+      "title": {
+        "uz": "Maska rejimida kandidatlar hosil qilish",
+        "en": "Mask-mode candidate generation"
+      },
+      "command": "john --mask=?u?l?l?l?l?d?d?d {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lum uzunlik/tuzilishdagi parollarni (katta harf + 4 kichik harf + 3 raqam kabi) to'liq qidiradi. Parol siyosati yoki naqshi ma'lum bo'lganda, lug'atdan ko'ra aniqroq va samarali.",
+          "flags": [
+            {
+              "flag": "--mask=MASK",
+              "desc": "?u katta harf, ?l kichik harf, ?d raqam, ?s belgi, ?a har qanday bosiladigan belgi kabi klasslardan iborat shablon."
+            }
+          ],
+          "example": "john --mask=?u?l?l?l?l?d?d?d hashes.txt"
+        },
+        "en": {
+          "summary": "Exhaustively tries passwords of a known shape (one uppercase, 4 lowercase, 3 digits in this example). More precise and efficient than a wordlist when you know the password policy or pattern.",
+          "flags": [
+            {
+              "flag": "--mask=MASK",
+              "desc": "A pattern built from character classes: ?u uppercase, ?l lowercase, ?d digit, ?s symbol, ?a any printable."
+            }
+          ],
+          "example": "john --mask=?u?l?l?l?l?d?d?d hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53693195XR8QFAW9TBDJ1",
+      "category": "mask-bruteforce",
+      "title": {
+        "uz": "Lug'at so'ziga maska qo'shib kengaytirish",
+        "en": "Append a mask suffix to wordlist words"
+      },
+      "command": "john --wordlist={{WORDLIST}} --mask=?w?d?d {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "?w belgisi lug'atdagi asl so'zni bildiradi, shu bilan har bir so'zga ikki raqam qo'shib sinaydi (parol1 kabi oddiy odatlarga mos). Lug'at va maska rejimlarini birlashtirish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--mask=MASK",
+              "desc": "?w maska ichida lug'at so'zini ifodalaydi, shu bilan maska uni kengaytiradi."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --mask=?w?d?d hashes.txt"
+        },
+        "en": {
+          "summary": "The ?w placeholder stands for the original wordlist word, so this appends two digits to every word (matching habits like password12). Combines wordlist and mask modes in one pass.",
+          "flags": [
+            {
+              "flag": "--mask=MASK",
+              "desc": "?w inside a mask represents the wordlist word being extended."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --mask=?w?d?d hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V537S1HBCVRVC23AMSC9CM",
+      "category": "mask-bruteforce",
+      "title": {
+        "uz": "Maska uzunligini oshirib borish (increment)",
+        "en": "Incrementing mask length"
+      },
+      "command": "john --mask=?l?l?l?l?l?l?l?l --increment=6 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan maksimal uzunlikdan boshlab, qisqaroq uzunliklarni ham (--increment da ko'rsatilgan minimumgacha) avtomatik sinaydi, shunda uzunlikni oldindan aniq bilish shart emas.",
+          "flags": [
+            {
+              "flag": "--increment[=MODE]",
+              "desc": "Maska/incremental uzunligini kengaytirish rejimini yoqadi."
+            }
+          ],
+          "example": "john --mask=?l?l?l?l?l?l?l?l --increment=6 hashes.txt"
+        },
+        "en": {
+          "summary": "Starting from the mask's full length, also tries shorter lengths down to the given minimum, so you don't need to know the exact length in advance.",
+          "flags": [
+            {
+              "flag": "--increment[=MODE]",
+              "desc": "Enables length-incrementing for mask/incremental mode."
+            }
+          ],
+          "example": "john --mask=?l?l?l?l?l?l?l?l --increment=6 hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V539C9E7HP55S7T8KC9913",
+      "category": "mask-bruteforce",
+      "title": {
+        "uz": "Maxsus belgilar to'plami bilan maska",
+        "en": "Mask with a custom charset"
+      },
+      "command": "john -1=?l?u -2=?d?s --mask=?1?1?1?1?2?2 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'z klassingizni (?1, ?2 ...) belgilab, maskani ixtiyoriy belgi to'plamiga moslashtiradi. Masalan bu yerda birinchi 4 belgi katta/kichik harf, oxirgi 2 belgi raqam yoki simvol bo'lishi kerak.",
+          "flags": [
+            {
+              "flag": "-1=CS",
+              "desc": "?1 klassini belgilangan belgilar to'plami bilan ta'riflaydi (bu yerda katta+kichik harf)."
+            },
+            {
+              "flag": "-2=CS",
+              "desc": "?2 klassini belgilaydi (bu yerda raqam+simvol)."
+            }
+          ],
+          "example": "john -1=?l?u -2=?d?s --mask=?1?1?1?1?2?2 hashes.txt"
+        },
+        "en": {
+          "summary": "Defines your own character classes (?1, ?2 ...) and uses them inside the mask. Here the first four positions are letters and the last two are digits or symbols.",
+          "flags": [
+            {
+              "flag": "-1=CS",
+              "desc": "Defines the ?1 class as the given character set (here letters, mixed case)."
+            },
+            {
+              "flag": "-2=CS",
+              "desc": "Defines the ?2 class (here digits plus symbols)."
+            }
+          ],
+          "example": "john -1=?l?u -2=?d?s --mask=?1?1?1?1?2?2 hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53BM75HC2QY29S9ADYX0C",
+      "category": "mask-bruteforce",
+      "title": {
+        "uz": "Faqat kandidatlarni chop etish (stdout)",
+        "en": "Print candidates only (no cracking)"
+      },
+      "command": "john --mask=?l?l?l?l?d?d --stdout",
+      "explanation": {
+        "uz": {
+          "summary": "Hash fayl bermasdan, John qaysi kandidatlarni sinab ko'rayotganini ekranga chiqaradi. Maskani sinab ko'rish yoki kandidatlarni boshqa vositaga (masalan hashcat) uzatish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--stdout[=LENGTH]",
+              "desc": "Cracking qilmasdan, hosil bo'lgan kandidat parollarni chop etadi; LENGTH bilan uzunlikni kesish mumkin."
+            }
+          ],
+          "example": "john --mask=?l?l?l?l?d?d --stdout | head"
+        },
+        "en": {
+          "summary": "Prints the candidates John would try, without cracking any hash. Good for sanity-checking a mask or piping candidates into another tool (e.g. hashcat).",
+          "flags": [
+            {
+              "flag": "--stdout[=LENGTH]",
+              "desc": "Prints generated candidates instead of cracking; LENGTH optionally truncates them."
+            }
+          ],
+          "example": "john --mask=?l?l?l?l?d?d --stdout | head"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53F1KZ32W8QV7E89AXPPZ",
+      "category": "other-modes",
+      "title": {
+        "uz": "Incremental (to'liq brute-force) rejimi",
+        "en": "Incremental (full brute-force) mode"
+      },
+      "command": "john --incremental=Digits {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "john.conf dagi belgi chastotasi statistikasiga asoslanib, barcha mumkin bo'lgan kombinatsiyalarni ehtimollik tartibida sinaydi. Qisqa yoki raqamli parollar (bu yerda Digits bo'limi) uchun oxirgi chora sifatida ishlatiladi, chunki juda sekin bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "--incremental[=MODE]",
+              "desc": "john.conf dagi ko'rsatilgan incremental bo'limidan foydalanib, to'liq qidiruvni ishga tushiradi."
+            }
+          ],
+          "example": "john --incremental=Digits hashes.txt"
+        },
+        "en": {
+          "summary": "Tries every possible combination in order of statistical likelihood, based on character-frequency data in john.conf. A last resort for short or numeric passwords (the Digits section here), since it can be very slow.",
+          "flags": [
+            {
+              "flag": "--incremental[=MODE]",
+              "desc": "Runs exhaustive search using the named incremental section from john.conf."
+            }
+          ],
+          "example": "john --incremental=Digits hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53GVZ5CT6D9FZH2YTR6W8",
+      "category": "other-modes",
+      "title": {
+        "uz": "PRINCE rejimi bilan birikma generatsiyasi",
+        "en": "PRINCE-mode combinator attack"
+      },
+      "command": "john --prince={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "PRINCE algoritmi lug'atdagi so'zlarni zanjir shaklida birlashtirib (masalan \"parol\"+\"2024\") kandidatlar hosil qiladi, lug'at uzunligi cheklangan bo'lsa ham ko'p birikmalarni qamrab oladi. Qo'shma so'zlardan iborat parollarga qarshi samarali.",
+          "flags": [
+            {
+              "flag": "--prince[=FILE]",
+              "desc": "PRINCE rejimini yoqib, berilgan fayldan elementlarni zanjirlab birlashtiradi."
+            }
+          ],
+          "example": "john --prince=words.txt hashes.txt"
+        },
+        "en": {
+          "summary": "The PRINCE algorithm chains wordlist elements together (e.g. \"password\"+\"2024\") to build candidates, covering many combinations even from a small wordlist. Effective against passwords built from concatenated words.",
+          "flags": [
+            {
+              "flag": "--prince[=FILE]",
+              "desc": "Enables PRINCE mode, chaining elements from the given file."
+            }
+          ],
+          "example": "john --prince=words.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53JA83WH7T1X100J6B517",
+      "category": "other-modes",
+      "title": {
+        "uz": "PRINCE kalit maydonini baholash",
+        "en": "Estimate the PRINCE keyspace"
+      },
+      "command": "john --prince={{WORDLIST}} --prince-keyspace {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Haqiqiy cracking boshlanmasdan, PRINCE rejimida necha kandidat hosil bo'lishini (skip/limit hisobga olinmasdan) hisoblab chop etadi. Vaqtni rejalashtirish uchun foydali.",
+          "flags": [
+            {
+              "flag": "--prince-keyspace",
+              "desc": "Faqat umumiy kalit maydoni hajmini ko'rsatadi."
+            }
+          ],
+          "example": "john --prince=words.txt --prince-keyspace hashes.txt"
+        },
+        "en": {
+          "summary": "Reports how many candidates PRINCE mode would generate (ignoring skip/limit), without actually cracking anything. Useful for planning run time.",
+          "flags": [
+            {
+              "flag": "--prince-keyspace",
+              "desc": "Shows just the total keyspace size and exits."
+            }
+          ],
+          "example": "john --prince=words.txt --prince-keyspace hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53ME873MA1Q19V1GX17VX",
+      "category": "other-modes",
+      "title": {
+        "uz": "Markov rejimi (statistik ehtimollik bo'yicha)",
+        "en": "Markov-chain candidate generation"
+      },
+      "command": "john --markov=200 --mkv-stats={{FILE}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldindan tayyorlangan statistik fayl (mkv-stats) asosida, belgilar ketma-ketligi ehtimolligi bo'yicha eng yaqin kandidatlardan boshlab qidiruv olib boradi. Incremental rejimga o'xshaydi, lekin ehtimollik chegarasini (threshold) nozikroq boshqarish imkonini beradi.",
+          "flags": [
+            {
+              "flag": "--markov[=OPTIONS]",
+              "desc": "Markov rejimini yoqadi; raqam ehtimollik chegarasini bildiradi."
+            },
+            {
+              "flag": "--mkv-stats=FILE",
+              "desc": "Markov statistikasi saqlangan faylni belgilaydi."
+            }
+          ],
+          "example": "john --markov=200 --mkv-stats=stats.db hashes.txt"
+        },
+        "en": {
+          "summary": "Searches in order of estimated likelihood based on a precomputed statistics file (mkv-stats). Similar in spirit to incremental mode but gives finer control over the probability threshold.",
+          "flags": [
+            {
+              "flag": "--markov[=OPTIONS]",
+              "desc": "Enables Markov mode; the number sets the probability threshold."
+            },
+            {
+              "flag": "--mkv-stats=FILE",
+              "desc": "Points at the file holding Markov statistics."
+            }
+          ],
+          "example": "john --markov=200 --mkv-stats=stats.db hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53P8MTR648P75BXTT5W98",
+      "category": "other-modes",
+      "title": {
+        "uz": "Subsets rejimi (kam belgili parollar)",
+        "en": "Subsets mode (limited-alphabet passwords)"
+      },
+      "command": "john --subsets=?l?d --mask=?1?1?1?1?1?1 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgi to'plami katta bo'lsa-da, haqiqiy parolda faqat kichik qism ishlatilganini hisobga olib qidiradi (masalan 6 ta belgidan iborat parolda faqat 3-4 xil belgi takrorlanadi). To'liq brute-force dan tezroq, lug'atdan kengroq qamrovli.",
+          "flags": [
+            {
+              "flag": "--subsets=CHARSET",
+              "desc": "Qidiruv uchun umumiy belgi to'plamini belgilaydi, lekin har bir kandidat shu to'plamning kichik qismini ishlatadi."
+            }
+          ],
+          "example": "john --subsets=?l?d --mask=?1?1?1?1?1?1 hashes.txt"
+        },
+        "en": {
+          "summary": "Assumes the real password only reuses a small subset of a larger charset (e.g. a 6-character password with only 3-4 distinct characters). Faster than full brute-force, broader than a wordlist.",
+          "flags": [
+            {
+              "flag": "--subsets=CHARSET",
+              "desc": "Defines the overall character set to search, while each candidate only draws from a small subset of it."
+            }
+          ],
+          "example": "john --subsets=?l?d --mask=?1?1?1?1?1?1 hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53RF0YATR8SMD0F00G9E9",
+      "category": "other-modes",
+      "title": {
+        "uz": "Tashqi (external) rejim/filtr",
+        "en": "External mode / candidate filter"
+      },
+      "command": "john --external=Filter_lanman --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "john.conf dagi C-ga o'xshash kichik tilda yozilgan maxsus generator/filtr funksiyalarini yoqadi; bu misolda kandidatlarni LANMAN qoidalariga (12 belgigacha, katta harf) moslab filtrlaydi. Standart rejimlar yetarli bo'lmagan maxsus holatlar uchun.",
+          "flags": [
+            {
+              "flag": "--external=MODE",
+              "desc": "john.conf dagi ko'rsatilgan External bo'limini (generator yoki filtr) yoqadi."
+            }
+          ],
+          "example": "john --external=Filter_lanman --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Enables a custom generator or filter written in john's small C-like scripting language inside john.conf; this example filters candidates to LANMAN-style rules (up to 12 chars, uppercased). For edge cases the built-in modes don't cover.",
+          "flags": [
+            {
+              "flag": "--external=MODE",
+              "desc": "Enables the named External section (a generator or filter) from john.conf."
+            }
+          ],
+          "example": "john --external=Filter_lanman --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53WA053Y0G6ZMACAWG6SD",
+      "category": "hash-prep",
+      "title": {
+        "uz": "ZIP arxividan hash chiqarish",
+        "en": "Extract a crackable hash from a ZIP archive"
+      },
+      "command": "zip2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol bilan himoyalangan ZIP arxividan John tushunadigan hash formatini ajratib oladi. Natijadagi faylni keyin oddiy john buyrug'iga beriladi.",
+          "flags": [],
+          "example": "zip2john secret.zip > zip.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-compatible hash from a password-protected ZIP archive. Feed the resulting file to a normal john run.",
+          "flags": [],
+          "example": "zip2john secret.zip > zip.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53Y3MX52DDYMHAMKT479Y",
+      "category": "hash-prep",
+      "title": {
+        "uz": "SSH shaxsiy kalitidan hash chiqarish",
+        "en": "Extract a hash from an encrypted SSH private key"
+      },
+      "command": "ssh2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol bilan shifrlangan SSH shaxsiy kalitidan (id_rsa va h.k.) parol-frazani tekshirish uchun hash ajratadi. Ruxsat berilgan audit doirasida topilgan kalit faylga nisbatan ishlatiladi.",
+          "flags": [],
+          "example": "ssh2john id_rsa > ssh.txt"
+        },
+        "en": {
+          "summary": "Extracts a hash from a passphrase-encrypted SSH private key (id_rsa, etc.) so the passphrase can be audited. Use it on a key file found within an authorized assessment's scope.",
+          "flags": [],
+          "example": "ssh2john id_rsa > ssh.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V53ZQXT94AXE8X9HYXG6GZ",
+      "category": "hash-prep",
+      "title": {
+        "uz": "PDF fayldan hash chiqarish",
+        "en": "Extract a hash from a password-protected PDF"
+      },
+      "command": "pdf2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ochish yoki tahrirlash parollari bilan himoyalangan PDF fayldan John formatidagi hashni ajratadi.",
+          "flags": [],
+          "example": "pdf2john document.pdf > pdf.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-format hash from a PDF protected with an open or edit password.",
+          "flags": [],
+          "example": "pdf2john document.pdf > pdf.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5412NMG8SR44X76PD82CV",
+      "category": "hash-prep",
+      "title": {
+        "uz": "MS Office fayldan hash chiqarish",
+        "en": "Extract a hash from a protected MS Office document"
+      },
+      "command": "office2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol bilan shifrlangan Word/Excel/PowerPoint (.docx, .xlsx, .pptx va eski formatlar) fayldan John formatidagi hashni ajratadi.",
+          "flags": [],
+          "example": "office2john report.xlsx > office.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-format hash from a password-encrypted Word/Excel/PowerPoint file (.docx, .xlsx, .pptx and legacy formats).",
+          "flags": [],
+          "example": "office2john report.xlsx > office.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V542CXEGSZ3W707WH9EEZA",
+      "category": "hash-prep",
+      "title": {
+        "uz": "RAR arxividan hash chiqarish",
+        "en": "Extract a hash from a RAR archive"
+      },
+      "command": "rar2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol bilan himoyalangan RAR (RAR3 yoki RAR5) arxividan John formatidagi hashni ajratadi.",
+          "flags": [],
+          "example": "rar2john archive.rar > rar.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-format hash from a password-protected RAR (RAR3 or RAR5) archive.",
+          "flags": [],
+          "example": "rar2john archive.rar > rar.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V543RRDH5RQW5F9NK2CR37",
+      "category": "hash-prep",
+      "title": {
+        "uz": "KeePass bazasidan hash chiqarish",
+        "en": "Extract a hash from a KeePass database"
+      },
+      "command": "keepass2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Master parol bilan himoyalangan KeePass (.kdbx) bazasidan John formatidagi hashni ajratadi. Avtorizatsiya doirasidagi parol menejeri bazasini auditdan o'tkazishda ishlatiladi.",
+          "flags": [],
+          "example": "keepass2john vault.db > keepass.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-format hash from a master-password-protected KeePass (.kdbx) database. Used when auditing a password-manager vault that is within the engagement's scope.",
+          "flags": [],
+          "example": "keepass2john vault.db > keepass.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V546HR9FEYGE2ZC56QH9JV",
+      "category": "hash-prep",
+      "title": {
+        "uz": "GPG shaxsiy kalitidan hash chiqarish",
+        "en": "Extract a hash from an encrypted GPG private key"
+      },
+      "command": "gpg2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol bilan shifrlangan GPG shaxsiy kalitidan John formatidagi hashni ajratadi.",
+          "flags": [],
+          "example": "gpg2john secring.key > gpg.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-format hash from a passphrase-encrypted GPG private key.",
+          "flags": [],
+          "example": "gpg2john secring.key > gpg.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V547P2J1FKWQBBQ23HJZ9W",
+      "category": "hash-prep",
+      "title": {
+        "uz": "shadow va passwd fayllarini birlashtirish",
+        "en": "Merge passwd and shadow files"
+      },
+      "command": "unshadow {{FILE}} {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Unix tizimidagi /etc/passwd va /etc/shadow fayllarini John bir qatorda o'qiy oladigan birlashtirilgan formatga keltiradi. Birinchi argument passwd, ikkinchisi shadow fayl.",
+          "flags": [],
+          "example": "unshadow passwd.txt shadow.txt > unshadowed.txt"
+        },
+        "en": {
+          "summary": "Combines a Unix system's /etc/passwd and /etc/shadow files into the merged format John reads in one pass. The first argument is passwd, the second is shadow.",
+          "flags": [],
+          "example": "unshadow passwd.txt shadow.txt > unshadowed.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5491P0PJ3W1AQPQEA13N3",
+      "category": "hash-prep",
+      "title": {
+        "uz": "WPA/WPA2 handshake (pcap) dan hash chiqarish",
+        "en": "Extract a crackable hash from a WPA/WPA2 handshake capture"
+      },
+      "command": "wpapcap2john {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'zingiz boshqargan yoki test uchun ruxsat berilgan tarmoqdan olingan WPA/WPA2 4-way handshake (.pcap/.pcapng) faylidan John formatidagi hashni ajratadi.",
+          "flags": [],
+          "example": "wpapcap2john capture.log > wpa.txt"
+        },
+        "en": {
+          "summary": "Extracts a John-format hash from a WPA/WPA2 4-way handshake capture (.pcap/.pcapng) taken from a network you own or are authorized to test.",
+          "flags": [],
+          "example": "wpapcap2john capture.log > wpa.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54ADX31TPRGPQB303MS32",
+      "category": "session-perf",
+      "title": {
+        "uz": "Sessiyaga nom berib ishga tushirish",
+        "en": "Start a named session"
+      },
+      "command": "john --session={{OUTPUT}} --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Uzoq davom etadigan hujumga nom beradi, shunda keyinroq --restore bilan aniq shu seansni davom ettirish yoki --status bilan holatini tekshirish mumkin bo'ladi.",
+          "flags": [
+            {
+              "flag": "--session=NAME",
+              "desc": "Jarayonga nom beradi; .rec restore fayli shu nom bilan saqlanadi."
+            }
+          ],
+          "example": "john --session=audit1 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Names a long-running attack so it can be resumed later with --restore or checked with --status by that exact name.",
+          "flags": [
+            {
+              "flag": "--session=NAME",
+              "desc": "Names the run; its .rec restore file is saved under this name."
+            }
+          ],
+          "example": "john --session=audit1 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54BSFA5CXTF0CCHB1HRHP",
+      "category": "session-perf",
+      "title": {
+        "uz": "To'xtatilgan sessiyani tiklash",
+        "en": "Restore an interrupted session"
+      },
+      "command": "john --restore={{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ctrl-C yoki qayta ishga tushirish bilan to'xtagan seansni, u qayerda to'xtagan bo'lsa shu yerdan davom ettiradi. Qolgan buyruq argumentlari kerak emas, chunki ular .rec faylida saqlangan.",
+          "flags": [
+            {
+              "flag": "--restore=NAME",
+              "desc": "Shu nomli saqlangan (.rec) seansni tiklab davom ettiradi."
+            }
+          ],
+          "example": "john --restore=audit1"
+        },
+        "en": {
+          "summary": "Resumes a session that was stopped by Ctrl-C or a restart, picking up exactly where it left off. No other arguments are needed since they're stored in the .rec file.",
+          "flags": [
+            {
+              "flag": "--restore=NAME",
+              "desc": "Resumes the saved (.rec) session with this name."
+            }
+          ],
+          "example": "john --restore=audit1"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54DP38HW030MB7BCZ5SB8",
+      "category": "session-perf",
+      "title": {
+        "uz": "Ishlayotgan sessiya holatini tekshirish",
+        "en": "Check a running session's status"
+      },
+      "command": "john --status={{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fon rejimida ishlayotgan yoki boshqa terminalda davom etayotgan seansning qancha kandidat sinalganini, tezligini va taxminiy vaqtini chop etadi, jarayonni to'xtatmaydi.",
+          "flags": [
+            {
+              "flag": "--status[=NAME]",
+              "desc": "Ko'rsatilgan (yoki eng oxirgi) seansning joriy holatini chop etadi."
+            }
+          ],
+          "example": "john --status=audit1"
+        },
+        "en": {
+          "summary": "Prints how many candidates have been tried, the current speed and the ETA of a session running in the background or another terminal, without stopping it.",
+          "flags": [
+            {
+              "flag": "--status[=NAME]",
+              "desc": "Prints the current status of the named (or most recent) session."
+            }
+          ],
+          "example": "john --status=audit1"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54F1M26QY2D1M376RSY68",
+      "category": "session-perf",
+      "title": {
+        "uz": "Ko'p jarayonga ajratib ishlatish (fork)",
+        "en": "Fork into multiple processes"
+      },
+      "command": "john --fork=4 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hujumni bir nechta mustaqil jarayonga bo'lib, CPU yadrolarini to'liqroq band qilib tezlashtiradi. Ko'p yadroli mashinada katta lug'at/qoida hujumlari uchun foydali.",
+          "flags": [
+            {
+              "flag": "--fork=N",
+              "desc": "Kalit maydonini N ta jarayon orasida bo'lib, parallel ishlaydi."
+            }
+          ],
+          "example": "john --fork=4 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Splits the attack across several independent processes to use more CPU cores. Helpful for large wordlist/rule attacks on a multi-core machine.",
+          "flags": [
+            {
+              "flag": "--fork=N",
+              "desc": "Splits the keyspace across N processes running in parallel."
+            }
+          ],
+          "example": "john --fork=4 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54GBZRPZ1E0YBRK1BMV60",
+      "category": "session-perf",
+      "title": {
+        "uz": "Klaster/ko'p mashina orasida bo'lish (node)",
+        "en": "Split work across a cluster (node range)"
+      },
+      "command": "john --node=1-2/4 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta mashinada bir xil hujumni parallel yurgizishda, ushbu mashina kalit maydonining qaysi qismini (bu yerda 4 qismdan 1 va 2-sini) qamrab olishini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--node=MIN-MAX/TOTAL",
+              "desc": "Ushbu tugunning umumiy TOTAL dan qaysi raqam oralig'ini ishlashini belgilaydi."
+            }
+          ],
+          "example": "john --node=1-2/4 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "When running the same attack in parallel across several machines, sets which slice of the keyspace this machine covers (here, slices 1 and 2 out of 4).",
+          "flags": [
+            {
+              "flag": "--node=MIN-MAX/TOTAL",
+              "desc": "Sets which number range out of TOTAL nodes this one handles."
+            }
+          ],
+          "example": "john --node=1-2/4 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54HRG03TPNZEFW9HMTG0K",
+      "category": "session-perf",
+      "title": {
+        "uz": "Xotira tejash rejimi",
+        "en": "Enable memory-saving mode"
+      },
+      "command": "john --save-memory=1 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Juda ko'p hash yoki salt bo'lgan katta fayllarda xotira sarfini kamaytiradi, bu tezlikni biroz pasaytiradi lekin OOM xatosining oldini oladi.",
+          "flags": [
+            {
+              "flag": "--save-memory=LEVEL",
+              "desc": "1 dan 3 gacha bo'lgan darajada xotira tejashni yoqadi; yuqori daraja ko'proq xotira tejaydi, lekin sekinroq."
+            }
+          ],
+          "example": "john --save-memory=1 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Reduces memory use on files with very many hashes or salts, at some cost to speed, to avoid running out of memory.",
+          "flags": [
+            {
+              "flag": "--save-memory=LEVEL",
+              "desc": "Enables memory saving at level 1 to 3; higher levels save more memory but run slower."
+            }
+          ],
+          "example": "john --save-memory=1 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54K4REP8WKJ3FMA98H5BP",
+      "category": "session-perf",
+      "title": {
+        "uz": "Davriy progress xabarini yoqish",
+        "en": "Emit periodic progress lines"
+      },
+      "command": "john --progress-every=30 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Terminalni interaktiv kuzatish imkoni bo'lmaganda (masalan log fayliga yo'naltirilganda), har N soniyada avtomatik status qatorini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--progress-every=N",
+              "desc": "Har N soniyada bir marta status qatorini chiqaradi."
+            }
+          ],
+          "example": "john --progress-every=30 --wordlist=rockyou.txt hashes.txt > run.log"
+        },
+        "en": {
+          "summary": "When you can't watch the terminal interactively (e.g. output redirected to a log file), this emits a status line automatically every N seconds.",
+          "flags": [
+            {
+              "flag": "--progress-every=N",
+              "desc": "Emits a status line every N seconds."
+            }
+          ],
+          "example": "john --progress-every=30 --wordlist=rockyou.txt hashes.txt > run.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54MGE1E0CCTBS83JV057J",
+      "category": "session-perf",
+      "title": {
+        "uz": "Belgilangan vaqtdan keyin to'xtash",
+        "en": "Stop after a time budget"
+      },
+      "command": "john --max-run-time=3600 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hujumga qat'iy vaqt chegarasi (soniyada) qo'yadi, shundan so'ng John holatni saqlab to'xtaydi. Cheklangan oyna ichida ishlaydigan avtorizatsiyalangan tekshiruvlarda foydali.",
+          "flags": [
+            {
+              "flag": "--max-run-time=N",
+              "desc": "N soniyadan keyin holatni saqlab to'xtaydi (manfiy qiymat har bir topilishda taymerni qayta boshlaydi)."
+            }
+          ],
+          "example": "john --max-run-time=3600 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Puts a hard time budget (in seconds) on the attack, after which John saves state and exits. Useful for authorized testing with a limited time window.",
+          "flags": [
+            {
+              "flag": "--max-run-time=N",
+              "desc": "Exits gracefully after N seconds (a negative value resets the timer on each crack)."
+            }
+          ],
+          "example": "john --max-run-time=3600 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54NWCAX63QZ85NHR1TTKA",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Faqat ma'lum foydalanuvchilarni yuklash",
+        "en": "Load only specific users"
+      },
+      "command": "john --users={{USER}} --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katta passwd/shadow faylidan faqat ko'rsatilgan foydalanuvchi(lar) hashini yuklab ishlaydi, boshqalarini e'tiborsiz qoldiradi. Tekshirish doirasini aniq hisob(lar)ga toraytirish uchun.",
+          "flags": [
+            {
+              "flag": "--users=[-]LOGIN|UID[,..]",
+              "desc": "Faqat shu login(lar)ni (yoki minus bilan, ularni istisno qilib) yuklaydi."
+            }
+          ],
+          "example": "john --users=admin --wordlist=rockyou.txt unshadowed.txt"
+        },
+        "en": {
+          "summary": "Loads only the hash(es) for the given user(s) from a large passwd/shadow file, ignoring the rest. Narrows the scope to specific authorized accounts.",
+          "flags": [
+            {
+              "flag": "--users=[-]LOGIN|UID[,..]",
+              "desc": "Loads only (or, with a leading minus, excludes) these login(s)."
+            }
+          ],
+          "example": "john --users=admin --wordlist=rockyou.txt unshadowed.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54QADNDDRK182EEH8K8EN",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Eng ko'p takrorlangan salt(lar)ga ustunlik berish",
+        "en": "Prioritize the most-shared salts"
+      },
+      "command": "john --salts=#2 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eng ko'p hashga ega bo'lgan (eng \"populyar\") saltlarni birinchi bo'lib ishlaydi, chunki bitta salt yoqilsa bir vaqtda ko'proq hash tekshiriladi. Katta, aralash-salt fayllarda umumiy natijani tezlashtiradi.",
+          "flags": [
+            {
+              "flag": "--salts=#M[-N]",
+              "desc": "Eng ko'p hashga ega M (yoki M dan N gacha) ta saltni tanlab yuklaydi."
+            }
+          ],
+          "example": "john --salts=#2 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Runs against the salts shared by the most hashes first, since cracking a shared salt verifies more hashes per candidate tried. Speeds up overall progress on large, mixed-salt files.",
+          "flags": [
+            {
+              "flag": "--salts=#M[-N]",
+              "desc": "Loads the M (or M to N) most populated salts."
+            }
+          ],
+          "example": "john --salts=#2 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54RN1SJ9HNTHC4T5RNV1B",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Tunable cost bo'yicha filtrlash",
+        "en": "Filter by tunable cost parameter"
+      },
+      "command": "john --costs=10 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "bcrypt yoki PBKDF2 kabi tunable-cost formatlarda faqat berilgan cost qiymatiga mos hashlarni yuklaydi. Turli cost bilan saqlangan katta hash to'plamida arzon (tezroq ochiladigan) qismlarni ustun qilish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--costs=[-]C[:M][,...]",
+              "desc": "Cost qiymati C bo'lgan (yoki C dan M gacha oralig'idagi) hashlarnigina yuklaydi."
+            }
+          ],
+          "example": "john --costs=10 --wordlist=rockyou.txt bcrypt-hashes.txt"
+        },
+        "en": {
+          "summary": "On tunable-cost formats like bcrypt or PBKDF2, loads only hashes matching the given cost value. Useful on a mixed-cost file to prioritize the cheaper (faster to crack) ones.",
+          "flags": [
+            {
+              "flag": "--costs=[-]C[:M][,...]",
+              "desc": "Loads only hashes with cost value C (or in the C to M range)."
+            }
+          ],
+          "example": "john --costs=10 --wordlist=rockyou.txt bcrypt-hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54T0PH6JC6VQP5WZNMJ67",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Kandidat uzunligini cheklash",
+        "en": "Restrict candidate password length"
+      },
+      "command": "john --length=8 --mask=?a?a?a?a?a?a?a?a {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "--min-length va --max-length ni bitta qiymatga tenglashtirib, faqat aniq belgilangan uzunlikdagi kandidatlarni sinaydi. Parol siyosati aniq uzunlikni talab qilganda qidiruv maydonini keskin qisqartiradi.",
+          "flags": [
+            {
+              "flag": "--length=N",
+              "desc": "--min-length=N --max-length=N uchun qisqartma."
+            }
+          ],
+          "example": "john --length=8 --mask=?a?a?a?a?a?a?a?a hashes.txt"
+        },
+        "en": {
+          "summary": "Sets --min-length and --max-length to the same value, so only candidates of that exact length are tried. Sharply narrows the search when the password policy mandates a fixed length.",
+          "flags": [
+            {
+              "flag": "--length=N",
+              "desc": "Shortcut for --min-len=N --max-len=N."
+            }
+          ],
+          "example": "john --length=8 --mask=?a?a?a?a?a?a?a?a hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54VDYS4FN04HR8R798QQ3",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Qabul qilinadigan uzunlik oralig'ini belgilash",
+        "en": "Set an acceptable length range"
+      },
+      "command": "john --min-length=6 --max-length=10 --wordlist={{WORDLIST}} --rules {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat parol siyosatiga mos (bu yerda 6-10 belgi) uzunlikdagi kandidatlarni qabul qiladi, qisqa yoki juda uzun qoida natijalarini tashlab yuboradi. Qoidalar bilan birga ishlatilganda samarani oshiradi.",
+          "flags": [
+            {
+              "flag": "--min-length=N",
+              "desc": "Kandidat uzunligi kamida N belgi bo'lishini talab qiladi."
+            },
+            {
+              "flag": "--max-length=N",
+              "desc": "Kandidat uzunligi ko'pi bilan N belgi bo'lishini talab qiladi."
+            }
+          ],
+          "example": "john --min-length=6 --max-length=10 --wordlist=rockyou.txt --rules hashes.txt"
+        },
+        "en": {
+          "summary": "Only accepts candidates whose length matches the password policy (6-10 characters here), discarding rule outputs that are too short or too long. Improves efficiency when combined with rules.",
+          "flags": [
+            {
+              "flag": "--min-length=N",
+              "desc": "Requires at least N characters."
+            },
+            {
+              "flag": "--max-length=N",
+              "desc": "Requires at most N characters."
+            }
+          ],
+          "example": "john --min-length=6 --max-length=10 --wordlist=rockyou.txt --rules hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54WXQ4179P5SXBD2A8QGG",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Matn kodlashni belgilash",
+        "en": "Set input text encoding"
+      },
+      "command": "john --encoding=UTF-8 --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at va hash fayl UTF-8 (yoki boshqa) kodlashda bo'lganda, kandidatlarni to'g'ri baytlarga aylantirish uchun kodlashni aniq ko'rsatadi. Lotin bo'lmagan alifbodagi parollarda noto'g'ri kodlash hash mos kelmasligiga olib keladi.",
+          "flags": [
+            {
+              "flag": "--encoding=NAME",
+              "desc": "Kirish faylining matn kodlashini belgilaydi (masalan UTF-8, ISO-8859-1)."
+            }
+          ],
+          "example": "john --encoding=UTF-8 --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Explicitly sets the text encoding when the wordlist and hash file use UTF-8 (or another encoding), so candidates are converted to the right bytes. Wrong encoding on non-Latin alphabets causes otherwise-correct guesses to miss.",
+          "flags": [
+            {
+              "flag": "--encoding=NAME",
+              "desc": "Sets the input file's text encoding (e.g. UTF-8, ISO-8859-1)."
+            }
+          ],
+          "example": "john --encoding=UTF-8 --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54Y8C7K5ZDDPZ40Y0SYYP",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Boshqa pot-fayldan foydalanish",
+        "en": "Use a dedicated pot file"
+      },
+      "command": "john --pot={{OUTPUT}} --wordlist={{WORDLIST}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni standart john's pot file o'rniga alohida faylga yozadi/o'qiydi. Bir nechta loyihani yoki mijozni bir-biridan ajratib yuritishda foydali.",
+          "flags": [
+            {
+              "flag": "--pot=NAME",
+              "desc": "Standart john's pot file o'rniga ishlatiladigan pot-faylni belgilaydi."
+            }
+          ],
+          "example": "john --pot=client-a.db --wordlist=rockyou.txt hashes.txt"
+        },
+        "en": {
+          "summary": "Writes/reads results from a dedicated file instead of the shared john's pot file. Useful to keep multiple projects or clients separated.",
+          "flags": [
+            {
+              "flag": "--pot=NAME",
+              "desc": "Uses the named pot file instead of the default john's pot file."
+            }
+          ],
+          "example": "john --pot=client-a.db --wordlist=rockyou.txt hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V54ZJAG1J3RC2DSMB7759H",
+      "category": "filtering-tuning",
+      "title": {
+        "uz": "Dupe-suppression (lug'at+qoida takrorlarini o'tkazib yuborish)",
+        "en": "Skip duplicate candidates from wordlist+rules"
+      },
+      "command": "john --wordlist={{WORDLIST}} --rules --dupe-suppression {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil qoidalar to'plami turli so'zlardan bir xil natija hosil qilganda, allaqachon sinalgan kandidatni qayta sinamaydi. Katta qoidalar to'plamida samarali vaqt tejaydi.",
+          "flags": [
+            {
+              "flag": "--dupe-suppression[=SIZE]",
+              "desc": "Lug'at+qoida kombinatsiyasida takrorlangan kandidatlarni opportunistik ravishda o'tkazib yuboradi."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules --dupe-suppression hashes.txt"
+        },
+        "en": {
+          "summary": "Avoids retrying a candidate that a rule set already produced from a different word. Saves real time with large rule sets.",
+          "flags": [
+            {
+              "flag": "--dupe-suppression[=SIZE]",
+              "desc": "Opportunistically skips duplicate candidates produced by wordlist+rules."
+            }
+          ],
+          "example": "john --wordlist=rockyou.txt --rules --dupe-suppression hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

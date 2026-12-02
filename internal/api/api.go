@@ -6,6 +6,7 @@ package api
 import (
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
+	"github.com/Yescrypt/ToolBook/internal/update"
 )
 
 // Deps is the shared dependency set every handler group needs. Handlers
@@ -21,4 +22,6 @@ type Deps struct {
 	// Sync runs GitHub sync in the background (nil only in tests that don't
 	// exercise /sync or /settings/sync).
 	Sync *sync.Service
+	// Update checks for new releases (nil disables /update).
+	Update *update.Service
 }

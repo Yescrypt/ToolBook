@@ -15,6 +15,7 @@ import (
 
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
+	"github.com/Yescrypt/ToolBook/internal/update"
 )
 
 // Config holds the server's runtime settings.
@@ -41,6 +42,8 @@ type Config struct {
 	// Sync runs GitHub sync in the background (nil disables /sync and
 	// /settings/sync — only the CLI's own serve command sets it).
 	Sync *sync.Service
+	// Update checks for new releases (nil disables /update).
+	Update *update.Service
 }
 
 // Server is the wired ToolBook HTTP server.
