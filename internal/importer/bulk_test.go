@@ -222,3 +222,21 @@ func TestFormatPrettyPrintsAndRepairs(t *testing.T) {
 		t.Fatalf("out=%q fixes=%v err=%v", out, fixes, err)
 	}
 }
+
+func TestParseInfersToolCategoryRiskAndSection(t *testing.T) {
+	st := bulkStore(t)
+	p, err := importer.Parse(context.Background(), st,
+		`[{"title":"Scan","command":"nmap -sV {{IP}}","explanation":"Scans a host. Detects service versions."}]`, importer.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.Tool != "nmap" || p.ToolInfo == nil || p.ToolInfo.Section != "scanning" || p.ToolInfo.Name == "" {
+		t.Fatalf("tool/section not inferred: %q %+v", p.Tool, p.ToolInfo)
+	}
+	if len(p.NewCategories) != 1 || p.NewCategories[0].Slug != "general" {
+		t.Fatalf("categories: %+v", p.NewCategories)
+	}
+	if p.Items[0].Command.Risk == "" || p.Items[0].Status == importer.StatusError {
+		t.Fatalf("item should not error: %+v", p.Items[0])
+	}
+}

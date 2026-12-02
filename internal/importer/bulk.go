@@ -128,6 +128,13 @@ func Parse(ctx context.Context, st *store.Store, text string, opts Options) (*Pa
 		return nil, &ParseError{Msg: err.Error()}
 	}
 
+	// The user only brings JSON: anything it leaves out is decided here.
+	if opts.DefaultCategory == "" {
+		opts.DefaultCategory = "general"
+	}
+	if opts.DefaultRisk == "" {
+		opts.DefaultRisk = model.RiskNoisy
+	}
 	out := &Parsed{Fixes: res.Fixes, Tool: opts.Tool}
 	var rawCmds []any
 	var rawCats []any
@@ -157,6 +164,9 @@ func Parse(ctx context.Context, st *store.Store, text string, opts Options) (*Pa
 	}
 	if out.Tool == "" {
 		out.Tool = opts.Tool
+	}
+	if out.Tool == "" {
+		out.Tool = inferToolSlug(rawCmds)
 	}
 	if opts.Tool != "" {
 		out.Tool = opts.Tool
@@ -300,6 +310,17 @@ func Parse(ctx context.Context, st *store.Store, text string, opts Options) (*Pa
 	}
 	pretty, _, _ := Format(string(res.JSON))
 	out.RepairedText = pretty
+	if !out.ToolExists && out.Tool != "" {
+		if out.ToolInfo == nil {
+			out.ToolInfo = &model.Tool{Slug: out.Tool}
+		}
+		if strings.TrimSpace(out.ToolInfo.Name) == "" {
+			out.ToolInfo.Name = titleFromSlug(out.Tool)
+		}
+		if !model.ValidSection(out.ToolInfo.Section) {
+			out.ToolInfo.Section = guessSection(out.Tool, out.Items)
+		}
+	}
 	if out.Items == nil {
 		out.Items = []Item{}
 	}
@@ -539,4 +560,50 @@ func checkItem(c model.Command, cats map[string]bool, opts validate.Options) str
 		}
 	}
 	return ""
+}
+
+// inferToolSlug takes the program name (first word) of the first command.
+func inferToolSlug(raw []any) string {
+	for _, rc := range raw {
+		m, _ := rc.(map[string]any)
+		v, _ := firstAny(m, []string{"command", "cmd", "syntax", "filter"})
+		str, _ := v.(string)
+		w := strings.Fields(strings.TrimPrefix(strings.TrimSpace(str), "sudo "))
+		if len(w) > 0 {
+			if sl := slugify(w[0]); sl != "" && slugRe.MatchString(sl) {
+				return sl
+			}
+		}
+	}
+	return ""
+}
+
+var sectionHints = []struct {
+	section string
+	words   []string
+}{
+	{"recon", []string{"subdomain", "dns", "whois", "osint", "recon", "enum", "wayback", "harvest"}},
+	{"scanning", []string{"nmap", "masscan", "port", "scan", "syn"}},
+	{"web", []string{"http", "web", "ffuf", "gobuster", "dirb", "sqlmap", "xss", "curl", "nikto"}},
+	{"exploitation", []string{"exploit", "payload", "shell", "msf", "reverse", "privesc", "hydra", "brute", "hashcat", "john"}},
+	{"wordlists", []string{"wordlist", "seclists", "payloads"}},
+}
+
+// guessSection picks the closest fixed section from the tool slug and the
+// imported commands; "basic" when nothing matches.
+func guessSection(slug string, items []Item) string {
+	var sb strings.Builder
+	sb.WriteString(slug)
+	for _, it := range items {
+		sb.WriteString(" " + strings.ToLower(it.Command.Command))
+	}
+	hay := sb.String()
+	for _, h := range sectionHints {
+		for _, w := range h.words {
+			if strings.Contains(hay, w) {
+				return h.section
+			}
+		}
+	}
+	return "basic"
 }
