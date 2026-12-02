@@ -13,6 +13,7 @@ import { Sidebar, SidebarContent } from './Sidebar';
 import { Topbar } from './Topbar';
 import { Footer } from './Footer';
 import { UpdateBanner } from './UpdateBanner';
+import { BackupReminder } from './BackupReminder';
 import { LangToggle } from './LangToggle';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 
@@ -43,6 +44,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Topbar onMenuClick={() => setDrawerOpen(true)} />
         </div>
         <UpdateBanner />
+        <BackupReminder />
         {unreachable && (
           <div
             className="bg-risk-attack px-4 py-2 text-center text-sm text-primary-fg print:hidden"

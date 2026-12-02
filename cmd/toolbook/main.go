@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/app"
+	"github.com/Yescrypt/ToolBook/internal/backup"
 	"github.com/Yescrypt/ToolBook/internal/coredata"
 	"github.com/Yescrypt/ToolBook/internal/importer"
 	"github.com/Yescrypt/ToolBook/internal/server"
@@ -41,6 +42,8 @@ func main() {
 		os.Exit(runServe(os.Args[2:]))
 	case "validate":
 		os.Exit(runValidate(os.Args[2:]))
+	case "restore":
+		os.Exit(runRestore(os.Args[2:]))
 	case "sync":
 		os.Exit(runSync(os.Args[2:]))
 	case "new-id":
@@ -55,7 +58,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|validate|sync|new-id|version> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|restore|validate|sync|new-id|version> [flags]")
 }
 
 func runServe(args []string) int {
@@ -100,6 +103,12 @@ func runServe(args []string) int {
 		return 1
 	} else if changed {
 		log.Info("built-in tools and commands updated (your own entries were kept)")
+	}
+
+	if p, err := backup.AutoSnapshot(context.Background(), st, dir, time.Now()); err != nil {
+		log.Warn("automatic backup copy failed", "error", err)
+	} else if p != "" {
+		log.Info("database copy saved", "file", p)
 	}
 
 	host := app.ListenHost()
