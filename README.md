@@ -320,7 +320,8 @@ Technical specification: [SPEC.md](SPEC.md)
 - [x] P1–P2: data model, validator, API
 - [x] P3–P5: UI, targets, adding commands, icons
 - [x] P6–P7: workflows, backup, GitHub sync
-- [ ] P8–P9: contribution CI, seed data for 30+ tools
+- [x] P8: contribution CI
+- [ ] P9: seed data for 30+ tools (in progress)
 - [ ] P10: v1.0.0 release
 
 ## 📄 License

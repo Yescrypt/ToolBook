@@ -28,41 +28,56 @@ func Dir(ctx context.Context, s *store.Store, root string) error {
 // workflows/*.json). Missing subdirectories are skipped. Local and override
 // rows are never overwritten (store.UpsertToolFile).
 func FS(ctx context.Context, s *store.Store, fsys fs.FS) error {
+	_, err := load(ctx, s, fsys)
+	return err
+}
+
+// load upserts everything in fsys and returns what it contained.
+func load(ctx context.Context, s *store.Store, fsys fs.FS) (store.CoreKeep, error) {
+	keep := store.CoreKeep{Tools: map[string]bool{}, Commands: map[string]bool{}, Categories: map[string]bool{}, Workflows: map[string]bool{}}
 	tools, err := fs.Glob(fsys, "tools/*.json")
 	if err != nil {
-		return fmt.Errorf("importer: glob tools: %w", err)
+		return keep, fmt.Errorf("importer: glob tools: %w", err)
 	}
 	for _, p := range tools {
 		raw, err := fs.ReadFile(fsys, p)
 		if err != nil {
-			return fmt.Errorf("importer: read %s: %w", p, err)
+			return keep, fmt.Errorf("importer: read %s: %w", p, err)
 		}
 		var f model.ToolFile
 		if err := json.Unmarshal(raw, &f); err != nil {
-			return fmt.Errorf("importer: parse %s: %w", p, err)
+			return keep, fmt.Errorf("importer: parse %s: %w", p, err)
 		}
 		if err := s.UpsertToolFile(ctx, SanitizeTool(f)); err != nil {
-			return fmt.Errorf("importer: %s: %w", p, err)
+			return keep, fmt.Errorf("importer: %s: %w", p, err)
+		}
+		keep.Tools[f.Tool.Slug] = true
+		for _, c := range f.Categories {
+			keep.Categories[f.Tool.Slug+"/"+c.Slug] = true
+		}
+		for _, c := range f.Commands {
+			keep.Commands[c.ID] = true
 		}
 	}
 	wfs, err := fs.Glob(fsys, "workflows/*.json")
 	if err != nil {
-		return fmt.Errorf("importer: glob workflows: %w", err)
+		return keep, fmt.Errorf("importer: glob workflows: %w", err)
 	}
 	for _, p := range wfs {
 		raw, err := fs.ReadFile(fsys, p)
 		if err != nil {
-			return fmt.Errorf("importer: read %s: %w", p, err)
+			return keep, fmt.Errorf("importer: read %s: %w", p, err)
 		}
 		var f model.WorkflowFile
 		if err := json.Unmarshal(raw, &f); err != nil {
-			return fmt.Errorf("importer: parse %s: %w", p, err)
+			return keep, fmt.Errorf("importer: parse %s: %w", p, err)
 		}
 		if err := s.UpsertWorkflow(ctx, SanitizeWorkflow(f.Workflow)); err != nil {
-			return fmt.Errorf("importer: %s: %w", p, err)
+			return keep, fmt.Errorf("importer: %s: %w", p, err)
 		}
+		keep.Workflows[f.Slug] = true
 	}
-	return nil
+	return keep, nil
 }
 
 const coreHashKey = "core_data_hash"
@@ -83,7 +98,11 @@ func SyncCore(ctx context.Context, s *store.Store, fsys fs.FS) (bool, error) {
 	} else if ok && old == h {
 		return false, nil
 	}
-	if err := FS(ctx, s, fsys); err != nil {
+	keep, err := load(ctx, s, fsys)
+	if err != nil {
+		return false, err
+	}
+	if _, err := s.PruneCore(ctx, keep); err != nil {
 		return false, err
 	}
 	return true, s.SetSetting(ctx, coreHashKey, h)
@@ -103,8 +122,8 @@ func hashFS(fsys fs.FS) (string, error) {
 			if err != nil {
 				return "", err
 			}
-			fmt.Fprintf(h, "%s\x00%d\x00", name, len(raw))
-			h.Write(raw)
+			_, _ = fmt.Fprintf(h, "%s\x00%d\x00", name, len(raw))
+			_, _ = h.Write(raw)
 			n++
 		}
 	}
