@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Scans web/out/**/*.html for inline <script> tags (Next.js static export
 // emits a few for hydration data, plus our theme-init script) and writes

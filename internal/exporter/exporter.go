@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package exporter writes the store back to data/tools and data/workflows
 // as deterministic JSON (SPEC §13.3).

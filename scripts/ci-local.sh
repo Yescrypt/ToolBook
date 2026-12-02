@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026 outis (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 #
 # Runs the Go side of CI exactly as GitHub does: on a fresh clone of the last
 # COMMIT, so anything that only works because of untracked or generated files

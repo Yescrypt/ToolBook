@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Translated labels for the fixed backend enums (SPEC §6.2, §6.3, §7.2) —
 // these are UI strings, not data, so they live in i18n rather than coming

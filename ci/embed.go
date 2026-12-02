@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package ci embeds the data-quality lists (SPEC §15.3) so the single
 // binary carries them — `toolbook serve`'s live API needs the exact same

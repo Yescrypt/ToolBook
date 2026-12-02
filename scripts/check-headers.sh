@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026 outis (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 # Checks that every tracked source file (SPEC §19.5: Go, TS/TSX, CSS, shell,
 # SQL, YAML, plus JS/MJS config files — JSON is excluded) starts with the
@@ -12,7 +12,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 NAME_MARKER="ToolBook — https://github.com/Yescrypt/ToolBook"
-COPYRIGHT_MARKER="Copyright (c) 2026 outis (Yescrypt). MIT License."
+COPYRIGHT_MARKER="Copyright (c) 2026/2027 outis (Yescrypt). MIT License."
 
 missing=0
 

@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Seeds a tool with 105 commands so pagination (100 per page) has a page 2.
 const BASE = 'http://127.0.0.1:7799/api/v1';

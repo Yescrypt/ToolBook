@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Mirrors internal/placeholder/placeholder.go exactly (SPEC §7). Both sides'
 // tests read internal/placeholder/testdata/vectors.json — keep this file in
