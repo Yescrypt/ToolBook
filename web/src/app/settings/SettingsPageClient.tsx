@@ -21,6 +21,8 @@ import {
 } from '@/hooks/useSync';
 import type { SyncSettingsInput } from '@/hooks/useSync';
 import { Button } from '@/components/ui/Button';
+import { Tabs } from '@/components/ui/Tabs';
+import { HelpSection } from './HelpSection';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
 import { Switch } from '@/components/ui/Switch';
@@ -378,15 +380,39 @@ function UpdateSection() {
   );
 }
 
+type SettingsTab = 'backup' | 'github' | 'updates' | 'help';
+
 export function SettingsPageClient() {
   const { t } = useI18n();
+  const [tab, setTab] = useState<SettingsTab>('backup');
   return (
-    <div className="max-w-xl space-y-6">
+    <div className="max-w-xl space-y-5">
       <h1 className="text-xl font-semibold text-text">{t('nav.settings')}</h1>
-      <BackupExport />
-      <BackupImport />
-      <UpdateSection />
-      <SyncSettingsSection />
+      <Tabs
+        items={[
+          { id: 'backup', label: t('settings.tab_backup') },
+          { id: 'github', label: t('settings.tab_github') },
+          { id: 'updates', label: t('settings.tab_updates') },
+          { id: 'help', label: t('settings.tab_help') },
+        ]}
+        activeId={tab}
+        onChange={(id) => setTab(id as SettingsTab)}
+      />
+      {tab === 'backup' && (
+        <div className="space-y-6">
+          <p className="text-sm text-text-muted">{t('settings.backup_intro')}</p>
+          <BackupExport />
+          <BackupImport />
+        </div>
+      )}
+      {tab === 'github' && (
+        <div className="space-y-4">
+          <p className="text-sm text-text-muted">{t('settings.github_intro')}</p>
+          <SyncSettingsSection />
+        </div>
+      )}
+      {tab === 'updates' && <UpdateSection />}
+      {tab === 'help' && <HelpSection />}
       <p className="text-sm text-text-muted">
         {t('settings.placeholder_defaults_hint')}{' '}
         <Link href="/targets" className="text-secondary hover:underline">
