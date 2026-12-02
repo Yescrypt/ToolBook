@@ -1,0 +1,3532 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "netcat",
+    "name": "Netcat",
+    "section": "exploitation",
+    "description": {
+      "uz": "TCP/UDP ulanishlarini o'qish va yozish uchun \"shveytsariya pichog'i\": port tekshiruvi, banner olish, listener, fayl uzatish va relay. Ikki asosiy variant bor: OpenBSD nc va Nmap'ning ncat'i (SSL, --broker, --allow, --sh-exec faqat ncat'da).",
+      "en": "A \"Swiss army knife\" for reading and writing TCP/UDP connections: port checks, banner grabbing, listeners, file transfer and relays. Two main flavours exist: OpenBSD nc and Nmap's ncat (SSL, --broker, --allow and --sh-exec are ncat-only)."
+    },
+    "homepage": "https://nmap.org/ncat/",
+    "repo": "https://github.com/nmap/nmap",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install netcat-openbsd ncat"
+      },
+      {
+        "method": "brew",
+        "command": "brew install netcat nmap"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "port-check",
+      "order": 10,
+      "name": {
+        "uz": "Port tekshiruvi",
+        "en": "Port checks"
+      }
+    },
+    {
+      "slug": "banner",
+      "order": 20,
+      "name": {
+        "uz": "Banner va protokol so'rovlari",
+        "en": "Banner grabbing & protocol probes"
+      }
+    },
+    {
+      "slug": "listen",
+      "order": 30,
+      "name": {
+        "uz": "Listener",
+        "en": "Listeners"
+      }
+    },
+    {
+      "slug": "transfer",
+      "order": 40,
+      "name": {
+        "uz": "Fayl uzatish",
+        "en": "File transfer"
+      }
+    },
+    {
+      "slug": "relay",
+      "order": 50,
+      "name": {
+        "uz": "Relay va proxy",
+        "en": "Relays & proxies"
+      }
+    },
+    {
+      "slug": "ncat-ssl",
+      "order": 60,
+      "name": {
+        "uz": "Ncat SSL/TLS",
+        "en": "Ncat SSL/TLS"
+      }
+    },
+    {
+      "slug": "ncat-access",
+      "order": 70,
+      "name": {
+        "uz": "Ncat: kirish nazorati va xizmatlar",
+        "en": "Ncat: access control & services"
+      }
+    },
+    {
+      "slug": "misc",
+      "order": 80,
+      "name": {
+        "uz": "Boshqa",
+        "en": "Misc"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V4WM8CQZ0XNKZW1RGD1SYJ",
+      "category": "port-check",
+      "title": {
+        "uz": "Bitta portni tekshirish",
+        "en": "Check a single port"
+      },
+      "command": "nc -zv {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan TCP port ochiq yoki yopiqligini tez aniqlaydi. Firewall yoki xizmat ishlayaptimi, shuni tekshirishda birinchi qadam.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "nc -zv 10.0.0.1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Quickly tells whether a TCP port is open or closed. A first step when checking a firewall rule or whether a service is up.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "nc -zv 10.0.0.1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WM8X2KS3TN6FEFYMNKVF",
+      "category": "port-check",
+      "title": {
+        "uz": "Port diapazonini skanerlash",
+        "en": "Scan a port range"
+      },
+      "command": "nc -nvz {{IP}} 20-100 2>&1 | grep -i succeeded",
+      "explanation": {
+        "uz": {
+          "summary": "Diapazondagi portlarni ketma-ket tekshiradi va faqat ochiqlarini ko'rsatadi. Nmap yo'q mashinada oddiy skaner o'rnini bosadi. Vergulli ro'yxat emas, faqat `a-b` diapazon qabul qilinadi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            },
+            {
+              "flag": "-n",
+              "desc": "DNS so'rovini o'chiradi, faqat IP bilan ishlaydi."
+            },
+            {
+              "flag": "2>&1",
+              "desc": "nc natijani stderr'ga yozadi, grep ko'rishi uchun stdout'ga yo'naltiriladi."
+            }
+          ],
+          "example": "nc -nvz 10.0.0.1 20-100 2>&1 | grep -i succeeded",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Probes a port range in sequence and prints only the open ones. A poor man's scanner on hosts without Nmap. Only `a-b` ranges work, not comma lists.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            },
+            {
+              "flag": "-n",
+              "desc": "Skips DNS resolution and uses IPs only."
+            },
+            {
+              "flag": "2>&1",
+              "desc": "nc prints results on stderr; this redirects it so grep can see it."
+            }
+          ],
+          "example": "nc -nvz 10.0.0.1 20-100 2>&1 | grep -i succeeded",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WM9F56ZNNWTQNVHEE4X7",
+      "category": "port-check",
+      "title": {
+        "uz": "Timeout bilan ochiq/yopiq xulosasi",
+        "en": "Open/closed verdict with timeout"
+      },
+      "command": "nc -zw2 {{IP}} {{PORT}} && echo open || echo closed",
+      "explanation": {
+        "uz": {
+          "summary": "2 soniya ichida ulanolmasa yopiq deb hisoblaydi va oddiy 'open/closed' matnini chiqaradi. Skriptlarda holat tekshirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-w2",
+              "desc": "2 soniyalik timeout (`-w 2` bilan bir xil)."
+            }
+          ],
+          "example": "nc -zw2 10.0.0.1 80 && echo open || echo closed",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Treats a connect that takes longer than 2 seconds as closed and prints a plain open/closed verdict. Handy for status checks in scripts.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-w2",
+              "desc": "2-second timeout (same as `-w 2`)."
+            }
+          ],
+          "example": "nc -zw2 10.0.0.1 80 && echo open || echo closed",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMA020GR9HW07HZAGA6A",
+      "category": "port-check",
+      "title": {
+        "uz": "Portlarni fayldan tekshirish",
+        "en": "Check ports listed in a file"
+      },
+      "command": "while read p; do nc -zw1 {{IP}} \"$p\" && echo \"$p open\"; done < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir port raqamini (qatorma-qator) tekshiradi. Vergul bilan berilgan ro'yxatni diapazonsiz tekshirish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-w1",
+              "desc": "Har port uchun 1 soniya timeout."
+            }
+          ],
+          "example": "while read p; do nc -zw1 10.0.0.1 \"$p\" && echo \"$p open\"; done < ports.txt",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Checks every port number from a file, one per line. Use it when you need a non-contiguous list that nc ranges cannot express.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-w1",
+              "desc": "1-second timeout per port."
+            }
+          ],
+          "example": "while read p; do nc -zw1 10.0.0.1 \"$p\" && echo \"$p open\"; done < ports.txt",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMAK6B2Z6EDF40Z001KR",
+      "category": "port-check",
+      "title": {
+        "uz": "UDP portni tekshirish",
+        "en": "Check a UDP port"
+      },
+      "command": "nc -zvu {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "UDP portga paket yuborib, ICMP 'unreachable' kelishiga qarab holatni taxmin qiladi. UDP'da natija ishonchsiz: javob bermagan port ham ochiq bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            },
+            {
+              "flag": "-u",
+              "desc": "TCP o'rniga UDP ishlatadi."
+            }
+          ],
+          "example": "nc -zvu 10.0.0.1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Sends a UDP probe and guesses the state from ICMP unreachable replies. UDP results are unreliable: a silent port may still be open.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            },
+            {
+              "flag": "-u",
+              "desc": "Uses UDP instead of TCP."
+            }
+          ],
+          "example": "nc -zvu 10.0.0.1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMB5HV6PBQBB1TFH82MQ",
+      "category": "port-check",
+      "title": {
+        "uz": "Tasodifiy tartibda skanerlash",
+        "en": "Scan ports in random order"
+      },
+      "command": "nc -zvr -w1 {{IP}} 1-1024",
+      "explanation": {
+        "uz": {
+          "summary": "Portlarni ketma-ket emas, tasodifiy tartibda tekshiradi; oddiy IDS qoidalarida ketma-ketlikka asoslangan signalni susaytiradi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy portlarni tasodifiy tartibda sinaydi."
+            }
+          ],
+          "example": "nc -zvr -w1 10.0.0.1 1-1024",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Probes ports in random rather than sequential order, which dulls simple sequential-scan detection rules.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            },
+            {
+              "flag": "-r",
+              "desc": "Randomizes the order of remote ports."
+            }
+          ],
+          "example": "nc -zvr -w1 10.0.0.1 1-1024",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMBSP3Z0BKAEA1GDDT4H",
+      "category": "port-check",
+      "title": {
+        "uz": "IPv6 manzilni tekshirish",
+        "en": "Check an IPv6 address"
+      },
+      "command": "nc -6 -zv ::1 {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "IPv6 orqali portni tekshiradi. Dual-stack xizmatlar IPv4 va IPv6'da turlicha sozlanganda foydali.",
+          "flags": [
+            {
+              "flag": "-6",
+              "desc": "Faqat IPv6 ishlatadi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "nc -6 -zv ::1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Checks a port over IPv6. Useful when a dual-stack service is configured differently on IPv4 and IPv6.",
+          "flags": [
+            {
+              "flag": "-6",
+              "desc": "Forces IPv6."
+            },
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "nc -6 -zv ::1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMCB5E9A6RVJ3MRFMZ29",
+      "category": "port-check",
+      "title": {
+        "uz": "Manba port bilan ulanish",
+        "en": "Connect from a chosen source port"
+      },
+      "command": "nc -p 53 -zv {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chiquvchi ulanish uchun manba portni belgilaydi. Firewall qoidalari manba portga bog'langanini tekshirishda ishlatiladi (privilegiyali port uchun root kerak).",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Lokal manba port."
+            },
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "nc -p 53 -zv 10.0.0.1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Pins the source port of the outgoing connection. Used to check whether firewall rules depend on the source port (privileged ports need root).",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Local source port."
+            },
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "nc -p 53 -zv 10.0.0.1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMCZHX42GF9NNS40MJEC",
+      "category": "port-check",
+      "title": {
+        "uz": "Ncat bilan ulanish sinovi",
+        "en": "Connection test with ncat"
+      },
+      "command": "ncat -v -w 3 {{IP}} {{PORT}} < /dev/null",
+      "explanation": {
+        "uz": {
+          "summary": "ncat orqali TCP ulanish o'rnatadi va stdin bo'sh bo'lgani uchun darrov yopadi. Ulanish va ulanish vaqtini ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            },
+            {
+              "flag": "-w 3",
+              "desc": "Ulanish uchun 3 soniya timeout."
+            }
+          ],
+          "example": "ncat -v -w 3 10.0.0.1 80 < /dev/null",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Opens a TCP connection with ncat and closes immediately because stdin is empty. Shows whether the connect succeeds and how long it takes.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            },
+            {
+              "flag": "-w 3",
+              "desc": "3-second connect timeout."
+            }
+          ],
+          "example": "ncat -v -w 3 10.0.0.1 80 < /dev/null",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMDKGN16KHD882ME5NH5",
+      "category": "banner",
+      "title": {
+        "uz": "Banner olish (interaktiv)",
+        "en": "Grab a banner interactively"
+      },
+      "command": "nc -nv {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Portga ulanib, xizmat o'zi yuboradigan salomlashuvni (SSH, FTP, SMTP banner) ko'rsatadi. Keyin qo'lda buyruq yozish mumkin.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "DNS so'rovini o'chiradi, faqat IP bilan ishlaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "nc -nv 10.0.0.1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Connects and shows the greeting the service sends by itself (SSH, FTP, SMTP banners). You can then type commands by hand.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Skips DNS resolution and uses IPs only."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "nc -nv 10.0.0.1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WME4C31EMDYDFJ94EFT5",
+      "category": "banner",
+      "title": {
+        "uz": "SSH banner'ini olish",
+        "en": "Read an SSH banner"
+      },
+      "command": "nc -nv -w 3 {{IP}} 22 < /dev/null",
+      "explanation": {
+        "uz": {
+          "summary": "SSH server versiyasi satrini (masalan `SSH-2.0-OpenSSH_...`) o'qiydi va ulanishni yopadi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "DNS so'rovini o'chiradi, faqat IP bilan ishlaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "nc -nv -w 3 10.0.0.1 22 < /dev/null",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Reads the SSH version string (for example `SSH-2.0-OpenSSH_...`) and closes the connection.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Skips DNS resolution and uses IPs only."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            },
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "nc -nv -w 3 10.0.0.1 22 < /dev/null",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMEM148585AM5F004W08",
+      "category": "banner",
+      "title": {
+        "uz": "SMTP bilan salomlashish",
+        "en": "SMTP greeting and EHLO"
+      },
+      "command": "printf 'EHLO example.com\\r\\nQUIT\\r\\n' | nc -w 5 {{IP}} 25",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP serverga EHLO yuborib, banner va qo'llab-quvvatlanadigan kengaytmalarni (STARTTLS, AUTH, SIZE) ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            },
+            {
+              "flag": "printf",
+              "desc": "CRLF qatorlarini aniq yuborish uchun; `echo` ularni ishonchli bermaydi."
+            }
+          ],
+          "example": "printf 'EHLO example.com\\r\\nQUIT\\r\\n' | nc -w 5 10.0.0.1 25",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Sends EHLO to an SMTP server and shows the banner plus supported extensions (STARTTLS, AUTH, SIZE).",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            },
+            {
+              "flag": "printf",
+              "desc": "Sends exact CRLF lines; `echo` is not reliable for this."
+            }
+          ],
+          "example": "printf 'EHLO example.com\\r\\nQUIT\\r\\n' | nc -w 5 10.0.0.1 25",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMF5K3RY1SFYJEPNW4QE",
+      "category": "banner",
+      "title": {
+        "uz": "FTP anonim kirishni tekshirish",
+        "en": "Test FTP anonymous login"
+      },
+      "command": "printf 'USER anonymous\\r\\nPASS guest@example.com\\r\\nQUIT\\r\\n' | nc -w 5 {{IP}} 21",
+      "explanation": {
+        "uz": {
+          "summary": "FTP serverga anonymous login urinadi va 230 yoki 530 javobiga qarab ruxsat borligini ko'rsatadi. Faqat ruxsat etilgan nishonda ishlating.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "printf 'USER anonymous\\r\\nPASS guest@example.com\\r\\nQUIT\\r\\n' | nc -w 5 10.0.0.1 21",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Attempts an anonymous FTP login and reports whether it is allowed based on a 230 or 530 reply. Use only on authorized targets.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "printf 'USER anonymous\\r\\nPASS guest@example.com\\r\\nQUIT\\r\\n' | nc -w 5 10.0.0.1 21",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMFQ194AT64C1VBQ5QXG",
+      "category": "banner",
+      "title": {
+        "uz": "HTTP HEAD so'rovi",
+        "en": "Raw HTTP HEAD request"
+      },
+      "command": "printf 'HEAD / HTTP/1.1\\r\\nHost: {{DOMAIN}}\\r\\nConnection: close\\r\\n\\r\\n' | nc -w 5 {{DOMAIN}} 80",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'lda HTTP HEAD yuborib, Server va boshqa sarlavhalarni ko'radi. Brauzer yoki curl'siz sodda tekshiruv.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "printf 'HEAD / HTTP/1.1\\r\\nHost: example.com\\r\\nConnection: close\\r\\n\\r\\n' | nc -w 5 example.com 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Sends a hand-built HTTP HEAD and reads the Server and other headers. A simple check without a browser or curl.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "printf 'HEAD / HTTP/1.1\\r\\nHost: example.com\\r\\nConnection: close\\r\\n\\r\\n' | nc -w 5 example.com 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMG85ZKMZV4Y1MVEC8GA",
+      "category": "banner",
+      "title": {
+        "uz": "CRLF bilan interaktiv HTTP",
+        "en": "Interactive HTTP with CRLF line endings"
+      },
+      "command": "nc -C {{DOMAIN}} 80",
+      "explanation": {
+        "uz": {
+          "summary": "Har satr oxiriga CR+LF qo'shadi; HTTP, SMTP, FTP kabi CRLF talab qiladigan protokollarni qo'lda yozishni osonlashtiradi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Satr oxirini CRLF qiladi (ncat'da `--crlf`/`-C`)."
+            }
+          ],
+          "example": "nc -C example.com 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Appends CR+LF to every line you type, which text protocols such as HTTP, SMTP and FTP require.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Uses CRLF line endings (`--crlf`/`-C` in ncat)."
+            }
+          ],
+          "example": "nc -C example.com 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMGS50XF61536M1W7K0S",
+      "category": "banner",
+      "title": {
+        "uz": "IMAP imkoniyatlarini so'rash",
+        "en": "Query IMAP capabilities"
+      },
+      "command": "printf 'a1 CAPABILITY\\r\\na2 LOGOUT\\r\\n' | nc -w 5 {{IP}} 143",
+      "explanation": {
+        "uz": {
+          "summary": "IMAP serverning CAPABILITY ro'yxatini (STARTTLS, AUTH usullari) oladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "printf 'a1 CAPABILITY\\r\\na2 LOGOUT\\r\\n' | nc -w 5 10.0.0.1 143",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Fetches an IMAP server's CAPABILITY list (STARTTLS, AUTH mechanisms).",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "printf 'a1 CAPABILITY\\r\\na2 LOGOUT\\r\\n' | nc -w 5 10.0.0.1 143",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMHE0MYF5AYXQECMV6TT",
+      "category": "banner",
+      "title": {
+        "uz": "Redis INFO so'rovi",
+        "en": "Redis INFO probe"
+      },
+      "command": "printf 'INFO\\r\\nQUIT\\r\\n' | nc -w 3 {{IP}} 6379",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiyasiz ochiq Redis'dan server versiyasi va konfiguratsiya ma'lumotini oladi. Ochiq Redis topilganda xavf darajasini baholash uchun.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "printf 'INFO\\r\\nQUIT\\r\\n' | nc -w 3 10.0.0.1 6379",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Pulls version and configuration info from a Redis instance with no auth. Useful for judging exposure when an open Redis is found.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "printf 'INFO\\r\\nQUIT\\r\\n' | nc -w 3 10.0.0.1 6379",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMHYN3K6BHDSCAJA4JSA",
+      "category": "banner",
+      "title": {
+        "uz": "Memcached statistikasi",
+        "en": "Memcached stats"
+      },
+      "command": "printf 'stats\\r\\nquit\\r\\n' | nc -w 3 {{IP}} 11211",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq Memcached'dan versiya va hisoblagichlarni oladi; tashqaridan kirish mumkinligini tasdiqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "printf 'stats\\r\\nquit\\r\\n' | nc -w 3 10.0.0.1 11211",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Reads version and counters from Memcached, confirming that it is reachable from outside.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "printf 'stats\\r\\nquit\\r\\n' | nc -w 3 10.0.0.1 11211",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMJQVQRW96DP4243KRAV",
+      "category": "banner",
+      "title": {
+        "uz": "Javobni hex ko'rinishda ko'rish",
+        "en": "View the response as hex"
+      },
+      "command": "echo | nc -w 3 {{IP}} {{PORT}} | xxd | head",
+      "explanation": {
+        "uz": {
+          "summary": "Noma'lum yoki binar protokol javobini hex dump qilib ko'rsatadi; matn sifatida o'qib bo'lmaydigan banner uchun.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            },
+            {
+              "flag": "xxd",
+              "desc": "Baytlarni hex va ASCII ko'rinishida chiqaradi."
+            }
+          ],
+          "example": "echo | nc -w 3 10.0.0.1 80 | xxd | head",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Dumps an unknown or binary protocol response as hex, for banners that are unreadable as text.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            },
+            {
+              "flag": "xxd",
+              "desc": "Prints bytes as hex and ASCII."
+            }
+          ],
+          "example": "echo | nc -w 3 10.0.0.1 80 | xxd | head",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMK6KBQK5HZ3PS0Z28Z5",
+      "category": "banner",
+      "title": {
+        "uz": "Hex dump'ni faylga yozish (ncat)",
+        "en": "Log traffic as hex (ncat)"
+      },
+      "command": "ncat -x {{OUTPUT}} {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanish davomidagi ikki tomonlama trafikni hex dump sifatida faylga yozadi. Protokolni o'rganishda foydali.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Trafikni hex dump qilib faylga yozadi (`--hex-dump`)."
+            }
+          ],
+          "example": "ncat -x out 10.0.0.1 80",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Writes all traffic in both directions to a file as a hex dump. Helpful when studying an unknown protocol.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Writes traffic to a file as a hex dump (`--hex-dump`)."
+            }
+          ],
+          "example": "ncat -x out 10.0.0.1 80",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMKT6VDQDPD1G513RZ6H",
+      "category": "listen",
+      "title": {
+        "uz": "Oddiy listener",
+        "en": "Basic listener"
+      },
+      "command": "nc -lv {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Portda TCP ulanishni kutadi va kelgan ma'lumotni ekranga chiqaradi. Callback, SSRF yoki blind payload kelishini tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "nc -lv 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Waits on a TCP port and prints whatever arrives. Used to confirm callbacks, SSRF or blind payloads.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "nc -lv 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMMCQK6N7C3YJ1XTVARN",
+      "category": "listen",
+      "title": {
+        "uz": "Ncat listener (-lvnp)",
+        "en": "ncat listener (-lvnp)"
+      },
+      "command": "ncat -lvnp {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ncat'da klassik listener yozuvi: DNS'siz, batafsil, ko'rsatilgan portda. ncat'da `-p` listen port uchun ham ishlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            },
+            {
+              "flag": "-n",
+              "desc": "DNS so'rovini o'chiradi, faqat IP bilan ishlaydi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen portini beradi."
+            }
+          ],
+          "example": "ncat -lvnp 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "The classic ncat listener spelling: no DNS, verbose, on the given port. In ncat `-p` also sets the listen port.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            },
+            {
+              "flag": "-n",
+              "desc": "Skips DNS resolution and uses IPs only."
+            },
+            {
+              "flag": "-p",
+              "desc": "Sets the port to listen on."
+            }
+          ],
+          "example": "ncat -lvnp 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMMYN64W808Q7H32YGQX",
+      "category": "listen",
+      "title": {
+        "uz": "Listener ochiq qoldirish",
+        "en": "Keep the listener open"
+      },
+      "command": "nc -lk {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir ulanish tugagach ham listener yopilmaydi va keyingi ulanishlarni qabul qiladi. Bir nechta callback kutganda qulay.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            }
+          ],
+          "example": "nc -lk 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "The listener stays up after a client disconnects and accepts the next one. Handy when several callbacks are expected.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            }
+          ],
+          "example": "nc -lk 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMNPJNM8WFW98J5BF9YC",
+      "category": "listen",
+      "title": {
+        "uz": "UDP listener",
+        "en": "UDP listener"
+      },
+      "command": "nc -ul {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "UDP portda kelgan datagramlarni ekranga chiqaradi. Syslog, DNS yoki SNMP kabi UDP trafikni kuzatish uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "UDP rejimi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            }
+          ],
+          "example": "nc -ul 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Prints datagrams arriving on a UDP port. Good for watching syslog, DNS or SNMP style traffic.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "UDP mode."
+            },
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            }
+          ],
+          "example": "nc -ul 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMPC3QND81KXS0ED0Y7D",
+      "category": "listen",
+      "title": {
+        "uz": "Muayyan interfeysda tinglash",
+        "en": "Listen on a specific address"
+      },
+      "command": "nc -l {{LHOST}} {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan lokal manzilda tinglaydi, boshqa interfeyslarga ochilmaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            }
+          ],
+          "example": "nc -l 10.0.0.2 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Listens only on the given local address instead of every interface.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            }
+          ],
+          "example": "nc -l 10.0.0.2 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMQ41MSVZS21MRJZ8PGB",
+      "category": "listen",
+      "title": {
+        "uz": "Kelgan ma'lumotni faylga yozish",
+        "en": "Save inbound data to a file"
+      },
+      "command": "nc -lk {{LPORT}} | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Listenerga kelgan hamma narsani ekranda ko'rsatadi va faylga ham saqlaydi. Callback dalillarini yig'ishda.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            },
+            {
+              "flag": "tee",
+              "desc": "Oqimni ham ekranga, ham faylga yozadi."
+            }
+          ],
+          "example": "nc -lk 4444 | tee out",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Shows everything that arrives and also stores it in a file. Useful for collecting callback evidence.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            },
+            {
+              "flag": "tee",
+              "desc": "Writes the stream to both the screen and a file."
+            }
+          ],
+          "example": "nc -lk 4444 | tee out",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMQX5TYA3SEASDV839V1",
+      "category": "listen",
+      "title": {
+        "uz": "Ncat listener logi",
+        "en": "ncat listener with a log file"
+      },
+      "command": "ncat -lk {{LPORT}} -o {{OUTPUT}}.log",
+      "explanation": {
+        "uz": {
+          "summary": "Kelgan trafikni faylga yozib boradi (ncat'ning o'z log opsiyasi).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Sessiya trafikini faylga yozadi (`--output`)."
+            }
+          ],
+          "example": "ncat -lk 4444 -o out.log",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Logs inbound traffic to a file using ncat's own log option.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes session traffic to a file (`--output`)."
+            }
+          ],
+          "example": "ncat -lk 4444 -o out.log",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMRH399YKDYPKQFS7XGD",
+      "category": "listen",
+      "title": {
+        "uz": "Test uchun HTTP javob beruvchi listener",
+        "en": "One-shot HTTP responder"
+      },
+      "command": "printf 'HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: close\\r\\n\\r\\nok' | nc -l {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta so'rovga oddiy 200 OK javob beradi. Webhook, SSRF yoki redirect testlarida tashqi nuqta sifatida.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            }
+          ],
+          "example": "printf 'HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: close\\r\\n\\r\\nok' | nc -l 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Answers a single request with a plain 200 OK. A minimal external endpoint for webhook, SSRF or redirect tests.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            }
+          ],
+          "example": "printf 'HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: close\\r\\n\\r\\nok' | nc -l 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMS7VAPMYESYB3V6RKX2",
+      "category": "listen",
+      "title": {
+        "uz": "Unix soket listener",
+        "en": "Unix socket listener"
+      },
+      "command": "nc -lU /tmp/test-socket",
+      "explanation": {
+        "uz": {
+          "summary": "TCP o'rniga fayl tizimidagi Unix soketda tinglaydi. Lokal IPC va soket ruxsatlarini sinash uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-U",
+              "desc": "Unix domain soketdan foydalanadi."
+            }
+          ],
+          "example": "nc -lU /tmp/test-socket",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Listens on a filesystem Unix socket instead of TCP. For testing local IPC and socket permissions.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-U",
+              "desc": "Uses a Unix domain socket."
+            }
+          ],
+          "example": "nc -lU /tmp/test-socket",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMSYM4XFWZ5VAGGSJ9E8",
+      "category": "listen",
+      "title": {
+        "uz": "Vaqt bilan cheklangan listener",
+        "en": "Listener with a hard time limit"
+      },
+      "command": "timeout 30 nc -lv {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Listenerni 30 soniyadan keyin avtomatik to'xtatadi, shunda port ochiq qolib ketmaydi.",
+          "flags": [
+            {
+              "flag": "timeout 30",
+              "desc": "Jarayonni 30 soniyadan keyin to'xtatadi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "timeout 30 nc -lv 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Stops the listener automatically after 30 seconds so the port is not left open.",
+          "flags": [
+            {
+              "flag": "timeout 30",
+              "desc": "Kills the process after 30 seconds."
+            },
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "timeout 30 nc -lv 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMTHGWV34TTCA3KG58WM",
+      "category": "transfer",
+      "title": {
+        "uz": "Faylni qabul qilish",
+        "en": "Receive a file"
+      },
+      "command": "nc -l {{LPORT}} > {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Portda kutib, kelgan baytlarni faylga yozadi. Yuboruvchi ulanib fayl oqimini jo'natadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            }
+          ],
+          "example": "nc -l 4444 > domains.txt",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Waits on a port and writes the incoming bytes to a file. The sender connects and streams the file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            }
+          ],
+          "example": "nc -l 4444 > domains.txt",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMV1EHARZ9YYD3WPP7XS",
+      "category": "transfer",
+      "title": {
+        "uz": "Faylni yuborish",
+        "en": "Send a file"
+      },
+      "command": "nc -N {{IP}} {{PORT}} < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni TCP orqali jo'natadi; EOF kelganda ulanishni yopadi, shunda qabul qiluvchi tugaganini biladi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "stdin tugagach (EOF) tarmoq soketini yopadi; fayl yuborishda kerak."
+            }
+          ],
+          "example": "nc -N 10.0.0.1 80 < domains.txt",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Streams a file over TCP and closes the socket at EOF so the receiver knows it is done.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Shuts down the socket after EOF on stdin; needed when sending files."
+            }
+          ],
+          "example": "nc -N 10.0.0.1 80 < domains.txt",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMVPPYQVCVE6EEMXEZJJ",
+      "category": "transfer",
+      "title": {
+        "uz": "Faylni yuborish (ncat)",
+        "en": "Send a file (ncat)"
+      },
+      "command": "ncat --send-only {{IP}} {{PORT}} < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "ncat'da `-N` o'rniga `--send-only`: fayl tugagach ulanish yopiladi.",
+          "flags": [
+            {
+              "flag": "--send-only",
+              "desc": "Faqat yuboradi; stdin tugagach yopadi."
+            }
+          ],
+          "example": "ncat --send-only 10.0.0.1 80 < domains.txt",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "In ncat `--send-only` replaces `-N`: the connection closes when the file ends.",
+          "flags": [
+            {
+              "flag": "--send-only",
+              "desc": "Only sends; closes after stdin ends."
+            }
+          ],
+          "example": "ncat --send-only 10.0.0.1 80 < domains.txt",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMWAYEK89N9XQDS3TK7D",
+      "category": "transfer",
+      "title": {
+        "uz": "Faylni qabul qilish (ncat)",
+        "en": "Receive a file (ncat)"
+      },
+      "command": "ncat -l {{LPORT}} --recv-only > {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat qabul qiluvchi rejim: yuboruvchi ulanib fayl oqimini jo'natadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "--recv-only",
+              "desc": "Faqat qabul qiladi, hech narsa yubormaydi."
+            }
+          ],
+          "example": "ncat -l 4444 --recv-only > domains.txt",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Receive-only mode: the sender connects and streams the file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "--recv-only",
+              "desc": "Only receives, never sends."
+            }
+          ],
+          "example": "ncat -l 4444 --recv-only > domains.txt",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMWZNEVK10Z5AZGBHXG2",
+      "category": "transfer",
+      "title": {
+        "uz": "Papkani tar bilan yuborish",
+        "en": "Send a directory with tar"
+      },
+      "command": "tar czf - {{FILE}} | nc -N {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl yoki papkani siqib oqim sifatida yuboradi. Qabul qiluvchi `nc -l {{LPORT}} | tar xzf -` bilan ochadi.",
+          "flags": [
+            {
+              "flag": "tar czf -",
+              "desc": "Arxivni stdout'ga gzip bilan yozadi."
+            },
+            {
+              "flag": "-N",
+              "desc": "stdin tugagach (EOF) tarmoq soketini yopadi; fayl yuborishda kerak."
+            }
+          ],
+          "example": "tar czf - docs | nc -N 10.0.0.1 80",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Compresses a file or directory and streams it. The receiver unpacks it with `nc -l {{LPORT}} | tar xzf -`.",
+          "flags": [
+            {
+              "flag": "tar czf -",
+              "desc": "Writes a gzip archive to stdout."
+            },
+            {
+              "flag": "-N",
+              "desc": "Shuts down the socket after EOF on stdin; needed when sending files."
+            }
+          ],
+          "example": "tar czf - docs | nc -N 10.0.0.1 80",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMXNFD6ZA0NJVAW8B7GC",
+      "category": "transfer",
+      "title": {
+        "uz": "Papkani qabul qilish va ochish",
+        "en": "Receive and unpack a directory"
+      },
+      "command": "nc -l {{LPORT}} | tar xzf -",
+      "explanation": {
+        "uz": {
+          "summary": "Kelgan tar.gz oqimini darrov joriy papkaga ochadi. Faqat ishonchli manbadan qabul qiling, chunki arxiv fayllarni ustidan yozishi mumkin.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "tar xzf -",
+              "desc": "stdin'dagi arxivni ochadi."
+            }
+          ],
+          "example": "nc -l 4444 | tar xzf -",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Unpacks an incoming tar.gz stream into the current directory. Accept only from trusted sources, as an archive can overwrite files.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "tar xzf -",
+              "desc": "Extracts the archive from stdin."
+            }
+          ],
+          "example": "nc -l 4444 | tar xzf -",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMY6E3NJV2CKKFM4815A",
+      "category": "transfer",
+      "title": {
+        "uz": "Progress bilan yuborish",
+        "en": "Send with a progress bar"
+      },
+      "command": "pv {{FILE}} | nc -N {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katta faylni yuborishda tezlik va foizni ko'rsatadi (pv o'rnatilgan bo'lishi kerak).",
+          "flags": [
+            {
+              "flag": "pv",
+              "desc": "Oqim bo'ylab progress ko'rsatadi."
+            },
+            {
+              "flag": "-N",
+              "desc": "stdin tugagach (EOF) tarmoq soketini yopadi; fayl yuborishda kerak."
+            }
+          ],
+          "example": "pv domains.txt | nc -N 10.0.0.1 80",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Shows throughput and percentage while sending a large file (requires pv).",
+          "flags": [
+            {
+              "flag": "pv",
+              "desc": "Shows progress along the stream."
+            },
+            {
+              "flag": "-N",
+              "desc": "Shuts down the socket after EOF on stdin; needed when sending files."
+            }
+          ],
+          "example": "pv domains.txt | nc -N 10.0.0.1 80",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMYRSW359EDMW7BJDZ99",
+      "category": "transfer",
+      "title": {
+        "uz": "Faylni bir martalik HTTP bilan berish",
+        "en": "Serve a file once over HTTP"
+      },
+      "command": "{ printf 'HTTP/1.1 200 OK\\r\\nContent-Type: application/octet-stream\\r\\nConnection: close\\r\\n\\r\\n'; cat {{FILE}}; } | nc -l {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Python yoki web server o'rnatmasdan faylni bitta brauzer/curl so'roviga beradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            }
+          ],
+          "example": "{ printf 'HTTP/1.1 200 OK\\r\\nContent-Type: application/octet-stream\\r\\nConnection: close\\r\\n\\r\\n'; cat domains.txt; } | nc -l 4444",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Hands a file to a single browser or curl request without Python or a web server.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            }
+          ],
+          "example": "{ printf 'HTTP/1.1 200 OK\\r\\nContent-Type: application/octet-stream\\r\\nConnection: close\\r\\n\\r\\n'; cat domains.txt; } | nc -l 4444",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMZ86DYX9S035MXNY3WR",
+      "category": "transfer",
+      "title": {
+        "uz": "Bitta xabar yuborish",
+        "en": "Send a single message"
+      },
+      "command": "echo \"hello\" | nc -N {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Matn yuborib ulanishni yopadi. Oddiy xizmatni yoki listenerni sinash uchun.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "stdin tugagach (EOF) tarmoq soketini yopadi; fayl yuborishda kerak."
+            }
+          ],
+          "example": "echo \"hello\" | nc -N 10.0.0.1 80",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Sends a text line and closes. Quick way to exercise a simple service or listener.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Shuts down the socket after EOF on stdin; needed when sending files."
+            }
+          ],
+          "example": "echo \"hello\" | nc -N 10.0.0.1 80",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WMZS0YDZ7GFKRGM00BRZ",
+      "category": "transfer",
+      "title": {
+        "uz": "UDP datagram yuborish",
+        "en": "Send a UDP datagram"
+      },
+      "command": "echo \"ping\" | nc -u -w 1 {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta UDP paket yuboradi va 1 soniya kutib chiqadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "UDP rejimi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Soniyalarda timeout; ulanish yoki bo'sh turish shu vaqtdan oshsa to'xtaydi."
+            }
+          ],
+          "example": "echo \"ping\" | nc -u -w 1 10.0.0.1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Sends one UDP packet and exits after one second.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "UDP mode."
+            },
+            {
+              "flag": "-w",
+              "desc": "Timeout in seconds for connecting or idle time."
+            }
+          ],
+          "example": "echo \"ping\" | nc -u -w 1 10.0.0.1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN090Z931AR18R7714YX",
+      "category": "transfer",
+      "title": {
+        "uz": "Satrlarni sekin yuborish",
+        "en": "Send lines with a delay"
+      },
+      "command": "nc -i 1 {{IP}} {{PORT}} < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har satr orasida 1 soniya kutadi. Sekin protokollar yoki rate-limit'li xizmatlar uchun.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Yuborilgan satrlar orasidagi interval, soniyada."
+            }
+          ],
+          "example": "nc -i 1 10.0.0.1 80 < domains.txt",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Waits one second between lines from the file. For slow protocols or rate-limited services.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interval between sent lines, in seconds."
+            }
+          ],
+          "example": "nc -i 1 10.0.0.1 80 < domains.txt",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN0XZQF7KK5HVT1WEFC4",
+      "category": "relay",
+      "title": {
+        "uz": "mkfifo bilan oddiy relay",
+        "en": "Simple relay with mkfifo"
+      },
+      "command": "mkfifo /tmp/relay; cat /tmp/relay | nc -l {{LPORT}} | nc {{IP}} {{PORT}} > /tmp/relay; rm -f /tmp/relay",
+      "explanation": {
+        "uz": {
+          "summary": "Bir portga kelgan ulanishni boshqa hostga uzatadi (bitta ulanish uchun). Port forwarding vositasi yo'q mashinada.",
+          "flags": [
+            {
+              "flag": "mkfifo",
+              "desc": "Ikki nc o'rtasida ikki tomonlama oqim uchun named pipe yaratadi."
+            }
+          ],
+          "example": "mkfifo /tmp/relay; cat /tmp/relay | nc -l 4444 | nc 10.0.0.1 80 > /tmp/relay; rm -f /tmp/relay",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Forwards a connection arriving on one port to another host (single connection). For machines with no port-forwarding tool.",
+          "flags": [
+            {
+              "flag": "mkfifo",
+              "desc": "Creates a named pipe so the two nc processes can talk both ways."
+            }
+          ],
+          "example": "mkfifo /tmp/relay; cat /tmp/relay | nc -l 4444 | nc 10.0.0.1 80 > /tmp/relay; rm -f /tmp/relay",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN1JMVJRADVF0AMJ7VPX",
+      "category": "relay",
+      "title": {
+        "uz": "SOCKS5 orqali ulanish",
+        "en": "Connect through a SOCKS5 proxy"
+      },
+      "command": "nc -x {{LHOST}}:1080 -X 5 {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanishni SOCKS5 proxy orqali yo'naltiradi (masalan `ssh -D` tunnel).",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy manzili va porti."
+            },
+            {
+              "flag": "-X 5",
+              "desc": "Proxy protokoli: 5 = SOCKS5."
+            }
+          ],
+          "example": "nc -x 10.0.0.2:1080 -X 5 example.com 443",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Routes the connection through a SOCKS5 proxy (for example an `ssh -D` tunnel).",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy address and port."
+            },
+            {
+              "flag": "-X 5",
+              "desc": "Proxy protocol: 5 = SOCKS5."
+            }
+          ],
+          "example": "nc -x 10.0.0.2:1080 -X 5 example.com 443",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN22VKKZVAGJ4TH2BMEZ",
+      "category": "relay",
+      "title": {
+        "uz": "HTTP CONNECT proxy orqali",
+        "en": "Connect through an HTTP CONNECT proxy"
+      },
+      "command": "nc -x {{LHOST}}:8080 -X connect {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP proxy'ning CONNECT usuli orqali TCP ulanish ochadi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy manzili va porti."
+            },
+            {
+              "flag": "-X connect",
+              "desc": "Proxy protokoli: HTTP CONNECT."
+            }
+          ],
+          "example": "nc -x 10.0.0.2:8080 -X connect example.com 443",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Opens a TCP connection through an HTTP proxy's CONNECT method.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy address and port."
+            },
+            {
+              "flag": "-X connect",
+              "desc": "Proxy protocol: HTTP CONNECT."
+            }
+          ],
+          "example": "nc -x 10.0.0.2:8080 -X connect example.com 443",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN2PZZQF5A6C0Q7GTNSQ",
+      "category": "relay",
+      "title": {
+        "uz": "SSH ProxyCommand sifatida",
+        "en": "As an SSH ProxyCommand"
+      },
+      "command": "ssh -o ProxyCommand='nc -x {{LHOST}}:1080 -X 5 %h %p' {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSH ulanishini SOCKS5 proxy orqali o'tkazadi; nc tunnel vazifasini bajaradi.",
+          "flags": [
+            {
+              "flag": "-o ProxyCommand",
+              "desc": "SSH ulanishi uchun tashqi buyruq beradi."
+            },
+            {
+              "flag": "%h %p",
+              "desc": "SSH shu yerga host va portni qo'yadi."
+            }
+          ],
+          "example": "ssh -o ProxyCommand='nc -x 10.0.0.2:1080 -X 5 %h %p' admin@10.0.0.1",
+          "notes": "Faqat OpenBSD nc'da bor; ncat'da o'rniga boshqa flag ishlatiladi."
+        },
+        "en": {
+          "summary": "Sends an SSH session through a SOCKS5 proxy, with nc acting as the tunnel.",
+          "flags": [
+            {
+              "flag": "-o ProxyCommand",
+              "desc": "Gives SSH an external command to carry the connection."
+            },
+            {
+              "flag": "%h %p",
+              "desc": "SSH substitutes host and port here."
+            }
+          ],
+          "example": "ssh -o ProxyCommand='nc -x 10.0.0.2:1080 -X 5 %h %p' admin@10.0.0.1",
+          "notes": "OpenBSD nc only; ncat uses a different flag for this."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN38GZK4QZFP2N8VHSH5",
+      "category": "relay",
+      "title": {
+        "uz": "ncat orqali HTTP proxy",
+        "en": "ncat via an HTTP proxy"
+      },
+      "command": "ncat --proxy {{LHOST}}:8080 --proxy-type http {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "ncat ulanishini HTTP proxy orqali yuboradi; `--proxy-type` socks4 va socks5 ham qabul qiladi.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proxy manzili:port."
+            },
+            {
+              "flag": "--proxy-type",
+              "desc": "http, socks4 yoki socks5."
+            }
+          ],
+          "example": "ncat --proxy 10.0.0.2:8080 --proxy-type http example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Sends the ncat connection through an HTTP proxy; `--proxy-type` also accepts socks4 and socks5.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proxy host:port."
+            },
+            {
+              "flag": "--proxy-type",
+              "desc": "http, socks4 or socks5."
+            }
+          ],
+          "example": "ncat --proxy 10.0.0.2:8080 --proxy-type http example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN3RW8WGVEDC95R5V1S4",
+      "category": "relay",
+      "title": {
+        "uz": "Proxy autentifikatsiyasi (ncat)",
+        "en": "Proxy authentication (ncat)"
+      },
+      "command": "ncat --proxy {{LHOST}}:1080 --proxy-type socks5 --proxy-auth {{USER}}:<PASSWORD> {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "Login/parol talab qiladigan proxy orqali ulanadi. Parolni shell tarixiga yozmaslik uchun muhitdan oling.",
+          "flags": [
+            {
+              "flag": "--proxy-auth",
+              "desc": "user:parol juftligi."
+            }
+          ],
+          "example": "ncat --proxy 10.0.0.2:1080 --proxy-type socks5 --proxy-auth admin:<PASSWORD> example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Connects through a proxy that requires credentials. Avoid leaving the password in shell history.",
+          "flags": [
+            {
+              "flag": "--proxy-auth",
+              "desc": "user:password pair."
+            }
+          ],
+          "example": "ncat --proxy 10.0.0.2:1080 --proxy-type socks5 --proxy-auth admin:<PASSWORD> example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN4AYAS41BBK1SWEHQ2J",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "TLS bilan ulanish",
+        "en": "Connect over TLS"
+      },
+      "command": "ncat --ssl {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "TLS qatlami bilan ulanib, HTTPS, SMTPS yoki IMAPS kabi xizmatlar bilan qo'lda gaplashadi.",
+          "flags": [
+            {
+              "flag": "--ssl",
+              "desc": "TLS shifrlashni yoqadi."
+            }
+          ],
+          "example": "ncat --ssl example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Connects with TLS so you can talk by hand to HTTPS, SMTPS or IMAPS style services.",
+          "flags": [
+            {
+              "flag": "--ssl",
+              "desc": "Enables TLS encryption."
+            }
+          ],
+          "example": "ncat --ssl example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN4Z67TQ2ZPVT20MV96B",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "HTTPS HEAD so'rovi",
+        "en": "HTTPS HEAD request"
+      },
+      "command": "printf 'HEAD / HTTP/1.1\\r\\nHost: {{DOMAIN}}\\r\\nConnection: close\\r\\n\\r\\n' | ncat --ssl {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS serverning sarlavhalarini TLS orqali olinadi.",
+          "flags": [
+            {
+              "flag": "--ssl",
+              "desc": "TLS yoqiladi."
+            }
+          ],
+          "example": "printf 'HEAD / HTTP/1.1\\r\\nHost: example.com\\r\\nConnection: close\\r\\n\\r\\n' | ncat --ssl example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Fetches an HTTPS server's headers over TLS.",
+          "flags": [
+            {
+              "flag": "--ssl",
+              "desc": "Enables TLS."
+            }
+          ],
+          "example": "printf 'HEAD / HTTP/1.1\\r\\nHost: example.com\\r\\nConnection: close\\r\\n\\r\\n' | ncat --ssl example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN5G9VV52FKTCV8VMK6M",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "SNI bilan ulanish",
+        "en": "Connect with a chosen SNI"
+      },
+      "command": "ncat --ssl --ssl-servername {{DOMAIN}} {{IP}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "IP'ga ulanib, TLS handshake'da boshqa server nomini (SNI) yuboradi. Virtual hostlarni tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "--ssl-servername",
+              "desc": "SNI sifatida yuboriladigan nom."
+            }
+          ],
+          "example": "ncat --ssl --ssl-servername example.com 10.0.0.1 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Connects to an IP while sending a specific server name (SNI) in the handshake. Good for checking virtual hosts.",
+          "flags": [
+            {
+              "flag": "--ssl-servername",
+              "desc": "Name sent as SNI."
+            }
+          ],
+          "example": "ncat --ssl --ssl-servername example.com 10.0.0.1 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN612BAWQ16MZXYZZ4RB",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "Sertifikatni tekshirib ulanish",
+        "en": "Connect with certificate verification"
+      },
+      "command": "ncat --ssl --ssl-verify {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "Server sertifikatini ishonchli CA bo'yicha tekshiradi; muammo bo'lsa ulanish uziladi.",
+          "flags": [
+            {
+              "flag": "--ssl-verify",
+              "desc": "Sertifikatni tekshirishni yoqadi."
+            }
+          ],
+          "example": "ncat --ssl --ssl-verify example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Verifies the server certificate against trusted CAs and aborts the connection on problems.",
+          "flags": [
+            {
+              "flag": "--ssl-verify",
+              "desc": "Turns on certificate verification."
+            }
+          ],
+          "example": "ncat --ssl --ssl-verify example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN6NQQ89Y3F8ESVG5XKF",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "O'z CA fayli bilan tekshirish",
+        "en": "Verify against a custom CA file"
+      },
+      "command": "ncat --ssl --ssl-verify --ssl-trustfile {{FILE}} {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki yoki self-signed CA bilan imzolangan sertifikatni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--ssl-trustfile",
+              "desc": "Ishonchli CA sertifikatlari fayli (PEM)."
+            }
+          ],
+          "example": "ncat --ssl --ssl-verify --ssl-trustfile ca.pem example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Validates a certificate signed by an internal or self-signed CA.",
+          "flags": [
+            {
+              "flag": "--ssl-trustfile",
+              "desc": "File of trusted CA certificates (PEM)."
+            }
+          ],
+          "example": "ncat --ssl --ssl-verify --ssl-trustfile ca.pem example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN7CCQGEV78HMA0V6TK3",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "Cipher qo'llab-quvvatlanishini sinash",
+        "en": "Test cipher support"
+      },
+      "command": "ncat --ssl --ssl-ciphers 'ECDHE-RSA-AES128-GCM-SHA256' {{DOMAIN}} 443",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat bitta cipher taklif qilib, server uni qabul qilishini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--ssl-ciphers",
+              "desc": "Taklif qilinadigan OpenSSL cipher ro'yxati."
+            }
+          ],
+          "example": "ncat --ssl --ssl-ciphers 'ECDHE-RSA-AES128-GCM-SHA256' example.com 443",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Offers a single cipher to see whether the server accepts it.",
+          "flags": [
+            {
+              "flag": "--ssl-ciphers",
+              "desc": "OpenSSL cipher list to offer."
+            }
+          ],
+          "example": "ncat --ssl --ssl-ciphers 'ECDHE-RSA-AES128-GCM-SHA256' example.com 443",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN7Y9A8R79JHM337BWY2",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "TLS listener",
+        "en": "TLS listener"
+      },
+      "command": "ncat -l --ssl {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Vaqtinchalik sertifikat yaratib, TLS'li listener ochadi. Shifrlangan callback sinovi uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen rejimi: kiruvchi ulanishni kutadi."
+            },
+            {
+              "flag": "--ssl",
+              "desc": "TLS yoqiladi; sertifikat berilmasa vaqtinchalik yaratiladi."
+            }
+          ],
+          "example": "ncat -l --ssl 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Generates a temporary certificate and opens a TLS listener. For testing encrypted callbacks.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Listen mode: waits for an inbound connection."
+            },
+            {
+              "flag": "--ssl",
+              "desc": "Enables TLS; a temporary cert is generated when none is given."
+            }
+          ],
+          "example": "ncat -l --ssl 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN8JPMGZA7KHJWM0ZVNW",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "O'z sertifikati bilan listener",
+        "en": "Listener with your own certificate"
+      },
+      "command": "ncat -lk --ssl --ssl-cert cert.pem --ssl-key key.pem {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan sertifikat va kalit bilan TLS listener ochadi.",
+          "flags": [
+            {
+              "flag": "--ssl-cert",
+              "desc": "Server sertifikati (PEM)."
+            },
+            {
+              "flag": "--ssl-key",
+              "desc": "Shaxsiy kalit (PEM)."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            }
+          ],
+          "example": "ncat -lk --ssl --ssl-cert cert.pem --ssl-key key.pem 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Opens a TLS listener with the given certificate and key.",
+          "flags": [
+            {
+              "flag": "--ssl-cert",
+              "desc": "Server certificate (PEM)."
+            },
+            {
+              "flag": "--ssl-key",
+              "desc": "Private key (PEM)."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            }
+          ],
+          "example": "ncat -lk --ssl --ssl-cert cert.pem --ssl-key key.pem 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN98KW8WGTB51AZDX0ZQ",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "Self-signed sertifikat yaratish",
+        "en": "Create a self-signed certificate"
+      },
+      "command": "openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 30 -subj \"/CN=example.com\"",
+      "explanation": {
+        "uz": {
+          "summary": "Test listener uchun 30 kunlik self-signed sertifikat va kalit yaratadi.",
+          "flags": [
+            {
+              "flag": "-x509",
+              "desc": "CSR o'rniga to'g'ridan-to'g'ri sertifikat yaratadi."
+            },
+            {
+              "flag": "-nodes",
+              "desc": "Kalitni parolsiz saqlaydi."
+            },
+            {
+              "flag": "-days",
+              "desc": "Amal qilish muddati."
+            }
+          ],
+          "example": "openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 30 -subj \"/CN=example.com\"",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Creates a 30-day self-signed certificate and key for a test listener.",
+          "flags": [
+            {
+              "flag": "-x509",
+              "desc": "Produces a certificate directly instead of a CSR."
+            },
+            {
+              "flag": "-nodes",
+              "desc": "Stores the key without a passphrase."
+            },
+            {
+              "flag": "-days",
+              "desc": "Validity period."
+            }
+          ],
+          "example": "openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 30 -subj \"/CN=example.com\"",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WN9XK9PY1V9Z2ZQAHEAZ",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "Shifrlangan fayl uzatish",
+        "en": "Encrypted file transfer"
+      },
+      "command": "ncat --ssl --send-only {{IP}} {{PORT}} < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni TLS bilan yuboradi; qabul qiluvchi `ncat -l --ssl {{LPORT}} > {{FILE}}` ishlatadi.",
+          "flags": [
+            {
+              "flag": "--ssl",
+              "desc": "TLS yoqiladi."
+            },
+            {
+              "flag": "--send-only",
+              "desc": "Faqat yuboradi."
+            }
+          ],
+          "example": "ncat --ssl --send-only 10.0.0.1 80 < domains.txt",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Sends a file over TLS; the receiver runs `ncat -l --ssl {{LPORT}} > {{FILE}}`.",
+          "flags": [
+            {
+              "flag": "--ssl",
+              "desc": "Enables TLS."
+            },
+            {
+              "flag": "--send-only",
+              "desc": "Only sends."
+            }
+          ],
+          "example": "ncat --ssl --send-only 10.0.0.1 80 < domains.txt",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNAG0Y4HN19RJA9DDRWF",
+      "category": "ncat-ssl",
+      "title": {
+        "uz": "Mijoz sertifikatini talab qilish",
+        "en": "Require client certificates"
+      },
+      "command": "ncat -l --ssl --ssl-verify --ssl-trustfile {{FILE}} {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Listener faqat berilgan CA imzolagan mijoz sertifikati bilan ulanishga ruxsat beradi (mutual TLS).",
+          "flags": [
+            {
+              "flag": "--ssl-verify",
+              "desc": "Mijoz sertifikatini talab qiladi va tekshiradi."
+            },
+            {
+              "flag": "--ssl-trustfile",
+              "desc": "Ishonchli CA fayli."
+            }
+          ],
+          "example": "ncat -l --ssl --ssl-verify --ssl-trustfile ca.pem 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "The listener accepts only clients presenting a certificate signed by the given CA (mutual TLS).",
+          "flags": [
+            {
+              "flag": "--ssl-verify",
+              "desc": "Requires and verifies the client certificate."
+            },
+            {
+              "flag": "--ssl-trustfile",
+              "desc": "Trusted CA file."
+            }
+          ],
+          "example": "ncat -l --ssl --ssl-verify --ssl-trustfile ca.pem 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNB2584SVX6JCRR8RCSJ",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Faqat bitta IP'ga ruxsat",
+        "en": "Allow a single IP only"
+      },
+      "command": "ncat -l --allow {{IP}} {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Listener faqat ko'rsatilgan manzildan ulanishni qabul qiladi, qolganlarini uzadi.",
+          "flags": [
+            {
+              "flag": "--allow",
+              "desc": "Ruxsat etilgan host yoki CIDR."
+            }
+          ],
+          "example": "ncat -l --allow 10.0.0.1 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "The listener accepts connections only from the given address and drops everyone else.",
+          "flags": [
+            {
+              "flag": "--allow",
+              "desc": "Allowed host or CIDR."
+            }
+          ],
+          "example": "ncat -l --allow 10.0.0.1 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNBP64VSZW3E6ZAV3Y77",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Tarmoqni bloklash",
+        "en": "Deny a network"
+      },
+      "command": "ncat -lk --deny {{CIDR}} {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan tarmoqdan ulanishlarni rad etadi; qolganlari qabul qilinadi.",
+          "flags": [
+            {
+              "flag": "--deny",
+              "desc": "Rad etiladigan host yoki CIDR."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            }
+          ],
+          "example": "ncat -lk --deny 10.0.0.0/24 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Rejects connections from the given network and accepts the rest.",
+          "flags": [
+            {
+              "flag": "--deny",
+              "desc": "Host or CIDR to refuse."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            }
+          ],
+          "example": "ncat -lk --deny 10.0.0.0/24 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNCBAKKY5AMGXYMFPNPC",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Chat serveri",
+        "en": "Chat server"
+      },
+      "command": "ncat -l --chat {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulangan har bir mijoz xabari boshqalarga uzatiladi. Jamoa ichida tezkor aloqa yoki sinov uchun.",
+          "flags": [
+            {
+              "flag": "--chat",
+              "desc": "Broker rejimi ustiga ism va xabar formatini qo'shadi."
+            }
+          ],
+          "example": "ncat -l --chat 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Every client's message is relayed to all other clients. Handy for quick team communication or testing.",
+          "flags": [
+            {
+              "flag": "--chat",
+              "desc": "Broker mode plus nicknames and message formatting."
+            }
+          ],
+          "example": "ncat -l --chat 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WND0YMBZ9QPX4B3MN455",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Broker rejimi",
+        "en": "Broker mode"
+      },
+      "command": "ncat -l --broker {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulangan mijozlar o'rtasida ma'lumotni uzatadi; ikki hostni to'g'ridan-to'g'ri ulab bo'lmaganda vositachi sifatida.",
+          "flags": [
+            {
+              "flag": "--broker",
+              "desc": "Mijozlar o'rtasida ulanishlarni birlashtiradi."
+            }
+          ],
+          "example": "ncat -l --broker 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Relays data between all connected clients; works as a meeting point when two hosts cannot reach each other directly.",
+          "flags": [
+            {
+              "flag": "--broker",
+              "desc": "Connects clients to each other."
+            }
+          ],
+          "example": "ncat -l --broker 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNDH1NKP3WX6C02JA8AD",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Ulanishlar sonini cheklash",
+        "en": "Limit concurrent connections"
+      },
+      "command": "ncat -lk --max-conns 5 {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtda 5 tadan ortiq mijozni qabul qilmaydi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            },
+            {
+              "flag": "--max-conns",
+              "desc": "Maksimal parallel ulanishlar soni."
+            }
+          ],
+          "example": "ncat -lk --max-conns 5 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Refuses more than five simultaneous clients.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            },
+            {
+              "flag": "--max-conns",
+              "desc": "Maximum number of concurrent connections."
+            }
+          ],
+          "example": "ncat -lk --max-conns 5 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNE53SRTPCHV48RYVCWA",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Bo'sh turish timeout'i",
+        "en": "Idle timeout"
+      },
+      "command": "ncat -l -i 60s {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "60 soniya ma'lumot kelmasa ulanishni yopadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Idle timeout (`s`, `m` qo'shimchalari bilan)."
+            }
+          ],
+          "example": "ncat -l -i 60s 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Closes the connection after 60 seconds without data.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Idle timeout (accepts `s`, `m` suffixes)."
+            }
+          ],
+          "example": "ncat -l -i 60s 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNESY45CJ0C9WFW9M9H9",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Oddiy xizmat sifatida buyruq ishga tushirish",
+        "en": "Serve a harmless command"
+      },
+      "command": "ncat -lk --exec /bin/date {{LPORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har ulanishda `date` chiqishini mijozga beradi. ncat'ning `--exec` imkoniyatini xavfsiz buyruq bilan ko'rsatadi; ochiq tarmoqda boshqa buyruqlar bilan ishlatmang.",
+          "flags": [
+            {
+              "flag": "--exec",
+              "desc": "Har ulanishga buyruqni bog'laydi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ulanish uzilgandan keyin ham listener ishlashda davom etadi."
+            }
+          ],
+          "example": "ncat -lk --exec /bin/date 4444",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Returns the output of `date` for each connection. Demonstrates ncat's `--exec` with a harmless command; never expose other commands on an open network.",
+          "flags": [
+            {
+              "flag": "--exec",
+              "desc": "Binds a command to each connection."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps the listener alive after a client disconnects."
+            }
+          ],
+          "example": "ncat -lk --exec /bin/date 4444",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNFAH0VX0VWRP6STN969",
+      "category": "ncat-access",
+      "title": {
+        "uz": "Mijoz uchun telnet rejimi",
+        "en": "Telnet mode for the client"
+      },
+      "command": "ncat -t {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Telnet option negotiation'ga javob beradi; telnet xizmatlari bilan ncat orqali gaplashish uchun.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Telnet negotiation'ni qo'llab-quvvatlaydi (`--telnet`)."
+            }
+          ],
+          "example": "ncat -t 10.0.0.1 80",
+          "notes": "Faqat ncat'ga xos (Nmap bilan keladi); OpenBSD nc'da bu flaglar yo'q."
+        },
+        "en": {
+          "summary": "Answers telnet option negotiation so you can talk to telnet services through ncat.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Handles telnet negotiation (`--telnet`)."
+            }
+          ],
+          "example": "ncat -t 10.0.0.1 80",
+          "notes": "ncat only (ships with Nmap); OpenBSD nc does not have these flags."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNFWAWM7SR1077T5EZG9",
+      "category": "misc",
+      "title": {
+        "uz": "Unix soketga ulanish",
+        "en": "Connect to a Unix socket"
+      },
+      "command": "nc -U /tmp/test-socket",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl tizimidagi Unix soketga ulanadi; lokal servislarni (masalan, daemon API) qo'lda sinash uchun.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Unix domain soket."
+            }
+          ],
+          "example": "nc -U /tmp/test-socket",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Connects to a Unix socket on the filesystem, for poking local services such as daemon APIs by hand.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Unix domain socket."
+            }
+          ],
+          "example": "nc -U /tmp/test-socket",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNGKPCV9ZN9W36KMCJW4",
+      "category": "misc",
+      "title": {
+        "uz": "Manba manzildan ulanish",
+        "en": "Connect from a chosen source address"
+      },
+      "command": "nc -s {{LHOST}} -zv {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta interfeysli mashinada chiquvchi ulanish uchun manba IP tanlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Lokal manba manzil."
+            },
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan faqat portni tekshiradi (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish: ulanish natijasini ko'rsatadi."
+            }
+          ],
+          "example": "nc -s 10.0.0.2 -zv 10.0.0.1 80",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Picks the source IP for outgoing connections on a multi-homed machine.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Local source address."
+            },
+            {
+              "flag": "-z",
+              "desc": "Only checks the port without sending data (zero-I/O)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output: prints the connection result."
+            }
+          ],
+          "example": "nc -s 10.0.0.2 -zv 10.0.0.1 80",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNH5FHXW7Y962DJ6HQH8",
+      "category": "misc",
+      "title": {
+        "uz": "Versiya va yordam",
+        "en": "Check which variant is installed"
+      },
+      "command": "nc -h 2>&1 | head -3",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi nc (OpenBSD, traditional, ncat) o'rnatilganini aniqlaydi; flag mavjudligi shunga bog'liq.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam matnini chiqaradi."
+            }
+          ],
+          "example": "nc -h 2>&1 | head -3",
+          "notes": "Ikkala variantda (OpenBSD nc va ncat) ishlaydi."
+        },
+        "en": {
+          "summary": "Shows which nc flavour (OpenBSD, traditional, ncat) is installed; flag availability depends on it.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Prints help."
+            }
+          ],
+          "example": "nc -h 2>&1 | head -3",
+          "notes": "Works with both OpenBSD nc and ncat."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}
