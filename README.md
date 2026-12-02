@@ -10,27 +10,13 @@
 
 <h1 align="center">📚 ToolBook</h1>
 
-<p align="center"><a href="README.uz.md">🇺🇿 O'zbekcha</a> · <b>🇬🇧 English</b></p>
+<p align="center">
+  <a href="README.uz.md">🇺🇿 O'zbekcha</a> · 🇬🇧 <b>English</b>
+</p>
 
 <p align="center">
   <b>A local command book for pentest, bug bounty and everyday CLI tools.</b><br>
   Thousands of commands · readable explanations · one-click copy · everything on your own machine.
-</p>
-
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-38BDF8?style=for-the-badge&labelColor=0B1220"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Linux%20·%20macOS%20·%20Windows-supported-22C55E?style=for-the-badge&labelColor=0B1220">
-  <a href="https://github.com/Yescrypt/ToolBook/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Yescrypt/ToolBook?style=for-the-badge&color=E0A84F&labelColor=0B1220"></a>
-</p>
-
-<p align="center">
-  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite%20FTS5-003B57?style=flat-square&logo=sqlite&logoColor=white">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white">
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
-  <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-111A2E?style=flat-square">
-  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-111A2E?style=flat-square">
 </p>
 
 <p align="center">
@@ -42,16 +28,14 @@
   <a href="#-contributing">Contributing</a>
 </p>
 
----
-
 > [!WARNING]
 > **For authorized use only.** Use the commands in ToolBook only on systems you own or have written permission to test. Unauthorized use is illegal, and responsibility lies with the user.
 
 ## 💡 What is ToolBook?
 
-Hundreds of `nmap` flags, `ffuf` filters, `sqlmap` tampers, forgotten `git` commands… You don't have to memorize them.
+Hundreds of `nmap` flags, `ffuf` filters, `sqlmap` tampers, forgotten `git` commands… you don't have to memorize them.
 
-**ToolBook** is a polished web app that runs on your own computer. Every tool gets its own page with categories and thousands of ready-made commands. Each command comes with a **readable explanation** in English and Uzbek: what it does, what every flag means, and an example. Enter your target once, the commands fill themselves in, and you just hit **Copy**.
+**ToolBook** is a polished web app that runs on your own computer. Every tool gets its own page with categories and thousands of ready-made commands. Each command comes with a readable explanation in **English and Uzbek**: what it does, what every flag means, and an example. Enter your target once, the commands fill themselves in, and you just hit **Copy**.
 
 ```text
 🎯 Target: example.com
