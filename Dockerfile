@@ -9,7 +9,7 @@ ARG GO_VERSION=1.27.4
 
 FROM node:22-slim AS web
 WORKDIR /src
-RUN corepack enable pnpm
+RUN corepack enable && corepack prepare pnpm@10 --activate
 COPY web/package.json web/pnpm-lock.yaml ./web/
 RUN cd web && pnpm install --frozen-lockfile
 COPY . .
