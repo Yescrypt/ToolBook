@@ -3,97 +3,119 @@
   Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 -->
 
-<p align="center">
-  <img src="assets/banner.svg" alt="ToolBook banner" width="100%">
-</p>
+# ToolBook: oflayn pentest va bug bounty buyruqlar shpargalkasi (cheat sheet)
 
-<h1 align="center">📚 ToolBook</h1>
+**ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 120 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **2000 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
 
-<p align="center"><b>🇺🇿 O'zbekcha</b> · <a href="README.md">🇬🇧 English</a></p>
+[English](README.md) · [O'zbekcha](README.uz.md)
 
-<p align="center">
-  <b>Pentest, bug bounty va kundalik CLI vositalari uchun lokal buyruqlar kitobi.</b><br>
-  2000 dan ortiq buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
-</p>
+[![Release](https://img.shields.io/github/v/release/Yescrypt/ToolBook?color=E0A84F&labelColor=0B1220)](https://github.com/Yescrypt/ToolBook/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Yescrypt/ToolBook/ci.yml?branch=main&label=CI&labelColor=0B1220)](https://github.com/Yescrypt/ToolBook/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-38BDF8?labelColor=0B1220)](LICENSE)
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-38BDF8?style=for-the-badge&labelColor=0B1220"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/Linux%20·%20macOS%20·%20Windows-supported-22C55E?style=for-the-badge&labelColor=0B1220">
-  <a href="https://github.com/Yescrypt/ToolBook/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Yescrypt/ToolBook?style=for-the-badge&color=E0A84F&labelColor=0B1220"></a>
-  <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-111A2E?style=for-the-badge">
-</p>
-
-<p align="center">
-  <a href="#-imkoniyatlar">Imkoniyatlar</a> ·
-  <a href="#-ornatish">O'rnatish</a> ·
-  <a href="#-foydalanish">Foydalanish</a> ·
-  <a href="#-xavfsizlik">Xavfsizlik</a> ·
-  <a href="#-hissa-qoshish">Hissa qo'shish</a>
-</p>
-
----
+![ToolBook: nmap buyruqlari target uchun to'ldirilgan, Info paneli ochiq](assets/screenshots/tool-dark.png)
 
 > [!WARNING]
-> **Faqat ruxsat etilgan foydalanish uchun.** ToolBook'dagi buyruqlarni faqat o'zingizga tegishli yoki yozma ruxsat olgan tizimlarda ishlating. Ruxsatsiz foydalanish qonunga zid, mas'uliyat foydalanuvchida.
+> Faqat ruxsat etilgan testlar uchun. Buyruqlarni o'zingizga tegishli yoki yozma ruxsat olgan tizimlarda ishlating. Ulardan qanday foydalanish uchun javobgarlik sizda.
 
-## 💡 ToolBook nima?
+## Mundarija
 
-`nmap`ning yuzlab flaglari, `ffuf`ning filtrlari, `sqlmap`ning tamper'lari, `git`ning unutilgan buyruqlari… Ularni eslab qolish shart emas.
+[Tez boshlash](#tez-boshlash) · [Imkoniyatlar](#imkoniyatlar) · [Tarkibida nima bor](#tarkibida-nima-bor) · [Foydalanish](#foydalanish) · [O'z buyruqlaringizni qo'shish](#oz-buyruqlaringizni-qoshish) · [Ko'p so'raladigan savollar](#kop-soraladigan-savollar) · [Xavfsizlik va maxfiylik](#xavfsizlik-va-maxfiylik) · [Hissa qo'shish](#hissa-qoshish)
 
-**ToolBook** — kompyuteringizda ishlaydigan veb-ilova. Har bir tool uchun alohida sahifa va tayyor buyruqlar bor, har birining **o'zbekcha va inglizcha tushuntirishi** mavjud: nima qiladi, flaglar nimani bildiradi, misol. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz esa faqat **Copy** bosasiz.
+## Tez boshlash
 
-```text
-🎯 Target: example.com
-
-  nmap › Port skanerlash                                         🟡 noisy
-  ┌─────────────────────────────────────────────────────────────────────┐
-  │ $ nmap -sV -p 1-1000 example.com                                    │
-  └─────────────────────────────────────────────────────────────────────┘
-                                              ☆   ⓘ Info   ⧉ Copy
-  ⓘ  Ochiq portlarda qaysi servis va versiya ishlayotganini aniqlaydi.
-     -sV  Servis versiyasini aniqlash
-     -p   Skanerlanadigan portlar
-```
-
-## ✨ Imkoniyatlar
-
-- ⧉ **Faqat nusxalash** — buyruqlar nusxalanadi, ilova ularni hech qachon ishga tushirmaydi.
-- 🎯 **Avto-to'ldirish** — IP, domen, URL yoki domenlar faylini bir marta kiriting; `{{IP}}`, `{{DOMAIN}}` va boshqalar o'zi to'ldiriladi.
-- 🌍 **Ikki tilda izoh** — har bir buyruq o'zbekcha va inglizcha tushuntirilgan (`UZ / EN` tugmasi).
-- 🟢🟡🔴 **Risk belgisi** — `passive`, `noisy` yoki `attack`: buyruq qanchalik "shovqinli" ekanini oldindan ko'rasiz.
-- 🔗 **Workflow'lar** — tayyor bosqichma-bosqich zanjirlar (subdomenlar → jonli hostlar → portlar …).
-- ➕ **O'z buyruqlaringiz** — forma orqali yoki JSON joylab/yuklab qo'shasiz (JSON'ni AI tayyorlab berishi mumkin).
-- 💾 **Ma'lumot xavfsizligi** — zaxira va tiklash, har kungi avtomatik nusxa, ixtiyoriy kunlik GitHub sync.
-- 🔎 **Tez qidiruv** va klaviatura yorliqlari (ilovada `?` ni bosing).
-
-## 📦 O'rnatish
-
-ToolBook — bitta fayl, boshqa hech narsa o'rnatish shart emas. Bitta qatorni ishga tushiring, keyin `toolbook` deb yozing.
-
-### 🐧🍎 Linux va macOS
+**Linux va macOS**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Yescrypt/ToolBook/main/get-toolbook.sh | sh
 ```
 
-U tizimingizga mos build'ni tanlaydi, **checksum'ini tekshiradi** va `toolbook` ni `~/.local/bin` ga o'rnatadi (`sudo` kerak emas). Yangilash uchun shu qatorni qayta ishga tushiring, ma'lumotlaringiz saqlanadi.
-
-### 🪟 Windows
-
-Windows tugmasini bosing, `PowerShell` deb yozing, Enter bosing, quyidagini qo'yib Enter bosing:
+**Windows (PowerShell)**
 
 ```powershell
 irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex
 ```
 
-U oxirgi release'ni yuklaydi, **checksum'ini tekshiradi**, o'rnatadi, `toolbook` buyrug'i va Start menyusida yorliq qo'shadi hamda ToolBook'ni ishga tushiradi. (Skriptni avval o'qishingiz mumkin: [install.ps1](install.ps1).)
+Keyin `toolbook` ni ishga tushiring: ilova ochiladi va brauzerda **http://127.0.0.1:7777** paydo bo'ladi. Ikkala o'rnatuvchi ham oxirgi release'ni yuklaydi, SHA-256 checksum'ini tekshiradi va administrator huquqisiz o'rnatadi. Yangilash uchun shu qatorni qayta ishga tushiring, ma'lumotlaringiz saqlanadi. Skriptlarni avval o'qishingiz mumkin: [get-toolbook.sh](get-toolbook.sh), [install.ps1](install.ps1).
 
-**PowerShell kerak emasmi?** [Releases](https://github.com/Yescrypt/ToolBook/releases) sahifasidan `toolbook_<versiya>_windows_amd64.exe` ni yuklab, ikki marta bosing. ToolBook bilan ishlayotganda uning oynasini yopmang. SmartScreen imzosiz dastur haqida ogohlantirsa, **More info → Run anyway** ni bosing.
+Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, Docker va manbadan yig'ish [Boshqa o'rnatish usullari](#boshqa-ornatish-usullari) bo'limida.
 
-<details>
-<summary>Boshqa yo'llar: apt, Docker, manbadan yig'ish</summary>
+## Imkoniyatlar
 
-**Debian / Ubuntu / Kali (yangilanishlar `sudo apt update` orqali)**
+- **Faqat nusxalash.** Buyruqlar buferga nusxalanadi. ToolBook ularni hech qachon bajarmaydi.
+- **Target avto-to'ldirish.** IP, CIDR, domen, subdomen, URL yoki domenlar faylini kiriting; `{{IP}}`, `{{DOMAIN}}` va boshqa o'rinbosarlar o'zi to'ldiriladi, mos buyruqlar tepaga chiqadi.
+- **Tushuntirilgan buyruqlar.** Nima qiladi, har bir flag nimani bildiradi, misol, o'zbekcha va inglizcha (`UZ / EN` tugmasi).
+- **Risk belgilari.** Har bir buyruq `passive`, `noisy` yoki `attack`: ishga tushirishdan oldin qanchalik "shovqinli" ekanini bilasiz.
+- **Workflow'lar.** Tayyor zanjirlar: subdomenlar, keyin jonli hostlar, keyin portlar.
+- **Hamma tool'lar bo'ylab qidiruv** va klaviatura yorliqlari (`?` ni bosing).
+- **O'z buyruqlaringiz.** Forma orqali yoki JSON joylab/yuklab qo'shing; JSON'ni AI yordamchi tayyorlab berishi mumkin.
+- **Ma'lumotlar sizniki.** Hammasi lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy GitHub sync.
+
+<p>
+  <img src="assets/screenshots/home-dark.png" alt="ToolBook bosh sahifasi: tool bo'limlari" width="49%">
+  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf sahifasi, yorug' mavzu" width="49%">
+</p>
+
+## Tarkibida nima bor
+
+124 ta tool va 2000 dan ortiq buyruq. 31 ta tool chuqur yoritilgan (har birida 50+ buyruq); qolganlari boshlang'ich yozuvlar: o'rnatish buyrug'i va birinchi foydali buyruq, kengaytirishga tayyor.
+
+| Bo'lim | Tool'lar |
+|---|---|
+| Recon (27) | Amass, Subfinder, Assetfinder, dnsx, theHarvester, Katana, gau, waybackurls, DNSRecon, puredns, shuffleDNS, recon-ng, Shodan CLI, asnmap, tlsx … |
+| Scanning (12) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, tcpdump, tshark, arp-scan, hping3 … |
+| Web (21) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, testssl.sh, jwt_tool … |
+| Exploitation (27) | Metasploit, Hydra, John the Ripper, hashcat, Impacket, NetExec, Responder, BloodHound.py, kerbrute, Evil-WinRM, Chisel, socat, LinPEAS … |
+| Bug bounty (14) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack, ParamSpider … |
+| Asosiy tool'lar (14) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, binwalk, ExifTool, Volatility 3 … |
+| Wordlist'lar (9) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
+| Workflow'lar (6) | Subdomenlardan jonli hostlargacha, tez port skaner va Nmap, kontent topish, passiv OSINT, wayback endpoint'lar, xizmat triaji |
+
+## Foydalanish
+
+1. `toolbook` ni ishga tushiring. Birinchi ochilishda "faqat ruxsat etilgan foydalanish" ogohlantirishini qabul qilib, tilni tanlang.
+2. Tepada **target** kiriting: IP, CIDR, domen, subdomen, URL yoki har qatorda bitta domen bo'lgan fayl.
+3. Yon paneldan tool tanlang (yoki `/` bilan qidiring), **Info** ni o'qing, **Copy** ni bosib terminalga qo'ying.
+
+Zaxira, kunlik GitHub sync, yangilanishlar va terminal buyruqlari ilovaning ichida tushuntirilgan: **Sozlamalar → Yordam**.
+
+## O'z buyruqlaringizni qo'shish
+
+**+ Qo'shish** ni bosing:
+
+- **Bitta buyruq**: mavjud tool'ga forma orqali;
+- **Yangi tool**: o'rnatish buyruqlari va ikonka bilan (rasm URL'ini ham qo'yishingiz mumkin);
+- **JSON bilan qo'shish**: ko'p buyruq yoki butun tool uchun JSON joylang yoki yuklang. Sahifa kichik xatolarni tuzatadi, har bir qatorni oldindan ko'rsatadi va saqlashdan oldin takrorlarni aytadi. Ichida har qanday AI yordamchiga berish uchun tayyor prompt ham bor: u shpargalka yoki skrinshotni to'g'ri JSON'ga aylantiradi.
+
+## Ko'p so'raladigan savollar
+
+**ToolBook buyruqlarni o'zi ishga tushiradimi?** Yo'q. U faqat nusxalaydi.
+
+**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub sync va siz qo'ygan URL'dan ikonka yuklash; ularni ishlatmasangiz bo'ladi.
+
+**Qaysi tizimlar qo'llab-quvvatlanadi?** Linux va macOS (amd64, arm64), Windows 10/11 (amd64).
+
+**Qanday yangilayman?** O'rnatish qatorini qayta ishga tushiring. apt bilan: `sudo apt update && sudo apt upgrade`.
+
+**Ma'lumotlarim qayerda?** Linux'da `~/.config/ToolBook`, macOS'da `~/Library/Application Support/ToolBook`, Windows'da `%AppData%\ToolBook`. Yangilanishlar o'zingiz qo'shgan buyruqlarni hech qachon o'chirmaydi.
+
+## Xavfsizlik va maxfiylik
+
+- Faqat `127.0.0.1` da ishlaydi; tarmoqqa hech qachon ochilmaydi.
+- Buyruqlar hech qachon bajarilmaydi, faqat nusxalanadi.
+- Telemetriya, analitika va CDN yo'q. Tashqariga so'rovlar faqat yangilanishni tekshirish, GitHub sync yoki URL'dan ikonka yuklashni ishlatganingizda yuboriladi.
+- Qat'iy Content-Security-Policy, CSRF himoyasi va DNS rebinding'ga qarshi Host sarlavhasi tekshiruvi.
+- Matnlar va yuklangan SVG'lar tozalanadi; target qiymatlari shell injection'ga qarshi tekshiriladi.
+- GitHub token OT keyring'ida saqlanadi.
+- Release'lar SHA-256 checksum bilan chiqadi; apt repo GPG bilan imzolangan.
+
+Zaiflik topdingizmi? [SECURITY.md](SECURITY.md) ga qarang.
+
+## Boshqa o'rnatish usullari
+
+**PowerShell'siz Windows.** [Releases](https://github.com/Yescrypt/ToolBook/releases) sahifasidan `toolbook_<versiya>_windows_amd64.exe` ni yuklab, ikki marta bosing. ToolBook bilan ishlayotganda uning oynasini yopmang. SmartScreen imzosiz dastur haqida ogohlantirsa, **More info → Run anyway** ni tanlang.
+
+**Debian / Ubuntu / Kali (apt, yangilanishlar `sudo apt update` orqali)**
 
 ```bash
 curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
@@ -101,7 +123,7 @@ echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.i
 sudo apt update && sudo apt install toolbook
 ```
 
-**Docker** (amd64)
+**Docker (amd64)**
 
 ```bash
 docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data ghcr.io/yescrypt/toolbook:latest
@@ -115,52 +137,22 @@ git clone https://github.com/Yescrypt/ToolBook.git && cd ToolBook && ./install.s
 
 **Yuklangan faylni tekshirish:** `sha256sum -c SHA256SUMS --ignore-missing`
 
-</details>
+## Hissa qo'shish
 
-## 🚀 Foydalanish
+Buyruq va tool qo'shishda yordam bersangiz xursand bo'lamiz.
 
-1. **`toolbook`** ni ishga tushiring. Brauzerda **http://127.0.0.1:7777** ochiladi. Birinchi ochilishda "faqat ruxsat etilgan foydalanish" ogohlantirishini qabul qilib, tilni tanlang.
-2. Tepada **🎯 Target** ni kiriting: IP, CIDR, domen, subdomen, URL yoki domenlar fayli. Buyruqlar to'ldiriladi, mos keladiganlari tepaga chiqadi.
-3. Yon paneldan tool tanlang (yoki `/` bosib qidiring), **ⓘ Info** ni o'qing, **⧉ Copy** ni bosib terminalga qo'ying.
-4. O'zingiznikini qo'shish uchun **+ Qo'shish** ni bosing: bitta buyruq, yangi tool yoki JSON joylash.
-
-Zaxira va tiklash, kunlik GitHub sync, yangilanishlar va terminal buyruqlari ilovaning ichida tushuntirilgan: **Sozlamalar → Yordam**.
-
-## 🔐 Xavfsizlik
-
-- 🏠 Faqat `127.0.0.1` da ishlaydi; tarmoqqa hech qachon ochilmaydi.
-- 🚫 Buyruqlar hech qachon bajarilmaydi, faqat nusxalanadi.
-- 📵 Telemetriya, analitika va CDN yo'q; shriftlar va ikonkalar ichiga joylangan, oflayn ishlaydi. Tashqariga so'rovlar faqat siz ishga tushirgan yoki o'chirib qo'yadigan narsalar uchun: yangilanishni tekshirish (Sozlamalar → Yangilanish), ixtiyoriy GitHub sync va siz qo'ygan URL'dan ikonka yuklash.
-- 🛡️ Qat'iy CSP, CSRF himoyasi va DNS-rebinding'ga qarshi Host sarlavhasi tekshiruvi.
-- 🧼 Barcha matn va yuklangan SVG'lar tozalanadi; target qiymatlari shell injection'ga qarshi tekshiriladi.
-- 🔑 GitHub token faqat OT keyring'ida saqlanadi.
-- 📦 Release'lar SHA-256 checksum bilan chiqadi; apt repo GPG bilan imzolangan.
-
-Zaiflik topdingizmi? [SECURITY.md](SECURITY.md) ga qarang.
-
-## 🤝 Hissa qo'shish
-
-Buyruq yoki tool qo'shmoqchimisiz?
-
-1. Repo'ni **fork** qiling va buyruqlarni `data/tools/<tool>.json` ga qo'shing (format va ilovada qo'shganlaringizni chiqarib olish uchun [CONTRIBUTING.uz.md](CONTRIBUTING.uz.md) ga qarang).
+1. Repo'ni fork qiling va buyruqlarni `data/tools/<tool>.json` ga qo'shing (format va maslahatlar: [CONTRIBUTING.uz.md](CONTRIBUTING.uz.md)).
 2. Lokal tekshiring: `make validate`.
-3. **Pull Request** oching. CI sxema, takrorlar, majburiy izohlar, xavfli buyruqlar va haqiqiy IP/domen/tokenlarni tekshiradi; misollarda faqat `example.com` va `10.0.0.1` ishlatiladi.
+3. Pull request oching. CI sxema, takrorlar, majburiy izohlar, xavfli buyruqlar va haqiqiy IP, domen yoki tokenlarni tekshiradi. Misollarda faqat `example.com` va `10.0.0.1` ishlatiladi.
 
-Batafsil: [CONTRIBUTING.uz.md](CONTRIBUTING.uz.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+Yana: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-## 📄 Litsenziya
+## Litsenziya
 
-[MIT](LICENSE) © 2026/2027 **Omadbek Xusanboyev (Yescrypt)**
-
-Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli.
+[MIT](LICENSE) © 2026/2027 Omadbek Xusanboyev (Yescrypt). Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli.
 
 ---
 
-<p align="center">
-  <a href="https://github.com/Yescrypt" target="_blank" rel="noopener noreferrer"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"></a>
-  <a href="https://www.linkedin.com/in/yescrypt" target="_blank" rel="noopener noreferrer"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-  <a href="https://t.me/Altroon_agent" target="_blank" rel="noopener noreferrer"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
-  <a href="https://t.me/CyberSecurityVakansiya" target="_blank" rel="noopener noreferrer"><img alt="Telegram Channel" src="https://img.shields.io/badge/Telegram%20Channel-229ED9?style=for-the-badge&logo=telegram&logoColor=white"></a>
-</p>
+Muallif: **Yescrypt** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/yescrypt) · [Telegram](https://t.me/Altroon_agent) · [Telegram kanal](https://t.me/CyberSecurityVakansiya)
 
-<h3 align="center">✨ Yorqin Fikir, Yorqin Jamiyat ✨</h3>
+*Yorqin fikr, yorqin jamiyat.*
