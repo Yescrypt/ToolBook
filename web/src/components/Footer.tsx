@@ -4,13 +4,15 @@
 'use client';
 
 import { useI18n } from '@/lib/i18n';
-import { APP_VERSION, REPO_URL } from '@/lib/version';
+import { useAppVersion } from '@/hooks/useServerHealth';
+import { REPO_URL } from '@/lib/version';
 
 export function Footer() {
   const { t } = useI18n();
+  const version = useAppVersion();
   return (
     <footer className="border-t border-border px-3 py-3 text-center text-xs text-text-muted">
-      ToolBook v{APP_VERSION} · {t('footer.built_by')} ·{' '}
+      ToolBook v{version} · {t('footer.built_by')} ·{' '}
       <a href={`${REPO_URL}/blob/main/LICENSE`} className="hover:text-text">
         {t('footer.license')}
       </a>{' '}
