@@ -173,7 +173,7 @@ Requires: Go (latest stable), Node.js 22+, pnpm.
 ```bash
 git clone https://github.com/Yescrypt/ToolBook.git
 cd ToolBook
-./install.sh        # builds, installs the `toolbook` command and starts it
+./install.sh        # checks requirements, builds, installs the `toolbook` command; then run: toolbook
 # or: make build    # builds the web UI and embeds it into a single binary
 ./toolbook --version
 ```
