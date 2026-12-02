@@ -108,42 +108,13 @@ Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
 ToolBook bitta fayl: hech qanday Node.js, Python yoki baza o'rnatish shart emas.
 
 
-### 🐧 Debian / Ubuntu / Kali (tavsiya — yangilanishlar `sudo apt update` bilan keladi)
+### 🐧🍎 Linux va macOS — bitta qator
 
 ```bash
-curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
-sudo apt update && sudo apt install toolbook
-toolbook            # serverni ishga tushiradi va brauzerni ochadi
+curl -fsSL https://raw.githubusercontent.com/Yescrypt/ToolBook/main/get-toolbook.sh | sh
 ```
 
-Keyin `sudo apt update && sudo apt upgrade` yangi versiya **va yangi tool/buyruqlarni** olib keladi.
-O'zingiz qo'shgan buyruqlar, tahrirlar, targetlar va sevimlilar yangilanishda hech qachon tegilmaydi.
-
-### 🐧 Linux (any distro, manual)
-
-```bash
-# amd64 uchun; arm64 bo'lsa nomdagi amd64 ni arm64 ga almashtiring
-VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64"
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
-sha256sum --ignore-missing -c SHA256SUMS
-sudo install -m 755 "toolbook_${VERSION}_linux_amd64" /usr/local/bin/toolbook
-toolbook --version
-```
-
-### 🍎 macOS
-
-```bash
-# Apple Silicon (M1–M4) uchun arm64, Intel uchun amd64
-VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | sed -n 's/.*"tag_name": "v\([^"]*\)".*/\1/p')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_darwin_arm64"
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
-shasum -a 256 -c SHA256SUMS --ignore-missing
-xattr -d com.apple.quarantine "toolbook_${VERSION}_darwin_arm64" 2>/dev/null   # Gatekeeper ogohlantirishini olib tashlash
-sudo install -m 755 "toolbook_${VERSION}_darwin_arm64" /usr/local/bin/toolbook
-toolbook --version
-```
+U tizimingizga mos build'ni (amd64 yoki arm64) tanlaydi, **checksum'ini tekshiradi** va `toolbook` ni `~/.local/bin` ga o'rnatadi (`sudo` kerak emas). Keyin `toolbook` deb yozing: u ishga tushadi va brauzer ochiladi. Yangilash uchun xuddi shu qatorni qayta ishga tushiring, ma'lumotlaringiz saqlanadi.
 
 ### 🪟 Windows
 
@@ -178,6 +149,18 @@ if ((Get-FileHash "$dir\toolbook.exe").Hash.ToLower() -ne $want) { throw "checks
 ```
 
 </details>
+
+### 🐧 Debian / Ubuntu / Kali — yangilanishlar `sudo apt update` orqali (ixtiyoriy)
+
+```bash
+curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
+sudo apt update && sudo apt install toolbook
+toolbook            # serverni ishga tushiradi va brauzerni ochadi
+```
+
+Keyin `sudo apt update && sudo apt upgrade` yangi versiya **va yangi tool/buyruqlarni** olib keladi.
+O'zingiz qo'shgan buyruqlar, tahrirlar, targetlar va sevimlilar yangilanishda hech qachon tegilmaydi.
 
 ### 🐳 Docker
 

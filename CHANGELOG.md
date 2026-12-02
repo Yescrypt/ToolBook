@@ -5,6 +5,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Added
+- `get-toolbook.sh`: one-line installer for Linux and macOS (latest release, SHA-256 verified, installs to `~/.local/bin`).
 - `install.ps1`: one-line Windows installer (downloads the latest release, verifies its SHA-256, installs, adds PATH and a Start Menu shortcut, starts ToolBook).
 
 ## [0.1.0] - 2026-12-02
