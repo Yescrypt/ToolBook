@@ -2,6 +2,8 @@
   ToolBook — https://github.com/Yescrypt/ToolBook
   Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 -->
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/7ab7540d-b3c4-4273-9be4-89e8c81fff17" />
+
 
 # ToolBook: offline pentest & bug bounty command cheat sheet
 
