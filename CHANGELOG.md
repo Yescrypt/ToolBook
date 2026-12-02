@@ -7,7 +7,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ### Added
 - Bulk JSON import: paste, upload or AI-prepared JSON; the tool, section, category and risk are detected when missing; repeated imports into the same tool only add new commands (or overwrite on request).
 - Core data is embedded in the binary and merged on start when it changed (`settings.core_data_hash`); your own and edited entries are never overwritten, and commands dropped upstream are removed.
-- `toolbook` with no arguments starts the server and opens the browser; `install.sh` installs the command.
+- `toolbook` with no arguments starts the server and opens the browser; `install.sh` checks requirements (and tells you exactly what is missing), builds, installs the command and ends with a short "how to start" summary; `--run` starts it right away.
 - Signed apt repository, `.deb` packages and a release workflow (`scripts/`, `.github/workflows/release.yml`).
 - New-version check with a banner (can be switched off in Settings); one-click update for standalone installs, copyable command for apt and Docker.
 - Daily database snapshots (last 5 kept), `toolbook restore`, and a reminder to save a backup file.
