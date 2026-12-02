@@ -3,43 +3,209 @@
 
 'use client';
 
+import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { History, Info, Settings, Star, Workflow } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import clsx from 'clsx';
+import {
+  Crosshair,
+  History,
+  Info,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Star,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { SocialLinks } from './SocialLinks';
 import { useI18n } from '@/lib/i18n';
+import { SIDEBAR_STORAGE_KEY } from '@/lib/theme';
+import { useSections } from '@/hooks/useTools';
+import { SECTION_ICONS, sectionHref } from './sectionIcons';
 
-const NAV = [
+const LIBRARY_NAV = [
   { href: '/favorites', icon: Star, key: 'nav.favorites' },
   { href: '/history', icon: History, key: 'nav.history' },
-  { href: '/workflows', icon: Workflow, key: 'nav.workflows' },
+  { href: '/targets', icon: Crosshair, key: 'targets.title' },
   { href: '/settings', icon: Settings, key: 'nav.settings' },
   { href: '/about', icon: Info, key: 'nav.about' },
 ] as const;
 
-export function SidebarContent() {
+function stripSlash(p: string): string {
+  return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+}
+
+function NavItem({
+  href,
+  icon: Icon,
+  label,
+  active,
+  count,
+}: {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  active: boolean;
+  count?: number;
+}) {
+  return (
+    <Link
+      href={href}
+      title={label}
+      aria-current={active ? 'page' : undefined}
+      className={clsx(
+        'tb-sidebar-item group relative flex items-center gap-3 rounded-full px-3 py-2 text-sm transition-colors duration-150',
+        active
+          ? 'border border-border bg-surface-2 text-text shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-text)_6%,transparent)]'
+          : 'border border-transparent text-text-muted hover:bg-surface-2/70 hover:text-text',
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className={clsx(
+          'absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-full bg-primary transition-opacity duration-150',
+          active ? 'opacity-100' : 'opacity-0',
+        )}
+      />
+      <Icon
+        size={18}
+        aria-hidden="true"
+        className={clsx('shrink-0', active ? 'text-primary' : 'group-hover:text-primary')}
+      />
+      <span className="tb-sidebar-label min-w-0 flex-1 truncate">{label}</span>
+      {count !== undefined && count > 0 && (
+        <span className="tb-sidebar-label rounded-sm bg-surface-2 px-1.5 font-mono text-[0.7rem] text-text-muted">
+          {count}
+        </span>
+      )}
+    </Link>
+  );
+}
+
+function NavList({ path, section }: { path: string; section: string | null }) {
+  const { t, lang } = useI18n();
+  const { data: sections } = useSections();
+
+  return (
+    <>
+      <p className="tb-sidebar-label tb-eyebrow mt-2 mb-1 px-3">{t('sidebar.sections')}</p>
+      {sections?.map((s) => {
+        const href = sectionHref(s.slug);
+        const active =
+          s.slug === 'workflows'
+            ? path.startsWith('/workflow')
+            : path === '/section' && section === s.slug;
+        return (
+          <NavItem
+            key={s.slug}
+            href={href}
+            icon={SECTION_ICONS[s.slug] ?? Info}
+            label={lang === 'en' ? s.en : s.uz}
+            active={active}
+            count={s.slug === 'workflows' ? undefined : s.tool_count}
+          />
+        );
+      })}
+      <p className="tb-sidebar-label tb-eyebrow mt-5 mb-1 px-3">{t('sidebar.library')}</p>
+      {LIBRARY_NAV.map(({ href, icon, key }) => (
+        <NavItem key={href} href={href} icon={icon} label={t(key)} active={path === href} />
+      ))}
+    </>
+  );
+}
+
+function NavListWithParams() {
+  const path = stripSlash(usePathname() ?? '/');
+  const section = useSearchParams()?.get('s') ?? null;
+  return <NavList path={path} section={section} />;
+}
+
+function Brand() {
   const { t } = useI18n();
   return (
-    <nav aria-label={t('app.name')} className="flex h-full flex-col gap-1">
-      <Link href="/" className="mb-4 flex items-center gap-2 px-2 text-lg font-semibold text-text">
-        {t('app.name')}
-      </Link>
-      {NAV.map(({ href, icon: Icon, key }) => (
-        <Link
-          key={href}
-          href={href}
-          className="flex items-center gap-3 rounded-md px-2 py-2 text-sm text-text hover:bg-surface-2"
-        >
-          <Icon size={18} aria-hidden="true" />
-          {t(key)}
-        </Link>
-      ))}
+    <Link
+      href="/"
+      title={t('app.name')}
+      className="tb-sidebar-item mb-4 flex items-center gap-3 px-3 py-1"
+    >
+      <span
+        aria-hidden="true"
+        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-sm font-semibold text-primary-fg shadow-[0_0_24px_var(--color-glow)]"
+      >
+        &gt;_
+      </span>
+      <span className="tb-sidebar-label flex min-w-0 flex-col leading-tight">
+        <span className="text-base font-medium tracking-tight text-text">{t('app.name')}</span>
+        <span className="truncate text-[0.7rem] text-text-muted">{t('app.tagline')}</span>
+      </span>
+    </Link>
+  );
+}
+
+export function SidebarContent() {
+  const { t } = useI18n();
+  const path = stripSlash(usePathname() ?? '/');
+  return (
+    <nav
+      aria-label={t('app.name')}
+      className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden"
+    >
+      <Brand />
+      <Suspense fallback={<NavList path={path} section={null} />}>
+        <NavListWithParams />
+      </Suspense>
     </nav>
+  );
+}
+
+function CollapseToggle() {
+  const { t } = useI18n();
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    // Syncs with the attribute the inline init script already applied.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCollapsed(document.documentElement.getAttribute('data-sidebar') === 'collapsed');
+  }, []);
+
+  function toggle() {
+    const next = !collapsed;
+    setCollapsed(next);
+    const root = document.documentElement;
+    if (next) root.setAttribute('data-sidebar', 'collapsed');
+    else root.removeAttribute('data-sidebar');
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'collapsed' : 'expanded');
+    } catch {
+      // storage unavailable (private mode) — the toggle still works for this page
+    }
+  }
+
+  const label = t(collapsed ? 'sidebar.expand' : 'sidebar.collapse');
+  const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-expanded={!collapsed}
+      aria-label={label}
+      title={label}
+      className="tb-sidebar-item mt-2 flex items-center gap-3 rounded-md px-3 py-2 text-sm text-text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+    >
+      <Icon size={18} aria-hidden="true" className="shrink-0" />
+      <span className="tb-sidebar-label">{label}</span>
+    </button>
   );
 }
 
 export function Sidebar() {
   return (
-    <aside className="hidden w-60 shrink-0 border-r border-border bg-surface p-3 lg:block">
+    <aside className="tb-sidebar tb-slide-in tb-card sticky top-0 z-20 hidden h-screen shrink-0 flex-col border-r border-border bg-surface/80 p-3 backdrop-blur-md lg:flex">
       <SidebarContent />
+      <div className="border-t border-border pt-1">
+        <SocialLinks />
+        <CollapseToggle />
+      </div>
     </aside>
   );
 }

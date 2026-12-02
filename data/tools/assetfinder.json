@@ -1,0 +1,2416 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "assetfinder",
+    "name": "Assetfinder",
+    "section": "recon",
+    "description": {
+      "uz": "Tom Hudson (tomnomnom) yozgan kichik va tez Go vositasi: berilgan domen bilan bog'liq domen va subdomain'larni passiv manbalardan topadi.",
+      "en": "Small, fast Go tool by tomnomnom that finds domains and subdomains related to a given domain using passive sources."
+    },
+    "homepage": "https://github.com/tomnomnom/assetfinder",
+    "repo": "https://github.com/tomnomnom/assetfinder",
+    "icon": {
+      "type": "letter",
+      "value": "A"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install github.com/tomnomnom/assetfinder@latest"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-usage",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy foydalanish",
+        "en": "Basic usage"
+      }
+    },
+    {
+      "slug": "filtering",
+      "order": 20,
+      "name": {
+        "uz": "Natijani filtrlash",
+        "en": "Filtering results"
+      }
+    },
+    {
+      "slug": "piping-chains",
+      "order": 30,
+      "name": {
+        "uz": "Boshqa tool'lar bilan birlashtirish",
+        "en": "Piping and chaining"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RE53TZY787R49Y90Q206YN",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Domen bo'yicha bog'liq domenlar",
+        "en": "Related domains for a domain"
+      },
+      "command": "assetfinder {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bilan bog'liq domen va subdomain'larni ochiq manbalardan yig'adi. Birinchi razvedka qadami sifatida ishlating.",
+          "flags": [],
+          "example": "assetfinder example.com"
+        },
+        "en": {
+          "summary": "Collects related domains and subdomains from public sources. Use it as the first recon step.",
+          "flags": [],
+          "example": "assetfinder example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE55E6RZDKTZHBYXHCJCE3",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Faqat subdomain'lar",
+        "en": "Subdomains only"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani faqat nishon domenning subdomain'lari bilan cheklaydi; keraksiz tashqi domenlar chiqmaydi.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'larni chiqaradi, boshqa bog'liq domenlarni tashlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com"
+        },
+        "en": {
+          "summary": "Limits results to subdomains of the target domain; unneeded external domains are not printed.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Prints only subdomains and drops other related domains."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE56Z7J0MBYMYQBCXZ1QZW",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Subdomain ostidagi nomlar",
+        "en": "Names under a subdomain"
+      },
+      "command": "assetfinder --subs-only {{SUBDOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan subdomain ostidagi nomlarni izlaydi; katta domenni qisman chuqurroq tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'larni chiqaradi, boshqa bog'liq domenlarni tashlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only dev.example.com"
+        },
+        "en": {
+          "summary": "Searches for names under the given subdomain; useful for digging deeper into a large domain piece by piece.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Prints only subdomains and drops other related domains."
+            }
+          ],
+          "example": "assetfinder --subs-only dev.example.com"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE58H7Z13X3C9359YWZ2FW",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Stdin orqali domen",
+        "en": "Domain via stdin"
+      },
+      "command": "echo {{DOMAIN}} | assetfinder --subs-only",
+      "explanation": {
+        "uz": {
+          "summary": "Domen argument o'rniga stdin'dan o'qiladi; skriptlar va pipeline'lar uchun qulay.",
+          "flags": [
+            {
+              "flag": "echo",
+              "desc": "Domenni stdin'ga uzatadi."
+            },
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'larni chiqaradi, boshqa bog'liq domenlarni tashlaydi."
+            }
+          ],
+          "example": "echo example.com | assetfinder --subs-only"
+        },
+        "en": {
+          "summary": "Reads the domain from stdin instead of an argument; handy for scripts and pipelines.",
+          "flags": [
+            {
+              "flag": "echo",
+              "desc": "Sends the domain to stdin."
+            },
+            {
+              "flag": "--subs-only",
+              "desc": "Prints only subdomains and drops other related domains."
+            }
+          ],
+          "example": "echo example.com | assetfinder --subs-only"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5BSPFY5ZQ9C185G8X2F0",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Fayldagi domenlar ro'yxati",
+        "en": "Domains from a file"
+      },
+      "command": "cat {{FILE}} | assetfinder --subs-only",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir domen uchun subdomain qidiradi (har qatorda bitta domen).",
+          "flags": [
+            {
+              "flag": "cat",
+              "desc": "Domenlar faylini stdin'ga beradi."
+            },
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'larni chiqaradi, boshqa bog'liq domenlarni tashlaydi."
+            }
+          ],
+          "example": "cat domains.txt | assetfinder --subs-only"
+        },
+        "en": {
+          "summary": "Searches subdomains for every domain in the file (one domain per line).",
+          "flags": [
+            {
+              "flag": "cat",
+              "desc": "Feeds the domain file to stdin."
+            },
+            {
+              "flag": "--subs-only",
+              "desc": "Prints only subdomains and drops other related domains."
+            }
+          ],
+          "example": "cat domains.txt | assetfinder --subs-only"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5DCD4PAJM8WDQRCV8300",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Ro'yxat bo'yicha sikl",
+        "en": "Loop over a domain list"
+      },
+      "command": "for d in $(cat {{FILE}}); do assetfinder --subs-only $d; done | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir domenni alohida ishga tushiradi va umumiy natijani takrorlarsiz birlashtiradi.",
+          "flags": [
+            {
+              "flag": "for d in ...",
+              "desc": "Fayl qatorlari bo'yicha sikl."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Saralab, takrorlarni olib tashlaydi."
+            }
+          ],
+          "example": "for d in $(cat domains.txt); do assetfinder --subs-only $d; done | sort -u"
+        },
+        "en": {
+          "summary": "Runs the tool for each domain separately and merges the combined output without duplicates.",
+          "flags": [
+            {
+              "flag": "for d in ...",
+              "desc": "Loops over the file's lines."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Sorts and removes duplicates."
+            }
+          ],
+          "example": "for d in $(cat domains.txt); do assetfinder --subs-only $d; done | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5F1SRZCV5ZAG9F7GAHSV",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Natijani faylga yozish",
+        "en": "Save results to a file"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani faylga yozadi (mavjud faylni ustiga yozadi).",
+          "flags": [
+            {
+              "flag": ">",
+              "desc": "Chiqishni faylga yo'naltiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com > out.txt"
+        },
+        "en": {
+          "summary": "Writes results to a file (overwrites an existing file).",
+          "flags": [
+            {
+              "flag": ">",
+              "desc": "Redirects output to a file."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5GYSJAG3KGWQFQZ5884J",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Ekranga va faylga yozish",
+        "en": "Print and save"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | tee {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani ham ekranda ko'rsatadi, ham faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Stdin'ni ham stdout'ga, ham faylga yozadi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | tee out.txt"
+        },
+        "en": {
+          "summary": "Shows results on screen and saves them to a file.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Writes stdin to both stdout and a file."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | tee out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5JT043G9B8XNH2FF4MX7",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Natijalar sonini sanash",
+        "en": "Count results"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan nomlar sonini ko'rsatadi; hujum sirtining hajmini tez baholash uchun.",
+          "flags": [
+            {
+              "flag": "wc -l",
+              "desc": "Qatorlar sonini sanaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | wc -l"
+        },
+        "en": {
+          "summary": "Shows how many names were found; for a quick estimate of the attack surface size.",
+          "flags": [
+            {
+              "flag": "wc -l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | wc -l"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5MS4HKJSFCC4K7RN2THE",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Takrorsiz va saralangan",
+        "en": "Unique and sorted"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Manbalar bir nomni takror qaytarishi mumkin; bu buyruq ro'yxatni tozalaydi.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Alifbo tartibida saralab, dublikatlarni o'chiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u"
+        },
+        "en": {
+          "summary": "Sources may return the same name more than once; this command cleans up the list.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Sorts alphabetically and removes duplicates."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5PPVJP3DGAQXTF8JBA1J",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Dastlabki natijalarni ko'rish",
+        "en": "Preview first results"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | head -n 20",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat dastlabki 20 ta natijani ko'rsatadi; tez namuna olish uchun.",
+          "flags": [
+            {
+              "flag": "head -n 20",
+              "desc": "Birinchi 20 qatorni oladi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | head -n 20"
+        },
+        "en": {
+          "summary": "Shows only the first 20 results; for a quick sample.",
+          "flags": [
+            {
+              "flag": "head -n 20",
+              "desc": "Takes the first 20 lines."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | head -n 20"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5RF4GHNMMX07K2D77N2V",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Tozalangan ro'yxatni saqlash va sanash",
+        "en": "Dedup, save and count"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | sort -u | tee {{OUTPUT}}.txt | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Takrorsiz ro'yxatni faylga yozadi va nechta noyob nom topilganini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlarni olib tashlaydi."
+            },
+            {
+              "flag": "tee",
+              "desc": "Faylga yozadi."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Sanaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | tee out.txt | wc -l"
+        },
+        "en": {
+          "summary": "Writes the deduplicated list to a file and shows how many unique names were found.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicates."
+            },
+            {
+              "flag": "tee",
+              "desc": "Writes to a file."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | tee out.txt | wc -l"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5T5P99N8SR1AYXR9VMVD",
+      "category": "filtering",
+      "title": {
+        "uz": "Wildcard yozuvlarni olib tashlash",
+        "en": "Drop wildcard entries"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -v '^\\*'",
+      "explanation": {
+        "uz": {
+          "summary": "Ba'zi manbalar '*.example.com' ko'rinishidagi yozuv qaytaradi; ular haqiqiy host emas.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Mos kelgan qatorlarni chiqarib tashlaydi."
+            },
+            {
+              "flag": "'^\\*'",
+              "desc": "Yulduzcha bilan boshlangan qatorlar."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -v '^\\*'"
+        },
+        "en": {
+          "summary": "Some sources return entries like '*.example.com'; these are not real hosts.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Drops matching lines."
+            },
+            {
+              "flag": "'^\\*'",
+              "desc": "Lines starting with an asterisk."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -v '^\\*'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5VSAQJE41FT2977N76F6",
+      "category": "filtering",
+      "title": {
+        "uz": "Yulduzchani olib tashlab saqlash",
+        "en": "Strip leading wildcard"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | sed 's/^\\*\\.//' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "'*.' prefiksini kesib, ostidagi haqiqiy nomni qoldiradi va takrorlarni yo'qotadi.",
+          "flags": [
+            {
+              "flag": "sed 's/^\\*\\.//'",
+              "desc": "Qator boshidagi '*.' ni o'chiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sed 's/^\\*\\.//' | sort -u"
+        },
+        "en": {
+          "summary": "Strips the '*.' prefix, keeps the underlying real name, and removes duplicates.",
+          "flags": [
+            {
+              "flag": "sed 's/^\\*\\.//'",
+              "desc": "Deletes '*.' at the start of the line."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sed 's/^\\*\\.//' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE5YNC4JYVQS28CD135H11",
+      "category": "filtering",
+      "title": {
+        "uz": "Faqat nishon domenga tegishli",
+        "en": "Only in-scope names"
+      },
+      "command": "assetfinder {{DOMAIN}} | grep -E '(^|\\.){{DOMAIN}}$' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Bog'liq tashqi domenlarni tashlab, faqat nishon domenning o'zi va subdomain'larini qoldiradi (scope uchun).",
+          "flags": [
+            {
+              "flag": "grep -E",
+              "desc": "Kengaytirilgan regex."
+            },
+            {
+              "flag": "$",
+              "desc": "Qator oxiri: domen aynan shu bilan tugashi shart."
+            }
+          ],
+          "example": "assetfinder example.com | grep -E '(^|\\.)example.com$' | sort -u"
+        },
+        "en": {
+          "summary": "Drops related external domains and keeps only the target domain itself and its subdomains (for scope).",
+          "flags": [
+            {
+              "flag": "grep -E",
+              "desc": "Extended regex."
+            },
+            {
+              "flag": "$",
+              "desc": "End of line: the name must end exactly with this domain."
+            }
+          ],
+          "example": "assetfinder example.com | grep -E '(^|\\.)example.com$' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE60ERYSEA8EG852CDWPMG",
+      "category": "filtering",
+      "title": {
+        "uz": "Faqat birinchi darajali subdomain'lar",
+        "en": "First-level subdomains only"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -E '^[a-z0-9-]+\\.{{DOMAIN}}$'",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat 'x.example.com' ko'rinishidagi nomlarni qoldiradi, chuqurroq darajalarni tashlaydi.",
+          "flags": [
+            {
+              "flag": "grep -E",
+              "desc": "Regex bilan filtrlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -E '^[a-z0-9-]+\\.example.com$'"
+        },
+        "en": {
+          "summary": "Keeps only names of the form 'x.example.com' and drops deeper levels.",
+          "flags": [
+            {
+              "flag": "grep -E",
+              "desc": "Filters with a regex."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -E '^[a-z0-9-]+\\.example.com$'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE621VBC1F3E5CCRT65VKT",
+      "category": "filtering",
+      "title": {
+        "uz": "Chuqur subdomain'lar",
+        "en": "Deeply nested subdomains"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | awk -F. 'NF>3' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Nuqtalar soni ko'p (masalan a.b.example.com) nomlarni ajratadi; ichki tuzilma izlari uchun.",
+          "flags": [
+            {
+              "flag": "awk -F.",
+              "desc": "Qatorni nuqta bo'yicha maydonlarga bo'ladi."
+            },
+            {
+              "flag": "NF>3",
+              "desc": "Maydonlar soni 3 dan ko'p bo'lsa chiqaradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk -F. 'NF>3' | sort -u"
+        },
+        "en": {
+          "summary": "Picks out names with many dots (e.g. a.b.example.com); useful for spotting internal structure.",
+          "flags": [
+            {
+              "flag": "awk -F.",
+              "desc": "Splits the line into fields on dots."
+            },
+            {
+              "flag": "NF>3",
+              "desc": "Prints the line if it has more than 3 fields."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk -F. 'NF>3' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE63JWXPD5HHZAGMAT9VKV",
+      "category": "filtering",
+      "title": {
+        "uz": "Dev/staging muhitlari",
+        "en": "Dev and staging hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -iE 'dev|stage|staging|test|uat|qa|beta'",
+      "explanation": {
+        "uz": {
+          "summary": "Test va ishlab chiqish muhitlariga o'xshash nomlarni ajratadi; ular ko'pincha kuchsiz himoyalangan bo'ladi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Katta-kichik harfni farqlamaydi."
+            },
+            {
+              "flag": "-E",
+              "desc": "Regex '|' (yoki) belgisi uchun."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'dev|stage|staging|test|uat|qa|beta'"
+        },
+        "en": {
+          "summary": "Picks out names resembling test and development environments; these are often weakly protected.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Case-insensitive."
+            },
+            {
+              "flag": "-E",
+              "desc": "Regex mode, where '|' means OR."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'dev|stage|staging|test|uat|qa|beta'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE65FJNCC97DTXYETZ3V37",
+      "category": "filtering",
+      "title": {
+        "uz": "Admin va ichki panellar",
+        "en": "Admin and internal panels"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -iE 'admin|internal|intranet|vpn|portal|panel|manage'",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqaruv panellari va ichki xizmatlarga o'xshash nomlarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Katta-kichik harfga e'tiborsiz kengaytirilgan regex."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'admin|internal|intranet|vpn|portal|panel|manage'"
+        },
+        "en": {
+          "summary": "Picks out names resembling admin panels and internal services.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Extended regex, case-insensitive."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'admin|internal|intranet|vpn|portal|panel|manage'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE67CJ8A1J1J7SRQJ9YBZ5",
+      "category": "filtering",
+      "title": {
+        "uz": "API va gateway nomlari",
+        "en": "API and gateway hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -iE 'api|gateway|graphql|rest|ws'",
+      "explanation": {
+        "uz": {
+          "summary": "API endpoint'lariga mo'ljallangan host'larni ajratadi.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Regex, harf registriga e'tiborsiz."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'api|gateway|graphql|rest|ws'"
+        },
+        "en": {
+          "summary": "Picks out hosts meant for API endpoints.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Regex, case-insensitive."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'api|gateway|graphql|rest|ws'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE691YAD98Q947JQPYRHCD",
+      "category": "filtering",
+      "title": {
+        "uz": "Pochta bilan bog'liq host'lar",
+        "en": "Mail-related hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -iE 'mail|smtp|imap|pop|mx|webmail'",
+      "explanation": {
+        "uz": {
+          "summary": "Pochta serverlari va webmail nomlarini ajratadi.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Regex, harf registriga e'tiborsiz."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'mail|smtp|imap|pop|mx|webmail'"
+        },
+        "en": {
+          "summary": "Picks out mail server and webmail names.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Regex, case-insensitive."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -iE 'mail|smtp|imap|pop|mx|webmail'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6B7JPFPMXV8E3YJW52W1",
+      "category": "filtering",
+      "title": {
+        "uz": "CDN/statik host'larsiz",
+        "en": "Exclude CDN and static hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -vE 'cdn|static|img|assets|media'",
+      "explanation": {
+        "uz": {
+          "summary": "Kam qiziqarli statik kontent host'larini olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-vE",
+              "desc": "Regex ga mos qatorlarni chiqarib tashlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -vE 'cdn|static|img|assets|media'"
+        },
+        "en": {
+          "summary": "Removes low-interest static content hosts.",
+          "flags": [
+            {
+              "flag": "-vE",
+              "desc": "Drops lines matching the regex."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -vE 'cdn|static|img|assets|media'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6D7C52BQKBHSBXT98PT6",
+      "category": "filtering",
+      "title": {
+        "uz": "www prefiksini olib tashlash",
+        "en": "Drop www hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -v '^www\\.' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy saytning www alias'larini tashlaydi.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Mos qatorlarni olib tashlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -v '^www\\.' | sort -u"
+        },
+        "en": {
+          "summary": "Drops the www aliases of the main site.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Removes matching lines."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -v '^www\\.' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6F0FBR2ST0YZA2PQ6VKW",
+      "category": "filtering",
+      "title": {
+        "uz": "Kichik harfga o'tkazish",
+        "en": "Normalize to lowercase"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | tr 'A-Z' 'a-z' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Turli manbalardan kelgan katta-kichik harf farqli bir xil nomlarni birlashtiradi.",
+          "flags": [
+            {
+              "flag": "tr 'A-Z' 'a-z'",
+              "desc": "Katta harflarni kichigiga almashtiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | tr 'A-Z' 'a-z' | sort -u"
+        },
+        "en": {
+          "summary": "Merges names that differ only in letter case, coming from different sources.",
+          "flags": [
+            {
+              "flag": "tr 'A-Z' 'a-z'",
+              "desc": "Replaces uppercase letters with lowercase."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | tr 'A-Z' 'a-z' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6GYB5Z9JD6Y43HB0W5WF",
+      "category": "filtering",
+      "title": {
+        "uz": "Uzunligi bo'yicha saralash",
+        "en": "Sort by length"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | awk '{print length, $0}' | sort -n | cut -d' ' -f2-",
+      "explanation": {
+        "uz": {
+          "summary": "Qisqa nomlardan uzunlariga qarab saralaydi; g'ayrioddiy uzun nomlarni topishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "awk '{print length, $0}'",
+              "desc": "Har qator oldiga uzunligini qo'shadi."
+            },
+            {
+              "flag": "sort -n",
+              "desc": "Raqam bo'yicha saralaydi."
+            },
+            {
+              "flag": "cut -d' ' -f2-",
+              "desc": "Uzunlik ustunini olib tashlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk '{print length, $0}' | sort -n | cut -d' ' -f2-"
+        },
+        "en": {
+          "summary": "Sorts names by length, shortest first; helps spot unusually long names.",
+          "flags": [
+            {
+              "flag": "awk '{print length, $0}'",
+              "desc": "Prepends each line with its length."
+            },
+            {
+              "flag": "sort -n",
+              "desc": "Sorts numerically."
+            },
+            {
+              "flag": "cut -d' ' -f2-",
+              "desc": "Removes the length column."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk '{print length, $0}' | sort -n | cut -d' ' -f2-"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6JJZ4ZYYFC9JHZ93G0NX",
+      "category": "filtering",
+      "title": {
+        "uz": "Qisqa nomlar",
+        "en": "Short names only"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | awk 'length<30' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Juda uzun avtomatik yaratilgan nomlarni tashlab, faqat 30 belgidan qisqalarini qoldiradi.",
+          "flags": [
+            {
+              "flag": "awk 'length<30'",
+              "desc": "Uzunligi 30 dan kichik qatorlarni chiqaradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk 'length<30' | sort -u"
+        },
+        "en": {
+          "summary": "Drops very long auto-generated names and keeps only those under 30 characters.",
+          "flags": [
+            {
+              "flag": "awk 'length<30'",
+              "desc": "Prints lines shorter than 30 characters."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk 'length<30' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6MBJP5FJ3TVM4SPS38A0",
+      "category": "filtering",
+      "title": {
+        "uz": "Bog'liq ildiz domenlar",
+        "en": "Related root domains"
+      },
+      "command": "assetfinder {{DOMAIN}} | awk -F. '{print $(NF-1)\".\"$NF}' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Natijadagi barcha ildiz domenlarni (oxirgi ikki label) ajratadi; kompaniyaga tegishli boshqa domenlarni topish uchun. Ikki qismli TLD'larda natija noto'g'ri bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "$(NF-1)\".\"$NF",
+              "desc": "Oxirgi ikki maydonni birlashtiradi."
+            }
+          ],
+          "example": "assetfinder example.com | awk -F. '{print $(NF-1)\".\"$NF}' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts all root domains in the results (last two labels) to find other domains owned by the company. Results may be wrong for two-part TLDs.",
+          "flags": [
+            {
+              "flag": "$(NF-1)\".\"$NF",
+              "desc": "Joins the last two fields."
+            }
+          ],
+          "example": "assetfinder example.com | awk -F. '{print $(NF-1)\".\"$NF}' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6PK1Z41PYZBXVCV4126D",
+      "category": "filtering",
+      "title": {
+        "uz": "Eng ko'p uchraydigan prefikslar",
+        "en": "Most common prefixes"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | awk -F. '{print $1}' | sort | uniq -c | sort -rn | head",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi label'lar chastotasini ko'rsatadi (api, dev, ...); nomlash andozasini aniqlash va wordlist tuzish uchun.",
+          "flags": [
+            {
+              "flag": "uniq -c",
+              "desc": "Takrorlar sonini hisoblaydi."
+            },
+            {
+              "flag": "sort -rn",
+              "desc": "Soni bo'yicha kamayish tartibida saralaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk -F. '{print $1}' | sort | uniq -c | sort -rn | head"
+        },
+        "en": {
+          "summary": "Shows how often each first label appears (api, dev, ...); for spotting naming patterns and building a wordlist.",
+          "flags": [
+            {
+              "flag": "uniq -c",
+              "desc": "Counts occurrences."
+            },
+            {
+              "flag": "sort -rn",
+              "desc": "Sorts in descending order by count."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | awk -F. '{print $1}' | sort | uniq -c | sort -rn | head"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6R0BGJ9JR3KWF8KR82TT",
+      "category": "filtering",
+      "title": {
+        "uz": "Ma'lum ro'yxatdan farq (yangi nomlar)",
+        "en": "New names vs known list"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | sort -u | comm -23 - <(sort -u {{FILE}})",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat oldingi ro'yxatda yo'q yangi subdomain'larni chiqaradi; monitoring uchun.",
+          "flags": [
+            {
+              "flag": "comm -23",
+              "desc": "Faqat birinchi kirishda bor qatorlarni qoldiradi."
+            },
+            {
+              "flag": "process substitution",
+              "desc": "Process substitution: ma'lum ro'yxatni saralangan holda beradi (bash/zsh)."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | comm -23 - <(sort -u domains.txt)"
+        },
+        "en": {
+          "summary": "Prints only new subdomains that are not in the previous list; for monitoring.",
+          "flags": [
+            {
+              "flag": "comm -23",
+              "desc": "Keeps only lines present in the first input."
+            },
+            {
+              "flag": "process substitution",
+              "desc": "Process substitution: feeds the known list in sorted form (bash/zsh)."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | comm -23 - <(sort -u domains.txt)"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6SEQRDQ27PYDN5W2P9JT",
+      "category": "filtering",
+      "title": {
+        "uz": "grep bilan ma'lumlarni chiqarib tashlash",
+        "en": "Exclude known hosts via grep"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | grep -vxFf {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi aynan mos nomlarni natijadan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Mosini chiqarib tashlaydi."
+            },
+            {
+              "flag": "-x",
+              "desc": "To'liq qator mosligi."
+            },
+            {
+              "flag": "-F",
+              "desc": "Oddiy matn (regex emas)."
+            },
+            {
+              "flag": "-f",
+              "desc": "Andozalarni fayldan oladi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -vxFf domains.txt"
+        },
+        "en": {
+          "summary": "Removes names that exactly match entries in the file from the results.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Drops matches."
+            },
+            {
+              "flag": "-x",
+              "desc": "Whole-line match."
+            },
+            {
+              "flag": "-F",
+              "desc": "Fixed string (not regex)."
+            },
+            {
+              "flag": "-f",
+              "desc": "Reads the patterns from the file."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | grep -vxFf domains.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6TZGTJEH8KY73V8S1BS3",
+      "category": "filtering",
+      "title": {
+        "uz": "Natijadagi IP ko'rinishli nomlarni olib tashlash",
+        "en": "Remove IP-like entries"
+      },
+      "command": "assetfinder {{DOMAIN}} | grep -vE '^[0-9]+(\\.[0-9]+){3}$' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Ba'zan manbalar IP qaytaradi; bu buyruq faqat domen nomlarini qoldiradi.",
+          "flags": [
+            {
+              "flag": "-vE",
+              "desc": "IPv4 ko'rinishidagi qatorlarni tashlaydi."
+            }
+          ],
+          "example": "assetfinder example.com | grep -vE '^[0-9]+(\\.[0-9]+){3}$' | sort -u"
+        },
+        "en": {
+          "summary": "Sometimes sources return IPs; this command keeps only domain names.",
+          "flags": [
+            {
+              "flag": "-vE",
+              "desc": "Drops lines in IPv4 form."
+            }
+          ],
+          "example": "assetfinder example.com | grep -vE '^[0-9]+(\\.[0-9]+){3}$' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6WFMAV3RM34PJ2VA804M",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Tirik veb-host'larni topish",
+        "en": "Probe for live web hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'lardan qaysi biri HTTP/HTTPS'da javob berishini tekshiradi.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "ProjectDiscovery HTTP prober."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi, banner yo'q."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent"
+        },
+        "en": {
+          "summary": "Checks which of the found subdomains respond over HTTP/HTTPS.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "ProjectDiscovery's HTTP prober."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints only results, no banner."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE6Y1N08RD0R7ARNKBP6Q3",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Status kod va sarlavha bilan probe",
+        "en": "Probe with status and title"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent -status-code -title",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik host'larning status kodi va sahifa sarlavhasini ko'rsatadi; qiziqarlilarini tez tanlash uchun.",
+          "flags": [
+            {
+              "flag": "-status-code",
+              "desc": "HTTP status kodini chiqaradi."
+            },
+            {
+              "flag": "-title",
+              "desc": "Sahifa sarlavhasini (title) chiqaradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -status-code -title"
+        },
+        "en": {
+          "summary": "Shows the status code and page title of live hosts; for quickly picking the interesting ones.",
+          "flags": [
+            {
+              "flag": "-status-code",
+              "desc": "Prints the HTTP status code."
+            },
+            {
+              "flag": "-title",
+              "desc": "Prints the page title."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -status-code -title"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE705AZX324JR51KWGEVYR",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Texnologiyalarni aniqlash",
+        "en": "Detect technologies"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent -tech-detect",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik host'larda ishlatilgan texnologiyalarni (framework, server) aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-tech-detect",
+              "desc": "Wappalyzer asosida texnologiyani aniqlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -tech-detect"
+        },
+        "en": {
+          "summary": "Detects technologies (frameworks, servers) used on live hosts.",
+          "flags": [
+            {
+              "flag": "-tech-detect",
+              "desc": "Detects technologies based on Wappalyzer."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -tech-detect"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE71RM3287FSR71P1DDQDC",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Faqat 200 javobli host'lar",
+        "en": "Only 200 OK hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent -mc 200",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat 200 status qaytargan host'larni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-mc 200",
+              "desc": "Status kodi 200 bo'lganlarni moslaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -mc 200"
+        },
+        "en": {
+          "summary": "Keeps only hosts that return status 200.",
+          "flags": [
+            {
+              "flag": "-mc 200",
+              "desc": "Matches responses with status code 200."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -mc 200"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE73DTJAJ6NS3E0ZQAJMPN",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Tirik host'larni faylga yozish",
+        "en": "Save live hosts to file"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent -o {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik host URL'larini faylga yozadi; keyingi bosqich (skan) uchun kirish bo'ladi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -o out.txt"
+        },
+        "en": {
+          "summary": "Writes live host URLs to a file; serves as input for the next stage (scanning).",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Writes the output to a file."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -o out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE74STTSFQ7BFC7YVF7JC3",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Faqat yangi topilganlarni qo'shish",
+        "en": "Append only new results"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | anew {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Faylga faqat avval yo'q qatorlarni qo'shadi va ekranga ham shularni chiqaradi; takroriy ishga tushirishda yangilarini ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Faylga faqat yangi qatorlarni qo'shadi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | anew out.txt"
+        },
+        "en": {
+          "summary": "Appends only lines not already in the file and prints those same lines to the screen; to see new findings on repeated runs.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Appends only new lines to the file."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | anew out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE769NTZASPM4W05PFYY9G",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Yangilarni tekshirib probe qilish",
+        "en": "Probe only new hosts"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | anew {{OUTPUT}}.txt | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat yangi topilgan nomlarni darhol tirik-tekshiruvdan o'tkazadi.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Yangilarni ajratadi."
+            },
+            {
+              "flag": "httpx -silent",
+              "desc": "Tirik veb-host'larni qoldiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | anew out.txt | httpx -silent"
+        },
+        "en": {
+          "summary": "Runs only newly found names through a live check immediately.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Picks out the new ones."
+            },
+            {
+              "flag": "httpx -silent",
+              "desc": "Keeps live web hosts."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | anew out.txt | httpx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE77ZRGZ23850GG7DW44DC",
+      "category": "piping-chains",
+      "title": {
+        "uz": "DNS bilan tasdiqlash",
+        "en": "Resolve with dnsx"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | dnsx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat DNS'da haqiqatan resolve bo'ladigan nomlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "dnsx -silent",
+              "desc": "DNS resolve qiladi, natijani soddalashtiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | dnsx -silent"
+        },
+        "en": {
+          "summary": "Keeps only names that actually resolve in DNS.",
+          "flags": [
+            {
+              "flag": "dnsx -silent",
+              "desc": "Resolves via DNS and simplifies the output."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | dnsx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7A70008EHVAPXFPF1DBK",
+      "category": "piping-chains",
+      "title": {
+        "uz": "A yozuvlar bilan resolve",
+        "en": "Resolve with A records"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | dnsx -silent -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir nom uchun A yozuvi (IP) ni ham chiqaradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "A yozuvini so'raydi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javobni nom yoniga chiqaradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | dnsx -silent -a -resp"
+        },
+        "en": {
+          "summary": "Also prints the A record (IP) for each name.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Queries the A record."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Prints the response next to the name."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | dnsx -silent -a -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7BS27N4GDJ4QR63F1HEA",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Subfinder bilan birlashtirish",
+        "en": "Merge with subfinder"
+      },
+      "command": "(assetfinder --subs-only {{DOMAIN}}; subfinder -silent -d {{DOMAIN}}) | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki vositaning manbalarini birlashtirib, qamrovni oshiradi va takrorlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "( ... ; ... )",
+              "desc": "Ikkala buyruqni ketma-ket bajarib, chiqishini birlashtiradi."
+            },
+            {
+              "flag": "subfinder -silent -d",
+              "desc": "Subfinder'ni faqat natija bilan ishga tushiradi."
+            }
+          ],
+          "example": "(assetfinder --subs-only example.com; subfinder -silent -d example.com) | sort -u"
+        },
+        "en": {
+          "summary": "Combines the sources of two tools to widen coverage and removes duplicates.",
+          "flags": [
+            {
+              "flag": "( ... ; ... )",
+              "desc": "Runs both commands one after another and combines their output."
+            },
+            {
+              "flag": "subfinder -silent -d",
+              "desc": "Runs subfinder with only results shown."
+            }
+          ],
+          "example": "(assetfinder --subs-only example.com; subfinder -silent -d example.com) | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7DMHQE41Z8BEGXYDFH3F",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Waybackurls bilan tarixiy URL'lar",
+        "en": "Historical URLs via waybackurls"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | waybackurls",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir subdomain uchun Wayback Machine'dagi arxiv URL'larini oladi.",
+          "flags": [
+            {
+              "flag": "waybackurls",
+              "desc": "Wayback Machine'dan URL yig'adi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | waybackurls"
+        },
+        "en": {
+          "summary": "Fetches archived URLs from the Wayback Machine for each subdomain.",
+          "flags": [
+            {
+              "flag": "waybackurls",
+              "desc": "Collects URLs from the Wayback Machine."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | waybackurls"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7FSD1JWP7PTD223QKNHC",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Httprobe bilan tekshirish",
+        "en": "Probe with httprobe"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httprobe",
+      "explanation": {
+        "uz": {
+          "summary": "80 va 443 portlarida javob beradigan host'larni URL ko'rinishida chiqaradi.",
+          "flags": [
+            {
+              "flag": "httprobe",
+              "desc": "Host'larni HTTP/HTTPS bo'yicha tekshiradi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httprobe"
+        },
+        "en": {
+          "summary": "Prints hosts that respond on ports 80 and 443 as URLs.",
+          "flags": [
+            {
+              "flag": "httprobe",
+              "desc": "Checks hosts over HTTP/HTTPS."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httprobe"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7HYP3D6STJQ0QPNWE0QY",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Naabu bilan portlarni tekshirish",
+        "en": "Port scan with naabu"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | naabu -silent -top-ports 100",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan host'lar uchun eng ko'p ishlatiladigan 100 portni tekshiradi. Bu faol skan: ruxsat bor nishonlardagina.",
+          "flags": [
+            {
+              "flag": "naabu",
+              "desc": "Tez port skaner."
+            },
+            {
+              "flag": "-top-ports 100",
+              "desc": "Eng keng tarqalgan 100 port."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | naabu -silent -top-ports 100"
+        },
+        "en": {
+          "summary": "Checks the 100 most commonly used ports on the discovered hosts. This is active scanning: only against targets you are authorized to test.",
+          "flags": [
+            {
+              "flag": "naabu",
+              "desc": "Fast port scanner."
+            },
+            {
+              "flag": "-top-ports 100",
+              "desc": "The 100 most common ports."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | naabu -silent -top-ports 100"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7KVYW3CP944VVD7PVWHW",
+      "category": "piping-chains",
+      "title": {
+        "uz": "URL ro'yxatini yaratish",
+        "en": "Build a URL list"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | sort -u | sed 's#^#https://#'",
+      "explanation": {
+        "uz": {
+          "summary": "Nomlar oldiga https:// qo'shib, URL kutadigan vositalar uchun ro'yxat tayyorlaydi.",
+          "flags": [
+            {
+              "flag": "sed 's#^#https://#'",
+              "desc": "Har qator boshiga prefiks qo'shadi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | sed 's#^#https://#'"
+        },
+        "en": {
+          "summary": "Prepends https:// to names to prepare a list for tools that expect URLs.",
+          "flags": [
+            {
+              "flag": "sed 's#^#https://#'",
+              "desc": "Adds a prefix to the start of each line."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | sed 's#^#https://#'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7PP9A10TYHENRF1PSN2P",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Curl bilan status kodlarni olish",
+        "en": "Status codes via curl"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | xargs -I{} curl -s -o /dev/null -w '%{http_code} {}\\n' https://{}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir host uchun HTTPS status kodini ko'rsatadi (httpx o'rnatilmagan bo'lsa). Har host'ga so'rov yuboriladi.",
+          "flags": [
+            {
+              "flag": "xargs -I{}",
+              "desc": "Har qatorni {} o'rniga qo'yib buyruqni bajaradi."
+            },
+            {
+              "flag": "-w",
+              "desc": "curl chiqishidan keyin format bilan status kodini yozadi."
+            },
+            {
+              "flag": "-o /dev/null",
+              "desc": "Javob tanasini tashlaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | xargs -I{} curl -s -o /dev/null -w '%{http_code} {}\\n' https://{}"
+        },
+        "en": {
+          "summary": "Shows the HTTPS status code for each host (when httpx is not installed). Sends a request to each host.",
+          "flags": [
+            {
+              "flag": "xargs -I{}",
+              "desc": "Runs the command, substituting each line for {}."
+            },
+            {
+              "flag": "-w",
+              "desc": "Prints the status code after the curl output, using a format string."
+            },
+            {
+              "flag": "-o /dev/null",
+              "desc": "Discards the response body."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | xargs -I{} curl -s -o /dev/null -w '%{http_code} {}\\n' https://{}"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7RMTBAZPZW8AWTGMVCH0",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Dig bilan IP larni olish",
+        "en": "Resolve IPs with dig"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | sort -u | xargs -n1 dig +short",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir nom uchun dig orqali IP/CNAME javobini chiqaradi.",
+          "flags": [
+            {
+              "flag": "xargs -n1",
+              "desc": "Har bir qatorni alohida argument sifatida uzatadi."
+            },
+            {
+              "flag": "+short",
+              "desc": "dig javobini qisqa ko'rsatadi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | xargs -n1 dig +short"
+        },
+        "en": {
+          "summary": "Prints the IP/CNAME answer from dig for each name.",
+          "flags": [
+            {
+              "flag": "xargs -n1",
+              "desc": "Passes each line as a separate argument."
+            },
+            {
+              "flag": "+short",
+              "desc": "Shows dig's answer in short form."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | sort -u | xargs -n1 dig +short"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7TB98TGNYD05ZM296CF2",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Host buyrug'i bilan sikl",
+        "en": "Loop with host"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | while read h; do host $h; done",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir nom uchun host buyrug'i bilan DNS javobini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "while read h",
+              "desc": "Har qatorni h o'zgaruvchisiga o'qiydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | while read h; do host $h; done"
+        },
+        "en": {
+          "summary": "Shows the DNS answer for each name using the host command.",
+          "flags": [
+            {
+              "flag": "while read h",
+              "desc": "Reads each line into the variable h."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | while read h; do host $h; done"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7W7MGYFTND2E54N65J4Y",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Katana bilan crawl",
+        "en": "Crawl with katana"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent | katana -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik host'larni crawl qilib sahifalardagi URL'larni yig'adi. Nishonga to'g'ridan-to'g'ri so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "katana",
+              "desc": "ProjectDiscovery crawler'i."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent | katana -silent"
+        },
+        "en": {
+          "summary": "Crawls live hosts and collects URLs from their pages. Sends direct requests to the target.",
+          "flags": [
+            {
+              "flag": "katana",
+              "desc": "ProjectDiscovery's crawler."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent | katana -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7XNWC0CQKSAH6A7JSZYZ",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Gowitness uchun ro'yxat",
+        "en": "Prepare list for screenshots"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent -o {{OUTPUT}}-live.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Skrinshot vositalariga (gowitness va sh.k.) beriladigan tirik URL ro'yxatini tayyorlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -o out-live.txt"
+        },
+        "en": {
+          "summary": "Prepares a list of live URLs to feed screenshot tools (gowitness, etc.).",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Writes the output to a file."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent -o out-live.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE7Z3YMNWE19H2ZFW9YV82",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Asosiy domen ro'yxatidan to'liq pipeline",
+        "en": "Full pipeline from a list"
+      },
+      "command": "cat {{FILE}} | assetfinder --subs-only | sort -u | anew {{OUTPUT}}.txt | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxatidan boshlab: subdomain topish, takrorlarni olish, yangilarini saqlash va tirik tekshirish.",
+          "flags": [
+            {
+              "flag": "assetfinder --subs-only",
+              "desc": "Har domen uchun subdomain topadi."
+            },
+            {
+              "flag": "anew",
+              "desc": "Faqat yangilarini saqlaydi."
+            },
+            {
+              "flag": "httpx -silent",
+              "desc": "Tirik host'larni qoldiradi."
+            }
+          ],
+          "example": "cat domains.txt | assetfinder --subs-only | sort -u | anew out.txt | httpx -silent"
+        },
+        "en": {
+          "summary": "Starting from a list of domains: find subdomains, deduplicate, save the new ones, and run a live check.",
+          "flags": [
+            {
+              "flag": "assetfinder --subs-only",
+              "desc": "Finds subdomains for each domain."
+            },
+            {
+              "flag": "anew",
+              "desc": "Saves only the new ones."
+            },
+            {
+              "flag": "httpx -silent",
+              "desc": "Keeps live hosts."
+            }
+          ],
+          "example": "cat domains.txt | assetfinder --subs-only | sort -u | anew out.txt | httpx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE80K23HS8W7BGN41XJP8M",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Nuclei uchun nishonlar",
+        "en": "Feed live hosts to a scanner list"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | httpx -silent | tee {{OUTPUT}}-targets.txt | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik URL'larni keyingi skan uchun faylga saqlab, ularning sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Faylga yozadi va oqimni davom ettiradi."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Sanaydi."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent | tee out-targets.txt | wc -l"
+        },
+        "en": {
+          "summary": "Saves live URLs to a file for the next scan and shows how many there are.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Writes to a file and passes the stream along."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | httpx -silent | tee out-targets.txt | wc -l"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}

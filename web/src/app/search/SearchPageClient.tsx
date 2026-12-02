@@ -1,0 +1,138 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useQueryClient } from '@tanstack/react-query';
+import { Search as SearchIcon } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
+import { useSearch, searchQueryOptions } from '@/hooks/useCommands';
+import { useFavoriteIds } from '@/hooks/useFavorites';
+import { useActiveTarget } from '@/hooks/useTargets';
+import { usePageShortcuts } from '@/components/CommandList';
+import { CommandRow } from '@/components/CommandRow';
+import { Input } from '@/components/ui/Input';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Button } from '@/components/ui/Button';
+import { Pagination } from '@/components/ui/Pagination';
+
+export function SearchPageClient() {
+  const { t } = useI18n();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const q = searchParams.get('q') ?? '';
+  const page = Number(searchParams.get('page') ?? '1') || 1;
+  const [inputValue, setInputValue] = useState(q);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const queryClient = useQueryClient();
+
+  const activeTarget = useActiveTarget();
+  const searchFilters = { target: activeTarget?.kind };
+  const { data, isLoading, isError, refetch } = useSearch(q, searchFilters, page);
+  const favoriteIds = useFavoriteIds();
+
+  // Keep the input in sync when `q` changes from outside this component
+  // (e.g. a new Topbar search while already on /search).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setInputValue(q);
+  }, [q]);
+
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, []);
+
+  function updateParams(next: Record<string, string>) {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(next)) {
+      if (value) params.set(key, value);
+      else params.delete(key);
+    }
+    router.push(`/search?${params.toString()}`);
+  }
+
+  function handleQChange(newQ: string) {
+    setInputValue(newQ);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => updateParams({ q: newQ, page: '1' }), 300);
+  }
+
+  function handlePageChange(newPage: number) {
+    if (newPage === page) return;
+    updateParams({ q, page: String(newPage) });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  usePageShortcuts(
+    () => handlePageChange(Math.max(1, page - 1)),
+    () => handlePageChange(Math.min(data?.pages ?? page, page + 1)),
+  );
+
+  useEffect(() => {
+    if (!data || page >= data.pages) return;
+    void queryClient.prefetchQuery(searchQueryOptions(q, searchFilters, page + 1));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, page, data?.pages, activeTarget?.kind]);
+
+  return (
+    <div className="space-y-4">
+      <div className="relative max-w-lg">
+        <SearchIcon
+          size={16}
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+          aria-hidden="true"
+        />
+        <Input
+          autoFocus
+          value={inputValue}
+          onChange={(e) => handleQChange(e.target.value)}
+          placeholder={t('topbar.search_placeholder')}
+          aria-label={t('topbar.search_placeholder')}
+          className="h-10 pl-9"
+        />
+      </div>
+
+      {q.trim() === '' && <EmptyState title={t('search.prompt')} />}
+
+      {q.trim() !== '' && isLoading && (
+        <div className="space-y-3">
+          {Array.from({ length: 5 }, (_, i) => (
+            <Skeleton key={i} className="h-28 w-full" />
+          ))}
+        </div>
+      )}
+
+      {isError && (
+        <EmptyState
+          title={t('error.load_failed')}
+          action={<Button onClick={() => void refetch()}>{t('error.retry')}</Button>}
+        />
+      )}
+
+      {data && data.items.length === 0 && <EmptyState title={t('search.empty')} />}
+
+      {data && data.items.length > 0 && (
+        <div className="space-y-4">
+          {data.truncated && <p className="text-sm text-text-muted">{t('search.truncated')}</p>}
+          <div className="space-y-3">
+            {data.items.map((result) => (
+              <CommandRow
+                key={result.id}
+                command={result}
+                isFavorite={favoriteIds.has(result.id)}
+                toolSlug={result.tool_slug}
+                toolContext={{ slug: result.tool_slug, name: result.tool_name }}
+              />
+            ))}
+          </div>
+          <Pagination page={data.page} totalPages={data.pages} onPageChange={handlePageChange} />
+        </div>
+      )}
+    </div>
+  );
+}

@@ -108,14 +108,27 @@ Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
 
 ToolBook bitta fayl: hech qanday Node.js, Python yoki baza o'rnatish shart emas.
 
-### 🐧 Linux
+### 🐧 Debian / Ubuntu / Kali (tavsiya — yangilanishlar `sudo apt update` bilan keladi)
+
+```bash
+curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
+sudo apt update && sudo apt install toolbook
+toolbook            # serverni ishga tushiradi va brauzerni ochadi
+```
+
+Keyin `sudo apt update && sudo apt upgrade` yangi versiya **va yangi tool/buyruqlarni** olib keladi.
+O'zingiz qo'shgan buyruqlar, tahrirlar, targetlar va sevimlilar yangilanishda hech qachon tegilmaydi.
+
+### 🐧 Linux (any distro, manual)
 
 ```bash
 # amd64 uchun; arm64 bo'lsa nomdagi amd64 ni arm64 ga almashtiring
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64.tar.gz"
-tar -xzf "toolbook_${VERSION}_linux_amd64.tar.gz"
-sudo install -m 755 toolbook /usr/local/bin/toolbook
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64"
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS
+sudo install -m 755 "toolbook_${VERSION}_linux_amd64" /usr/local/bin/toolbook
 toolbook --version
 ```
 
@@ -219,11 +232,9 @@ Shu zahoti barcha buyruqlarda `{{IP}}`, `{{DOMAIN}}`, `{{FILE}}` va boshqalar to
 
 | Buyruq | Vazifa |
 |---|---|
-| `toolbook serve [--port 7777] [--open]` | Ilovani ishga tushirish |
-| `toolbook validate data/` | Data fayllarni tekshirish |
-| `toolbook export --out backup.zip` | Zaxira nusxa |
-| `toolbook import backup.zip` | Zaxiradan tiklash |
-| `toolbook sync [--dry-run]` | GitHub'ga sync |
+| `toolbook serve [--port 7777] [--data-dir DIR]` | Ilovani ishga tushirish |
+| `toolbook validate data/ [--base-dir DIR]` | Data fayllarni tekshirish (`--base-dir` — PR base'ning tekshirilgan nusxasi bilan solishtirib, buyruq ID'sining o'zgarganini ham ushlaydi) |
+| `toolbook sync [--data-dir DIR]` | Bir martalik GitHub sync (cron/systemd timer uchun); zaxira/tiklash — ilovada Settings → Backup |
 | `toolbook new-id` | Yangi buyruq ID |
 | `toolbook --version` | Versiya |
 
@@ -281,7 +292,7 @@ Zaiflik topsangiz: [SECURITY.md](SECURITY.md) (GitHub Security Advisories orqali
 Yangi buyruq yoki tool qo'shmoqchimisiz? Juda yaxshi!
 
 1. Repo'ni **fork** qiling.
-2. `data/tools/<tool>.json` ga buyruq qo'shing (yoki ToolBook'da qo'shib, `toolbook export --data-repo .` qiling).
+2. `data/tools/<tool>.json` ga buyruq qo'shing (yoki ToolBook'da qo'shib, Settings → Sync orqali PR ochilishini kutib turing, yoki yuklab olingan backup ichidan faylni chiqarib oling — [CONTRIBUTING.md](CONTRIBUTING.md) ga qarang).
 3. Lokal tekshiring: `make validate`.
 4. **Pull Request** oching.
 
@@ -304,11 +315,12 @@ Texnik topshiriq: [SPEC.md](SPEC.md)
 
 ## 🗺️ Yo'l xaritasi
 
-- [ ] P0: asos, xavfsizlik, design system
-- [ ] P1–P2: ma'lumot modeli, validator, API
-- [ ] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
-- [ ] P6–P7: workflow'lar, backup, GitHub sync
-- [ ] P8–P9: contribution CI, 30+ tool seed data
+- [x] P0: asos, xavfsizlik, design system
+- [x] P1–P2: ma'lumot modeli, validator, API
+- [x] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
+- [x] P6–P7: workflow'lar, backup, GitHub sync
+- [x] P8: contribution CI
+- [x] P9: seed data — 124 ta tool (31 tasi chuqur, 93 tasi boshlang'ich), 2000+ buyruq, 6 ta workflow
 - [ ] P10: v1.0.0 release
 
 ## 📄 Litsenziya

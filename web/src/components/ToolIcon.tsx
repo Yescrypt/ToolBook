@@ -1,0 +1,33 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+import clsx from 'clsx';
+import { API_BASE } from '@/lib/api';
+
+// Server-rendered (upload / Simple Icons / letter avatar, in that priority
+// order — SPEC §10.6) via GET /tools/{slug}/icon, served with its own
+// strict sandboxed CSP (§12.5). The endpoint falls back to a letter avatar
+// by itself, so this component never needs to know which kind it got.
+export function ToolIcon({
+  slug,
+  name,
+  size = 40,
+  className,
+}: {
+  slug: string;
+  name: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- icon bytes come from our own API, not a URL next/image's remote loader should fetch
+    <img
+      src={`${API_BASE}/tools/${encodeURIComponent(slug)}/icon`}
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      className={clsx('inline-block shrink-0 rounded-full', className)}
+    />
+  );
+}

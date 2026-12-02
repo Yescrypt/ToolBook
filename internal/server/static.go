@@ -53,7 +53,18 @@ func (s *Server) mountStatic() {
 				http.NotFound(w, r)
 				return
 			}
-			w.WriteHeader(http.StatusNotFound)
+			// http.ServeContent below always issues its own WriteHeader
+			// (200, or 206 for a range request) once it starts writing the
+			// body — calling w.WriteHeader(404) here directly would log a
+			// "superfluous WriteHeader call" when that happens. Wrapping
+			// the writer lets ServeContent's call through exactly once,
+			// substituting 404 for whatever status it tries to write.
+			// A Range header from the original (missing) request must not
+			// carry over: it would make ServeContent slice 404.html into a
+			// 206 partial body, or reject an out-of-range offset with its
+			// own "invalid range" 416 text instead of the 404 page.
+			r.Header.Del("Range")
+			w = &fixedStatusWriter{ResponseWriter: w, status: http.StatusNotFound}
 		}
 		defer func() { _ = f.Close() }()
 
@@ -70,6 +81,23 @@ func (s *Server) mountStatic() {
 		}
 		http.ServeContent(w, r, clean, time.Time{}, rs)
 	})
+}
+
+// fixedStatusWriter overrides the first WriteHeader call with a fixed
+// status, so a helper like http.ServeContent that insists on writing its
+// own status can still be made to report a different one.
+type fixedStatusWriter struct {
+	http.ResponseWriter
+	status int
+	wrote  bool
+}
+
+func (w *fixedStatusWriter) WriteHeader(int) {
+	if w.wrote {
+		return
+	}
+	w.wrote = true
+	w.ResponseWriter.WriteHeader(w.status)
 }
 
 func htmlCSP(hashes []string) string {

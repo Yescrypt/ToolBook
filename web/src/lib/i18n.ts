@@ -3,7 +3,15 @@
 
 'use client';
 
-import { createContext, createElement, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  createElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 import uz from '@/i18n/uz.json';
 import en from '@/i18n/en.json';
