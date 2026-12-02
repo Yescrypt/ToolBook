@@ -9,11 +9,16 @@ import { Tabs } from '@/components/ui/Tabs';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { ToolIcon } from '@/components/ToolIcon';
-import { useSearchSimpleIcons, useSetToolIcon, useUploadToolIcon } from '@/hooks/useTools';
-import { API_BASE } from '@/lib/api';
+import {
+  useSearchSimpleIcons,
+  useSetToolIcon,
+  useSetToolIconFromUrl,
+  useUploadToolIcon,
+} from '@/hooks/useTools';
+import { API_BASE, ApiError } from '@/lib/api';
 import type { Icon } from '@/lib/types';
 
-type Mode = 'letter' | 'simpleicons' | 'upload';
+type Mode = 'letter' | 'simpleicons' | 'upload' | 'url';
 
 const AVATAR_COLORS = [
   '#2563eb',
@@ -67,6 +72,8 @@ export function IconPicker({
   value,
   onChange,
   canUpload,
+  stagedUrl,
+  onStageUrl,
 }: {
   slug: string;
   name: string;
@@ -76,12 +83,18 @@ export function IconPicker({
    * persists immediately via PATCH, and upload becomes available. In
    * create mode the pick is only staged locally until the form submits. */
   canUpload: boolean;
+  /** Create mode: the address typed so far, downloaded by the form after the tool is saved. */
+  stagedUrl?: string;
+  onStageUrl?: (url: string) => void;
 }) {
   const { t } = useI18n();
   const [mode, setMode] = useState<Mode>(value.type);
   const [query, setQuery] = useState('');
   const { data: results, isLoading: searching } = useSearchSimpleIcons(query);
   const upload = useUploadToolIcon(slug);
+  const fromUrl = useSetToolIconFromUrl(slug);
+  const [urlInput, setUrlInput] = useState('');
+  const [urlDone, setUrlDone] = useState(false);
   const setIcon = useSetToolIcon(slug);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -99,6 +112,23 @@ export function IconPicker({
     if (!file) return;
     upload.mutate(file, { onSuccess: () => onChange({ type: 'upload' }) });
   }
+
+  function handleUrlFetch() {
+    setUrlDone(false);
+    fromUrl.mutate(urlInput.trim(), {
+      onSuccess: () => {
+        setUrlDone(true);
+        onChange({ type: 'upload' });
+      },
+    });
+  }
+
+  const urlError =
+    fromUrl.error instanceof ApiError
+      ? (fromUrl.error.problem.errors?.[0]?.message ?? fromUrl.error.message)
+      : fromUrl.isError
+        ? t('error.load_failed')
+        : null;
 
   return (
     <div className="space-y-3">
@@ -123,6 +153,7 @@ export function IconPicker({
           { id: 'letter', label: t('icon.letter') },
           { id: 'simpleicons', label: t('icon.simpleicons') },
           { id: 'upload', label: t('icon.upload') },
+          { id: 'url', label: t('icon.url') },
         ]}
         activeId={mode}
         onChange={handleModeChange}
@@ -187,6 +218,42 @@ export function IconPicker({
           ) : (
             <p className="text-sm text-text-muted">{t('icon.upload_requires_saved_tool')}</p>
           )}
+        </div>
+      )}
+
+      {mode === 'url' && (
+        <div className="space-y-2">
+          <div className="flex gap-2">
+            <Input
+              type="url"
+              inputMode="url"
+              value={canUpload ? urlInput : (stagedUrl ?? '')}
+              onChange={(e) =>
+                canUpload ? setUrlInput(e.target.value) : onStageUrl?.(e.target.value)
+              }
+              placeholder={t('icon.url_placeholder')}
+              aria-label={t('icon.url')}
+              spellCheck={false}
+              autoComplete="off"
+            />
+            {canUpload && (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={handleUrlFetch}
+                disabled={fromUrl.isPending || urlInput.trim() === ''}
+              >
+                {fromUrl.isPending ? t('icon.url_fetching') : t('icon.url_fetch')}
+              </Button>
+            )}
+          </div>
+          <p className="text-xs text-text-muted">
+            {canUpload ? t('icon.url_hint') : t('icon.url_staged_hint')}
+          </p>
+          {urlDone && !fromUrl.isError && (
+            <p className="text-xs text-risk-passive">{t('icon.url_done')}</p>
+          )}
+          {urlError && <p className="text-xs text-risk-attack">{urlError}</p>}
         </div>
       )}
     </div>

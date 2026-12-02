@@ -44,6 +44,8 @@ type Config struct {
 	Sync *sync.Service
 	// Update checks for new releases (nil disables /update).
 	Update *update.Service
+	// IconClient fetches user-supplied icon URLs (nil = the locked-down default).
+	IconClient *http.Client
 }
 
 // Server is the wired ToolBook HTTP server.
