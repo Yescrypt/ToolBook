@@ -16,7 +16,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 - Author links in the sidebar.
 - Dockerfile.
 
-- Seed data: 31 tools (1900+ bilingual commands) and 6 workflows.
+- Seed data: 124 tools (31 in depth with 50+ commands, 93 starter entries with one command and install info each, incl. wordlists) and 6 workflows.
 - Updater verifies an ed25519 signature on `SHA256SUMS`; core data dropped upstream is pruned on update.
 
 ### Changed
