@@ -112,6 +112,10 @@ function invalidateCommandQueries(
 ) {
   void qc.invalidateQueries({ queryKey: ['commands', toolSlug] });
   void qc.invalidateQueries({ queryKey: ['search'] });
+  // category tab counts, tool cards and sidebar counters all derive from command counts
+  void qc.invalidateQueries({ queryKey: ['tool', toolSlug] });
+  void qc.invalidateQueries({ queryKey: ['tools'] });
+  void qc.invalidateQueries({ queryKey: ['sections'] });
   if (id) void qc.invalidateQueries({ queryKey: ['command', id] });
 }
 
