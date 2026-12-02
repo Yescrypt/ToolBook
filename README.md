@@ -5,24 +5,49 @@
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/7ab7540d-b3c4-4273-9be4-89e8c81fff17" />
 
 
-# ToolBook: offline pentest & bug bounty command cheat sheet
+<h1 align="center">ToolBook: offline pentest &amp; bug bounty command cheat sheet</h1>
+
+<p align="center"><b>English</b> · <a href="README.uz.md">O'zbekcha</a></p>
+
+<p align="center">
+  <b>Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.</b><br>
+  2,000+ commands · readable explanations · one-click copy · everything on your own machine.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-38BDF8?style=for-the-badge&labelColor=0B1220"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/Linux%20·%20macOS%20·%20Windows-supported-22C55E?style=for-the-badge&labelColor=0B1220">
+  <a href="https://github.com/Yescrypt/ToolBook/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Yescrypt/ToolBook?style=for-the-badge&color=E0A84F&labelColor=0B1220"></a>
+</p>
+
+<p align="center">
+  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite%20FTS5-003B57?style=flat-square&logo=sqlite&logoColor=white">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-111A2E?style=flat-square">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-111A2E?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#what-is-included">What is included</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#security-and-privacy">Security</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+---
 
 **ToolBook** is a self-hosted, offline web app with **2,000+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 120+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
-
-[English](README.md) · [O'zbekcha](README.uz.md)
-
-[![Release](https://img.shields.io/github/v/release/Yescrypt/ToolBook?color=E0A84F&labelColor=0B1220)](https://github.com/Yescrypt/ToolBook/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/Yescrypt/ToolBook/ci.yml?branch=main&label=CI&labelColor=0B1220)](https://github.com/Yescrypt/ToolBook/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-38BDF8?labelColor=0B1220)](LICENSE)
 
 ![ToolBook showing nmap commands filled in for a target, with the Info panel open](assets/screenshots/tool-dark.png)
 
 > [!WARNING]
 > For authorized testing only. Use these commands on systems you own or have written permission to test. You are responsible for how you use them.
-
-## Contents
-
-[Quick start](#quick-start) · [Features](#features) · [What is included](#what-is-included) · [Usage](#usage) · [Add your own commands](#add-your-own-commands) · [FAQ](#faq) · [Security and privacy](#security-and-privacy) · [Contributing](#contributing)
 
 ## Quick start
 

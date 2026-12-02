@@ -3,24 +3,51 @@
   Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 -->
 
-# ToolBook: oflayn pentest va bug bounty buyruqlar shpargalkasi (cheat sheet)
+<img width="1672" height="941" alt="ToolBook by Yescrypt: oflayn buyruqlar kitobi pentest, bug bounty va CLI uchun" src="https://github.com/user-attachments/assets/7ab7540d-b3c4-4273-9be4-89e8c81fff17" />
+
+<h1 align="center">ToolBook: oflayn pentest va bug bounty buyruqlar shpargalkasi</h1>
+
+<p align="center"><a href="README.md">English</a> · <b>O'zbekcha</b></p>
+
+<p align="center">
+  <b>Pentest, bug bounty va kundalik CLI vositalari uchun oflayn buyruqlar shpargalkasi.</b><br>
+  2000+ buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-38BDF8?style=for-the-badge&labelColor=0B1220"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/Linux%20·%20macOS%20·%20Windows-supported-22C55E?style=for-the-badge&labelColor=0B1220">
+  <a href="https://github.com/Yescrypt/ToolBook/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Yescrypt/ToolBook?style=for-the-badge&color=E0A84F&labelColor=0B1220"></a>
+</p>
+
+<p align="center">
+  <img alt="Go" src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite%20FTS5-003B57?style=flat-square&logo=sqlite&logoColor=white">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-111A2E?style=flat-square">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-111A2E?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#tez-boshlash">Tez boshlash</a> ·
+  <a href="#imkoniyatlar">Imkoniyatlar</a> ·
+  <a href="#tarkibida-nima-bor">Tarkibida nima bor</a> ·
+  <a href="#foydalanish">Foydalanish</a> ·
+  <a href="#kop-soraladigan-savollar">Savollar</a> ·
+  <a href="#xavfsizlik-va-maxfiylik">Xavfsizlik</a> ·
+  <a href="#hissa-qoshish">Hissa qo'shish</a>
+</p>
+
+---
 
 **ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 120 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **2000 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
-
-[English](README.md) · [O'zbekcha](README.uz.md)
-
-[![Release](https://img.shields.io/github/v/release/Yescrypt/ToolBook?color=E0A84F&labelColor=0B1220)](https://github.com/Yescrypt/ToolBook/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/Yescrypt/ToolBook/ci.yml?branch=main&label=CI&labelColor=0B1220)](https://github.com/Yescrypt/ToolBook/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-38BDF8?labelColor=0B1220)](LICENSE)
 
 ![ToolBook: nmap buyruqlari target uchun to'ldirilgan, Info paneli ochiq](assets/screenshots/tool-dark.png)
 
 > [!WARNING]
 > Faqat ruxsat etilgan testlar uchun. Buyruqlarni o'zingizga tegishli yoki yozma ruxsat olgan tizimlarda ishlating. Ulardan qanday foydalanish uchun javobgarlik sizda.
-
-## Mundarija
-
-[Tez boshlash](#tez-boshlash) · [Imkoniyatlar](#imkoniyatlar) · [Tarkibida nima bor](#tarkibida-nima-bor) · [Foydalanish](#foydalanish) · [O'z buyruqlaringizni qo'shish](#oz-buyruqlaringizni-qoshish) · [Ko'p so'raladigan savollar](#kop-soraladigan-savollar) · [Xavfsizlik va maxfiylik](#xavfsizlik-va-maxfiylik) · [Hissa qo'shish](#hissa-qoshish)
 
 ## Tez boshlash
 
