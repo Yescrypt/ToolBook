@@ -72,7 +72,7 @@ func (d *Deps) handleGetIcon(w http.ResponseWriter, r *http.Request) {
 			}
 		case model.IconSimpleIcons:
 			if b, ok := icons.FindSimpleIcon(t.Icon.Value); ok {
-				data = b
+				data = icons.Badge(b)
 			}
 		}
 	}

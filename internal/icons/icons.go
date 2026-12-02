@@ -88,3 +88,24 @@ func SearchSimpleIcons(query string, limit int) []string {
 	}
 	return out
 }
+
+// Badge puts a monochrome Simple Icons glyph on a light round plate so it
+// stays readable on both the dark and the light theme (the raw glyphs default
+// to black) and matches the round letter avatars. Anything that is not a
+// plain <svg>…</svg> document is returned unchanged.
+func Badge(svg []byte) []byte {
+	s := string(svg)
+	open := strings.Index(s, "<svg")
+	end := strings.LastIndex(s, "</svg>")
+	if open < 0 || end < 0 {
+		return svg
+	}
+	gt := strings.Index(s[open:], ">")
+	if gt < 0 {
+		return svg
+	}
+	inner := s[open+gt+1 : end]
+	return []byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img">` +
+		`<circle cx="12" cy="12" r="12" fill="#eef1f7"/>` +
+		`<g transform="translate(5 5) scale(0.583)" fill="#14213d">` + inner + `</g></svg>`)
+}
