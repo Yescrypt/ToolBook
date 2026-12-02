@@ -1,0 +1,3180 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "nuclei",
+    "name": "Nuclei",
+    "section": "bugbounty",
+    "description": {
+      "uz": "YAML shablonlar asosida ishlaydigan tezkor zaiflik skaneri: CVE, noto'g'ri sozlama, ochiq fayl va takeover kabi muammolarni minglab hamjamiyat shablonlari bilan tekshiradi.",
+      "en": "A fast template-based vulnerability scanner that checks for CVEs, misconfigurations, exposed files and takeovers using thousands of community templates."
+    },
+    "homepage": "https://projectdiscovery.io/nuclei",
+    "repo": "https://github.com/projectdiscovery/nuclei",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest"
+      },
+      {
+        "method": "brew",
+        "command": "brew install nuclei"
+      },
+      {
+        "method": "docker",
+        "command": "docker run --rm projectdiscovery/nuclei -h"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skan",
+        "en": "Basic scans"
+      }
+    },
+    {
+      "slug": "templates",
+      "order": 20,
+      "name": {
+        "uz": "Shablonlar (templates)",
+        "en": "Templates"
+      }
+    },
+    {
+      "slug": "filter",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlar: severity, tag, id",
+        "en": "Filters: severity, tags, IDs"
+      }
+    },
+    {
+      "slug": "rate",
+      "order": 40,
+      "name": {
+        "uz": "Tezlik va cheklovlar",
+        "en": "Rate limits & performance"
+      }
+    },
+    {
+      "slug": "http",
+      "order": 50,
+      "name": {
+        "uz": "Header, cookie va proksi",
+        "en": "Headers, cookies & proxy"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 60,
+      "name": {
+        "uz": "Chiqish va hisobot",
+        "en": "Output & reporting"
+      }
+    },
+    {
+      "slug": "advanced",
+      "order": 70,
+      "name": {
+        "uz": "Ilg'or: OAST, headless, DAST",
+        "en": "Advanced: OAST, headless, DAST"
+      }
+    },
+    {
+      "slug": "input",
+      "order": 80,
+      "name": {
+        "uz": "Kirish formatlari va workflow",
+        "en": "Input formats & workflows"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5J90B0V7K4AKWXX5K5WT8",
+      "category": "basic",
+      "title": {
+        "uz": "Nishonlarni istisno qilish",
+        "en": "Exclude hosts from a scan"
+      },
+      "command": "nuclei -l {{FILE}} -eh admin.example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi ba'zi hostlarni (ip, cidr yoki hostname) skandan chiqarib tashlaydi. Scope tashqarisidagi hostlar uchun.",
+          "flags": [
+            {
+              "flag": "-eh",
+              "desc": "Skandan chiqariladigan hostlar."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -eh admin.example.com"
+        },
+        "en": {
+          "summary": "Removes specific hosts (ip, cidr or hostname) from the input list. Useful for out-of-scope assets.",
+          "flags": [
+            {
+              "flag": "-eh",
+              "desc": "Hosts to exclude from the scan."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -eh admin.example.com"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B2CX9T79BD503XXZZ",
+      "category": "basic",
+      "title": {
+        "uz": "Nishonni oldindan httpx bilan tekshirmaslik",
+        "en": "Skip httpx probing"
+      },
+      "command": "nuclei -l {{FILE}} -nh",
+      "explanation": {
+        "uz": {
+          "summary": "Host:port ko'rinishidagi kirishni httpx bilan URL'ga aylantirmaydi. Nishonlar allaqachon to'liq URL bo'lsa vaqtni tejaydi.",
+          "flags": [
+            {
+              "flag": "-nh",
+              "desc": "httpx probing o'chiriladi."
+            }
+          ],
+          "example": "nuclei -l urls.txt -nh"
+        },
+        "en": {
+          "summary": "Disables the httpx probe that normally turns bare hosts into URLs. Saves time when targets are already full URLs.",
+          "flags": [
+            {
+              "flag": "-nh",
+              "desc": "Disable httpx probing for non-URL input."
+            }
+          ],
+          "example": "nuclei -l urls.txt -nh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B2RY5VVHJWHA7TY6Z",
+      "category": "filter",
+      "title": {
+        "uz": "Protokol turi bo'yicha filtr",
+        "en": "Filter by protocol type"
+      },
+      "command": "nuclei -u {{URL}} -type http",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat tanlangan protokoldagi shablonlarni ishlatadi: dns, file, http, headless, tcp, ssl, javascript va boshqalar.",
+          "flags": [
+            {
+              "flag": "-type",
+              "desc": "Protokol turi."
+            }
+          ],
+          "example": "nuclei -u example.com -type dns"
+        },
+        "en": {
+          "summary": "Runs only templates of a given protocol type such as dns, file, http, headless, tcp or ssl.",
+          "flags": [
+            {
+              "flag": "-type",
+              "desc": "Protocol type."
+            }
+          ],
+          "example": "nuclei -u example.com -type dns"
+        }
+      },
+      "targets": [
+        "url",
+        "domain",
+        "subdomain",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B2VB4AXK47J9C1EY7",
+      "category": "templates",
+      "title": {
+        "uz": "Shablonlarni imzolash",
+        "en": "Sign custom templates"
+      },
+      "command": "nuclei -t {{FILE}} -sign",
+      "explanation": {
+        "uz": {
+          "summary": "O'zingizning shablonlaringizni NUCLEI_SIGNATURE_PRIVATE_KEY muhit o'zgaruvchisidagi kalit bilan imzolaydi. Imzosiz shablonlar bloklanadigan muhitda kerak.",
+          "flags": [
+            {
+              "flag": "-sign",
+              "desc": "Shablonlarni imzolaydi."
+            }
+          ],
+          "example": "nuclei -t ./custom/ -sign"
+        },
+        "en": {
+          "summary": "Signs your own templates with the key from the NUCLEI_SIGNATURE_PRIVATE_KEY environment variable. Needed where unsigned templates are blocked.",
+          "flags": [
+            {
+              "flag": "-sign",
+              "desc": "Sign templates."
+            }
+          ],
+          "example": "nuclei -t ./custom/ -sign"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B3MW51JSSS6CHZ17A",
+      "category": "output",
+      "title": {
+        "uz": "Markdown hisobot papkasi",
+        "en": "Export Markdown reports"
+      },
+      "command": "nuclei -l {{FILE}} -markdown-export ./reports",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir topilma uchun alohida .md fayl yaratadi, hisobot yozishni tezlashtiradi.",
+          "flags": [
+            {
+              "flag": "-markdown-export",
+              "desc": "Markdown papkasi."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -markdown-export ./reports"
+        },
+        "en": {
+          "summary": "Creates one .md file per finding, which speeds up report writing.",
+          "flags": [
+            {
+              "flag": "-markdown-export",
+              "desc": "Directory for Markdown files."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -markdown-export ./reports"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B4CB20KKW702VCA6E",
+      "category": "templates",
+      "title": {
+        "uz": "Shablonlarni ro'yxatlash",
+        "en": "List matching templates"
+      },
+      "command": "nuclei -tl -tags wordpress",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy filtrga mos keladigan shablonlar ro'yxatini chiqaradi, ishga tushirmaydi.",
+          "flags": [
+            {
+              "flag": "-tl",
+              "desc": "Mos shablonlarni ro'yxatlash."
+            },
+            {
+              "flag": "-tags",
+              "desc": "Teg bo'yicha filtr."
+            }
+          ],
+          "example": "nuclei -tl -tags wordpress"
+        },
+        "en": {
+          "summary": "Lists the templates that match the current filters without running them.",
+          "flags": [
+            {
+              "flag": "-tl",
+              "desc": "List matching templates."
+            },
+            {
+              "flag": "-tags",
+              "desc": "Filter by tag."
+            }
+          ],
+          "example": "nuclei -tl -tags wordpress"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B4E2Z36FRKRF5S97X",
+      "category": "advanced",
+      "title": {
+        "uz": "Tizim Chrome'idan foydalanish",
+        "en": "Use system Chrome for headless"
+      },
+      "command": "nuclei -u {{URL}} -headless -system-chrome",
+      "explanation": {
+        "uz": {
+          "summary": "Nuclei yuklagan brauzer o'rniga o'rnatilgan Chrome'dan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-system-chrome",
+              "desc": "Mahalliy Chrome."
+            }
+          ],
+          "example": "nuclei -u https://example.com -headless -system-chrome"
+        },
+        "en": {
+          "summary": "Uses the locally installed Chrome instead of the browser nuclei downloads.",
+          "flags": [
+            {
+              "flag": "-system-chrome",
+              "desc": "Use local Chrome."
+            }
+          ],
+          "example": "nuclei -u https://example.com -headless -system-chrome"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B51S0J9MYJ75ARCB6",
+      "category": "output",
+      "title": {
+        "uz": "Request va response'ni saqlash",
+        "en": "Store requests and responses"
+      },
+      "command": "nuclei -u {{URL}} -store-resp -store-resp-dir ./nuclei-out",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rov/javobni papkaga saqlaydi; topilmani qo'lda tasdiqlash yoki hisobotga dalil qo'shish uchun.",
+          "flags": [
+            {
+              "flag": "-store-resp",
+              "desc": "Javoblarni saqlash."
+            },
+            {
+              "flag": "-store-resp-dir",
+              "desc": "Saqlash papkasi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -store-resp -store-resp-dir ./nuclei-out"
+        },
+        "en": {
+          "summary": "Stores each request and response in a folder, useful for manual verification and report evidence.",
+          "flags": [
+            {
+              "flag": "-store-resp",
+              "desc": "Store requests and responses."
+            },
+            {
+              "flag": "-store-resp-dir",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "nuclei -u https://example.com -store-resp -store-resp-dir ./nuclei-out"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B5JTYHJDN0RFKGBT3",
+      "category": "filter",
+      "title": {
+        "uz": "Teglarni chiqarib tashlash",
+        "en": "Exclude tags"
+      },
+      "command": "nuclei -l {{FILE}} -exclude-tags dos,fuzz",
+      "explanation": {
+        "uz": {
+          "summary": "Xavfli yoki kerak bo'lmagan teglarni (masalan dos, fuzz) skandan chiqaradi. Production'da ehtiyotkor skan uchun.",
+          "flags": [
+            {
+              "flag": "-exclude-tags",
+              "desc": "Chiqariladigan teglar."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -exclude-tags dos,fuzz"
+        },
+        "en": {
+          "summary": "Leaves out risky or unwanted tags such as dos and fuzz. Good for careful scans of production systems.",
+          "flags": [
+            {
+              "flag": "-exclude-tags",
+              "desc": "Tags to exclude."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -exclude-tags dos,fuzz"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B6JAWXV9BJWQQT8AZ",
+      "category": "basic",
+      "title": {
+        "uz": "Stdin orqali nishon berish",
+        "en": "Feed targets through stdin"
+      },
+      "command": "cat {{FILE}} | nuclei",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa vositalar natijasini quvur (pipe) orqali nuclei'ga uzatadi.",
+          "flags": [],
+          "example": "cat urls.txt | nuclei -silent"
+        },
+        "en": {
+          "summary": "Pipes the output of other tools straight into nuclei.",
+          "flags": [],
+          "example": "cat urls.txt | nuclei -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B6M2E8HCWNZGZ0HHM",
+      "category": "basic",
+      "title": {
+        "uz": "Nishonlar ro'yxatini skanerlash",
+        "en": "Scan a list of targets"
+      },
+      "command": "nuclei -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir qatordagi nishonni skanerlaydi. Ko'p subdomain bilan ishlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishonlar ro'yxati fayli."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt"
+        },
+        "en": {
+          "summary": "Scans every target listed in a file, one per line. Use it when working with many subdomains.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with one target per line."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B7C8VDWE7AR0R7GBZ",
+      "category": "basic",
+      "title": {
+        "uz": "Bitta nishonni skanerlash",
+        "en": "Scan a single target"
+      },
+      "command": "nuclei -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha yuklangan shablonlar bilan bitta URL yoki hostni tekshiradi. Birinchi tanishuv uchun eng sodda buyruq.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki host (-target ham bo'ladi)."
+            }
+          ],
+          "example": "nuclei -u https://example.com"
+        },
+        "en": {
+          "summary": "Runs every loaded template against a single URL or host. The simplest way to get started.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL or host (-target works too)."
+            }
+          ],
+          "example": "nuclei -u https://example.com"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B7JEV6GHWWY42FYB5",
+      "category": "basic",
+      "title": {
+        "uz": "To'xtagan skanni davom ettirish",
+        "en": "Resume an interrupted scan"
+      },
+      "command": "nuclei -l {{FILE}} -resume resume.cfg",
+      "explanation": {
+        "uz": {
+          "summary": "Skan holatini faylga saqlaydi va uzilgandan keyin shu joydan davom etadi.",
+          "flags": [
+            {
+              "flag": "-resume",
+              "desc": "Holat fayli; mavjud bo'lsa skan davom ettiriladi."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -resume resume.cfg"
+        },
+        "en": {
+          "summary": "Saves scan state to a file and continues from there after an interruption.",
+          "flags": [
+            {
+              "flag": "-resume",
+              "desc": "State file; if it exists the scan resumes from it."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -resume resume.cfg"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B7VWQS2XAY1A6RXD3",
+      "category": "output",
+      "title": {
+        "uz": "Natijalarni vaqt belgisi bilan chiqarish",
+        "en": "Timestamp findings"
+      },
+      "command": "nuclei -l {{FILE}} -timestamp -no-color",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir natija oldiga vaqt qo'yadi va ranglarni o'chiradi; log fayllar uchun qulay.",
+          "flags": [
+            {
+              "flag": "-timestamp",
+              "desc": "Vaqt belgisi."
+            },
+            {
+              "flag": "-no-color",
+              "desc": "ANSI ranglarsiz."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -timestamp -no-color"
+        },
+        "en": {
+          "summary": "Prefixes each finding with a timestamp and disables colors, which suits log files.",
+          "flags": [
+            {
+              "flag": "-timestamp",
+              "desc": "Print timestamps."
+            },
+            {
+              "flag": "-no-color",
+              "desc": "Disable ANSI colors."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -timestamp -no-color"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B7Z0A4E5SS0K8JQWZ",
+      "category": "filter",
+      "title": {
+        "uz": "Standart chiqarilgan teglarni qaytarish",
+        "en": "Include tags excluded by default"
+      },
+      "command": "nuclei -u {{URL}} -tags takeover -include-tags dos",
+      "explanation": {
+        "uz": {
+          "summary": "Standart konfiguratsiyada o'chirilgan teglarni majburan yoqadi. Faqat ruxsat berilgan nishonlarda ishlating.",
+          "flags": [
+            {
+              "flag": "-include-tags",
+              "desc": "Chiqarilgan bo'lsa ham ishlatiladigan teglar."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tags takeover -include-tags dos"
+        },
+        "en": {
+          "summary": "Forces tags that are excluded by default or by config back on. Only use on assets you are authorized to test.",
+          "flags": [
+            {
+              "flag": "-include-tags",
+              "desc": "Tags to run even if excluded."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tags takeover -include-tags dos"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B83KXW2HW98WBZDBR",
+      "category": "advanced",
+      "title": {
+        "uz": "Fuzz nuqtalarini ko'rsatish",
+        "en": "Show fuzz points"
+      },
+      "command": "nuclei -u {{URL}} -dast -display-fuzz-points",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi parametr va joylar fuzz qilinayotganini debug uchun chiqaradi.",
+          "flags": [
+            {
+              "flag": "-display-fuzz-points",
+              "desc": "Fuzz nuqtalarini chiqaradi."
+            }
+          ],
+          "example": "nuclei -u \"https://example.com/search?q=test\" -dast -display-fuzz-points"
+        },
+        "en": {
+          "summary": "Displays which parameters and locations are being fuzzed, for debugging.",
+          "flags": [
+            {
+              "flag": "-display-fuzz-points",
+              "desc": "Print fuzz points."
+            }
+          ],
+          "example": "nuclei -u \"https://example.com/search?q=test\" -dast -display-fuzz-points"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B87AQ2V7B1P08RG5A",
+      "category": "templates",
+      "title": {
+        "uz": "Shablonlarni yangilash",
+        "en": "Update templates"
+      },
+      "command": "nuclei -ut",
+      "explanation": {
+        "uz": {
+          "summary": "Rasmiy nuclei-templates to'plamini oxirgi versiyaga yangilaydi. Skan oldidan bajarish tavsiya etiladi.",
+          "flags": [
+            {
+              "flag": "-ut",
+              "desc": "Update templates."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Updates the official nuclei-templates collection to the latest release. Worth running before a scan.",
+          "flags": [
+            {
+              "flag": "-ut",
+              "desc": "Update templates."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B8C8NE6HQXV5PWDMX",
+      "category": "http",
+      "title": {
+        "uz": "Maxsus header qo'shish",
+        "en": "Add a custom header"
+      },
+      "command": "nuclei -u {{URL}} -H \"X-Bug-Bounty: researcher\"",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha HTTP so'rovlarga o'z header'ingizni qo'shadi. Ko'plab dasturlar test trafigini ajratish uchun shuni talab qiladi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "header:qiymat; bir necha marta ishlatish mumkin."
+            }
+          ],
+          "example": "nuclei -u https://example.com -H \"X-Bug-Bounty: researcher\""
+        },
+        "en": {
+          "summary": "Adds your own header to every HTTP request. Many programs require one so they can recognise test traffic.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "header:value; can be repeated."
+            }
+          ],
+          "example": "nuclei -u https://example.com -H \"X-Bug-Bounty: researcher\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B91APYVW0JBX990FH",
+      "category": "http",
+      "title": {
+        "uz": "Secret-file bilan autentifikatsiya",
+        "en": "Authenticated scan with a secrets file"
+      },
+      "command": "nuclei -l {{FILE}} -secret-file secrets.yaml",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bo'yicha bearer, basic yoki cookie ma'lumotlarini YAML faylda saqlaydi va faqat mos hostlarga yuboradi. Token'lar buyruq tarixiga tushmaydi.",
+          "flags": [
+            {
+              "flag": "-secret-file",
+              "desc": "Autentifikatsiya sirlari YAML fayli."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -secret-file secrets.yaml"
+        },
+        "en": {
+          "summary": "Keeps per-domain bearer, basic or cookie credentials in a YAML file and sends them only to matching hosts. Tokens stay out of shell history.",
+          "flags": [
+            {
+              "flag": "-secret-file",
+              "desc": "YAML file with authentication secrets."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -secret-file secrets.yaml"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B9247QFTZ235F1QX2",
+      "category": "advanced",
+      "title": {
+        "uz": "DAST fuzzing rejimi",
+        "en": "DAST fuzzing mode"
+      },
+      "command": "nuclei -u {{URL}} -dast",
+      "explanation": {
+        "uz": {
+          "summary": "Parametrli URL'larga fuzzing shablonlarini qo'llaydi (XSS, SQLi, SSRF kabi). Faqat ruxsat berilgan nishonlarda.",
+          "flags": [
+            {
+              "flag": "-dast",
+              "desc": "DAST shablonlarini yoqadi."
+            }
+          ],
+          "example": "nuclei -u \"https://example.com/search?q=test\" -dast"
+        },
+        "en": {
+          "summary": "Applies fuzzing templates to parameterised URLs (XSS, SQLi, SSRF and similar). Authorized targets only.",
+          "flags": [
+            {
+              "flag": "-dast",
+              "desc": "Enable DAST templates."
+            }
+          ],
+          "example": "nuclei -u \"https://example.com/search?q=test\" -dast"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B97H3M2ZEHJE1WVMA",
+      "category": "http",
+      "title": {
+        "uz": "Skanni Burp orqali o'tkazish",
+        "en": "Route through an intercepting proxy"
+      },
+      "command": "nuclei -u {{URL}} -proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Nuclei so'rovlarini Burp yoki ZAP kabi proksi orqali yuboradi, shunda trafikni ko'rib chiqish mumkin.",
+          "flags": [
+            {
+              "flag": "-proxy",
+              "desc": "http yoki socks5 proksi manzili."
+            }
+          ],
+          "example": "nuclei -u https://example.com -proxy http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Sends nuclei traffic through a proxy such as Burp or ZAP so you can inspect it.",
+          "flags": [
+            {
+              "flag": "-proxy",
+              "desc": "http or socks5 proxy address."
+            }
+          ],
+          "example": "nuclei -u https://example.com -proxy http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90B9851AYTMNRVYNR5H",
+      "category": "input",
+      "title": {
+        "uz": "Fayl tizimi shablonlari",
+        "en": "Run file-protocol templates"
+      },
+      "command": "nuclei -t {{FILE}} -u {{FILE}} -file",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal fayllar va kod papkalarida maxfiy kalit yoki xato konfiguratsiya qidiradi (file protokoli).",
+          "flags": [
+            {
+              "flag": "-file",
+              "desc": "File shablonlarini yoqadi."
+            }
+          ],
+          "example": "nuclei -t file/keys/ -u ./project -file"
+        },
+        "en": {
+          "summary": "Searches local files and source directories for secrets or misconfigurations using file-protocol templates.",
+          "flags": [
+            {
+              "flag": "-file",
+              "desc": "Enable file templates."
+            }
+          ],
+          "example": "nuclei -t file/keys/ -u ./project -file"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BA1061C5VVCS8QV5E",
+      "category": "input",
+      "title": {
+        "uz": "Takeover tekshiruvi",
+        "en": "Subdomain takeover check"
+      },
+      "command": "nuclei -l {{FILE}} -tags takeover",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain ro'yxatida egasiz qolgan CNAME/xizmatlarni (takeover) qidiradi.",
+          "flags": [
+            {
+              "flag": "-tags",
+              "desc": "takeover teg'i."
+            }
+          ],
+          "example": "nuclei -l subdomains.txt -tags takeover"
+        },
+        "en": {
+          "summary": "Looks for dangling CNAMEs and unclaimed services (takeover candidates) in a subdomain list.",
+          "flags": [
+            {
+              "flag": "-tags",
+              "desc": "The takeover tag."
+            }
+          ],
+          "example": "nuclei -l subdomains.txt -tags takeover"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BA6ZTSAJH7HQFYVQE",
+      "category": "templates",
+      "title": {
+        "uz": "Shablonni URL'dan yuklab ishlatish",
+        "en": "Run a template from a URL"
+      },
+      "command": "nuclei -u {{URL}} -turl https://example.com/templates/check.yaml",
+      "explanation": {
+        "uz": {
+          "summary": "Shablonni lokal diskka saqlamasdan HTTPS manzildan olib ishlatadi.",
+          "flags": [
+            {
+              "flag": "-turl",
+              "desc": "Shablon URL manzili."
+            }
+          ],
+          "example": "nuclei -u https://example.com -turl https://example.com/templates/check.yaml"
+        },
+        "en": {
+          "summary": "Fetches and runs a template from an HTTPS URL without saving it locally.",
+          "flags": [
+            {
+              "flag": "-turl",
+              "desc": "Template URL."
+            }
+          ],
+          "example": "nuclei -u https://example.com -turl https://example.com/templates/check.yaml"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BAB388NZV874Z71P8",
+      "category": "templates",
+      "title": {
+        "uz": "Shablonni sintaksis tekshiruvidan o'tkazish",
+        "en": "Validate a template"
+      },
+      "command": "nuclei -validate -t {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shablon sintaksisi to'g'riligini nishonga so'rov yubormasdan tekshiradi. O'z shablonlaringizni yozishda foydali.",
+          "flags": [
+            {
+              "flag": "-validate",
+              "desc": "Faqat tekshiradi, skan qilmaydi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Tekshiriladigan shablon."
+            }
+          ],
+          "example": "nuclei -validate -t ./my-template.yaml"
+        },
+        "en": {
+          "summary": "Checks template syntax without sending any request. Useful while writing your own templates.",
+          "flags": [
+            {
+              "flag": "-validate",
+              "desc": "Validate only, do not scan."
+            },
+            {
+              "flag": "-t",
+              "desc": "Template to validate."
+            }
+          ],
+          "example": "nuclei -validate -t ./my-template.yaml"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BB259ZBMTEBKQTVXT",
+      "category": "rate",
+      "title": {
+        "uz": "So'rovlar tezligini cheklash",
+        "en": "Limit requests per second"
+      },
+      "command": "nuclei -l {{FILE}} -rate-limit 50",
+      "explanation": {
+        "uz": {
+          "summary": "Soniyasiga yuboriladigan so'rovlar sonini cheklaydi (standart 150). Bug bounty dastur qoidalariga amal qilish uchun.",
+          "flags": [
+            {
+              "flag": "-rate-limit",
+              "desc": "Soniyadagi maksimal so'rovlar."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -rate-limit 50"
+        },
+        "en": {
+          "summary": "Caps the number of requests per second (default 150). Helps you stay within bug bounty program rules.",
+          "flags": [
+            {
+              "flag": "-rate-limit",
+              "desc": "Maximum requests per second."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -rate-limit 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BC80VTT39ZB72ZHF3",
+      "category": "templates",
+      "title": {
+        "uz": "Bitta shablonni ishga tushirish",
+        "en": "Run a single template file"
+      },
+      "command": "nuclei -u {{URL}} -t {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'zingiz yozgan yoki yuklab olgan bitta .yaml shablonni sinash uchun.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Shablon fayli yo'li."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t ./my-template.yaml"
+        },
+        "en": {
+          "summary": "Runs one template file, handy for testing a template you wrote or downloaded.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Path to the template file."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t ./my-template.yaml"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BCGZ8F88R8FFVH4A7",
+      "category": "templates",
+      "title": {
+        "uz": "Shablon papkasini ko'rsatish",
+        "en": "Run a specific template directory"
+      },
+      "command": "nuclei -u {{URL}} -t http/cves/",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat tanlangan papkadagi (masalan CVE) shablonlarni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Shablon fayli yoki papkasi (vergul bilan ko'p)."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t http/cves/"
+        },
+        "en": {
+          "summary": "Runs only the templates in the chosen directory, for example the CVE ones.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Template file or directory (comma-separated for several)."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t http/cves/"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BCNZDRZV8358S0W75",
+      "category": "templates",
+      "title": {
+        "uz": "Yangi shablonlar papkasiga o'rnatish",
+        "en": "Update templates into a custom dir"
+      },
+      "command": "nuclei -ut -ud ~/nuclei-templates-custom",
+      "explanation": {
+        "uz": {
+          "summary": "Shablonlarni standart joy o'rniga o'zingiz tanlagan papkaga yuklaydi.",
+          "flags": [
+            {
+              "flag": "-ud",
+              "desc": "Shablonlar papkasi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Installs or updates templates into a directory of your choice instead of the default.",
+          "flags": [
+            {
+              "flag": "-ud",
+              "desc": "Custom template directory."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BCXQV94BZKB5NH0DB",
+      "category": "filter",
+      "title": {
+        "uz": "Mualif bo'yicha filtr",
+        "en": "Filter by author"
+      },
+      "command": "nuclei -u {{URL}} -author pdteam",
+      "explanation": {
+        "uz": {
+          "summary": "Muayyan muallif yozgan shablonlarni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-author",
+              "desc": "Muallif nomi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -author pdteam"
+        },
+        "en": {
+          "summary": "Runs templates written by a specific author.",
+          "flags": [
+            {
+              "flag": "-author",
+              "desc": "Author name."
+            }
+          ],
+          "example": "nuclei -u https://example.com -author pdteam"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BD5QRXJ048DJRYZPW",
+      "category": "rate",
+      "title": {
+        "uz": "Skan statistikasini ko'rsatish",
+        "en": "Show live scan statistics"
+      },
+      "command": "nuclei -l {{FILE}} -stats -stats-interval 10",
+      "explanation": {
+        "uz": {
+          "summary": "Skan davomida progress, so'rovlar soni va xatolarni davriy chiqaradi.",
+          "flags": [
+            {
+              "flag": "-stats",
+              "desc": "Statistikani yoqadi."
+            },
+            {
+              "flag": "-stats-interval",
+              "desc": "Yangilanish oralig'i, soniya."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -stats -stats-interval 10"
+        },
+        "en": {
+          "summary": "Prints progress, request counts and errors periodically during the scan.",
+          "flags": [
+            {
+              "flag": "-stats",
+              "desc": "Enable statistics."
+            },
+            {
+              "flag": "-stats-interval",
+              "desc": "Update interval in seconds."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -stats -stats-interval 10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BDV0MMX4QF7SYSBVW",
+      "category": "http",
+      "title": {
+        "uz": "Maxsus DNS resolver ishlatish",
+        "en": "Use custom DNS resolvers"
+      },
+      "command": "nuclei -l {{FILE}} -resolvers resolvers.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Skan uchun o'zingizning DNS resolver ro'yxatingizdan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-resolvers",
+              "desc": "Resolver'lar fayli."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -resolvers resolvers.txt"
+        },
+        "en": {
+          "summary": "Uses your own list of DNS resolvers for the scan.",
+          "flags": [
+            {
+              "flag": "-resolvers",
+              "desc": "File with resolver IPs."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -resolvers resolvers.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BER394GKEWZ7T737B",
+      "category": "output",
+      "title": {
+        "uz": "Raw so'rovlarni chiqarmaslik",
+        "en": "Omit raw requests from output"
+      },
+      "command": "nuclei -l {{FILE}} -jsonl -omit-raw -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "JSON chiqishdan request/response matnini olib tashlaydi; fayl hajmi kichik bo'ladi va maxfiy ma'lumot oqib chiqmaydi.",
+          "flags": [
+            {
+              "flag": "-omit-raw",
+              "desc": "Raw request/response'ni qo'shmaydi."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -jsonl -omit-raw -o nuclei-jsonl"
+        },
+        "en": {
+          "summary": "Strips raw request and response from JSON output, keeping files small and avoiding leaked secrets.",
+          "flags": [
+            {
+              "flag": "-omit-raw",
+              "desc": "Omit raw request/response pairs."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -jsonl -omit-raw -o nuclei-jsonl"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BEWK2AS1W8D384A9K",
+      "category": "input",
+      "title": {
+        "uz": "subfinder + httpx + nuclei zanjiri",
+        "en": "Chain subfinder, httpx and nuclei"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent | nuclei -severity medium,high,critical",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain topish, jonli hostlarni ajratish va zaiflik skanini bitta quvurda bajaradi. Faqat scope ichidagi domenlarda ishlating.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "subfinder uchun domen."
+            },
+            {
+              "flag": "-severity",
+              "desc": "Natijalar darajasi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | nuclei -severity medium,high,critical"
+        },
+        "en": {
+          "summary": "Finds subdomains, filters live hosts and scans them for vulnerabilities in a single pipeline. Run it only on in-scope domains.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain for subfinder."
+            },
+            {
+              "flag": "-severity",
+              "desc": "Severity filter."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | nuclei -severity medium,high,critical"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BFVGP5ZQ8EGC7QZHN",
+      "category": "basic",
+      "title": {
+        "uz": "Avtomatik texnologiyaga mos skan",
+        "en": "Automatic technology-based scan"
+      },
+      "command": "nuclei -u {{URL}} -as",
+      "explanation": {
+        "uz": {
+          "summary": "Wappalyzer orqali texnologiyani aniqlab, faqat mos teglardagi shablonlarni ishga tushiradi. Hamma shablonni yuritishdan tezroq.",
+          "flags": [
+            {
+              "flag": "-as",
+              "desc": "Automatic scan: texnologiya -> teg moslashtirish."
+            }
+          ],
+          "example": "nuclei -u https://example.com -as"
+        },
+        "en": {
+          "summary": "Detects technologies with Wappalyzer and runs only the matching tagged templates. Much faster than running everything.",
+          "flags": [
+            {
+              "flag": "-as",
+              "desc": "Automatic scan: map detected technologies to template tags."
+            }
+          ],
+          "example": "nuclei -u https://example.com -as"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BGJJYK0HNK0SK75ES",
+      "category": "rate",
+      "title": {
+        "uz": "Xato ko'p hostlarni o'tkazib yuborish",
+        "en": "Skip hosts with too many errors"
+      },
+      "command": "nuclei -l {{FILE}} -max-host-error 10",
+      "explanation": {
+        "uz": {
+          "summary": "Bir hostda belgilangan miqdordan ko'p xato bo'lsa, uni skandan chiqaradi (standart 30). O'lik hostlarda vaqt yo'qotmaslik uchun.",
+          "flags": [
+            {
+              "flag": "-max-host-error",
+              "desc": "Hostni to'xtatishdan oldingi xatolar soni."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -max-host-error 10"
+        },
+        "en": {
+          "summary": "Drops a host once it exceeds the error count (default 30), so dead hosts do not waste time.",
+          "flags": [
+            {
+              "flag": "-max-host-error",
+              "desc": "Errors allowed before a host is skipped."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -max-host-error 10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BGMY4D9CHVSMS0RK8",
+      "category": "advanced",
+      "title": {
+        "uz": "Preflight port skan",
+        "en": "Preflight port scan"
+      },
+      "command": "nuclei -l {{FILE}} -preflight-portscan",
+      "explanation": {
+        "uz": {
+          "summary": "Skandan oldin hostlarni resolve qilib TCP port tekshiradi va javob bermaydiganlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-preflight-portscan",
+              "desc": "Dastlabki resolve va port tekshiruvi."
+            }
+          ],
+          "example": "nuclei -l hosts.txt -preflight-portscan"
+        },
+        "en": {
+          "summary": "Resolves hosts and checks TCP ports before scanning, dropping targets that do not respond.",
+          "flags": [
+            {
+              "flag": "-preflight-portscan",
+              "desc": "Run preflight resolve and TCP check."
+            }
+          ],
+          "example": "nuclei -l hosts.txt -preflight-portscan"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BHNP8HR0NZ6VGMCG1",
+      "category": "filter",
+      "title": {
+        "uz": "Faqat jiddiy zaifliklar",
+        "en": "Only high and critical findings"
+      },
+      "command": "nuclei -u {{URL}} -severity high,critical",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat high va critical darajadagi shablonlarni ishga tushiradi, shovqin va vaqtni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-severity",
+              "desc": "info, low, medium, high, critical, unknown; vergul bilan."
+            }
+          ],
+          "example": "nuclei -u https://example.com -severity high,critical"
+        },
+        "en": {
+          "summary": "Runs only high and critical templates, cutting noise and runtime.",
+          "flags": [
+            {
+              "flag": "-severity",
+              "desc": "One or more of info, low, medium, high, critical, unknown."
+            }
+          ],
+          "example": "nuclei -u https://example.com -severity high,critical"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BHWZB7VAH7Z683C6T",
+      "category": "filter",
+      "title": {
+        "uz": "Info darajasini chiqarib tashlash",
+        "en": "Exclude low-value severities"
+      },
+      "command": "nuclei -l {{FILE}} -exclude-severity info,low",
+      "explanation": {
+        "uz": {
+          "summary": "Past darajali ma'lumot shablonlarini o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-exclude-severity",
+              "desc": "Chiqarib tashlanadigan darajalar."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -exclude-severity info,low"
+        },
+        "en": {
+          "summary": "Skips informational and low-severity templates.",
+          "flags": [
+            {
+              "flag": "-exclude-severity",
+              "desc": "Severities to skip."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -exclude-severity info,low"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BJ0NRGM9EBY1E3VM4",
+      "category": "input",
+      "title": {
+        "uz": "Workflow ishga tushirish",
+        "en": "Run a workflow"
+      },
+      "command": "nuclei -u {{URL}} -w workflows/wordpress-workflow.yaml",
+      "explanation": {
+        "uz": {
+          "summary": "Workflow shablonlarni shartli ketma-ketlikda ishlatadi: masalan avval texnologiyani aniqlab, keyin faqat unga tegishli tekshiruvlarni.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Workflow fayli yoki papkasi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -w workflows/wordpress-workflow.yaml"
+        },
+        "en": {
+          "summary": "Workflows chain templates conditionally, for example detect a technology first and then run only its checks.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Workflow file or directory."
+            }
+          ],
+          "example": "nuclei -u https://example.com -w workflows/wordpress-workflow.yaml"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BJ4PZ8KWNG0V35EQD",
+      "category": "rate",
+      "title": {
+        "uz": "Har bir host uchun alohida limit",
+        "en": "Per-host rate limiting"
+      },
+      "command": "nuclei -l {{FILE}} -rate-limit 5 -per-host-rate-limit",
+      "explanation": {
+        "uz": {
+          "summary": "Limitni umumiy emas, har bir host uchun qo'llaydi. Ko'p hostli skanda bitta serverni bosib qo'ymaslik uchun.",
+          "flags": [
+            {
+              "flag": "-per-host-rate-limit",
+              "desc": "Per-host limit rejimi."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -rate-limit 5 -per-host-rate-limit"
+        },
+        "en": {
+          "summary": "Applies the rate limit per host instead of globally, so a single server is not hammered during multi-host scans.",
+          "flags": [
+            {
+              "flag": "-per-host-rate-limit",
+              "desc": "Enable per-host rate limiting."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -rate-limit 5 -per-host-rate-limit"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BK973PBQSPJCWAVQS",
+      "category": "rate",
+      "title": {
+        "uz": "Timeout va retry sozlash",
+        "en": "Set timeout and retries"
+      },
+      "command": "nuclei -l {{FILE}} -timeout 15 -retries 2",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin yoki beqaror nishonlar uchun kutish vaqti va qayta urinishni oshiradi.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "So'rov kutish vaqti, soniya (standart 10)."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Xatoda qayta urinishlar soni."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -timeout 15 -retries 2"
+        },
+        "en": {
+          "summary": "Raises the wait time and retry count for slow or unstable targets.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "Request timeout in seconds (default 10)."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Retries on failed requests."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -timeout 15 -retries 2"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BKAFQG43H1KZFV09S",
+      "category": "advanced",
+      "title": {
+        "uz": "Passiv HTTP javob tahlili",
+        "en": "Passive response analysis"
+      },
+      "command": "nuclei -l {{FILE}} -passive -t http/exposures/",
+      "explanation": {
+        "uz": {
+          "summary": "Yangi so'rov yubormasdan, oldindan saqlangan HTTP javoblarni shablonlar bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-passive",
+              "desc": "Passiv rejim."
+            }
+          ],
+          "example": "nuclei -l responses/ -passive -t http/exposures/"
+        },
+        "en": {
+          "summary": "Runs templates against previously saved HTTP responses without sending new requests.",
+          "flags": [
+            {
+              "flag": "-passive",
+              "desc": "Passive mode."
+            }
+          ],
+          "example": "nuclei -l responses/ -passive -t http/exposures/"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BKBF5VDZS6FVAHC1Z",
+      "category": "filter",
+      "title": {
+        "uz": "Shablon ifodasi bo'yicha filtr",
+        "en": "Filter with a template condition"
+      },
+      "command": "nuclei -u {{URL}} -template-condition \"contains(tags, 'rce') && severity == 'critical'\"",
+      "explanation": {
+        "uz": {
+          "summary": "Metadata bo'yicha DSL ifodasi bilan aniq filtr beradi, masalan teg va severity birga.",
+          "flags": [
+            {
+              "flag": "-template-condition",
+              "desc": "Shablonlarni tanlash uchun DSL ifodasi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tc \"contains(tags, 'rce') && severity == 'critical'\""
+        },
+        "en": {
+          "summary": "Filters templates with a DSL expression over metadata, for example tag and severity together.",
+          "flags": [
+            {
+              "flag": "-template-condition",
+              "desc": "DSL expression used to select templates."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tc \"contains(tags, 'rce') && severity == 'critical'\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BKGVTHXM6W6K6EGNG",
+      "category": "advanced",
+      "title": {
+        "uz": "Fuzz agressivligini sozlash",
+        "en": "Set fuzz aggression"
+      },
+      "command": "nuclei -l {{FILE}} -dast -fuzz-aggression medium",
+      "explanation": {
+        "uz": {
+          "summary": "Fuzzing uchun payload soni (low, medium, high) ni tanlaydi.",
+          "flags": [
+            {
+              "flag": "-fuzz-aggression",
+              "desc": "low, medium yoki high."
+            }
+          ],
+          "example": "nuclei -l urls-with-params.txt -dast -fuzz-aggression medium"
+        },
+        "en": {
+          "summary": "Chooses how many payloads fuzzing uses (low, medium or high).",
+          "flags": [
+            {
+              "flag": "-fuzz-aggression",
+              "desc": "low, medium or high."
+            }
+          ],
+          "example": "nuclei -l urls-with-params.txt -dast -fuzz-aggression medium"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BM1QRZXPDGQTG78BY",
+      "category": "input",
+      "title": {
+        "uz": "Wayback URL'lariga parametr skani",
+        "en": "DAST on archived URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '=' | nuclei -dast -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivdagi parametrli URL'larni topib, ularga DAST shablonlarini qo'llaydi. Scope va dastur qoidalarini oldindan tekshiring.",
+          "flags": [
+            {
+              "flag": "-dast",
+              "desc": "DAST shablonlari."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija."
+            }
+          ],
+          "example": "waybackurls example.com | grep '=' | nuclei -dast -silent"
+        },
+        "en": {
+          "summary": "Collects archived parameterised URLs and runs DAST templates on them. Confirm scope and program rules first.",
+          "flags": [
+            {
+              "flag": "-dast",
+              "desc": "DAST templates."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Findings only."
+            }
+          ],
+          "example": "waybackurls example.com | grep '=' | nuclei -dast -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BM49P6ST8STX2NSZS",
+      "category": "advanced",
+      "title": {
+        "uz": "Honeypot'larni aniqlash",
+        "en": "Detect honeypot hosts"
+      },
+      "command": "nuclei -l {{FILE}} -honeypot-detect -suppress-honeypot",
+      "explanation": {
+        "uz": {
+          "summary": "Bir hostda g'ayrioddiy ko'p turli shablon mos kelsa, uni honeypot deb belgilab natijasini yashiradi. Soxta topilmalarni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-honeypot-detect",
+              "desc": "Honeypot aniqlash."
+            },
+            {
+              "flag": "-suppress-honeypot",
+              "desc": "Aniqlanganlar natijasini yashirish."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -honeypot-detect -suppress-honeypot"
+        },
+        "en": {
+          "summary": "Flags a host as a honeypot when an unusual number of different templates match, and hides its output. Reduces false findings.",
+          "flags": [
+            {
+              "flag": "-honeypot-detect",
+              "desc": "Detect honeypots."
+            },
+            {
+              "flag": "-suppress-honeypot",
+              "desc": "Suppress output for flagged hosts."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -honeypot-detect -suppress-honeypot"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BME7Y827E4EVS857D",
+      "category": "advanced",
+      "title": {
+        "uz": "Interactsh (OAST) serverini ko'rsatish",
+        "en": "Use a self-hosted Interactsh server"
+      },
+      "command": "nuclei -u {{URL}} -iserver oast.example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Blind zaifliklar (SSRF, blind RCE) uchun OAST callback serverini o'zingiznikiga almashtiradi.",
+          "flags": [
+            {
+              "flag": "-iserver",
+              "desc": "Interactsh server manzili."
+            }
+          ],
+          "example": "nuclei -u https://example.com -iserver oast.example.com"
+        },
+        "en": {
+          "summary": "Replaces the default OAST callback server with your own, used for blind issues such as SSRF or blind RCE.",
+          "flags": [
+            {
+              "flag": "-iserver",
+              "desc": "Interactsh server URL."
+            }
+          ],
+          "example": "nuclei -u https://example.com -iserver oast.example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BMXWTMCGWMEYWXXA8",
+      "category": "output",
+      "title": {
+        "uz": "JSONL formatida chiqarish",
+        "en": "JSONL output"
+      },
+      "command": "nuclei -l {{FILE}} -jsonl -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir topilmani alohida JSON qator sifatida yozadi; jq bilan qayta ishlash oson.",
+          "flags": [
+            {
+              "flag": "-jsonl",
+              "desc": "JSON Lines formati."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -jsonl -o nuclei-jsonl"
+        },
+        "en": {
+          "summary": "Writes each finding as one JSON line, easy to post-process with jq.",
+          "flags": [
+            {
+              "flag": "-jsonl",
+              "desc": "JSON Lines format."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -jsonl -o nuclei-jsonl"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BP27QZDM1WAFVMP5Z",
+      "category": "output",
+      "title": {
+        "uz": "Debug rejimida so'rovlarni ko'rish",
+        "en": "Debug requests and responses"
+      },
+      "command": "nuclei -u {{URL}} -t {{FILE}} -debug",
+      "explanation": {
+        "uz": {
+          "summary": "Yuborilgan har bir so'rov va olingan javobni ekranga chiqaradi. Shablon nega mos kelmayotganini aniqlash uchun.",
+          "flags": [
+            {
+              "flag": "-debug",
+              "desc": "So'rov va javoblarni ko'rsatadi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t ./my-template.yaml -debug"
+        },
+        "en": {
+          "summary": "Prints every request sent and response received, to find out why a template does not match.",
+          "flags": [
+            {
+              "flag": "-debug",
+              "desc": "Show requests and responses."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t ./my-template.yaml -debug"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BP9MM4MJHDFFRQNFK",
+      "category": "output",
+      "title": {
+        "uz": "Natijani faylga yozish",
+        "en": "Write findings to a file"
+      },
+      "command": "nuclei -l {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan natijalarni matn faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -o nuclei-results.txt"
+        },
+        "en": {
+          "summary": "Saves findings to a text file.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -o nuclei-results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BQFT4AKTZBTQ656Y9",
+      "category": "advanced",
+      "title": {
+        "uz": "Headless brauzer shablonlari",
+        "en": "Run headless-browser templates"
+      },
+      "command": "nuclei -u {{URL}} -headless",
+      "explanation": {
+        "uz": {
+          "summary": "Haqiqiy brauzer talab qiladigan shablonlarni (DOM XSS, JS tahlili) yoqadi.",
+          "flags": [
+            {
+              "flag": "-headless",
+              "desc": "Headless shablonlarni yoqadi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -headless"
+        },
+        "en": {
+          "summary": "Enables templates that need a real browser, such as DOM XSS or JavaScript analysis.",
+          "flags": [
+            {
+              "flag": "-headless",
+              "desc": "Enable headless templates."
+            }
+          ],
+          "example": "nuclei -u https://example.com -headless"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRC6RBQAP9Y1E406Z",
+      "category": "templates",
+      "title": {
+        "uz": "Dvigatelni yangilash",
+        "en": "Update the engine"
+      },
+      "command": "nuclei -up",
+      "explanation": {
+        "uz": {
+          "summary": "Nuclei dasturining o'zini oxirgi versiyaga yangilaydi.",
+          "flags": [
+            {
+              "flag": "-up",
+              "desc": "Update engine."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Updates the nuclei binary itself to the latest release.",
+          "flags": [
+            {
+              "flag": "-up",
+              "desc": "Update engine."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRCQ469DJKMDXTQT7",
+      "category": "rate",
+      "title": {
+        "uz": "Skan strategiyasini tanlash",
+        "en": "Choose a scan strategy"
+      },
+      "command": "nuclei -l {{FILE}} -scan-strategy host-spray",
+      "explanation": {
+        "uz": {
+          "summary": "host-spray bir hostni to'liq tugatib keyingisiga o'tadi; template-spray esa shablon bo'yicha hamma hostlarni aylanib chiqadi.",
+          "flags": [
+            {
+              "flag": "-scan-strategy",
+              "desc": "auto, host-spray yoki template-spray."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -scan-strategy host-spray"
+        },
+        "en": {
+          "summary": "host-spray finishes one host before moving to the next, while template-spray runs each template across all hosts.",
+          "flags": [
+            {
+              "flag": "-scan-strategy",
+              "desc": "auto, host-spray or template-spray."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -scan-strategy host-spray"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BRK9QNCF4ABNXFV2G",
+      "category": "http",
+      "title": {
+        "uz": "Maxsus o'zgaruvchi berish",
+        "en": "Pass custom template variables"
+      },
+      "command": "nuclei -u {{URL}} -t {{FILE}} -var token=<TOKEN>",
+      "explanation": {
+        "uz": {
+          "summary": "Shablon ichidagi {{token}} kabi o'zgaruvchilarga qiymat beradi.",
+          "flags": [
+            {
+              "flag": "-var",
+              "desc": "key=value ko'rinishida o'zgaruvchi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t ./my-template.yaml -var token=<TOKEN>"
+        },
+        "en": {
+          "summary": "Supplies a value to variables used inside a template.",
+          "flags": [
+            {
+              "flag": "-var",
+              "desc": "Variable in key=value form."
+            }
+          ],
+          "example": "nuclei -u https://example.com -t ./my-template.yaml -var token=<TOKEN>"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BS0F1FH0N624DN0M4",
+      "category": "filter",
+      "title": {
+        "uz": "Shablon ID bo'yicha ishga tushirish",
+        "en": "Run by template ID"
+      },
+      "command": "nuclei -u {{URL}} -id CVE-2021-44228",
+      "explanation": {
+        "uz": {
+          "summary": "Aniq bir shablonni ID orqali ishga tushiradi. Wildcard ham ishlaydi, masalan CVE-2021-*.",
+          "flags": [
+            {
+              "flag": "-id",
+              "desc": "Shablon ID'lari (vergul yoki wildcard)."
+            }
+          ],
+          "example": "nuclei -u https://example.com -id CVE-2021-44228"
+        },
+        "en": {
+          "summary": "Runs a specific template by ID. Wildcards work too, for example CVE-2021-*.",
+          "flags": [
+            {
+              "flag": "-id",
+              "desc": "Template IDs (comma-separated, wildcards allowed)."
+            }
+          ],
+          "example": "nuclei -u https://example.com -id CVE-2021-44228"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSQ3SZ7CTADW7ZQS8",
+      "category": "advanced",
+      "title": {
+        "uz": "Uncover bilan nishon topish",
+        "en": "Discover targets with uncover"
+      },
+      "command": "nuclei -uc -uq 'ssl:\"example.com\"' -ue shodan",
+      "explanation": {
+        "uz": {
+          "summary": "Shodan kabi qidiruv tizimlaridan nishonlarni to'plab, to'g'ridan-to'g'ri skan qiladi. API kalit sozlangan bo'lishi kerak.",
+          "flags": [
+            {
+              "flag": "-uc",
+              "desc": "Uncover'ni yoqadi."
+            },
+            {
+              "flag": "-uq",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-ue",
+              "desc": "Qidiruv tizimi."
+            }
+          ],
+          "example": "nuclei -uc -uq 'ssl:\"example.com\"' -ue shodan -silent"
+        },
+        "en": {
+          "summary": "Pulls targets from search engines such as Shodan and scans them directly. The engine API key must be configured.",
+          "flags": [
+            {
+              "flag": "-uc",
+              "desc": "Enable uncover."
+            },
+            {
+              "flag": "-uq",
+              "desc": "Search query."
+            },
+            {
+              "flag": "-ue",
+              "desc": "Search engine."
+            }
+          ],
+          "example": "nuclei -uc -uq 'ssl:\"example.com\"' -ue shodan -silent"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSVSVJ1WBAQV7AZXD",
+      "category": "input",
+      "title": {
+        "uz": "Texnologiyani aniqlash",
+        "en": "Technology detection only"
+      },
+      "command": "nuclei -u {{URL}} -tags tech -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat texnologiya aniqlovchi (tech) shablonlarni ishga tushiradi: server, framework, CMS. Yengil rekon.",
+          "flags": [
+            {
+              "flag": "-tags",
+              "desc": "tech teg'i."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tags tech -silent"
+        },
+        "en": {
+          "summary": "Runs only tech-detection templates to identify servers, frameworks and CMSes. A light recon pass.",
+          "flags": [
+            {
+              "flag": "-tags",
+              "desc": "The tech tag."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tags tech -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSWMCM41H7W31FJNB",
+      "category": "http",
+      "title": {
+        "uz": "Redirect'larni kuzatish",
+        "en": "Follow redirects"
+      },
+      "command": "nuclei -u {{URL}} -follow-redirects -max-redirects 5",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP shablonlarida redirect'ga ergashadi. Nishon boshqa sahifaga yo'naltirsa natija yaxshilanadi.",
+          "flags": [
+            {
+              "flag": "-follow-redirects",
+              "desc": "Redirect'larga ergashish."
+            },
+            {
+              "flag": "-max-redirects",
+              "desc": "Maksimal redirect soni."
+            }
+          ],
+          "example": "nuclei -u https://example.com -follow-redirects -max-redirects 5"
+        },
+        "en": {
+          "summary": "Makes HTTP templates follow redirects, which improves results when the target bounces to another page.",
+          "flags": [
+            {
+              "flag": "-follow-redirects",
+              "desc": "Follow redirects."
+            },
+            {
+              "flag": "-max-redirects",
+              "desc": "Max redirects to follow."
+            }
+          ],
+          "example": "nuclei -u https://example.com -follow-redirects -max-redirects 5"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSWVBGKRXWM7EN3VP",
+      "category": "basic",
+      "title": {
+        "uz": "Faqat yangi shablonlar",
+        "en": "Run only new templates"
+      },
+      "command": "nuclei -l {{FILE}} -nt",
+      "explanation": {
+        "uz": {
+          "summary": "So'nggi nuclei-templates release'ida qo'shilgan shablonlarni ishlatadi. Yangi zaiflik chiqqanda tezkor tekshiruv uchun.",
+          "flags": [
+            {
+              "flag": "-nt",
+              "desc": "Faqat yangi shablonlar."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -nt"
+        },
+        "en": {
+          "summary": "Runs only templates added in the latest nuclei-templates release. Good for quickly checking hosts after a fresh disclosure.",
+          "flags": [
+            {
+              "flag": "-nt",
+              "desc": "Only new templates."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -nt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSXB46NEDFQCV9C3X",
+      "category": "filter",
+      "title": {
+        "uz": "Shablon papkasini chiqarib tashlash",
+        "en": "Exclude a template directory"
+      },
+      "command": "nuclei -l {{FILE}} -exclude-templates http/fuzzing/",
+      "explanation": {
+        "uz": {
+          "summary": "Muayyan papka yoki faylni skandan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-exclude-templates",
+              "desc": "Chiqariladigan fayl/papka."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -exclude-templates http/fuzzing/"
+        },
+        "en": {
+          "summary": "Excludes a specific directory or file from the run.",
+          "flags": [
+            {
+              "flag": "-exclude-templates",
+              "desc": "Template path to exclude."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -exclude-templates http/fuzzing/"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BSZQRHY4CJ13D48D4",
+      "category": "output",
+      "title": {
+        "uz": "Maxfiy qiymatlarni yashirish",
+        "en": "Redact sensitive keys"
+      },
+      "command": "nuclei -u {{URL}} -store-resp -redact Authorization,api_key",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan so'rovlardagi berilgan header va parametr qiymatlarini yashiradi.",
+          "flags": [
+            {
+              "flag": "-redact",
+              "desc": "Yashiriladigan kalitlar."
+            }
+          ],
+          "example": "nuclei -u https://example.com -store-resp -redact Authorization,api_key"
+        },
+        "en": {
+          "summary": "Redacts the named headers and parameters from stored requests.",
+          "flags": [
+            {
+              "flag": "-redact",
+              "desc": "Keys to redact."
+            }
+          ],
+          "example": "nuclei -u https://example.com -store-resp -redact Authorization,api_key"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BTFN470BFT9Q1KRGB",
+      "category": "basic",
+      "title": {
+        "uz": "Faqat topilmalarni ko'rsatish",
+        "en": "Show findings only"
+      },
+      "command": "nuclei -u {{URL}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va log'larni yashirib, faqat topilgan natijalarni chop etadi. Skriptlar uchun qulay.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni ko'rsatadi."
+            }
+          ],
+          "example": "nuclei -u https://example.com -silent"
+        },
+        "en": {
+          "summary": "Hides the banner and logs and prints only findings. Handy for scripts and pipelines.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Display findings only."
+            }
+          ],
+          "example": "nuclei -u https://example.com -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BTTN6QBFA42R24EET",
+      "category": "templates",
+      "title": {
+        "uz": "Mavjud teglar ro'yxati",
+        "en": "List all tags"
+      },
+      "command": "nuclei -tgl",
+      "explanation": {
+        "uz": {
+          "summary": "Shablonlarda ishlatilgan barcha teglarni ko'rsatadi; -tags uchun to'g'ri nomni topishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-tgl",
+              "desc": "Teglar ro'yxati."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Shows every tag used by templates, so you can pick the right value for -tags.",
+          "flags": [
+            {
+              "flag": "-tgl",
+              "desc": "List all tags."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BVSV2SY2NGSRN34HY",
+      "category": "filter",
+      "title": {
+        "uz": "Teg bo'yicha skan",
+        "en": "Scan by tag"
+      },
+      "command": "nuclei -u {{URL}} -tags cve,exposure",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan teglardagi shablonlarni ishlatadi (masalan cve, exposure, wordpress).",
+          "flags": [
+            {
+              "flag": "-tags",
+              "desc": "Vergul bilan teglar."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tags cve,exposure"
+        },
+        "en": {
+          "summary": "Runs only templates carrying the given tags, such as cve, exposure or wordpress.",
+          "flags": [
+            {
+              "flag": "-tags",
+              "desc": "Comma-separated tags."
+            }
+          ],
+          "example": "nuclei -u https://example.com -tags cve,exposure"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BVTP32N7F7D23PG4X",
+      "category": "input",
+      "title": {
+        "uz": "OpenAPI spetsifikatsiyasidan skan",
+        "en": "Scan from an OpenAPI spec"
+      },
+      "command": "nuclei -l {{FILE}} -input-mode openapi -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "API spetsifikatsiyasidagi endpoint'larni o'qib, shu so'rovlarga shablonlarni qo'llaydi. API testlash uchun foydali.",
+          "flags": [
+            {
+              "flag": "-input-mode",
+              "desc": "openapi yoki swagger."
+            }
+          ],
+          "example": "nuclei -l openapi.yaml -input-mode openapi -dast"
+        },
+        "en": {
+          "summary": "Reads endpoints from an API spec and applies templates to those requests. Useful for API testing.",
+          "flags": [
+            {
+              "flag": "-input-mode",
+              "desc": "openapi or swagger."
+            }
+          ],
+          "example": "nuclei -l openapi.yaml -input-mode openapi -dast"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BWGQTRNTDQ03ZP40B",
+      "category": "output",
+      "title": {
+        "uz": "SARIF hisoboti",
+        "en": "Export SARIF"
+      },
+      "command": "nuclei -l {{FILE}} -sarif-export nuclei-sarif",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni SARIF formatiga chiqaradi; CI va kod-xavfsizlik vositalariga yuklash uchun.",
+          "flags": [
+            {
+              "flag": "-sarif-export",
+              "desc": "SARIF fayl yo'li."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -sarif-export nuclei-sarif"
+        },
+        "en": {
+          "summary": "Exports findings as SARIF for CI pipelines and code-security dashboards.",
+          "flags": [
+            {
+              "flag": "-sarif-export",
+              "desc": "SARIF file path."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -sarif-export nuclei-sarif"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BY3MET1Q1NVCN7XH0",
+      "category": "http",
+      "title": {
+        "uz": "Cookie bilan autentifikatsiyalangan skan",
+        "en": "Authenticated scan with a cookie"
+      },
+      "command": "nuclei -u {{URL}} -H \"Cookie: session=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Login qilingan sessiya cookie'si bilan skan qiladi. Faqat o'zingizga tegishli test akkaunt bilan ishlating.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Cookie header."
+            }
+          ],
+          "example": "nuclei -u https://example.com -H \"Cookie: session=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Scans with a logged-in session cookie. Use only a test account that you own.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Cookie header."
+            }
+          ],
+          "example": "nuclei -u https://example.com -H \"Cookie: session=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BY81JRNV9BH7VH48F",
+      "category": "templates",
+      "title": {
+        "uz": "Shablon mazmunini ko'rish",
+        "en": "Display a template's content"
+      },
+      "command": "nuclei -t {{FILE}} -td",
+      "explanation": {
+        "uz": {
+          "summary": "Shablon ichida nima borligini (so'rovlar, matcher'lar) skan qilmasdan ekranga chiqaradi.",
+          "flags": [
+            {
+              "flag": "-td",
+              "desc": "Template display."
+            }
+          ],
+          "example": "nuclei -t http/exposures/ -td"
+        },
+        "en": {
+          "summary": "Prints what a template contains (requests, matchers) so you can review it before running.",
+          "flags": [
+            {
+              "flag": "-td",
+              "desc": "Display template content."
+            }
+          ],
+          "example": "nuclei -t http/exposures/ -td"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BYKZXQB3R0T8B8NKJ",
+      "category": "basic",
+      "title": {
+        "uz": "Skanerga vaqt chegarasi qo'yish",
+        "en": "Cap the total scan time"
+      },
+      "command": "nuclei -l {{FILE}} -max-time 30m",
+      "explanation": {
+        "uz": {
+          "summary": "Skan belgilangan vaqtdan so'ng avtomatik to'xtaydi.",
+          "flags": [
+            {
+              "flag": "-max-time",
+              "desc": "Maksimal ishlash vaqti (masalan 30m, 1h)."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -max-time 30m"
+        },
+        "en": {
+          "summary": "Stops the scan automatically after the given time.",
+          "flags": [
+            {
+              "flag": "-max-time",
+              "desc": "Maximum run time, e.g. 30m or 1h."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -max-time 30m"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZ0HVC61ZT6HEHSPB",
+      "category": "output",
+      "title": {
+        "uz": "JSON eksport (to'liq massiv)",
+        "en": "Export a JSON array"
+      },
+      "command": "nuclei -l {{FILE}} -json-export results.json",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni bitta JSON massiv sifatida eksport qiladi.",
+          "flags": [
+            {
+              "flag": "-json-export",
+              "desc": "JSON fayl yo'li."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -json-export results.json"
+        },
+        "en": {
+          "summary": "Exports all findings as a single JSON array.",
+          "flags": [
+            {
+              "flag": "-json-export",
+              "desc": "JSON file path."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -json-export results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZP9DTHSPANFGHY4R",
+      "category": "rate",
+      "title": {
+        "uz": "Parallellikni sozlash",
+        "en": "Tune concurrency"
+      },
+      "command": "nuclei -l {{FILE}} -c 10 -bulk-size 10",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtda ishlaydigan shablonlar (-c) va hostlar (-bulk-size) sonini kamaytiradi yoki oshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallel shablonlar soni (standart 25)."
+            },
+            {
+              "flag": "-bulk-size",
+              "desc": "Har shablon uchun parallel hostlar (standart 25)."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -c 10 -bulk-size 10"
+        },
+        "en": {
+          "summary": "Adjusts how many templates (-c) and hosts (-bulk-size) run in parallel.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallel templates (default 25)."
+            },
+            {
+              "flag": "-bulk-size",
+              "desc": "Parallel hosts per template (default 25)."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -c 10 -bulk-size 10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZXW8T07912WWX22K",
+      "category": "input",
+      "title": {
+        "uz": "Burp eksportidan skan",
+        "en": "Scan from a Burp export"
+      },
+      "command": "nuclei -l {{FILE}} -input-mode burp",
+      "explanation": {
+        "uz": {
+          "summary": "Burp Suite'dan eksport qilingan so'rovlar faylini kirish sifatida o'qiydi.",
+          "flags": [
+            {
+              "flag": "-input-mode",
+              "desc": "list, burp, jsonl, yaml, openapi, swagger."
+            }
+          ],
+          "example": "nuclei -l burp-export.xml -input-mode burp -dast"
+        },
+        "en": {
+          "summary": "Reads a Burp Suite request export as input.",
+          "flags": [
+            {
+              "flag": "-input-mode",
+              "desc": "list, burp, jsonl, yaml, openapi or swagger."
+            }
+          ],
+          "example": "nuclei -l burp-export.xml -input-mode burp -dast"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J90BZZ1HB30D2C9ZD088",
+      "category": "advanced",
+      "title": {
+        "uz": "OAST'siz skan",
+        "en": "Scan without OAST"
+      },
+      "command": "nuclei -l {{FILE}} -no-interactsh",
+      "explanation": {
+        "uz": {
+          "summary": "Interactsh'ni o'chiradi va OAST'ga tayanadigan shablonlarni o'tkazib yuboradi. Tarmoq tashqi serverga chiqa olmasa kerak.",
+          "flags": [
+            {
+              "flag": "-no-interactsh",
+              "desc": "OAST o'chiriladi."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -no-interactsh"
+        },
+        "en": {
+          "summary": "Disables Interactsh and skips OAST-dependent templates. Needed when the network cannot reach external servers.",
+          "flags": [
+            {
+              "flag": "-no-interactsh",
+              "desc": "Disable OAST."
+            }
+          ],
+          "example": "nuclei -l live-hosts.txt -no-interactsh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}
