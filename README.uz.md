@@ -44,7 +44,9 @@
 
 **ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 120 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **2000 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
 
-![ToolBook: nmap buyruqlari target uchun to'ldirilgan, Info paneli ochiq](assets/screenshots/tool-dark.png)
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo: target kiriting va buyruqlar to'ldiriladi; Info'ni oching, Copy'ni bosing, hamma tool'lar bo'ylab qidiring" width="860">
+</p>
 
 > [!WARNING]
 > Faqat ruxsat etilgan testlar uchun. Buyruqlarni o'zingizga tegishli yoki yozma ruxsat olgan tizimlarda ishlating. Ulardan qanday foydalanish uchun javobgarlik sizda.
