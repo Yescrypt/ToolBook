@@ -321,7 +321,7 @@ Technical specification: [SPEC.md](SPEC.md)
 - [x] P3–P5: UI, targets, adding commands, icons
 - [x] P6–P7: workflows, backup, GitHub sync
 - [x] P8: contribution CI
-- [ ] P9: seed data for 30+ tools (in progress)
+- [x] P9: seed data — 31 tools, 1900+ commands, 6 workflows
 - [ ] P10: v1.0.0 release
 
 ## 📄 License
