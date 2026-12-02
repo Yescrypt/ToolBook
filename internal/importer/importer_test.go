@@ -137,3 +137,59 @@ func TestSyncCorePrunesWhatAReleaseDropped(t *testing.T) {
 		t.Fatalf("tool y must survive with only the user's command: %v", cmds)
 	}
 }
+
+func TestSyncCoreSurvivesIDChangesAndUserDuplicates(t *testing.T) {
+	file := func(id1, id2 string) string {
+		return `{"schema_version":1,"tool":{"slug":"x","name":"X","section":"web","description":{"en":"d"},"os":["linux"]},
+"categories":[{"slug":"c","order":1,"name":{"en":"C"}}],
+"commands":[{"id":"` + id1 + `","category":"c","title":{"en":"t"},"command":"curl a {{URL}}","explanation":{"en":{"summary":"s"}},"risk":"passive"},
+{"id":"` + id2 + `","category":"c","title":{"en":"t2"},"command":"curl b {{URL}}","explanation":{"en":{"summary":"s"}},"risk":"passive"}]}`
+	}
+	const old1, old2 = "01JDZ8Q8K2V9X3T6N4M7P5R2A1", "01JDZ8Q8K2V9X3T6N4M7P5R2A2"
+	const new1, new2 = "01JDZ8Q8K2V9X3T6N4M7P5R2B1", "01JDZ8Q8K2V9X3T6N4M7P5R2B2"
+	s, err := store.Open(filepath.Join(t.TempDir(), "t.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = s.Close() }()
+	ctx := context.Background()
+	fsys := fstest.MapFS{"tools/x.json": {Data: []byte(file(old1, old2))}}
+	if _, err := importer.SyncCore(ctx, s, fsys); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.AddFavorite(ctx, old1); err != nil {
+		t.Fatal(err)
+	}
+	// the user adds their own command
+	if _, err := s.ImportBatch(ctx, store.ImportBatch{ToolSlug: "x", Add: []model.Command{{
+		Category: "c", Title: model.LangText{EN: "mine"}, Command: "curl c {{URL}}",
+		Explanation: model.Explanation{EN: &model.ExplanationBody{Summary: "m"}}, Risk: model.RiskPassive,
+	}}}); err != nil {
+		t.Fatal(err)
+	}
+	// a release re-ids the same commands and also ships the user's "curl c"
+	next := file(new1, new2)
+	next = next[:len(next)-2] + `,{"id":"01JDZ8Q8K2V9X3T6N4M7P5R2B3","category":"c","title":{"en":"t3"},"command":"curl c {{URL}}","explanation":{"en":{"summary":"s"}},"risk":"passive"}]}`
+	fsys["tools/x.json"] = &fstest.MapFile{Data: []byte(next)}
+	if _, err := importer.SyncCore(ctx, s, fsys); err != nil {
+		t.Fatalf("a changed id or a user duplicate must not abort startup: %v", err)
+	}
+	files, err := s.ToolFiles(ctx)
+	if err != nil || len(files) != 1 {
+		t.Fatalf("%v %+v", err, files)
+	}
+	ids := map[string]bool{}
+	for _, c := range files[0].Commands {
+		ids[c.ID] = true
+	}
+	if ids[old1] || ids[old2] || !ids[new1] || !ids[new2] {
+		t.Fatalf("stale core ids must be replaced: %v", ids)
+	}
+	if len(files[0].Commands) != 3 { // 2 core + the user's own
+		t.Fatalf("want 3 commands, got %d", len(files[0].Commands))
+	}
+	favs, _, err := s.ListFavorites(ctx, 1)
+	if err != nil || len(favs) != 1 || favs[0].ID != new1 {
+		t.Fatalf("the favorite must follow the command to its new id: %+v %v", favs, err)
+	}
+}

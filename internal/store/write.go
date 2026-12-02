@@ -7,6 +7,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/Yescrypt/ToolBook/internal/model"
@@ -162,6 +163,38 @@ func upsertCommand(ctx context.Context, tx *sql.Tx, toolSlug string, c model.Com
 		}
 		expl[i] = s
 	}
+	// Another row of this tool may already hold the same normalized command
+	// (e.g. an older release shipped it under a different id, or the user
+	// typed it in themselves). UNIQUE(tool_slug, norm_hash) would otherwise
+	// abort the whole startup import.
+	hash := validate.NormHash(c.Command)
+	var dupID, dupSource string
+	switch err := tx.QueryRowContext(ctx,
+		`SELECT id, source FROM commands WHERE tool_slug=? AND norm_hash=? AND id<>?`,
+		toolSlug, hash, c.ID).Scan(&dupID, &dupSource); {
+	case err == nil && dupSource != "core":
+		return nil // the user's own copy wins; the core command is skipped
+	case err == nil:
+		// stale core row under an old id: hand its favorites/history to the new id
+		for _, q := range []string{
+			`UPDATE OR IGNORE favorites SET command_id=? WHERE command_id=?`,
+			`UPDATE history SET command_id=? WHERE command_id=?`,
+			`DELETE FROM favorites WHERE command_id=?`,
+		} {
+			args := []any{c.ID, dupID}
+			if q[:6] == "DELETE" {
+				args = []any{dupID}
+			}
+			if _, err := tx.ExecContext(ctx, q, args...); err != nil {
+				return fmt.Errorf("store: move user data of %s: %w", dupID, err)
+			}
+		}
+		if _, err := tx.ExecContext(ctx, `DELETE FROM commands WHERE id=?`, dupID); err != nil {
+			return fmt.Errorf("store: replace stale core command %s: %w", dupID, err)
+		}
+	case !errors.Is(err, sql.ErrNoRows):
+		return fmt.Errorf("store: check duplicate of %s: %w", c.ID, err)
+	}
 	if _, err := tx.ExecContext(ctx, `
 INSERT INTO commands (id,tool_slug,category,title_uz,title_en,command,norm_hash,expl_uz,expl_en,targets,target_mask,tag_mask,risk,os,author,source,created,updated)
 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'core',?,?)
@@ -172,7 +205,7 @@ ON CONFLICT(id) DO UPDATE SET tool_slug=excluded.tool_slug, category=excluded.ca
  risk=excluded.risk, os=excluded.os, author=excluded.author, created=excluded.created, updated=excluded.updated
 WHERE commands.source='core'`,
 		c.ID, toolSlug, c.Category, nullable(c.Title.UZ), nullable(c.Title.EN), c.Command,
-		validate.NormHash(c.Command), expl[0], expl[1], targets, targetMask, tagMask,
+		hash, expl[0], expl[1], targets, targetMask, tagMask,
 		riskInt(c.Risk), osText, nullable(c.Author), c.Created, c.Updated); err != nil {
 		return fmt.Errorf("store: upsert command %s: %w", c.ID, err)
 	}
