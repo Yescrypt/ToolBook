@@ -1,0 +1,2746 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "hydra",
+    "name": "Hydra",
+    "section": "exploitation",
+    "description": {
+      "uz": "Ko'plab tarmoq xizmatlari (SSH, FTP, RDP, veb-formalar va boshqalar) uchun login/parol birikmalarini ro'yxat yoki generatsiya asosida sinab, zaif hisob ma'lumotlarini topadigan onlayn autentifikatsiya auditi vositasi.",
+      "en": "An online authentication auditing tool that tries login/password combinations from lists or generated patterns against many network services (SSH, FTP, RDP, web forms and more) to find weak credentials."
+    },
+    "homepage": "https://github.com/vanhauser-thc/thc-hydra",
+    "repo": "https://github.com/vanhauser-thc/thc-hydra",
+    "icon": {
+      "type": "letter",
+      "value": "H"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y hydra"
+      },
+      {
+        "method": "brew",
+        "command": "brew install hydra"
+      },
+      {
+        "method": "docker",
+        "command": "docker run --rm -it vanhauser/hydra -h"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/vanhauser-thc/thc-hydra && cd thc-hydra && ./configure && make && sudo make install"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skan",
+        "en": "Basic scans"
+      }
+    },
+    {
+      "slug": "credentials",
+      "order": 20,
+      "name": {
+        "uz": "Login va parol birikmalari",
+        "en": "Login & password combinations"
+      }
+    },
+    {
+      "slug": "services",
+      "order": 30,
+      "name": {
+        "uz": "Xizmat modullari",
+        "en": "Service modules"
+      }
+    },
+    {
+      "slug": "tuning",
+      "order": 40,
+      "name": {
+        "uz": "Tezlik va vaqt sozlamalari",
+        "en": "Speed & timing tuning"
+      }
+    },
+    {
+      "slug": "network",
+      "order": 50,
+      "name": {
+        "uz": "Tarmoq va nishon sozlamalari",
+        "en": "Network & target options"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 60,
+      "name": {
+        "uz": "Chiqish va diagnostika",
+        "en": "Output & diagnostics"
+      }
+    },
+    {
+      "slug": "session",
+      "order": 70,
+      "name": {
+        "uz": "Seansni davom ettirish va ommaviy skan",
+        "en": "Session resume & mass scanning"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5J3KHFH6HEGV7D6W19PHF",
+      "category": "basic",
+      "title": {
+        "uz": "SSH: bitta login, parollar ro'yxati",
+        "en": "SSH: single login, password list"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan login nomi uchun parollar ro'yxatidagi har bir parolni SSH xizmatida sinaydi. Bitta hisob ekanligi aniq bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries every password from the list against a single known login on an SSH service. Use it when you already know the account name.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3M08AYVS7VXJEJK4W4J",
+      "category": "basic",
+      "title": {
+        "uz": "SSH: login ro'yxati, bitta parol (password spraying)",
+        "en": "SSH: login list, single password (password spraying)"
+      },
+      "command": "hydra -L {{USERLIST}} -p \"<PASS>\" ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir login nomiga bitta umumiy parolni sinaydi. Hisob qulflanishini oldini olib, ko'p hisobda zaif umumiy parolni topish uslubi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-p",
+              "desc": "Yagona parol."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -p \"<PASS>\" ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries one common password against every login in the list. A password-spraying technique that avoids lockouts while hunting weak shared passwords across many accounts.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-p",
+              "desc": "Single password."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -p \"<PASS>\" ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3MDASDFFCFX5QYHNV3H",
+      "category": "basic",
+      "title": {
+        "uz": "SSH: login va parollar ro'yxatini to'liq birlashtirish",
+        "en": "SSH: full login x password combination"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Login va parollar ro'yxatidagi barcha birikmalarni sinaydi. Eng to'liq, lekin eng ko'p so'rov yaratuvchi rejim.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries every combination of logins and passwords from both lists. The most thorough mode, but it generates the most requests.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3N0FY7H6F67Y7A4R3WE",
+      "category": "basic",
+      "title": {
+        "uz": "SSH: standart bo'lmagan portda sinash",
+        "en": "SSH: test on a non-default port"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSH xizmati standart 22-portdan boshqa portda ishlaganda, portni aniq ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-s",
+              "desc": "Xizmat standart bo'lmagan portda ishlasa, portni shu yerda ko'rsatiladi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Specifies the port explicitly when SSH listens somewhere other than the default 22.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-s",
+              "desc": "Port to use when the service runs on a non-default port."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3NN8FEG4AN1AJYT9E8C",
+      "category": "basic",
+      "title": {
+        "uz": "FTP: login va parollarni sinash",
+        "en": "FTP: test logins and passwords"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "FTP serverga berilgan login uchun parollar ro'yxatidagi har bir qiymatni sinaydi. Anonim yoki zaif FTP hisoblarini tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries every password from the list against a given login on an FTP server. Useful for checking anonymous or weak FTP accounts.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3PB39TB3DBKQWXR6QDD",
+      "category": "basic",
+      "title": {
+        "uz": "Telnet: login va parollarni sinash",
+        "en": "Telnet: test logins and passwords"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eski yoki IoT qurilmalarda ko'p uchraydigan Telnet xizmatiga login/parol bruteforce qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against a Telnet service, common on legacy systems and IoT devices.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3PY3AMAZN3BY4YXXZVK",
+      "category": "basic",
+      "title": {
+        "uz": "To'g'ri juftlik topilgan zahoti to'xtash",
+        "en": "Stop as soon as a valid pair is found"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -f ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi to'g'ri login/parol juftligi topilganda skanni to'xtatadi — qolgan parollarni behuda sinamaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-f",
+              "desc": "Birinchi topilgan to'g'ri juftlikdan keyin shu nishon uchun to'xtaydi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -f ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Stops the attack against this target as soon as the first valid login/password pair is found, instead of wasting time on the rest of the list.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-f",
+              "desc": "Stops for this target after the first valid pair is found."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -f ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3QDWQXSMX934F0EJH4Z",
+      "category": "credentials",
+      "title": {
+        "uz": "Login:parol juftliklarini faylidan o'qish",
+        "en": "Read login:password pairs from a file"
+      },
+      "command": "hydra -C {{FILE}} ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir qatorda \"login:parol\" ko'rinishida saqlangan tayyor juftliklarni sinaydi — sizib chiqgan ma'lumotlar bazasidan olingan hisoblarni tekshirishda foydali.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Ikki nuqta bilan ajratilgan \"login:parol\" juftliklarini o'z ichiga olgan fayl; -L/-P o'rniga ishlatiladi."
+            }
+          ],
+          "example": "hydra -C {{FILE}} ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries ready-made \"login:password\" pairs, one per line — handy when checking credentials from a leaked dataset.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "File with colon-separated \"login:password\" pairs, used instead of -L/-P."
+            }
+          ],
+          "example": "hydra -C {{FILE}} ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3QVYDEGWYBHN0JPHM0K",
+      "category": "credentials",
+      "title": {
+        "uz": "Bo'sh, login-sifatida-parol va teskari parolni sinash",
+        "en": "Try null, login-as-password and reversed-login passwords"
+      },
+      "command": "hydra -L {{USERLIST}} -e nsr ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir login uchun qo'shimcha ravishda bo'sh parol, login nomining o'zi parol sifatida va login nomini teskari yozilgan holatini ham sinaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qo'shimcha tekshiruvlar: n bo'sh parol, s login=parol, r login teskari yozilgan holda."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -e nsr ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "For every login also tries an empty password, the login name itself as the password, and the login name reversed.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-e",
+              "desc": "Extra checks: n null password, s login as password, r reversed login."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -e nsr ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3R9KQ041537D7AM9MRT",
+      "category": "credentials",
+      "title": {
+        "uz": "Parol o'rniga loginlar bo'yicha aylanish",
+        "en": "Loop over logins instead of passwords"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -u ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Odatiy holatda har bir login uchun barcha parollar sinaladi; -u esa har bir parol uchun barcha loginlarni sinaydi — ba'zi xizmatlarda samaraliroq.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-u",
+              "desc": "Loginlar bo'yicha aylanadi (parollar bo'yicha emas); -x bilan avtomatik yoqiladi."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -u ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "By default every password is tried for one login before moving on; -u instead cycles through all logins per password, which is faster on some services.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-u",
+              "desc": "Loops around logins rather than passwords; implied when using -x."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -u ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3RW1HV8S8GXBE7VDVF8",
+      "category": "credentials",
+      "title": {
+        "uz": "Belgilar to'plamidan parol generatsiya qilish",
+        "en": "Generate passwords from a character set"
+      },
+      "command": "hydra -l {{USER}} -x 4:8:a ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tayyor ro'yxat o'rniga parolni o'zi generatsiya qiladi: 4 dan 8 belgigacha, faqat kichik lotin harflari ('a'). Qisqa yoki oddiy parollarni qamrab olish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-x",
+              "desc": "Parol generatsiyasi: MIN:MAX:BELGILAR_TOPLAMI (a-kichik harf, A-katta harf, 1-raqam, boshqa belgilar o'zi)."
+            }
+          ],
+          "example": "hydra -l {{USER}} -x 4:8:a ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Generates passwords itself instead of using a list: length 4-8, lowercase letters only ('a'). Good for covering short or simple passwords.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-x",
+              "desc": "Password generation: MIN:MAX:CHARSET (a=lowercase, A=uppercase, 1=digits, other characters used literally)."
+            }
+          ],
+          "example": "hydra -l {{USER}} -x 4:8:a ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3SA4ZRNS5NXYBYP7G8A",
+      "category": "credentials",
+      "title": {
+        "uz": "Katta parollar ro'yxatini bo'laklarga bo'lib ishlatish",
+        "en": "Split a large password list into chunks"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -D 1/4 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parollar ro'yxatini 4 qismga bo'lib, faqat 1-qismini ishlatadi. Bir nechta mashinada parallel taqsimlangan bruteforce qilishda foydali.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-D",
+              "desc": "Ro'yxatni Y qismga bo'lib, Xinchi qismini ishlatadi (X/Y)."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -D 1/4 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Splits the password list into 4 parts and only uses part 1. Useful for distributing a bruteforce across several machines.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-D",
+              "desc": "Divides the list into Y segments and uses the Xth segment (X/Y)."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -D 1/4 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3STZJQ9ZDB3JNV4D3P9",
+      "category": "credentials",
+      "title": {
+        "uz": "To'liq birikma + qo'shimcha standart tekshiruvlar",
+        "en": "Full combination plus extra default checks"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -e nsr ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi barcha login/parol birikmalariga qo'shimcha ravishda bo'sh, login=parol va teskari login variantlarini ham qo'shib sinaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qo'shimcha tekshiruvlar: n bo'sh parol, s login=parol, r login teskari yozilgan holda."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -e nsr ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Tests every login/password combination from the lists, plus the empty, login-as-password and reversed-login variants on top.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-e",
+              "desc": "Extra checks: n null password, s login as password, r reversed login."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -e nsr ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3T960NP616FNA6P4H3B",
+      "category": "services",
+      "title": {
+        "uz": "HTTP POST forma orqali tizimga kirishni sinash",
+        "en": "Test a login via an HTTP POST form"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-post-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\"",
+      "explanation": {
+        "uz": {
+          "summary": "Veb-sahifadagi login formasiga POST so'rovlari yuboradi; ^USER^ va ^PASS^ o'rniga navbat bilan qiymatlar qo'yiladi, F= esa noto'g'ri urinishni aniqlaydigan matn.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "http-post-form",
+              "desc": "Modul parametri \"yo'l:forma_maydonlari:muvaffaqiyatsizlik_shartı\" ko'rinishida beriladi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-post-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\""
+        },
+        "en": {
+          "summary": "Sends POST requests to a web login form; ^USER^ and ^PASS^ are substituted in turn, and F= is the text that marks a failed attempt.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "http-post-form",
+              "desc": "Module option in the form \"path:form_fields:failure_condition\"."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-post-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\""
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3TYN6M63H7T17Q0YH0X",
+      "category": "services",
+      "title": {
+        "uz": "HTTP GET forma orqali tizimga kirishni sinash",
+        "en": "Test a login via an HTTP GET form"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-get-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\"",
+      "explanation": {
+        "uz": {
+          "summary": "Login ma'lumotlarini URL so'rov parametrlarida yuboradigan forma uchun ishlatiladi, sintaksis http-post-form bilan bir xil.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "http-get-form",
+              "desc": "Modul parametri \"yo'l:forma_maydonlari:muvaffaqiyatsizlik_shartı\" ko'rinishida beriladi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-get-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\""
+        },
+        "en": {
+          "summary": "For login forms that submit credentials as URL query parameters; the option syntax matches http-post-form.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "http-get-form",
+              "desc": "Module option in the form \"path:form_fields:failure_condition\"."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-get-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\""
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3VDWHVG7WEA9DF0WPW7",
+      "category": "services",
+      "title": {
+        "uz": "RDP ulanishini sinash",
+        "en": "Test an RDP connection"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Windows Remote Desktop xizmatiga login/parol bruteforce qiladi. Oldindan hisob qulflash siyosatini bilish zarur, aks holda hisoblar bloklanishi mumkin.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against a Windows Remote Desktop service. Know the account lockout policy first, or accounts may get locked.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3W0ZBH95SRS76GP3GH5",
+      "category": "services",
+      "title": {
+        "uz": "SMB ulashilgan resursga kirishni sinash",
+        "en": "Test access to an SMB share"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Windows/Samba fayl ulashish xizmatiga login/parol bruteforce qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against a Windows/Samba file-sharing service.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3WDWR063XR9T6QV2DZS",
+      "category": "services",
+      "title": {
+        "uz": "MySQL ma'lumotlar bazasiga kirishni sinash",
+        "en": "Test access to a MySQL database"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "MySQL serverga foydalanuvchi va parol birikmalarini sinaydi. Ko'pincha standart yoki zaif root parolini qidirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries login/password combinations against a MySQL server. Often used to find a default or weak root password.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3WV2DT7QJYQ6F4QNSP8",
+      "category": "services",
+      "title": {
+        "uz": "PostgreSQL ma'lumotlar bazasiga kirishni sinash",
+        "en": "Test access to a PostgreSQL database"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "PostgreSQL serverga foydalanuvchi va parol birikmalarini sinaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}"
+        },
+        "en": {
+          "summary": "Tries login/password combinations against a PostgreSQL server.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3XCGARXZG925TDE9TE8",
+      "category": "services",
+      "title": {
+        "uz": "VNC masofadan boshqarish parolini sinash",
+        "en": "Test a VNC remote-access password"
+      },
+      "command": "hydra -P {{PASSLIST}} vnc://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "VNC odatda alohida login talab qilmaydi, faqat parolni so'raydi, shuning uchun -l/-L shart emas.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -P {{PASSLIST}} vnc://{{IP}}"
+        },
+        "en": {
+          "summary": "VNC usually has no separate login, only a password prompt, so -l/-L is not needed here.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -P {{PASSLIST}} vnc://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3XT4WHGY7BDHJ2YJJTB",
+      "category": "services",
+      "title": {
+        "uz": "POP3 pochta xizmatiga kirishni sinash",
+        "en": "Test access to a POP3 mail service"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "POP3 pochta serveriga login/parol bruteforce qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against a POP3 mail server.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3Y9DCY53E3550KQHRJV",
+      "category": "services",
+      "title": {
+        "uz": "IMAP pochta xizmatiga kirishni sinash",
+        "en": "Test access to an IMAP mail service"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} imap://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IMAP pochta serveriga login/parol bruteforce qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} imap://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against an IMAP mail server.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} imap://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3YNRVGKXDBTE9X0MY8K",
+      "category": "services",
+      "title": {
+        "uz": "SMTP autentifikatsiyasini sinash",
+        "en": "Test SMTP authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP serverning autentifikatsiya mexanizmiga login/parol bruteforce qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against an SMTP server's authentication mechanism.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3Z3XADT8DM78QRK6HGT",
+      "category": "services",
+      "title": {
+        "uz": "Redis parolini sinash",
+        "en": "Test a Redis password"
+      },
+      "command": "hydra -P {{PASSLIST}} redis://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Redis odatda faqat yagona parolni (AUTH) talab qiladi, login kerak emas. Himoyasiz qoldirilgan Redis instance'larida tez-tez uchraydi.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -P {{PASSLIST}} redis://{{IP}}"
+        },
+        "en": {
+          "summary": "Redis usually only needs a single password (AUTH), no login. Commonly found exposed without proper protection.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -P {{PASSLIST}} redis://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3ZNMJM4KVG7D774PHWK",
+      "category": "services",
+      "title": {
+        "uz": "SIP/VoIP autentifikatsiyasini sinash",
+        "en": "Test SIP/VoIP authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SIP VoIP xizmatiga login/parol bruteforce qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}"
+        },
+        "en": {
+          "summary": "Bruteforces login/password pairs against a SIP VoIP service.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J4044C6ZKXTYXT1D3JF8",
+      "category": "services",
+      "title": {
+        "uz": "Modul bo'yicha qo'shimcha parametrlarni ko'rish",
+        "en": "View module-specific usage details"
+      },
+      "command": "hydra -U http-post-form",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan modul (masalan http-post-form) qanday qo'shimcha parametr kutayotganini ko'rsatadi — hujum oldidan sintaksisni tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Ko'rsatilgan modul uchun foydalanish tafsilotlarini chiqaradi."
+            }
+          ],
+          "example": "hydra -U http-post-form"
+        },
+        "en": {
+          "summary": "Shows what extra options the chosen module (e.g. http-post-form) expects — check the syntax before launching an attack.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Prints usage details for the given module."
+            }
+          ],
+          "example": "hydra -U http-post-form"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J40HDKB94H3APZCCA5GS",
+      "category": "tuning",
+      "title": {
+        "uz": "Parallel ulanishlar sonini oshirish",
+        "en": "Increase parallel connections"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -t {{THREADS}} ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta nishonga bir vaqtda jo'natiladigan ulanishlar sonini oshirib, skanni tezlashtiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-t",
+              "desc": "Bitta nishonga parallel ulanishlar soni, standart 16."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -t {{THREADS}} ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Raises the number of simultaneous connections to a single target, speeding up the attack.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of parallel connections to one target, default 16."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -t {{THREADS}} ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J40ZC59K01Y9V73DZN8C",
+      "category": "tuning",
+      "title": {
+        "uz": "Barqaror xizmatlar uchun oqimlarni kamaytirish",
+        "en": "Lower connections for fragile services"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -t 4 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel ulanishlar sonini kamaytirib, hisob qulflanishi yoki xizmat ishdan chiqishi ehtimolini pasaytiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-t",
+              "desc": "Bitta nishonga parallel ulanishlar soni, standart 16."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -t 4 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Reduces concurrent connections, lowering the risk of account lockouts or knocking the service over.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of parallel connections to one target, default 16."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -t 4 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J41F0740EBVNM3Q9S1RX",
+      "category": "tuning",
+      "title": {
+        "uz": "Javob kutish vaqtini uzaytirish",
+        "en": "Extend the response wait time"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -w 60 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin javob beradigan xizmat uchun javobni kutish muddatini oshiradi; aks holda to'g'ri urinishlar vaqt tugashi sababli yo'qolib ketishi mumkin.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-w",
+              "desc": "Bir javobni kutish muddati (soniyada), standart 32."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -w 60 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Increases how long Hydra waits for a response from a slow service; otherwise valid attempts can be lost to timeouts.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-w",
+              "desc": "Time to wait for a response in seconds, default 32."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -w 60 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J41WFXCVHV7VVNJSPPZD",
+      "category": "tuning",
+      "title": {
+        "uz": "Oqimlar orasida kechikish qo'yish",
+        "en": "Add a delay between connects per thread"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -W 5 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir oqim yangi ulanish ochishdan oldin kutadigan vaqtni belgilaydi; nishonni haddan tashqari yuklab qo'ymaslik uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-W",
+              "desc": "Har bir oqim yangi ulanishdan oldin kutadigan vaqt (soniyada)."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -W 5 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Sets how long each thread waits before opening a new connection, to avoid overloading the target.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-W",
+              "desc": "Time each thread waits before a new connect, in seconds."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -W 5 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J42971H9BXP6TGP78YQ1",
+      "category": "tuning",
+      "title": {
+        "uz": "Barcha oqimlar bo'yicha urinishlarni sekinlashtirish",
+        "en": "Throttle attempts across all threads"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -c 3 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir urinish orasida umumiy kutish vaqtini belgilaydi; bu -t 1 ni avtomatik majburlaydi, ya'ni ketma-ket sekin ishlaydi. IDS'dan yashirinish uchun eng sekin, lekin eng ehtiyotkor usul.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-c",
+              "desc": "Har bir urinish uchun umumiy kutish vaqti (soniyada); -t 1 ni majburlaydi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -c 3 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Sets an overall wait time per attempt; this forces -t 1, so attempts run strictly one at a time. The slowest but most cautious way to avoid detection.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-c",
+              "desc": "Overall wait time per attempt, in seconds; forces -t 1."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -c 3 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J42WJKP7QMDPHNWQYTVT",
+      "category": "tuning",
+      "title": {
+        "uz": "Ulanish xatolari haqidagi xabarlarni bosish",
+        "en": "Suppress connection error messages"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -q ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq xatolari haqidagi xabarlarni ko'rsatmaydi, shu bilan chiqishni toza va o'qish uchun qulay qoldiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-q",
+              "desc": "Ulanish xatolari haqida xabar chiqarmaydi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -q ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Hides connection error messages, keeping the output clean and easy to read.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-q",
+              "desc": "Does not print messages about connection errors."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -q ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J43BHZEJ1CWJS5NX72P4",
+      "category": "tuning",
+      "title": {
+        "uz": "Belgilar generatsiyasida tartibli (tasodifiy bo'lmagan) aralashtirish",
+        "en": "Use non-random shuffling for generated passwords"
+      },
+      "command": "hydra -l {{USER}} -x 4:6:a -r ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "-x bilan parol generatsiya qilinganda, odatiy tasodifiy tartib o'rniga oldindan belgilangan tartibda sinaydi — natijalarni takrorlash yoki tartiblash kerak bo'lganda foydali.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-x",
+              "desc": "Parol generatsiyasi: MIN:MAX:BELGILAR_TOPLAMI."
+            },
+            {
+              "flag": "-r",
+              "desc": "-x uchun tasodifiy bo'lmagan, tartibli aralashtirish usulini ishlatadi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -x 4:6:a -r ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "When generating passwords with -x, uses a fixed order instead of the default random shuffle — useful when you need reproducible or ordered attempts.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-x",
+              "desc": "Password generation: MIN:MAX:CHARSET."
+            },
+            {
+              "flag": "-r",
+              "desc": "Uses a non-random, ordered shuffling method for -x."
+            }
+          ],
+          "example": "hydra -l {{USER}} -x 4:6:a -r ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J43WQS0F21F247RMDRG9",
+      "category": "network",
+      "title": {
+        "uz": "Standart bo'lmagan portda xizmatni sinash",
+        "en": "Test a service on a non-default port"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ftp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xizmat standart portdan boshqa joyda ishlayotganda port raqamini aniq ko'rsatish kerak.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-s",
+              "desc": "Xizmat standart bo'lmagan portda ishlasa, portni shu yerda ko'rsatiladi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ftp://{{IP}}"
+        },
+        "en": {
+          "summary": "Specify the port explicitly when the service runs somewhere other than its default port.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-s",
+              "desc": "Port to use when the service runs on a non-default port."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ftp://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J44E0FACG6VE6GD4AR12",
+      "category": "network",
+      "title": {
+        "uz": "SSL orqali ulanish",
+        "en": "Connect over SSL"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -S ftp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xizmat SSL/TLS orqali ishlasa (masalan ftps), ulanishni shifrlangan qiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-S",
+              "desc": "SSL ulanishni amalga oshiradi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -S ftp://{{IP}}"
+        },
+        "en": {
+          "summary": "Encrypts the connection when the service runs over SSL/TLS (e.g. ftps).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-S",
+              "desc": "Performs an SSL connect."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -S ftp://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J44VGPJKD0CYGK9SHBZS",
+      "category": "network",
+      "title": {
+        "uz": "Faqat IPv4 orqali ulanish",
+        "en": "Force IPv4"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -4 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IPv4 manzilga ulanishni majburlaydi (standart holat ham shu).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-4",
+              "desc": "IPv4 manzillardan foydalanadi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -4 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Forces the connection over IPv4 (this is already the default).",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-4",
+              "desc": "Uses IPv4 addresses."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -4 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J45B6D4QXZF3KV5VVHZX",
+      "category": "network",
+      "title": {
+        "uz": "Faqat IPv6 orqali ulanish",
+        "en": "Force IPv6"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -6 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IPv6 manzilga ulanishni majburlaydi; IPv6-ga ega nishonlarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-6",
+              "desc": "IPv6 manzillardan foydalanadi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -6 ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Forces the connection over IPv6; needed when testing targets reachable only via IPv6.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-6",
+              "desc": "Uses IPv6 addresses."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -6 ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J45R8YNDJSNQ7ME7XRQR",
+      "category": "network",
+      "title": {
+        "uz": "Fayldagi bir nechta nishonga hujum qilish",
+        "en": "Attack several targets listed in a file"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir server (kerak bo'lsa port bilan birga) uchun bir xil login/parol ro'yxatlarini sinaydi. Bir xil xizmatni ishlatuvchi ko'p hostni tekshirishda.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-M",
+              "desc": "Nishonlar ro'yxatini o'z ichiga olgan fayl, har qatorda bitta server, port ':' bilan ko'rsatiladi."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh"
+        },
+        "en": {
+          "summary": "Tries the same login/password lists against every server from the file (optionally with a port). Good for checking many hosts running the same service.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-M",
+              "desc": "File with a list of targets, one server per line, port given with ':'."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J469PJZZMV54Z9YNPH9S",
+      "category": "network",
+      "title": {
+        "uz": "Ko'p nishonli hujumda umumiy parallellik chegarasi",
+        "en": "Overall parallelism cap for multi-target attacks"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -T 64 ssh",
+      "explanation": {
+        "uz": {
+          "summary": "-M bilan ko'p nishonga hujum qilayotganda, barcha nishonlar bo'yicha umumiy parallel ulanishlar sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-M",
+              "desc": "Nishonlar ro'yxatini o'z ichiga olgan fayl, har qatorda bitta server, port ':' bilan ko'rsatiladi."
+            },
+            {
+              "flag": "-T",
+              "desc": "Barcha nishonlar bo'yicha umumiy parallel ulanishlar soni, standart 64."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -T 64 ssh"
+        },
+        "en": {
+          "summary": "Sets the overall number of parallel connections across all targets when attacking a list with -M.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-M",
+              "desc": "File with a list of targets, one server per line, port given with ':'."
+            },
+            {
+              "flag": "-T",
+              "desc": "Total parallel connections across all targets, default 64."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -T 64 ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J46NGVD4M2AA04H78DV8",
+      "category": "network",
+      "title": {
+        "uz": "Butun tarmoqni (CIDR) nishonga olish",
+        "en": "Target a whole network range (CIDR)"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ssh://{{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta IP o'rniga butun tarmoq oralig'ini beradi; Hydra oraliqdagi har bir manzilga xuddi shu login/parol ro'yxatini sinaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} ssh://{{CIDR}}"
+        },
+        "en": {
+          "summary": "Gives a whole network range instead of a single IP; Hydra tries the same login/password lists against every address in the range.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} ssh://{{CIDR}}"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J473VG4AG807TPBYJ0DX",
+      "category": "output",
+      "title": {
+        "uz": "Topilgan juftlikni faylga yozish",
+        "en": "Save found pairs to a file"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan to'g'ri login/parol juftliklarini ekranga chiqarish o'rniga faylga yozadi. Hisobot yoki keyingi avtomatlashtirish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-o",
+              "desc": "Topilgan login/parol juftliklarini ekran o'rniga shu faylga yozadi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Writes valid login/password pairs to a file instead of the screen. Useful for a report or further automation.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes found login/password pairs to this file instead of the screen."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J47HXGMCJHA4ZS3YQ72K",
+      "category": "output",
+      "title": {
+        "uz": "Natijani JSON formatida saqlash",
+        "en": "Save results in JSON format"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan juftliklarni oddiy matn o'rniga JSON formatida yozadi — boshqa vositalar bilan avtomatik qayta ishlash uchun qulay.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-o",
+              "desc": "Topilgan login/parol juftliklarini ekran o'rniga shu faylga yozadi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Chiqish fayli formati: text (standart), json yoki jsonv1."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Writes found pairs in JSON instead of plain text — convenient for automated post-processing by other tools.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes found login/password pairs to this file instead of the screen."
+            },
+            {
+              "flag": "-b",
+              "desc": "Output file format: text (default), json or jsonv1."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J47YE1807SGB1Z2WZVPS",
+      "category": "output",
+      "title": {
+        "uz": "Ko'proq ma'lumot bilan ishlash (verbose)",
+        "en": "Run with more detail (verbose)"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -v ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Jarayon haqida ko'proq ma'lumot chiqaradi — qaysi nishon, qaysi bosqichda ekanini kuzatish uchun.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil (verbose) rejim."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -v ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Prints more detail about progress — useful to track which target and stage Hydra is currently on.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose mode."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -v ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J48D9Q9B4CTSVMZMPYEA",
+      "category": "output",
+      "title": {
+        "uz": "Har bir urinishni login/parol bilan ko'rsatish",
+        "en": "Show every attempt's login and password"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -V ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sinalayotgan har bir login/parol juftligini real vaqtda ekranga chiqaradi; nima sinalayotganini jonli kuzatish uchun foydali, lekin chiqish juda uzun bo'ladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-V",
+              "desc": "Har bir urinish uchun sinalayotgan login va parolni ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -V ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Prints each login/password pair as it is tried, in real time; good for watching progress live, but the output gets very long.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-V",
+              "desc": "Shows the login and password being tried for every attempt."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -V ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J48X0A2HHRSJ79E1W2SZ",
+      "category": "output",
+      "title": {
+        "uz": "Debug rejimida ishga tushirish",
+        "en": "Run in debug mode"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -d ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki ishlash tafsilotlarini chiqaradi — modul kutilmagan natija qaytarsa yoki ulanish muammosini aniqlashda yordam beradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi: ichki ishlash tafsilotlarini chiqaradi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -d ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Prints internal operational detail — helps diagnose a connection problem or when a module behaves unexpectedly.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug mode: prints internal operational detail."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -d ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J49AR19AX58GBB1W8NT9",
+      "category": "output",
+      "title": {
+        "uz": "Yuborilgan va qabul qilingan ma'lumotni ko'rish",
+        "en": "See the raw data sent and received"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -d http-post-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\" {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "http-post-form kabi modullarda -d bilan har bir so'rov va javobning xom matnini ko'rish mumkin — F= shartini to'g'ri sozlash uchun zarur.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi: yuborilgan/qabul qilingan ma'lumotni ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -d http-post-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\" {{IP}}"
+        },
+        "en": {
+          "summary": "With modules like http-post-form, -d shows the raw text of each request and response — essential for getting the F= condition right.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug mode: shows the data sent/received."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -d http-post-form \"/login:user=^USER^&pass=^PASS^:F=incorrect password\" {{IP}}"
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J49QYHE601NK8Y6D129A",
+      "category": "session",
+      "title": {
+        "uz": "To'xtab qolgan seansni davom ettirish",
+        "en": "Resume a crashed/aborted session"
+      },
+      "command": "hydra -R",
+      "explanation": {
+        "uz": {
+          "summary": "Oldingi to'xtab qolgan yoki uzilgan hujumni saqlangan holat faylidan davom ettiradi; boshqa parametrlarni qayta kiritish shart emas.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Oldingi to'xtab qolgan/uzilgan seansni davom ettiradi."
+            }
+          ],
+          "example": "hydra -R"
+        },
+        "en": {
+          "summary": "Resumes a previously aborted or crashed attack from its saved state file; no need to re-enter the other options.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Restores a previously aborted/crashed session."
+            }
+          ],
+          "example": "hydra -R"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J4AEF7VFKEWR7DFZ0DKR",
+      "category": "session",
+      "title": {
+        "uz": "Mavjud davom ettirish faylini e'tiborsiz qoldirish",
+        "en": "Ignore an existing restore file"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -I ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avvalgi seansdan qolgan davom ettirish faylini e'tiborsiz qoldirib, 10 soniyalik kutishsiz yangi hujumni boshlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Yagona login nomi."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-I",
+              "desc": "Mavjud davom ettirish faylini e'tiborsiz qoldiradi va 10 soniya kutmaydi."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -I ssh://{{IP}}"
+        },
+        "en": {
+          "summary": "Ignores any leftover restore file from a previous session and starts a fresh attack right away, skipping the 10-second wait.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login name."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-I",
+              "desc": "Ignores an existing restore file and skips the 10-second wait."
+            }
+          ],
+          "example": "hydra -l {{USER}} -P {{PASSLIST}} -I ssh://{{IP}}"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J4AXH0MD1CZPR5WN9XPH",
+      "category": "session",
+      "title": {
+        "uz": "Ko'p nishonli hujumda umumiy to'xtash",
+        "en": "Stop globally across all targets once found"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -F ssh",
+      "explanation": {
+        "uz": {
+          "summary": "-M bilan ko'p nishonga hujum qilayotganda, birinchi to'g'ri juftlik topilgan zahoti barcha nishonlar bo'yicha to'xtaydi (-f esa faqat bitta nishon uchun to'xtaydi).",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-M",
+              "desc": "Nishonlar ro'yxatini o'z ichiga olgan fayl, har qatorda bitta server, port ':' bilan ko'rsatiladi."
+            },
+            {
+              "flag": "-F",
+              "desc": "Birinchi topilgan juftlikdan keyin barcha nishonlar bo'yicha to'xtaydi."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -F ssh"
+        },
+        "en": {
+          "summary": "When attacking a list of targets with -M, stops the whole run globally as soon as the first valid pair is found anywhere (-f only stops per target).",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-M",
+              "desc": "File with a list of targets, one server per line, port given with ':'."
+            },
+            {
+              "flag": "-F",
+              "desc": "Stops globally after the first valid pair is found anywhere."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -F ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J4BCWAWYQ5Q1SVBN03NH",
+      "category": "session",
+      "title": {
+        "uz": "Ommaviy skanda muvaffaqiyatsiz urinishlarni qayta sinamaslik",
+        "en": "Skip retrying failed attempts in mass scans"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p nishonli skanda bitta nishon vaqtincha javob bermasa, uning muvaffaqiyatsiz urinishlarini qayta sinamaydi — katta ro'yxatlarda vaqtni tejaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-M",
+              "desc": "Nishonlar ro'yxatini o'z ichiga olgan fayl, har qatorda bitta server, port ':' bilan ko'rsatiladi."
+            },
+            {
+              "flag": "-K",
+              "desc": "Muvaffaqiyatsiz urinishlarni qayta sinamaydi (ommaviy skanda foydali)."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh"
+        },
+        "en": {
+          "summary": "In a multi-target scan, if a target briefly fails to respond, its failed attempts are not retried — saves time against large target lists.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "File containing a list of login names."
+            },
+            {
+              "flag": "-P",
+              "desc": "File containing a list of passwords."
+            },
+            {
+              "flag": "-M",
+              "desc": "File with a list of targets, one server per line, port given with ':'."
+            },
+            {
+              "flag": "-K",
+              "desc": "Does not redo failed attempts (good for mass scanning)."
+            }
+          ],
+          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}
