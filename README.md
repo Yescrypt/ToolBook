@@ -125,9 +125,10 @@ Your own commands, edits, targets and favorites are never touched by an update.
 ```bash
 # for amd64; on arm64 replace amd64 with arm64 in the file name
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64.tar.gz"
-tar -xzf "toolbook_${VERSION}_linux_amd64.tar.gz"
-sudo install -m 755 toolbook /usr/local/bin/toolbook
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64"
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS
+sudo install -m 755 "toolbook_${VERSION}_linux_amd64" /usr/local/bin/toolbook
 toolbook --version
 ```
 

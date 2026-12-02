@@ -25,6 +25,7 @@ import (
 	"github.com/Yescrypt/ToolBook/internal/server"
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
+	"github.com/Yescrypt/ToolBook/internal/update"
 	"github.com/Yescrypt/ToolBook/internal/validate"
 	"github.com/Yescrypt/ToolBook/internal/version"
 	"github.com/oklog/ulid/v2"
@@ -121,6 +122,7 @@ func runServe(args []string) int {
 	syncSvc := sync.NewService(st, log)
 	syncSvc.Start(ctx)
 
+	updater := update.New(version.Version)
 	assets := app.WebAssets()
 	hashes := server.LoadHashes(assets)
 	srv := server.New(server.Config{
@@ -131,6 +133,7 @@ func runServe(args []string) int {
 		Store:        st,
 		DataDir:      dir,
 		Sync:         syncSvc,
+		Update:       updater,
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
 
@@ -139,6 +142,7 @@ func runServe(args []string) int {
 	if *open {
 		app.OpenBrowser("http://" + addr)
 	}
+	go announceUpdate(ctx, st, updater)
 
 	errCh := make(chan error, 1)
 	go func() {
@@ -272,4 +276,24 @@ func runSync(args []string) int {
 		return 1
 	}
 	return 0
+}
+
+// announceUpdate prints a one-line hint when a newer release exists (unless
+// the user switched the check off in Settings).
+func announceUpdate(ctx context.Context, st *store.Store, u *update.Service) {
+	if v, ok, err := st.GetSetting(ctx, "update.check"); err == nil && ok && v == "0" {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	info := u.Check(ctx, false)
+	if !info.Available {
+		return
+	}
+	fmt.Printf("\n  ★ New version available: v%s (you have v%s)\n", info.Latest, info.Current)
+	if info.Command != "" {
+		fmt.Printf("    Update:  %s\n", info.Command)
+	} else {
+		fmt.Println("    Update with one click in the app (banner at the top).")
+	}
 }

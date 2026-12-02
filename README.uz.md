@@ -125,9 +125,10 @@ O'zingiz qo'shgan buyruqlar, tahrirlar, targetlar va sevimlilar yangilanishda he
 ```bash
 # amd64 uchun; arm64 bo'lsa nomdagi amd64 ni arm64 ga almashtiring
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64.tar.gz"
-tar -xzf "toolbook_${VERSION}_linux_amd64.tar.gz"
-sudo install -m 755 toolbook /usr/local/bin/toolbook
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64"
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS
+sudo install -m 755 "toolbook_${VERSION}_linux_amd64" /usr/local/bin/toolbook
 toolbook --version
 ```
 

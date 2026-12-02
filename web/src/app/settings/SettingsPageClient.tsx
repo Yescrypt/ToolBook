@@ -25,6 +25,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
 import { Switch } from '@/components/ui/Switch';
 import { useToast } from '@/components/ui/Toast';
+import { useCheckUpdateNow, useSetUpdateCheck, useUpdateInfo } from '@/hooks/useUpdate';
 
 function BackupExport() {
   const { t } = useI18n();
@@ -329,6 +330,54 @@ function SyncSettingsForm({
   );
 }
 
+function UpdateSection() {
+  const { t } = useI18n();
+  const { show } = useToast();
+  const { data } = useUpdateInfo();
+  const setCheck = useSetUpdateCheck();
+  const checkNow = useCheckUpdateNow();
+  const info = checkNow.data ?? data;
+  return (
+    <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
+      <h2 className="font-medium text-text">{t('update.title')}</h2>
+      <Switch
+        checked={data?.enabled ?? true}
+        onChange={(v) => setCheck.mutate(v)}
+        label={t('update.auto_check')}
+      />
+      <p className="text-xs text-text-muted">{t('update.privacy')}</p>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <Button
+          variant="secondary"
+          size="sm"
+          disabled={checkNow.isPending}
+          onClick={() =>
+            checkNow.mutate(undefined, {
+              onSuccess: (d) =>
+                show(
+                  d.check_error
+                    ? t('update.check_failed')
+                    : d.available
+                      ? `${t('update.available')} v${d.latest}`
+                      : t('update.up_to_date'),
+                ),
+              onError: () => show(t('error.load_failed')),
+            })
+          }
+        >
+          {t('update.check_now')}
+        </Button>
+        {info && (
+          <span className="text-text-muted">
+            v{info.current}
+            {info.latest ? ` → v${info.latest}` : ''}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function SettingsPageClient() {
   const { t } = useI18n();
   return (
@@ -336,6 +385,7 @@ export function SettingsPageClient() {
       <h1 className="text-xl font-semibold text-text">{t('nav.settings')}</h1>
       <BackupExport />
       <BackupImport />
+      <UpdateSection />
       <SyncSettingsSection />
       <p className="text-sm text-text-muted">
         {t('settings.placeholder_defaults_hint')}{' '}
