@@ -312,8 +312,6 @@ More: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT
 | Icons | Simple Icons, Lucide |
 | Release | GoReleaser + GitHub Actions |
 
-Technical specification: [SPEC.md](SPEC.md)
-
 ## 🗺️ Roadmap
 
 - [x] P0: foundation, security, design system

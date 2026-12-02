@@ -43,4 +43,4 @@ ToolBook never executes a command from its own data — every command shown in t
 ever copied to the clipboard, never run. The server binds to `127.0.0.1` only, checks the `Host`
 header, requires a CSRF token on every mutation, and ships a strict Content-Security-Policy with
 no `unsafe-inline`/`unsafe-eval`. GitHub sync only ever pushes to its own branch and opens a PR —
-it never pushes to `main`. See [SPEC.md §12](SPEC.md) for the full threat model and controls.
+it never pushes to `main`.

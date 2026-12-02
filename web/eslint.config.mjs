@@ -7,7 +7,7 @@ const config = [
   ...nextConfig,
   {
     rules: {
-      // Non-negotiable (CLAUDE.md #5 / SPEC §12.4): never inject raw HTML.
+      // Non-negotiable (project rule): never inject raw HTML.
       'react/no-danger': 'error',
     },
   },

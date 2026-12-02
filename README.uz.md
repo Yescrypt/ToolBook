@@ -311,8 +311,6 @@ Batafsil: [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CON
 | Ikonlar | Simple Icons, Lucide |
 | Release | GoReleaser + GitHub Actions |
 
-Texnik topshiriq: [SPEC.md](SPEC.md)
-
 ## 🗺️ Yo'l xaritasi
 
 - [x] P0: asos, xavfsizlik, design system
