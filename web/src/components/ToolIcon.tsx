@@ -27,7 +27,7 @@ export function ToolIcon({
       aria-hidden="true"
       width={size}
       height={size}
-      className={clsx('inline-block shrink-0 rounded-full', className)}
+      className={clsx('inline-block shrink-0 rounded-full bg-icon-plate', className)}
     />
   );
 }
