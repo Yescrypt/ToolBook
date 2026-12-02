@@ -16,6 +16,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"syscall"
 	"time"
 
@@ -33,11 +34,20 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 { // plain `toolbook`: start and open the browser
+	if len(os.Args) < 2 { // plain `toolbook`: start (in the background where possible) and open the browser
+		if defaultBackground() {
+			os.Exit(runStart(nil))
+		}
 		os.Exit(runServe([]string{"--open"}))
 	}
 
 	switch os.Args[1] {
+	case "start":
+		os.Exit(runStart(os.Args[2:]))
+	case "stop":
+		os.Exit(runStop(os.Args[2:]))
+	case "status":
+		os.Exit(runStatus(os.Args[2:]))
 	case "serve":
 		os.Exit(runServe(os.Args[2:]))
 	case "validate":
@@ -58,7 +68,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|restore|validate|sync|new-id|version> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|restore|validate|sync|new-id|version> [flags]")
 }
 
 func runServe(args []string) int {
@@ -124,6 +134,9 @@ func runServe(args []string) int {
 	if *dataDirRepo != "" {
 		devOrigins = app.DevOrigins()
 	}
+
+	_ = os.WriteFile(pidPath(dir), []byte(strconv.Itoa(os.Getpid())), 0o600)
+	defer func() { _ = os.Remove(pidPath(dir)) }()
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
