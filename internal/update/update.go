@@ -1,0 +1,313 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+// Package update checks GitHub for a newer ToolBook release and, for
+// standalone installs, replaces the running binary after verifying its
+// SHA-256 against the release's SHA256SUMS. The only outbound requests are
+// plain GETs to the public release API/assets — nothing about the user is
+// sent (CLAUDE.md non-negotiable 3).
+package update
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"runtime"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+const (
+	defaultAPI    = "https://api.github.com/repos/Yescrypt/ToolBook/releases/latest"
+	assetPrefix   = "https://github.com/Yescrypt/ToolBook/releases/download/"
+	aptCommand    = "sudo apt update && sudo apt install --only-upgrade toolbook"
+	dockerCommand = "docker pull ghcr.io/yescrypt/toolbook:latest"
+	maxBinary     = 200 << 20
+	cacheTTL      = 24 * time.Hour
+)
+
+// Info is what the UI shows.
+type Info struct {
+	Current    string `json:"current"`
+	Latest     string `json:"latest"`
+	Available  bool   `json:"available"`
+	Method     string `json:"method"` // apt | standalone | docker | dev
+	Command    string `json:"command,omitempty"`
+	ReleaseURL string `json:"release_url,omitempty"`
+	CanApply   bool   `json:"can_apply"`
+	CheckError bool   `json:"check_error,omitempty"`
+}
+
+type release struct {
+	Tag    string `json:"tag_name"`
+	URL    string `json:"html_url"`
+	Assets []struct {
+		Name string `json:"name"`
+		URL  string `json:"browser_download_url"`
+	} `json:"assets"`
+}
+
+// Service caches the latest-release lookup for 24 hours.
+type Service struct {
+	Current string
+	api     string
+	client  *http.Client
+	exe     func() (string, error)
+
+	mu   sync.Mutex
+	rel  *release
+	at   time.Time
+	fail bool
+
+	testAssetBase string // tests only
+}
+
+// New returns a Service for the running version.
+func New(current string) *Service {
+	return &Service{
+		Current: strings.TrimPrefix(current, "v"),
+		api:     defaultAPI,
+		exe:     os.Executable,
+		client: &http.Client{Timeout: 15 * time.Second, CheckRedirect: func(req *http.Request, _ []*http.Request) error {
+			if req.URL.Scheme != "https" {
+				return errors.New("update: redirect to a non-https URL refused")
+			}
+			return nil
+		}},
+	}
+}
+
+func isDev(v string) bool { return v == "" || v == "dev" || strings.Contains(v, "dirty") }
+
+// parse returns the numeric major.minor.patch of v ("1.2.3", "v1.2.3-rc1").
+func parse(v string) ([3]int, bool) {
+	var out [3]int
+	v = strings.TrimPrefix(v, "v")
+	if i := strings.IndexAny(v, "-+"); i >= 0 {
+		v = v[:i]
+	}
+	parts := strings.Split(v, ".")
+	if len(parts) != 3 {
+		return out, false
+	}
+	for i, p := range parts {
+		n, err := strconv.Atoi(p)
+		if err != nil || n < 0 {
+			return out, false
+		}
+		out[i] = n
+	}
+	return out, true
+}
+
+func newer(latest, current string) bool {
+	l, ok1 := parse(latest)
+	c, ok2 := parse(current)
+	if !ok1 || !ok2 {
+		return false
+	}
+	for i := range l {
+		if l[i] != c[i] {
+			return l[i] > c[i]
+		}
+	}
+	return false
+}
+
+func writable(dir string) bool {
+	f, err := os.CreateTemp(dir, ".tb-write-test-*")
+	if err != nil {
+		return false
+	}
+	name := f.Name()
+	_ = f.Close()
+	_ = os.Remove(name)
+	return true
+}
+
+// method decides how this install can be updated.
+func (s *Service) method() string {
+	switch {
+	case isDev(s.Current):
+		return "dev"
+	case os.Getenv("TOOLBOOK_IN_DOCKER") == "1":
+		return "docker"
+	}
+	exe, err := s.exe()
+	if err != nil {
+		return "apt"
+	}
+	if strings.HasPrefix(exe, "/usr/bin/") || !writable(filepath.Dir(exe)) {
+		return "apt"
+	}
+	return "standalone"
+}
+
+// Check returns the update status. With force it ignores the cache.
+func (s *Service) Check(ctx context.Context, force bool) Info {
+	info := Info{Current: s.Current, Method: s.method()}
+	if info.Method == "dev" {
+		return info
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if force || s.rel == nil || time.Since(s.at) > cacheTTL {
+		rel, err := s.fetch(ctx)
+		s.at = time.Now()
+		if err != nil {
+			s.fail = true
+		} else {
+			s.rel, s.fail = rel, false
+		}
+	}
+	info.CheckError = s.fail
+	if s.rel == nil {
+		return info
+	}
+	info.Latest = strings.TrimPrefix(s.rel.Tag, "v")
+	info.ReleaseURL = s.rel.URL
+	info.Available = newer(info.Latest, s.Current)
+	if info.Available {
+		switch info.Method {
+		case "apt":
+			info.Command = aptCommand
+		case "docker":
+			info.Command = dockerCommand
+		case "standalone":
+			info.CanApply = runtime.GOOS != "windows"
+		}
+	}
+	return info
+}
+
+func (s *Service) fetch(ctx context.Context) (*release, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.api, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Accept", "application/vnd.github+json")
+	req.Header.Set("User-Agent", "ToolBook")
+	resp, err := s.client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("update: fetch release: %w", err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("update: release API returned %d", resp.StatusCode)
+	}
+	var rel release
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&rel); err != nil {
+		return nil, fmt.Errorf("update: decode release: %w", err)
+	}
+	if _, ok := parse(rel.Tag); !ok {
+		return nil, fmt.Errorf("update: unexpected tag %q", rel.Tag)
+	}
+	return &rel, nil
+}
+
+func (s *Service) download(ctx context.Context, url string, limit int64) ([]byte, error) {
+	if !strings.HasPrefix(url, assetPrefix) && (s.testAssetBase == "" || !strings.HasPrefix(url, s.testAssetBase)) {
+		return nil, fmt.Errorf("update: refusing asset URL outside the project's releases")
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := s.client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("update: download returned %d", resp.StatusCode)
+	}
+	b, err := io.ReadAll(io.LimitReader(resp.Body, limit+1))
+	if err != nil {
+		return nil, err
+	}
+	if int64(len(b)) > limit {
+		return nil, errors.New("update: download is larger than the allowed size")
+	}
+	return b, nil
+}
+
+// Apply downloads the latest binary for this OS/arch, verifies it against
+// SHA256SUMS and atomically replaces the running executable. The caller
+// restarts ToolBook afterwards.
+func (s *Service) Apply(ctx context.Context) error {
+	info := s.Check(ctx, true)
+	if !info.Available || !info.CanApply {
+		return errors.New("update: no applicable update for this install")
+	}
+	s.mu.Lock()
+	rel := s.rel
+	s.mu.Unlock()
+
+	want := fmt.Sprintf("toolbook_%s_%s_%s", info.Latest, runtime.GOOS, runtime.GOARCH)
+	var binURL, sumsURL string
+	for _, a := range rel.Assets {
+		switch a.Name {
+		case want:
+			binURL = a.URL
+		case "SHA256SUMS":
+			sumsURL = a.URL
+		}
+	}
+	if binURL == "" || sumsURL == "" {
+		return fmt.Errorf("update: release has no %s build", want)
+	}
+	sums, err := s.download(ctx, sumsURL, 1<<20)
+	if err != nil {
+		return err
+	}
+	var wantSum string
+	for _, line := range strings.Split(string(sums), "\n") {
+		f := strings.Fields(line)
+		if len(f) == 2 && strings.TrimPrefix(f[1], "*") == want {
+			wantSum = strings.ToLower(f[0])
+		}
+	}
+	if len(wantSum) != 64 {
+		return errors.New("update: SHA256SUMS has no entry for this build")
+	}
+	bin, err := s.download(ctx, binURL, maxBinary)
+	if err != nil {
+		return err
+	}
+	got := sha256.Sum256(bin)
+	if hex.EncodeToString(got[:]) != wantSum {
+		return errors.New("update: checksum mismatch — download discarded")
+	}
+	exe, err := s.exe()
+	if err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(filepath.Dir(exe), ".toolbook-update-*")
+	if err != nil {
+		return fmt.Errorf("update: %w", err)
+	}
+	defer func() { _ = os.Remove(tmp.Name()) }()
+	if _, err := tmp.Write(bin); err != nil {
+		_ = tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+	if err := os.Chmod(tmp.Name(), 0o755); err != nil {
+		return err
+	}
+	if err := os.Rename(tmp.Name(), exe); err != nil {
+		return fmt.Errorf("update: replace binary: %w", err)
+	}
+	return nil
+}
