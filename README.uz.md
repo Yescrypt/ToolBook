@@ -320,7 +320,7 @@ Texnik topshiriq: [SPEC.md](SPEC.md)
 - [x] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
 - [x] P6–P7: workflow'lar, backup, GitHub sync
 - [x] P8: contribution CI
-- [x] P9: seed data — 31 ta tool, 1900+ buyruq, 6 ta workflow
+- [x] P9: seed data — 124 ta tool (31 tasi chuqur, 93 tasi boshlang'ich), 2000+ buyruq, 6 ta workflow
 - [ ] P10: v1.0.0 release
 
 ## 📄 Litsenziya
