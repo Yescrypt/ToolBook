@@ -5,8 +5,7 @@
 
 <p align="center">
   <!-- BANNER: put the generated image at assets/banner.png and change the src below to banner.png (recommended 1280×400) -->
-  <img width="1131" height="1391" alt="image" src="https://github.com/user-attachments/assets/6dd18778-f2ee-4857-8589-967f51243686" />
-
+  <img width="1376" height="768" alt="image" src="https://github.com/user-attachments/assets/7f7e881c-3df0-49bd-8d0d-a17023d468ee" />
 </p>
 
 <h1 align="center">📚 ToolBook</h1>
