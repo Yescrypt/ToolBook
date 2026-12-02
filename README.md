@@ -108,14 +108,27 @@ Browsers: Chrome, Edge, Firefox, Safari, Brave (latest versions).
 
 ToolBook is a single file: no Node.js, Python or database to install.
 
-### 🐧 Linux
+### 🐧 Debian / Ubuntu / Kali (recommended — updates arrive with `sudo apt update`)
+
+```bash
+curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
+sudo apt update && sudo apt install toolbook
+toolbook            # starts the server and opens your browser
+```
+
+Later, `sudo apt update && sudo apt upgrade` brings new versions **and new tools/commands**.
+Your own commands, edits, targets and favorites are never touched by an update.
+
+### 🐧 Linux (any distro, manual)
 
 ```bash
 # for amd64; on arm64 replace amd64 with arm64 in the file name
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64.tar.gz"
-tar -xzf "toolbook_${VERSION}_linux_amd64.tar.gz"
-sudo install -m 755 toolbook /usr/local/bin/toolbook
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64"
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS
+sudo install -m 755 "toolbook_${VERSION}_linux_amd64" /usr/local/bin/toolbook
 toolbook --version
 ```
 
@@ -160,7 +173,8 @@ Requires: Go (latest stable), Node.js 22+, pnpm.
 ```bash
 git clone https://github.com/Yescrypt/ToolBook.git
 cd ToolBook
-make build          # builds the web UI and embeds it into a single binary
+./install.sh        # builds, installs the `toolbook` command and starts it
+# or: make build    # builds the web UI and embeds it into a single binary
 ./toolbook --version
 ```
 
@@ -219,11 +233,9 @@ Click **➕ Add**, choose the tool and category, then enter the command, an expl
 
 | Command | Purpose |
 |---|---|
-| `toolbook serve [--port 7777] [--open]` | Start the app |
-| `toolbook validate data/` | Validate data files |
-| `toolbook export --out backup.zip` | Create a backup |
-| `toolbook import backup.zip` | Restore from a backup |
-| `toolbook sync [--dry-run]` | Sync to GitHub |
+| `toolbook serve [--port 7777] [--data-dir DIR]` | Start the app |
+| `toolbook validate data/ [--base-dir DIR]` | Validate data files (`--base-dir` also catches an edited command's `id` changing, by comparing against a checked-out copy of the PR base) |
+| `toolbook sync [--data-dir DIR]` | Run one GitHub sync pass and exit — for cron/systemd timers; backup/restore itself is Settings → Backup in the UI |
 | `toolbook new-id` | Generate a new command ID |
 | `toolbook --version` | Show the version |
 
@@ -281,7 +293,7 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md) (private report via GitHub
 Want to add a command or a tool? Great!
 
 1. **Fork** the repo.
-2. Add commands to `data/tools/<tool>.json` (or add them in ToolBook and run `toolbook export --data-repo .`).
+2. Add commands to `data/tools/<tool>.json` (or add them in ToolBook and either let Settings → Sync open a PR, or copy the file out of a downloaded backup — see [CONTRIBUTING.md](CONTRIBUTING.md)).
 3. Validate locally: `make validate`.
 4. Open a **Pull Request**.
 
@@ -304,11 +316,12 @@ Technical specification: [SPEC.md](SPEC.md)
 
 ## 🗺️ Roadmap
 
-- [ ] P0: foundation, security, design system
-- [ ] P1–P2: data model, validator, API
-- [ ] P3–P5: UI, targets, adding commands, icons
-- [ ] P6–P7: workflows, backup, GitHub sync
-- [ ] P8–P9: contribution CI, seed data for 30+ tools
+- [x] P0: foundation, security, design system
+- [x] P1–P2: data model, validator, API
+- [x] P3–P5: UI, targets, adding commands, icons
+- [x] P6–P7: workflows, backup, GitHub sync
+- [x] P8: contribution CI
+- [x] P9: seed data — 124 tools (31 in depth, 93 starter entries), 2000+ commands, 6 workflows
 - [ ] P10: v1.0.0 release
 
 ## 📄 License

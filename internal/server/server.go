@@ -12,6 +12,10 @@ import (
 	"log/slog"
 	"net/http"
 	"time"
+
+	"github.com/Yescrypt/ToolBook/internal/store"
+	"github.com/Yescrypt/ToolBook/internal/sync"
+	"github.com/Yescrypt/ToolBook/internal/update"
 )
 
 // Config holds the server's runtime settings.
@@ -24,8 +28,22 @@ type Config struct {
 	// accepts (DNS-rebinding protection, SPEC §12.1). Requests with any
 	// other Host get 421 Misdirected Request.
 	AllowedHosts map[string]struct{}
+	// DevOrigins extends the CSRF Origin check (never the Host check) for
+	// local dev against `next dev`'s proxy (see app.DevOrigins). Nil in
+	// production — the single exported binary is same-origin with itself.
+	DevOrigins map[string]struct{}
 	// Version is the banner string returned by /api/v1/health.
 	Version string
+	// Store backs the /api/v1 data endpoints (nil only in tests that don't
+	// exercise them).
+	Store *store.Store
+	// DataDir is the resolved data directory, used for uploaded file targets.
+	DataDir string
+	// Sync runs GitHub sync in the background (nil disables /sync and
+	// /settings/sync — only the CLI's own serve command sets it).
+	Sync *sync.Service
+	// Update checks for new releases (nil disables /update).
+	Update *update.Service
 }
 
 // Server is the wired ToolBook HTTP server.

@@ -1,0 +1,933 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "ssh",
+    "name": "OpenSSH",
+    "section": "basic",
+    "description": {
+      "uz": "Masofadagi xostlarga xavfsiz ulanish, buyruq bajarish va port forwarding uchun klassik SSH mijozi va yordamchi vositalar to'plami.",
+      "en": "The classic SSH client and companion tools for secure remote login, command execution and port forwarding."
+    },
+    "homepage": "https://www.openssh.com",
+    "os": ["linux", "macos", "windows"],
+    "install": [
+      { "method": "apt", "command": "sudo apt install -y openssh-client" },
+      { "method": "brew", "command": "brew install openssh" }
+    ],
+    "tags": ["real"]
+  },
+  "categories": [
+    { "slug": "connecting", "order": 10, "name": { "uz": "Ulanish", "en": "Connecting" } },
+    { "slug": "keys", "order": 20, "name": { "uz": "Kalitlar (ssh-keygen)", "en": "Keys (ssh-keygen)" } },
+    { "slug": "agent", "order": 30, "name": { "uz": "ssh-agent", "en": "ssh-agent" } },
+    { "slug": "forwarding", "order": 40, "name": { "uz": "Port forwarding va SOCKS", "en": "Port forwarding & SOCKS" } },
+    { "slug": "jump", "order": 50, "name": { "uz": "Jump host va ProxyCommand", "en": "Jump hosts & ProxyCommand" } },
+    { "slug": "config", "order": 60, "name": { "uz": "Konfiguratsiya (-o va ~/.ssh/config)", "en": "Configuration (-o & ~/.ssh/config)" } },
+    { "slug": "transfer", "order": 70, "name": { "uz": "Fayl ko'chirish (scp/sftp/rsync)", "en": "File transfer (scp/sftp/rsync)" } },
+    { "slug": "hygiene", "order": 80, "name": { "uz": "known_hosts va xavfsizlik", "en": "known_hosts & hygiene" } },
+    { "slug": "debug", "order": 90, "name": { "uz": "Debugging", "en": "Debugging" } }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5F6G2ZNJTTAPSJ91SN2E4",
+      "category": "connecting",
+      "title": { "uz": "Masofadagi xostga ulanish", "en": "Connect to a remote host" },
+      "command": "ssh {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Berilgan foydalanuvchi nomi bilan masofadagi xostga interaktiv login shell ochadi.", "example": "ssh root@10.0.0.1" },
+        "en": { "summary": "Opens an interactive login shell on the remote host under the given username.", "example": "ssh root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6H0BJRNM50EGS33ADXM",
+      "category": "connecting",
+      "title": { "uz": "Boshqa portdagi SSH'ga ulanish", "en": "Connect to SSH on a non-default port" },
+      "command": "ssh -p {{PORT}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "SSH 22-portda emas, boshqa portda ishlayotganda ulanish uchun ishlatiladi.", "flags": [{ "flag": "-p", "desc": "Masofadagi serverdagi SSH porti." }], "example": "ssh -p 2222 root@10.0.0.1" },
+        "en": { "summary": "Used when the SSH server listens on a non-standard port.", "flags": [{ "flag": "-p", "desc": "Remote server's SSH port." }], "example": "ssh -p 2222 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6JGFQVQDAF93P300MNW",
+      "category": "connecting",
+      "title": { "uz": "Identifikatsiya fayli bilan ulanish", "en": "Connect with a specific identity file" },
+      "command": "ssh -i {{FILE}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Standart kalit o'rniga aniq private key faylidan foydalanib autentifikatsiya qiladi.", "flags": [{ "flag": "-i", "desc": "Public key autentifikatsiya uchun private key fayli." }], "example": "ssh -i {{FILE}} root@10.0.0.1" },
+        "en": { "summary": "Authenticates with an explicit private key file instead of the default identities.", "flags": [{ "flag": "-i", "desc": "Private key file used for public key authentication." }], "example": "ssh -i {{FILE}} root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6KREZTWYFHQACA1CTHJ",
+      "category": "connecting",
+      "title": { "uz": "Masofada bitta buyruq bajarish", "en": "Run a single remote command" },
+      "command": "ssh {{USER}}@{{IP}} \"id; uname -a\"",
+      "explanation": {
+        "uz": { "summary": "Login shell ochmasdan, masofadagi xostda bitta buyruqni (yoki ketma-ketligini) bajaradi va natijani qaytaradi.", "example": "ssh root@10.0.0.1 \"id; uname -a\"" },
+        "en": { "summary": "Executes a command (or a sequence) on the remote host without opening an interactive shell, returning the output locally.", "example": "ssh root@10.0.0.1 \"id; uname -a\"" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6MRDXCW7J0S0G23M7CJ",
+      "category": "connecting",
+      "title": { "uz": "Parol bilan autentifikatsiyaga majburlash", "en": "Force password authentication" },
+      "command": "ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Agent yoki mahalliy kalitlardan foydalanmasdan, to'g'ridan-to'g'ri parol so'rashga majburlaydi; kalit bilan ulanish kutilmagan muammolarni tuzatishda foydali.", "flags": [{ "flag": "-o PreferredAuthentications=password", "desc": "Faqat parol autentifikatsiyasini afzal ko'radi." }, { "flag": "-o PubkeyAuthentication=no", "desc": "Public key autentifikatsiyasini butunlay o'chiradi." }], "example": "ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no root@10.0.0.1" },
+        "en": { "summary": "Forces an interactive password prompt instead of trying agent or local keys; useful when debugging unexpected key-based auth.", "flags": [{ "flag": "-o PreferredAuthentications=password", "desc": "Prefer password authentication." }, { "flag": "-o PubkeyAuthentication=no", "desc": "Disable public key authentication entirely." }], "example": "ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6NR1JJ1Y2KABP2WWDJQ",
+      "category": "connecting",
+      "title": { "uz": "IPv4 bilan ulanishni majburlash", "en": "Force IPv4 connection" },
+      "command": "ssh -4 {{USER}}@{{DOMAIN}}",
+      "explanation": {
+        "uz": { "summary": "Xost ikki xil manzilga (IPv4/IPv6) ega bo'lsa, faqat IPv4 orqali ulanadi.", "flags": [{ "flag": "-4", "desc": "Faqat IPv4 manzillardan foydalanishga majburlaydi." }], "example": "ssh -4 root@example.com" },
+        "en": { "summary": "Forces the connection over IPv4 when the host resolves to both address families.", "flags": [{ "flag": "-4", "desc": "Forces use of IPv4 addresses only." }], "example": "ssh -4 root@example.com" }
+      },
+      "targets": ["domain", "ip"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6PV2J9KZ2Z6JJ47WW6Q",
+      "category": "connecting",
+      "title": { "uz": "Verbose rejimda ulanish", "en": "Connect in verbose mode" },
+      "command": "ssh -v {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Handshake, autentifikatsiya va kalitlarni sinab ko'rish bosqichlarini batafsil ekranga chiqaradi; ulanish muammolarini tuzatishda birinchi qadam.", "flags": [{ "flag": "-v", "desc": "Debug chiqishini yoqadi; -vvv gacha takrorlanishi mumkin." }], "example": "ssh -v root@10.0.0.1" },
+        "en": { "summary": "Prints detailed handshake, authentication and key-trial steps; the first step when troubleshooting a connection.", "flags": [{ "flag": "-v", "desc": "Enables debug output; can be repeated up to -vvv." }], "example": "ssh -v root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6R0DDXXZEN8D4G87VBD",
+      "category": "connecting",
+      "title": { "uz": "X11 forwarding bilan ulanish", "en": "Connect with X11 forwarding" },
+      "command": "ssh -X {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Masofadagi grafik dasturlarni mahalliy X display'da ko'rsatish uchun X11 trafikni tunnel qiladi.", "flags": [{ "flag": "-X", "desc": "X11 forwarding'ni yoqadi (nazoratli, trusted bo'lmagan rejim)." }], "example": "ssh -X root@10.0.0.1" },
+        "en": { "summary": "Tunnels X11 traffic so remote graphical applications display on the local X server.", "flags": [{ "flag": "-X", "desc": "Enables (untrusted, restricted) X11 forwarding." }], "example": "ssh -X root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6S20VR47VYSTVV00NNC",
+      "category": "connecting",
+      "title": { "uz": "SSH orqali SOCKS5 proksi (dynamic forwarding)", "en": "SOCKS5 proxy over SSH (dynamic forwarding)" },
+      "command": "ssh -D {{PORT}} -N {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Lokal portda SOCKS4/5 proksi ochadi, mahalliy ilovalarning trafigini SSH tuneli orqali masofadagi tarmoqga yo'naltiradi.", "flags": [{ "flag": "-D", "desc": "Lokal dynamic (SOCKS) port forwarding manzili." }, { "flag": "-N", "desc": "Masofaviy buyruq bajarmaydi, faqat forwarding uchun ulanishni ushlab turadi." }], "example": "ssh -D 1080 -N root@10.0.0.1" },
+        "en": { "summary": "Opens a local SOCKS4/5 proxy, routing application traffic through the SSH tunnel into the remote network.", "flags": [{ "flag": "-D", "desc": "Local dynamic (SOCKS) port forwarding address." }, { "flag": "-N", "desc": "Do not execute a remote command, just hold the forwarding session." }], "example": "ssh -D 1080 -N root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6SWZ1ENJTA6BB149YR9",
+      "category": "connecting",
+      "title": { "uz": "Fonda ulanish (background)", "en": "Connect in the background" },
+      "command": "ssh -f -N {{USER}}@{{IP}} -L {{PORT}}:localhost:{{PORT}}",
+      "explanation": {
+        "uz": { "summary": "Ulanishni fonga yuboradi, interaktiv shell ochmaydi; uzoq muddatli forwarding tunnellari uchun qulay.", "flags": [{ "flag": "-f", "desc": "Autentifikatsiyadan keyin fonga o'tadi." }, { "flag": "-N", "desc": "Masofaviy buyruq bajarmaydi." }, { "flag": "-L", "desc": "Lokal port forwarding." }], "example": "ssh -f -N root@10.0.0.1 -L 8080:localhost:8080" },
+        "en": { "summary": "Sends the session to the background without opening a shell; convenient for long-lived forwarding tunnels.", "flags": [{ "flag": "-f", "desc": "Goes to background right after authentication." }, { "flag": "-N", "desc": "Do not execute a remote command." }, { "flag": "-L", "desc": "Local port forwarding." }], "example": "ssh -f -N root@10.0.0.1 -L 8080:localhost:8080" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6TYTNN06TQWDFP8WJW7",
+      "category": "connecting",
+      "title": { "uz": "Interaktiv so'rovsiz ulanish (BatchMode)", "en": "Connect without interactive prompts (BatchMode)" },
+      "command": "ssh -o BatchMode=yes {{USER}}@{{IP}} echo ok",
+      "explanation": {
+        "uz": { "summary": "Parol yoki passphrase so'ramasdan, faqat tayyor kalit orqali ulanadi; skriptlar va avtomatlashtirish uchun mos.", "flags": [{ "flag": "-o BatchMode=yes", "desc": "Parol/passphrase so'rovlarini o'chiradi, ular talab qilinsa ulanish muvaffaqiyatsiz tugaydi." }], "example": "ssh -o BatchMode=yes root@10.0.0.1 echo ok" },
+        "en": { "summary": "Connects without ever prompting for a password or passphrase; fails fast if a key alone isn't enough, good for scripts.", "flags": [{ "flag": "-o BatchMode=yes", "desc": "Disables password/passphrase prompting; the connection fails if one is needed." }], "example": "ssh -o BatchMode=yes root@10.0.0.1 echo ok" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6VZS54P7EXNJ44DTD5H",
+      "category": "keys",
+      "title": { "uz": "Ed25519 kalit juftligi yaratish", "en": "Generate an Ed25519 key pair" },
+      "command": "ssh-keygen -t ed25519 -C \"{{USER}}@example.com\" -f {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Zamonaviy, qisqa va tez Ed25519 algoritmida yangi public/private kalit juftligini yaratadi; RSA'ga qaraganda tavsiya etiladigan standart.", "flags": [{ "flag": "-t", "desc": "Kalit turi: ed25519, rsa, ecdsa va h.k." }, { "flag": "-C", "desc": "Kalitga qo'shiladigan izoh (comment)." }, { "flag": "-f", "desc": "Chiqish fayl nomi (private key; public key .pub bilan)." }], "example": "ssh-keygen -t ed25519 -C \"user@example.com\" -f {{FILE}}" },
+        "en": { "summary": "Generates a new public/private key pair using the modern, compact and fast Ed25519 algorithm; the recommended default over RSA.", "flags": [{ "flag": "-t", "desc": "Key type: ed25519, rsa, ecdsa, etc." }, { "flag": "-C", "desc": "Comment embedded in the key." }, { "flag": "-f", "desc": "Output filename (private key; public key gets .pub)." }], "example": "ssh-keygen -t ed25519 -C \"user@example.com\" -f {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6WWS2Y697YR0TJMWSBJ",
+      "category": "keys",
+      "title": { "uz": "RSA kalit juftligi yaratish (ma'lum bit uzunligida)", "en": "Generate an RSA key pair with a specific bit length" },
+      "command": "ssh-keygen -t rsa -b {{PORTS}} -f {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Eski tizimlar bilan moslik uchun RSA kalit yaratadi; bit uzunligi odatda 4096 tanlanadi.", "flags": [{ "flag": "-t rsa", "desc": "RSA algoritmini tanlaydi." }, { "flag": "-b", "desc": "Kalit uzunligi bitlarda (RSA uchun minimal 1024, odatiy 3072)." }, { "flag": "-f", "desc": "Chiqish fayl nomi." }], "example": "ssh-keygen -t rsa -b 4096 -f {{FILE}}" },
+        "en": { "summary": "Generates an RSA key for compatibility with older systems; 4096 bits is a common choice.", "flags": [{ "flag": "-t rsa", "desc": "Selects the RSA algorithm." }, { "flag": "-b", "desc": "Key length in bits (minimum 1024 for RSA, default 3072)." }, { "flag": "-f", "desc": "Output filename." }], "example": "ssh-keygen -t rsa -b 4096 -f {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6XZ7PKN28NZAD7Q49KJ",
+      "category": "keys",
+      "title": { "uz": "Parol (passphrase) siz kalit yaratish", "en": "Generate a key without a passphrase" },
+      "command": "ssh-keygen -t ed25519 -N \"\" -f {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Avtomatlashtirish yoki CI uchun passphrase'siz kalit yaratadi; private key faylga hech qanday himoya qo'shilmaydi, shuning uchun fayl ruxsatlariga alohida e'tibor kerak.", "flags": [{ "flag": "-N", "desc": "Yangi passphrase; bo'sh satr passphrase'ni o'chiradi." }, { "flag": "-f", "desc": "Chiqish fayl nomi." }], "example": "ssh-keygen -t ed25519 -N \"\" -f {{FILE}}" },
+        "en": { "summary": "Creates a key with no passphrase, for automation or CI; the private key file has no extra protection, so file permissions matter even more.", "flags": [{ "flag": "-N", "desc": "New passphrase; an empty string removes the passphrase." }, { "flag": "-f", "desc": "Output filename." }], "example": "ssh-keygen -t ed25519 -N \"\" -f {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6YWTKH4B8NYM3V31P1N",
+      "category": "keys",
+      "title": { "uz": "Mavjud kalit passphrase'ini o'zgartirish", "en": "Change an existing key's passphrase" },
+      "command": "ssh-keygen -p -f {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Private key fayli ichidagi shifrlashni qayta parol bilan o'rnatadi, kalitning o'zini o'zgartirmaydi.", "flags": [{ "flag": "-p", "desc": "Private va public key fayllardagi passphrase'ni o'zgartirish rejimi." }, { "flag": "-f", "desc": "O'zgartiriladigan private key fayli." }], "example": "ssh-keygen -p -f {{FILE}}" },
+        "en": { "summary": "Re-encrypts the private key file with a new passphrase without changing the key material itself.", "flags": [{ "flag": "-p", "desc": "Change-passphrase mode for the private/public key files." }, { "flag": "-f", "desc": "Private key file to modify." }], "example": "ssh-keygen -p -f {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F6ZS7HR4XH30H1ZA5J43",
+      "category": "keys",
+      "title": { "uz": "Kalitning fingerprint'ini ko'rish", "en": "Show a key's fingerprint" },
+      "command": "ssh-keygen -lf {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Public yoki private key faylining fingerprint'ini chiqaradi; server host key'ini qo'lda tasdiqlashda foydalaniladi.", "flags": [{ "flag": "-l", "desc": "Fingerprint'ni ko'rsatish rejimi." }, { "flag": "-f", "desc": "Tekshiriladigan key fayli." }], "example": "ssh-keygen -lf {{FILE}}" },
+        "en": { "summary": "Prints the fingerprint of a public or private key file; used to manually verify a server's host key.", "flags": [{ "flag": "-l", "desc": "Fingerprint display mode." }, { "flag": "-f", "desc": "Key file to inspect." }], "example": "ssh-keygen -lf {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F70QEA8P1D6AAZ1999Q7",
+      "category": "keys",
+      "title": { "uz": "known_hosts faylini hash'lash", "en": "Hash the known_hosts file" },
+      "command": "ssh-keygen -H -f ~/.ssh/known_hosts",
+      "explanation": {
+        "uz": { "summary": "known_hosts fayldagi barcha hostname va manzillarni hash'langan ko'rinishga almashtiradi, fayl o'g'irlansa ham qaysi xostlar bilan ishlangani ma'lum bo'lmaydi.", "flags": [{ "flag": "-H", "desc": "known_hosts faylidagi hostlarni hash'lash." }, { "flag": "-f", "desc": "Hash'lanadigan fayl." }], "example": "ssh-keygen -H -f ~/.ssh/known_hosts" },
+        "en": { "summary": "Replaces all hostnames/addresses in known_hosts with hashed forms, so a leaked file doesn't reveal which hosts were accessed.", "flags": [{ "flag": "-H", "desc": "Hash hostnames in a known_hosts file." }, { "flag": "-f", "desc": "File to hash." }], "example": "ssh-keygen -H -f ~/.ssh/known_hosts" }
+      },
+      "targets": ["file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F71DXKXQBF66MXGQFKJN",
+      "category": "keys",
+      "title": { "uz": "known_hosts ichida xostni qidirish", "en": "Search for a host in known_hosts" },
+      "command": "ssh-keygen -F {{IP}}",
+      "explanation": {
+        "uz": { "summary": "Berilgan hostname yoki IP known_hosts faylida saqlangan-saqlanmaganini tekshiradi.", "flags": [{ "flag": "-F", "desc": "known_hosts faylida ko'rsatilgan hostname/IP'ni qidiradi." }], "example": "ssh-keygen -F 10.0.0.1" },
+        "en": { "summary": "Checks whether a given hostname or IP is already present in known_hosts.", "flags": [{ "flag": "-F", "desc": "Search known_hosts for the given hostname/IP." }], "example": "ssh-keygen -F 10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F72F5XP4NT27RY313JCV",
+      "category": "keys",
+      "title": { "uz": "known_hosts dan eski yozuvni o'chirish", "en": "Remove a stale entry from known_hosts" },
+      "command": "ssh-keygen -R {{IP}}",
+      "explanation": {
+        "uz": { "summary": "Host key o'zgarganda (masalan server qayta o'rnatilgandan keyin) known_hosts dagi eski yozuvni o'chirib, yangi ulanishga yo'l ochadi.", "flags": [{ "flag": "-R", "desc": "known_hosts faylidan ko'rsatilgan host uchun barcha kalitlarni o'chiradi." }], "example": "ssh-keygen -R 10.0.0.1" },
+        "en": { "summary": "Removes the stale known_hosts entry when a host key legitimately changed (e.g. after a server rebuild), allowing a fresh connection.", "flags": [{ "flag": "-R", "desc": "Removes all keys for the given host from known_hosts." }], "example": "ssh-keygen -R 10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F73E3Y6375G8NVQ4Z4TW",
+      "category": "keys",
+      "title": { "uz": "Public key export qilish (OpenSSH kalitidan)", "en": "Export a public key from an OpenSSH key" },
+      "command": "ssh-keygen -y -f {{FILE}} > {{FILE}}.pub",
+      "explanation": {
+        "uz": { "summary": "Private key faylidan mos public key'ni chiqaradi; .pub fayl yo'qolgan yoki yo'qolgan hollarda tiklash uchun foydali.", "flags": [{ "flag": "-y", "desc": "Private keydan public keyni o'qib chiqaradi." }, { "flag": "-f", "desc": "O'qiladigan private key fayli." }], "example": "ssh-keygen -y -f {{FILE}} > {{FILE}}.pub" },
+        "en": { "summary": "Derives the matching public key from a private key file; handy to regenerate a lost .pub file.", "flags": [{ "flag": "-y", "desc": "Reads a private key and prints the public key." }, { "flag": "-f", "desc": "Private key file to read." }], "example": "ssh-keygen -y -f {{FILE}} > {{FILE}}.pub" }
+      },
+      "targets": ["file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F74EM1TQYM1QPJB82WEB",
+      "category": "agent",
+      "title": { "uz": "ssh-agent'ni ishga tushirish", "en": "Start ssh-agent" },
+      "command": "eval $(ssh-agent -s)",
+      "explanation": {
+        "uz": { "summary": "Joriy shell sessiyasida fon xizmati sifatida ssh-agent'ni ishga tushiradi va uning muhit o'zgaruvchilarini export qiladi.", "example": "eval $(ssh-agent -s)" },
+        "en": { "summary": "Starts ssh-agent as a background process for the current shell session and exports its environment variables.", "example": "eval $(ssh-agent -s)" }
+      },
+      "targets": [],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F75NQMK5CXB3618SWY88",
+      "category": "agent",
+      "title": { "uz": "Private kalitni agentga qo'shish", "en": "Add a private key to the agent" },
+      "command": "ssh-add {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Private keyni ssh-agent xotirasiga yuklaydi, shundan keyin ulanishlarda passphrase qayta-qayta so'ralmaydi.", "example": "ssh-add {{FILE}}" },
+        "en": { "summary": "Loads a private key into ssh-agent's memory so later connections don't re-prompt for the passphrase.", "example": "ssh-add {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F76JG3RE311R7CZZJCJM",
+      "category": "agent",
+      "title": { "uz": "Agentga yuklangan kalitlarni ro'yxatlash", "en": "List keys loaded in the agent" },
+      "command": "ssh-add -l",
+      "explanation": {
+        "uz": { "summary": "ssh-agentda hozir mavjud bo'lgan kalitlarning fingerprintlarini chiqaradi.", "flags": [{ "flag": "-l", "desc": "Yuklangan kalitlarni fingerprint shaklida ko'rsatadi." }], "example": "ssh-add -l" },
+        "en": { "summary": "Prints fingerprints of the keys currently loaded in ssh-agent.", "flags": [{ "flag": "-l", "desc": "Lists loaded keys as fingerprints." }], "example": "ssh-add -l" }
+      },
+      "targets": [],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F77HWKKB35VQNHSJB1RX",
+      "category": "agent",
+      "title": { "uz": "Agentdan barcha kalitlarni o'chirish", "en": "Remove all keys from the agent" },
+      "command": "ssh-add -D",
+      "explanation": {
+        "uz": { "summary": "ssh-agentda saqlangan barcha identity'larni xotiradan tozalaydi, agentning o'zini to'xtatmaydi.", "flags": [{ "flag": "-D", "desc": "Agentdagi barcha identity'larni o'chiradi." }], "example": "ssh-add -D" },
+        "en": { "summary": "Clears every identity stored in ssh-agent's memory without stopping the agent itself.", "flags": [{ "flag": "-D", "desc": "Deletes all identities held by the agent." }], "example": "ssh-add -D" }
+      },
+      "targets": [],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F78MGBV5VNSWBP0P6ND1",
+      "category": "agent",
+      "title": { "uz": "Agent forwarding bilan ulanish", "en": "Connect with agent forwarding" },
+      "command": "ssh -A {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Mahalliy ssh-agent ulanishini masofadagi xostga forward qiladi, shunda u yerdan keyingi SSH sakrashlar uchun lokal kalitlardan foydalanish mumkin bo'ladi. Ehtiyot bo'lish kerak: masofadagi xostdagi root agentdan foydalanib autentifikatsiya qilishi mumkin.", "flags": [{ "flag": "-A", "desc": "Authentication agent ulanishini forward qiladi." }], "example": "ssh -A root@10.0.0.1" },
+        "en": { "summary": "Forwards the local ssh-agent connection to the remote host so it can use local keys for further hops. Use with caution: a privileged user on the remote host can authenticate through the forwarded agent.", "flags": [{ "flag": "-A", "desc": "Forwards the authentication agent connection." }], "example": "ssh -A root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F79C762RW34VBQJ8HPA0",
+      "category": "agent",
+      "title": { "uz": "Public keyni masofadagi serverga nusxalash (ssh-copy-id)", "en": "Copy a public key to a remote server (ssh-copy-id)" },
+      "command": "ssh-copy-id -i {{FILE}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Berilgan public key'ni masofadagi xostning ~/.ssh/authorized_keys fayliga qo'shadi, parolni bir marta so'raydi va keyingi ulanishlarni kalit orqali qiladi.", "flags": [{ "flag": "-i", "desc": "Nusxalash kerak bo'lgan public (yoki private, u holda .pub qo'shiladi) key fayli." }], "example": "ssh-copy-id -i {{FILE}} root@10.0.0.1" },
+        "en": { "summary": "Appends the given public key to the remote host's ~/.ssh/authorized_keys, prompting for the password once so future logins use the key.", "flags": [{ "flag": "-i", "desc": "Public (or private, with .pub appended) key file to install." }], "example": "ssh-copy-id -i {{FILE}} root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7A8W7N743B272JYPJFY",
+      "category": "forwarding",
+      "title": { "uz": "Lokal port forwarding (-L)", "en": "Local port forwarding (-L)" },
+      "command": "ssh -L {{PORT}}:localhost:{{PORT}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Mahalliy portdagi trafikni SSH tuneli orqali masofadagi xostdan ko'rinadigan portga yo'naltiradi; ichki tarmoqdagi servisga (masalan DB) tashqaridan kirish uchun ishlatiladi.", "flags": [{ "flag": "-L", "desc": "lokal_port:host:masofadagi_port — lokal forward." }], "example": "ssh -L 5432:localhost:5432 root@10.0.0.1" },
+        "en": { "summary": "Forwards traffic from a local port through the SSH tunnel to a port reachable from the remote host; used to reach internal services (e.g. a database) from outside.", "flags": [{ "flag": "-L", "desc": "local_port:host:remote_port — local forward." }], "example": "ssh -L 5432:localhost:5432 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7B8YKZ949X1HNVC0T84",
+      "category": "forwarding",
+      "title": { "uz": "Masofadagi ichki hostga lokal forward", "en": "Local forward to an internal host behind the remote server" },
+      "command": "ssh -L {{PORT}}:{{IP}}:{{PORT}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Jump server orqali ichki tarmoqdagi boshqa xostning portiga kirish imkonini beradi, host va port alohida ko'rsatilsa yetarli.", "flags": [{ "flag": "-L", "desc": "lokal_port:ichki_host:ichki_port — ichki tarmoqdagi boshqa xostga forward." }], "example": "ssh -L 8080:10.0.0.5:80 root@10.0.0.1" },
+        "en": { "summary": "Reaches a port on a different internal host via the jump server, since host and port can point anywhere reachable from the remote side.", "flags": [{ "flag": "-L", "desc": "local_port:internal_host:internal_port — forward to another host behind the remote one." }], "example": "ssh -L 8080:10.0.0.5:80 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7C8VWTZ9RH50WF59T3Z",
+      "category": "forwarding",
+      "title": { "uz": "Masofadagi port forwarding (-R)", "en": "Remote port forwarding (-R)" },
+      "command": "ssh -R {{PORT}}:localhost:{{PORT}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Lokal servisni masofadagi xostning portiga ochadi; NAT orqasidagi mashinani tashqaridan vaqtincha ko'rsatish uchun ishlatiladi.", "flags": [{ "flag": "-R", "desc": "masofadagi_port:host:lokal_port — masofaviy forward." }], "example": "ssh -R 9000:localhost:9000 root@10.0.0.1" },
+        "en": { "summary": "Exposes a local service on a port of the remote host; used to temporarily expose a machine behind NAT.", "flags": [{ "flag": "-R", "desc": "remote_port:host:local_port — remote forward." }], "example": "ssh -R 9000:localhost:9000 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7D6RF7M3XCTVEB13T8Q",
+      "category": "forwarding",
+      "title": { "uz": "GatewayPorts bilan masofaviy forwardni hamma uchun ochish", "en": "Expose a remote forward to everyone with GatewayPorts" },
+      "command": "ssh -o GatewayPorts=yes -R 0.0.0.0:{{PORT}}:localhost:{{PORT}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Odatiy holda masofaviy forward faqat masofadagi serverning o'zidan ko'rinadi; GatewayPorts yordamida uni shu serverning barcha interfeyslariga ochadi.", "flags": [{ "flag": "-o GatewayPorts=yes", "desc": "Masofaviy forward'ga tashqi mashinalardan ulanishga ruxsat beradi." }, { "flag": "-R", "desc": "bind_address:masofadagi_port:host:lokal_port." }], "example": "ssh -o GatewayPorts=yes -R 0.0.0.0:9000:localhost:9000 root@10.0.0.1" },
+        "en": { "summary": "By default a remote forward is only reachable from the remote server itself; GatewayPorts opens it up to all of that server's interfaces.", "flags": [{ "flag": "-o GatewayPorts=yes", "desc": "Allows external machines to connect to the remote forward." }, { "flag": "-R", "desc": "bind_address:remote_port:host:local_port." }], "example": "ssh -o GatewayPorts=yes -R 0.0.0.0:9000:localhost:9000 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7E53GXV0FFVPQGMVG0Z",
+      "category": "forwarding",
+      "title": { "uz": "Mavjud ulanishga yangi forwarding qo'shish (ControlMaster)", "en": "Add a forward to an existing connection (ControlMaster)" },
+      "command": "ssh -O forward -L {{PORT}}:localhost:{{PORT}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Multiplexing (ControlMaster/ControlPath) yoqilgan mavjud master ulanishga qayta login qilmasdan yangi local forward qo'shadi.", "flags": [{ "flag": "-O forward", "desc": "Master ulanishga yangi forwarding qo'shish buyrug'i." }, { "flag": "-L", "desc": "Qo'shiladigan lokal forward." }], "example": "ssh -O forward -L 8080:localhost:8080 root@10.0.0.1" },
+        "en": { "summary": "Adds a new local forward to an existing multiplexed (ControlMaster/ControlPath) connection without a fresh login.", "flags": [{ "flag": "-O forward", "desc": "Control command to add a forwarding to the master connection." }, { "flag": "-L", "desc": "The local forward to add." }], "example": "ssh -O forward -L 8080:localhost:8080 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7F3WATKWD26JSVR9FCT",
+      "category": "forwarding",
+      "title": { "uz": "Master ulanishni to'xtatish (ControlMaster)", "en": "Stop a multiplexed master connection" },
+      "command": "ssh -O exit {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Ko'p forwarding/sessiyalarni ulashadigan master ulanishni tozalab yopadi.", "flags": [{ "flag": "-O exit", "desc": "Master ulanishni yopish buyrug'i." }], "example": "ssh -O exit root@10.0.0.1" },
+        "en": { "summary": "Cleanly closes a master connection that is shared by multiple forwards or sessions.", "flags": [{ "flag": "-O exit", "desc": "Control command to terminate the master connection." }], "example": "ssh -O exit root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7FYCDVQ2CCVJJ22V7QF",
+      "category": "jump",
+      "title": { "uz": "Jump host orqali ulanish (-J)", "en": "Connect through a jump host (-J)" },
+      "command": "ssh -J {{USER}}@{{IP}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Avval ko'rsatilgan jump xostga ulanadi, so'ngra undan TCP forwarding orqali asosiy nishonga yetadi; ProxyJump konfiguratsiyasining qisqa yozilishi.", "flags": [{ "flag": "-J", "desc": "Jump xost(lar), vergul bilan ajratilgan bir nechta sakrashlar." }], "example": "ssh -J user@10.0.0.1 admin@10.0.0.5" },
+        "en": { "summary": "First connects to the jump host, then forwards TCP to the final target through it; the short form of ProxyJump.", "flags": [{ "flag": "-J", "desc": "Jump host(s), comma-separated for multiple hops." }], "example": "ssh -J user@10.0.0.1 admin@10.0.0.5" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7GRP0XNNPJHT5W7RKPW",
+      "category": "jump",
+      "title": { "uz": "Bir nechta jump host orqali zanjirli ulanish", "en": "Chain through multiple jump hosts" },
+      "command": "ssh -J {{USER}}@{{IP}},{{USER}}@{{IP}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Ikki yoki undan ko'p oraliq xostlar orqali ketma-ket sakrab, segmentlangan tarmoqdagi ichki nishonga yetadi.", "flags": [{ "flag": "-J", "desc": "Vergul bilan ajratilgan bir nechta jump host, tartib bo'yicha bosib o'tiladi." }], "example": "ssh -J user@10.0.0.1,user@10.0.0.2 admin@10.0.0.5" },
+        "en": { "summary": "Hops through two or more intermediate hosts in sequence to reach a target deep in a segmented network.", "flags": [{ "flag": "-J", "desc": "Comma-separated jump hosts, traversed in order." }], "example": "ssh -J user@10.0.0.1,user@10.0.0.2 admin@10.0.0.5" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7HYGY8FMVVN7SJB68EW",
+      "category": "jump",
+      "title": { "uz": "ProxyCommand orqali proksi ulanish", "en": "Proxy a connection with ProxyCommand" },
+      "command": "ssh -o ProxyCommand=\"nc -X connect -x {{IP}}:{{PORT}} %h %p\" {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Proksi server orqali SSH ulanishini tunnel qiladi; -J ishlamaydigan maxsus proksi sxemalarida ishlatiladi. %h/%p ssh tomonidan asosiy xost/port bilan almashtiriladi.", "flags": [{ "flag": "-o ProxyCommand", "desc": "Masofadagi xostga ulanish o'rniga ishga tushiriladigan buyruq; stdin/stdout orqali kanal tashkil qilinadi." }], "example": "ssh -o ProxyCommand=\"nc -X connect -x 10.0.0.1:8080 %h %p\" root@10.0.0.5" },
+        "en": { "summary": "Tunnels the SSH connection through a proxy server; used for custom proxy schemes where -J isn't enough. %h/%p are substituted by ssh with the actual target host/port.", "flags": [{ "flag": "-o ProxyCommand", "desc": "Command executed instead of directly connecting, piping the channel over its stdin/stdout." }], "example": "ssh -o ProxyCommand=\"nc -X connect -x 10.0.0.1:8080 %h %p\" root@10.0.0.5" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7JM7NF64F4SFT1ATQ8K",
+      "category": "jump",
+      "title": { "uz": "Netcat orqali SSH-over-HTTP-proxy ulanishi", "en": "SSH through an HTTP proxy via ProxyCommand" },
+      "command": "ssh -o ProxyCommand='ncat --proxy {{IP}}:{{PORT}} --proxy-type http %h %p' {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "HTTP CONNECT proksi orqali chiquvchi SSH trafikini yo'naltiradi; to'g'ridan-to'g'ri SSH portiga ruxsat bo'lmagan muhitlarda foydalanish uchun.", "flags": [{ "flag": "-o ProxyCommand", "desc": "Ulanish uchun ishga tushiriladigan tunnel buyrug'i." }], "example": "ssh -o ProxyCommand='ncat --proxy 10.0.0.1:3128 --proxy-type http %h %p' root@10.0.0.5" },
+        "en": { "summary": "Routes outbound SSH traffic through an HTTP CONNECT proxy; useful in environments that block direct access to the SSH port.", "flags": [{ "flag": "-o ProxyCommand", "desc": "Tunnel command executed to establish the connection." }], "example": "ssh -o ProxyCommand='ncat --proxy 10.0.0.1:3128 --proxy-type http %h %p' root@10.0.0.5" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7KEV66W36J8474WBRG7",
+      "category": "config",
+      "title": { "uz": "Strict host key checkingni o'chirish (-o)", "en": "Disable strict host key checking (-o)" },
+      "command": "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "known_hosts prompt va tekshirishni chetlab o'tadi; tez-tez qayta qurilgan test muhitlarida qulay, lekin MITM himoyasini yo'qotadi, shuning uchun ishonchli bo'lmagan tarmoqlarda tavsiya etilmaydi.", "flags": [{ "flag": "-o StrictHostKeyChecking=no", "desc": "Noma'lum host key'larni so'rovsiz qabul qiladi." }, { "flag": "-o UserKnownHostsFile=/dev/null", "desc": "Hech qanday known_hosts yozuvini saqlamaydi." }], "example": "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@10.0.0.1" },
+        "en": { "summary": "Skips the known_hosts prompt and check; convenient for frequently rebuilt lab environments, but removes MITM protection, so avoid it on untrusted networks.", "flags": [{ "flag": "-o StrictHostKeyChecking=no", "desc": "Accepts unknown host keys without prompting." }, { "flag": "-o UserKnownHostsFile=/dev/null", "desc": "Never persists any known_hosts entry." }], "example": "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "noisy"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7M730H6P1QN38JD6BJK",
+      "category": "config",
+      "title": { "uz": "Ulanish timeout va keepalive sozlash", "en": "Set connect timeout and keepalive" },
+      "command": "ssh -o ConnectTimeout={{PORT}} -o ServerAliveInterval=30 -o ServerAliveCountMax=3 {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Ulanish kutish vaqtini va sessiyani tirik saqlash uchun ping intervalini belgilaydi; sekin yoki beqaror tarmoqlar uchun foydali.", "flags": [{ "flag": "-o ConnectTimeout", "desc": "Boshlang'ich TCP ulanish uchun sekundlardagi timeout." }, { "flag": "-o ServerAliveInterval", "desc": "Serverga keepalive so'rovlari orasidagi vaqt (sekund)." }, { "flag": "-o ServerAliveCountMax", "desc": "Javobsiz qolgan keepalive'lar sonidan keyin ulanish uzilishi." }], "example": "ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 root@10.0.0.1" },
+        "en": { "summary": "Sets the connection wait time and keepalive ping interval to keep the session alive; useful on slow or flaky networks.", "flags": [{ "flag": "-o ConnectTimeout", "desc": "Timeout in seconds for the initial TCP connection." }, { "flag": "-o ServerAliveInterval", "desc": "Seconds between keepalive requests sent to the server." }, { "flag": "-o ServerAliveCountMax", "desc": "Number of unanswered keepalives before the connection is dropped." }], "example": "ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7N4RB1YQKCR7GPYXN67",
+      "category": "config",
+      "title": { "uz": "Faqat bitta autentifikatsiya usulini majburlash", "en": "Force a specific authentication method only" },
+      "command": "ssh -o IdentitiesOnly=yes -i {{FILE}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Agentda yuklangan boshqa kalitlarni e'tiborsiz qoldirib, faqat -i orqali ko'rsatilgan identity'dan foydalanadi; ko'p kalitli muhitda noto'g'ri kalit bilan bloklanishni oldini oladi.", "flags": [{ "flag": "-o IdentitiesOnly=yes", "desc": "Faqat buyruq qatorida/konfiguratsiyada ko'rsatilgan identity'lardan foydalanadi, agentdagi boshqalarini e'tiborsiz qoldiradi." }, { "flag": "-i", "desc": "Foydalaniladigan identity fayli." }], "example": "ssh -o IdentitiesOnly=yes -i {{FILE}} root@10.0.0.1" },
+        "en": { "summary": "Ignores other keys already loaded in the agent and uses only the identity passed with -i; prevents lockouts from trying the wrong key in multi-key setups.", "flags": [{ "flag": "-o IdentitiesOnly=yes", "desc": "Uses only identities given on the command line/config, ignoring others in the agent." }, { "flag": "-i", "desc": "Identity file to use." }], "example": "ssh -o IdentitiesOnly=yes -i {{FILE}} root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7PGD0TYNBTAE0P0ZBSE",
+      "category": "config",
+      "title": { "uz": "Siqishni yoqish", "en": "Enable compression" },
+      "command": "ssh -C -o Compression=yes {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Barcha sessiya trafigini siqadi; sekin yoki yuqori kechikishli ulanishlarda foydali, tezkor lokal tarmoqda keraksiz.", "flags": [{ "flag": "-C", "desc": "Siqishni yoqadi." }, { "flag": "-o Compression=yes", "desc": "Konfiguratsiya orqali bir xil sozlama." }], "example": "ssh -C root@10.0.0.1" },
+        "en": { "summary": "Compresses all session traffic; helps on slow or high-latency links, unnecessary on fast local networks.", "flags": [{ "flag": "-C", "desc": "Enables compression." }, { "flag": "-o Compression=yes", "desc": "Same setting via config option." }], "example": "ssh -C root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7QXAHTKDXCG71K4XNV6",
+      "category": "config",
+      "title": { "uz": "Shaxsiy konfiguratsiya faylidan foydalanish", "en": "Use a custom config file" },
+      "command": "ssh -F {{FILE}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Standart ~/.ssh/config o'rniga boshqa konfiguratsiya faylini o'qiydi; ko'p loyihali yoki vaqtinchalik sozlamalar uchun foydali.", "flags": [{ "flag": "-F", "desc": "Alohida konfiguratsiya fayl yo'li." }], "example": "ssh -F {{FILE}} root@10.0.0.1" },
+        "en": { "summary": "Reads an alternative configuration file instead of the default ~/.ssh/config; useful for per-project or temporary setups.", "flags": [{ "flag": "-F", "desc": "Path to an alternative config file." }], "example": "ssh -F {{FILE}} root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7S3QN6HQRHTJ4S69BZP",
+      "category": "config",
+      "title": { "uz": "Hisoblangan konfiguratsiyani ko'rish (-G)", "en": "Print the evaluated config (-G)" },
+      "command": "ssh -G {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Host/Match bloklarini hisoblagandan so'ng, aynan shu xost uchun qo'llaniladigan to'liq konfiguratsiyani chop etadi va chiqadi; ulanishni ishga tushirmaydi.", "flags": [{ "flag": "-G", "desc": "Konfiguratsiyani hisoblash va chop etish, ulanmasdan chiqish." }], "example": "ssh -G root@10.0.0.1" },
+        "en": { "summary": "Evaluates Host/Match blocks and prints the full effective configuration for this host, then exits without connecting.", "flags": [{ "flag": "-G", "desc": "Prints the evaluated config and exits without connecting." }], "example": "ssh -G root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7T8A1H1T0MX01VG2R7Z",
+      "category": "transfer",
+      "title": { "uz": "scp orqali faylni yuklash", "en": "Upload a file with scp" },
+      "command": "scp {{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Mahalliy faylni SSH orqali shifrlangan holda masofadagi xostga ko'chiradi.", "example": "scp {{FILE}} root@10.0.0.1:/tmp/" },
+        "en": { "summary": "Copies a local file to a remote host over SSH, encrypted in transit.", "example": "scp {{FILE}} root@10.0.0.1:/tmp/" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7V7HWAPBH6WCA2SSGVH",
+      "category": "transfer",
+      "title": { "uz": "scp orqali faylni yuklab olish (vaqt belgisi bilan)", "en": "Download a file with scp, preserving timestamps" },
+      "command": "scp -p {{USER}}@{{IP}}:{{FILE}} {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Masofadagi xostdagi faylni mahalliy mashinaga ko'chiradi va original o'zgartirilgan/kirish vaqti belgilarini saqlab qoladi.", "flags": [{ "flag": "-p", "desc": "Fayl ruxsatlari va vaqt belgilarini saqlaydi." }], "example": "scp -p root@10.0.0.1:/etc/passwd {{FILE}}" },
+        "en": { "summary": "Copies a file from the remote host down to the local machine, preserving the original modification/access timestamps.", "flags": [{ "flag": "-p", "desc": "Preserves file permissions and timestamps." }], "example": "scp -p root@10.0.0.1:/etc/passwd {{FILE}}" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7W6X7BKH7XTV8H207V2",
+      "category": "transfer",
+      "title": { "uz": "scp orqali butun papkani rekursiv ko'chirish", "en": "Recursively copy a directory with scp" },
+      "command": "scp -r {{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Butun papka tarkibini (fayllar va ichki papkalar bilan) masofadagi xostga ko'chiradi.", "flags": [{ "flag": "-r", "desc": "Rekursiv ko'chirish." }], "example": "scp -r {{FILE}} root@10.0.0.1:/opt/" },
+        "en": { "summary": "Copies an entire directory tree (files and subdirectories) to the remote host.", "flags": [{ "flag": "-r", "desc": "Recursive copy." }], "example": "scp -r {{FILE}} root@10.0.0.1:/opt/" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7X9CW3H4JTJXR91AXP3",
+      "category": "transfer",
+      "title": { "uz": "scp uchun boshqa port belgilash", "en": "Use a non-default port with scp" },
+      "command": "scp -P {{PORT}} {{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "SSH 22-portda emasligida scp ulanishi uchun port ko'rsatiladi (katta -P, ssh'dagi kichik -p dan farqli).", "flags": [{ "flag": "-P", "desc": "Masofadagi SSH porti." }], "example": "scp -P 2222 {{FILE}} root@10.0.0.1:/tmp/" },
+        "en": { "summary": "Specifies the port for scp when SSH isn't on 22 (uppercase -P, unlike ssh's lowercase -p).", "flags": [{ "flag": "-P", "desc": "Remote SSH port." }], "example": "scp -P 2222 {{FILE}} root@10.0.0.1:/tmp/" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7YGS52XA1K1KSTRDWN2",
+      "category": "transfer",
+      "title": { "uz": "Ikki masofadagi xost orasida to'g'ridan-to'g'ri nusxalash", "en": "Copy directly between two remote hosts" },
+      "command": "scp -3 {{USER}}@{{IP}}:{{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Trafik lokal mashina orqali oqib o'tadi (ikki alohida SSH ulanishi orqali), ikki server orasida to'g'ridan-to'g'ri SSH kerak bo'lmaydi.", "flags": [{ "flag": "-3", "desc": "Nusxalashni lokal host orqali yo'naltiradi (ikki alohida ulanish)." }], "example": "scp -3 root@10.0.0.1:/tmp/a root@10.0.0.2:/tmp/a" },
+        "en": { "summary": "Routes the data through the local machine via two separate SSH connections, so the two servers don't need direct SSH access to each other.", "flags": [{ "flag": "-3", "desc": "Routes the copy through the local host (two separate connections)." }], "example": "scp -3 root@10.0.0.1:/tmp/a root@10.0.0.2:/tmp/a" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F7ZHSFDGJNQ2H7S6B338",
+      "category": "transfer",
+      "title": { "uz": "Interaktiv SFTP sessiyasi", "en": "Interactive SFTP session" },
+      "command": "sftp {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Masofadagi fayl tizimini interaktiv, FTP-ga o'xshash buyruqlar (ls, get, put, cd) bilan ko'rib chiqish va boshqarish uchun ochadi.", "example": "sftp root@10.0.0.1" },
+        "en": { "summary": "Opens an interactive FTP-like session (ls, get, put, cd) to browse and manage the remote filesystem.", "example": "sftp root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F80RK2054S79SN6SJD49",
+      "category": "transfer",
+      "title": { "uz": "SFTP orqali butun papkani sinxronlash", "en": "Mirror a whole directory over SFTP" },
+      "command": "sftp -r {{USER}}@{{IP}}:{{FILE}} {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Batch rejimida yagona buyruq bilan masofadagi papkani rekursiv yuklab oladi.", "flags": [{ "flag": "-r", "desc": "get/put buyruqlarini rekursiv qiladi." }], "example": "sftp -r root@10.0.0.1:/var/www {{FILE}}" },
+        "en": { "summary": "Pulls down a remote directory tree recursively in one batch-mode call.", "flags": [{ "flag": "-r", "desc": "Makes get/put recursive." }], "example": "sftp -r root@10.0.0.1:/var/www {{FILE}}" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F81K3N8PN5AN7J3KFJR2",
+      "category": "transfer",
+      "title": { "uz": "rsync orqali SSH tunnelida sinxronlash", "en": "Sync files over SSH with rsync" },
+      "command": "rsync -avz -e ssh {{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "scp'ga qaraganda samaraliroq: faqat o'zgargan qismlarni ko'chiradi, qayta ishga tushirishda ortib qolgan ko'chirishni davom ettiradi.", "flags": [{ "flag": "-a", "desc": "Archive rejimi: ruxsatlar, vaqt belgilari, symlink va h.k. saqlanadi." }, { "flag": "-v", "desc": "Verbose chiqish." }, { "flag": "-z", "desc": "O'tkazish paytida siqish." }, { "flag": "-e ssh", "desc": "Transport sifatida ssh'dan foydalanish." }], "example": "rsync -avz -e ssh {{FILE}} root@10.0.0.1:/backup/" },
+        "en": { "summary": "More efficient than scp: copies only changed parts and can resume an interrupted transfer on re-run.", "flags": [{ "flag": "-a", "desc": "Archive mode: preserves permissions, timestamps, symlinks, etc." }, { "flag": "-v", "desc": "Verbose output." }, { "flag": "-z", "desc": "Compress data during the transfer." }, { "flag": "-e ssh", "desc": "Use ssh as the transport." }], "example": "rsync -avz -e ssh {{FILE}} root@10.0.0.1:/backup/" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F82VVR4CW3K9307NW1BV",
+      "category": "transfer",
+      "title": { "uz": "rsync orqali boshqa SSH portiga ulanish", "en": "Point rsync at a non-default SSH port" },
+      "command": "rsync -avz -e \"ssh -p {{PORT}}\" {{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Transport buyrug'i ichida ssh'ga -p qo'shib, standart bo'lmagan portdagi serverga sinxronlash ishlatiladi.", "flags": [{ "flag": "-e \"ssh -p\"", "desc": "Transport sifatida belgilangan portli ssh buyrug'ini ishlatadi." }], "example": "rsync -avz -e \"ssh -p 2222\" {{FILE}} root@10.0.0.1:/backup/" },
+        "en": { "summary": "Embeds -p in the transport command so rsync reaches a server on a non-standard SSH port.", "flags": [{ "flag": "-e \"ssh -p\"", "desc": "Uses an ssh command with an explicit port as the transport." }], "example": "rsync -avz -e \"ssh -p 2222\" {{FILE}} root@10.0.0.1:/backup/" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F83RNF1GGEYHVR8CNGH9",
+      "category": "transfer",
+      "title": { "uz": "rsync bilan o'chirilgan fayllarni ham sinxronlash", "en": "Mirror deletions with rsync" },
+      "command": "rsync -avz --delete -e ssh {{FILE}} {{USER}}@{{IP}}:{{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Manbada o'chirilgan fayllarni nishonda ham o'chiradi, shunda ikki papka to'liq bir xil holatda bo'ladi; avval --dry-run bilan tekshirish tavsiya etiladi.", "flags": [{ "flag": "--delete", "desc": "Manbada yo'q bo'lgan fayllarni nishondan o'chiradi." }], "example": "rsync -avz --delete -e ssh {{FILE}} root@10.0.0.1:/backup/" },
+        "en": { "summary": "Removes files on the destination that no longer exist in the source, keeping the two trees identical; test with --dry-run first.", "flags": [{ "flag": "--delete", "desc": "Deletes extraneous files on the destination not present in the source." }], "example": "rsync -avz --delete -e ssh {{FILE}} root@10.0.0.1:/backup/" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F84NJPXNDH30KJNX0CT1",
+      "category": "hygiene",
+      "title": { "uz": "Shaxsiy kalitga xavfsiz ruxsatlar o'rnatish", "en": "Set safe permissions on a private key" },
+      "command": "chmod 600 {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "OpenSSH juda ochiq ruxsatli private key fayllarini rad etadi; faylni faqat egasi uchun o'qish/yozishga cheklash shu xatoni oldini oladi.", "example": "chmod 600 {{FILE}}" },
+        "en": { "summary": "OpenSSH refuses to use private key files with overly permissive modes; restricting the file to owner read/write avoids that error.", "example": "chmod 600 {{FILE}}" }
+      },
+      "targets": ["file"],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F85YFXBE23XV9SY479BH",
+      "category": "hygiene",
+      "title": { "uz": "~/.ssh papkasiga xavfsiz ruxsatlar o'rnatish", "en": "Set safe permissions on ~/.ssh" },
+      "command": "chmod 700 ~/.ssh && chmod 644 ~/.ssh/authorized_keys ~/.ssh/known_hosts",
+      "explanation": {
+        "uz": { "summary": "~/.ssh papkasini faqat egasiga ochiq qiladi, authorized_keys va known_hosts fayllarini esa o'qilishi mumkin, lekin boshqalar tomonidan yozib bo'lmaydigan qiladi; OpenSSH buni tekshirib, aks holda ulanishni rad etadi.", "example": "chmod 700 ~/.ssh && chmod 644 ~/.ssh/authorized_keys ~/.ssh/known_hosts" },
+        "en": { "summary": "Locks the ~/.ssh directory to the owner only and makes authorized_keys/known_hosts world-readable but not writable; OpenSSH checks this and refuses to authenticate otherwise.", "example": "chmod 700 ~/.ssh && chmod 644 ~/.ssh/authorized_keys ~/.ssh/known_hosts" }
+      },
+      "targets": ["file"],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F86NP64F9RSV2JHNQXWX",
+      "category": "hygiene",
+      "title": { "uz": "Masofadagi xost key'ini mos qilib tasdiqlash", "en": "Verify a remote host key out-of-band" },
+      "command": "ssh-keyscan -t ed25519 {{IP}}",
+      "explanation": {
+        "uz": { "summary": "Ulanmasdan turib xostning hozirgi public host key'ini oladi; adminning boshqa kanaldan yuborgan fingerprinti bilan taqqoslab, MITM'ni oldini olish uchun ishlatiladi.", "flags": [{ "flag": "-t", "desc": "So'raladigan kalit turi (ed25519, rsa, ecdsa)." }], "example": "ssh-keyscan -t ed25519 10.0.0.1" },
+        "en": { "summary": "Fetches a host's current public host key without connecting interactively; compared against a fingerprint shared out-of-band to prevent MITM.", "flags": [{ "flag": "-t", "desc": "Key type to request (ed25519, rsa, ecdsa)." }], "example": "ssh-keyscan -t ed25519 10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F87TWH67JM9HMG7CJD5N",
+      "category": "hygiene",
+      "title": { "uz": "known_hosts fayliga kalitni oldindan qo'shish", "en": "Pre-populate known_hosts with a key" },
+      "command": "ssh-keyscan {{IP}} >> ~/.ssh/known_hosts",
+      "explanation": {
+        "uz": { "summary": "Avtomatlashtirilgan skriptlarda birinchi ulanishdagi interaktiv 'fingerprint'ni qabul qilasizmi?' so'rovini oldini olish uchun host key'ni avvaldan known_hosts ga yozadi.", "example": "ssh-keyscan 10.0.0.1 >> ~/.ssh/known_hosts" },
+        "en": { "summary": "Writes a host's key into known_hosts ahead of time so automated scripts don't hit the interactive 'accept fingerprint?' prompt on first connect.", "example": "ssh-keyscan 10.0.0.1 >> ~/.ssh/known_hosts" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F88ZBBVX10PYBJ05XDTD",
+      "category": "debug",
+      "title": { "uz": "Juda batafsil debug (-vvv)", "en": "Very verbose debug (-vvv)" },
+      "command": "ssh -vvv {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Eng yuqori darajadagi debug chiqishini yoqadi: shifrlash algoritmlari, kalit almashinuvi va har bir autentifikatsiya urinishi bosqichma-bosqich ko'rsatiladi.", "flags": [{ "flag": "-vvv", "desc": "Debug darajasini maksimal darajaga oshiradi (-v uch marta)." }], "example": "ssh -vvv root@10.0.0.1" },
+        "en": { "summary": "Enables the highest debug verbosity: cipher negotiation, key exchange and every authentication attempt step by step.", "flags": [{ "flag": "-vvv", "desc": "Raises verbosity to maximum (-v repeated three times)." }], "example": "ssh -vvv root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F89XAEVTG0S693RR4KR9",
+      "category": "debug",
+      "title": { "uz": "Debug logni faylga yozish", "en": "Write debug logs to a file" },
+      "command": "ssh -vv -E {{FILE}} {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": { "summary": "Debug chiqishini terminalga emas, faylga yozadi; uzoq sessiyalardagi muammolarni keyinroq tahlil qilish uchun qulay.", "flags": [{ "flag": "-E", "desc": "Debug loglarni standart error o'rniga ko'rsatilgan faylga qo'shadi." }], "example": "ssh -vv -E {{FILE}} root@10.0.0.1" },
+        "en": { "summary": "Appends debug output to a file instead of the terminal; convenient to review issues from a long session later.", "flags": [{ "flag": "-E", "desc": "Appends debug logs to the given file instead of standard error." }], "example": "ssh -vv -E {{FILE}} root@10.0.0.1" }
+      },
+      "targets": ["ip", "domain", "file"],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8AX3GRB6CFM88DFVAW7",
+      "category": "debug",
+      "title": { "uz": "SSH client qidiruv so'rovlari (-Q)", "en": "Query supported SSH client algorithms (-Q)" },
+      "command": "ssh -Q cipher",
+      "explanation": {
+        "uz": { "summary": "Lokal client qo'llab-quvvatlaydigan shifrlash algoritmlari, MAC'lar yoki kalit turlari ro'yxatini chiqaradi; Ciphers/KexAlgorithms kabi sozlamalarni mos qo'yishda foydali.", "flags": [{ "flag": "-Q", "desc": "So'raladigan algoritm toifasi: cipher, mac, kex, key va h.k." }], "example": "ssh -Q cipher" },
+        "en": { "summary": "Lists which ciphers, MACs or key types the local client supports; useful when tuning Ciphers/KexAlgorithms settings.", "flags": [{ "flag": "-Q", "desc": "Algorithm category to query: cipher, mac, kex, key, etc." }], "example": "ssh -Q cipher" }
+      },
+      "targets": [],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8C0SCDXYD0H26V53ZG9",
+      "category": "debug",
+      "title": { "uz": "Masofadagi SSH bannerini olish", "en": "Grab the remote SSH banner" },
+      "command": "nc -vn {{IP}} {{PORT}}",
+      "explanation": {
+        "uz": { "summary": "SSH handshake'siz, xom TCP ulanish orqali serverning versiya bannerini o'qiydi; qaysi OpenSSH versiyasi ishlayotganini tez aniqlash uchun.", "example": "nc -vn 10.0.0.1 22" },
+        "en": { "summary": "Reads the server's version banner over a raw TCP connection without doing an SSH handshake; a quick way to spot the OpenSSH version in use.", "example": "nc -vn 10.0.0.1 22" }
+      },
+      "targets": ["ip"],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,2308 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "subfinder",
+    "name": "Subfinder",
+    "section": "recon",
+    "description": {
+      "uz": "ProjectDiscovery'ning tez passiv subdomain topuvchi vositasi: ochiq manbalar va API'lar orqali subdomain'larni yig'adi.",
+      "en": "Fast passive subdomain discovery tool by ProjectDiscovery that collects subdomains from public sources and APIs."
+    },
+    "homepage": "https://github.com/projectdiscovery/subfinder",
+    "repo": "https://github.com/projectdiscovery/subfinder",
+    "icon": {
+      "type": "letter",
+      "value": "S"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest"
+      },
+      {
+        "method": "brew",
+        "command": "brew install subfinder"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-enum",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy enumeratsiya",
+        "en": "Basic enumeration"
+      }
+    },
+    {
+      "slug": "sources-config",
+      "order": 20,
+      "name": {
+        "uz": "Manba va API sozlamalari",
+        "en": "Sources & API config"
+      }
+    },
+    {
+      "slug": "output-format",
+      "order": 30,
+      "name": {
+        "uz": "Natija formati",
+        "en": "Output format"
+      }
+    },
+    {
+      "slug": "chaining",
+      "order": 40,
+      "name": {
+        "uz": "Boshqa tool'lar bilan birlashtirish",
+        "en": "Chaining with other tools"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 50,
+      "name": {
+        "uz": "Tezlik va barqarorlik",
+        "en": "Performance & reliability"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8R3H11WJB27260T97PC7T2D",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Domen uchun subdomain'lar",
+        "en": "Subdomains for a domain"
+      },
+      "command": "subfinder -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta domen uchun passiv manbalardan subdomain'larni yig'adi. Nishonga to'g'ridan-to'g'ri so'rov yubormaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            }
+          ],
+          "example": "subfinder -d example.com"
+        },
+        "en": {
+          "summary": "Collects subdomains for one domain from passive sources. Sends nothing directly to the target.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            }
+          ],
+          "example": "subfinder -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H12EFAVP0X9TP0KME5NC",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Faqat natija (silent)",
+        "en": "Results only (silent)"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va loglarsiz, faqat subdomain ro'yxatini chiqaradi. Skript va pipe uchun qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent"
+        },
+        "en": {
+          "summary": "Prints a bare list of subdomains without banner or logs. Ideal for scripts and pipes.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints only results, no banner or logs."
+            }
+          ],
+          "example": "subfinder -d example.com -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H130TQY7KC737GE26F7W",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Barcha manbalar bilan",
+        "en": "Use all sources"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Sekinroq, lekin barcha manbalarni so'raydi va ko'proq subdomain topadi. To'liq recon uchun.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-all",
+              "desc": "Barcha manbalardan foydalanish (sekinroq)."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "subfinder -d example.com -all -silent"
+        },
+        "en": {
+          "summary": "Slower, but queries every source and finds more subdomains. Use for thorough recon.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-all",
+              "desc": "Use all sources (slower)."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints only results, no banner or logs."
+            }
+          ],
+          "example": "subfinder -d example.com -all -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H13NE07QTNEF3YFBP63P",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Rekursiv enumeratsiya",
+        "en": "Recursive enumeration"
+      },
+      "command": "subfinder -d {{DOMAIN}} -recursive -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain'lar uchun ham subdomain qidiradigan manbalarni ishlatadi. Chuqur daraxtlarni ochishda foydali.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Rekursiv subdomain topishni qo'llab-quvvatlovchi manbalarni ishlatadi."
+            }
+          ],
+          "example": "subfinder -d example.com -recursive -silent"
+        },
+        "en": {
+          "summary": "Uses only sources that support recursion, finding subdomains of subdomains. Useful for deep hierarchies.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Use only sources that can enumerate recursively."
+            }
+          ],
+          "example": "subfinder -d example.com -recursive -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H146TFMN2DYQGKYNPANM",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Hammasi + rekursiv",
+        "en": "All sources + recursive"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -recursive -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Eng to'liq passiv qamrov: barcha manbalar va rekursiya birga. Bug bounty'da asosiy domen uchun yaxshi boshlanish.",
+          "flags": [
+            {
+              "flag": "-all",
+              "desc": "Barcha manbalar."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Rekursiv rejim."
+            }
+          ],
+          "example": "subfinder -d example.com -all -recursive -silent"
+        },
+        "en": {
+          "summary": "Most complete passive coverage: every source plus recursion. A good start for a main bounty domain.",
+          "flags": [
+            {
+              "flag": "-all",
+              "desc": "All sources."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Recursive mode."
+            }
+          ],
+          "example": "subfinder -d example.com -all -recursive -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H14RXZMNCWE9F8XN80MV",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Faqat tirik subdomain'lar",
+        "en": "Only resolving subdomains"
+      },
+      "command": "subfinder -d {{DOMAIN}} -nW -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan nomlarni DNS orqali tekshirib, faqat resolve bo'ladiganlarini qoldiradi. Eski/o'lik yozuvlarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-nW",
+              "desc": "Faqat resolve bo'ladigan (aktiv) subdomain'larni ko'rsatadi."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -silent"
+        },
+        "en": {
+          "summary": "Resolves found names and keeps only those that resolve. Filters out stale records.",
+          "flags": [
+            {
+              "flag": "-nW",
+              "desc": "Show only subdomains that resolve (active)."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H15ASF5QYZSY9051R1XK",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Domenlar ro'yxati bo'yicha",
+        "en": "Domain list input"
+      },
+      "command": "subfinder -dL {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir domen uchun ketma-ket enumeratsiya qiladi. Ko'p scope bilan ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-dL",
+              "desc": "Har qatorda bitta domen bo'lgan fayl."
+            }
+          ],
+          "example": "subfinder -dL domains.txt -silent"
+        },
+        "en": {
+          "summary": "Enumerates every domain listed in a file. Handy for multi-domain scopes.",
+          "flags": [
+            {
+              "flag": "-dL",
+              "desc": "File with one domain per line."
+            }
+          ],
+          "example": "subfinder -dL domains.txt -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H15X93B0RM7Z5Z62B6FX",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Ko'p domenni bitta chaqiruvda",
+        "en": "Several domains in one call"
+      },
+      "command": "subfinder -d {{DOMAIN}},{{SUBDOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Vergul bilan ajratilgan bir nechta domenni birdaniga qayta ishlaydi. Fayl yaratish shart emas.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Vergul bilan ajratilgan domenlar."
+            }
+          ],
+          "example": "subfinder -d example.com,dev.example.com -silent"
+        },
+        "en": {
+          "summary": "Processes several comma-separated domains at once, no input file needed.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Comma-separated domains."
+            }
+          ],
+          "example": "subfinder -d example.com,dev.example.com -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H16FBE52QF300DFEXT2E",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Stdin'dan domenlar",
+        "en": "Domains from stdin"
+      },
+      "command": "cat {{FILE}} | subfinder -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlarni stdin orqali oladi, boshqa buyruq natijasini ulashda qulay.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cat domains.txt | subfinder -silent"
+        },
+        "en": {
+          "summary": "Reads domains from stdin so you can feed output from another command.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Prints only results, no banner or logs."
+            }
+          ],
+          "example": "cat domains.txt | subfinder -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H170S9FVYSN8XG5D91VA",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Umumiy versiya va yordam",
+        "en": "Version and help"
+      },
+      "command": "subfinder -version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan subfinder versiyasini ko'rsatadi. Flag'lar versiyaga qarab farq qilishi mumkin, avval shuni tekshiring.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Versiyani chiqaradi."
+            }
+          ],
+          "example": "subfinder -version"
+        },
+        "en": {
+          "summary": "Shows the installed version. Flags can differ between releases, so check this first.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Print the version."
+            }
+          ],
+          "example": "subfinder -version"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H17MX2FS25PRHYG3JJS8",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Ba'zi manbalarni chiqarib tashlash",
+        "en": "Exclude specific sources"
+      },
+      "command": "subfinder -d {{DOMAIN}} -es alienvault,zoomeyeapi -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin yoki xato beradigan manbalarni o'tkazib yuboradi. Manba nomlari -ls bilan olinadi.",
+          "flags": [
+            {
+              "flag": "-es",
+              "desc": "Chiqarib tashlanadigan manbalar (vergul bilan)."
+            }
+          ],
+          "example": "subfinder -d example.com -es alienvault,zoomeyeapi -silent"
+        },
+        "en": {
+          "summary": "Skips slow or failing sources. Source names come from -ls.",
+          "flags": [
+            {
+              "flag": "-es",
+              "desc": "Sources to exclude, comma-separated."
+            }
+          ],
+          "example": "subfinder -d example.com -es alienvault,zoomeyeapi -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1890NW3RQJH4GSSPJND",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Faqat tanlangan manbalar",
+        "en": "Only chosen sources"
+      },
+      "command": "subfinder -d {{DOMAIN}} -s crtsh,hackertarget -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat sanalgan manbalarni ishlatadi. API kalit talab qilmaydigan tez manbalar bilan sinash uchun yaxshi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Ishlatiladigan manbalar (vergul bilan)."
+            }
+          ],
+          "example": "subfinder -d example.com -s crtsh,hackertarget -silent"
+        },
+        "en": {
+          "summary": "Uses only the listed sources. Good for a quick run with no-key sources.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Sources to use, comma-separated."
+            }
+          ],
+          "example": "subfinder -d example.com -s crtsh,hackertarget -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H18SNB53J53WP3V9VDWP",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Nishon IP'larini chiqarib tashlash",
+        "en": "Exclude target IPs from results"
+      },
+      "command": "subfinder -d {{DOMAIN}} -ei {{IP}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP'larga resolve bo'ladigan natijalarni olib tashlaydi, masalan umumiy parking yoki CDN manzillarini.",
+          "flags": [
+            {
+              "flag": "-ei",
+              "desc": "Chiqarib tashlanadigan IP'lar."
+            }
+          ],
+          "example": "subfinder -d example.com -ei 10.0.0.1 -silent"
+        },
+        "en": {
+          "summary": "Drops results that resolve to the given IPs, e.g. parking or CDN addresses.",
+          "flags": [
+            {
+              "flag": "-ei",
+              "desc": "IPs to exclude."
+            }
+          ],
+          "example": "subfinder -d example.com -ei 10.0.0.1 -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H19CMNRV71ZW3P1Q6PAZ",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Nishon bo'yicha filtr (match)",
+        "en": "Filter results by pattern"
+      },
+      "command": "subfinder -d {{DOMAIN}} -m {{SUBDOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan nomga mos subdomain'larni qoldiradi. Natijani torroq qilish kerak bo'lganda.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Moslik filtri (domen yoki subdomen)."
+            }
+          ],
+          "example": "subfinder -d example.com -m dev.example.com -silent"
+        },
+        "en": {
+          "summary": "Keeps only subdomains matching the given value. Narrows noisy output.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Match filter (domain or subdomain)."
+            }
+          ],
+          "example": "subfinder -d example.com -m dev.example.com -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H19YRHK2PGK99ARMWASB",
+      "category": "basic-enum",
+      "title": {
+        "uz": "Natijadan nomlarni olib tashlash",
+        "en": "Filter out names"
+      },
+      "command": "subfinder -d {{DOMAIN}} -f {{SUBDOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan nomga mos kelganlarni natijadan chiqaradi, keraksiz subdomain'larni yashiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Filtr: mos kelganlar chiqarib tashlanadi."
+            }
+          ],
+          "example": "subfinder -d example.com -f dev.example.com -silent"
+        },
+        "en": {
+          "summary": "Removes matching names from output to hide uninteresting subdomains.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Filter: matching entries are removed."
+            }
+          ],
+          "example": "subfinder -d example.com -f dev.example.com -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1AKJNTP5VPC2VSKBWNY",
+      "category": "sources-config",
+      "title": {
+        "uz": "Mavjud manbalar ro'yxati",
+        "en": "List available sources"
+      },
+      "command": "subfinder -ls",
+      "explanation": {
+        "uz": {
+          "summary": "Subfinder qo'llab-quvvatlaydigan barcha manbalarni va ularga API kalit kerak yoki yo'qligini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-ls",
+              "desc": "Manbalarni ro'yxatlash."
+            }
+          ],
+          "example": "subfinder -ls"
+        },
+        "en": {
+          "summary": "Lists every supported source and whether it needs an API key.",
+          "flags": [
+            {
+              "flag": "-ls",
+              "desc": "List sources."
+            }
+          ],
+          "example": "subfinder -ls"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1B5MK2NF0RTFH3XBS70",
+      "category": "sources-config",
+      "title": {
+        "uz": "Rekursiv manbalarni ko'rish",
+        "en": "Show recursive sources"
+      },
+      "command": "subfinder -ls -recursive",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat rekursiyani qo'llaydigan manbalarni ko'rsatadi. -recursive qaysi manbalarni ishlatishini bilish uchun.",
+          "flags": [
+            {
+              "flag": "-ls",
+              "desc": "Manbalarni ro'yxatlash."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Faqat rekursiv manbalar."
+            }
+          ],
+          "example": "subfinder -ls -recursive"
+        },
+        "en": {
+          "summary": "Shows only sources that support recursion, so you know what -recursive will use.",
+          "flags": [
+            {
+              "flag": "-ls",
+              "desc": "List sources."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Only recursive sources."
+            }
+          ],
+          "example": "subfinder -ls -recursive"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1BS73FEWPCKKV42MSNA",
+      "category": "sources-config",
+      "title": {
+        "uz": "Provider API kalitlari fayli",
+        "en": "Custom provider config"
+      },
+      "command": "subfinder -d {{DOMAIN}} -pc {{FILE}} -all -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Manbalar uchun API kalitlari yozilgan YAML faylni ishlatadi. Kalit bilan ko'proq natija chiqadi.",
+          "flags": [
+            {
+              "flag": "-pc",
+              "desc": "Provider config (YAML) fayli yo'li."
+            }
+          ],
+          "example": "subfinder -d example.com -pc domains.txt -all -silent"
+        },
+        "en": {
+          "summary": "Loads a YAML file with per-source API keys. Keys unlock many more results.",
+          "flags": [
+            {
+              "flag": "-pc",
+              "desc": "Path to provider config YAML."
+            }
+          ],
+          "example": "subfinder -d example.com -pc domains.txt -all -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1CCZTRQRMAYDCYC8NCQ",
+      "category": "sources-config",
+      "title": {
+        "uz": "Asosiy konfiguratsiya fayli",
+        "en": "Custom main config"
+      },
+      "command": "subfinder -d {{DOMAIN}} -config {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Standart config o'rniga boshqa sozlama faylini ishlatadi. Turli loyihalar uchun alohida profillar uchun.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Sozlama fayli yo'li."
+            }
+          ],
+          "example": "subfinder -d example.com -config domains.txt -silent"
+        },
+        "en": {
+          "summary": "Uses an alternative config file instead of the default, for per-project profiles.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Path to config file."
+            }
+          ],
+          "example": "subfinder -d example.com -config domains.txt -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1D1M9DQ1GZQY9CPFRZ4",
+      "category": "sources-config",
+      "title": {
+        "uz": "Manbalarni statistika bilan",
+        "en": "Per-source statistics"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -stats",
+      "explanation": {
+        "uz": {
+          "summary": "Ish tugagach qaysi manba nechta natija bergani va xatolarini ko'rsatadi. Foydasiz manbalarni aniqlash uchun.",
+          "flags": [
+            {
+              "flag": "-stats",
+              "desc": "Manba statistikasi."
+            }
+          ],
+          "example": "subfinder -d example.com -all -stats"
+        },
+        "en": {
+          "summary": "Shows how many results and errors each source produced, to spot useless sources.",
+          "flags": [
+            {
+              "flag": "-stats",
+              "desc": "Per-source statistics."
+            }
+          ],
+          "example": "subfinder -d example.com -all -stats"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1DJ5XCFPWSHERYDYNGS",
+      "category": "sources-config",
+      "title": {
+        "uz": "Har bir natijada manba nomi",
+        "en": "Show source per result"
+      },
+      "command": "subfinder -d {{DOMAIN}} -cs",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir subdomain qaysi manbadan kelganini ham chiqaradi. Manba sifatini baholashda foydali.",
+          "flags": [
+            {
+              "flag": "-cs",
+              "desc": "Manbalarni natijaga qo'shadi (collect sources)."
+            }
+          ],
+          "example": "subfinder -d example.com -cs"
+        },
+        "en": {
+          "summary": "Prints which source reported each subdomain, helping judge source quality.",
+          "flags": [
+            {
+              "flag": "-cs",
+              "desc": "Include the source in results."
+            }
+          ],
+          "example": "subfinder -d example.com -cs"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1E8B0YJDV8Z34RWEGQ8",
+      "category": "sources-config",
+      "title": {
+        "uz": "Manba bo'yicha rate limit",
+        "en": "Per-source rate limit"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -rls hackertarget=10/s -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Alohida manbalar uchun so'rov tezligini cheklaydi, ban yoki 429 xatolarining oldini oladi.",
+          "flags": [
+            {
+              "flag": "-rls",
+              "desc": "Manba=so'rov/vaqt ko'rinishidagi limit."
+            }
+          ],
+          "example": "subfinder -d example.com -all -rls hackertarget=10/s -silent"
+        },
+        "en": {
+          "summary": "Caps request rate for individual sources to avoid bans and 429 errors.",
+          "flags": [
+            {
+              "flag": "-rls",
+              "desc": "Per-source limit as source=count/unit."
+            }
+          ],
+          "example": "subfinder -d example.com -all -rls hackertarget=10/s -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1ETNR29HRH6WJS7X449",
+      "category": "sources-config",
+      "title": {
+        "uz": "Umumiy rate limit",
+        "en": "Global rate limit"
+      },
+      "command": "subfinder -d {{DOMAIN}} -rl 20 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha manbalar bo'yicha sekundiga HTTP so'rovlar sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Sekundiga maksimal so'rovlar."
+            }
+          ],
+          "example": "subfinder -d example.com -rl 20 -silent"
+        },
+        "en": {
+          "summary": "Caps total HTTP requests per second across all sources.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Max requests per second."
+            }
+          ],
+          "example": "subfinder -d example.com -rl 20 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1FB1PHFR449A2MNGF65",
+      "category": "sources-config",
+      "title": {
+        "uz": "Proksi orqali ishga tushirish",
+        "en": "Run through a proxy"
+      },
+      "command": "subfinder -d {{DOMAIN}} -proxy http://127.0.0.1:8080 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP so'rovlarini proksi (masalan, Burp yoki korporativ proksi) orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-proxy",
+              "desc": "HTTP proksi manzili."
+            }
+          ],
+          "example": "subfinder -d example.com -proxy http://127.0.0.1:8080 -silent"
+        },
+        "en": {
+          "summary": "Routes HTTP requests through a proxy such as Burp or a corporate proxy.",
+          "flags": [
+            {
+              "flag": "-proxy",
+              "desc": "HTTP proxy URL."
+            }
+          ],
+          "example": "subfinder -d example.com -proxy http://127.0.0.1:8080 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1FXN2R1PQTQY9P5V707",
+      "category": "sources-config",
+      "title": {
+        "uz": "Yangilanishni tekshirishni o'chirish",
+        "en": "Disable update check"
+      },
+      "command": "subfinder -d {{DOMAIN}} -duc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Ishga tushganda yangi versiyani tekshirmaydi. Oflayn yoki cheklangan tarmoqda kerak.",
+          "flags": [
+            {
+              "flag": "-duc",
+              "desc": "Update check'ni o'chiradi."
+            }
+          ],
+          "example": "subfinder -d example.com -duc -silent"
+        },
+        "en": {
+          "summary": "Skips the new-version check on start. Useful offline or on restricted networks.",
+          "flags": [
+            {
+              "flag": "-duc",
+              "desc": "Disable update check."
+            }
+          ],
+          "example": "subfinder -d example.com -duc -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1GHAZMEY0371QDQMDCT",
+      "category": "sources-config",
+      "title": {
+        "uz": "Subfinder'ni yangilash",
+        "en": "Update subfinder"
+      },
+      "command": "subfinder -up",
+      "explanation": {
+        "uz": {
+          "summary": "Subfinder'ni so'nggi versiyaga yangilaydi. Yangi manbalar va xato tuzatishlarini olish uchun.",
+          "flags": [
+            {
+              "flag": "-up",
+              "desc": "O'zini yangilaydi."
+            }
+          ],
+          "example": "subfinder -up"
+        },
+        "en": {
+          "summary": "Updates subfinder to the latest release for new sources and fixes.",
+          "flags": [
+            {
+              "flag": "-up",
+              "desc": "Self-update."
+            }
+          ],
+          "example": "subfinder -up"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1H31PN4T5AKNSRAM9FF",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani faylga yozish",
+        "en": "Write results to a file"
+      },
+      "command": "subfinder -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani faylga yozadi (ekranda ham ko'rinadi). Keyingi bosqichlar uchun ro'yxat tayyorlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "subfinder -d example.com -o out.txt"
+        },
+        "en": {
+          "summary": "Writes results to a file (also shown on screen) to feed later steps.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "subfinder -d example.com -o out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1HPRJ07ZV94FE9ZNKNW",
+      "category": "output-format",
+      "title": {
+        "uz": "JSON Lines formati",
+        "en": "JSON Lines output"
+      },
+      "command": "subfinder -d {{DOMAIN}} -oJ -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir natijani JSON qatori sifatida yozadi (host, manba, kirish domeni). jq bilan ishlash uchun.",
+          "flags": [
+            {
+              "flag": "-oJ",
+              "desc": "JSON Lines chiqishi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "subfinder -d example.com -oJ -o out.txt"
+        },
+        "en": {
+          "summary": "Writes each result as a JSON line (host, source, input). Ideal for jq.",
+          "flags": [
+            {
+              "flag": "-oJ",
+              "desc": "JSON Lines output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "subfinder -d example.com -oJ -o out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1J9FYE7SW0A8F86YMW9",
+      "category": "output-format",
+      "title": {
+        "uz": "Domen bo'yicha alohida fayllar",
+        "en": "One file per domain"
+      },
+      "command": "subfinder -dL {{FILE}} -oD {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p domen ishlaganda har bir domen uchun alohida fayl yaratadi, ko'rsatilgan papkada.",
+          "flags": [
+            {
+              "flag": "-oD",
+              "desc": "Natijalar papkasi."
+            }
+          ],
+          "example": "subfinder -dL domains.txt -oD out.txt"
+        },
+        "en": {
+          "summary": "With many domains, writes one result file per domain into the given directory.",
+          "flags": [
+            {
+              "flag": "-oD",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "subfinder -dL domains.txt -oD out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1JXXXHQPMXJ65H4KV6C",
+      "category": "output-format",
+      "title": {
+        "uz": "IP bilan birga chiqarish",
+        "en": "Include resolved IPs"
+      },
+      "command": "subfinder -d {{DOMAIN}} -nW -oI -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain bilan uning IP manzilini ham chiqaradi (host,ip,manba). IP bo'yicha guruhlash uchun.",
+          "flags": [
+            {
+              "flag": "-nW",
+              "desc": "Faqat resolve bo'ladiganlar."
+            },
+            {
+              "flag": "-oI",
+              "desc": "IP manzillarni ham chiqaradi."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -oI -silent"
+        },
+        "en": {
+          "summary": "Prints each subdomain with its IP (host,ip,source). Useful for grouping by IP.",
+          "flags": [
+            {
+              "flag": "-nW",
+              "desc": "Only resolving names."
+            },
+            {
+              "flag": "-oI",
+              "desc": "Output host IPs too."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -oI -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1KGYTS3086RTWEYFQHQ",
+      "category": "output-format",
+      "title": {
+        "uz": "Ranglarsiz chiqish",
+        "en": "No color output"
+      },
+      "command": "subfinder -d {{DOMAIN}} -nc -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ANSI ranglarni o'chiradi. CI log'lari va fayllarga yo'naltirishda toza matn beradi.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Rangni o'chirish."
+            }
+          ],
+          "example": "subfinder -d example.com -nc -o out.txt"
+        },
+        "en": {
+          "summary": "Disables ANSI colors, giving clean text for CI logs and redirects.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "No color."
+            }
+          ],
+          "example": "subfinder -d example.com -nc -o out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1M1FZM9XM57FKNMCHY2",
+      "category": "output-format",
+      "title": {
+        "uz": "Verbose rejim",
+        "en": "Verbose mode"
+      },
+      "command": "subfinder -d {{DOMAIN}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi manba nima topgani va xatolarni batafsil chiqaradi. Manba muammolarini tuzatishda.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            }
+          ],
+          "example": "subfinder -d example.com -v"
+        },
+        "en": {
+          "summary": "Prints details of what each source found and its errors. Use when debugging sources.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "subfinder -d example.com -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1MNZC4WCESXYBZ73KBR",
+      "category": "output-format",
+      "title": {
+        "uz": "Tartiblangan, noyob natija",
+        "en": "Sorted unique list"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani alifbo bo'yicha tartiblab, takrorlarni olib tashlaydi va faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-all",
+              "desc": "Barcha manbalar."
+            }
+          ],
+          "example": "subfinder -d example.com -all -silent | sort -u > out.txt"
+        },
+        "en": {
+          "summary": "Sorts results, removes duplicates and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-all",
+              "desc": "All sources."
+            }
+          ],
+          "example": "subfinder -d example.com -all -silent | sort -u > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1N7PES3BDN0W4TGDD34",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijalar sonini sanash",
+        "en": "Count results"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'lar sonini chiqaradi. Manbalar yoki sozlamalarni tez solishtirish uchun.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Banner va log'siz, faqat natijani chiqaradi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | wc -l"
+        },
+        "en": {
+          "summary": "Prints the number of subdomains found, for quickly comparing settings.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Prints only results, no banner or logs."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | wc -l"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1NRR907H9JY2J0FDWD3",
+      "category": "output-format",
+      "title": {
+        "uz": "Fayl o'zgarishini ko'rish",
+        "en": "Diff against previous run"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | sort -u | comm -13 {{FILE}} -",
+      "explanation": {
+        "uz": {
+          "summary": "Oldingi tartiblangan ro'yxatda bo'lmagan yangi subdomain'larni ko'rsatadi. Doimiy monitoring uchun.",
+          "flags": [
+            {
+              "flag": "comm -13",
+              "desc": "Faqat ikkinchi kirishdagi noyob qatorlarni qoldiradi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | sort -u | comm -13 domains.txt -"
+        },
+        "en": {
+          "summary": "Shows subdomains missing from a previous sorted list. Good for continuous monitoring.",
+          "flags": [
+            {
+              "flag": "comm -13",
+              "desc": "Keeps only lines unique to the second input."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | sort -u | comm -13 domains.txt -"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1PADQAE4YVX5JZXBQRM",
+      "category": "chaining",
+      "title": {
+        "uz": "httpx bilan tirik hostlar",
+        "en": "Probe live hosts with httpx"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'lardan qaysilari HTTP(S) javob berishini httpx yordamida tekshiradi. Bu bosqichda nishonga so'rov boradi.",
+          "flags": [
+            {
+              "flag": "httpx -silent",
+              "desc": "Faqat tirik URL'larni chiqaradi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "Uses httpx to check which found subdomains answer over HTTP(S). This step does contact the target.",
+          "flags": [
+            {
+              "flag": "httpx -silent",
+              "desc": "Prints only live URLs."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1PXM1ANJQG632HVRW95",
+      "category": "chaining",
+      "title": {
+        "uz": "httpx bilan sarlavha va status",
+        "en": "httpx status and title"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent -status-code -title",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik hostlarning status kodi va sahifa sarlavhasini ko'rsatadi, qiziqarli nishonlarni tezda ajratadi. Nishonga so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-status-code",
+              "desc": "HTTP status kodi."
+            },
+            {
+              "flag": "-title",
+              "desc": "Sahifa sarlavhasi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent -status-code -title"
+        },
+        "en": {
+          "summary": "Shows status code and page title of live hosts to pick interesting targets. Contacts the target.",
+          "flags": [
+            {
+              "flag": "-status-code",
+              "desc": "HTTP status code."
+            },
+            {
+              "flag": "-title",
+              "desc": "Page title."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent -status-code -title"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1QFJS0856A27R77X8AX",
+      "category": "chaining",
+      "title": {
+        "uz": "dnsx bilan DNS tekshiruvi",
+        "en": "Resolve with dnsx"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | dnsx -silent -a -resp",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain'larni dnsx orqali resolve qilib, A yozuvlarini ko'rsatadi. Resolverlarga DNS so'rovlari yuboradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "A yozuvini so'raydi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Javobni ham ko'rsatadi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | dnsx -silent -a -resp"
+        },
+        "en": {
+          "summary": "Resolves subdomains with dnsx and prints A records. Sends DNS queries to resolvers.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Query A records."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Show the response."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | dnsx -silent -a -resp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1R25W188BEGF48E6CX7",
+      "category": "chaining",
+      "title": {
+        "uz": "nuclei bilan skanerlash",
+        "en": "Scan with nuclei"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent | nuclei -severity medium,high,critical",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain, tirik host va zaiflik skaneri zanjiri. Faqat ruxsat berilgan scope'da ishlating, nishonga faol so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-severity",
+              "desc": "Faqat berilgan jiddiylikdagi shablonlar."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | nuclei -severity medium,high,critical"
+        },
+        "en": {
+          "summary": "Subdomain to live host to vulnerability scan chain. Only use in authorized scope, it actively probes the target.",
+          "flags": [
+            {
+              "flag": "-severity",
+              "desc": "Only templates of given severity."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | nuclei -severity medium,high,critical"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1RK5YJV951ZMXATK0DG",
+      "category": "chaining",
+      "title": {
+        "uz": "naabu bilan port skanerlash",
+        "en": "Port scan with naabu"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | naabu -silent -top-ports 100",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'larning eng keng tarqalgan portlarini skanerlaydi. Faol skan, ruxsat kerak.",
+          "flags": [
+            {
+              "flag": "-top-ports",
+              "desc": "Eng ko'p ishlatiladigan N port."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | naabu -silent -top-ports 100"
+        },
+        "en": {
+          "summary": "Scans the most common ports of discovered subdomains. Active scan, needs authorization.",
+          "flags": [
+            {
+              "flag": "-top-ports",
+              "desc": "Scan the N most common ports."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | naabu -silent -top-ports 100"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1S56MFFP3C9XN9AST3A",
+      "category": "chaining",
+      "title": {
+        "uz": "anew bilan faqat yangilar",
+        "en": "Keep only new with anew"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | anew {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat fayl ichida yo'q subdomain'larni qo'shadi va chiqaradi. Muntazam monitoringda yangi topilmalarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Faylga yo'q qatorlarni qo'shadi va chiqaradi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | anew domains.txt"
+        },
+        "en": {
+          "summary": "Appends and prints only subdomains not already in the file. Surfaces new findings in monitoring.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Appends and prints lines not yet in the file."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | anew domains.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1SR44J6J6SK8PW51P8X",
+      "category": "chaining",
+      "title": {
+        "uz": "Amass natijasi bilan birlashtirish",
+        "en": "Merge with amass results"
+      },
+      "command": "(subfinder -d {{DOMAIN}} -silent; amass enum -passive -d {{DOMAIN}} -silent) | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki vositaning passiv natijalarini birlashtirib, noyob ro'yxat hosil qiladi. Qamrovni oshirishning oddiy usuli.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Tartiblaydi va takrorlarni olib tashlaydi."
+            }
+          ],
+          "example": "(subfinder -d example.com -silent; amass enum -passive -d example.com -silent) | sort -u"
+        },
+        "en": {
+          "summary": "Merges passive output of both tools into a unique list, a simple way to raise coverage.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Sorts and removes duplicates."
+            }
+          ],
+          "example": "(subfinder -d example.com -silent; amass enum -passive -d example.com -silent) | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1TD5N4TR91NA0S70A90",
+      "category": "chaining",
+      "title": {
+        "uz": "assetfinder bilan birlashtirish",
+        "en": "Merge with assetfinder"
+      },
+      "command": "(subfinder -d {{DOMAIN}} -silent; assetfinder --subs-only {{DOMAIN}}) | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subfinder va assetfinder natijalarini birlashtiradi. Har xil manbalar tufayli ro'yxatlar to'ldiradi.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'larni chiqaradi."
+            }
+          ],
+          "example": "(subfinder -d example.com -silent; assetfinder --subs-only example.com) | sort -u"
+        },
+        "en": {
+          "summary": "Combines subfinder and assetfinder output; their sources complement each other.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Print subdomains only."
+            }
+          ],
+          "example": "(subfinder -d example.com -silent; assetfinder --subs-only example.com) | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1V460NT1B76JSV7QX10",
+      "category": "chaining",
+      "title": {
+        "uz": "Wildcard va takrorlarni tozalash",
+        "en": "Clean wildcard noise"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | grep -v '^\\*\\.' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard (*.example.com) qatorlarini olib tashlaydi, qolganini noyoblaydi. Keyingi tool'larga toza ro'yxat beradi.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Mos kelgan qatorlarni chiqarib tashlaydi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | grep -v '^\\*\\.' | sort -u"
+        },
+        "en": {
+          "summary": "Drops wildcard entries (*.example.com) and dedupes, giving a clean list for next tools.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Excludes matching lines."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | grep -v '^\\*\\.' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1VZ0T87D2VB8V847968",
+      "category": "chaining",
+      "title": {
+        "uz": "Subdomain takeover tekshiruvi",
+        "en": "Takeover check with nuclei"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent | nuclei -t http/takeovers/ -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik subdomain'larda takeover shablonlarini ishga tushiradi. Nishonga so'rov yuboradi, scope'ni tekshiring.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Shablon yo'li yoki papkasi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | nuclei -t http/takeovers/ -silent"
+        },
+        "en": {
+          "summary": "Runs takeover templates against live subdomains. Contacts the target, check your scope.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Template path or directory."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | nuclei -t http/takeovers/ -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1WHD5RXHAES6CSX37NF",
+      "category": "chaining",
+      "title": {
+        "uz": "Natijani httpx fayliga",
+        "en": "Save live hosts"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik URL'larni faylga yozadi, keyingi skanerlar uchun kirish ro'yxati bo'ladi. Nishonga so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "httpx natija fayli."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent -o out.txt"
+        },
+        "en": {
+          "summary": "Writes live URLs to a file as input for later scans. Contacts the target.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "httpx output file."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent -o out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1X2R5W18EXQBW7CZVYX",
+      "category": "chaining",
+      "title": {
+        "uz": "Faqat tanlangan domenlar uchun",
+        "en": "Loop over a list"
+      },
+      "command": "while read -r d; do subfinder -d \"$d\" -silent; done < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir domen uchun alohida subfinder ishga tushiradi. -dL bilan farqi: har safar sozlamani alohida berish mumkin.",
+          "flags": [
+            {
+              "flag": "read -r",
+              "desc": "Qatorni xom o'qiydi."
+            }
+          ],
+          "example": "while read -r d; do subfinder -d \"$d\" -silent; done < domains.txt"
+        },
+        "en": {
+          "summary": "Runs subfinder once per domain. Unlike -dL, you can vary options per run.",
+          "flags": [
+            {
+              "flag": "read -r",
+              "desc": "Reads a raw line."
+            }
+          ],
+          "example": "while read -r d; do subfinder -d \"$d\" -silent; done < domains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1XPVEFW04XNDGYAXG34",
+      "category": "performance",
+      "title": {
+        "uz": "Thread soni",
+        "en": "Set thread count"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -t {{THREADS}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Resolve vaqtida parallel ishlovchi goroutine'lar sonini belgilaydi. Tezlik va barqarorlik o'rtasida muvozanat.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel thread'lar soni."
+            }
+          ],
+          "example": "subfinder -d example.com -all -t 50 -silent"
+        },
+        "en": {
+          "summary": "Sets concurrent goroutines used for resolving, trading speed against stability.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            }
+          ],
+          "example": "subfinder -d example.com -all -t 50 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1Y7WFRY82QFDP35M18B",
+      "category": "performance",
+      "title": {
+        "uz": "Timeout belgilash",
+        "en": "Set request timeout"
+      },
+      "command": "subfinder -d {{DOMAIN}} -timeout 30 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Manbaga so'rov uchun kutish vaqtini (sekund) belgilaydi. Sekin manbalar tufayli osilib qolmaslik uchun.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "HTTP timeout (sekund)."
+            }
+          ],
+          "example": "subfinder -d example.com -timeout 30 -silent"
+        },
+        "en": {
+          "summary": "Sets per-request timeout in seconds so slow sources don't hang the run.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "HTTP timeout in seconds."
+            }
+          ],
+          "example": "subfinder -d example.com -timeout 30 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1YV01TAX2QSKYHD40MZ",
+      "category": "performance",
+      "title": {
+        "uz": "Umumiy vaqt chegarasi",
+        "en": "Max enumeration time"
+      },
+      "command": "subfinder -d {{DOMAIN}} -all -max-time 5 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Butun enumeratsiya uchun maksimal vaqt (daqiqa). Katta -all ishga tushishlarini chegaralaydi.",
+          "flags": [
+            {
+              "flag": "-max-time",
+              "desc": "Maksimal vaqt (daqiqa)."
+            }
+          ],
+          "example": "subfinder -d example.com -all -max-time 5 -silent"
+        },
+        "en": {
+          "summary": "Limits total enumeration time in minutes, capping large -all runs.",
+          "flags": [
+            {
+              "flag": "-max-time",
+              "desc": "Max time in minutes."
+            }
+          ],
+          "example": "subfinder -d example.com -all -max-time 5 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H1ZE7WHAD15VM5J6ATS1",
+      "category": "performance",
+      "title": {
+        "uz": "Maxsus resolverlar",
+        "en": "Custom resolvers"
+      },
+      "command": "subfinder -d {{DOMAIN}} -nW -rL {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Resolve uchun o'z resolver ro'yxatingizni ishlatadi. Ishonchli resolverlar tezlik va aniqlikni oshiradi.",
+          "flags": [
+            {
+              "flag": "-rL",
+              "desc": "Resolverlar fayli."
+            },
+            {
+              "flag": "-nW",
+              "desc": "Faqat resolve bo'ladiganlar."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -rL domains.txt -silent"
+        },
+        "en": {
+          "summary": "Uses your own resolver list for resolving; trusted resolvers improve speed and accuracy.",
+          "flags": [
+            {
+              "flag": "-rL",
+              "desc": "File with resolvers."
+            },
+            {
+              "flag": "-nW",
+              "desc": "Only resolving names."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -rL domains.txt -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8R3H200JDYB2W02EJ05JG1N",
+      "category": "performance",
+      "title": {
+        "uz": "Bitta resolver ko'rsatish",
+        "en": "Specify resolvers inline"
+      },
+      "command": "subfinder -d {{DOMAIN}} -nW -r 198.51.100.1,203.0.113.1 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Resolverlarni buyruq qatorida vergul bilan beradi, fayl yaratmasdan. Misoldagi manzillar hujjatlashtirish uchun ajratilgan (RFC 5737) — o'zingizning resolver IP'laringizni qo'ying.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Vergul bilan ajratilgan resolverlar."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -r 198.51.100.1,203.0.113.1 -silent"
+        },
+        "en": {
+          "summary": "Gives resolvers inline, comma separated, without a file. The sample addresses are RFC 5737 documentation-range IPs — put your own resolver IPs here.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Comma-separated resolvers."
+            }
+          ],
+          "example": "subfinder -d example.com -nW -r 198.51.100.1,203.0.113.1 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}

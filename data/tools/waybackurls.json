@@ -1,0 +1,1938 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "waybackurls",
+    "name": "waybackurls",
+    "section": "recon",
+    "description": {
+      "uz": "tomnomnom'ning vositasi: domen (va uning subdomain'lari) uchun Wayback Machine arxivida ma'lum bo'lgan barcha URL'larni oladi.",
+      "en": "A tool by tomnomnom that fetches all known URLs for a domain and its subdomains from the Wayback Machine archive."
+    },
+    "homepage": "https://github.com/tomnomnom/waybackurls",
+    "repo": "https://github.com/tomnomnom/waybackurls",
+    "icon": {
+      "type": "letter",
+      "value": "W"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install github.com/tomnomnom/waybackurls@latest"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-usage",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy foydalanish",
+        "en": "Basic usage"
+      }
+    },
+    {
+      "slug": "filtering",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash",
+        "en": "Filtering"
+      }
+    },
+    {
+      "slug": "params",
+      "order": 30,
+      "name": {
+        "uz": "Parametrlarni ajratish",
+        "en": "Parameter extraction"
+      }
+    },
+    {
+      "slug": "piping-chains",
+      "order": 40,
+      "name": {
+        "uz": "Tool'lar zanjiri",
+        "en": "Piping chains"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RE949RV4P00VC6PGV5G9DM",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Domen uchun arxivdagi URL'lar",
+        "en": "Archived URLs for a domain"
+      },
+      "command": "waybackurls {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen va uning subdomain'lari uchun Wayback Machine'dagi barcha URL'larni chiqaradi. Nishonga so'rov yuborilmaydi.",
+          "example": "waybackurls example.com"
+        },
+        "en": {
+          "summary": "Prints every URL the Wayback Machine knows for the domain and its subdomains.",
+          "example": "waybackurls example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE95XZP9BTXYQ3PQRS3X36",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Subdomain'larsiz qidirish",
+        "en": "Skip subdomains"
+      },
+      "command": "waybackurls -no-subs {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat aynan shu domenning URL'larini oladi, subdomain'larni qo'shmaydi.",
+          "flags": [
+            {
+              "flag": "-no-subs",
+              "desc": "Subdomain'larni kiritmaslik."
+            }
+          ],
+          "example": "waybackurls -no-subs example.com"
+        },
+        "en": {
+          "summary": "Fetches only the exact domain, not its subdomains.",
+          "example": "waybackurls -no-subs example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE97R7XS0Y06HP5KFEWYV6",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Arxiv sanalari bilan",
+        "en": "With archive dates"
+      },
+      "command": "waybackurls -dates {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL oldiga arxivlangan sana qo'shadi; URL qachon mavjud bo'lganini bilish uchun.",
+          "flags": [
+            {
+              "flag": "-dates",
+              "desc": "Snapshot sanasini ko'rsatish."
+            }
+          ],
+          "example": "waybackurls -dates example.com"
+        },
+        "en": {
+          "summary": "Prefixes each URL with its archive date to see when it existed.",
+          "example": "waybackurls -dates example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE99AYXVSG22S5WYTKKPW3",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Fayl versiyalari havolalari",
+        "en": "Archived file versions"
+      },
+      "command": "waybackurls -get-versions {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL uchun arxivdagi turli snapshot versiyalarining havolalarini beradi; eski kontentni solishtirishda foydali.",
+          "flags": [
+            {
+              "flag": "-get-versions",
+              "desc": "URL'ning arxivdagi versiyalarini chiqarish."
+            }
+          ],
+          "example": "waybackurls -get-versions example.com"
+        },
+        "en": {
+          "summary": "Lists links to different archived snapshots for each URL, useful for diffing old content.",
+          "example": "waybackurls -get-versions example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9AYZAH41PW7ANQEV9G4T",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Subdomain uchun URL'lar",
+        "en": "URLs for one subdomain"
+      },
+      "command": "waybackurls {{SUBDOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta subdomain uchun arxivdagi URL'larni oladi.",
+          "example": "waybackurls api.example.com"
+        },
+        "en": {
+          "summary": "Fetches archived URLs for a single subdomain.",
+          "example": "waybackurls api.example.com"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9CFYVH3S94WR78TCWHN1",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Stdin orqali domen berish",
+        "en": "Domain via stdin"
+      },
+      "command": "echo {{DOMAIN}} | waybackurls",
+      "explanation": {
+        "uz": {
+          "summary": "Domenni argument o'rniga stdin'dan o'qiydi; boshqa buyruqlar bilan zanjirlash uchun asos.",
+          "example": "echo example.com | waybackurls"
+        },
+        "en": {
+          "summary": "Reads the domain from stdin instead of an argument, the base for chaining.",
+          "example": "echo example.com | waybackurls"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9E0WB5NJNY547C736GV5",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Domenlar ro'yxati uchun URL'lar",
+        "en": "URLs for a list of domains"
+      },
+      "command": "cat {{FILE}} | waybackurls",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir domen uchun arxiv URL'larini oladi.",
+          "example": "cat domains.txt | waybackurls"
+        },
+        "en": {
+          "summary": "Fetches archive URLs for each domain in a file.",
+          "example": "cat domains.txt | waybackurls"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9FNQEP5K61KSV7B4GWC4",
+      "category": "basic-usage",
+      "title": {
+        "uz": "URL'larni faylga saqlash",
+        "en": "Save URLs to a file"
+      },
+      "command": "waybackurls {{DOMAIN}} > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani faylga yozadi; keyingi tahlil uchun.",
+          "example": "waybackurls example.com > out.txt"
+        },
+        "en": {
+          "summary": "Writes the result to a file for later analysis.",
+          "example": "waybackurls example.com > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9H73JNJ7NEVTVW0JT9HK",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Ekranga chiqarib saqlash",
+        "en": "Show and save"
+      },
+      "command": "waybackurls {{DOMAIN}} | tee {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani ham ekranga chiqaradi, ham faylga yozadi.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Stdin'ni ham faylga, ham stdout'ga yozadi."
+            }
+          ],
+          "example": "waybackurls example.com | tee out.txt"
+        },
+        "en": {
+          "summary": "Prints results and saves them at the same time.",
+          "example": "waybackurls example.com | tee out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9JTY895N1ZWPAV63Z3W6",
+      "category": "basic-usage",
+      "title": {
+        "uz": "URL'lar sonini sanash",
+        "en": "Count URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivda nechta URL borligini tez ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "wc -l",
+              "desc": "Qatorlar soni."
+            }
+          ],
+          "example": "waybackurls example.com | wc -l"
+        },
+        "en": {
+          "summary": "Quickly shows how many URLs are in the archive.",
+          "example": "waybackurls example.com | wc -l"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9MNANGTTVGANGPFPAS0P",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Unikal URL'lar",
+        "en": "Unique URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Takroriy URL'larni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "sort -u",
+              "desc": "Saralab, takrorlarni olib tashlash."
+            }
+          ],
+          "example": "waybackurls example.com | sort -u"
+        },
+        "en": {
+          "summary": "Removes duplicate URLs.",
+          "example": "waybackurls example.com | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9P67DG7623V9NJKRXVHS",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Domenlar ro'yxati bo'yicha sikl",
+        "en": "Loop over a domain list"
+      },
+      "command": "while read -r d; do waybackurls \"$d\" > \"$d.urls.txt\"; done < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir domen uchun alohida fayl yaratadi: <DOMAIN>.urls.txt. Natijalar aralashib ketmaydi.",
+          "flags": [
+            {
+              "flag": "while read -r",
+              "desc": "Fayldan qatorma-qator o'qish."
+            }
+          ],
+          "example": "while read -r d; do waybackurls \"$d\" > \"$d.urls.txt\"; done < domains.txt"
+        },
+        "en": {
+          "summary": "Creates one result file per domain, so results never mix.",
+          "example": "while read -r d; do waybackurls \"$d\" > \"$d.urls.txt\"; done < domains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9QMVQ1QAQ0BFPPWBV799",
+      "category": "basic-usage",
+      "title": {
+        "uz": "Birinchi natijalarni ko'rish",
+        "en": "Preview the first results"
+      },
+      "command": "waybackurls {{DOMAIN}} | head -n 50",
+      "explanation": {
+        "uz": {
+          "summary": "Katta natijadan faqat dastlabki 50 qatorni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "head -n",
+              "desc": "Qatorlar soni."
+            }
+          ],
+          "example": "waybackurls example.com | head -n 50"
+        },
+        "en": {
+          "summary": "Shows only the first 50 lines of a large result.",
+          "example": "waybackurls example.com | head -n 50"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9S2YCWH8KCTXBVG1CX68",
+      "category": "filtering",
+      "title": {
+        "uz": ".js URL'larni ajratish",
+        "en": "Filter .js URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.js(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "JavaScript fayllarini topadi; endpoint va yashirin yo'llarni qidirishga asos bo'ladi.",
+          "flags": [
+            {
+              "flag": "grep -iE",
+              "desc": "Kengaytma bo'yicha regex; (\\?|$) query-stringli URL'larni ham ushlaydi."
+            }
+          ],
+          "example": "waybackurls example.com | grep -iE '\\.js(\\?|$)'"
+        },
+        "en": {
+          "summary": "Finds JavaScript files, a base for hunting endpoints and hidden paths.",
+          "example": "waybackurls example.com | grep -iE '\\.js(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9TM9SAJZDAQJ2G3HNYEH",
+      "category": "filtering",
+      "title": {
+        "uz": ".php URL'larni ajratish",
+        "en": "Filter .php URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.php(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "PHP sahifalarini ajratadi; dinamik endpoint'larni topishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "grep -iE",
+              "desc": "Kengaytma bo'yicha regex; (\\?|$) query-stringli URL'larni ham ushlaydi."
+            }
+          ],
+          "example": "waybackurls example.com | grep -iE '\\.php(\\?|$)'"
+        },
+        "en": {
+          "summary": "Extracts PHP pages, useful to spot dynamic endpoints.",
+          "example": "waybackurls example.com | grep -iE '\\.php(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9W59S7SENS8YXGCMWNRH",
+      "category": "filtering",
+      "title": {
+        "uz": ".json URL'larni ajratish",
+        "en": "Filter .json URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.json(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON fayllari va API javoblari havolalarini ajratadi.",
+          "flags": [
+            {
+              "flag": "grep -iE",
+              "desc": "Kengaytma bo'yicha regex; (\\?|$) query-stringli URL'larni ham ushlaydi."
+            }
+          ],
+          "example": "waybackurls example.com | grep -iE '\\.json(\\?|$)'"
+        },
+        "en": {
+          "summary": "Extracts JSON files and API response links.",
+          "example": "waybackurls example.com | grep -iE '\\.json(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9XTA8YWXWR3KH87026AA",
+      "category": "filtering",
+      "title": {
+        "uz": ".xml URL'larni ajratish",
+        "en": "Filter .xml URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.xml(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "XML fayllar (sitemap, konfiguratsiya, feed) havolalarini ajratadi.",
+          "flags": [
+            {
+              "flag": "grep -iE",
+              "desc": "Kengaytma bo'yicha regex; (\\?|$) query-stringli URL'larni ham ushlaydi."
+            }
+          ],
+          "example": "waybackurls example.com | grep -iE '\\.xml(\\?|$)'"
+        },
+        "en": {
+          "summary": "Extracts XML files such as sitemaps, configs and feeds.",
+          "example": "waybackurls example.com | grep -iE '\\.xml(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RE9ZCFZNNMTQJZR8X0GHTM",
+      "category": "filtering",
+      "title": {
+        "uz": "ASPX va Java sahifalari",
+        "en": "ASPX and Java pages"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.(aspx?|jsp|jspx|do|action)(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "aspx, asp, jsp, do va action kengaytmali sahifalarni ajratib, texnologiyani taxmin qilishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "grep -iE",
+              "desc": "Bir nechta kengaytmaga mos regex."
+            }
+          ],
+          "example": "waybackurls example.com | grep -iE '\\.(aspx?|jsp|jspx|do|action)(\\?|$)'"
+        },
+        "en": {
+          "summary": "Isolates aspx/asp/jsp/do/action pages to help guess the backend technology.",
+          "example": "waybackurls example.com | grep -iE '\\.(aspx?|jsp|jspx|do|action)(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA0RJ3K0D0DX0GP4TGHAA",
+      "category": "filtering",
+      "title": {
+        "uz": "Zaxira va eski fayllar",
+        "en": "Backup and old files"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.(bak|old|orig|backup|swp|sql|zip|tar|gz|7z|rar)(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "Zaxira nusxa va arxiv kengaytmali URL'larni topadi. Bu fayllar tasodifan ochiq qolgan bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "grep -iE",
+              "desc": "Zaxira kengaytmalari regex'i."
+            }
+          ],
+          "example": "waybackurls example.com | grep -iE '\\.(bak|old|orig|backup|swp|sql|zip|tar|gz|7z|rar)(\\?|$)'"
+        },
+        "en": {
+          "summary": "Finds URLs of backup and archive files that may have been left exposed.",
+          "example": "waybackurls example.com | grep -iE '\\.(bak|old|orig|backup|swp|sql|zip|tar|gz|7z|rar)(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA280VQ6DQP1T4427WXG5",
+      "category": "filtering",
+      "title": {
+        "uz": "Konfiguratsiya va log fayllari",
+        "en": "Config and log files"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.(env|ini|conf|cfg|yml|yaml|log|properties)(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "Konfiguratsiya va log kengaytmali URL'larni ajratadi.",
+          "example": "waybackurls example.com | grep -iE '\\.(env|ini|conf|cfg|yml|yaml|log|properties)(\\?|$)'"
+        },
+        "en": {
+          "summary": "Isolates URLs of config and log files.",
+          "example": "waybackurls example.com | grep -iE '\\.(env|ini|conf|cfg|yml|yaml|log|properties)(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA3R8BCRQGHFX4P171ZVV",
+      "category": "filtering",
+      "title": {
+        "uz": "Hujjat fayllari",
+        "en": "Document files"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.(pdf|docx?|xlsx?|pptx?|csv|txt)(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "Hujjat kengaytmali URL'larni ajratadi; OSINT va metadata tahlili uchun.",
+          "example": "waybackurls example.com | grep -iE '\\.(pdf|docx?|xlsx?|pptx?|csv|txt)(\\?|$)'"
+        },
+        "en": {
+          "summary": "Isolates document URLs for OSINT and metadata analysis.",
+          "example": "waybackurls example.com | grep -iE '\\.(pdf|docx?|xlsx?|pptx?|csv|txt)(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA59QMSQBPXWCAANRGXE7",
+      "category": "filtering",
+      "title": {
+        "uz": "Rasm va statik fayllarni chiqarib tashlash",
+        "en": "Exclude static assets"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -viE '\\.(png|jpe?g|gif|svg|ico|css|woff2?|ttf|eot|mp4|webp)(\\?|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "Qiziq bo'lmagan statik fayllarni olib tashlab, ro'yxatni qisqartiradi.",
+          "flags": [
+            {
+              "flag": "grep -v",
+              "desc": "Mos kelganlarni chiqarib tashlash."
+            }
+          ],
+          "example": "waybackurls example.com | grep -viE '\\.(png|jpe?g|gif|svg|ico|css|woff2?|ttf|eot|mp4|webp)(\\?|$)'"
+        },
+        "en": {
+          "summary": "Drops uninteresting static assets to shrink the list.",
+          "example": "waybackurls example.com | grep -viE '\\.(png|jpe?g|gif|svg|ico|css|woff2?|ttf|eot|mp4|webp)(\\?|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA6V0FM10S13VQG39YRWA",
+      "category": "filtering",
+      "title": {
+        "uz": "Admin va login yo'llari",
+        "en": "Admin and login paths"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '/(admin|login|signin|dashboard|panel|manage|console)'",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqaruv va autentifikatsiya bilan bog'liq yo'llarni ajratadi.",
+          "example": "waybackurls example.com | grep -iE '/(admin|login|signin|dashboard|panel|manage|console)'"
+        },
+        "en": {
+          "summary": "Isolates paths related to administration and authentication.",
+          "example": "waybackurls example.com | grep -iE '/(admin|login|signin|dashboard|panel|manage|console)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA8E0MKSN3D6DQ1VPS1BX",
+      "category": "filtering",
+      "title": {
+        "uz": "API endpoint'lari",
+        "en": "API endpoints"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '/(api|v[0-9]+|rest|graphql|swagger)(/|$)'",
+      "explanation": {
+        "uz": {
+          "summary": "API yo'llari, versiyalar va hujjat sahifalarini (swagger, graphql) topadi.",
+          "example": "waybackurls example.com | grep -iE '/(api|v[0-9]+|rest|graphql|swagger)(/|$)'"
+        },
+        "en": {
+          "summary": "Finds API paths, versions and doc pages such as swagger and graphql.",
+          "example": "waybackurls example.com | grep -iE '/(api|v[0-9]+|rest|graphql|swagger)(/|$)'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REA9TPCZHHZM6FVNGBFV1J",
+      "category": "filtering",
+      "title": {
+        "uz": "Parametrli URL'lar",
+        "en": "URLs with parameters"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '?' | grep '='",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat query-string parametrli URL'larni qoldiradi; ular test uchun eng qiziqarli.",
+          "example": "waybackurls example.com | grep '?' | grep '='"
+        },
+        "en": {
+          "summary": "Keeps only URLs with query parameters, the most interesting for testing.",
+          "example": "waybackurls example.com | grep '?' | grep '='"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAB972TJSA8GW8X5GJ8GJ",
+      "category": "filtering",
+      "title": {
+        "uz": "Faqat subdomain'dagi URL'lar",
+        "en": "URLs from one host only"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -E '^https?://{{SUBDOMAIN}}/'",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani bitta host bilan cheklaydi.",
+          "example": "waybackurls example.com | grep -E '^https?://api.example.com/'"
+        },
+        "en": {
+          "summary": "Limits results to a single host.",
+          "example": "waybackurls example.com | grep -E '^https?://api.example.com/'"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REACPQ24QQDMQZ2EZ5JZJA",
+      "category": "filtering",
+      "title": {
+        "uz": "Yo'l chuqurligi bo'yicha saralash",
+        "en": "Sort by path depth"
+      },
+      "command": "waybackurls {{DOMAIN}} | sort -u | awk -F/ '{print NF-3, $0}' | sort -rn | cut -d' ' -f2- | head -n 100",
+      "explanation": {
+        "uz": {
+          "summary": "Eng chuqur yo'lli URL'larni birinchi chiqaradi; ichki sahifalar odatda qiziqarliroq.",
+          "flags": [
+            {
+              "flag": "awk -F/",
+              "desc": "Slash bo'yicha bo'lib, yo'l chuqurligini hisoblaydi."
+            }
+          ],
+          "example": "waybackurls example.com | sort -u | awk -F/ '{print NF-3, $0}' | sort -rn | cut -d' ' -f2- | head -n 100"
+        },
+        "en": {
+          "summary": "Lists the deepest paths first; nested pages tend to be more interesting.",
+          "example": "waybackurls example.com | sort -u | awk -F/ '{print NF-3, $0}' | sort -rn | cut -d' ' -f2- | head -n 100"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAE7PZSSY2X8W73J7P7FW",
+      "category": "filtering",
+      "title": {
+        "uz": "Unikal hostlar ro'yxati",
+        "en": "Unique hosts list"
+      },
+      "command": "waybackurls {{DOMAIN}} | awk -F/ '{print $3}' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi hostlarni ajratib, arxivda uchragan subdomain'lar ro'yxatini beradi.",
+          "example": "waybackurls example.com | awk -F/ '{print $3}' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts hosts from URLs, giving subdomains seen in the archive.",
+          "example": "waybackurls example.com | awk -F/ '{print $3}' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAFQKAGWZH4441W72A02D",
+      "category": "filtering",
+      "title": {
+        "uz": "Unikal yo'llar ro'yxati",
+        "en": "Unique paths list"
+      },
+      "command": "waybackurls {{DOMAIN}} | sed -E 's#^https?://[^/]+##; s/[?#].*$//' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Host va query'ni olib tashlab, faqat yo'llar ro'yxatini beradi; wordlist yaratish uchun yaxshi.",
+          "flags": [
+            {
+              "flag": "sed -E",
+              "desc": "Kengaytirilgan regex bilan almashtirish."
+            }
+          ],
+          "example": "waybackurls example.com | sed -E 's#^https?://[^/]+##; s/[?#].*$//' | sort -u"
+        },
+        "en": {
+          "summary": "Strips host and query to leave only paths, good for building wordlists.",
+          "example": "waybackurls example.com | sed -E 's#^https?://[^/]+##; s/[?#].*$//' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAH7VXJR1MFEG0A9XZZH9",
+      "category": "filtering",
+      "title": {
+        "uz": "Yillar bo'yicha filtrlash",
+        "en": "Filter by archive year"
+      },
+      "command": "waybackurls -dates {{DOMAIN}} | grep '^2019' | cut -d' ' -f2",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat 2019-yilda arxivlangan URL'larni qoldiradi; eski funksiyalarni topish uchun.",
+          "flags": [
+            {
+              "flag": "-dates",
+              "desc": "Sana qo'shadi."
+            },
+            {
+              "flag": "cut -d' ' -f2",
+              "desc": "Sanani olib tashlaydi."
+            }
+          ],
+          "example": "waybackurls -dates example.com | grep '^2019' | cut -d' ' -f2"
+        },
+        "en": {
+          "summary": "Keeps only URLs archived in 2019 to find legacy features.",
+          "example": "waybackurls -dates example.com | grep '^2019' | cut -d' ' -f2"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAJT83J1XDGTF81JK4G3E",
+      "category": "filtering",
+      "title": {
+        "uz": "Yo'llardan wordlist yaratish",
+        "en": "Build wordlist from path segments"
+      },
+      "command": "waybackurls {{DOMAIN}} | sed -E 's#^https?://[^/]+/##; s/[?#].*$//' | tr '/' '\\n' | grep -v '^$' | sort -u > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "URL yo'llarini bo'laklarga ajratib, maqsadli so'zlar ro'yxatini yaratadi; fuzzing uchun.",
+          "flags": [
+            {
+              "flag": "tr '/' '\\n'",
+              "desc": "Slash'larni yangi qatorga almashtiradi."
+            }
+          ],
+          "example": "waybackurls example.com | sed -E 's#^https?://[^/]+/##; s/[?#].*$//' | tr '/' '\\n' | grep -v '^$' | sort -u > out.txt"
+        },
+        "en": {
+          "summary": "Splits URL paths into segments to build a target-specific wordlist for fuzzing.",
+          "example": "waybackurls example.com | sed -E 's#^https?://[^/]+/##; s/[?#].*$//' | tr '/' '\\n' | grep -v '^$' | sort -u > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAMB21ZQPH1RDQ2EF7PFR",
+      "category": "params",
+      "title": {
+        "uz": "Parametr nomlarini ajratish",
+        "en": "Extract parameter names"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -oE '[?&][^=&]+=' | tr -d '?&=' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Query-stringdagi barcha parametr nomlarining unikal ro'yxatini beradi.",
+          "flags": [
+            {
+              "flag": "grep -o",
+              "desc": "Faqat mos qismni chiqarish."
+            }
+          ],
+          "example": "waybackurls example.com | grep -oE '[?&][^=&]+=' | tr -d '?&=' | sort -u"
+        },
+        "en": {
+          "summary": "Gives a unique list of all query parameter names.",
+          "example": "waybackurls example.com | grep -oE '[?&][^=&]+=' | tr -d '?&=' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REANWGGENKQQPRYGQJQXFZ",
+      "category": "params",
+      "title": {
+        "uz": "Parametrlar chastotasi",
+        "en": "Parameter frequency"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -oE '[?&][^=&]+=' | tr -d '?&=' | sort | uniq -c | sort -rn | head -n 30",
+      "explanation": {
+        "uz": {
+          "summary": "Eng ko'p uchraydigan parametrlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "uniq -c",
+              "desc": "Takrorlarni sanaydi."
+            }
+          ],
+          "example": "waybackurls example.com | grep -oE '[?&][^=&]+=' | tr -d '?&=' | sort | uniq -c | sort -rn | head -n 30"
+        },
+        "en": {
+          "summary": "Shows the most frequent parameter names.",
+          "example": "waybackurls example.com | grep -oE '[?&][^=&]+=' | tr -d '?&=' | sort | uniq -c | sort -rn | head -n 30"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REAQMMHP73BYW19YKB5T7J",
+      "category": "params",
+      "title": {
+        "uz": "Qiymatlarni FUZZ bilan almashtirish",
+        "en": "Replace values with FUZZ"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '=' | sed -E 's/=[^&]*/=FUZZ/g' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Parametr qiymatlarini FUZZ ga almashtirib, takroriy tuzilmalarni birlashtiradi.",
+          "flags": [
+            {
+              "flag": "sed -E 's/=[^&]*/=FUZZ/g'",
+              "desc": "Har bir qiymatni FUZZ ga almashtiradi."
+            }
+          ],
+          "example": "waybackurls example.com | grep '=' | sed -E 's/=[^&]*/=FUZZ/g' | sort -u"
+        },
+        "en": {
+          "summary": "Replaces parameter values with FUZZ so repeated structures collapse into one.",
+          "example": "waybackurls example.com | grep '=' | sed -E 's/=[^&]*/=FUZZ/g' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REASCA31DX0QGQKNQAP440",
+      "category": "params",
+      "title": {
+        "uz": "Yo'l va parametr bo'yicha dedup",
+        "en": "Dedupe by path and parameter set"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '?' | sed -E 's/=[^&]*/=/g' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Qiymatlarni olib tashlab, faqat noyob yo'l+parametr kombinatsiyalarini qoldiradi; ro'yxat sezilarli kamayadi.",
+          "example": "waybackurls example.com | grep '?' | sed -E 's/=[^&]*/=/g' | sort -u"
+        },
+        "en": {
+          "summary": "Drops values and keeps unique path+parameter combinations, shrinking the list a lot.",
+          "example": "waybackurls example.com | grep '?' | sed -E 's/=[^&]*/=/g' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REB4DG19X8WD094SPCSAJS",
+      "category": "params",
+      "title": {
+        "uz": "Birinchi uchragan URL'ni qoldirish",
+        "en": "Keep first URL per path"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '?' | awk -F'?' '!seen[$1]++'",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir yo'lning faqat birinchi parametrli variantini qoldiradi.",
+          "flags": [
+            {
+              "flag": "awk '!seen[$1]++'",
+              "desc": "Kalit bo'yicha takrorlarni o'tkazib yuboradi."
+            }
+          ],
+          "example": "waybackurls example.com | grep '?' | awk -F'?' '!seen[$1]++'"
+        },
+        "en": {
+          "summary": "Keeps only the first parametrized variant of each path.",
+          "example": "waybackurls example.com | grep '?' | awk -F'?' '!seen[$1]++'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REC9YP17H84MJ17X8GJBVF",
+      "category": "params",
+      "title": {
+        "uz": "Redirect parametrli URL'lar",
+        "en": "Redirect-style parameters"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '[?&](url|redirect|redirect_uri|next|return|returnurl|dest|destination|continue|goto)='",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchini boshqa joyga yo'naltiruvchi parametrli URL'larni ajratadi; open redirect tekshiruvi uchun nomzodlar.",
+          "example": "waybackurls example.com | grep -iE '[?&](url|redirect|redirect_uri|next|return|returnurl|dest|destination|continue|goto)='"
+        },
+        "en": {
+          "summary": "Isolates URLs with redirect-type parameters, candidates for open redirect testing.",
+          "example": "waybackurls example.com | grep -iE '[?&](url|redirect|redirect_uri|next|return|returnurl|dest|destination|continue|goto)='"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RED9045H5PCAPN7QGB7AM8",
+      "category": "params",
+      "title": {
+        "uz": "Fayl yo'li parametrlari",
+        "en": "File-path style parameters"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '[?&](file|path|page|include|template|doc|folder|dir|download)='",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl yoki yo'lga o'xshash parametrli URL'larni ajratadi; path traversal/LFI nomzodlari.",
+          "example": "waybackurls example.com | grep -iE '[?&](file|path|page|include|template|doc|folder|dir|download)='"
+        },
+        "en": {
+          "summary": "Isolates parameters that look like file paths, path traversal and LFI candidates.",
+          "example": "waybackurls example.com | grep -iE '[?&](file|path|page|include|template|doc|folder|dir|download)='"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REE4749M1KBSPQVYT8ZM05",
+      "category": "params",
+      "title": {
+        "uz": "ID parametrli URL'lar",
+        "en": "ID-style parameters"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '[?&](id|uid|user|userid|account|order|invoice|doc_id)=[0-9]+'",
+      "explanation": {
+        "uz": {
+          "summary": "Raqamli identifikatorli URL'larni topadi; IDOR tekshiruvlari uchun nomzodlar.",
+          "example": "waybackurls example.com | grep -iE '[?&](id|uid|user|userid|account|order|invoice|doc_id)=[0-9]+'"
+        },
+        "en": {
+          "summary": "Finds URLs with numeric identifiers, candidates for IDOR checks.",
+          "example": "waybackurls example.com | grep -iE '[?&](id|uid|user|userid|account|order|invoice|doc_id)=[0-9]+'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REF58E6X3DV943WGPS5JSR",
+      "category": "params",
+      "title": {
+        "uz": "Qidiruv va kiritish parametrlari",
+        "en": "Search and input parameters"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '[?&](q|query|search|s|keyword|name|text|comment|message)='",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchi matni aks etishi mumkin bo'lgan parametrli URL'larni ajratadi; XSS/injection nomzodlari.",
+          "example": "waybackurls example.com | grep -iE '[?&](q|query|search|s|keyword|name|text|comment|message)='"
+        },
+        "en": {
+          "summary": "Isolates parameters that may reflect user input, XSS and injection candidates.",
+          "example": "waybackurls example.com | grep -iE '[?&](q|query|search|s|keyword|name|text|comment|message)='"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REFSCP9MMWS20DZM1Q4S1N",
+      "category": "params",
+      "title": {
+        "uz": "Autentifikatsiya bilan bog'liq parametrlar",
+        "en": "Auth-related parameters"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '[?&](token|key|api_key|apikey|secret|session|auth|password|access_token)='",
+      "explanation": {
+        "uz": {
+          "summary": "Maxfiy qiymat uzatilgan bo'lishi mumkin bo'lgan URL'larni topadi; arxivda tasodifan oshkor bo'lgan ma'lumot qidirishda.",
+          "example": "waybackurls example.com | grep -iE '[?&](token|key|api_key|apikey|secret|session|auth|password|access_token)='"
+        },
+        "en": {
+          "summary": "Finds URLs that may carry sensitive values, for spotting accidental disclosure in the archive.",
+          "example": "waybackurls example.com | grep -iE '[?&](token|key|api_key|apikey|secret|session|auth|password|access_token)='"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REGKSA8S2GQB4ZDBDKFAGX",
+      "category": "params",
+      "title": {
+        "uz": "Parametrli URL'larni faylga saqlash",
+        "en": "Save parameterized URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '?' | grep '=' | sort -u > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat parametrli unikal URL'larni faylga yozadi.",
+          "example": "waybackurls example.com | grep '?' | grep '=' | sort -u > out.txt"
+        },
+        "en": {
+          "summary": "Writes only unique parameterized URLs to a file.",
+          "example": "waybackurls example.com | grep '?' | grep '=' | sort -u > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REHH29QV4BQ8035Z90NW0X",
+      "category": "params",
+      "title": {
+        "uz": "Bitta parametr uchun qiymatlar",
+        "en": "Values of one parameter"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -oE '[?&]id=[^&]*' | cut -d= -f2 | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan parametrda (misolda id) uchragan qiymatlarni ro'yxatlaydi; qiymat formatini tushunishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "cut -d= -f2",
+              "desc": "Tenglikdan keyingi qiymatni oladi."
+            }
+          ],
+          "example": "waybackurls example.com | grep -oE '[?&]id=[^&]*' | cut -d= -f2 | sort -u"
+        },
+        "en": {
+          "summary": "Lists values seen for one parameter (id here) to understand value formats.",
+          "example": "waybackurls example.com | grep -oE '[?&]id=[^&]*' | cut -d= -f2 | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REJPCFRM6B7CR4T5PK3W18",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Subdomain topib, so'ng arxiv URL'lari",
+        "en": "Find subdomains then archive URLs"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | waybackurls | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "subfinder topgan subdomain'lar uchun arxiv URL'larini oladi. Domenning o'zi bilan cheklanmaydi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqarish."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | waybackurls | sort -u"
+        },
+        "en": {
+          "summary": "Fetches archive URLs for every subdomain found by subfinder.",
+          "example": "subfinder -d example.com -silent | waybackurls | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REKQJZXXB0NJ3VA60N9X73",
+      "category": "piping-chains",
+      "title": {
+        "uz": "assetfinder bilan zanjir",
+        "en": "Chain with assetfinder"
+      },
+      "command": "assetfinder --subs-only {{DOMAIN}} | waybackurls | sort -u > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "assetfinder natijasini waybackurls'ga beradi va unikal URL'larni saqlaydi.",
+          "flags": [
+            {
+              "flag": "--subs-only",
+              "desc": "Faqat subdomain'larni chiqarish."
+            }
+          ],
+          "example": "assetfinder --subs-only example.com | waybackurls | sort -u > out.txt"
+        },
+        "en": {
+          "summary": "Feeds assetfinder output to waybackurls and saves the unique URLs.",
+          "example": "assetfinder --subs-only example.com | waybackurls | sort -u > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REM2SQWXK165BSMEXZW5XY",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Yangi URL'larni anew bilan qo'shish",
+        "en": "Append only new URLs with anew"
+      },
+      "command": "waybackurls {{DOMAIN}} | anew {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat faylda hali yo'q URL'larni qo'shadi va ekranga chiqaradi; takroriy skanlarda o'zgarishlarni kuzatish uchun.",
+          "flags": [
+            {
+              "flag": "anew",
+              "desc": "Fayldagi mavjud qatorlarni o'tkazib, yangilarini qo'shadi."
+            }
+          ],
+          "example": "waybackurls example.com | anew out.txt"
+        },
+        "en": {
+          "summary": "Adds only URLs not yet in the file and prints them, good for tracking changes over repeated runs.",
+          "example": "waybackurls example.com | anew out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REM4DRHXBMN3V3BHR70XMZ",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Tirik URL'larni httpx bilan topish",
+        "en": "Find live URLs with httpx"
+      },
+      "command": "waybackurls {{DOMAIN}} | httpx -silent -mc 200",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivdagi URL'lardan hozir 200 javob beradiganlarini qoldiradi. Bu qadam nishonga so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Faqat shu status kodlarini qoldirish."
+            }
+          ],
+          "example": "waybackurls example.com | httpx -silent -mc 200",
+          "notes": "httpx nishonga to'g'ridan-to'g'ri so'rov yuboradi."
+        },
+        "en": {
+          "summary": "Keeps archive URLs that currently answer 200. This step sends requests to the target.",
+          "example": "waybackurls example.com | httpx -silent -mc 200"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REM5XYGJ357W8C6H7FASA8",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Status kod va sarlavha bilan tekshirish",
+        "en": "Probe with status and title"
+      },
+      "command": "waybackurls {{DOMAIN}} | httpx -silent -sc -title -cl",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL uchun status, sarlavha va kontent uzunligini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kod."
+            },
+            {
+              "flag": "-title",
+              "desc": "Sahifa sarlavhasi."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Content-Length."
+            }
+          ],
+          "example": "waybackurls example.com | httpx -silent -sc -title -cl",
+          "notes": "httpx nishonga so'rov yuboradi."
+        },
+        "en": {
+          "summary": "Shows status, title and content length for each URL.",
+          "example": "waybackurls example.com | httpx -silent -sc -title -cl"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REM7H44771E6DG5GCV3RR2",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Tirik JS fayllar",
+        "en": "Live JavaScript files"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE '\\.js(\\?|$)' | sort -u | httpx -silent -mc 200 | tee {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivdagi JS fayllarning hozir mavjudlarini topib saqlaydi; keyin endpoint tahlili uchun.",
+          "example": "waybackurls example.com | grep -iE '\\.js(\\?|$)' | sort -u | httpx -silent -mc 200 | tee out.txt",
+          "notes": "Faylga so'rov yuboriladi."
+        },
+        "en": {
+          "summary": "Finds which archived JS files still exist and saves them for endpoint analysis.",
+          "example": "waybackurls example.com | grep -iE '\\.js(\\?|$)' | sort -u | httpx -silent -mc 200 | tee out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REM8XZ8JW53XVBQW8YGCCN",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Hozir 404 bo'lgan URL'lar",
+        "en": "URLs now returning 404"
+      },
+      "command": "waybackurls {{DOMAIN}} | sort -u | httpx -silent -mc 404",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivda bor, lekin hozir yo'q sahifalarni topadi; eski, olib tashlangan funksiyalar izi.",
+          "example": "waybackurls example.com | sort -u | httpx -silent -mc 404"
+        },
+        "en": {
+          "summary": "Finds pages present in the archive but gone now, traces of removed features.",
+          "example": "waybackurls example.com | sort -u | httpx -silent -mc 404"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMACJQ86ED7FCZDMXRXSD",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Redirect qiluvchi URL'lar",
+        "en": "URLs that redirect"
+      },
+      "command": "waybackurls {{DOMAIN}} | sort -u | httpx -silent -mc 301,302,307,308 -sc",
+      "explanation": {
+        "uz": {
+          "summary": "Hozir redirect qaytaradigan arxiv URL'larini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Status kod filtri."
+            }
+          ],
+          "example": "waybackurls example.com | sort -u | httpx -silent -mc 301,302,307,308 -sc"
+        },
+        "en": {
+          "summary": "Shows archive URLs that currently return redirects.",
+          "example": "waybackurls example.com | sort -u | httpx -silent -mc 301,302,307,308 -sc"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMC1Q9AQW6CPNTX97FHE8",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Parallel curl bilan status tekshirish",
+        "en": "Parallel status check with curl"
+      },
+      "command": "waybackurls {{DOMAIN}} | sort -u | xargs -P {{THREADS}} -I{} curl -s -o /dev/null -w '%{http_code} {}\\n' {}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL ga parallel so'rov yuborib, status kod va URL'ni chiqaradi.",
+          "flags": [
+            {
+              "flag": "xargs -P",
+              "desc": "Parallel jarayonlar soni."
+            },
+            {
+              "flag": "-w",
+              "desc": "curl chiqish formati."
+            }
+          ],
+          "example": "waybackurls example.com | sort -u | xargs -P 20 -I{} curl -s -o /dev/null -w '%{http_code} {}\\n' {}",
+          "notes": "Ko'p so'rov yuboradi; threads sonini ehtiyotkorlik bilan tanlang."
+        },
+        "en": {
+          "summary": "Sends parallel requests per URL and prints status code and URL.",
+          "example": "waybackurls example.com | sort -u | xargs -P 20 -I{} curl -s -o /dev/null -w '%{http_code} {}\\n' {}"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMDM0C1KFGK2EVY85QT7X",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Ro'yxatdagi barcha domenlar uchun yagona fayl",
+        "en": "One deduped file for a domain list"
+      },
+      "command": "cat {{FILE}} | waybackurls | sort -u > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p domen uchun URL'larni yig'ib, bitta unikal faylga saqlaydi.",
+          "example": "cat domains.txt | waybackurls | sort -u > out.txt"
+        },
+        "en": {
+          "summary": "Collects URLs for many domains into one deduplicated file.",
+          "example": "cat domains.txt | waybackurls | sort -u > out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMF3P2YP1WF6545Q8EYHH",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Subdomain ro'yxati bilan -no-subs sikli",
+        "en": "No-subs loop over subdomains"
+      },
+      "command": "cat {{FILE}} | while read -r h; do waybackurls -no-subs \"$h\"; done | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi har bir host uchun faqat o'zining URL'larini oladi, natijalar bir-birini takrorlamaydi.",
+          "flags": [
+            {
+              "flag": "-no-subs",
+              "desc": "Subdomain'larni kiritmaslik."
+            }
+          ],
+          "example": "cat subdomains.txt | while read -r h; do waybackurls -no-subs \"$h\"; done | sort -u"
+        },
+        "en": {
+          "summary": "For each host fetches only its own URLs so results do not overlap.",
+          "example": "cat subdomains.txt | while read -r h; do waybackurls -no-subs \"$h\"; done | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMH4DPH6C9NWTN5J4WDM0",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Parametrlarni qiymat bilan httpx'ga uzatish",
+        "en": "Parameter URLs to httpx"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '=' | sed -E 's/=[^&]*/=1/g' | sort -u | httpx -silent -mc 200",
+      "explanation": {
+        "uz": {
+          "summary": "Parametrli URL'larni normallashtirib, hozir ishlayotganlarini topadi.",
+          "example": "waybackurls example.com | grep '=' | sed -E 's/=[^&]*/=1/g' | sort -u | httpx -silent -mc 200"
+        },
+        "en": {
+          "summary": "Normalizes parameterized URLs and finds those that still work.",
+          "example": "waybackurls example.com | grep '=' | sed -E 's/=[^&]*/=1/g' | sort -u | httpx -silent -mc 200"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMJP0C5JB8Q16M5D5Y40J",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Nuclei uchun nomzod URL'lar",
+        "en": "Candidate URLs for nuclei"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep '=' | sort -u | httpx -silent -mc 200 > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Tirik parametrli URL'larni faylga yig'adi; keyin skaner yoki fuzzer'ga berish uchun.",
+          "example": "waybackurls example.com | grep '=' | sort -u | httpx -silent -mc 200 > out.txt"
+        },
+        "en": {
+          "summary": "Collects live parameterized URLs into a file to feed a scanner or fuzzer later.",
+          "example": "waybackurls example.com | grep '=' | sort -u | httpx -silent -mc 200 > out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMM58FBFKQ8APP2J4TPVW",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Arxiv URL'larida maxfiy so'zlar qidirish",
+        "en": "Keyword hunt in archive URLs"
+      },
+      "command": "waybackurls {{DOMAIN}} | grep -iE 'backup|dump|private|internal|staging|dev|test|secret' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "URL ichida ichki yoki sezgir ma'noli so'zlari bor yo'llarni ajratadi.",
+          "example": "waybackurls example.com | grep -iE 'backup|dump|private|internal|staging|dev|test|secret' | sort -u"
+        },
+        "en": {
+          "summary": "Isolates URLs whose paths contain internal or sensitive-sounding words.",
+          "example": "waybackurls example.com | grep -iE 'backup|dump|private|internal|staging|dev|test|secret' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8REMNSV1ZA7KJFQRA14F2K6",
+      "category": "piping-chains",
+      "title": {
+        "uz": "Subdomain'lar bo'yicha hisobot",
+        "en": "Per-host URL count"
+      },
+      "command": "waybackurls {{DOMAIN}} | awk -F/ '{print $3}' | sort | uniq -c | sort -rn | head -n 20",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi subdomain'da eng ko'p arxiv URL'i borligini ko'rsatadi; asosiy e'tibor nomzodlarini topadi.",
+          "example": "waybackurls example.com | awk -F/ '{print $3}' | sort | uniq -c | sort -rn | head -n 20"
+        },
+        "en": {
+          "summary": "Shows which subdomains have the most archived URLs to prioritize attention.",
+          "example": "waybackurls example.com | awk -F/ '{print $3}' | sort | uniq -c | sort -rn | head -n 20"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}

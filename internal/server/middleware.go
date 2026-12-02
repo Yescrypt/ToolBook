@@ -48,7 +48,12 @@ func (s *Server) csrfCheck(next http.Handler) http.Handler {
 			return
 		}
 		if origin := r.Header.Get("Origin"); origin != "" {
-			if _, ok := s.cfg.AllowedHosts[strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://")]; !ok {
+			host := strings.TrimPrefix(strings.TrimPrefix(origin, "https://"), "http://")
+			_, allowed := s.cfg.AllowedHosts[host]
+			if !allowed {
+				_, allowed = s.cfg.DevOrigins[host]
+			}
+			if !allowed {
 				http.Error(w, "forbidden", http.StatusForbidden)
 				return
 			}
@@ -73,7 +78,10 @@ const defaultAPIBodyLimit = 1 << 20 // 1 MB
 // bodyLimit rejects oversized /api/v1 request bodies before handlers read them.
 func (s *Server) bodyLimit(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/api/v1/") {
+		// domains.txt upload and the bulk-import endpoints set their own 5 MB
+		// limit (SPEC §8.3, §14.1.8); a wrapped reader can't raise this one.
+		if strings.HasPrefix(r.URL.Path, "/api/v1/") && r.URL.Path != "/api/v1/targets/file" &&
+			!strings.HasPrefix(r.URL.Path, "/api/v1/import/") {
 			r.Body = http.MaxBytesReader(w, r.Body, defaultAPIBodyLimit)
 		}
 		next.ServeHTTP(w, r)

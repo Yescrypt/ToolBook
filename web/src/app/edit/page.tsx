@@ -1,0 +1,14 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+import { Suspense } from 'react';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { EditPageClient } from './EditPageClient';
+
+export default function EditPage() {
+  return (
+    <Suspense fallback={<Skeleton className="h-32 w-full" />}>
+      <EditPageClient />
+    </Suspense>
+  );
+}

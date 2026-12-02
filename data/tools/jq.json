@@ -1,0 +1,3370 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "jq",
+    "name": "jq",
+    "section": "basic",
+    "description": {
+      "uz": "Buyruq qatoridagi JSON protsessor: JSON'ni filtrlaydi, o'zgartiradi va CSV/TSV'ga aylantiradi. httpx, subfinder, naabu, nuclei kabi vositalarning JSON chiqishini tahlil qilishda asosiy yordamchi.",
+      "en": "A command-line JSON processor: filters, reshapes and converts JSON to CSV/TSV. The everyday helper for analysing JSON output from tools such as httpx, subfinder, naabu and nuclei."
+    },
+    "homepage": "https://jqlang.org",
+    "repo": "https://github.com/jqlang/jq",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install jq"
+      },
+      {
+        "method": "brew",
+        "command": "brew install jq"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "filter",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va qidirish",
+        "en": "Filtering & searching"
+      }
+    },
+    {
+      "slug": "transform",
+      "order": 30,
+      "name": {
+        "uz": "O'zgartirish va guruhlash",
+        "en": "Transform & group"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 40,
+      "name": {
+        "uz": "Chiqish formatlari",
+        "en": "Output formats"
+      }
+    },
+    {
+      "slug": "recon",
+      "order": 50,
+      "name": {
+        "uz": "Vosita chiqishini tahlil qilish",
+        "en": "Parsing tool output"
+      }
+    },
+    {
+      "slug": "vars",
+      "order": 60,
+      "name": {
+        "uz": "O'zgaruvchilar va fayllar",
+        "en": "Variables & files"
+      }
+    },
+    {
+      "slug": "advanced",
+      "order": 70,
+      "name": {
+        "uz": "Ilg'or",
+        "en": "Advanced"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V4WNJ8R0G7D2GZWRSNH8RP",
+      "category": "basics",
+      "title": {
+        "uz": "JSON'ni chiroyli chiqarish",
+        "en": "Pretty-print JSON"
+      },
+      "command": "jq . {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni o'qib, indent va ranglar bilan chiqaradi. Bir qatorli JSON'ni o'qish uchun birinchi qadam; xato bo'lsa sintaksis xatosini ham ko'rsatadi.",
+          "flags": [
+            {
+              "flag": ".",
+              "desc": "Identity filtr: kirishni o'zgartirmaydi."
+            }
+          ],
+          "example": "jq . results.json"
+        },
+        "en": {
+          "summary": "Reads a file and prints it indented and colored. The first step for reading single-line JSON; it also reports syntax errors.",
+          "flags": [
+            {
+              "flag": ".",
+              "desc": "Identity filter: passes input through unchanged."
+            }
+          ],
+          "example": "jq . results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNJV2DVC4PA2XH9ZVQ39",
+      "category": "basics",
+      "title": {
+        "uz": "Pipe orqali chiroyli chiqarish",
+        "en": "Pretty-print from a pipe"
+      },
+      "command": "curl -s {{URL}}/api | jq .",
+      "explanation": {
+        "uz": {
+          "summary": "curl javobini jq'ga uzatib o'qiladigan ko'rinishga keltiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "curl'da progress'ni o'chiradi."
+            }
+          ],
+          "example": "curl -s https://example.com/api | jq ."
+        },
+        "en": {
+          "summary": "Pipes a curl response into jq to make it readable.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silences curl's progress meter."
+            }
+          ],
+          "example": "curl -s https://example.com/api | jq ."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNKDPCJEBBC29SEEZE25",
+      "category": "basics",
+      "title": {
+        "uz": "Maydonni olish",
+        "en": "Extract a field"
+      },
+      "command": "jq '.name' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Obyektdan bitta kalit qiymatini oladi.",
+          "flags": [
+            {
+              "flag": ".name",
+              "desc": "`name` kaliti qiymati."
+            }
+          ],
+          "example": "jq '.name' results.json"
+        },
+        "en": {
+          "summary": "Pulls the value of a single key from an object.",
+          "flags": [
+            {
+              "flag": ".name",
+              "desc": "Value of the `name` key."
+            }
+          ],
+          "example": "jq '.name' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNKXRSBVEAXA74FPCFTK",
+      "category": "basics",
+      "title": {
+        "uz": "Ichma-ich maydon",
+        "en": "Nested field"
+      },
+      "command": "jq '.server | .version' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nuqta bilan ichki obyektga kiradi.",
+          "flags": [],
+          "example": "jq '.server | .version' results.json"
+        },
+        "en": {
+          "summary": "Dives into nested objects with dots.",
+          "flags": [],
+          "example": "jq '.server | .version' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNMC9Y7AEQBQZCW48DRQ",
+      "category": "basics",
+      "title": {
+        "uz": "Massiv elementi va bo'lagi",
+        "en": "Array index and slice"
+      },
+      "command": "jq '.[0], .[1:3]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi elementni va 1-dan 3-gacha (3 kirmaydi) bo'lakni oladi.",
+          "flags": [
+            {
+              "flag": ".[0]",
+              "desc": "Indeks bo'yicha element."
+            },
+            {
+              "flag": ".[1:3]",
+              "desc": "Bo'lak (slice)."
+            }
+          ],
+          "example": "jq '.[0], .[1:3]' results.json"
+        },
+        "en": {
+          "summary": "Gets the first element and the slice from index 1 up to (not including) 3.",
+          "flags": [
+            {
+              "flag": ".[0]",
+              "desc": "Element by index."
+            },
+            {
+              "flag": ".[1:3]",
+              "desc": "Slice."
+            }
+          ],
+          "example": "jq '.[0], .[1:3]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNMWDSD59XP1Z9FMK2H3",
+      "category": "basics",
+      "title": {
+        "uz": "Massivni yoyish",
+        "en": "Iterate over an array"
+      },
+      "command": "jq '.[]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Massiv elementlarini alohida natija sifatida chiqaradi; ko'p filtrlarning asosi.",
+          "flags": [
+            {
+              "flag": ".[]",
+              "desc": "Massiv/obyekt qiymatlarini yoyadi."
+            }
+          ],
+          "example": "jq '.[]' results.json"
+        },
+        "en": {
+          "summary": "Emits each array element as a separate result; the base of most filters.",
+          "flags": [
+            {
+              "flag": ".[]",
+              "desc": "Iterates over array/object values."
+            }
+          ],
+          "example": "jq '.[]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNNA9T0A5Y9K60YY19P0",
+      "category": "basics",
+      "title": {
+        "uz": "Kalitlar ro'yxati",
+        "en": "List object keys"
+      },
+      "command": "jq 'keys' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Noma'lum tuzilmali JSON'da qanday maydonlar borligini ko'rish uchun.",
+          "flags": [
+            {
+              "flag": "keys",
+              "desc": "Kalitlarni alifbo tartibida beradi."
+            }
+          ],
+          "example": "jq 'keys' results.json"
+        },
+        "en": {
+          "summary": "Shows which fields exist when you meet an unfamiliar JSON structure.",
+          "flags": [
+            {
+              "flag": "keys",
+              "desc": "Returns keys in sorted order."
+            }
+          ],
+          "example": "jq 'keys' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNNT8MB1BE7JFKNERGQ0",
+      "category": "basics",
+      "title": {
+        "uz": "Massiv uzunligi",
+        "en": "Count array items"
+      },
+      "command": "jq 'length' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Massivdagi elementlar yoki obyektdagi kalitlar sonini beradi.",
+          "flags": [],
+          "example": "jq 'length' results.json"
+        },
+        "en": {
+          "summary": "Returns the number of array items or object keys.",
+          "flags": [],
+          "example": "jq 'length' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNPC0MB1V4VYKEF2DYSW",
+      "category": "basics",
+      "title": {
+        "uz": "Tur aniqlash",
+        "en": "Show value types"
+      },
+      "command": "jq '.[] | type' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har element turini (object, string, number...) ko'rsatadi.",
+          "flags": [],
+          "example": "jq '.[] | type' results.json"
+        },
+        "en": {
+          "summary": "Shows the type (object, string, number...) of each element.",
+          "flags": [],
+          "example": "jq '.[] | type' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNQ4NC81RGQ1SC1VFK8E",
+      "category": "basics",
+      "title": {
+        "uz": "Kalitsiz xatoni yashirish",
+        "en": "Optional access"
+      },
+      "command": "jq '.[].title?' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "`?` yordamida kalit yoki tur mos kelmaganda xato o'rniga o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "?",
+              "desc": "Xatoni yutadi."
+            }
+          ],
+          "example": "jq '.[].title?' results.json"
+        },
+        "en": {
+          "summary": "The `?` suppresses errors when a key or type does not match, skipping the item instead.",
+          "flags": [
+            {
+              "flag": "?",
+              "desc": "Swallows errors."
+            }
+          ],
+          "example": "jq '.[].title?' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNR0NDPSN08A4H703VSE",
+      "category": "basics",
+      "title": {
+        "uz": "Fayl JSON ekanini tekshirish",
+        "en": "Validate JSON syntax"
+      },
+      "command": "jq -e . {{FILE}} > /dev/null && echo valid",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl to'g'ri JSON bo'lsa 'valid' chiqaradi. Skriptlarda kirishni tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Oxirgi natija false/null bo'lsa yoki xato bo'lsa exit kodi nolga teng bo'lmaydi."
+            }
+          ],
+          "example": "jq -e . results.json > /dev/null && echo valid"
+        },
+        "en": {
+          "summary": "Prints 'valid' if the file is well-formed JSON. For input checks in scripts.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Sets a nonzero exit code when the last result is false/null or on error."
+            }
+          ],
+          "example": "jq -e . results.json > /dev/null && echo valid"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNRGKQC3XB6QDZF72RG6",
+      "category": "filter",
+      "title": {
+        "uz": "Shart bo'yicha tanlash",
+        "en": "Select by condition"
+      },
+      "command": "jq '.[] | select(.status_code == 200)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat shartga mos elementlarni qoldiradi. jq'dagi eng ko'p ishlatiladigan filtr.",
+          "flags": [
+            {
+              "flag": "select()",
+              "desc": "Shart rost bo'lsa elementni o'tkazadi."
+            }
+          ],
+          "example": "jq '.[] | select(.status_code == 200)' results.json"
+        },
+        "en": {
+          "summary": "Keeps only elements matching a condition. The most used jq filter.",
+          "flags": [
+            {
+              "flag": "select()",
+              "desc": "Passes an element when the condition is true."
+            }
+          ],
+          "example": "jq '.[] | select(.status_code == 200)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNRZ9DN6JKHP42GMJB8M",
+      "category": "filter",
+      "title": {
+        "uz": "Bir nechta shart",
+        "en": "Combine conditions"
+      },
+      "command": "jq '.[] | select(.status_code >= 400 and .status_code < 500)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "`and`, `or`, `not` bilan shartlarni birlashtiradi (bu yerda 4xx javoblar).",
+          "flags": [],
+          "example": "jq '.[] | select(.status_code >= 400 and .status_code < 500)' results.json"
+        },
+        "en": {
+          "summary": "Combines conditions with `and`, `or`, `not` (here: 4xx responses).",
+          "flags": [],
+          "example": "jq '.[] | select(.status_code >= 400 and .status_code < 500)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNSEC52RZDYX689F727M",
+      "category": "filter",
+      "title": {
+        "uz": "Matn ichida qidirish",
+        "en": "Substring match"
+      },
+      "command": "jq '.[] | select(.title | contains(\"Login\"))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maydon matni ichida qism satr bor elementlarni tanlaydi (katta-kichik harf farqlanadi).",
+          "flags": [
+            {
+              "flag": "contains()",
+              "desc": "Qism satr borligini tekshiradi."
+            }
+          ],
+          "example": "jq '.[] | select(.title | contains(\"Login\"))' results.json"
+        },
+        "en": {
+          "summary": "Selects elements whose field contains a substring (case-sensitive).",
+          "flags": [
+            {
+              "flag": "contains()",
+              "desc": "Checks for a substring."
+            }
+          ],
+          "example": "jq '.[] | select(.title | contains(\"Login\"))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNT5K6DF4AXW5BCMBRJB",
+      "category": "filter",
+      "title": {
+        "uz": "Regex bilan tanlash",
+        "en": "Select with a regex"
+      },
+      "command": "jq '.[] | select(.url | test(\"admin|login\"; \"i\"))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL ichida admin yoki login so'zlari bor yozuvlarni katta-kichik harfga e'tiborsiz topadi.",
+          "flags": [
+            {
+              "flag": "test()",
+              "desc": "Regex mosligini tekshiradi."
+            },
+            {
+              "flag": "\"i\"",
+              "desc": "Case-insensitive flag."
+            }
+          ],
+          "example": "jq '.[] | select(.url | test(\"admin|login\"; \"i\"))' results.json"
+        },
+        "en": {
+          "summary": "Finds records whose URL contains admin or login, ignoring case.",
+          "flags": [
+            {
+              "flag": "test()",
+              "desc": "Tests for a regex match."
+            },
+            {
+              "flag": "\"i\"",
+              "desc": "Case-insensitive flag."
+            }
+          ],
+          "example": "jq '.[] | select(.url | test(\"admin|login\"; \"i\"))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNTTCKDR9ZTY9GBGGTEN",
+      "category": "filter",
+      "title": {
+        "uz": "Satr boshi/oxiri",
+        "en": "Starts/ends with"
+      },
+      "command": "jq -r '.[] | select(.host | endswith(\".example.com\")) | .host' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan domen osti hostlarini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "endswith()",
+              "desc": "Satr shu bilan tugasa rost."
+            }
+          ],
+          "example": "jq -r '.[] | select(.host | endswith(\".example.com\")) | .host' results.json"
+        },
+        "en": {
+          "summary": "Extracts only hosts under the given domain.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "endswith()",
+              "desc": "True if the string ends with the argument."
+            }
+          ],
+          "example": "jq -r '.[] | select(.host | endswith(\".example.com\")) | .host' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNVMVTGKTMVQRJ3PTDZA",
+      "category": "filter",
+      "title": {
+        "uz": "Maydon mavjudligini tekshirish",
+        "en": "Select where a field exists"
+      },
+      "command": "jq '.[] | select(has(\"tech\"))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan kalit mavjud bo'lgan yozuvlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "has()",
+              "desc": "Obyektda kalit borligini tekshiradi."
+            }
+          ],
+          "example": "jq '.[] | select(has(\"tech\"))' results.json"
+        },
+        "en": {
+          "summary": "Keeps records that contain the given key.",
+          "flags": [
+            {
+              "flag": "has()",
+              "desc": "Checks that the object has the key."
+            }
+          ],
+          "example": "jq '.[] | select(has(\"tech\"))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNW9GZNJHKCDACN8RCQ4",
+      "category": "filter",
+      "title": {
+        "uz": "Bo'sh va null qiymatlarni chiqarib tashlash",
+        "en": "Drop null and empty values"
+      },
+      "command": "jq '[.[] | select(.title != null and .title != \"\")]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sarlavhasi yo'q yozuvlarni olib tashlab, yangi massiv qaytaradi.",
+          "flags": [],
+          "example": "jq '[.[] | select(.title != null and .title != \"\")]' results.json"
+        },
+        "en": {
+          "summary": "Drops records without a title and returns a new array.",
+          "flags": [],
+          "example": "jq '[.[] | select(.title != null and .title != \"\")]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNWX8PRHT2V48Q5D0HPV",
+      "category": "filter",
+      "title": {
+        "uz": "Massiv ichida qiymat borligi",
+        "en": "Match values in an array field"
+      },
+      "command": "jq '.[] | select(.tech | index(\"nginx\"))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Massiv maydonida (masalan texnologiyalar) berilgan qiymat bor yozuvlarni topadi.",
+          "flags": [
+            {
+              "flag": "index()",
+              "desc": "Massivdan qiymat indeksini qaytaradi; topilmasa null."
+            }
+          ],
+          "example": "jq '.[] | select(.tech | index(\"nginx\"))' results.json"
+        },
+        "en": {
+          "summary": "Finds records whose array field (for example technologies) contains a value.",
+          "flags": [
+            {
+              "flag": "index()",
+              "desc": "Returns the index of a value, or null if absent."
+            }
+          ],
+          "example": "jq '.[] | select(.tech | index(\"nginx\"))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNXH0Z0YTBTHVWVVVZF7",
+      "category": "filter",
+      "title": {
+        "uz": "Birinchi N ta natija",
+        "en": "Limit results"
+      },
+      "command": "jq -c 'limit(5; .[])' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katta massivdan faqat dastlabki 5 tasini oladi va to'xtaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har natijani bir qatorda (compact) chiqaradi."
+            },
+            {
+              "flag": "limit(n; f)",
+              "desc": "f'dan n ta natija."
+            }
+          ],
+          "example": "jq -c 'limit(5; .[])' results.json"
+        },
+        "en": {
+          "summary": "Takes only the first five items of a big array and stops.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Prints each result compactly on one line."
+            },
+            {
+              "flag": "limit(n; f)",
+              "desc": "First n results of f."
+            }
+          ],
+          "example": "jq -c 'limit(5; .[])' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNY3WM9ATG39NHGG27KK",
+      "category": "filter",
+      "title": {
+        "uz": "Rekursiv qidiruv",
+        "en": "Recursive search"
+      },
+      "command": "jq '.. | .url? // empty' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chuqur ichma-ich tuzilmadagi barcha `url` maydonlarini topadi.",
+          "flags": [
+            {
+              "flag": "..",
+              "desc": "Rekursiv tushish."
+            },
+            {
+              "flag": "// empty",
+              "desc": "Qiymat yo'q bo'lsa hech narsa chiqarmaydi."
+            }
+          ],
+          "example": "jq '.. | .url? // empty' results.json"
+        },
+        "en": {
+          "summary": "Finds every `url` field in a deeply nested structure.",
+          "flags": [
+            {
+              "flag": "..",
+              "desc": "Recursive descent."
+            },
+            {
+              "flag": "// empty",
+              "desc": "Emits nothing when no value exists."
+            }
+          ],
+          "example": "jq '.. | .url? // empty' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNYKZT9FCJ9GA5AE33KG",
+      "category": "filter",
+      "title": {
+        "uz": "Yo'l bo'yicha topish",
+        "en": "Find paths to a value"
+      },
+      "command": "jq -c 'paths(type == \"string\" and test(\"admin\"))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qiymati 'admin' bo'lgan matnlargacha yo'llarni qaytaradi; katta JSON'da qayerda ekanini topadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har natijani bir qatorda (compact) chiqaradi."
+            },
+            {
+              "flag": "paths()",
+              "desc": "Shartga mos barcha yo'llar."
+            }
+          ],
+          "example": "jq -c 'paths(type == \"string\" and test(\"admin\"))' results.json"
+        },
+        "en": {
+          "summary": "Returns paths to strings that contain 'admin'; shows where something lives in a large JSON.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Prints each result compactly on one line."
+            },
+            {
+              "flag": "paths()",
+              "desc": "All paths matching the condition."
+            }
+          ],
+          "example": "jq -c 'paths(type == \"string\" and test(\"admin\"))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNZ691MN0EX8M8AQPWWB",
+      "category": "transform",
+      "title": {
+        "uz": "Maydonni ajratib massiv qilish",
+        "en": "Map to a list of values"
+      },
+      "command": "jq '[.[] | .host]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har elementdan bitta maydonni olib, yangi massiv yig'adi.",
+          "flags": [],
+          "example": "jq '[.[] | .host]' results.json"
+        },
+        "en": {
+          "summary": "Collects one field from every element into a new array.",
+          "flags": [],
+          "example": "jq '[.[] | .host]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WNZQ2XFBXR1FD5QWKMAQ",
+      "category": "transform",
+      "title": {
+        "uz": "map bilan qisqa yozuv",
+        "en": "Shortcut with map"
+      },
+      "command": "jq 'map(.port)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "`[.[] | ...]` ning qisqa varianti.",
+          "flags": [
+            {
+              "flag": "map()",
+              "desc": "Har elementga filtr qo'llaydi."
+            }
+          ],
+          "example": "jq 'map(.port)' results.json"
+        },
+        "en": {
+          "summary": "A shorter form of `[.[] | ...]`.",
+          "flags": [
+            {
+              "flag": "map()",
+              "desc": "Applies a filter to every element."
+            }
+          ],
+          "example": "jq 'map(.port)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP07GRH30Z63ZA48B44M",
+      "category": "transform",
+      "title": {
+        "uz": "Yangi obyekt qurish",
+        "en": "Build a new object"
+      },
+      "command": "jq '.[] | {host: .host, code: .status_code}' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat kerakli maydonlardan yangi obyekt yasaydi.",
+          "flags": [],
+          "example": "jq '.[] | {host: .host, code: .status_code}' results.json"
+        },
+        "en": {
+          "summary": "Builds a new object from just the fields you need.",
+          "flags": [],
+          "example": "jq '.[] | {host: .host, code: .status_code}' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP0SYDJRAHV6SJ0GP56G",
+      "category": "transform",
+      "title": {
+        "uz": "Takrorlarni olib tashlash",
+        "en": "Unique values"
+      },
+      "command": "jq '[.[].host] | unique' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hostlarni saralab, takrorlarini o'chiradi.",
+          "flags": [
+            {
+              "flag": "unique",
+              "desc": "Saralab, dublikatlarni olib tashlaydi."
+            }
+          ],
+          "example": "jq '[.[].host] | unique' results.json"
+        },
+        "en": {
+          "summary": "Sorts hosts and removes duplicates.",
+          "flags": [
+            {
+              "flag": "unique",
+              "desc": "Sorts and removes duplicates."
+            }
+          ],
+          "example": "jq '[.[].host] | unique' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP196ES31G9ZZ0Y4CVYM",
+      "category": "transform",
+      "title": {
+        "uz": "Takrorlanuvchi obyektlar bo'yicha unique",
+        "en": "Unique by a field"
+      },
+      "command": "jq 'unique_by(.url)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil `url`li yozuvlardan faqat bittasini qoldiradi.",
+          "flags": [
+            {
+              "flag": "unique_by()",
+              "desc": "Berilgan kalit bo'yicha takrorlarni olib tashlaydi."
+            }
+          ],
+          "example": "jq 'unique_by(.url)' results.json"
+        },
+        "en": {
+          "summary": "Keeps one record per distinct `url`.",
+          "flags": [
+            {
+              "flag": "unique_by()",
+              "desc": "Dedupes by the given key."
+            }
+          ],
+          "example": "jq 'unique_by(.url)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP1ZNXW08T8X70JFBFPA",
+      "category": "transform",
+      "title": {
+        "uz": "Saralash",
+        "en": "Sort by a field"
+      },
+      "command": "jq 'sort_by(.status_code)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yozuvlarni status kodi bo'yicha o'sish tartibida saralaydi.",
+          "flags": [
+            {
+              "flag": "sort_by()",
+              "desc": "Kalit bo'yicha saralash."
+            }
+          ],
+          "example": "jq 'sort_by(.status_code)' results.json"
+        },
+        "en": {
+          "summary": "Sorts records by status code ascending.",
+          "flags": [
+            {
+              "flag": "sort_by()",
+              "desc": "Sort by key."
+            }
+          ],
+          "example": "jq 'sort_by(.status_code)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP2HG5RXR8QCFH280TRQ",
+      "category": "transform",
+      "title": {
+        "uz": "Teskari saralash",
+        "en": "Sort descending"
+      },
+      "command": "jq 'sort_by(.content_length) | reverse | .[0:10]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eng katta 10 javobni topadi (content_length bo'yicha).",
+          "flags": [
+            {
+              "flag": "reverse",
+              "desc": "Massivni teskari qiladi."
+            }
+          ],
+          "example": "jq 'sort_by(.content_length) | reverse | .[0:10]' results.json"
+        },
+        "en": {
+          "summary": "Finds the ten biggest responses by content_length.",
+          "flags": [
+            {
+              "flag": "reverse",
+              "desc": "Reverses the array."
+            }
+          ],
+          "example": "jq 'sort_by(.content_length) | reverse | .[0:10]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP31YHY650N5JN000NKW",
+      "category": "transform",
+      "title": {
+        "uz": "Guruhlash",
+        "en": "Group by a field"
+      },
+      "command": "jq 'group_by(.status_code) | map({code: .[0].status_code, count: length})' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yozuvlarni status kodi bo'yicha guruhlab, har guruh sonini hisoblaydi.",
+          "flags": [
+            {
+              "flag": "group_by()",
+              "desc": "Qiymat bo'yicha guruhlaydi (avval saralaydi)."
+            }
+          ],
+          "example": "jq 'group_by(.status_code) | map({code: .[0].status_code, count: length})' results.json"
+        },
+        "en": {
+          "summary": "Groups records by status code and counts each group.",
+          "flags": [
+            {
+              "flag": "group_by()",
+              "desc": "Groups by value (sorting first)."
+            }
+          ],
+          "example": "jq 'group_by(.status_code) | map({code: .[0].status_code, count: length})' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP3KN7AJXSZRQ0JRNQN6",
+      "category": "transform",
+      "title": {
+        "uz": "Chastota hisoblash",
+        "en": "Frequency count"
+      },
+      "command": "jq -r '[.[].webserver] | group_by(.) | map({server: .[0], n: length}) | sort_by(-.n) | .[] | \"\\(.n) \\(.server)\"' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi qiymat necha marta uchraganini kamayish tartibida chiqaradi (uniq -c analogi).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r '[.[].webserver] | group_by(.) | map({server: .[0], n: length}) | sort_by(-.n) | .[] | \"\\(.n) \\(.server)\"' results.json"
+        },
+        "en": {
+          "summary": "Prints how often each value occurs, most frequent first (like uniq -c).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r '[.[].webserver] | group_by(.) | map({server: .[0], n: length}) | sort_by(-.n) | .[] | \"\\(.n) \\(.server)\"' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP4BS0J4RYQV6FZHV5P5",
+      "category": "transform",
+      "title": {
+        "uz": "Yig'indi va o'rtacha",
+        "en": "Sum and average"
+      },
+      "command": "jq '[.[].content_length] | {sum: add, avg: (add / length)}' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Raqamli maydon bo'yicha yig'indi va o'rtacha qiymatni hisoblaydi.",
+          "flags": [
+            {
+              "flag": "add",
+              "desc": "Massiv elementlarini qo'shadi."
+            }
+          ],
+          "example": "jq '[.[].content_length] | {sum: add, avg: (add / length)}' results.json"
+        },
+        "en": {
+          "summary": "Computes the sum and average of a numeric field.",
+          "flags": [
+            {
+              "flag": "add",
+              "desc": "Adds up array elements."
+            }
+          ],
+          "example": "jq '[.[].content_length] | {sum: add, avg: (add / length)}' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP4WTBEC36NMC0YBF89E",
+      "category": "transform",
+      "title": {
+        "uz": "Maydonni o'zgartirish",
+        "en": "Update a field"
+      },
+      "command": "jq '.[] | .host |= ascii_downcase' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maydon qiymatini joyida o'zgartiradi (bu yerda kichik harfga).",
+          "flags": [
+            {
+              "flag": "|=",
+              "desc": "Update-assignment: qiymatga filtr qo'llaydi."
+            }
+          ],
+          "example": "jq '.[] | .host |= ascii_downcase' results.json"
+        },
+        "en": {
+          "summary": "Rewrites a field in place (here: lowercase).",
+          "flags": [
+            {
+              "flag": "|=",
+              "desc": "Update-assignment: applies a filter to the value."
+            }
+          ],
+          "example": "jq '.[] | .host |= ascii_downcase' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP5EXKKD5X6GD7FRQY12",
+      "category": "transform",
+      "title": {
+        "uz": "Maydonni o'chirish",
+        "en": "Delete fields"
+      },
+      "command": "jq 'map(del(.body, .raw_header))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katta maydonlarni olib tashlab, chiqishni yengillashtiradi.",
+          "flags": [
+            {
+              "flag": "del()",
+              "desc": "Berilgan yo'llarni o'chiradi."
+            }
+          ],
+          "example": "jq 'map(del(.body, .raw_header))' results.json"
+        },
+        "en": {
+          "summary": "Drops bulky fields to slim the output.",
+          "flags": [
+            {
+              "flag": "del()",
+              "desc": "Deletes the given paths."
+            }
+          ],
+          "example": "jq 'map(del(.body, .raw_header))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP690NGGQY8M1T6D9CR9",
+      "category": "transform",
+      "title": {
+        "uz": "Kalitni qo'shish",
+        "en": "Add a field"
+      },
+      "command": "jq 'map(. + {checked: true})' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har obyektga yangi kalit qo'shadi.",
+          "flags": [],
+          "example": "jq 'map(. + {checked: true})' results.json"
+        },
+        "en": {
+          "summary": "Adds a new key to every object.",
+          "flags": [],
+          "example": "jq 'map(. + {checked: true})' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP6SGBZDKCD22SMJCR9R",
+      "category": "transform",
+      "title": {
+        "uz": "Ikki massivni birlashtirish",
+        "en": "Merge arrays"
+      },
+      "command": "jq -s 'add | unique' a.json b.json",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki fayldagi massivlarni birlashtirib, takrorlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Barcha kirishni bitta massivga yig'adi (slurp)."
+            }
+          ],
+          "example": "jq -s 'add | unique' a.json b.json"
+        },
+        "en": {
+          "summary": "Concatenates the arrays of two files and removes duplicates.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Slurps all inputs into a single array."
+            }
+          ],
+          "example": "jq -s 'add | unique' a.json b.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP79415E509V2PNWX4JN",
+      "category": "transform",
+      "title": {
+        "uz": "Obyektni massivga aylantirish",
+        "en": "Object to key/value list"
+      },
+      "command": "jq 'to_entries | map(\"\\(.key)=\\(.value)\") | .[]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Obyektni `kalit=qiymat` satrlariga aylantiradi.",
+          "flags": [
+            {
+              "flag": "to_entries",
+              "desc": "Obyektni {key,value} massiviga aylantiradi."
+            }
+          ],
+          "example": "jq 'to_entries | map(\"\\(.key)=\\(.value)\") | .[]' results.json"
+        },
+        "en": {
+          "summary": "Turns an object into `key=value` lines.",
+          "flags": [
+            {
+              "flag": "to_entries",
+              "desc": "Converts an object into an array of {key,value}."
+            }
+          ],
+          "example": "jq 'to_entries | map(\"\\(.key)=\\(.value)\") | .[]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP7V2NTM9YTSJY19PX81",
+      "category": "output",
+      "title": {
+        "uz": "Raw matn chiqarish",
+        "en": "Raw string output"
+      },
+      "command": "jq -r '.[].url' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shtirnoqsiz, har bir URL alohida qatorda; boshqa vositalarga pipe qilish uchun.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r '.[].url' results.json"
+        },
+        "en": {
+          "summary": "One unquoted URL per line, ready to pipe into other tools.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r '.[].url' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP8HVY3QKSCP5FJSMQ87",
+      "category": "output",
+      "title": {
+        "uz": "CSV",
+        "en": "CSV output"
+      },
+      "command": "jq -r '.[] | [.host, .status_code, .title] | @csv' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan maydonlarni CSV qatorlariga aylantiradi (qo'shtirnoq va vergullar to'g'ri escape qilinadi).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@csv",
+              "desc": "Massivni CSV qatoriga formatlaydi."
+            }
+          ],
+          "example": "jq -r '.[] | [.host, .status_code, .title] | @csv' results.json"
+        },
+        "en": {
+          "summary": "Turns selected fields into CSV rows with proper quoting and escaping.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@csv",
+              "desc": "Formats an array as a CSV row."
+            }
+          ],
+          "example": "jq -r '.[] | [.host, .status_code, .title] | @csv' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP92HG6ZK6K19Q6V6H3C",
+      "category": "output",
+      "title": {
+        "uz": "CSV sarlavha bilan",
+        "en": "CSV with a header row"
+      },
+      "command": "jq -r '([\"host\",\"code\",\"title\"], (.[] | [.host, .status_code, .title])) | @csv' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi qatorga ustun nomlarini qo'shadi; natijani jadvalga ochish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@csv",
+              "desc": "CSV format."
+            }
+          ],
+          "example": "jq -r '([\"host\",\"code\",\"title\"], (.[] | [.host, .status_code, .title])) | @csv' results.json"
+        },
+        "en": {
+          "summary": "Adds a header row so the result opens cleanly as a spreadsheet.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@csv",
+              "desc": "CSV format."
+            }
+          ],
+          "example": "jq -r '([\"host\",\"code\",\"title\"], (.[] | [.host, .status_code, .title])) | @csv' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WP9QFRPT2H07NKB4FHAX",
+      "category": "output",
+      "title": {
+        "uz": "TSV",
+        "en": "TSV output"
+      },
+      "command": "jq -r '.[] | [.host, .port] | @tsv' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tab bilan ajratilgan chiqish; cut va awk bilan ishlashga qulay.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@tsv",
+              "desc": "Massivni TSV qatoriga formatlaydi."
+            }
+          ],
+          "example": "jq -r '.[] | [.host, .port] | @tsv' results.json"
+        },
+        "en": {
+          "summary": "Tab-separated output, easy to handle with cut and awk.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@tsv",
+              "desc": "Formats an array as a TSV row."
+            }
+          ],
+          "example": "jq -r '.[] | [.host, .port] | @tsv' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPAC5J4GFDRFCV44X8SR",
+      "category": "output",
+      "title": {
+        "uz": "Satr interpolyatsiyasi",
+        "en": "String interpolation"
+      },
+      "command": "jq -r '.[] | \"\\(.host):\\(.port)\"' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "`\\(...)` yordamida maydonlarni matn ichiga qo'yadi (host:port).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r '.[] | \"\\(.host):\\(.port)\"' results.json"
+        },
+        "en": {
+          "summary": "Uses `\\(...)` to embed fields in a string (host:port).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r '.[] | \"\\(.host):\\(.port)\"' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPAY4QRAK1B9RD2DEVCH",
+      "category": "output",
+      "title": {
+        "uz": "Compact chiqish (JSONL)",
+        "en": "Compact JSON lines"
+      },
+      "command": "jq -c '.[]' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Massivni har element bir qatorli JSON'ga ajratadi; grep va tool'lar bilan ishlash oson.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har natijani bir qatorda (compact) chiqaradi."
+            }
+          ],
+          "example": "jq -c '.[]' results.json"
+        },
+        "en": {
+          "summary": "Splits an array into one JSON object per line, easy for grep and other tools.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Prints each result compactly on one line."
+            }
+          ],
+          "example": "jq -c '.[]' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPBJHY8ENQRQDF3JFW96",
+      "category": "output",
+      "title": {
+        "uz": "Kalitlarni saralab chiqarish",
+        "en": "Sorted keys output"
+      },
+      "command": "jq -S . {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Obyekt kalitlarini alifbo tartibida chiqaradi; ikki JSON'ni diff qilishdan oldin foydali.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Kalitlarni saralaydi."
+            }
+          ],
+          "example": "jq -S . results.json"
+        },
+        "en": {
+          "summary": "Prints object keys sorted; useful before diffing two JSON files.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sorts keys."
+            }
+          ],
+          "example": "jq -S . results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPC1NVYHQGCZBE89E7F5",
+      "category": "output",
+      "title": {
+        "uz": "Tab bilan indent",
+        "en": "Indent with tabs"
+      },
+      "command": "jq --tab . {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishni bo'sh joy o'rniga tab bilan indent qiladi (`--indent 4` ham mumkin).",
+          "flags": [
+            {
+              "flag": "--tab",
+              "desc": "Tab indent."
+            }
+          ],
+          "example": "jq --tab . results.json"
+        },
+        "en": {
+          "summary": "Indents with tabs instead of spaces (`--indent 4` also works).",
+          "flags": [
+            {
+              "flag": "--tab",
+              "desc": "Tab indent."
+            }
+          ],
+          "example": "jq --tab . results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPCRAHJV87QJ6BBPD8WD",
+      "category": "output",
+      "title": {
+        "uz": "Base64 va URL kodlash",
+        "en": "Encode with @base64 / @uri"
+      },
+      "command": "jq -r '.[] | .url | @uri' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qiymatni URL-encode qiladi; `@base64`, `@base64d`, `@html`, `@sh` ham mavjud.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@uri",
+              "desc": "Foiz bilan kodlaydi."
+            }
+          ],
+          "example": "jq -r '.[] | .url | @uri' results.json"
+        },
+        "en": {
+          "summary": "URL-encodes a value; `@base64`, `@base64d`, `@html` and `@sh` are also available.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@uri",
+              "desc": "Percent-encodes."
+            }
+          ],
+          "example": "jq -r '.[] | .url | @uri' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPDDFF2A6QEJME525PRM",
+      "category": "output",
+      "title": {
+        "uz": "Shell uchun xavfsiz qiymat",
+        "en": "Shell-safe values"
+      },
+      "command": "jq -r '.[] | @sh \"echo \\(.host)\"' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qiymatlarni shell uchun to'g'ri qo'shtirnoqqa oladi; chiqishni skriptga o'tkazishdan oldin kerak.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@sh",
+              "desc": "Shell quoting."
+            }
+          ],
+          "example": "jq -r '.[] | @sh \"echo \\(.host)\"' results.json"
+        },
+        "en": {
+          "summary": "Quotes values safely for a shell; use it before feeding output into scripts.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@sh",
+              "desc": "Shell quoting."
+            }
+          ],
+          "example": "jq -r '.[] | @sh \"echo \\(.host)\"' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPDX215WQEQXJDM1ZPW7",
+      "category": "output",
+      "title": {
+        "uz": "Ranglarni o'chirish",
+        "en": "Disable colors"
+      },
+      "command": "jq -M . {{FILE}} | less",
+      "explanation": {
+        "uz": {
+          "summary": "Pipe/fayl ichida ANSI ranglar chiqishini oldini oladi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Rangsiz chiqish (`-C` majburan rang beradi)."
+            }
+          ],
+          "example": "jq -M . results.json | less"
+        },
+        "en": {
+          "summary": "Prevents ANSI colors from landing in pipes or files.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Monochrome output (`-C` forces color)."
+            }
+          ],
+          "example": "jq -M . results.json | less"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPEESXE1CBT26B4BJ5BD",
+      "category": "recon",
+      "title": {
+        "uz": "httpx: tirik URL'lar",
+        "en": "httpx: live URLs"
+      },
+      "command": "jq -r 'select(.status_code == 200) | .url' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "httpx -json chiqishidan (qatorli JSON) faqat 200 javobli URL'larni oladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r 'select(.status_code == 200) | .url' results.json"
+        },
+        "en": {
+          "summary": "From httpx -json output (JSON lines), takes only URLs answering 200.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r 'select(.status_code == 200) | .url' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPEXKRE370GVZDH4B09J",
+      "category": "recon",
+      "title": {
+        "uz": "httpx: sarlavha va server",
+        "en": "httpx: title and server"
+      },
+      "command": "jq -r '[.url, .status_code, .title, .webserver] | @tsv' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har host uchun URL, status, sarlavha va server nomini jadval ko'rinishida beradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@tsv",
+              "desc": "Tab bilan ajratish."
+            }
+          ],
+          "example": "jq -r '[.url, .status_code, .title, .webserver] | @tsv' results.json"
+        },
+        "en": {
+          "summary": "Gives URL, status, title and server name per host as a table.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@tsv",
+              "desc": "Tab-separated."
+            }
+          ],
+          "example": "jq -r '[.url, .status_code, .title, .webserver] | @tsv' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPFDHFZ0XD0SSSJNNENN",
+      "category": "recon",
+      "title": {
+        "uz": "httpx: texnologiya bo'yicha",
+        "en": "httpx: filter by technology"
+      },
+      "command": "jq -r 'select(.tech != null and (.tech | index(\"WordPress\"))) | .url' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "WordPress aniqlangan hostlar ro'yxatini oladi. Boshqa texnologiya nomini almashtirish mumkin.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r 'select(.tech != null and (.tech | index(\"WordPress\"))) | .url' results.json"
+        },
+        "en": {
+          "summary": "Lists hosts where WordPress was detected. Swap in any other technology name.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r 'select(.tech != null and (.tech | index(\"WordPress\"))) | .url' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPFWEHQQH5CRHVMCA4YH",
+      "category": "recon",
+      "title": {
+        "uz": "httpx: status bo'yicha hisob",
+        "en": "httpx: count by status"
+      },
+      "command": "jq -s 'group_by(.status_code) | map({code: .[0].status_code, n: length})' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qatorli JSON'ni massivga yig'ib, status kodlari bo'yicha sanaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Barcha kirishni bitta massivga yig'adi (slurp)."
+            }
+          ],
+          "example": "jq -s 'group_by(.status_code) | map({code: .[0].status_code, n: length})' results.json"
+        },
+        "en": {
+          "summary": "Slurps JSON lines into an array and counts by status code.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Slurps all inputs into a single array."
+            }
+          ],
+          "example": "jq -s 'group_by(.status_code) | map({code: .[0].status_code, n: length})' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPGCTPG71J7XAFVZB284",
+      "category": "recon",
+      "title": {
+        "uz": "subfinder: hostlar ro'yxati",
+        "en": "subfinder: host list"
+      },
+      "command": "jq -r '.host' {{FILE}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "subfinder -json chiqishidan faqat host nomlarini olib, takrorlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Saralab dublikatlarni yo'qotadi."
+            }
+          ],
+          "example": "jq -r '.host' results.json | sort -u"
+        },
+        "en": {
+          "summary": "From subfinder -json output, keeps only the host names and dedupes them.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Sorts and removes duplicates."
+            }
+          ],
+          "example": "jq -r '.host' results.json | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPGW60WXB892QAGPJR56",
+      "category": "recon",
+      "title": {
+        "uz": "subfinder: manba bo'yicha",
+        "en": "subfinder: results per source"
+      },
+      "command": "jq -s 'group_by(.source) | map({source: .[0].source, n: length}) | sort_by(-.n)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi manba nechta subdomen topganini ko'rsatadi; samarasiz manbalarni topish uchun.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Barcha kirishni bitta massivga yig'adi (slurp)."
+            }
+          ],
+          "example": "jq -s 'group_by(.source) | map({source: .[0].source, n: length}) | sort_by(-.n)' results.json"
+        },
+        "en": {
+          "summary": "Shows how many subdomains each source found, to spot weak sources.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Slurps all inputs into a single array."
+            }
+          ],
+          "example": "jq -s 'group_by(.source) | map({source: .[0].source, n: length}) | sort_by(-.n)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPHBGEHKPS74EDC2GKZH",
+      "category": "recon",
+      "title": {
+        "uz": "naabu: ochiq portlar",
+        "en": "naabu: open ports per host"
+      },
+      "command": "jq -r '[.ip, (.port | tostring)] | join(\":\")' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "naabu -json chiqishini `ip:port` ro'yxatiga aylantiradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "join()",
+              "desc": "Elementlarni ajratgich bilan birlashtiradi."
+            }
+          ],
+          "example": "jq -r '[.ip, (.port | tostring)] | join(\":\")' results.json"
+        },
+        "en": {
+          "summary": "Turns naabu -json output into an `ip:port` list.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "join()",
+              "desc": "Joins elements with a separator."
+            }
+          ],
+          "example": "jq -r '[.ip, (.port | tostring)] | join(\":\")' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPHV6H4GZDXH2BGH14N9",
+      "category": "recon",
+      "title": {
+        "uz": "naabu: host bo'yicha portlar",
+        "en": "naabu: group ports by host"
+      },
+      "command": "jq -s 'group_by(.ip) | map({ip: .[0].ip, ports: map(.port) | sort})' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har IP uchun ochiq portlar ro'yxatini bir obyektga yig'adi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Barcha kirishni bitta massivga yig'adi (slurp)."
+            }
+          ],
+          "example": "jq -s 'group_by(.ip) | map({ip: .[0].ip, ports: map(.port) | sort})' results.json"
+        },
+        "en": {
+          "summary": "Collects the open ports of each IP into one object.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Slurps all inputs into a single array."
+            }
+          ],
+          "example": "jq -s 'group_by(.ip) | map({ip: .[0].ip, ports: map(.port) | sort})' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPJDR5NFY04QJXWD23SC",
+      "category": "recon",
+      "title": {
+        "uz": "nuclei: jiddiylik bo'yicha",
+        "en": "nuclei: findings by severity"
+      },
+      "command": "jq -r 'select(.info | .severity | IN(\"high\",\"critical\")) | [.\"template-id\", .host] | @tsv' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "nuclei -jsonl natijalaridan faqat high/critical topilmalarni chiqaradi. Kalitda defis bo'lgani uchun `.\"template-id\"` yoziladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "@tsv",
+              "desc": "Tab bilan ajratish."
+            }
+          ],
+          "example": "jq -r 'select(.info | .severity | IN(\"high\",\"critical\")) | [.\"template-id\", .host] | @tsv' results.json"
+        },
+        "en": {
+          "summary": "Prints only high/critical findings from nuclei -jsonl results. Hyphenated keys need the `.\"template-id\"` form.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "@tsv",
+              "desc": "Tab-separated."
+            }
+          ],
+          "example": "jq -r 'select(.info | .severity | IN(\"high\",\"critical\")) | [.\"template-id\", .host] | @tsv' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPJWBJJDJY8G0Q3MHAJV",
+      "category": "recon",
+      "title": {
+        "uz": "nmap: XML dan JSON orqali",
+        "en": "nmap: ports from converted JSON"
+      },
+      "command": "jq -r '.host[] | .address | .addr as $a | .ports[]? | select(.state == \"open\") | \"\\($a):\\(.portid)\"' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap XML'ini JSON'ga aylantirgan vosita (masalan `xq`) chiqishidan ochiq portlarni oladi. Maydon nomlari konverterga bog'liq, o'z chiqishingizga moslang.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "as $a",
+              "desc": "Qiymatni o'zgaruvchiga saqlaydi."
+            }
+          ],
+          "example": "jq -r '.host[] | .address | .addr as $a | .ports[]? | select(.state == \"open\") | \"\\($a):\\(.portid)\"' results.json"
+        },
+        "en": {
+          "summary": "Reads open ports from JSON converted from Nmap XML (for example via `xq`). Field names depend on the converter, so adapt them to your output.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "as $a",
+              "desc": "Binds a value to a variable."
+            }
+          ],
+          "example": "jq -r '.host[] | .address | .addr as $a | .ports[]? | select(.state == \"open\") | \"\\($a):\\(.portid)\"' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPKG09AM5943KY00R7BV",
+      "category": "recon",
+      "title": {
+        "uz": "Domenlar ro'yxatini JSON'dan",
+        "en": "Domain list from JSON"
+      },
+      "command": "jq -r '.[] | .subdomains[]' {{FILE}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Ichma-ich massivdagi barcha subdomenlarni bitta saralangan ro'yxatga yig'adi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r '.[] | .subdomains[]' results.json | sort -u"
+        },
+        "en": {
+          "summary": "Flattens nested subdomain arrays into one sorted list.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r '.[] | .subdomains[]' results.json | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V4WPM1PHZEDAATWE1QJ4BA",
+      "category": "recon",
+      "title": {
+        "uz": "API javobidan sahifalash",
+        "en": "Extract next-page links"
+      },
+      "command": "jq -r '.links | .next // empty' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Keyingi sahifa havolasini oladi; yo'q bo'lsa hech narsa chiqarmaydi (sahifalashni skriptlash uchun).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r '.links | .next // empty' results.json"
+        },
+        "en": {
+          "summary": "Gets the next-page link and prints nothing when absent, handy for scripting pagination.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r '.links | .next // empty' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570N5D4HFR5FQRAFV1XA0",
+      "category": "vars",
+      "title": {
+        "uz": "Shell o'zgaruvchisini berish",
+        "en": "Pass a shell variable"
+      },
+      "command": "jq --arg h \"example.com\" '.[] | select(.host == $h)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shell qiymatini jq ichiga xavfsiz (matn sifatida) uzatadi; filtrni qo'shtirnoq bilan buzmasdan.",
+          "flags": [
+            {
+              "flag": "--arg",
+              "desc": "`name value` matn o'zgaruvchisini beradi; filtrda `$name`."
+            }
+          ],
+          "example": "jq --arg h \"example.com\" '.[] | select(.host == $h)' results.json"
+        },
+        "en": {
+          "summary": "Passes a shell value into jq safely as a string, without breaking the filter's quoting.",
+          "flags": [
+            {
+              "flag": "--arg",
+              "desc": "Defines a string variable `name value`; use `$name` in the filter."
+            }
+          ],
+          "example": "jq --arg h \"example.com\" '.[] | select(.host == $h)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570P5JPH7CN10JP4AV61B",
+      "category": "vars",
+      "title": {
+        "uz": "Raqamli o'zgaruvchi",
+        "en": "Pass a number or JSON value"
+      },
+      "command": "jq --argjson min 400 '.[] | select(.status_code >= $min)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qiymatni JSON sifatida (raqam, massiv, obyekt) uzatadi.",
+          "flags": [
+            {
+              "flag": "--argjson",
+              "desc": "JSON qiymatli o'zgaruvchi."
+            }
+          ],
+          "example": "jq --argjson min 400 '.[] | select(.status_code >= $min)' results.json"
+        },
+        "en": {
+          "summary": "Passes a value as JSON (number, array, object).",
+          "flags": [
+            {
+              "flag": "--argjson",
+              "desc": "Variable with a JSON value."
+            }
+          ],
+          "example": "jq --argjson min 400 '.[] | select(.status_code >= $min)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570Q5CQ67174WN3VMJNTG",
+      "category": "vars",
+      "title": {
+        "uz": "Ikki faylni solishtirish",
+        "en": "Join two files"
+      },
+      "command": "jq --slurpfile ids ids.json '.[] | select(.id as $i | $ids[0] | index($i))' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ikkinchi fayldagi ro'yxat bo'yicha birinchi fayldan yozuvlarni tanlaydi.",
+          "flags": [
+            {
+              "flag": "--slurpfile",
+              "desc": "Fayldagi JSON'ni o'zgaruvchiga massiv qilib yuklaydi."
+            }
+          ],
+          "example": "jq --slurpfile ids ids.json '.[] | select(.id as $i | $ids[0] | index($i))' results.json"
+        },
+        "en": {
+          "summary": "Selects records from one file based on a list in a second file.",
+          "flags": [
+            {
+              "flag": "--slurpfile",
+              "desc": "Loads a file's JSON into a variable as an array."
+            }
+          ],
+          "example": "jq --slurpfile ids ids.json '.[] | select(.id as $i | $ids[0] | index($i))' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570R551C78VJG7600NVH4",
+      "category": "vars",
+      "title": {
+        "uz": "Filtrni fayldan o'qish",
+        "en": "Filter from a file"
+      },
+      "command": "jq -f filters.txt {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Uzun filtrni alohida faylda saqlab qayta ishlatadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Filtrni fayldan o'qiydi."
+            }
+          ],
+          "example": "jq -f filters.txt results.json"
+        },
+        "en": {
+          "summary": "Keeps a long filter in its own file for reuse.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Reads the filter from a file."
+            }
+          ],
+          "example": "jq -f filters.txt results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570S0MX74Y29BW68QG7F4",
+      "category": "vars",
+      "title": {
+        "uz": "Matn qatorlarini o'qish",
+        "en": "Read raw text lines"
+      },
+      "command": "jq -R '{host: .}' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oddiy matn faylidagi har qatorni JSON obyektiga aylantiradi (masalan host ro'yxatidan).",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Kirishni JSON emas, xom matn sifatida o'qiydi."
+            }
+          ],
+          "example": "jq -R '{host: .}' hosts.txt"
+        },
+        "en": {
+          "summary": "Turns each line of a plain text file into a JSON object (for example from a host list).",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Reads input as raw text, not JSON."
+            }
+          ],
+          "example": "jq -R '{host: .}' hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570T4S367E143SZG565K5",
+      "category": "vars",
+      "title": {
+        "uz": "Matn ro'yxatidan massiv",
+        "en": "Text lines to an array"
+      },
+      "command": "jq -R . {{FILE}} | jq -s .",
+      "explanation": {
+        "uz": {
+          "summary": "Qatorlar ro'yxatini JSON massiviga aylantiradi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Xom matn kirish."
+            },
+            {
+              "flag": "-s",
+              "desc": "Barcha kirishni bitta massivga yig'adi (slurp)."
+            }
+          ],
+          "example": "jq -R . hosts.txt | jq -s ."
+        },
+        "en": {
+          "summary": "Converts a list of lines into a JSON array.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Raw text input."
+            },
+            {
+              "flag": "-s",
+              "desc": "Slurps all inputs into a single array."
+            }
+          ],
+          "example": "jq -R . hosts.txt | jq -s ."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570V3MNEKSPHR5J1AT7D0",
+      "category": "vars",
+      "title": {
+        "uz": "Muhit o'zgaruvchisini o'qish",
+        "en": "Read environment variables"
+      },
+      "command": "jq -n 'env | .HOME'",
+      "explanation": {
+        "uz": {
+          "summary": "jq ichidan muhit o'zgaruvchilariga kirish (`$ENV` ham ishlaydi).",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Kirishni o'qimaydi; filtr null bilan boshlanadi."
+            }
+          ],
+          "example": "jq -n 'env | .HOME'"
+        },
+        "en": {
+          "summary": "Reads environment variables from inside jq (`$ENV` works too).",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Does not read input; the filter starts from null."
+            }
+          ],
+          "example": "jq -n 'env | .HOME'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570W3YZS40PF06H8807T3",
+      "category": "vars",
+      "title": {
+        "uz": "Pozitsion argumentlar",
+        "en": "Positional arguments"
+      },
+      "command": "jq -n '$ARGS | .positional' --args one two",
+      "explanation": {
+        "uz": {
+          "summary": "Buyruq satridagi qo'shimcha qiymatlarni massiv sifatida oladi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Kirishni o'qimaydi; filtr null bilan boshlanadi."
+            },
+            {
+              "flag": "--args",
+              "desc": "Qolgan argumentlarni `$ARGS | .positional` ga yig'adi."
+            }
+          ],
+          "example": "jq -n '$ARGS | .positional' --args one two"
+        },
+        "en": {
+          "summary": "Collects extra command-line values as an array.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Does not read input; the filter starts from null."
+            },
+            {
+              "flag": "--args",
+              "desc": "Gathers the remaining arguments into `$ARGS | .positional`."
+            }
+          ],
+          "example": "jq -n '$ARGS | .positional' --args one two"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570X5ESXJB09WW1AFWENS",
+      "category": "vars",
+      "title": {
+        "uz": "Kirish fayl nomi",
+        "en": "Include the source filename"
+      },
+      "command": "jq -c '. + {src: input_filename}' a.json b.json",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta fayldan o'qiganda har yozuvga manba fayl nomini qo'shadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har natijani bir qatorda (compact) chiqaradi."
+            },
+            {
+              "flag": "input_filename",
+              "desc": "Joriy kirish fayl nomi."
+            }
+          ],
+          "example": "jq -c '. + {src: input_filename}' a.json b.json"
+        },
+        "en": {
+          "summary": "Tags each record with its source file when reading several files.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Prints each result compactly on one line."
+            },
+            {
+              "flag": "input_filename",
+              "desc": "Current input filename."
+            }
+          ],
+          "example": "jq -c '. + {src: input_filename}' a.json b.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570Y7QVH6RNDD0MEB7SN5",
+      "category": "advanced",
+      "title": {
+        "uz": "Natijaga qarab exit kodi",
+        "en": "Exit status for scripts"
+      },
+      "command": "jq -e '.[] | select(.status_code == 200)' {{FILE}} > /dev/null",
+      "explanation": {
+        "uz": {
+          "summary": "Natija topilmasa exit kodi 4 bo'ladi; `if` va `&&` bilan ishlatish mumkin.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Natijaga qarab exit kodi."
+            }
+          ],
+          "example": "jq -e '.[] | select(.status_code == 200)' results.json > /dev/null"
+        },
+        "en": {
+          "summary": "Exits with code 4 when nothing matches, usable with `if` and `&&`.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Exit code from the result."
+            }
+          ],
+          "example": "jq -e '.[] | select(.status_code == 200)' results.json > /dev/null"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V570Z8VA9C1FZ1PH7SCD1E",
+      "category": "advanced",
+      "title": {
+        "uz": "Katta faylni oqim sifatida",
+        "en": "Stream a huge file"
+      },
+      "command": "jq -c --stream 'select(length == 2)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xotiraga to'liq yuklamasdan katta JSON'ni [yo'l, qiymat] juftliklari sifatida o'qiydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har natijani bir qatorda (compact) chiqaradi."
+            },
+            {
+              "flag": "--stream",
+              "desc": "Parser'ni oqim rejimida ishlatadi."
+            }
+          ],
+          "example": "jq -c --stream 'select(length == 2)' results.json"
+        },
+        "en": {
+          "summary": "Reads a huge JSON as [path, value] pairs without loading it all into memory.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Prints each result compactly on one line."
+            },
+            {
+              "flag": "--stream",
+              "desc": "Runs the parser in streaming mode."
+            }
+          ],
+          "example": "jq -c --stream 'select(length == 2)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5710AQ4DDYXP91CHTDS4M",
+      "category": "advanced",
+      "title": {
+        "uz": "Ikki fayl farqi",
+        "en": "Diff two JSON files"
+      },
+      "command": "diff <(jq -S . a.json) <(jq -S . b.json)",
+      "explanation": {
+        "uz": {
+          "summary": "Kalitlarni saralab ikki JSON'ni qiyoslaydi, tartib farqi xalaqit bermaydi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Kalitlarni saralaydi."
+            }
+          ],
+          "example": "diff <(jq -S . a.json) <(jq -S . b.json)"
+        },
+        "en": {
+          "summary": "Sorts keys first and compares two JSON files so ordering does not matter.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sorts keys."
+            }
+          ],
+          "example": "diff <(jq -S . a.json) <(jq -S . b.json)"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5711BD4HPW7Q5PC2KNDBE",
+      "category": "advanced",
+      "title": {
+        "uz": "if/else ifodasi",
+        "en": "Conditional expression"
+      },
+      "command": "jq -r '.[] | if .status_code == 200 then .url else empty end' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shartga ko'ra qiymat chiqaradi yoki o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "empty",
+              "desc": "Hech narsa chiqarmaydi."
+            }
+          ],
+          "example": "jq -r '.[] | if .status_code == 200 then .url else empty end' results.json"
+        },
+        "en": {
+          "summary": "Emits a value or skips it depending on a condition.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "empty",
+              "desc": "Produces no output."
+            }
+          ],
+          "example": "jq -r '.[] | if .status_code == 200 then .url else empty end' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5712DQ3DNYZ19RS0RV4SQ",
+      "category": "advanced",
+      "title": {
+        "uz": "Standart qiymat",
+        "en": "Default values with //"
+      },
+      "command": "jq -r '.[] | [.url, (.title // \"-\")] | @tsv' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qiymat null yoki yo'q bo'lsa '-' qo'yadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            },
+            {
+              "flag": "//",
+              "desc": "Alternativ operator: chap qiymat yo'q bo'lsa o'ngini beradi."
+            }
+          ],
+          "example": "jq -r '.[] | [.url, (.title // \"-\")] | @tsv' results.json"
+        },
+        "en": {
+          "summary": "Substitutes '-' when a value is null or missing.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            },
+            {
+              "flag": "//",
+              "desc": "Alternative operator: falls back to the right side when the left is empty."
+            }
+          ],
+          "example": "jq -r '.[] | [.url, (.title // \"-\")] | @tsv' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5713FM99PRY7QJ8M8YGX9",
+      "category": "advanced",
+      "title": {
+        "uz": "reduce bilan yig'ish",
+        "en": "Aggregate with reduce"
+      },
+      "command": "jq 'reduce .[] as $r ({}; .[($r | .host)] += 1)' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har host necha marta uchraganini obyektga yig'adi.",
+          "flags": [
+            {
+              "flag": "reduce",
+              "desc": "Elementlar ustida akkumulyator yuritadi."
+            }
+          ],
+          "example": "jq 'reduce .[] as $r ({}; .[($r | .host)] += 1)' results.json"
+        },
+        "en": {
+          "summary": "Counts how many times each host appears into an object.",
+          "flags": [
+            {
+              "flag": "reduce",
+              "desc": "Runs an accumulator over the elements."
+            }
+          ],
+          "example": "jq 'reduce .[] as $r ({}; .[($r | .host)] += 1)' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5714D2A4NAPHK976P55P2",
+      "category": "advanced",
+      "title": {
+        "uz": "Sana bilan ishlash",
+        "en": "Date conversion"
+      },
+      "command": "jq -r '.[] | .timestamp | todate' {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Unix vaqtni ISO sanaga aylantiradi (`fromdate`, `strftime` ham bor).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Satrlarni qo'shtirnoqsiz (raw) chiqaradi."
+            }
+          ],
+          "example": "jq -r '.[] | .timestamp | todate' results.json"
+        },
+        "en": {
+          "summary": "Converts a Unix timestamp to an ISO date (`fromdate` and `strftime` also exist).",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Prints strings raw, without quotes."
+            }
+          ],
+          "example": "jq -r '.[] | .timestamp | todate' results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5715J0VBC81QCHAJ5JW7T",
+      "category": "advanced",
+      "title": {
+        "uz": "Qo'lda sinov (jq -n)",
+        "en": "Experiment without a file"
+      },
+      "command": "jq -n '[1,2,3] | map(. * 2)'",
+      "explanation": {
+        "uz": {
+          "summary": "Kirishsiz filtr sinash; yangi funksiyani tezda tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Kirishni o'qimaydi; filtr null bilan boshlanadi."
+            }
+          ],
+          "example": "jq -n '[1,2,3] | map(. * 2)'"
+        },
+        "en": {
+          "summary": "Tries a filter with no input file, a quick way to test a new function.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Does not read input; the filter starts from null."
+            }
+          ],
+          "example": "jq -n '[1,2,3] | map(. * 2)'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,2949 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "feroxbuster",
+    "name": "Feroxbuster",
+    "section": "web",
+    "description": {
+      "uz": "Rust'da yozilgan tez, rekursiv kontent topish vositasi: gobuster/dirbuster'ga o'xshaydi, lekin topilgan kataloglar ichiga avtomatik kiradi, aqlli filtrlarga ega va ko'plab qulayliklar tayyor holda keladi.",
+      "en": "A fast, recursive content-discovery tool written in Rust: like gobuster/dirbuster but with automatic recursion into discovered directories, smart filtering and many quality-of-life features built in."
+    },
+    "homepage": "https://github.com/epi052/feroxbuster",
+    "repo": "https://github.com/epi052/feroxbuster",
+    "icon": {
+      "type": "letter",
+      "value": "F"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y feroxbuster"
+      },
+      {
+        "method": "brew",
+        "command": "brew install feroxbuster"
+      },
+      {
+        "method": "cargo",
+        "command": "cargo install feroxbuster"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-scan",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skan",
+        "en": "Basic scanning"
+      }
+    },
+    {
+      "slug": "recursion-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Rekursiya va filtrlash",
+        "en": "Recursion & filtering"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 30,
+      "name": {
+        "uz": "Tezlik va barqarorlik",
+        "en": "Performance & stability"
+      }
+    },
+    {
+      "slug": "output-reporting",
+      "order": 40,
+      "name": {
+        "uz": "Chiqish va hisobot",
+        "en": "Output & reporting"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RF9XMYVXPBF842Z6BYP7ZF",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Oddiy rekursiv skan",
+        "en": "Basic recursive scan"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist bo'yicha yo'llarni qidiradi va topilgan kataloglar ichiga avtomatik kiradi. Birinchi skan uchun yetarli.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        },
+        "en": {
+          "summary": "Brute-forces paths and automatically recurses into discovered directories. Enough for a first scan.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF9Z2HZJMZXTY0PVMJW4GN",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Kengaytmalar bilan skan",
+        "en": "Scan with extensions"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -x php,html,txt",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'zni berilgan kengaytmalar bilan ham sinaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Sinaladigan fayl kengaytmalari (vergul bilan yoki takror -x)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x php,html,txt"
+        },
+        "en": {
+          "summary": "Also tries each word with the given extensions.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "File extensions to try (comma-separated or repeated -x)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x php,html,txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA0FJ2ZNZ0YCQEKDP7PZ1",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Zaxira va konfiguratsiya fayllari",
+        "en": "Backups and config files"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -x bak,old,zip,conf,xml,yml",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq qolgan zaxira va sozlama fayllarini qidiradi; ular ko'pincha maxfiy ma'lumot beradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Sinaladigan fayl kengaytmalari (vergul bilan yoki takror -x)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x bak,old,zip,conf,xml,yml"
+        },
+        "en": {
+          "summary": "Looks for leftover backups and config files that often leak sensitive data.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "File extensions to try (comma-separated or repeated -x)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -x bak,old,zip,conf,xml,yml"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA1X13NTJD8B01PPEZT78",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Self-signed HTTPS skan",
+        "en": "Scan HTTPS with a bad certificate"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -k",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat noto'g'ri bo'lsa ham ulanadi; ichki stend va CTF'larda kerak.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "TLS sertifikat xatolarini e'tiborsiz qoldiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -k"
+        },
+        "en": {
+          "summary": "Connects despite an invalid certificate; common on internal hosts and CTFs.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Ignores TLS certificate errors."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -k"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA39SGC6JCECM9PCKBEGM",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Maxsus sarlavha bilan skan",
+        "en": "Scan with a custom header"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -H \"X-Forwarded-For: 127.0.0.1\"",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovga qo'shimcha sarlavha qo'shadi; -H ni takrorlash mumkin.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -H \"X-Forwarded-For: 127.0.0.1\""
+        },
+        "en": {
+          "summary": "Adds a header to every request; -H can be repeated.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Extra HTTP header."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -H \"X-Forwarded-For: 127.0.0.1\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA4Q9JJAAJYY1RTJQCV8Q",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Cookie bilan autentifikatsiyalangan skan",
+        "en": "Authenticated scan with a cookie"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -b \"session=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Login qilingan sessiya bilan faqat kirgandan keyin ko'rinadigan yo'llarni topadi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Cookie qo'shadi (sessiya uchun)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -b \"session=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Uses a logged-in session to discover paths visible only after authentication.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Adds a cookie (e.g. session)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -b \"session=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA679ZRCWP0NRE61T4KZJ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Maxsus User-Agent",
+        "en": "Custom User-Agent"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -a \"Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "Standart feroxbuster User-Agent'ini brauzerga o'xshatadi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Maxsus User-Agent."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -a \"Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0\""
+        },
+        "en": {
+          "summary": "Replaces the default feroxbuster User-Agent with a browser-like one.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Custom User-Agent."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -a \"Mozilla/5.0 (X11; Linux x86_64) Firefox/120.0\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA7P1T39H9FCWXA937T3A",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Tasodifiy User-Agent",
+        "en": "Random User-Agent"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -A",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rovda tasodifiy User-Agent ishlatadi; oddiy imzoga asoslangan bloklarni aylanib o'tishga urinadi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Har bir so'rovga tasodifiy User-Agent tanlaydi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -A"
+        },
+        "en": {
+          "summary": "Rotates a random User-Agent per request to dodge simple signature-based blocks.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Picks a random User-Agent per request."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -A"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFA944MAKJ0CWBV01JMQ36",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Burp proxy orqali skan",
+        "en": "Scan through Burp proxy"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -p http://127.0.0.1:8080 -k",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarni Burp/ZAP orqali o'tkazadi; sertifikat xatosi bo'lmasligi uchun -k bilan.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "So'rovlarni proxy orqali yuboradi."
+            },
+            {
+              "flag": "-k",
+              "desc": "TLS sertifikat xatolarini e'tiborsiz qoldiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -p http://127.0.0.1:8080 -k"
+        },
+        "en": {
+          "summary": "Routes all requests through Burp/ZAP; -k avoids certificate errors from the proxy.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Sends requests through a proxy."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ignores TLS certificate errors."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -p http://127.0.0.1:8080 -k"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAAJ1R80359DY8KAXDW9Y",
+      "category": "basic-scan",
+      "title": {
+        "uz": "POST so'rovi bilan skan",
+        "en": "Scan with POST and body"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -m POST --data \"debug=1\"",
+      "explanation": {
+        "uz": {
+          "summary": "GET o'rniga POST yuboradi va tanani qo'shadi; faqat POST qabul qiladigan endpoint'lar uchun.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metod(lar)i (GET, POST, ...)."
+            },
+            {
+              "flag": "--data",
+              "desc": "So'rov tanasi (POST uchun)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -m POST --data \"debug=1\""
+        },
+        "en": {
+          "summary": "Sends POST with a body instead of GET, for endpoints that only accept POST.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method(s) to use (GET, POST, ...)."
+            },
+            {
+              "flag": "--data",
+              "desc": "Request body (for POST)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -m POST --data \"debug=1\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFABYTR1AG66318NSR1JYY",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Query parametr bilan skan",
+        "en": "Scan with a query parameter"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --query token=<TOKEN>",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovga query parametr qo'shadi (masalan API kalit yoki token).",
+          "flags": [
+            {
+              "flag": "--query",
+              "desc": "Har bir so'rovga qo'shiladigan query parametr."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --query token=<TOKEN>"
+        },
+        "en": {
+          "summary": "Appends a query parameter (e.g. API key or token) to each request.",
+          "flags": [
+            {
+              "flag": "--query",
+              "desc": "Query parameter added to every request."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --query token=<TOKEN>"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFADBBTQAV68XJD5WJYYMF",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Redirect'larga ergashib skan",
+        "en": "Follow redirects while scanning"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -r",
+      "explanation": {
+        "uz": {
+          "summary": "301/302 javoblarga ergashadi va yakuniy sahifa statusini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Redirect'larga ergashadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -r"
+        },
+        "en": {
+          "summary": "Follows 301/302 responses and reports the final page status.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Follows redirects."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -r"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAES836RR2EQBTN06KT38",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Timeout'ni oshirish",
+        "en": "Raise request timeout"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -T 30",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin serverlarda javob kutish vaqtini 30 soniyagacha oshiradi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "So'rov timeout'i (soniyalarda)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -T 30"
+        },
+        "en": {
+          "summary": "Allows up to 30 seconds per request for slow servers.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Request timeout in seconds."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -T 30"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAG9NY3TM2P7XV2K5KD01",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Oxiriga / qo'shib skan",
+        "en": "Scan with trailing slash"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -f",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovga / qo'shadi; katalog va fayl ajratish oson bo'ladi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Har bir so'rovga oxirida / qo'shadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -f"
+        },
+        "en": {
+          "summary": "Appends / to each request, making directories easier to identify.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Appends a trailing slash to each request."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -f"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAHSHTVAS8JVF31RVXDPC",
+      "category": "basic-scan",
+      "title": {
+        "uz": "URL'lar ro'yxatini skan qilish",
+        "en": "Scan a list of URLs"
+      },
+      "command": "feroxbuster --stdin -w {{WORDLIST}} < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URL'ni ketma-ket skan qiladi; ko'p nishon bo'lganda qulay.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "URL'larni standart kirishdan o'qiydi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli."
+            }
+          ],
+          "example": "feroxbuster --stdin -w /usr/share/seclists/Discovery/Web-Content/common.txt < urls.txt"
+        },
+        "en": {
+          "summary": "Scans every URL from a file one after another; handy for many targets.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Reads target URLs from standard input."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            }
+          ],
+          "example": "feroxbuster --stdin -w /usr/share/seclists/Discovery/Web-Content/common.txt < urls.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAK6KD2RPZY205SPJ1SXK",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Ko'p nishonni parallel skan",
+        "en": "Scan several targets in parallel"
+      },
+      "command": "feroxbuster --stdin --parallel 4 -w {{WORDLIST}} < {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi nishonlarni bir vaqtda (4 ta) skan qiladi.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "URL'larni standart kirishdan o'qiydi."
+            },
+            {
+              "flag": "--parallel",
+              "desc": "Bir vaqtda skanerlanadigan nishonlar soni (--stdin bilan)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli."
+            }
+          ],
+          "example": "feroxbuster --stdin --parallel 4 -w /usr/share/seclists/Discovery/Web-Content/common.txt < urls.txt"
+        },
+        "en": {
+          "summary": "Scans multiple targets from the list concurrently (4 at a time).",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Reads target URLs from standard input."
+            },
+            {
+              "flag": "--parallel",
+              "desc": "Number of targets scanned at once (with --stdin)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            }
+          ],
+          "example": "feroxbuster --stdin --parallel 4 -w /usr/share/seclists/Discovery/Web-Content/common.txt < urls.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAMM9G9717HEBDG35GD2P",
+      "category": "basic-scan",
+      "title": {
+        "uz": "API metodlari bilan skan",
+        "en": "Scan with several HTTP methods"
+      },
+      "command": "feroxbuster -u {{URL}}/api/ -w {{WORDLIST}} -m GET -m POST -s 200 -s 401 -s 403 -s 405",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta metod bilan API endpoint'larni tekshiradi; 401/403/405 ham mavjudlikni bildiradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metod(lar)i (GET, POST, ...)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Faqat shu status kodlarni qoldiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com/api/ -w /usr/share/seclists/Discovery/Web-Content/common.txt -m GET -m POST -s 200 -s 401 -s 403 -s 405"
+        },
+        "en": {
+          "summary": "Checks API endpoints with several methods; 401/403/405 also prove an endpoint exists.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method(s) to use (GET, POST, ...)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Keeps only these status codes."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com/api/ -w /usr/share/seclists/Discovery/Web-Content/common.txt -m GET -m POST -s 200 -s 401 -s 403 -s 405"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAP1MG64GXT08X9T423TY",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Rekursiya chuqurligini cheklash",
+        "en": "Limit recursion depth"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -d 2",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiyani 2 daraja bilan cheklaydi; katta saytlarda skan vaqtini kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Rekursiya chuqurligi (standart 4; 0 - cheksiz)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -d 2"
+        },
+        "en": {
+          "summary": "Caps recursion at 2 levels, cutting scan time on large sites.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Recursion depth (default 4; 0 means unlimited)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -d 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAQPVJWM5XR5DSZN81ZBD",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Rekursiyani o'chirish",
+        "en": "Disable recursion"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -n",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan yo'l darajasini skan qiladi; tez va kam shovqinli.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Rekursiyani o'chiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -n"
+        },
+        "en": {
+          "summary": "Scans only the given level; quick and lower noise.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Disables recursion."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -n"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAS54AKAKE72D5NQQPGTR",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "403 kataloglar ichiga ham kirish",
+        "en": "Recurse into 403 directories"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --force-recursion",
+      "explanation": {
+        "uz": {
+          "summary": "Taqiqlangan (403) katalog ichidagi fayllar ochiq bo'lishi mumkin; shuni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--force-recursion",
+              "desc": "403 javob bergan katalog ichiga ham kiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --force-recursion"
+        },
+        "en": {
+          "summary": "Files inside a 403 directory may still be reachable; this probes them.",
+          "flags": [
+            {
+              "flag": "--force-recursion",
+              "desc": "Recurses into directories that returned 403 as well."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --force-recursion"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFATJTR0VKCF7YWAE6PKP9",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Ba'zi yo'llarni rekursiyadan chiqarish",
+        "en": "Exclude paths from recursion"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --dont-scan \"/static|/images\"",
+      "explanation": {
+        "uz": {
+          "summary": "Statik kataloglarga kirmaydi; vaqt tejaydi (regex qo'llanadi).",
+          "flags": [
+            {
+              "flag": "--dont-scan",
+              "desc": "Rekursiyada o'tkazib yuboriladigan URL/regex."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --dont-scan \"/static|/images\""
+        },
+        "en": {
+          "summary": "Skips static directories to save time (regex supported).",
+          "flags": [
+            {
+              "flag": "--dont-scan",
+              "desc": "URL or regex to skip during recursion."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --dont-scan \"/static|/images\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAW7DPGXP1AG67CP2R4CN",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Status kod bo'yicha filtr",
+        "en": "Filter by status code"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -C 404,403",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatmoqchi bo'lmagan status kodlarni yashiradi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Yashiriladigan status kodlar."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -C 404,403"
+        },
+        "en": {
+          "summary": "Hides unwanted status codes.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Status codes to filter out."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -C 404,403"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAXNE3YM93ZENYVJDXD2S",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Faqat tanlangan status kodlar",
+        "en": "Keep only selected status codes"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -s 200,204,301,302,401",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat shu kodlar bilan javob bergan yo'llarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Faqat shu status kodlarni qoldiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -s 200,204,301,302,401"
+        },
+        "en": {
+          "summary": "Keeps only paths answering with these codes.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Keeps only these status codes."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -s 200,204,301,302,401"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFAZ79XBPCM8ADK0J4TCBJ",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Javob hajmi bo'yicha filtr",
+        "en": "Filter by response size"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -S 1234",
+      "explanation": {
+        "uz": {
+          "summary": "Soft-404 sahifalar bir xil hajmda bo'lsa, shu hajmni yashiradi (1234 o'rniga o'z qiymatingiz).",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Berilgan javob hajmini (bayt) yashiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -S 1234"
+        },
+        "en": {
+          "summary": "Hides a fixed soft-404 size (use your own value for 1234).",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Hides responses of the given size in bytes."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -S 1234"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB0R6F96YZM781V74Y81Y",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "So'zlar soni bo'yicha filtr",
+        "en": "Filter by word count"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -W 42",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan so'zlar sonidagi sahifalarni yashiradi; hajm o'zgaruvchan soft-404 uchun foydali.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Berilgan so'zlar sonidagi javoblarni yashiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -W 42"
+        },
+        "en": {
+          "summary": "Hides pages with a given word count; useful when soft-404 size varies.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Hides responses with the given word count."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -W 42"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB29K28M6190E6B9J1B50",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Satrlar soni bo'yicha filtr",
+        "en": "Filter by line count"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -N 10",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan satr sonidagi javoblarni yashiradi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Berilgan satrlar sonidagi javoblarni yashiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -N 10"
+        },
+        "en": {
+          "summary": "Hides responses with a given number of lines.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Hides responses with the given line count."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -N 10"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB3QA3YVZR0CKK0VQSQYM",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Regex bo'yicha filtr",
+        "en": "Filter by body regex"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -X \"Page not found\"",
+      "explanation": {
+        "uz": {
+          "summary": "Javob tanasida shu matn bo'lgan sahifalarni yashiradi; maxsus xato sahifalari uchun.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Javob tanasi regex'ga mos kelsa yashiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -X \"Page not found\""
+        },
+        "en": {
+          "summary": "Hides pages whose body contains the text; good for custom error pages.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Hides responses whose body matches the regex."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -X \"Page not found\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB58S8GYZFVWN8E76XC6M",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Avtomatik filtrni o'chirish",
+        "en": "Disable automatic filtering"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --dont-filter",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard filtrlarini o'chiradi va hamma javobni ko'rsatadi; filtr noto'g'ri ishlaganda tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "--dont-filter",
+              "desc": "Avtomatik wildcard filtrlarni o'chiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --dont-filter"
+        },
+        "en": {
+          "summary": "Disables wildcard filters and shows all responses; useful when auto filtering misfires.",
+          "flags": [
+            {
+              "flag": "--dont-filter",
+              "desc": "Disables automatic wildcard filtering."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --dont-filter"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB6Q8A5Q8E4VY7S7K43W2",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Smart rejim",
+        "en": "Smart mode"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --smart",
+      "explanation": {
+        "uz": {
+          "summary": "Skan davomida filtr va xatti-harakatni aqlli sozlaydi; qo'lda sozlashni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "--smart",
+              "desc": "Avtomatik sozlash: filtrlar va kuzatuv rejimini aqlli yoqadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --smart"
+        },
+        "en": {
+          "summary": "Tunes filters and behavior during the scan, reducing manual tweaking.",
+          "flags": [
+            {
+              "flag": "--smart",
+              "desc": "Smart auto-tuning of filters and behavior."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --smart"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB877P17B6MVDXW5FQJR2",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Thorough rejim",
+        "en": "Thorough mode"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --thorough",
+      "explanation": {
+        "uz": {
+          "summary": "Kengaytma, backup va so'z yig'ishni birdan yoqadi; to'liqroq lekin sekinroq.",
+          "flags": [
+            {
+              "flag": "--thorough",
+              "desc": "Kengaytmalar, backup va so'zlarni yig'ishni birgalikda yoqadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --thorough"
+        },
+        "en": {
+          "summary": "Enables extension, backup and word collection together: more complete but slower.",
+          "flags": [
+            {
+              "flag": "--thorough",
+              "desc": "Enables extension, backup and word collection together."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --thorough"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFB9PF1BRTD9JDNC39PMQN",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Havolalarni javobdan ajratib olish",
+        "en": "Extract links from responses"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -e",
+      "explanation": {
+        "uz": {
+          "summary": "HTML va JS ichidagi havolalarni topib, wordlist'da bo'lmagan yo'llarni ham sinaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Javob tanasidan yangi havolalarni chiqarib oladi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -e"
+        },
+        "en": {
+          "summary": "Parses HTML and JS for links, testing paths absent from your wordlist.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Extracts new links from response bodies."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -e"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBB4PNN33VRCHTAKAB28X",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Directory listing'larni skan",
+        "en": "Scan directory listings"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --scan-dir-listings",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq directory listing topilsa, uni ham skan qiladi; odatda bunday kataloglar o'tkazib yuboriladi.",
+          "flags": [
+            {
+              "flag": "--scan-dir-listings",
+              "desc": "Directory listing topilsa uni ham skanerlaydi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --scan-dir-listings"
+        },
+        "en": {
+          "summary": "Also scans directories that expose a listing, which are normally skipped.",
+          "flags": [
+            {
+              "flag": "--scan-dir-listings",
+              "desc": "Also scans directories that expose a listing."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --scan-dir-listings"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBCHADQA03JZKY0QN09EF",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Kengaytmalarni avtomatik yig'ish",
+        "en": "Auto-collect extensions"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -E",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan fayllardan yangi kengaytmalarni yig'ib, keyingi urinishlarda ishlatadi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Topilgan fayllardan yangi kengaytmalarni yig'adi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -E"
+        },
+        "en": {
+          "summary": "Learns new extensions from found files and uses them in later requests.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Collects new extensions from found files."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -E"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBE0TJACV2GXN4MZRZ5FS",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Backup variantlarini avtomatik sinash",
+        "en": "Auto-probe backup variants"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -B",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan fayllarning zaxira nusxalarini (.bak, ~ va h.k.) ham sinaydi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Topilgan fayllarning backup variantlarini ham sinaydi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -B"
+        },
+        "en": {
+          "summary": "Tries backup variants (e.g. .bak, tilde) of every found file.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Also tries backup variants of found files."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -B"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBFM0GWJXSBTH6TVFW0B7",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Javoblardan so'z yig'ish",
+        "en": "Collect words from responses"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -g",
+      "explanation": {
+        "uz": {
+          "summary": "Javoblardan so'z yig'ib, ularni so'rovlar ro'yxatiga qo'shadi; saytga xos nomlarni topadi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Javoblardan so'zlarni yig'ib, wordlist'ga qo'shadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -g"
+        },
+        "en": {
+          "summary": "Harvests words from responses and adds them to the request list to find site-specific names.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Collects words from responses and adds them to the wordlist."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -g"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBH1NZRAZPTDH1W0MB0Z1",
+      "category": "recursion-filtering",
+      "title": {
+        "uz": "Yig'ishda kengaytmalarni e'tiborsiz qoldirish",
+        "en": "Ignore extensions when collecting"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -E -I jpg,png,css",
+      "explanation": {
+        "uz": {
+          "summary": "Rasm va stil fayllarini kengaytma yig'ishdan chiqaradi; foydasiz so'rovlar kamayadi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Topilgan fayllardan yangi kengaytmalarni yig'adi."
+            },
+            {
+              "flag": "-I",
+              "desc": "Yig'ish paytida o'tkazib yuboriladigan kengaytmalar."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -E -I jpg,png,css"
+        },
+        "en": {
+          "summary": "Skips images and styles during extension collection, cutting useless requests.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Collects new extensions from found files."
+            },
+            {
+              "flag": "-I",
+              "desc": "Extensions to ignore when collecting."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -E -I jpg,png,css"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBJGNRBV8Q1CKFKCGYE55",
+      "category": "performance",
+      "title": {
+        "uz": "Thread sonini sozlash",
+        "en": "Tune thread count"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel so'rovlar sonini o'zgartiradi (standart 50). Ko'p bo'lsa tez, lekin serverga yuk oshadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50"
+        },
+        "en": {
+          "summary": "Changes concurrency (default 50). Faster with more threads, at the cost of server load.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 50"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBKZ50W6NVCQSE8M3KAAX",
+      "category": "performance",
+      "title": {
+        "uz": "Bir vaqtdagi skanlarni cheklash",
+        "en": "Limit concurrent scans"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -L 4",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiya natijasida bir vaqtda ishlaydigan skanlar sonini 4 ta bilan cheklaydi; resurs tejaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Bir vaqtdagi skanlar (rekursiya) soni limiti."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -L 4"
+        },
+        "en": {
+          "summary": "Limits concurrent recursive scans to 4, saving resources.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Limit on concurrent scans (recursion)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -L 4"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBNCZ4RBPXYQCP9TBTACF",
+      "category": "performance",
+      "title": {
+        "uz": "Rate-limit qo'yish",
+        "en": "Apply a rate limit"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --rate-limit 50",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir skan uchun soniyada 50 ta so'rovga cheklaydi; WAF yoki bloklarga tushmaslik uchun.",
+          "flags": [
+            {
+              "flag": "--rate-limit",
+              "desc": "Har bir skan uchun soniyada so'rovlar limiti."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --rate-limit 50"
+        },
+        "en": {
+          "summary": "Caps each scan at 50 requests per second to stay under WAF or rate-limit thresholds.",
+          "flags": [
+            {
+              "flag": "--rate-limit",
+              "desc": "Requests-per-second cap per scan."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --rate-limit 50"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBPVMNB2PZX49TQR2DFE2",
+      "category": "performance",
+      "title": {
+        "uz": "Avtomatik tezlik sozlash",
+        "en": "Auto-tune speed"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --auto-tune",
+      "explanation": {
+        "uz": {
+          "summary": "Xatolar ko'payganda tezlikni o'zi pasaytiradi, barqarorlashganda oshiradi.",
+          "flags": [
+            {
+              "flag": "--auto-tune",
+              "desc": "Xato ko'paysa tezlikni avtomatik pasaytiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --auto-tune"
+        },
+        "en": {
+          "summary": "Slows itself down when errors rise and speeds up again when stable.",
+          "flags": [
+            {
+              "flag": "--auto-tune",
+              "desc": "Slows down automatically when errors increase."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --auto-tune"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBREC95CTJNJ4NVK113G7",
+      "category": "performance",
+      "title": {
+        "uz": "Ko'p xatoda skanni to'xtatish",
+        "en": "Bail out on too many errors"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --auto-bail",
+      "explanation": {
+        "uz": {
+          "summary": "Server xato qaytara boshlasa (masalan blok), keraksiz skanni to'xtatadi.",
+          "flags": [
+            {
+              "flag": "--auto-bail",
+              "desc": "Xato juda ko'p bo'lsa skanni to'xtatadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --auto-bail"
+        },
+        "en": {
+          "summary": "Stops the scan when the server starts failing (e.g. you got blocked).",
+          "flags": [
+            {
+              "flag": "--auto-bail",
+              "desc": "Stops a scan that produces too many errors."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --auto-bail"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBSZ5KRSJ3NRJAJ237YWD",
+      "category": "performance",
+      "title": {
+        "uz": "Auto-tune va auto-bail birga",
+        "en": "Auto-tune plus auto-bail"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --auto-tune --auto-bail",
+      "explanation": {
+        "uz": {
+          "summary": "Uzoq skanlar uchun xavfsiz kombinatsiya: tezlik o'zi sozlanadi va og'ir xatoda to'xtaydi.",
+          "flags": [
+            {
+              "flag": "--auto-tune",
+              "desc": "Xato ko'paysa tezlikni avtomatik pasaytiradi."
+            },
+            {
+              "flag": "--auto-bail",
+              "desc": "Xato juda ko'p bo'lsa skanni to'xtatadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --auto-tune --auto-bail"
+        },
+        "en": {
+          "summary": "A safe combo for long scans: self-adjusting speed with a stop on heavy failure.",
+          "flags": [
+            {
+              "flag": "--auto-tune",
+              "desc": "Slows down automatically when errors increase."
+            },
+            {
+              "flag": "--auto-bail",
+              "desc": "Stops a scan that produces too many errors."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --auto-tune --auto-bail"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBVDE4TFY0CT7Q08PZ2T8",
+      "category": "performance",
+      "title": {
+        "uz": "Vaqt chegarasi qo'yish",
+        "en": "Set a time limit"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --time-limit 10m",
+      "explanation": {
+        "uz": {
+          "summary": "Skanni 10 daqiqadan keyin to'xtatadi; ish oynasi cheklangan paytda qulay.",
+          "flags": [
+            {
+              "flag": "--time-limit",
+              "desc": "Skan uchun umumiy vaqt chegarasi (masalan 10m)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --time-limit 10m"
+        },
+        "en": {
+          "summary": "Stops the scan after 10 minutes; handy when your testing window is limited.",
+          "flags": [
+            {
+              "flag": "--time-limit",
+              "desc": "Overall time limit for the scan (e.g. 10m)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --time-limit 10m"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBWVMES5QMZWTKMEBED4N",
+      "category": "performance",
+      "title": {
+        "uz": "Sekin va ehtiyotkor skan",
+        "en": "Slow and careful scan"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -t 5 -L 1 --rate-limit 10 -n",
+      "explanation": {
+        "uz": {
+          "summary": "Kam thread, bitta skan va rate-limit bilan bildirilmay ishlashga harakat qiladi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-L",
+              "desc": "Bir vaqtdagi skanlar (rekursiya) soni limiti."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Har bir skan uchun soniyada so'rovlar limiti."
+            },
+            {
+              "flag": "-n",
+              "desc": "Rekursiyani o'chiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 5 -L 1 --rate-limit 10 -n"
+        },
+        "en": {
+          "summary": "Few threads, a single scan and a rate limit to keep a low profile.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-L",
+              "desc": "Limit on concurrent scans (recursion)."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Requests-per-second cap per scan."
+            },
+            {
+              "flag": "-n",
+              "desc": "Disables recursion."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 5 -L 1 --rate-limit 10 -n"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBY9R03T91MBJS5CYWMBM",
+      "category": "performance",
+      "title": {
+        "uz": "Tez, agressiv skan",
+        "en": "Fast aggressive scan"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -t 200 -d 2",
+      "explanation": {
+        "uz": {
+          "summary": "Thread'ni oshirib, chuqurlikni cheklaydi. Faqat ruxsat berilgan va chidamli nishonlarda ishlating.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-d",
+              "desc": "Rekursiya chuqurligi (standart 4; 0 - cheksiz)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 200 -d 2"
+        },
+        "en": {
+          "summary": "High threads with limited depth. Use only on authorized, sturdy targets.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-d",
+              "desc": "Recursion depth (default 4; 0 means unlimited)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -t 200 -d 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFBZPQEGFPXB5AR6612EH7",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Natijani faylga saqlash",
+        "en": "Save results to a file"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan yo'llarni faylga yozadi; keyin ko'rib chiqish uchun.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -o ferox.txt"
+        },
+        "en": {
+          "summary": "Writes found paths to a file for later review.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -o ferox.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC15C368ZF07D6TVXEP5Q",
+      "category": "output-reporting",
+      "title": {
+        "uz": "JSON formatda chiqish",
+        "en": "JSON output"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani JSON qatorlari sifatida yozadi; jq yoki skriptlar bilan qayta ishlash uchun.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "Natijani JSON qatorlari ko'rinishida chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --json -o ferox.txt"
+        },
+        "en": {
+          "summary": "Writes results as JSON lines, easy to process with jq or scripts.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "Emits results as JSON lines."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --json -o ferox.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC2MDHNGKC1CSZKJTBYCB",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Sokin rejim",
+        "en": "Quiet mode"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -q",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va progress barlarni o'chiradi; log yoki ssenariylar uchun toza chiqish.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Progress satrlari va banner'ni o'chiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -q"
+        },
+        "en": {
+          "summary": "Hides banner and progress bars for clean logs and scripts.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Hides progress bars and banner."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -q"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC43ZRDT1NCWN8BYMS9ST",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Faqat URL'lar chiqishi",
+        "en": "URLs only output"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat topilgan URL'larni chiqaradi; boshqa vositaga uzatish oson.",
+          "flags": [
+            {
+              "flag": "--silent",
+              "desc": "Faqat topilgan URL'larni chiqaradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --silent"
+        },
+        "en": {
+          "summary": "Prints only discovered URLs, easy to hand to other tools.",
+          "flags": [
+            {
+              "flag": "--silent",
+              "desc": "Prints only the discovered URLs."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC5H68EQ7VRXZZ9P5DMKN",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Batafsil chiqish",
+        "en": "Verbose output"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} -vv",
+      "explanation": {
+        "uz": {
+          "summary": "Xatolar va qo'shimcha ma'lumotni ko'rsatadi; skan nima uchun to'xtab qolganini aniqlashda yordam beradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish (-vv gacha)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -vv"
+        },
+        "en": {
+          "summary": "Shows errors and extra detail to diagnose why a scan misbehaves.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output (up to -vv)."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt -vv"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC70AF8JS5ZYE4HQMGQE4",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Rangsiz chiqish",
+        "en": "No color output"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --no-color -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ANSI ranglarni o'chiradi; fayl yoki CI loglarida o'qish osonroq.",
+          "flags": [
+            {
+              "flag": "--no-color",
+              "desc": "Rangli chiqishni o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --no-color -o ferox.txt"
+        },
+        "en": {
+          "summary": "Removes ANSI colors, easier to read in files and CI logs.",
+          "flags": [
+            {
+              "flag": "--no-color",
+              "desc": "Disables colored output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --no-color -o ferox.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC8EGDBYH42X24R633KQ7",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Debug log yozish",
+        "en": "Write debug log"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --debug-log debug.log",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki holat va xatolarni faylga yozadi; muammoni tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "--debug-log",
+              "desc": "Debug loglarni faylga yozadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --debug-log debug.log"
+        },
+        "en": {
+          "summary": "Writes internal state and errors to a file for troubleshooting.",
+          "flags": [
+            {
+              "flag": "--debug-log",
+              "desc": "Writes debug logs to a file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --debug-log debug.log"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFC9WYX7SYX1347HHN4TYJ",
+      "category": "output-reporting",
+      "title": {
+        "uz": "To'xtatilgan skanni davom ettirish",
+        "en": "Resume an interrupted scan"
+      },
+      "command": "feroxbuster --resume-from ferox-state.state",
+      "explanation": {
+        "uz": {
+          "summary": "Ctrl+C bilan to'xtatilganda saqlangan state fayldan skanni qolgan joyidan davom ettiradi (fayl nomi o'zgaradi).",
+          "flags": [
+            {
+              "flag": "--resume-from",
+              "desc": "To'xtatilgan skanni state fayldan davom ettiradi."
+            }
+          ],
+          "example": "feroxbuster --resume-from ferox-https_example_com-1700000000.state"
+        },
+        "en": {
+          "summary": "Resumes from the state file saved on Ctrl+C (file name will differ).",
+          "flags": [
+            {
+              "flag": "--resume-from",
+              "desc": "Resumes an interrupted scan from a state file."
+            }
+          ],
+          "example": "feroxbuster --resume-from ferox-https_example_com-1700000000.state"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFCBAKA3W2MAD0QNHGZ4QE",
+      "category": "output-reporting",
+      "title": {
+        "uz": "State yozmaslik",
+        "en": "Do not save state"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --no-state",
+      "explanation": {
+        "uz": {
+          "summary": "To'xtatishda state fayl yaratmaydi; diskni toza saqlaydi.",
+          "flags": [
+            {
+              "flag": "--no-state",
+              "desc": "Skan holatini diskka yozmaydi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --no-state"
+        },
+        "en": {
+          "summary": "Skips creating a state file on interrupt, keeping the disk clean.",
+          "flags": [
+            {
+              "flag": "--no-state",
+              "desc": "Does not write scan state to disk."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --no-state"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFCCT3EV9JN5R1JMKQYX8B",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Topilganlarni Burp'ga qayta yuborish",
+        "en": "Replay hits to Burp"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --replay-proxy http://127.0.0.1:8080 --replay-codes 200,301 -k",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat topilgan (200, 301) so'rovlarni Burp'ga yuboradi; Burp tarixi toza bo'ladi.",
+          "flags": [
+            {
+              "flag": "--replay-proxy",
+              "desc": "Topilgan natijalarni proxy'ga qayta yuboradi."
+            },
+            {
+              "flag": "--replay-codes",
+              "desc": "Qayta yuborish uchun status kodlar."
+            },
+            {
+              "flag": "-k",
+              "desc": "TLS sertifikat xatolarini e'tiborsiz qoldiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --replay-proxy http://127.0.0.1:8080 --replay-codes 200,301 -k"
+        },
+        "en": {
+          "summary": "Sends only the found (200, 301) requests to Burp, keeping its history clean.",
+          "flags": [
+            {
+              "flag": "--replay-proxy",
+              "desc": "Replays found requests through a proxy."
+            },
+            {
+              "flag": "--replay-codes",
+              "desc": "Status codes to replay."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ignores TLS certificate errors."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --replay-proxy http://127.0.0.1:8080 --replay-codes 200,301 -k"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFCEA595Q8YK8EZDQJ2JTJ",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Progress barlarni cheklash",
+        "en": "Limit progress bars"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{WORDLIST}} --limit-bars 3",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiyada ko'p bar chiqmasligi uchun 3 tasi bilan cheklaydi.",
+          "flags": [
+            {
+              "flag": "--limit-bars",
+              "desc": "Bir vaqtda ko'rsatiladigan progress barlar soni."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --limit-bars 3"
+        },
+        "en": {
+          "summary": "Caps displayed progress bars at 3 so deep recursion does not flood the terminal.",
+          "flags": [
+            {
+              "flag": "--limit-bars",
+              "desc": "Maximum number of progress bars shown."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w /usr/share/seclists/Discovery/Web-Content/common.txt --limit-bars 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFCFTVK24HPEM9Q8MHJCS4",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Versiyani ko'rish",
+        "en": "Show version"
+      },
+      "command": "feroxbuster -V",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan versiyani chiqaradi; flag mavjudligi versiyaga bog'liq.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Versiyani chiqaradi."
+            }
+          ],
+          "example": "feroxbuster -V"
+        },
+        "en": {
+          "summary": "Prints the installed version; flag availability depends on it.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Prints the version."
+            }
+          ],
+          "example": "feroxbuster -V"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RFCHCFEJR1VJBWYMXGHJD3",
+      "category": "output-reporting",
+      "title": {
+        "uz": "Yordam sahifasi",
+        "en": "Show help"
+      },
+      "command": "feroxbuster -h",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha flag'larning qisqa ro'yxatini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam sahifasini chiqaradi."
+            }
+          ],
+          "example": "feroxbuster -h"
+        },
+        "en": {
+          "summary": "Prints the full flag list.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Prints help."
+            }
+          ],
+          "example": "feroxbuster -h"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "os": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}

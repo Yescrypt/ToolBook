@@ -1,0 +1,2255 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "masscan",
+    "name": "Masscan",
+    "section": "scanning",
+    "description": {
+      "uz": "Butun IPv4 maydonini bir necha daqiqada skanerlay oladigan o'ta tez asinxron TCP port skaneri. Nmap'dan ancha tez, lekin kamroq aniq va imkoniyatlari oz; odatda nmap'dan oldingi birinchi o'tish sifatida ishlatiladi.",
+      "en": "An extremely fast asynchronous TCP port scanner by Robert David Graham that can sweep the whole IPv4 space in minutes. Much faster than nmap but less accurate and feature-rich, so it is often used as a first pass before nmap for detail."
+    },
+    "homepage": "https://github.com/robertdavidgraham/masscan",
+    "repo": "https://github.com/robertdavidgraham/masscan",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y masscan"
+      },
+      {
+        "method": "brew",
+        "command": "brew install masscan"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/robertdavidgraham/masscan && cd masscan && make"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-scan",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skanerlash",
+        "en": "Basic scanning"
+      }
+    },
+    {
+      "slug": "rate-control",
+      "order": 20,
+      "name": {
+        "uz": "Tezlik boshqaruvi",
+        "en": "Rate control"
+      }
+    },
+    {
+      "slug": "network-config",
+      "order": 30,
+      "name": {
+        "uz": "Tarmoq sozlamalari",
+        "en": "Network configuration"
+      }
+    },
+    {
+      "slug": "output-format",
+      "order": 40,
+      "name": {
+        "uz": "Natija formati",
+        "en": "Output format"
+      }
+    },
+    {
+      "slug": "banner-exclude",
+      "order": 50,
+      "name": {
+        "uz": "Banner olish va IP istisno qilish",
+        "en": "Banner grabbing and exclusions"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RF0HCVXZYW7FYGW8H5RZEZ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Bitta hostda portlarni skanerlash",
+        "en": "Scan ports on a single host"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP'dagi tanlangan portlarni tekshiradi. Masscan faqat ochiq portlarni ko'rsatadi. Eng oddiy ishlatish shakli.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Portlar: 80, 80,443 yoki 1-1024 kabi ro'yxat/diapazon."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22,80,443"
+        },
+        "en": {
+          "summary": "Checks the chosen ports on one IP. Masscan reports open ports only. The simplest form of use.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Ports: a list or range such as 80, 80,443 or 1-1024."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22,80,443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HDEFRFH9YPXECT49KRK",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Butun subnetni skanerlash",
+        "en": "Scan a whole subnet"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "CIDR diapazonidagi barcha hostlarni berilgan portlar bo'yicha skanerlaydi. Tezlik 1000 paket/soniya bilan cheklangan.",
+          "flags": [
+            {
+              "flag": "--rate",
+              "desc": "Soniyasiga yuboriladigan paketlar soni."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000"
+        },
+        "en": {
+          "summary": "Scans every host in a CIDR range on the given ports, capped at 1000 packets per second.",
+          "flags": [
+            {
+              "flag": "--rate",
+              "desc": "Packets sent per second."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HDZHA4C3DH28TZCEHHT",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Barcha 65535 portni skanerlash",
+        "en": "Scan all 65535 ports"
+      },
+      "command": "masscan {{IP}} -p0-65535 --rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Hostning hamma TCP portlarini tekshiradi. Nmap'ning to'liq skaniga qaraganda ancha tez, shuning uchun ochiq portlarni topish uchun yaxshi birinchi qadam.",
+          "flags": [
+            {
+              "flag": "-p0-65535",
+              "desc": "Port 0 dan 65535 gacha bo'lgan butun diapazon."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p0-65535 --rate 1000"
+        },
+        "en": {
+          "summary": "Checks every TCP port on a host. Far faster than a full nmap scan, so a good first step to find open ports.",
+          "flags": [
+            {
+              "flag": "-p0-65535",
+              "desc": "The entire port range from 0 to 65535."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p0-65535 --rate 1000"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HEGMX54FVESTN8Q128X",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Eng ommabop portlarni skanerlash",
+        "en": "Scan the most common ports"
+      },
+      "command": "masscan {{CIDR}} --top-ports 100 --rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Port ro'yxatini o'zingiz yozmasdan, eng ko'p uchraydigan N ta portni skanerlaydi. Katta tarmoqda tezkor ko'rik uchun qulay.",
+          "flags": [
+            {
+              "flag": "--top-ports",
+              "desc": "Eng ko'p ishlatiladigan portlardan nechtasini olish kerakligi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 --top-ports 100 --rate 1000"
+        },
+        "en": {
+          "summary": "Scans the N most common ports without writing a port list yourself. Handy for a quick look at a large network.",
+          "flags": [
+            {
+              "flag": "--top-ports",
+              "desc": "How many of the most frequently used ports to scan."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 --top-ports 100 --rate 1000"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HF17WPHED4MJZS0QKF5",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Maqsadlarni fayldan o'qish",
+        "en": "Read targets from a file"
+      },
+      "command": "masscan -iL {{FILE}} -p{{PORTS}} --rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "IP va CIDR ro'yxatini fayldan oladi (har qatorda bittadan). Ko'p maqsadli skanerlashda buyruq qatorini toza saqlaydi.",
+          "flags": [
+            {
+              "flag": "-iL",
+              "desc": "Maqsadlar yozilgan fayl."
+            }
+          ],
+          "example": "masscan -iL targets.txt -p80,443 --rate 1000"
+        },
+        "en": {
+          "summary": "Loads a list of IPs and CIDRs from a file, one per line. Keeps the command line clean for multi-target scans.",
+          "flags": [
+            {
+              "flag": "-iL",
+              "desc": "File containing the targets."
+            }
+          ],
+          "example": "masscan -iL targets.txt -p80,443 --rate 1000"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HFJT3TVN5CPFEYDSGW3",
+      "category": "basic-scan",
+      "title": {
+        "uz": "UDP portlarni skanerlash",
+        "en": "Scan UDP ports"
+      },
+      "command": "masscan {{CIDR}} -pU:{{PORTS}} --rate 500",
+      "explanation": {
+        "uz": {
+          "summary": "UDP portlarni tekshiradi (masalan DNS 53, SNMP 161). UDP'da javob kelmasligi mumkin, shuning uchun natija kamroq ishonchli; boshqa sozlamalar yo'q bo'lsa nmap bilan tasdiqlang.",
+          "flags": [
+            {
+              "flag": "-pU:",
+              "desc": "Port ro'yxatidan oldin U: yozilsa, ular UDP deb olinadi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -pU:53,161 --rate 500"
+        },
+        "en": {
+          "summary": "Probes UDP ports (such as DNS 53 or SNMP 161). UDP often gives no reply, so results are less reliable; confirm with nmap.",
+          "flags": [
+            {
+              "flag": "-pU:",
+              "desc": "A U: prefix before the port list marks them as UDP."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -pU:53,161 --rate 500"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HG4SYZXRWGCPSDXVA3A",
+      "category": "basic-scan",
+      "title": {
+        "uz": "TCP va UDP portlarni birga skanerlash",
+        "en": "Scan TCP and UDP together"
+      },
+      "command": "masscan {{IP}} -pT:{{PORTS}},U:{{PORTS}} --rate 500",
+      "explanation": {
+        "uz": {
+          "summary": "Bir buyruqda ham TCP, ham UDP portlarni belgilash imkonini beradi. T: va U: prefikslari protokolni ajratadi.",
+          "flags": [
+            {
+              "flag": "-pT:...,U:...",
+              "desc": "T: TCP portlari, U: UDP portlari uchun prefiks."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -pT:80,443,U:53 --rate 500"
+        },
+        "en": {
+          "summary": "Lets you pick TCP and UDP ports in one command. The T: and U: prefixes select the protocol.",
+          "flags": [
+            {
+              "flag": "-pT:...,U:...",
+              "desc": "T: prefix for TCP ports, U: for UDP ports."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -pT:80,443,U:53 --rate 500"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HGPRPANVXRCZPT99TSK",
+      "category": "basic-scan",
+      "title": {
+        "uz": "SCTP portlarni skanerlash",
+        "en": "Scan SCTP ports"
+      },
+      "command": "masscan {{IP}} -pS:{{PORTS}} --rate 500",
+      "explanation": {
+        "uz": {
+          "summary": "Telekom va maxsus tizimlarda ishlatiladigan SCTP portlarini tekshiradi. Odatiy tarmoqlarda kam kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-pS:",
+              "desc": "SCTP portlari uchun prefiks."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -pS:36412 --rate 500"
+        },
+        "en": {
+          "summary": "Probes SCTP ports used in telecom and special systems. Rarely needed on ordinary networks.",
+          "flags": [
+            {
+              "flag": "-pS:",
+              "desc": "Prefix for SCTP ports."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -pS:36412 --rate 500"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HH7M2H4C0BGEM2D5KHF",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Faqat ochiq portlarni ko'rsatish",
+        "en": "Show open ports only"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --open-only --rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Natijada faqat ochiq holatdagi portlar qoladi, yopiq yoki filtrlangan holatlar chiqarilmaydi. Natijani tozalash uchun foydali.",
+          "flags": [
+            {
+              "flag": "--open-only",
+              "desc": "Faqat ochiq portlarni chiqaradi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --open-only --rate 1000"
+        },
+        "en": {
+          "summary": "Keeps only ports in the open state in the output, leaving out closed or filtered entries. Useful for cleaner results.",
+          "flags": [
+            {
+              "flag": "--open-only",
+              "desc": "Output open ports only."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --open-only --rate 1000"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HHST6D0B7TKFM6XF6HG",
+      "category": "basic-scan",
+      "title": {
+        "uz": "ICMP ping bilan tirik hostlarni topish",
+        "en": "Find live hosts with ICMP ping"
+      },
+      "command": "masscan {{CIDR}} --ping --rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Port skanerlash o'rniga ICMP echo so'rovlarini yuboradi va javob bergan hostlarni qaytaradi.",
+          "flags": [
+            {
+              "flag": "--ping",
+              "desc": "ICMP echo (ping) so'rovlarini yuboradi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 --ping --rate 1000"
+        },
+        "en": {
+          "summary": "Sends ICMP echo requests instead of port probes and reports the hosts that answer.",
+          "flags": [
+            {
+              "flag": "--ping",
+              "desc": "Send ICMP echo (ping) requests."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 --ping --rate 1000"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HJBAEG4VGBF1PC671P2",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Sozlamalarni konfiguratsiya fayldan yuklash",
+        "en": "Load settings from a config file"
+      },
+      "command": "masscan -c {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha parametrlarni (portlar, tezlik, maqsadlar, chiqish) fayldan o'qiydi. Takroriy skanerlar uchun qulay va xatosiz.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Konfiguratsiya fayli yo'li."
+            }
+          ],
+          "example": "masscan -c masscan.conf"
+        },
+        "en": {
+          "summary": "Reads all parameters (ports, rate, targets, output) from a file. Convenient and less error-prone for repeated scans.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Path to the configuration file."
+            }
+          ],
+          "example": "masscan -c masscan.conf"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HJWZN1M9XZ7AWQNVC6B",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Joriy sozlamani konfiguratsiya sifatida chiqarish",
+        "en": "Print current settings as a config"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --echo",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlamasdan, berilgan parametrlarni konfiguratsiya formatida ekranga chiqaradi. Natijani faylga saqlab, keyin -c bilan ishlatish mumkin.",
+          "flags": [
+            {
+              "flag": "--echo",
+              "desc": "Sozlamalarni konfiguratsiya ko'rinishida chiqaradi va to'xtaydi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 --echo"
+        },
+        "en": {
+          "summary": "Does not scan; prints the given parameters in config format. Save the output to a file and reuse it with -c.",
+          "flags": [
+            {
+              "flag": "--echo",
+              "desc": "Prints settings as a config and exits."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 --echo"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HKFZNT43FYZSEG8BBZ2",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Masscan topgan portlarni nmap bilan tekshirish uchun saqlash",
+        "en": "Save open ports for an nmap follow-up"
+      },
+      "command": "masscan {{IP}} -p0-65535 --rate 1000 -oL {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avval masscan bilan tez ochiq portlarni toping, natijani faylga yozing, so'ng faqat shu portlarni nmap -sV bilan chuqur tekshiring.",
+          "flags": [
+            {
+              "flag": "-oL",
+              "desc": "Natijani oddiy ro'yxat ko'rinishida faylga yozadi."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p0-65535 --rate 1000 -oL open_ports.txt"
+        },
+        "en": {
+          "summary": "Find open ports fast with masscan, write them to a file, then run nmap -sV only on those ports for depth.",
+          "flags": [
+            {
+              "flag": "-oL",
+              "desc": "Writes results to a file as a simple list."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p0-65535 --rate 1000 -oL open_ports.txt"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HM17XCGEKBZ7G0XGBQM",
+      "category": "rate-control",
+      "title": {
+        "uz": "Sekin va ehtiyotkor tezlik",
+        "en": "Slow, careful scan rate"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 100",
+      "explanation": {
+        "uz": {
+          "summary": "Soniyasiga kam paket yuborib, tarmoq va maqsad yukini kamaytiradi. Zaif kanallarda yoki IDS e'tiboridan qochish istalganda foydali.",
+          "flags": [
+            {
+              "flag": "--rate",
+              "desc": "Soniyasiga paketlar soni; kichik qiymat = sekin va ehtiyotkor."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 100"
+        },
+        "en": {
+          "summary": "Sends few packets per second to reduce load on the network and target. Useful on weak links or to draw less attention.",
+          "flags": [
+            {
+              "flag": "--rate",
+              "desc": "Packets per second; a small value means slow and gentle."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 100"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "stealth",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HMT1X6PG4W226ZMG7WD",
+      "category": "rate-control",
+      "title": {
+        "uz": "Yuqori tezlikli skanerlash",
+        "en": "High-speed scan"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 100000",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki tarmoq yoki kuchli kanalda juda tez skanerlash. Tezlik tarmoq kartasi va marshrutizatorga bog'liq; juda baland qiymat paketlarni yo'qotishi mumkin.",
+          "flags": [
+            {
+              "flag": "--rate 100000",
+              "desc": "Soniyasiga 100 ming paket; faqat kuchli uskunada."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 100000"
+        },
+        "en": {
+          "summary": "Very fast scanning on an internal network or a strong link. Speed depends on the NIC and routers; too high a value can drop packets.",
+          "flags": [
+            {
+              "flag": "--rate 100000",
+              "desc": "100k packets per second; only on strong hardware."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 100000"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HNEDZ1N6XBQTWHC53TJ",
+      "category": "rate-control",
+      "title": {
+        "uz": "Oxirgi javoblarni kutish vaqti",
+        "en": "Wait time for late replies"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --wait 30",
+      "explanation": {
+        "uz": {
+          "summary": "Skaner paketlarni yuborib bo'lgach, kechikkan javoblarni kutish uchun qo'shimcha soniyalar beradi. Sekin tarmoqlarda natijalar tushib qolmasligini ta'minlaydi.",
+          "flags": [
+            {
+              "flag": "--wait",
+              "desc": "Yuborish tugagach javob kutish soniyalari (standart 10)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --rate 1000 --wait 30"
+        },
+        "en": {
+          "summary": "After sending all probes, waits extra seconds for late replies. Keeps results from being lost on slow networks.",
+          "flags": [
+            {
+              "flag": "--wait",
+              "desc": "Seconds to wait for replies after sending finishes (default 10)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --rate 1000 --wait 30"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HP930660J82SN5DEFFD",
+      "category": "rate-control",
+      "title": {
+        "uz": "Qayta urinishlar sonini belgilash",
+        "en": "Set retry count"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --retries 2",
+      "explanation": {
+        "uz": {
+          "summary": "Javob kelmasa, har bir porta qo'shimcha SYN yuboradi. Paket yo'qotilishi ko'p tarmoqlarda aniqlikni oshiradi, lekin skanerni sekinlashtiradi.",
+          "flags": [
+            {
+              "flag": "--retries",
+              "desc": "Qo'shimcha urinishlar soni."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --retries 2"
+        },
+        "en": {
+          "summary": "Sends extra SYNs per port if no answer arrives. Improves accuracy on lossy networks but slows the scan.",
+          "flags": [
+            {
+              "flag": "--retries",
+              "desc": "Number of additional attempts."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --retries 2"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HPYN709VWXN5FHXT3A0",
+      "category": "rate-control",
+      "title": {
+        "uz": "Skanerni bir necha mashinaga bo'lish (shard)",
+        "en": "Split a scan across machines (shard)"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --shard 1/4 --seed 42",
+      "explanation": {
+        "uz": {
+          "summary": "Katta diapazonni N qismga bo'lib, har bir mashinada bitta qismni skanerlash imkonini beradi. Barcha mashinalarda --seed bir xil bo'lishi shart.",
+          "flags": [
+            {
+              "flag": "--shard",
+              "desc": "k/N ko'rinishida: N qismdan k-sini skanerlaydi."
+            },
+            {
+              "flag": "--seed",
+              "desc": "Tasodifiy tartib uchun umumiy qiymat; hamma qismlarda bir xil."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --shard 1/4 --seed 42"
+        },
+        "en": {
+          "summary": "Splits a large range into N parts so each machine scans one part. The --seed value must be the same on every machine.",
+          "flags": [
+            {
+              "flag": "--shard",
+              "desc": "Form k/N: scan part k out of N."
+            },
+            {
+              "flag": "--seed",
+              "desc": "Shared value for the randomized order; identical on all parts."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --shard 1/4 --seed 42"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HQN0XB12205VXYBDQ5R",
+      "category": "rate-control",
+      "title": {
+        "uz": "To'xtatilgan skanerni davom ettirish",
+        "en": "Resume an interrupted scan"
+      },
+      "command": "masscan --resume {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ctrl+C bilan to'xtatilganda masscan paused.conf fayl yaratadi. Shu fayl bilan skanerni to'xtagan joyidan davom ettirasiz.",
+          "flags": [
+            {
+              "flag": "--resume",
+              "desc": "Oldingi skan holati saqlangan fayl."
+            }
+          ],
+          "example": "masscan --resume paused.conf"
+        },
+        "en": {
+          "summary": "When interrupted with Ctrl+C, masscan writes paused.conf. Use that file to continue the scan where it stopped.",
+          "flags": [
+            {
+              "flag": "--resume",
+              "desc": "File holding the saved state of the earlier scan."
+            }
+          ],
+          "example": "masscan --resume paused.conf"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HRB3RX984GDE0E0BKZN",
+      "category": "rate-control",
+      "title": {
+        "uz": "Tarmoqsiz tezlik sinovi (offline)",
+        "en": "Offline speed benchmark"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --offline --rate 10000000",
+      "explanation": {
+        "uz": {
+          "summary": "Paket yubormasdan, skaner qanchalik tez ishlay olishini o'lchaydi. Qurilma imkoniyatini tekshirish uchun; hech qanday maqsadga tegmaydi.",
+          "flags": [
+            {
+              "flag": "--offline",
+              "desc": "Tarmoqqa chiqmasdan ishlaydi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --offline --rate 10000000"
+        },
+        "en": {
+          "summary": "Measures how fast the scanner could run without sending packets. For checking your hardware; no target is touched.",
+          "flags": [
+            {
+              "flag": "--offline",
+              "desc": "Runs without touching the network."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --offline --rate 10000000"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HS5XMZ4K7W3651791GC",
+      "category": "rate-control",
+      "title": {
+        "uz": "Tezlik bilan banner olishni cheklash",
+        "en": "Rate-limited banner grabbing"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --rate 200 --banners --source-ip 192.0.2.50",
+      "explanation": {
+        "uz": {
+          "summary": "Banner olish ulanish holatini talab qiladi, shuning uchun pastroq tezlik tavsiya etiladi. Alohida --source-ip ishlating (batafsil banner bo'limida).",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "Servis bannerlarini oladi."
+            },
+            {
+              "flag": "--source-ip",
+              "desc": "Skaner uchun alohida manba IP."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22,80 --rate 200 --banners --source-ip 192.0.2.50"
+        },
+        "en": {
+          "summary": "Banner grabbing needs connection state, so a lower rate is advised. Use a dedicated --source-ip (see the banner section).",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "Grabs service banners."
+            },
+            {
+              "flag": "--source-ip",
+              "desc": "A dedicated source IP for the scanner."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22,80 --rate 200 --banners --source-ip 192.0.2.50"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HSRPRTGW1212KM3SBFX",
+      "category": "network-config",
+      "title": {
+        "uz": "Tarmoq interfeysini tanlash",
+        "en": "Choose the network interface"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -e eth0",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta tarmoq kartasi bo'lganda (VPN, Wi-Fi, Ethernet) paketlar qaysi interfeysdan chiqishini aniq belgilaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Interfeys nomi, masalan eth0 yoki tun0."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 -e eth0"
+        },
+        "en": {
+          "summary": "Specifies which interface sends the packets when you have several (VPN, Wi-Fi, Ethernet).",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Interface name such as eth0 or tun0."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 -e eth0"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HTCZKRKTENNBQRVHHNH",
+      "category": "network-config",
+      "title": {
+        "uz": "Router MAC manzilini qo'lda berish",
+        "en": "Set the router MAC manually"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --router-mac 00:11:22:33:44:55",
+      "explanation": {
+        "uz": {
+          "summary": "Masscan o'z TCP/IP stekidan foydalanadi va shlyuz MAC manzilini topa olmasa, paketlar chiqmaydi. MAC'ni qo'lda berish shu muammoni hal qiladi.",
+          "flags": [
+            {
+              "flag": "--router-mac",
+              "desc": "Shlyuz (router) MAC manzili."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --router-mac 00:11:22:33:44:55"
+        },
+        "en": {
+          "summary": "Masscan uses its own TCP/IP stack and sends nothing if it cannot find the gateway MAC. Supplying the MAC fixes that.",
+          "flags": [
+            {
+              "flag": "--router-mac",
+              "desc": "MAC address of the gateway (router)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --router-mac 00:11:22:33:44:55"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HTYYB9H80R94Q4FE0W9",
+      "category": "network-config",
+      "title": {
+        "uz": "Manba IP manzilini belgilash",
+        "en": "Set the source IP"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --source-ip 192.0.2.50",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlar uchun alohida manba IP ishlatadi. Banner olishda operatsion tizim javoblarga RST yubormasligi uchun kerak.",
+          "flags": [
+            {
+              "flag": "--source-ip",
+              "desc": "Paketlarda ko'rsatiladigan manba IP (--adapter-ip bilan bir xil)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --source-ip 192.0.2.50"
+        },
+        "en": {
+          "summary": "Uses a separate source IP for the packets. Needed for banner grabbing so the OS does not reset the replies.",
+          "flags": [
+            {
+              "flag": "--source-ip",
+              "desc": "Source IP placed in the packets (same as --adapter-ip)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --source-ip 192.0.2.50"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HVFJ4RK8DENQCBKE4SK",
+      "category": "network-config",
+      "title": {
+        "uz": "Manba portlar diapazonini belgilash",
+        "en": "Set the source port range"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --adapter-port 40000-40100",
+      "explanation": {
+        "uz": {
+          "summary": "Chiquvchi paketlarning manba portlarini cheklaydi. Firewall qoidalari yoki tarmoq monitoringi bilan moslashtirish uchun foydali.",
+          "flags": [
+            {
+              "flag": "--adapter-port",
+              "desc": "Manba port yoki diapazon (--source-port bilan bir xil)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --adapter-port 40000-40100"
+        },
+        "en": {
+          "summary": "Restricts the source ports of outgoing packets. Useful to match firewall rules or network monitoring.",
+          "flags": [
+            {
+              "flag": "--adapter-port",
+              "desc": "Source port or range (same as --source-port)."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --adapter-port 40000-40100"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HW13FC6GZMVE8NZN7CV",
+      "category": "network-config",
+      "title": {
+        "uz": "Adapter MAC manzilini belgilash",
+        "en": "Set the adapter MAC"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --adapter-mac 00:11:22:33:44:66",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlarda ishlatiladigan manba MAC manzilini o'zgartiradi. Maxsus tarmoq yoki laboratoriya sinovlarida kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "--adapter-mac",
+              "desc": "Chiquvchi paketlardagi manba MAC."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --adapter-mac 00:11:22:33:44:66"
+        },
+        "en": {
+          "summary": "Overrides the source MAC used in packets. Needed in special network or lab setups.",
+          "flags": [
+            {
+              "flag": "--adapter-mac",
+              "desc": "Source MAC placed in outgoing packets."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --adapter-mac 00:11:22:33:44:66"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HWKCMSZ6E8SGRKMP2J7",
+      "category": "network-config",
+      "title": {
+        "uz": "TTL qiymatini o'zgartirish",
+        "en": "Change the TTL value"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --ttl 128",
+      "explanation": {
+        "uz": {
+          "summary": "IP paketlarining TTL maydonini belgilaydi. Standart masscan imzosini yashirish yoki Windows hostga o'xshatish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--ttl",
+              "desc": "Chiquvchi paketlar TTL qiymati."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --ttl 128"
+        },
+        "en": {
+          "summary": "Sets the IP packet TTL field. Used to hide masscan's default signature or to look like a Windows host.",
+          "flags": [
+            {
+              "flag": "--ttl",
+              "desc": "TTL value of outgoing packets."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --ttl 128"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "stealth",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HX5Y3T1JDD5BB9NT69E",
+      "category": "network-config",
+      "title": {
+        "uz": "Noto'g'ri checksum bilan firewallni tekshirish",
+        "en": "Probe middleboxes with a bad checksum"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --rate 100 --badsum",
+      "explanation": {
+        "uz": {
+          "summary": "Noto'g'ri TCP checksum'li paketlar yuboradi. Oddiy host ularni tashlaydi; javob qaytsa, orada checksum tekshirmaydigan firewall bor.",
+          "flags": [
+            {
+              "flag": "--badsum",
+              "desc": "Ataylab xato checksum qo'yadi."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --rate 100 --badsum"
+        },
+        "en": {
+          "summary": "Sends packets with a bad TCP checksum. A normal host drops them; if an answer returns, a middlebox that skips checksum checks is in the path.",
+          "flags": [
+            {
+              "flag": "--badsum",
+              "desc": "Deliberately sets an invalid checksum."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --rate 100 --badsum"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HXPQ7AGBQCQBC9N1NC8",
+      "category": "network-config",
+      "title": {
+        "uz": "Interfeys IP manzilini aniq berish",
+        "en": "Set the adapter IP explicitly"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -e eth0 --adapter-ip 192.0.2.50",
+      "explanation": {
+        "uz": {
+          "summary": "Interfeysni ham, uning IP'sini ham qo'lda belgilaydi. Avto-aniqlash ishlamaydigan yoki ko'p IP'li mashinalarda kerak.",
+          "flags": [
+            {
+              "flag": "--adapter-ip",
+              "desc": "Skaner ishlatadigan interfeys IP manzili."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 -e eth0 --adapter-ip 192.0.2.50"
+        },
+        "en": {
+          "summary": "Sets both the interface and its IP by hand. Needed where auto-detection fails or the machine has several IPs.",
+          "flags": [
+            {
+              "flag": "--adapter-ip",
+              "desc": "IP address of the interface the scanner uses."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 -e eth0 --adapter-ip 192.0.2.50"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HY9TZ3NRDKFY9SFPWZA",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani XML formatda saqlash",
+        "en": "Save results as XML"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oX {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani nmap'ga o'xshash XML ko'rinishida yozadi. Boshqa vositalar va hisobot generatorlari bilan integratsiya uchun qulay.",
+          "flags": [
+            {
+              "flag": "-oX",
+              "desc": "XML natija fayli."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oX scan.xml"
+        },
+        "en": {
+          "summary": "Writes results as nmap-style XML. Handy for integration with other tools and report generators.",
+          "flags": [
+            {
+              "flag": "-oX",
+              "desc": "XML output file."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oX scan.xml"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HYW9ZV774R5EY4J2VMK",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani JSON formatda saqlash",
+        "en": "Save results as JSON"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani JSON formatida yozadi, jq yoki skriptlar bilan ishlash oson. Banner ma'lumotlari ham shu formatda saqlanadi.",
+          "flags": [
+            {
+              "flag": "-oJ",
+              "desc": "JSON natija fayli."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oJ scan.json"
+        },
+        "en": {
+          "summary": "Writes results as JSON, easy to process with jq or scripts. Banner data is stored in this format too.",
+          "flags": [
+            {
+              "flag": "-oJ",
+              "desc": "JSON output file."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oJ scan.json"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0HZDZGVY33Q04BDWNJKA",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani ro'yxat formatida saqlash",
+        "en": "Save results as a list"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oL {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har qatorda bitta natija: holat, protokol, port, IP va vaqt. Eng ixcham va grep qilish oson format.",
+          "flags": [
+            {
+              "flag": "-oL",
+              "desc": "Ro'yxat ko'rinishidagi natija fayli."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oL scan.txt"
+        },
+        "en": {
+          "summary": "One result per line: state, protocol, port, IP and time. The most compact and grep-friendly format.",
+          "flags": [
+            {
+              "flag": "-oL",
+              "desc": "List-format output file."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oL scan.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J03E6D73N73DTZEW8TQ",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani grepable formatda saqlash",
+        "en": "Save results as grepable output"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oG {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap'ning grepable formatiga o'xshash natija yozadi. Eski skriptlar yoki nmap -oG kutadigan vositalar uchun.",
+          "flags": [
+            {
+              "flag": "-oG",
+              "desc": "Grepable natija fayli."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oG scan_g.txt"
+        },
+        "en": {
+          "summary": "Writes output similar to nmap's grepable format. For old scripts or tools that expect nmap -oG.",
+          "flags": [
+            {
+              "flag": "-oG",
+              "desc": "Grepable output file."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80,443 --rate 1000 -oG scan_g.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J0PYTTYYZBPMG1YG0C4",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani binar formatda saqlash",
+        "en": "Save results in binary format"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oB {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eng kichik hajmli va eng tez yoziladigan format. Juda katta skanlarda ishlatiladi; keyin --readscan bilan o'qiladi.",
+          "flags": [
+            {
+              "flag": "-oB",
+              "desc": "Binar natija fayli."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p0-65535 --rate 10000 -oB scan.bin"
+        },
+        "en": {
+          "summary": "The smallest and fastest format to write. Used for very large scans; read it back later with --readscan.",
+          "flags": [
+            {
+              "flag": "-oB",
+              "desc": "Binary output file."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p0-65535 --rate 10000 -oB scan.bin"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J1EKGJ0Y3HEJCS52QXY",
+      "category": "output-format",
+      "title": {
+        "uz": "Binar natijani boshqa formatga o'tkazish",
+        "en": "Convert a binary scan to another format"
+      },
+      "command": "masscan --readscan {{FILE}} -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "-oB bilan saqlangan binar faylni qayta skanerlamasdan JSON, XML yoki ro'yxatga aylantiradi. Tarmoqqa tegmaydi.",
+          "flags": [
+            {
+              "flag": "--readscan",
+              "desc": "Binar skan fayli."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "O'tkaziladigan format; -oX, -oL ham bo'ladi."
+            }
+          ],
+          "example": "masscan --readscan scan.bin -oJ scan.json"
+        },
+        "en": {
+          "summary": "Converts a binary file saved with -oB into JSON, XML or a list without rescanning. No network traffic.",
+          "flags": [
+            {
+              "flag": "--readscan",
+              "desc": "The binary scan file."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Target format; -oX or -oL also work."
+            }
+          ],
+          "example": "masscan --readscan scan.bin -oJ scan.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J21AM5667WN4NTWWSM8",
+      "category": "output-format",
+      "title": {
+        "uz": "Natijani eski faylga qo'shib yozish",
+        "en": "Append to an existing results file"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oL {{OUTPUT}} --append-output",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl ustidan yozmasdan, yangi natijalarni oxiriga qo'shadi. Bir necha bosqichli skanlarni bitta faylda yig'ishda qulay.",
+          "flags": [
+            {
+              "flag": "--append-output",
+              "desc": "Mavjud faylga qo'shib yozadi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --rate 1000 -oL all.txt --append-output"
+        },
+        "en": {
+          "summary": "Adds new results to the end instead of overwriting the file. Handy for collecting multi-stage scans in one file.",
+          "flags": [
+            {
+              "flag": "--append-output",
+              "desc": "Appends to the existing file."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --rate 1000 -oL all.txt --append-output"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J2P44S20Y1HT72XPPNG",
+      "category": "output-format",
+      "title": {
+        "uz": "Natija fayllarini vaqt bo'yicha aylantirish",
+        "en": "Rotate output files by time"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 -oJ {{OUTPUT}} --rotate 1hour --rotate-dir {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Uzoq davom etadigan skanda natijani soatma-soat alohida fayllarga bo'ladi. Fayllar belgilangan katalogga tushadi.",
+          "flags": [
+            {
+              "flag": "--rotate",
+              "desc": "Aylantirish oralig'i: 15min, 1hour, 1day."
+            },
+            {
+              "flag": "--rotate-dir",
+              "desc": "Aylantirilgan fayllar katalogi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p0-65535 --rate 10000 -oJ scan.json --rotate 1hour --rotate-dir rotated"
+        },
+        "en": {
+          "summary": "On long scans, splits output into a new file every hour. Files go to the chosen directory.",
+          "flags": [
+            {
+              "flag": "--rotate",
+              "desc": "Rotation interval: 15min, 1hour, 1day."
+            },
+            {
+              "flag": "--rotate-dir",
+              "desc": "Directory for rotated files."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p0-65535 --rate 10000 -oJ scan.json --rotate 1hour --rotate-dir rotated"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J3MQ6SEP51ZNBNXTW4F",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Servis bannerlarini olish",
+        "en": "Grab service banners"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --banners --source-ip 192.0.2.50",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq portga to'liq TCP ulanish o'rnatib, servis bannerini o'qiydi (HTTP, SSH, FTP va h.k.). Alohida manba IP ishlatilmasa, OS ulanishni RST bilan uzadi.",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "Banner olish rejimi."
+            },
+            {
+              "flag": "--source-ip",
+              "desc": "Masscan uchun band bo'lmagan IP; OS stek bilan to'qnashmaydi."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22,80,443 --banners --source-ip 192.0.2.50"
+        },
+        "en": {
+          "summary": "Completes a TCP connection to open ports and reads the service banner (HTTP, SSH, FTP and so on). Without a separate source IP the OS resets the connection.",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "Banner grabbing mode."
+            },
+            {
+              "flag": "--source-ip",
+              "desc": "A spare IP for masscan so it does not clash with the OS stack."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22,80,443 --banners --source-ip 192.0.2.50"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J4JDXP7BFQ8FHHSH7JZ",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "TLS sertifikatlarini yig'ish",
+        "en": "Collect TLS certificates"
+      },
+      "command": "masscan {{CIDR}} -p443 --banners --source-ip 192.0.2.50 -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS portlaridan sertifikatni ham yozib oladi. Sertifikatdagi nomlar orqali yangi domen va subdomenlarni topish uchun foydali.",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "443-portda SSL/TLS'ni aniqlab, sertifikat ma'lumotini banner sifatida oladi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --banners --source-ip 192.0.2.50 -oJ certs.json"
+        },
+        "en": {
+          "summary": "Also records the certificate from HTTPS ports. Names inside certificates help discover new domains and subdomains.",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "Detects SSL/TLS on port 443 and pulls the certificate info as the banner."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p443 --banners --source-ip 192.0.2.50 -oJ certs.json"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J5EMN6NHE9RPKA6VYXW",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "HTML sahifa tanasini ham saqlash",
+        "en": "Also capture HTML page bodies"
+      },
+      "command": "masscan {{CIDR}} -p80 --banners --source-ip 192.0.2.50 -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP javobining HTML qismini ham yozib oladi. Sarlavhalarni ommaviy ko'rib chiqish uchun, lekin fayl hajmi tez o'sadi.",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "80-portda HTTP'ni aniqlab, javob sarlavhalarini banner sifatida oladi."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --banners --source-ip 192.0.2.50 -oJ pages.json"
+        },
+        "en": {
+          "summary": "Also records the HTML part of HTTP replies. For reviewing titles in bulk, but the file grows quickly.",
+          "flags": [
+            {
+              "flag": "--banners",
+              "desc": "Detects HTTP on port 80 and pulls the response headers as the banner."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --banners --source-ip 192.0.2.50 -oJ pages.json"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J69NB21T9N3ADNWJ67J",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Ulanish kutish vaqtini sozlash",
+        "en": "Set the connection timeout for banners"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --banners --source-ip 192.0.2.50 --connection-timeout 10",
+      "explanation": {
+        "uz": {
+          "summary": "Banner olishda har bir ulanish necha soniya ochiq turishini belgilaydi. Sekin servislar uchun oshiring, tezlik uchun kamaytiring.",
+          "flags": [
+            {
+              "flag": "--connection-timeout",
+              "desc": "Ulanish kutish soniyalari."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22 --banners --source-ip 192.0.2.50 --connection-timeout 10"
+        },
+        "en": {
+          "summary": "Sets how many seconds each banner connection stays open. Raise it for slow services, lower it for speed.",
+          "flags": [
+            {
+              "flag": "--connection-timeout",
+              "desc": "Connection timeout in seconds."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p22 --banners --source-ip 192.0.2.50 --connection-timeout 10"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J7CSNXBYWWRS43NFXQ6",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Nmap bilan mos flag'larni ko'rish",
+        "en": "List nmap-compatible flags"
+      },
+      "command": "masscan --nmap",
+      "explanation": {
+        "uz": {
+          "summary": "Masscan'ning qaysi nmap flag'larini tushunishini (va ularning masscan'dagi ekvivalentini) ro'yxatlaydi. Hech qanday paket yubormaydi.",
+          "example": "masscan --nmap"
+        },
+        "en": {
+          "summary": "Lists which nmap flags masscan understands (and their masscan equivalent). Sends no packets at all.",
+          "example": "masscan --nmap"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J86CG8ZJQ7WKDPDYJRK",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Paketlarni pcap faylga yozish",
+        "en": "Save packets to a pcap file"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --rate 100 --pcap {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qabul qilingan paketlarni pcap formatda saqlaydi; keyin Wireshark'da tahlil qilish mumkin. Masscan ishlashini debug qilishda foydali.",
+          "flags": [
+            {
+              "flag": "--pcap",
+              "desc": "Paketlar yoziladigan pcap fayl."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --rate 100 --pcap capture.txt"
+        },
+        "en": {
+          "summary": "Saves received packets in pcap format for later analysis in Wireshark. Useful when debugging masscan behaviour.",
+          "flags": [
+            {
+              "flag": "--pcap",
+              "desc": "pcap file to write packets to."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --rate 100 --pcap capture.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0J93JCX7X6YGNGZ34GDN",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Bitta IP'ni skandan chiqarish",
+        "en": "Exclude a single IP"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --exclude {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Diapazon ichidagi aniq bir hostni (masalan o'z mashinangiz yoki himoya ostidagi server) skanerlashdan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "Skanerlanmaydigan IP."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --exclude 192.0.2.10"
+        },
+        "en": {
+          "summary": "Removes one specific host from the range (for example your own machine or a protected server).",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "IP that must not be scanned."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p80 --rate 1000 --exclude 192.0.2.10"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0JA0P8KR3N7BC5WW7KD3",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "CIDR diapazonini istisno qilish",
+        "en": "Exclude a CIDR range"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --exclude {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katta diapazondan ichki yoki ruxsat berilmagan kichik subnetni chiqarib tashlaydi. Scope tashqarisiga chiqib ketmaslik uchun muhim.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "Istisno qilinadigan CIDR; vergul bilan bir nechta berish mumkin."
+            }
+          ],
+          "example": "masscan 198.51.100.0/24 -p80 --rate 1000 --exclude 198.51.100.128/25"
+        },
+        "en": {
+          "summary": "Cuts an internal or out-of-scope smaller subnet out of a large range. Important for staying inside scope.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "CIDR to exclude; several can be given comma-separated."
+            }
+          ],
+          "example": "masscan 198.51.100.0/24 -p80 --rate 1000 --exclude 198.51.100.128/25"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0JAWXZKEYVHB863S765V",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Istisno ro'yxatini fayldan o'qish",
+        "en": "Read exclusions from a file"
+      },
+      "command": "masscan {{CIDR}} -p{{PORTS}} --rate 1000 --excludefile {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlanmasligi kerak bo'lgan IP va diapazonlar ro'yxatini fayldan oladi. Mijoz scope hujjatidagi taqiqlangan hostlar uchun qulay.",
+          "flags": [
+            {
+              "flag": "--excludefile",
+              "desc": "Har qatorda bitta IP/CIDR bo'lgan fayl."
+            }
+          ],
+          "example": "masscan 203.0.113.0/24 -p80 --rate 1000 --excludefile exclude.txt"
+        },
+        "en": {
+          "summary": "Reads IPs and ranges that must not be scanned from a file. Convenient for out-of-scope hosts from a client scope document.",
+          "flags": [
+            {
+              "flag": "--excludefile",
+              "desc": "File with one IP/CIDR per line."
+            }
+          ],
+          "example": "masscan 203.0.113.0/24 -p80 --rate 1000 --excludefile exclude.txt"
+        }
+      },
+      "targets": [
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0JBJWNBK6Z26YBTKD5YN",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Maqsadlarni --includefile bilan berish",
+        "en": "Provide targets with --includefile"
+      },
+      "command": "masscan --includefile {{FILE}} -p{{PORTS}} --rate 1000 --excludefile {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsadlar ro'yxati va istisno ro'yxatini ikki alohida fayldan oladi. Katta, qayta ishlatiladigan scope boshqaruvi uchun.",
+          "flags": [
+            {
+              "flag": "--includefile",
+              "desc": "Maqsadlar fayli (-iL bilan bir xil)."
+            },
+            {
+              "flag": "--excludefile",
+              "desc": "Istisnolar fayli."
+            }
+          ],
+          "example": "masscan --includefile scope.txt -p443 --rate 1000 --excludefile exclude.txt"
+        },
+        "en": {
+          "summary": "Takes the target list and the exclusion list from two separate files. For managing a large, reusable scope.",
+          "flags": [
+            {
+              "flag": "--includefile",
+              "desc": "Targets file (same as -iL)."
+            },
+            {
+              "flag": "--excludefile",
+              "desc": "Exclusions file."
+            }
+          ],
+          "example": "masscan --includefile scope.txt -p443 --rate 1000 --excludefile exclude.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0JC6B3GP4VF2MMQMCZWP",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "SSH bannerlarini yig'ish",
+        "en": "Collect SSH banners"
+      },
+      "command": "masscan {{CIDR}} -p22 --banners --source-ip 192.0.2.50 --rate 500 -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSH serverlarning versiya bannerini yig'adi (masalan eskirgan OpenSSH'ni topish uchun). Natija JSON'da qoladi.",
+          "flags": [
+            {
+              "flag": "-p22",
+              "desc": "Faqat SSH port."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p22 --banners --source-ip 192.0.2.50 --rate 500 -oJ ssh.json"
+        },
+        "en": {
+          "summary": "Collects the SSH version banners (for example to spot outdated OpenSSH). Results stay in JSON.",
+          "flags": [
+            {
+              "flag": "-p22",
+              "desc": "SSH port only."
+            }
+          ],
+          "example": "masscan 192.0.2.0/24 -p22 --banners --source-ip 192.0.2.50 --rate 500 -oJ ssh.json"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0JDB1WRQW6VFRVF32WV4",
+      "category": "network-config",
+      "title": {
+        "uz": "Paket izini ko'rsatish (debug)",
+        "en": "Show packet trace (debug)"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --rate 10 --packet-trace",
+      "explanation": {
+        "uz": {
+          "summary": "Yuborilgan va qabul qilingan har bir paketni ekranga chiqaradi. Masscan nega natija bermayotganini tushunish uchun past tezlikda ishlating.",
+          "flags": [
+            {
+              "flag": "--packet-trace",
+              "desc": "Har bir paketni chiqaradi."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --rate 10 --packet-trace"
+        },
+        "en": {
+          "summary": "Prints every packet sent and received. Use at a low rate to understand why masscan returns nothing.",
+          "flags": [
+            {
+              "flag": "--packet-trace",
+              "desc": "Prints every packet."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --rate 10 --packet-trace"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF0JDWNZD31ZXEM9TZ085D",
+      "category": "banner-exclude",
+      "title": {
+        "uz": "Manba port bilan banner olish",
+        "en": "Banner grabbing with a fixed source port"
+      },
+      "command": "masscan {{IP}} -p{{PORTS}} --banners --source-port 61000",
+      "explanation": {
+        "uz": {
+          "summary": "Manba portni qat'iy belgilaydi, shunda shu port uchun OS firewall qoidasi qo'yib, RST'larni bloklash mumkin (alohida IP o'rniga muqobil usul).",
+          "flags": [
+            {
+              "flag": "--source-port",
+              "desc": "Barcha paketlar uchun bitta manba port."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --banners --source-port 61000"
+        },
+        "en": {
+          "summary": "Fixes the source port so a local firewall rule can block resets for that port (an alternative to a separate IP).",
+          "flags": [
+            {
+              "flag": "--source-port",
+              "desc": "One source port for all packets."
+            }
+          ],
+          "example": "masscan 10.0.0.1 -p80 --banners --source-port 61000"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}

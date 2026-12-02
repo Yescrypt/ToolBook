@@ -22,6 +22,21 @@
   --color-risk-noisy: var(--color-risk-noisy);
   --color-risk-attack: var(--color-risk-attack);
   --color-focus: var(--color-focus);
+  --color-glow: var(--color-glow);
+  --color-scrim: var(--color-scrim);
+
+  --shadow-lift: var(--shadow-lift);
+  --ease-out: var(--ease-out);
+
+  --color-avatar-1: var(--color-avatar-1);
+  --color-avatar-2: var(--color-avatar-2);
+  --color-avatar-3: var(--color-avatar-3);
+  --color-avatar-4: var(--color-avatar-4);
+  --color-avatar-5: var(--color-avatar-5);
+  --color-avatar-6: var(--color-avatar-6);
+  --color-avatar-7: var(--color-avatar-7);
+  --color-avatar-8: var(--color-avatar-8);
+  --color-avatar-fg: var(--color-avatar-fg);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -40,9 +55,172 @@ html {
 
 body {
   background-color: var(--color-bg);
+  /* Dot-grid "field manual" texture, fixed so it doesn't scroll with content. */
+  background-image: radial-gradient(var(--color-grid) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
   color: var(--color-text);
   font-family: var(--font-sans);
   line-height: 1.5;
+}
+
+/* Soft amber light leaking in from the top-left corner. */
+.tb-glow {
+  position: fixed;
+  inset: -20vh auto auto -10vw;
+  width: 60vw;
+  height: 60vh;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--color-glow), transparent);
+  opacity: 0.7;
+  z-index: -1;
+}
+
+/* Display type: light-weight, tight sans for headings and big numerals. */
+.font-display {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+}
+.font-numeral {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.tb-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+/* Surfaces: soft top-lit gradient + hairline highlight, like the reference. */
+.tb-card {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-text) 4%, transparent),
+    transparent 46%
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+/* Orb: a ring of light that slowly turns, used for the active-target card. */
+.tb-orb {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(closest-side, var(--color-bg) 62%, transparent 64%),
+    conic-gradient(
+      from 0deg,
+      var(--color-primary),
+      transparent 40%,
+      var(--color-secondary) 70%,
+      var(--color-primary)
+    );
+  box-shadow: 0 0 40px var(--color-glow);
+  animation: tb-spin 9s linear infinite;
+}
+.tb-orb[data-idle='true'] {
+  filter: grayscale(1);
+  opacity: 0.5;
+  animation-duration: 24s;
+}
+@keyframes tb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Charts: bars rise from the baseline, staggered by --i. */
+.tb-bar {
+  transform-origin: 50% 100%;
+  animation: tb-bar-rise 800ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+@keyframes tb-bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Shell choreography: sidebar glides in, content fades up behind it. */
+.tb-slide-in {
+  animation: tb-slide-in 700ms var(--ease-out) both;
+}
+@keyframes tb-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+.tb-cursor::after {
+  content: '_';
+  margin-left: 0.1em;
+  color: var(--color-primary);
+  animation: tb-blink 1.1s steps(1) infinite;
+}
+@keyframes tb-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* "Tilt in" scroll reveal. Only elements the reveal hook has marked
+   pending are hidden, so server HTML / no-JS stays fully visible. */
+[data-reveal] {
+  transform-origin: 50% 0%;
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+}
+/* will-change (and any transform) would make each row its own stacking
+   context and trap the row's dropdown menu under the next row, so both
+   are dropped once the row has revealed. */
+[data-reveal='pending'] {
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: perspective(900px) rotateX(-14deg) translateY(22px) scale(0.98);
+}
+[data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrance for page-level blocks (cards, headers). */
+.tb-rise {
+  animation: tb-rise 600ms var(--ease-out) both;
+}
+@keyframes tb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Desktop sidebar collapse is driven by an attribute on <html> set before
+   paint (see THEME_INIT_SCRIPT), so there's no width flash on reload. */
+.tb-sidebar {
+  width: var(--sidebar-width);
+  transition: width var(--duration-fast) var(--ease-out);
+}
+[data-sidebar='collapsed'] .tb-sidebar {
+  width: var(--sidebar-width-collapsed);
+}
+[data-sidebar='collapsed'] .tb-sidebar .tb-sidebar-label {
+  display: none;
+}
+[data-sidebar='collapsed'] .tb-sidebar .tb-sidebar-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Thin, themed scrollbars instead of the chunky OS default. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 code,
@@ -59,6 +237,23 @@ pre,
   outline-offset: 2px;
 }
 
+/* Print view (SPEC §14): plain white background and full-opacity black
+   text regardless of the active theme — AppShell hides the sidebar/topbar/
+   footer/banner themselves via print:hidden, this just resets colors since
+   those are CSS custom properties, not something a single utility class
+   can override everywhere at once. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -68,4 +263,20 @@ pre,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Every page title shares the light display style. */
+main h1 {
+  font-weight: 300;
+  letter-spacing: -0.035em;
+}
+
+/* Author links stack into a column when the sidebar is collapsed. */
+[data-sidebar='collapsed'] .tb-sidebar .tb-social {
+  flex-direction: column;
+  padding-inline: 0;
 }

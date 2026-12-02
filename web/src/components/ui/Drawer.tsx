@@ -37,7 +37,7 @@ export function Drawer({
 
   return (
     <div className="fixed inset-0 z-50 flex" onClick={onClose} onKeyDown={handleKeyDown}>
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-scrim backdrop-blur-sm" />
       <div
         ref={panelRef}
         role="dialog"

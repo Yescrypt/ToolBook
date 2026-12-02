@@ -1,0 +1,27 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026 outis (Yescrypt). MIT License.
+
+package api
+
+import (
+	"github.com/Yescrypt/ToolBook/internal/store"
+	"github.com/Yescrypt/ToolBook/internal/sync"
+	"github.com/Yescrypt/ToolBook/internal/update"
+)
+
+// Deps is the shared dependency set every handler group needs. Handlers
+// are methods on *Deps so they can all share one struct without a big
+// constructor; each handler group (tools, commands/search,
+// favorites/history) registers its own routes via its own
+// Register*Routes(mux, deps) function — see internal/server/routes.go for
+// the call sites.
+type Deps struct {
+	Store *store.Store
+	// DataDir is the resolved data directory (file-target uploads live under targets/).
+	DataDir string
+	// Sync runs GitHub sync in the background (nil only in tests that don't
+	// exercise /sync or /settings/sync).
+	Sync *sync.Service
+	// Update checks for new releases (nil disables /update).
+	Update *update.Service
+}

@@ -1,0 +1,2542 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "arjun",
+    "name": "Arjun",
+    "section": "bugbounty",
+    "description": {
+      "uz": "HTTP so'rov parametrlarini (GET/POST/JSON/XML) katta so'z ro'yxati bilan topib beradigan vosita; yashirin yoki ishlatilmayotgan parametrlarni aniqlashda ishlatiladi.",
+      "en": "A tool that bruteforces HTTP request parameters (GET/POST/JSON/XML) against a wordlist to uncover hidden or unused parameters."
+    },
+    "homepage": "https://github.com/s0md3v/Arjun",
+    "repo": "https://github.com/s0md3v/Arjun",
+    "icon": {
+      "type": "letter",
+      "value": "A"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "pip",
+        "command": "pip install arjun"
+      },
+      {
+        "method": "pipx",
+        "command": "pipx install arjun"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/s0md3v/Arjun && cd Arjun && python3 -m pip install ."
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skan",
+        "en": "Basic scans"
+      }
+    },
+    {
+      "slug": "methods",
+      "order": 20,
+      "name": {
+        "uz": "So'rov usullari (GET/POST/JSON/XML)",
+        "en": "Request methods (GET/POST/JSON/XML)"
+      }
+    },
+    {
+      "slug": "wordlists",
+      "order": 30,
+      "name": {
+        "uz": "So'z ro'yxati va tezlik sozlamalari",
+        "en": "Wordlists & throughput tuning"
+      }
+    },
+    {
+      "slug": "headers",
+      "order": 40,
+      "name": {
+        "uz": "Sarlavha va autentifikatsiya",
+        "en": "Headers & authentication"
+      }
+    },
+    {
+      "slug": "bodies",
+      "order": 50,
+      "name": {
+        "uz": "JSON/XML tanasi bilan ishlash",
+        "en": "Working with JSON/XML bodies"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 60,
+      "name": {
+        "uz": "Barqarorlik va kechikish",
+        "en": "Stability & delay"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 70,
+      "name": {
+        "uz": "Chiqish formatlari",
+        "en": "Output formats"
+      }
+    },
+    {
+      "slug": "passive",
+      "order": 80,
+      "name": {
+        "uz": "Passiv parametr yig'ish",
+        "en": "Passive parameter collection"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5EEJDZHF0N2N4TB4QY9RW",
+      "category": "basic",
+      "title": {
+        "uz": "Oddiy parametr skani",
+        "en": "Basic parameter scan"
+      },
+      "command": "arjun -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart katalog so'z ro'yxati bilan URL'ga mumkin bo'lgan har bir parametrni sinab, haqiqatan ishlaydiganlarini topadi. Yashirin GET parametrlarini qidirishni shu buyruqdan boshlang.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "arjun -u https://example.com/search"
+        },
+        "en": {
+          "summary": "Tries every candidate parameter from the built-in wordlist against the URL and reports the ones the app actually responds to. The starting point for hunting hidden GET parameters.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "arjun -u https://example.com/search"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EEKRBJ89T1QBHQEWVEYG",
+      "category": "basic",
+      "title": {
+        "uz": "Jim rejimda skan (chiqishsiz)",
+        "en": "Quiet scan (no banner/output)"
+      },
+      "command": "arjun -u {{URL}} -q",
+      "explanation": {
+        "uz": {
+          "summary": "Terminalga hech narsa chop etmaydi, faqat natijani qaytaradi; skriptlarda yoki boshqa vositaga ulanganda noqulay chiqishni bosib qo'yadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-q",
+              "desc": "Jim rejim: hech qanday chiqish chop etilmaydi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/user -q"
+        },
+        "en": {
+          "summary": "Suppresses all terminal output and just returns the result; handy inside scripts or when piping into another tool.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet mode: no output is printed."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/user -q"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EEMN0BVCB5QP7RC18J9K",
+      "category": "basic",
+      "title": {
+        "uz": "Fayldan nishonlar ro'yxatini import qilish",
+        "en": "Import a list of target URLs from a file"
+      },
+      "command": "arjun -i {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URL'ni navbat bilan skan qiladi. Ko'p endpointni bitta buyruqda tekshirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar ro'yxatini o'z ichiga olgan fayl."
+            }
+          ],
+          "example": "arjun -i urls.txt"
+        },
+        "en": {
+          "summary": "Scans every URL from the file in turn. Convenient for checking many endpoints with one command.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File containing a list of target URLs."
+            }
+          ],
+          "example": "arjun -i urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2KJEE3BQ82CX57C1QHB",
+      "category": "basic",
+      "title": {
+        "uz": "So'rov muddatini oshirish",
+        "en": "Custom request timeout"
+      },
+      "command": "arjun -u {{URL}} -T 30",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rov uchun kutish vaqtini belgilaydi. Sekin javob beradigan server yoki zaif tarmoqda vaqt tugashi bilan bog'liq xatolarning oldini oladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-T",
+              "desc": "Bir so'rov uchun kutish muddati (soniyada), standart 15."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/profile -T 30"
+        },
+        "en": {
+          "summary": "Sets the per-request wait time. Prevents timeout errors against slow servers or weak network links.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-T",
+              "desc": "Per-request timeout in seconds, default 15."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/profile -T 30"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2M6RWJGC917T56BA1NE",
+      "category": "basic",
+      "title": {
+        "uz": "Yo'naltirishlarga ergashmasdan skan",
+        "en": "Scan without following redirects"
+      },
+      "command": "arjun -u {{URL}} --disable-redirects",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP yo'naltirishlarga (3xx) ergashmaydi, javobni to'g'ridan-to'g'ri shu endpoint'dan oladi. Noto'g'ri nishonga ko'chib ketishni oldini olish uchun foydali.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--disable-redirects",
+              "desc": "HTTP yo'naltirishlarga ergashmaydi."
+            }
+          ],
+          "example": "arjun -u https://example.com/login --disable-redirects"
+        },
+        "en": {
+          "summary": "Does not follow HTTP redirects (3xx), reading the response straight from that endpoint. Useful to avoid drifting onto the wrong target.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--disable-redirects",
+              "desc": "Does not follow HTTP redirects."
+            }
+          ],
+          "example": "arjun -u https://example.com/login --disable-redirects"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2MNNJ6G9SAAHHRZQ4WA",
+      "category": "basic",
+      "title": {
+        "uz": "Parametr nomini snake_case shaklida sinash",
+        "en": "Probe parameter names in snake_case"
+      },
+      "command": "arjun -u {{URL}} --casing like_this",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan so'zlarni snake_case shaklida (masalan user_id) jo'natadi. Backend qaysi nomlash konvensiyasini kutayotganini bilmasa, shu yozilish uslubini sinab ko'ring.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--casing",
+              "desc": "Parametr nomlari uchun yozilish uslubi: like_this, likeThis yoki likethis."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --casing like_this"
+        },
+        "en": {
+          "summary": "Sends candidate words in snake_case (e.g. user_id). Try this casing when you don't know which naming convention the backend expects.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--casing",
+              "desc": "Casing style for parameter names: like_this, likeThis or likethis."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --casing like_this"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2N5VE3DY23XHA4FE41A",
+      "category": "basic",
+      "title": {
+        "uz": "Parametr nomini camelCase shaklida sinash",
+        "en": "Probe parameter names in camelCase"
+      },
+      "command": "arjun -u {{URL}} --casing likeThis",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan so'zlarni camelCase shaklida (masalan userId) jo'natadi. JavaScript yoki Java backendlarda bu konvensiya ko'proq tarqalgan.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--casing",
+              "desc": "Parametr nomlari uchun yozilish uslubi: like_this, likeThis yoki likethis."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --casing likeThis"
+        },
+        "en": {
+          "summary": "Sends candidate words in camelCase (e.g. userId). More common in JavaScript or Java backends.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--casing",
+              "desc": "Casing style for parameter names: like_this, likeThis or likethis."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --casing likeThis"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2NKHBZ5HK85V3S3FX9D",
+      "category": "methods",
+      "title": {
+        "uz": "GET usulini aniq ko'rsatish",
+        "en": "Explicit GET method"
+      },
+      "command": "arjun -u {{URL}} -m GET",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov usulini aniq GET sifatida belgilaydi; standart holat shu, lekin boshqa skriptlar bilan birga ishlatilganda aniqlik uchun yoziladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/search -m GET"
+        },
+        "en": {
+          "summary": "Explicitly sets the request method to GET; it is already the default but stating it keeps automation scripts explicit.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/search -m GET"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2P2FMPJH6E59Y6ZZNW1",
+      "category": "methods",
+      "title": {
+        "uz": "POST tanasidagi parametrlarni topish",
+        "en": "Discover parameters in a POST body"
+      },
+      "command": "arjun -u {{URL}} -m POST",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir nomzod parametrni form-encoded POST tanasida jo'natadi. Login, ro'yxatdan o'tish kabi form'larda yashirin maydonlarni topish uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/register -m POST"
+        },
+        "en": {
+          "summary": "Sends each candidate parameter in a form-encoded POST body. Use it to find hidden fields on login or registration forms.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/register -m POST"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2PEQZ175A09C2HW6S0V",
+      "category": "methods",
+      "title": {
+        "uz": "XML tanasidagi parametrlarni topish",
+        "en": "Discover parameters in an XML body"
+      },
+      "command": "arjun -u {{URL}} -m XML",
+      "explanation": {
+        "uz": {
+          "summary": "Nomzod so'zlarni XML tanasi ichiga joylab jo'natadi. SOAP yoki eski XML API'larda yashirin elementlarni topish uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m XML"
+        },
+        "en": {
+          "summary": "Wraps each candidate word inside an XML body. Useful against SOAP or legacy XML APIs to find hidden elements.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m XML"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2PVVEJC9BZ43025V2YF",
+      "category": "methods",
+      "title": {
+        "uz": "JSON tanasidagi parametrlarni topish",
+        "en": "Discover parameters in a JSON body"
+      },
+      "command": "arjun -u {{URL}} -m JSON",
+      "explanation": {
+        "uz": {
+          "summary": "Nomzod so'zlarni JSON obyekti ichida kalit sifatida jo'natadi. Zamonaviy REST API'larda hujjatlashtirilmagan maydonlarni topish uchun eng ko'p ishlatiladigan rejim.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/profile -m JSON"
+        },
+        "en": {
+          "summary": "Sends each candidate word as a key inside a JSON object. The most common mode for finding undocumented fields on modern REST APIs.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/profile -m JSON"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2Q84JVEXYHJS4GYN3GP",
+      "category": "methods",
+      "title": {
+        "uz": "Import qilingan ro'yxatni POST usulida skan qilish",
+        "en": "Scan an imported URL list with POST"
+      },
+      "command": "arjun -i {{FILE}} -m POST",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha endpoint'larni POST tanasida parametr qidirish rejimida ketma-ket skan qiladi. Ko'p form'li ilovani ommaviy tekshirishda.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            }
+          ],
+          "example": "arjun -i urls.txt -m POST"
+        },
+        "en": {
+          "summary": "Scans every endpoint from the file one by one in POST-body mode. For bulk testing applications with many forms.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File containing a list of target URLs."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            }
+          ],
+          "example": "arjun -i urls.txt -m POST"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2QNEVQJKRR003PRAHGQ",
+      "category": "wordlists",
+      "title": {
+        "uz": "O'zingizning so'z ro'yxatingizni berish",
+        "en": "Use a custom wordlist"
+      },
+      "command": "arjun -u {{URL}} -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart katalog so'z ro'yxati o'rniga o'zingiznikini ishlatadi. Ilovaga xos nomlar (masalan ichki API'larda uchraydigan so'zlar) bilan skanni aniqroq qilish uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'z ro'yxati fayli; standart {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -w params.txt"
+        },
+        "en": {
+          "summary": "Replaces the built-in wordlist with your own. Lets you tailor the scan with names specific to the application, such as internal API jargon.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file path; default {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -w params.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2R1YBN7KN93GJVZ6KW8",
+      "category": "wordlists",
+      "title": {
+        "uz": "Katta so'z ro'yxati va kattaroq chunk hajmi",
+        "en": "Large wordlist with a bigger chunk size"
+      },
+      "command": "arjun -u {{URL}} -w {{WORDLIST}} -c 100",
+      "explanation": {
+        "uz": {
+          "summary": "Katta so'z ro'yxatini bitta so'rovda 100 parametrgacha guruhlab jo'natadi, shu bilan ro'yxat katta bo'lsa ham skan vaqtini qisqartiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "So'z ro'yxati fayli; standart {arjundir}/db/large.txt."
+            },
+            {
+              "flag": "-c",
+              "desc": "Bir so'rovda jo'natiladigan parametrlar soni (chunk hajmi)."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report -w big_params.txt -c 100"
+        },
+        "en": {
+          "summary": "Batches up to 100 parameters per request from a large wordlist, cutting scan time even when the list is huge.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file path; default {arjundir}/db/large.txt."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of parameters sent per request (chunk size)."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report -w big_params.txt -c 100"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2RGN2V6ZJW3G4C7F8QM",
+      "category": "wordlists",
+      "title": {
+        "uz": "Chunk hajmini kamaytirish (aniqroq natija)",
+        "en": "Reduce chunk size for cleaner results"
+      },
+      "command": "arjun -u {{URL}} -c 1",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovda faqat bitta parametrni sinaydi. Server ba'zi parametr birikmalarida noto'g'ri javob bersa, natijani aniqlashtirish uchun foydali, lekin sekin ishlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-c",
+              "desc": "Bir so'rovda jo'natiladigan parametrlar soni (chunk hajmi)."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/update -c 1"
+        },
+        "en": {
+          "summary": "Tests exactly one parameter per request. Slower, but clarifies results when the server misbehaves on certain parameter combinations.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of parameters sent per request (chunk size)."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/update -c 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2RXAPDXWNWGXWCSN2EX",
+      "category": "wordlists",
+      "title": {
+        "uz": "Tezlik uchun oqimlar sonini oshirish",
+        "en": "Increase thread count for speed"
+      },
+      "command": "arjun -u {{URL}} -t 20",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtda jo'natiladigan ulanishlar sonini oshirib, skanni tezlashtiradi. Qattiq nishonlarda ehtiyot bo'ling — tezlashtirish server yukini ham oshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel ulanishlar soni, standart 5."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/list -t 20"
+        },
+        "en": {
+          "summary": "Raises the number of concurrent connections to speed up the scan. Be mindful on fragile targets — more speed means more load.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads, default 5."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/list -t 20"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2SANVK36BZ51JTY0NPA",
+      "category": "wordlists",
+      "title": {
+        "uz": "Sekundiga so'rov sonini cheklash",
+        "en": "Cap requests per second"
+      },
+      "command": "arjun -u {{URL}} --rate-limit 50",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga jo'natiladigan so'rovlar sonini aniq chegaraga tushiradi. WAF yoki rate-limit o'rnatilgan API'larda bloklanmaslik uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Sekundiga ruxsat etilgan maksimal so'rov soni, standart 9999."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/orders --rate-limit 50"
+        },
+        "en": {
+          "summary": "Caps requests per second at a fixed number. Helps avoid tripping a WAF or API rate limit.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Maximum requests allowed per second, default 9999."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/orders --rate-limit 50"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2SQK9Q6YN5YKYY609JJ",
+      "category": "wordlists",
+      "title": {
+        "uz": "Kam oqim va qattiq rate-limit bilan ehtiyotkor skan",
+        "en": "Low threads plus a tight rate limit"
+      },
+      "command": "arjun -u {{URL}} -t 5 --rate-limit 20",
+      "explanation": {
+        "uz": {
+          "summary": "Oqimlar sonini va sekundiga so'rov chegarasini birga pasaytirib, sezgir yoki ishlab chiqarish nishonlarida iz qoldirishni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel ulanishlar soni, standart 5."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Sekundiga ruxsat etilgan maksimal so'rov soni, standart 9999."
+            }
+          ],
+          "example": "arjun -u https://example.com/checkout -t 5 --rate-limit 20"
+        },
+        "en": {
+          "summary": "Combines a lower thread count with a tight requests-per-second cap to leave a smaller footprint on sensitive or production targets.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads, default 5."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Maximum requests allowed per second, default 9999."
+            }
+          ],
+          "example": "arjun -u https://example.com/checkout -t 5 --rate-limit 20"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2T8HC3D1DATN71R2V1D",
+      "category": "wordlists",
+      "title": {
+        "uz": "GET usulida katta so'z ro'yxati bilan to'liq skan",
+        "en": "Full GET scan with a large wordlist"
+      },
+      "command": "arjun -u {{URL}} -m GET -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus so'z ro'yxatini aniq GET rejimida ishlatadi — masalan maqsadli bug bounty dasturidagi ma'lum parametr nomlari bilan to'ldirilgan ro'yxat.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'z ro'yxati fayli; standart {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/search -m GET -w params.txt"
+        },
+        "en": {
+          "summary": "Pairs an explicit GET method with a custom wordlist, e.g. one built from parameter names known for a particular target program.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file path; default {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/search -m GET -w params.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2TMYP943ME5GQG7EHGC",
+      "category": "headers",
+      "title": {
+        "uz": "Authorization sarlavhasi bilan skan",
+        "en": "Scan with an Authorization header"
+      },
+      "command": "arjun -u {{URL}} --headers \"Authorization: Bearer <TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovga Authorization sarlavhasini qo'shadi. Token talab qiladigan API endpoint'larini autentifikatsiyalangan holda skan qilish uchun kerak.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Har bir so'rovga qo'shiladigan sarlavha(lar); bir nechtasi yangi qatorda ajratiladi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/account --headers \"Authorization: Bearer <TOKEN>\""
+        },
+        "en": {
+          "summary": "Adds an Authorization header to every request. Needed to scan authenticated API endpoints that require a token.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Header(s) to add to every request; separate multiple headers with a newline."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/account --headers \"Authorization: Bearer <TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2V2DK83Y4DS8B41R4RA",
+      "category": "headers",
+      "title": {
+        "uz": "Sessiya cookie bilan autentifikatsiyalangan skan",
+        "en": "Authenticated scan with a session cookie"
+      },
+      "command": "arjun -u {{URL}} --headers \"Cookie: session=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie sarlavhasi orqali faol sessiyani uzatadi, shunda tizimga kirish talab qilinadigan sahifalardagi yashirin parametrlarni ham topish mumkin.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Har bir so'rovga qo'shiladigan sarlavha(lar); bir nechtasi yangi qatorda ajratiladi."
+            }
+          ],
+          "example": "arjun -u https://example.com/dashboard --headers \"Cookie: session=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Passes an active session via the Cookie header, so you can also discover hidden parameters on pages that require login.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Header(s) to add to every request; separate multiple headers with a newline."
+            }
+          ],
+          "example": "arjun -u https://example.com/dashboard --headers \"Cookie: session=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2VJR2Q0G187GASM6RF5",
+      "category": "headers",
+      "title": {
+        "uz": "O'zgartirilgan User-Agent bilan skan",
+        "en": "Scan with a custom User-Agent"
+      },
+      "command": "arjun -u {{URL}} --headers \"User-Agent: Mozilla/5.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "Standart Arjun User-Agent'i o'rniga oddiy brauzer qiymatini yuboradi. User-Agent bo'yicha skriptlarni bloklaydigan serverlarda foydali.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Har bir so'rovga qo'shiladigan sarlavha(lar); bir nechtasi yangi qatorda ajratiladi."
+            }
+          ],
+          "example": "arjun -u https://example.com/products --headers \"User-Agent: Mozilla/5.0\""
+        },
+        "en": {
+          "summary": "Sends a plain browser value instead of Arjun's default User-Agent. Useful against servers that block scripts by User-Agent.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Header(s) to add to every request; separate multiple headers with a newline."
+            }
+          ],
+          "example": "arjun -u https://example.com/products --headers \"User-Agent: Mozilla/5.0\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2W0M7YC43KZ3HWMCQWM",
+      "category": "headers",
+      "title": {
+        "uz": "Bir nechta sarlavhani birga jo'natish",
+        "en": "Send several headers at once"
+      },
+      "command": "arjun -u {{URL}} --headers $'Cookie: session=<TOKEN>\\nX-Forwarded-For: {{IP}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie va X-Forwarded-For kabi bir nechta sarlavhani yangi qatordan ajratib bir vaqtda jo'natadi. Sessiya va manba IP'ni birga simulyatsiya qilish uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Har bir so'rovga qo'shiladigan sarlavha(lar); bir nechtasi yangi qatorda ajratiladi."
+            }
+          ],
+          "example": "arjun -u https://example.com/dashboard --headers $'Cookie: session=<TOKEN>\\nX-Forwarded-For: 10.0.0.1'"
+        },
+        "en": {
+          "summary": "Sends several headers, such as Cookie and X-Forwarded-For, separated by a newline in one go. Useful to simulate a session plus a spoofed source IP together.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Header(s) to add to every request; separate multiple headers with a newline."
+            }
+          ],
+          "example": "arjun -u https://example.com/dashboard --headers $'Cookie: session=<TOKEN>\\nX-Forwarded-For: 10.0.0.1'"
+        }
+      },
+      "targets": [
+        "url",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2WD1WMJKMBJBCGZFH2D",
+      "category": "headers",
+      "title": {
+        "uz": "Har bir so'rovga doimiy parametr qo'shish",
+        "en": "Include a fixed parameter in every request"
+      },
+      "command": "arjun -u {{URL}} --include \"api_key=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan parametrni (masalan majburiy api_key) har bir so'rovga qo'shib yuboradi, shunda u bo'lmasa rad etadigan API'larni ham skan qilish mumkin.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--include",
+              "desc": "Har bir so'rovga qo'shiladigan doimiy ma'lumot, masalan majburiy parametr."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report --include \"api_key=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Adds the given parameter (e.g. a required api_key) to every request, so APIs that reject calls without it can still be scanned.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--include",
+              "desc": "Static data to include in every request, such as a required parameter."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report --include \"api_key=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2WS9Q7WQB0WC5H23PW7",
+      "category": "bodies",
+      "title": {
+        "uz": "JSON tanasini maxsus so'z ro'yxati bilan skan qilish",
+        "en": "Scan a JSON body with a custom wordlist"
+      },
+      "command": "arjun -u {{URL}} -m JSON -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "JSON rejimini o'z so'z ro'yxatingiz bilan birga ishlatadi — API hujjatidan yoki boshqa manbadan olingan maydon nomlarini sinash uchun.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'z ro'yxati fayli; standart {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON -w json_fields.txt"
+        },
+        "en": {
+          "summary": "Runs JSON mode against your own wordlist — handy for testing field names pulled from API docs or other recon.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file path; default {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON -w json_fields.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2X6ET4HB75CFQVZM411",
+      "category": "bodies",
+      "title": {
+        "uz": "XML tanasi uchun bitta-bittadan sinash",
+        "en": "Probe an XML body one field at a time"
+      },
+      "command": "arjun -u {{URL}} -m XML -c 1",
+      "explanation": {
+        "uz": {
+          "summary": "XML'da bir nechta yangi element bir vaqtda qo'yilsa parser xato qaytarishi mumkin; chunk hajmini 1'ga tushirish har bir elementni alohida va ishonchli sinaydi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "-c",
+              "desc": "Bir so'rovda jo'natiladigan parametrlar soni (chunk hajmi)."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m XML -c 1"
+        },
+        "en": {
+          "summary": "XML parsers can choke when several new elements are added at once; dropping chunk size to 1 tests each element individually and more reliably.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of parameters sent per request (chunk size)."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m XML -c 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2XK6PA1PMGZMVXZ3KNA",
+      "category": "bodies",
+      "title": {
+        "uz": "Autentifikatsiyalangan JSON API'ni skan qilish",
+        "en": "Scan an authenticated JSON API"
+      },
+      "command": "arjun -u {{URL}} -m JSON --headers \"Authorization: Bearer <TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "JSON tanali so'rovlarga Authorization sarlavhasini qo'shib, token talab qiladigan REST endpoint'larning yashirin maydonlarini topadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Har bir so'rovga qo'shiladigan sarlavha(lar); bir nechtasi yangi qatorda ajratiladi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON --headers \"Authorization: Bearer <TOKEN>\""
+        },
+        "en": {
+          "summary": "Adds an Authorization header to JSON-body requests, uncovering hidden fields on REST endpoints that require a token.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Header(s) to add to every request; separate multiple headers with a newline."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON --headers \"Authorization: Bearer <TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2Y180T8Z4SC5HTTGRD3",
+      "category": "bodies",
+      "title": {
+        "uz": "Fayldan import qilib JSON API'larni ommaviy skan qilish",
+        "en": "Bulk-scan imported JSON APIs"
+      },
+      "command": "arjun -i {{FILE}} -m JSON -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha API endpoint'larini JSON rejimida skan qilib, umumiy natijani bitta JSON faylga yozadi. Ko'p mikroxizmatli tizimni ommaviy tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Natijani JSON formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -i apis.txt -m JSON -oJ results.json"
+        },
+        "en": {
+          "summary": "Scans all API endpoints from the file in JSON mode and writes the combined result to one JSON file. For bulk-testing a microservice landscape.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File containing a list of target URLs."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Path for the JSON output file."
+            }
+          ],
+          "example": "arjun -i apis.txt -m JSON -oJ results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2YDEJGEVEK67NGHYJ1C",
+      "category": "bodies",
+      "title": {
+        "uz": "Form POST tanasini maxsus so'z ro'yxati bilan skan qilish",
+        "en": "Scan a POST form body with a custom wordlist"
+      },
+      "command": "arjun -u {{URL}} -m POST -w {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Form-encoded POST tanasini o'zingiznikiga moslashtirilgan so'z ro'yxati bilan sinaydi. Tanish domen yoki ilova uslubidagi maydon nomlarini qidirishda foydali.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'z ro'yxati fayli; standart {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/checkout -m POST -w form_fields.txt"
+        },
+        "en": {
+          "summary": "Tests a form-encoded POST body against your tailored wordlist. Useful when hunting for field names typical of a familiar domain or app style.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file path; default {arjundir}/db/large.txt."
+            }
+          ],
+          "example": "arjun -u https://example.com/checkout -m POST -w form_fields.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2YT6SPJTVTWPVDC75BD",
+      "category": "performance",
+      "title": {
+        "uz": "Barqarorlikni tezlikdan ustun qo'yish",
+        "en": "Prefer stability over speed"
+      },
+      "command": "arjun -u {{URL}} --stable",
+      "explanation": {
+        "uz": {
+          "summary": "Skan sekinroq ishlasa ham, noto'g'ri musbat natijalarni kamaytirish uchun qo'shimcha tekshiruv qadamlarini yoqadi. Beqaror yoki keshlanadigan javob beruvchi serverlarda ishlating.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--stable",
+              "desc": "Tezlik o'rniga barqarorlikni ustun qo'yadi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --stable"
+        },
+        "en": {
+          "summary": "Trades speed for extra verification steps that reduce false positives. Use it against servers that are flaky or cache responses inconsistently.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--stable",
+              "desc": "Prefers stability over speed."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --stable"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2Z8QNJ7VEZA0T435RYZ",
+      "category": "performance",
+      "title": {
+        "uz": "So'rovlar orasida kechikish qo'yish",
+        "en": "Add a delay between requests"
+      },
+      "command": "arjun -u {{URL}} -d 2",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rovdan oldin ko'rsatilgan soniya kutadi. Sekin yoki nozik backend'larni haddan tashqari yuklab qo'ymaslik uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rovlar orasidagi kechikish (soniyada), standart 0."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/update -d 2"
+        },
+        "en": {
+          "summary": "Waits the given number of seconds before each request. Keeps slow or fragile backends from being overloaded.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Delay between requests in seconds, default 0."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/update -d 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J2ZNKTCWPMDM87VDBR74",
+      "category": "performance",
+      "title": {
+        "uz": "Nozik nishonlar uchun barqaror va sekin skan",
+        "en": "Stable and slow scan for fragile targets"
+      },
+      "command": "arjun -u {{URL}} --stable -d 1",
+      "explanation": {
+        "uz": {
+          "summary": "Barqarorlik rejimini kechikish bilan birlashtirib, ishlab chiqarish muhitida ehtiyotkorlik bilan skan qiladi.",
+          "flags": [
+            {
+              "flag": "--stable",
+              "desc": "Tezlik o'rniga barqarorlikni ustun qo'yadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rovlar orasidagi kechikish (soniyada), standart 0."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --stable -d 1"
+        },
+        "en": {
+          "summary": "Combines stable mode with a delay for a cautious scan against production environments.",
+          "flags": [
+            {
+              "flag": "--stable",
+              "desc": "Prefers stability over speed."
+            },
+            {
+              "flag": "-d",
+              "desc": "Delay between requests in seconds, default 0."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --stable -d 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J305SCPW5WDWTA5C82BY",
+      "category": "performance",
+      "title": {
+        "uz": "Oqimlar sonini kamaytirish",
+        "en": "Lower the thread count"
+      },
+      "command": "arjun -u {{URL}} -t 2",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel ulanishlar sonini kamaytirib, past imkoniyatli serverga yoki tarmoqqa yukni pasaytiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel ulanishlar soni, standart 5."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report -t 2"
+        },
+        "en": {
+          "summary": "Reduces concurrent connections to lighten the load on a low-capacity server or network.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads, default 5."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report -t 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J30NK6NQFW2PP8C2R32R",
+      "category": "performance",
+      "title": {
+        "uz": "Barqaror rejim va uzaytirilgan timeout",
+        "en": "Stable mode with an extended timeout"
+      },
+      "command": "arjun -u {{URL}} --stable -T 30",
+      "explanation": {
+        "uz": {
+          "summary": "Barqarorlik rejimini uzunroq timeout bilan birga ishlatadi — sekin, lekin tez-tez band bo'lib qoladigan serverlar uchun qulay.",
+          "flags": [
+            {
+              "flag": "--stable",
+              "desc": "Tezlik o'rniga barqarorlikni ustun qo'yadi."
+            },
+            {
+              "flag": "-T",
+              "desc": "Bir so'rov uchun kutish muddati (soniyada), standart 15."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report --stable -T 30"
+        },
+        "en": {
+          "summary": "Pairs stable mode with a longer timeout — good for servers that are slow or occasionally stall.",
+          "flags": [
+            {
+              "flag": "--stable",
+              "desc": "Prefers stability over speed."
+            },
+            {
+              "flag": "-T",
+              "desc": "Per-request timeout in seconds, default 15."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/report --stable -T 30"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3142GK5JRPCQM1CC5NA",
+      "category": "performance",
+      "title": {
+        "uz": "Ishlab chiqarish API'si uchun qattiq rate-limit",
+        "en": "Tight rate limit for a production API"
+      },
+      "command": "arjun -u {{URL}} -m JSON --rate-limit 10 -d 1",
+      "explanation": {
+        "uz": {
+          "summary": "JSON rejimini kam so'rov tezligi va kechikish bilan birlashtirib, jonli API'ga minimal ta'sir bilan skan qiladi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Sekundiga ruxsat etilgan maksimal so'rov soni, standart 9999."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rovlar orasidagi kechikish (soniyada), standart 0."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON --rate-limit 10 -d 1"
+        },
+        "en": {
+          "summary": "Combines JSON mode with a low request rate and a delay for minimal impact when scanning a live API.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Maximum requests allowed per second, default 9999."
+            },
+            {
+              "flag": "-d",
+              "desc": "Delay between requests in seconds, default 0."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON --rate-limit 10 -d 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J31NDF7N3W4RJVJFFNGE",
+      "category": "output",
+      "title": {
+        "uz": "Natijani JSON faylga yozish",
+        "en": "Save results to a JSON file"
+      },
+      "command": "arjun -u {{URL}} -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan parametrlarni strukturali JSON formatida faylga yozadi. Keyinroq boshqa vositaga uzatish yoki hisobotga qo'shish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Natijani JSON formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oJ results.json"
+        },
+        "en": {
+          "summary": "Writes discovered parameters to a file in structured JSON. Handy for feeding into another tool or a report later.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Path for the JSON output file."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oJ results.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J327P4XHMAG64YDFJK3T",
+      "category": "output",
+      "title": {
+        "uz": "Natijani matn faylga yozish",
+        "en": "Save results to a text file"
+      },
+      "command": "arjun -u {{URL}} -oT {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan parametr nomlarini oddiy matn fayliga, har qatorda bittadan yozadi. grep yoki boshqa CLI vositalari bilan ishlash uchun qulay.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-oT",
+              "desc": "Natijani matn formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oT results.txt"
+        },
+        "en": {
+          "summary": "Writes found parameter names to a plain text file, one per line. Easy to grep or pipe into other CLI tools.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-oT",
+              "desc": "Path for the text output file."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oT results.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J32T623NWE68KNTSMKHW",
+      "category": "output",
+      "title": {
+        "uz": "Natijani Burp Suite proksisiga yuborish",
+        "en": "Send results to the Burp Suite proxy"
+      },
+      "command": "arjun -u {{URL}} -oB",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan parametrlar bilan so'rovlarni standart 127.0.0.1:8080 proksisi orqali Burp Suite'ga yuboradi, shunda Repeater'da qo'lda chuqurroq tekshirish mumkin.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-oB",
+              "desc": "Natijani Burp Suite proksisiga yuboradi; standart manzil 127.0.0.1:8080."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oB"
+        },
+        "en": {
+          "summary": "Routes requests carrying the discovered parameters through Burp Suite's default 127.0.0.1:8080 proxy, so you can dig deeper by hand in Repeater.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-oB",
+              "desc": "Sends results to the Burp Suite proxy; default address 127.0.0.1:8080."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oB"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J33F42PQRAX6PHDAPT1R",
+      "category": "output",
+      "title": {
+        "uz": "Boshqa manzildagi proksi bilan ishlash",
+        "en": "Use a proxy on a custom address"
+      },
+      "command": "arjun -u {{URL}} -oB 10.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Burp Suite standart manzilda ishlamasa, proksi manzilini aniq ko'rsatish mumkin.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-oB",
+              "desc": "Natijani Burp Suite proksisiga yuboradi; standart manzil 127.0.0.1:8080."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oB 10.0.0.1:8080"
+        },
+        "en": {
+          "summary": "If Burp Suite does not listen on the default address, you can point Arjun at a specific proxy address.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-oB",
+              "desc": "Sends results to the Burp Suite proxy; default address 127.0.0.1:8080."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -oB 10.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J34A6P760AHPTWEVWXY9",
+      "category": "output",
+      "title": {
+        "uz": "Jim rejim + JSON faylga saqlash",
+        "en": "Quiet mode with JSON output"
+      },
+      "command": "arjun -u {{URL}} -q -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Terminalga hech narsa chop etmasdan, natijani to'g'ridan-to'g'ri JSON faylga yozadi. Avtomatlashtirilgan pipeline'larda ishlatish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Jim rejim: hech qanday chiqish chop etilmaydi."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Natijani JSON formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -q -oJ results.json"
+        },
+        "en": {
+          "summary": "Writes the result straight to a JSON file without printing anything to the terminal. Fits automated pipelines.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet mode: no output is printed."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Path for the JSON output file."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -q -oJ results.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J34W6WM1MBBE8M1R41PD",
+      "category": "output",
+      "title": {
+        "uz": "Ko'p nishonni import qilib yagona hisobot olish",
+        "en": "Build a consolidated report from imported targets"
+      },
+      "command": "arjun -i {{FILE}} -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha URL'larni skan qilib, hammasining natijasini bitta JSON faylga yig'adi. Ko'p endpointli loyihada yagona hisobot tuzish uchun.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Natijani JSON formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -i urls.txt -oJ results.json"
+        },
+        "en": {
+          "summary": "Scans every URL from the file and collects all results into one JSON file. Useful for a single consolidated report across many endpoints.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File containing a list of target URLs."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Path for the JSON output file."
+            }
+          ],
+          "example": "arjun -i urls.txt -oJ results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J35B598TGGDMY0QNP3EJ",
+      "category": "output",
+      "title": {
+        "uz": "Tez skan va matn chiqishini birga ishlatish",
+        "en": "Combine a fast scan with text output"
+      },
+      "command": "arjun -u {{URL}} -t 20 -oT {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p oqim bilan tezroq skan qiladi va natijani darhol matn faylga yozib qo'yadi — keyin boshqa skriptga uzatish oson bo'ladi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel ulanishlar soni, standart 5."
+            },
+            {
+              "flag": "-oT",
+              "desc": "Natijani matn formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -t 20 -oT results.txt"
+        },
+        "en": {
+          "summary": "Scans faster with more threads and writes the result straight to a text file, ready to pipe into another script.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads, default 5."
+            },
+            {
+              "flag": "-oT",
+              "desc": "Path for the text output file."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -t 20 -oT results.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J35XSS64YBYAQQJ3F9CS",
+      "category": "passive",
+      "title": {
+        "uz": "Passiv manbalardan parametr yig'ish",
+        "en": "Collect parameters from passive sources"
+      },
+      "command": "arjun -u {{URL}} --passive",
+      "explanation": {
+        "uz": {
+          "summary": "Nishonga faol so'rov jo'natmasdan, Wayback Machine, Common Crawl va OTX kabi arxivlardan ma'lum parametr nomlarini yig'ib beradi. Sezgir yoki jonli tizimlarda eng xavfsiz boshlang'ich qadam.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--passive",
+              "desc": "Parametr nomlarini Wayback, Common Crawl va OTX kabi passiv manbalardan yig'adi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --passive"
+        },
+        "en": {
+          "summary": "Pulls known parameter names from archives like Wayback Machine, Common Crawl and OTX, without sending any live requests to the target. The safest first step on sensitive or production systems.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--passive",
+              "desc": "Collects parameter names from passive sources such as Wayback, Common Crawl and OTX."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --passive"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J36B965CPR5WQNGCA68Q",
+      "category": "passive",
+      "title": {
+        "uz": "Passiv yig'ilgan natijani JSON'ga saqlash",
+        "en": "Save passively collected results to JSON"
+      },
+      "command": "arjun -u {{URL}} --passive -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Arxiv manbalaridan topilgan parametr nomlarini keyingi tahlil yoki hisobot uchun JSON faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--passive",
+              "desc": "Parametr nomlarini Wayback, Common Crawl va OTX kabi passiv manbalardan yig'adi."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Natijani JSON formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --passive -oJ results.json"
+        },
+        "en": {
+          "summary": "Writes parameter names found through archive sources to a JSON file for later analysis or reporting.",
+          "flags": [
+            {
+              "flag": "--passive",
+              "desc": "Collects parameter names from passive sources such as Wayback, Common Crawl and OTX."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Path for the JSON output file."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --passive -oJ results.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J36V67SEDBT6G5ZWTAP7",
+      "category": "passive",
+      "title": {
+        "uz": "Jim rejimda passiv yig'ish",
+        "en": "Passive collection in quiet mode"
+      },
+      "command": "arjun -u {{URL}} --passive -q",
+      "explanation": {
+        "uz": {
+          "summary": "Terminalga chiqish bermasdan passiv manbalardan parametr yig'adi; skriptlashtirilgan recon oqimlarida ishlatish uchun.",
+          "flags": [
+            {
+              "flag": "--passive",
+              "desc": "Parametr nomlarini Wayback, Common Crawl va OTX kabi passiv manbalardan yig'adi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Jim rejim: hech qanday chiqish chop etilmaydi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --passive -q"
+        },
+        "en": {
+          "summary": "Collects parameters from passive sources without printing to the terminal; fits scripted recon pipelines.",
+          "flags": [
+            {
+              "flag": "--passive",
+              "desc": "Collects parameter names from passive sources such as Wayback, Common Crawl and OTX."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet mode: no output is printed."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search --passive -q"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J37AQYD3PTCXX84R75M3",
+      "category": "passive",
+      "title": {
+        "uz": "Fayldan import qilingan nishonlarda passiv yig'ish",
+        "en": "Passive collection across imported targets"
+      },
+      "command": "arjun -i {{FILE}} --passive -oJ {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URL uchun arxiv manbalaridan parametr nomlarini yig'ib, natijani bitta JSON faylga birlashtiradi. Ko'p subdomen bo'yicha boshlang'ich recon uchun.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "--passive",
+              "desc": "Parametr nomlarini Wayback, Common Crawl va OTX kabi passiv manbalardan yig'adi."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Natijani JSON formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -i urls.txt --passive -oJ results.json"
+        },
+        "en": {
+          "summary": "Collects parameter names from archives for every URL in the file and merges the result into one JSON file. Good for early recon across many subdomains.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File containing a list of target URLs."
+            },
+            {
+              "flag": "--passive",
+              "desc": "Collects parameter names from passive sources such as Wayback, Common Crawl and OTX."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Path for the JSON output file."
+            }
+          ],
+          "example": "arjun -i urls.txt --passive -oJ results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J37TCMHGB679V3F7KVQ8",
+      "category": "methods",
+      "title": {
+        "uz": "JSON rejimida majburiy maydon bilan skan",
+        "en": "JSON mode with a required field included"
+      },
+      "command": "arjun -u {{URL}} -m JSON --include \"csrf_token=<TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "JSON tanali so'rovlarga majburiy maydonni (masalan csrf_token) qo'shib jo'natadi, shu maydon bo'lmasa so'rovni rad etadigan API'larni ham to'liq skan qilish uchun.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "So'rov usuli: GET, POST, XML yoki JSON. Standart GET."
+            },
+            {
+              "flag": "--include",
+              "desc": "Har bir so'rovga qo'shiladigan doimiy ma'lumot, masalan majburiy parametr."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON --include \"csrf_token=<TOKEN>\""
+        },
+        "en": {
+          "summary": "Adds a required field (e.g. csrf_token) into every JSON-body request, so APIs that reject calls missing it can still be fully scanned.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Request method: GET, POST, XML or JSON. Default GET."
+            },
+            {
+              "flag": "--include",
+              "desc": "Static data to include in every request, such as a required parameter."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order -m JSON --include \"csrf_token=<TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J388M4ZB8H9P05W7F0QK",
+      "category": "wordlists",
+      "title": {
+        "uz": "Maxsus so'z ro'yxati va kam so'rov tezligini birga qo'llash",
+        "en": "Custom wordlist with a rate limit"
+      },
+      "command": "arjun -u {{URL}} -w {{WORDLIST}} --rate-limit 30",
+      "explanation": {
+        "uz": {
+          "summary": "O'z so'z ro'yxatingizni ishlatganda ham so'rov oqimini cheklab, WAF yoki IDS'ni ishga tushirmaslikka harakat qiladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "So'z ro'yxati fayli; standart {arjundir}/db/large.txt."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Sekundiga ruxsat etilgan maksimal so'rov soni, standart 9999."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -w params.txt --rate-limit 30"
+        },
+        "en": {
+          "summary": "Caps the request rate even while running a custom wordlist, helping avoid tripping a WAF or IDS.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file path; default {arjundir}/db/large.txt."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Maximum requests allowed per second, default 9999."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/search -w params.txt --rate-limit 30"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J38QC4V47J9DQMPW44M8",
+      "category": "headers",
+      "title": {
+        "uz": "Maxsus API kaliti sarlavhasi bilan skan",
+        "en": "Scan with a custom API-Key header"
+      },
+      "command": "arjun -u {{URL}} --headers \"X-API-Key: <TOKEN>\"",
+      "explanation": {
+        "uz": {
+          "summary": "Authorization o'rniga X-API-Key kabi o'ziga xos sarlavha talab qiladigan API'larni skan qilish uchun.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Har bir so'rovga qo'shiladigan sarlavha(lar); bir nechtasi yangi qatorda ajratiladi."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --headers \"X-API-Key: <TOKEN>\""
+        },
+        "en": {
+          "summary": "For APIs that expect a custom header such as X-API-Key instead of a standard Authorization header.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Header(s) to add to every request; separate multiple headers with a newline."
+            }
+          ],
+          "example": "arjun -u https://example.com/api/order --headers \"X-API-Key: <TOKEN>\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5J3946Q83Z2GFDCY1E44E",
+      "category": "output",
+      "title": {
+        "uz": "Fayldan import qilib matn hisobotiga saqlash",
+        "en": "Save an imported-file scan to text output"
+      },
+      "command": "arjun -i {{FILE}} -oT {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha nishonlarni skan qilib, topilgan parametr nomlarini bitta matn faylga yozadi; keyingi bosqichda avtomatlashtirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar ro'yxatini o'z ichiga olgan fayl."
+            },
+            {
+              "flag": "-oT",
+              "desc": "Natijani matn formatida yoziladigan fayl."
+            }
+          ],
+          "example": "arjun -i urls.txt -oT results.txt"
+        },
+        "en": {
+          "summary": "Scans every target from the file and writes the discovered parameter names to one text file; easy to feed into later automation.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File containing a list of target URLs."
+            },
+            {
+              "flag": "-oT",
+              "desc": "Path for the text output file."
+            }
+          ],
+          "example": "arjun -i urls.txt -oT results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

@@ -20,12 +20,19 @@ dev:
 
 web:
 	cd web && $(PNPM) build
+	cp web/node_modules/simple-icons/icons/*.svg internal/icons/simpleicons/
 	cd web && node scripts/csp-hashes.mjs
-	rm -rf internal/app/webout
 	mkdir -p internal/app/webout
+	find internal/app/webout -mindepth 1 -not -name README.txt -delete
 	cp -r web/out/. internal/app/webout/
 
-build: web
+coredata:
+	find internal/coredata/files -mindepth 1 -not -name README.txt -delete
+	mkdir -p internal/coredata/files/tools internal/coredata/files/workflows
+	cp data/tools/*.json internal/coredata/files/tools/
+	-cp data/workflows/*.json internal/coredata/files/workflows/
+
+build: web coredata
 	$(GO) build -trimpath -ldflags "$(LDFLAGS)" -o toolbook ./cmd/toolbook
 
 test:
