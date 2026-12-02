@@ -231,14 +231,15 @@ export function CommandRow({
             className={isFavorite ? 'text-primary' : ''}
           />
         </IconButton>
-        <IconButton
-          aria-label={t('command.info')}
+        <button
+          type="button"
           aria-expanded={infoOpen}
           onClick={() => setInfoOpen((v) => !v)}
-          size="sm"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-surface-2 px-3 text-sm font-medium text-text hover:border-primary"
         >
-          <Info size={16} />
-        </IconButton>
+          <Info size={15} aria-hidden="true" />
+          {t('command.info')}
+        </button>
         <button
           type="button"
           onClick={() => void handleCopy()}
