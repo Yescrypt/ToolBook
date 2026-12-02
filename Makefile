@@ -1,7 +1,7 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
 # Copyright (c) 2026 outis (Yescrypt). MIT License.
 
-.PHONY: dev web build test lint validate release-snapshot clean
+.PHONY: ci-local dev web build test lint validate release-snapshot clean
 
 GO ?= go
 PNPM ?= pnpm
@@ -38,6 +38,9 @@ build: web coredata
 test:
 	$(GO) test -race ./...
 	cd web && $(PNPM) test
+
+ci-local:
+	bash scripts/ci-local.sh
 
 lint:
 	gofmt -l cmd internal
