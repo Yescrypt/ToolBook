@@ -4,9 +4,11 @@
 'use client';
 
 import { useI18n } from '@/lib/i18n';
-import { APP_VERSION, REPO_URL } from '@/lib/version';
+import { useAppVersion } from '@/hooks/useServerHealth';
+import { REPO_URL } from '@/lib/version';
 
 export default function AboutPage() {
+  const version = useAppVersion();
   const { t } = useI18n();
   return (
     <div className="max-w-2xl">
@@ -16,7 +18,7 @@ export default function AboutPage() {
       <dl className="mt-6 space-y-2 text-sm">
         <div className="flex gap-2">
           <dt className="text-text-muted">{t('about.version')}:</dt>
-          <dd className="text-text">v{APP_VERSION}</dd>
+          <dd className="text-text">v{version}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="text-text-muted">{t('about.license')}</dt>

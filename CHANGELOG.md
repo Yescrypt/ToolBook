@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
+First release.
+
 ### Added
 - Bulk JSON import: paste, upload or AI-prepared JSON; the tool, section, category and risk are detected when missing; repeated imports into the same tool only add new commands (or overwrite on request).
 - Core data is embedded in the binary and merged on start when it changed (`settings.core_data_hash`); your own and edited entries are never overwritten, and commands dropped upstream are removed.
