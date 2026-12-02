@@ -96,9 +96,9 @@
 
 | OS | Arxitektura | Fayl |
 |---|---|---|
-| 🐧 **Linux** (Ubuntu, Debian, Kali, Parrot, Arch, Fedora …) | `amd64`, `arm64` | `toolbook_<versiya>_linux_<arch>.tar.gz` |
-| 🍎 **macOS** 12+ (Intel va Apple Silicon) | `amd64`, `arm64` | `toolbook_<versiya>_darwin_<arch>.tar.gz` |
-| 🪟 **Windows** 10 / 11 | `amd64` | `toolbook_<versiya>_windows_amd64.zip` |
+| 🐧 **Linux** (Ubuntu, Debian, Kali, Parrot, Arch, Fedora …) | `amd64`, `arm64` | `toolbook_<versiya>_linux_<arch>` |
+| 🍎 **macOS** 12+ (Intel va Apple Silicon) | `amd64`, `arm64` | `toolbook_<versiya>_darwin_<arch>` |
+| 🪟 **Windows** 10 / 11 | `amd64` | `toolbook_<versiya>_windows_amd64.exe` |
 | 🐳 **Docker** | `amd64`, `arm64` | `ghcr.io/yescrypt/toolbook` |
 
 Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
@@ -106,6 +106,8 @@ Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
 ## 📦 O'rnatish
 
 ToolBook bitta fayl: hech qanday Node.js, Python yoki baza o'rnatish shart emas.
+
+> **Birinchi release hali chiqarilmagan** (shuning uchun quyidagi buyruqlar hozircha “Not Found” beradi). Shu vaqtgacha manbadan yig'ing (pastdagi manbadan yig'ish bo'limi). Windows'da WSL2 yoki Git Bash ichida `./install.sh` ni ishga tushiring.
 
 ### 🐧 Debian / Ubuntu / Kali (tavsiya — yangilanishlar `sudo apt update` bilan keladi)
 
@@ -134,25 +136,32 @@ toolbook --version
 ### 🍎 macOS
 
 ```bash
-# Apple Silicon (M1/M2/M3/M4) uchun arm64, Intel uchun amd64
+# Apple Silicon (M1–M4) uchun arm64, Intel uchun amd64
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | sed -n 's/.*"tag_name": "v\([^"]*\)".*/\1/p')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_darwin_arm64.tar.gz"
-tar -xzf "toolbook_${VERSION}_darwin_arm64.tar.gz"
-xattr -d com.apple.quarantine toolbook 2>/dev/null   # Gatekeeper ogohlantirishini olib tashlash
-sudo install -m 755 toolbook /usr/local/bin/toolbook
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_darwin_arm64"
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
+shasum -a 256 -c SHA256SUMS --ignore-missing
+xattr -d com.apple.quarantine "toolbook_${VERSION}_darwin_arm64" 2>/dev/null   # Gatekeeper ogohlantirishini olib tashlash
+sudo install -m 755 "toolbook_${VERSION}_darwin_arm64" /usr/local/bin/toolbook
 toolbook --version
 ```
 
 ### 🪟 Windows (PowerShell)
 
 ```powershell
-$v = (Invoke-RestMethod https://api.github.com/repos/Yescrypt/ToolBook/releases/latest).tag_name.TrimStart('v')
-Invoke-WebRequest "https://github.com/Yescrypt/ToolBook/releases/download/v$v/toolbook_${v}_windows_amd64.zip" -OutFile toolbook.zip
-Expand-Archive toolbook.zip -DestinationPath "$env:LOCALAPPDATA\ToolBook"
-& "$env:LOCALAPPDATA\ToolBook\toolbook.exe" --version
+$v   = (Invoke-RestMethod https://api.github.com/repos/Yescrypt/ToolBook/releases/latest).tag_name.TrimStart('v')
+$dir = "$env:LOCALAPPDATA\ToolBook"
+New-Item -ItemType Directory -Force $dir | Out-Null
+$base = "https://github.com/Yescrypt/ToolBook/releases/download/v$v"
+Invoke-WebRequest "$base/toolbook_${v}_windows_amd64.exe" -OutFile "$dir\toolbook.exe"
+Invoke-WebRequest "$base/SHA256SUMS" -OutFile "$dir\SHA256SUMS"
+$want = ((Select-String "windows_amd64.exe" "$dir\SHA256SUMS").Line -split '\s+')[0]
+if ((Get-FileHash "$dir\toolbook.exe").Hash.ToLower() -ne $want) { throw "checksum mos kelmadi - ishga tushirmang" }
+[Environment]::SetEnvironmentVariable("Path", "$([Environment]::GetEnvironmentVariable('Path','User'));$dir", "User")
+& "$dir\toolbook.exe" version     # keyin YANGI terminal ochib, shunchaki: toolbook
 ```
 
-Istasangiz `%LOCALAPPDATA%\ToolBook` papkasini `PATH` ga qo'shing.
+Windows SmartScreen imzosiz dastur haqida ogohlantirishi mumkin ("More info" → "Run anyway").
 
 ### 🐳 Docker
 
@@ -179,7 +188,7 @@ make build          # web interfeysni yig'adi va bitta binary ichiga joylaydi
 ### ✅ Yuklab olingan faylni tekshirish
 
 ```bash
-sha256sum -c checksums.txt --ignore-missing
+sha256sum -c SHA256SUMS --ignore-missing
 ```
 
 ## 🚀 Foydalanish
