@@ -3,9 +3,10 @@
 
 package sanitize
 
-import "strings"
-
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestSVGAllowsCleanIcon(t *testing.T) {
 	in := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>nmap</title>` +

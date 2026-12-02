@@ -10,6 +10,7 @@ package update
 
 import (
 	"context"
+	"crypto/ed25519"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -34,6 +35,12 @@ const (
 	maxBinary     = 200 << 20
 	cacheTTL      = 24 * time.Hour
 )
+
+// PubKeyHex is the release-signing ed25519 public key (64 hex chars). The
+// release build injects it with -ldflags "-X .../update.PubKeyHex=…"; while it
+// is empty (dev builds, unsigned forks) one-click updates stay disabled and
+// only the copyable command / release link is offered.
+var PubKeyHex string
 
 // Info is what the UI shows.
 type Info struct {
@@ -62,6 +69,7 @@ type Service struct {
 	api     string
 	client  *http.Client
 	exe     func() (string, error)
+	pub     ed25519.PublicKey
 
 	mu   sync.Mutex
 	rel  *release
@@ -73,7 +81,12 @@ type Service struct {
 
 // New returns a Service for the running version.
 func New(current string) *Service {
+	var pub ed25519.PublicKey
+	if b, err := hex.DecodeString(PubKeyHex); err == nil && len(b) == ed25519.PublicKeySize {
+		pub = b
+	}
 	return &Service{
+		pub:     pub,
 		Current: strings.TrimPrefix(current, "v"),
 		api:     defaultAPI,
 		exe:     os.Executable,
@@ -183,7 +196,7 @@ func (s *Service) Check(ctx context.Context, force bool) Info {
 		case "docker":
 			info.Command = dockerCommand
 		case "standalone":
-			info.CanApply = runtime.GOOS != "windows"
+			info.CanApply = runtime.GOOS != "windows" && s.pub != nil
 		}
 	}
 	return info
@@ -253,21 +266,30 @@ func (s *Service) Apply(ctx context.Context) error {
 	s.mu.Unlock()
 
 	want := fmt.Sprintf("toolbook_%s_%s_%s", info.Latest, runtime.GOOS, runtime.GOARCH)
-	var binURL, sumsURL string
+	var binURL, sumsURL, sigURL string
 	for _, a := range rel.Assets {
 		switch a.Name {
 		case want:
 			binURL = a.URL
 		case "SHA256SUMS":
 			sumsURL = a.URL
+		case "SHA256SUMS.sig":
+			sigURL = a.URL
 		}
 	}
-	if binURL == "" || sumsURL == "" {
+	if binURL == "" || sumsURL == "" || sigURL == "" {
 		return fmt.Errorf("update: release has no %s build", want)
 	}
 	sums, err := s.download(ctx, sumsURL, 1<<20)
 	if err != nil {
 		return err
+	}
+	sig, err := s.download(ctx, sigURL, 1<<10)
+	if err != nil {
+		return err
+	}
+	if !ed25519.Verify(s.pub, sums, sig) {
+		return errors.New("update: SHA256SUMS signature is invalid — update refused")
 	}
 	var wantSum string
 	for _, line := range strings.Split(string(sums), "\n") {

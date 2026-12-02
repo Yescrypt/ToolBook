@@ -5,6 +5,7 @@ package update
 
 import (
 	"context"
+	"crypto/ed25519"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -32,23 +33,35 @@ func TestNewer(t *testing.T) {
 
 func fixture(t *testing.T, binary []byte, sum string) (*Service, string) {
 	t.Helper()
+	return fixtureSigned(t, binary, sum, true)
+}
+
+func fixtureSigned(t *testing.T, binary []byte, sum string, validSig bool) (*Service, string) {
+	t.Helper()
+	pub, priv, _ := ed25519.GenerateKey(nil)
+	sums := fmt.Sprintf("%s  toolbook_0.2.0_%s_%s\n", sum, runtime.GOOS, runtime.GOARCH)
+	sig := ed25519.Sign(priv, []byte(sums))
+	if !validSig {
+		sig[0] ^= 0xff
+	}
 	name := fmt.Sprintf("toolbook_0.2.0_%s_%s", runtime.GOOS, runtime.GOARCH)
 	mux := http.NewServeMux()
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
 	mux.HandleFunc("/api", func(w http.ResponseWriter, _ *http.Request) {
-		fmt.Fprintf(w, `{"tag_name":"v0.2.0","html_url":"https://example.com/r","assets":[
-{"name":%q,"browser_download_url":"%s/bin"},{"name":"SHA256SUMS","browser_download_url":"%s/sums"}]}`, name, srv.URL, srv.URL)
+		_, _ = fmt.Fprintf(w, `{"tag_name":"v0.2.0","html_url":"https://example.com/r","assets":[
+{"name":%q,"browser_download_url":"%s/bin"},{"name":"SHA256SUMS","browser_download_url":"%s/sums"},{"name":"SHA256SUMS.sig","browser_download_url":"%s/sig"}]}`, name, srv.URL, srv.URL, srv.URL)
 	})
 	mux.HandleFunc("/bin", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(binary) })
-	mux.HandleFunc("/sums", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprintf(w, "%s  %s\n", sum, name) })
+	mux.HandleFunc("/sums", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(sums)) })
+	mux.HandleFunc("/sig", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(sig) })
 
 	exe := filepath.Join(t.TempDir(), "toolbook")
 	if err := os.WriteFile(exe, []byte("old"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	s := New("0.1.0")
-	s.api, s.testAssetBase = srv.URL+"/api", srv.URL
+	s.api, s.testAssetBase, s.pub = srv.URL+"/api", srv.URL, pub
 	s.exe = func() (string, error) { return exe, nil }
 	return s, exe
 }
@@ -93,5 +106,27 @@ func TestForeignAssetURLRefused(t *testing.T) {
 	s := New("0.1.0")
 	if _, err := s.download(context.Background(), "https://evil.example/x", 10); err == nil {
 		t.Fatal("URLs outside the project's releases must be refused")
+	}
+}
+
+func TestApplyRejectsBadSignature(t *testing.T) {
+	bin := []byte("evil")
+	h := sha256.Sum256(bin)
+	s, exe := fixtureSigned(t, bin, hex.EncodeToString(h[:]), false)
+	if err := s.Apply(context.Background()); err == nil {
+		t.Fatal("a bad signature must refuse the update even when the checksum matches")
+	}
+	if got, _ := os.ReadFile(exe); string(got) != "old" {
+		t.Fatalf("binary must stay untouched, got %q", got)
+	}
+}
+
+func TestOneClickNeedsASigningKey(t *testing.T) {
+	bin := []byte("x")
+	h := sha256.Sum256(bin)
+	s, _ := fixture(t, bin, hex.EncodeToString(h[:]))
+	s.pub = nil
+	if info := s.Check(context.Background(), true); info.CanApply {
+		t.Fatal("without an embedded public key the one-click update must stay off")
 	}
 }

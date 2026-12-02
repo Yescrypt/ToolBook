@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Bulk JSON import (SPEC §14.1): paste, upload or AI-prepared JSON; the tool, section, category and risk are detected when missing; repeated imports into the same tool only add new commands (or overwrite on request).
+- Core data is embedded in the binary and merged on start when it changed (`settings.core_data_hash`); your own and edited entries are never overwritten, and commands dropped upstream are removed.
+- `toolbook` with no arguments starts the server and opens the browser; `install.sh` installs the command.
+- Signed apt repository, `.deb` packages and a release workflow (`scripts/`, `.github/workflows/release.yml`).
+- New-version check with a banner (can be switched off in Settings); one-click update for standalone installs, copyable command for apt and Docker.
+- Daily database snapshots (last 5 kept), `toolbook restore`, and a reminder to save a backup file.
+- Settings tabs (Backup, GitHub, Updates, Help) with a plain-language command guide.
+- Simpler Add flows: guided chooser, short tool form with optional details, next-step panel.
+- Author links in the sidebar.
+- Dockerfile.
+
+### Changed
+- UI overhaul: interactive dashboard, tilt-in reveal, collapsible sidebar, wider command search, labelled Info button.
+
+### Fixed
+- Import preview crashed on valid items (`reasons: null`); a route error boundary now shows what failed.
+- Category tab and sidebar counters were stale after adding or removing commands.
+- Typing a new category and pressing Save in the command form now works.
+
+### Security
+- Release workflow no longer interpolates `github.ref_name` into shell scripts.

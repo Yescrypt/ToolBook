@@ -319,7 +319,8 @@ Texnik topshiriq: [SPEC.md](SPEC.md)
 - [x] P1–P2: ma'lumot modeli, validator, API
 - [x] P3–P5: interfeys, targetlar, buyruq qo'shish, ikonlar
 - [x] P6–P7: workflow'lar, backup, GitHub sync
-- [ ] P8–P9: contribution CI, 30+ tool seed data
+- [x] P8: contribution CI
+- [ ] P9: 30+ tool seed data (jarayonda)
 - [ ] P10: v1.0.0 release
 
 ## 📄 Litsenziya
