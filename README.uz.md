@@ -107,7 +107,6 @@ Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
 
 ToolBook bitta fayl: hech qanday Node.js, Python yoki baza o'rnatish shart emas.
 
-> **Birinchi release hali chiqarilmagan** (shuning uchun quyidagi buyruqlar hozircha “Not Found” beradi). Shu vaqtgacha manbadan yig'ing (pastdagi manbadan yig'ish bo'limi). Windows'da WSL2 yoki Git Bash ichida `./install.sh` ni ishga tushiring.
 
 ### 🐧 Debian / Ubuntu / Kali (tavsiya — yangilanishlar `sudo apt update` bilan keladi)
 
@@ -146,22 +145,39 @@ sudo install -m 755 "toolbook_${VERSION}_darwin_arm64" /usr/local/bin/toolbook
 toolbook --version
 ```
 
-### 🪟 Windows (PowerShell)
+### 🪟 Windows
+
+**Eng oson yo'l — bitta qator.** Windows tugmasini bosing, `PowerShell` deb yozing, Enter bosing, quyidagini qo'yib Enter bosing:
 
 ```powershell
+irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex
+```
+
+U oxirgi release'ni yuklaydi, **checksum'ini tekshiradi**, `%LOCALAPPDATA%\ToolBook` ga o'rnatadi, `toolbook` buyrug'ini qo'shadi, Start menyusida yorliq yaratadi va ToolBook'ni ishga tushiradi (brauzerda ochiladi). Keyinroq yangilash uchun xuddi shu qatorni qayta ishga tushiring, ma'lumotlaringiz saqlanadi.
+
+**PowerShell ishlatmoqchi emasmisiz?** [Releases](https://github.com/Yescrypt/ToolBook/releases) sahifasidan `toolbook_<versiya>_windows_amd64.exe` ni yuklab oling va **ikki marta bosing**: oyna ochiladi, ToolBook ishga tushadi va brauzer ochiladi. ToolBook bilan ishlayotganda o'sha oynani yopmang, yopsangiz dastur to'xtaydi. Windows SmartScreen imzosiz dastur haqida ogohlantirishi mumkin: **More info → Run anyway** ni bosing.
+
+<details>
+<summary>Skriptni avval o'qimoqchimisiz yoki qo'lda o'rnatmoqchimisiz?</summary>
+
+```powershell
+# ishga tushirishdan oldin o'qib chiqish
+irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 -OutFile install.ps1
+notepad install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+# yoki har bir qadamni o'zingiz bajaring
 $v   = (Invoke-RestMethod https://api.github.com/repos/Yescrypt/ToolBook/releases/latest).tag_name.TrimStart('v')
-$dir = "$env:LOCALAPPDATA\ToolBook"
-New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = "$env:LOCALAPPDATA\ToolBook"; New-Item -ItemType Directory -Force $dir | Out-Null
 $base = "https://github.com/Yescrypt/ToolBook/releases/download/v$v"
 Invoke-WebRequest "$base/toolbook_${v}_windows_amd64.exe" -OutFile "$dir\toolbook.exe"
 Invoke-WebRequest "$base/SHA256SUMS" -OutFile "$dir\SHA256SUMS"
 $want = ((Select-String "windows_amd64.exe" "$dir\SHA256SUMS").Line -split '\s+')[0]
 if ((Get-FileHash "$dir\toolbook.exe").Hash.ToLower() -ne $want) { throw "checksum mos kelmadi - ishga tushirmang" }
-[Environment]::SetEnvironmentVariable("Path", "$([Environment]::GetEnvironmentVariable('Path','User'));$dir", "User")
-& "$dir\toolbook.exe" version     # keyin YANGI terminal ochib, shunchaki: toolbook
+& "$dir\toolbook.exe"
 ```
 
-Windows SmartScreen imzosiz dastur haqida ogohlantirishi mumkin ("More info" → "Run anyway").
+</details>
 
 ### 🐳 Docker
 
