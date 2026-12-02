@@ -44,7 +44,9 @@
 
 **ToolBook** is a self-hosted, offline web app with **2,000+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 120+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
 
-![ToolBook showing nmap commands filled in for a target, with the Info panel open](assets/screenshots/tool-dark.png)
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo: enter a target and the commands fill in; open Info, click Copy, search across all tools" width="860">
+</p>
 
 > [!WARNING]
 > For authorized testing only. Use these commands on systems you own or have written permission to test. You are responsible for how you use them.
