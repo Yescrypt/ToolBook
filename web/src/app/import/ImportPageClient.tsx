@@ -580,6 +580,12 @@ export function ImportPageClient() {
             </p>
           </div>
 
+          {parsed.tool_exists && (
+            <p className="rounded-md border border-border bg-surface-2 p-3 text-sm text-text-muted">
+              <b className="text-text">{effectiveTool}</b> — {t('import.existing_tool')}
+            </p>
+          )}
+
           {parsed.items.length === 0 && (
             <p className="text-sm text-text-muted">{t('import.no_commands')}</p>
           )}
@@ -798,9 +804,7 @@ function ItemRow({
           >
             <Icon size={14} aria-hidden="true" />
             {t(`import.status.${item.status}`)}
-            {reasons.length > 0 && (
-              <span className="text-text-muted">({reasons.length})</span>
-            )}
+            {reasons.length > 0 && <span className="text-text-muted">({reasons.length})</span>}
           </button>
         </td>
         <td className="px-2 py-2 font-mono text-xs text-text-muted">
