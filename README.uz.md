@@ -108,7 +108,19 @@ Brauzer: Chrome, Edge, Firefox, Safari, Brave (oxirgi versiyalar).
 
 ToolBook bitta fayl: hech qanday Node.js, Python yoki baza o'rnatish shart emas.
 
-### 🐧 Linux
+### 🐧 Debian / Ubuntu / Kali (tavsiya — yangilanishlar `sudo apt update` bilan keladi)
+
+```bash
+curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
+sudo apt update && sudo apt install toolbook
+toolbook            # serverni ishga tushiradi va brauzerni ochadi
+```
+
+Keyin `sudo apt update && sudo apt upgrade` yangi versiya **va yangi tool/buyruqlarni** olib keladi.
+O'zingiz qo'shgan buyruqlar, tahrirlar, targetlar va sevimlilar yangilanishda hech qachon tegilmaydi.
+
+### 🐧 Linux (any distro, manual)
 
 ```bash
 # amd64 uchun; arm64 bo'lsa nomdagi amd64 ni arm64 ga almashtiring

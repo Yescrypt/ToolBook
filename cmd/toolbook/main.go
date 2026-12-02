@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/app"
+	"github.com/Yescrypt/ToolBook/internal/coredata"
 	"github.com/Yescrypt/ToolBook/internal/importer"
 	"github.com/Yescrypt/ToolBook/internal/server"
 	"github.com/Yescrypt/ToolBook/internal/store"
@@ -30,9 +31,8 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 {
-		usage()
-		os.Exit(1)
+	if len(os.Args) < 2 { // plain `toolbook`: start and open the browser
+		os.Exit(runServe([]string{"--open"}))
 	}
 
 	switch os.Args[1] {
@@ -62,9 +62,7 @@ func runServe(args []string) int {
 	port := fs.Int("port", 7777, "listen port (127.0.0.1 only)")
 	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
 	dataDirRepo := fs.String("data-dir-repo", "", "load data/*.json from this repo path on start (dev)")
-	// shortcut: --open is accepted but not wired up yet (no reason to open a
-	// browser automatically until the web UI exists, P3+); upgrade then.
-	_ = fs.Bool("open", false, "open the browser on start")
+	open := fs.Bool("open", false, "open the browser on start")
 	if err := fs.Parse(args); err != nil {
 		return 1
 	}
@@ -96,6 +94,11 @@ func runServe(args []string) int {
 			log.Error("import data-dir-repo", "error", err)
 			return 1
 		}
+	} else if changed, err := importer.SyncCore(context.Background(), st, coredata.FS()); err != nil {
+		log.Error("load built-in data", "error", err)
+		return 1
+	} else if changed {
+		log.Info("built-in tools and commands updated (your own entries were kept)")
 	}
 
 	host := app.ListenHost()
@@ -133,6 +136,9 @@ func runServe(args []string) int {
 
 	fmt.Println(version.Banner())
 	fmt.Printf("ToolBook http://%s (data: %s)\n", addr, dir)
+	if *open {
+		app.OpenBrowser("http://" + addr)
+	}
 
 	errCh := make(chan error, 1)
 	go func() {

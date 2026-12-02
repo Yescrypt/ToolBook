@@ -108,7 +108,19 @@ Browsers: Chrome, Edge, Firefox, Safari, Brave (latest versions).
 
 ToolBook is a single file: no Node.js, Python or database to install.
 
-### 🐧 Linux
+### 🐧 Debian / Ubuntu / Kali (recommended — updates arrive with `sudo apt update`)
+
+```bash
+curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
+sudo apt update && sudo apt install toolbook
+toolbook            # starts the server and opens your browser
+```
+
+Later, `sudo apt update && sudo apt upgrade` brings new versions **and new tools/commands**.
+Your own commands, edits, targets and favorites are never touched by an update.
+
+### 🐧 Linux (any distro, manual)
 
 ```bash
 # for amd64; on arm64 replace amd64 with arm64 in the file name
@@ -160,7 +172,8 @@ Requires: Go (latest stable), Node.js 22+, pnpm.
 ```bash
 git clone https://github.com/Yescrypt/ToolBook.git
 cd ToolBook
-make build          # builds the web UI and embeds it into a single binary
+./install.sh        # builds, installs the `toolbook` command and starts it
+# or: make build    # builds the web UI and embeds it into a single binary
 ./toolbook --version
 ```
 
