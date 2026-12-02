@@ -285,6 +285,9 @@ func Parse(ctx context.Context, st *store.Store, text string, opts Options) (*Pa
 			}
 			it.Reasons = append(it.Reasons, warn...)
 		}
+		if it.Reasons == nil {
+			it.Reasons = []string{}
+		}
 		out.Items = append(out.Items, it)
 	}
 	for _, s := range newCatOrder {
