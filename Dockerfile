@@ -1,0 +1,38 @@
+# ToolBook — https://github.com/Yescrypt/ToolBook
+# Copyright (c) 2026 outis (Yescrypt). MIT License.
+#
+# Build:  docker build -t toolbook .
+# Run:    docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data toolbook
+# Publish the port on 127.0.0.1 only — ToolBook must never face the network.
+
+ARG GO_VERSION=1.27.4
+
+FROM node:22-slim AS web
+WORKDIR /src
+RUN corepack enable pnpm
+COPY web/package.json web/pnpm-lock.yaml ./web/
+RUN cd web && pnpm install --frozen-lockfile
+COPY . .
+RUN cd web && pnpm build \
+ && cp node_modules/simple-icons/icons/*.svg ../internal/icons/simpleicons/ \
+ && node scripts/csp-hashes.mjs
+
+FROM golang:${GO_VERSION} AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+COPY --from=web /src/web/out/ internal/app/webout/
+COPY --from=web /src/internal/icons/simpleicons/ internal/icons/simpleicons/
+RUN mkdir -p internal/coredata/files/tools internal/coredata/files/workflows \
+ && cp data/tools/*.json internal/coredata/files/tools/ \
+ && (cp data/workflows/*.json internal/coredata/files/workflows/ 2>/dev/null || true)
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /toolbook ./cmd/toolbook
+
+FROM gcr.io/distroless/static-debian12:nonroot
+ENV TOOLBOOK_IN_DOCKER=1
+COPY --from=build /toolbook /toolbook
+VOLUME /data
+EXPOSE 7777
+USER nonroot
+ENTRYPOINT ["/toolbook", "serve", "--data-dir", "/data"]

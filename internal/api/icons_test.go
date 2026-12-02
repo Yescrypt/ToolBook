@@ -73,7 +73,9 @@ func TestIconGet(t *testing.T) {
 					t.Fatalf("patch = %d", code)
 				}
 			} else if tt.name != "letter default" {
-				e.db.Exec(`UPDATE tools SET icon_type='simpleicons', icon_value='gone-slug' WHERE slug='nmap'`)
+				if _, err := e.db.Exec(`UPDATE tools SET icon_type='simpleicons', icon_value='gone-slug' WHERE slug='nmap'`); err != nil {
+					t.Fatal(err)
+				}
 			}
 			code, body, h := e.rawGet("/api/v1/tools/nmap/icon")
 			if code != 200 || !strings.Contains(body, tt.wantBody) || h.Get("Content-Type") != "image/svg+xml" ||

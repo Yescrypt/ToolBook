@@ -430,60 +430,66 @@ export function ImportPageClient() {
             style={{ animationDelay: '80ms' }}
           >
             <h2 className="tb-eyebrow">{t('import.where')}</h2>
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              <label className="block text-sm text-text-muted">
-                {t('import.tool')}
-                <Select
-                  value={toolChoice}
-                  onChange={(e) => {
-                    setToolChoice(e.target.value);
-                    setCategory('');
-                    resetPreview();
-                  }}
-                  className="mt-1"
-                >
-                  <option value="">{t('import.tool_from_json')}</option>
-                  {allTools?.items.map((tool) => (
-                    <option key={tool.slug} value={tool.slug}>
-                      {tool.name}
-                    </option>
-                  ))}
-                </Select>
-              </label>
-              <label className="block text-sm text-text-muted">
-                {t('import.category')}
-                <Select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  disabled={!toolChoice}
-                  className="mt-1"
-                >
-                  <option value="">—</option>
-                  {toolDetail?.categories.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {(lang === 'en' ? c.name.en : c.name.uz) || c.slug}
-                    </option>
-                  ))}
-                </Select>
-                <span className="mt-1 block text-xs">{t('import.category_hint')}</span>
-              </label>
-              <label className="block text-sm text-text-muted">
-                {t('import.risk')}
-                <Select
-                  value={risk}
-                  onChange={(e) => setRisk(e.target.value as Risk | '')}
-                  className="mt-1"
-                >
-                  <option value="">{t('import.risk_none')}</option>
-                  {(['passive', 'noisy', 'attack'] as Risk[]).map((r) => (
-                    <option key={r} value={r}>
-                      {t(riskKey(r))}
-                    </option>
-                  ))}
-                </Select>
-                <span className="mt-1 block text-xs">{t('import.risk_hint')}</span>
-              </label>
-            </div>
+            <p className="mt-2 text-sm text-text-muted">{t('import.auto_note')}</p>
+            <details className="mt-3" open={!!toolChoice || undefined}>
+              <summary className="cursor-pointer text-sm text-primary">
+                {t('import.advanced')}
+              </summary>
+              <div className="mt-4 grid gap-4 md:grid-cols-3">
+                <label className="block text-sm text-text-muted">
+                  {t('import.tool')}
+                  <Select
+                    value={toolChoice}
+                    onChange={(e) => {
+                      setToolChoice(e.target.value);
+                      setCategory('');
+                      resetPreview();
+                    }}
+                    className="mt-1"
+                  >
+                    <option value="">{t('import.tool_from_json')}</option>
+                    {allTools?.items.map((tool) => (
+                      <option key={tool.slug} value={tool.slug}>
+                        {tool.name}
+                      </option>
+                    ))}
+                  </Select>
+                </label>
+                <label className="block text-sm text-text-muted">
+                  {t('import.category')}
+                  <Select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    disabled={!toolChoice}
+                    className="mt-1"
+                  >
+                    <option value="">—</option>
+                    {toolDetail?.categories.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {(lang === 'en' ? c.name.en : c.name.uz) || c.slug}
+                      </option>
+                    ))}
+                  </Select>
+                  <span className="mt-1 block text-xs">{t('import.category_hint')}</span>
+                </label>
+                <label className="block text-sm text-text-muted">
+                  {t('import.risk')}
+                  <Select
+                    value={risk}
+                    onChange={(e) => setRisk(e.target.value as Risk | '')}
+                    className="mt-1"
+                  >
+                    <option value="">{t('import.risk_none')}</option>
+                    {(['passive', 'noisy', 'attack'] as Risk[]).map((r) => (
+                      <option key={r} value={r}>
+                        {t(riskKey(r))}
+                      </option>
+                    ))}
+                  </Select>
+                  <span className="mt-1 block text-xs">{t('import.risk_hint')}</span>
+                </label>
+              </div>
+            </details>
           </section>
 
           <section
@@ -559,9 +565,6 @@ export function ImportPageClient() {
               <Button onClick={handleCheck} disabled={!text.trim() || parse.isPending}>
                 {parse.isPending ? t('import.checking') : t('import.check')}
               </Button>
-              {!toolChoice && !text.includes('"tool"') && text.trim() !== '' && (
-                <span className="text-xs text-text-muted">{t('import.need_tool')}</span>
-              )}
             </div>
           </section>
         </>
@@ -576,6 +579,12 @@ export function ImportPageClient() {
               {STATUSES.map((s) => `${parsed.summary[s]} ${t(`import.status.${s}`)}`).join(' · ')}
             </p>
           </div>
+
+          {parsed.tool_exists && (
+            <p className="rounded-md border border-border bg-surface-2 p-3 text-sm text-text-muted">
+              <b className="text-text">{effectiveTool}</b> — {t('import.existing_tool')}
+            </p>
+          )}
 
           {parsed.items.length === 0 && (
             <p className="text-sm text-text-muted">{t('import.no_commands')}</p>
@@ -770,6 +779,7 @@ function ItemRow({
     (lang === 'en' ? item.command.title.en : item.command.title.uz) ||
     item.command.title.en ||
     item.command.title.uz;
+  const reasons = item.reasons ?? [];
   const disabled = item.status === 'error';
   return (
     <>
@@ -789,14 +799,12 @@ function ItemRow({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            disabled={item.reasons.length === 0}
+            disabled={reasons.length === 0}
             className={clsx('inline-flex items-center gap-1.5 text-xs', STATUS_STYLE[item.status])}
           >
             <Icon size={14} aria-hidden="true" />
             {t(`import.status.${item.status}`)}
-            {item.reasons.length > 0 && (
-              <span className="text-text-muted">({item.reasons.length})</span>
-            )}
+            {reasons.length > 0 && <span className="text-text-muted">({reasons.length})</span>}
           </button>
         </td>
         <td className="px-2 py-2 font-mono text-xs text-text-muted">
@@ -819,13 +827,13 @@ function ItemRow({
           )}
         </td>
       </tr>
-      {open && item.reasons.length > 0 && (
+      {open && reasons.length > 0 && (
         <tr className="bg-surface-2">
           <td />
           <td colSpan={6} className="px-2 py-2">
             <p className="tb-eyebrow mb-1">{t('import.reasons')}</p>
             <ul className="list-disc space-y-0.5 pl-4 text-xs text-text-muted">
-              {item.reasons.map((r, i) => (
+              {reasons.map((r, i) => (
                 <li key={i}>{r}</li>
               ))}
             </ul>

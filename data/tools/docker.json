@@ -1,0 +1,2940 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "docker",
+    "name": "Docker",
+    "section": "basic",
+    "description": {
+      "uz": "Ilovalarni konteynerlarda ishga tushirish, image'lar, volume va tarmoqlarni boshqarish vositasi. Xavfsizlik laboratoriyasida zaif test ilovalarini lokal ko'tarishda juda qulay.",
+      "en": "A container runtime and toolchain for building, running and managing images, volumes and networks. Very handy for spinning up vulnerable test apps locally in a security lab."
+    },
+    "homepage": "https://www.docker.com",
+    "repo": "https://github.com/moby/moby",
+    "icon": {
+      "type": "simpleicons",
+      "value": "docker"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y docker.io docker-compose"
+      },
+      {
+        "method": "brew",
+        "command": "brew install --cask docker"
+      },
+      {
+        "method": "choco",
+        "command": "choco install docker-desktop"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "images",
+      "order": 10,
+      "name": {
+        "uz": "Image'lar",
+        "en": "Images"
+      }
+    },
+    {
+      "slug": "containers",
+      "order": 20,
+      "name": {
+        "uz": "Konteynerlar",
+        "en": "Containers"
+      }
+    },
+    {
+      "slug": "inspect",
+      "order": 30,
+      "name": {
+        "uz": "Ko'rish va diagnostika",
+        "en": "Inspect & debug"
+      }
+    },
+    {
+      "slug": "volumes",
+      "order": 40,
+      "name": {
+        "uz": "Volume va fayllar",
+        "en": "Volumes & files"
+      }
+    },
+    {
+      "slug": "networks",
+      "order": 50,
+      "name": {
+        "uz": "Tarmoqlar",
+        "en": "Networks"
+      }
+    },
+    {
+      "slug": "compose",
+      "order": 60,
+      "name": {
+        "uz": "Docker Compose",
+        "en": "Compose"
+      }
+    },
+    {
+      "slug": "cleanup",
+      "order": 70,
+      "name": {
+        "uz": "Tozalash",
+        "en": "Cleanup"
+      }
+    },
+    {
+      "slug": "lab",
+      "order": 80,
+      "name": {
+        "uz": "Xavfsizlik laboratoriyasi",
+        "en": "Security lab"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5EETB15TJ7MARF6PZ3A3P",
+      "category": "images",
+      "title": {
+        "uz": "Image'ni yuklab olish",
+        "en": "Pull an image"
+      },
+      "command": "docker pull <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Registry'dan image'ni lokal mashinaga yuklab oladi. Konteyner ishga tushirishdan oldin yangilangan versiyani olish uchun.",
+          "flags": [
+            {
+              "flag": "<IMAGE>",
+              "desc": "Image nomi va ixtiyoriy teg, masalan alpine:3.20."
+            }
+          ],
+          "example": "docker pull alpine:3.20"
+        },
+        "en": {
+          "summary": "Downloads an image from a registry to the local machine. Use it to fetch or refresh an image before running a container.",
+          "flags": [
+            {
+              "flag": "<IMAGE>",
+              "desc": "Image name with an optional tag, e.g. alpine:3.20."
+            }
+          ],
+          "example": "docker pull alpine:3.20"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB2JE8KPB86MHMKHVQ",
+      "category": "images",
+      "title": {
+        "uz": "Lokal image'lar ro'yxati",
+        "en": "List local images"
+      },
+      "command": "docker images",
+      "explanation": {
+        "uz": {
+          "summary": "Mashinadagi barcha image'lar, ularning tegi, ID'si va hajmini ko'rsatadi.",
+          "example": "docker images"
+        },
+        "en": {
+          "summary": "Shows all local images with their tag, ID and size.",
+          "example": "docker images"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB3J3VHBX6ZQ8D5YQ5",
+      "category": "images",
+      "title": {
+        "uz": "Image'larni filtrlash",
+        "en": "Filter images"
+      },
+      "command": "docker images --filter dangling=true",
+      "explanation": {
+        "uz": {
+          "summary": "Teg'siz (dangling) image'larni topadi, ular ko'pincha qayta build'dan qolgan keraksiz qatlamlar bo'ladi.",
+          "flags": [
+            {
+              "flag": "--filter",
+              "desc": "Natijani shart bo'yicha toraytiradi, masalan dangling=true."
+            }
+          ],
+          "example": "docker images --filter dangling=true"
+        },
+        "en": {
+          "summary": "Lists untagged (dangling) images, usually leftover layers from rebuilds.",
+          "flags": [
+            {
+              "flag": "--filter",
+              "desc": "Narrows the output by a condition, e.g. dangling=true."
+            }
+          ],
+          "example": "docker images --filter dangling=true"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB3YQ9Q1T0JTXADTX0",
+      "category": "images",
+      "title": {
+        "uz": "Image'ni build qilish",
+        "en": "Build an image"
+      },
+      "command": "docker build -t <IMAGE> .",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy papkadagi Dockerfile asosida image yasaydi va unga nom beradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Image'ga nom:teg berish."
+            },
+            {
+              "flag": ".",
+              "desc": "Build kontekst papkasi."
+            }
+          ],
+          "example": "docker build -t mytool:latest ."
+        },
+        "en": {
+          "summary": "Builds an image from the Dockerfile in the current directory and tags it.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Name and optionally tag the image."
+            },
+            {
+              "flag": ".",
+              "desc": "Build context directory."
+            }
+          ],
+          "example": "docker build -t mytool:latest ."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB4H9GX7GFYX90NJ5M",
+      "category": "images",
+      "title": {
+        "uz": "Boshqa Dockerfile bilan build",
+        "en": "Build with a specific Dockerfile"
+      },
+      "command": "docker build -f {{FILE}} -t <IMAGE> .",
+      "explanation": {
+        "uz": {
+          "summary": "Nomi standart bo'lmagan Dockerfile'dan foydalanib build qiladi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Dockerfile yo'li."
+            }
+          ],
+          "example": "docker build -f docker/Dockerfile -t mytool:dev ."
+        },
+        "en": {
+          "summary": "Builds using a Dockerfile that is not named the default Dockerfile.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Path to the Dockerfile."
+            }
+          ],
+          "example": "docker build -f docker/Dockerfile -t mytool:dev ."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB4P6NTAQ3ERQEX68K",
+      "category": "images",
+      "title": {
+        "uz": "Keshsiz build",
+        "en": "Build without cache"
+      },
+      "command": "docker build --no-cache --pull -t <IMAGE> .",
+      "explanation": {
+        "uz": {
+          "summary": "Hamma qatlamni noldan qayta yig'adi va asosiy image'ni yangilaydi. Eskirgan kesh sabab muammo bo'lganda.",
+          "flags": [
+            {
+              "flag": "--no-cache",
+              "desc": "Qatlam keshini ishlatmaydi."
+            },
+            {
+              "flag": "--pull",
+              "desc": "Asosiy image'ning yangi versiyasini tortadi."
+            }
+          ],
+          "example": "docker build --no-cache --pull -t mytool:latest ."
+        },
+        "en": {
+          "summary": "Rebuilds every layer from scratch and refreshes the base image. Use it when a stale cache causes problems.",
+          "flags": [
+            {
+              "flag": "--no-cache",
+              "desc": "Do not use the layer cache."
+            },
+            {
+              "flag": "--pull",
+              "desc": "Always try to pull a newer base image."
+            }
+          ],
+          "example": "docker build --no-cache --pull -t mytool:latest ."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB5GZWCMX2DCRBQDCN",
+      "category": "images",
+      "title": {
+        "uz": "Image'ga qo'shimcha teg berish",
+        "en": "Tag an image"
+      },
+      "command": "docker tag <IMAGE> <NEWTAG>",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud image'ga yangi nom yoki teg qo'shadi (nusxa olmaydi, faqat ko'rsatkich).",
+          "example": "docker tag mytool:latest mytool:v1"
+        },
+        "en": {
+          "summary": "Adds another name or tag to an existing image; no data is copied.",
+          "example": "docker tag mytool:latest mytool:v1"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB6TPFJNZSPJ6VQJT7",
+      "category": "images",
+      "title": {
+        "uz": "Image tarixi",
+        "en": "Image history"
+      },
+      "command": "docker history <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Image qatlamlarini va ularni yaratgan buyruqlarni ko'rsatadi. Image ichida nima borligini tushunish uchun foydali.",
+          "flags": [
+            {
+              "flag": "--no-trunc",
+              "desc": "Buyruqlarni qisqartirmasdan to'liq chiqaradi."
+            }
+          ],
+          "example": "docker history --no-trunc alpine:3.20"
+        },
+        "en": {
+          "summary": "Shows the layers of an image and the commands that created them. Useful for understanding what is inside an image.",
+          "flags": [
+            {
+              "flag": "--no-trunc",
+              "desc": "Print full commands without truncation."
+            }
+          ],
+          "example": "docker history --no-trunc alpine:3.20"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB7PYVF9YFDVFEXC12",
+      "category": "images",
+      "title": {
+        "uz": "Image'ni faylga saqlash",
+        "en": "Save image to a tar file"
+      },
+      "command": "docker save -o {{FILE}} <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Image'ni tar arxivga yozadi, internetsiz mashinaga ko'chirish uchun.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "docker save -o mytool.tar mytool:latest"
+        },
+        "en": {
+          "summary": "Writes an image to a tar archive so it can be moved to an offline machine.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "docker save -o mytool.tar mytool:latest"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB84HDK5D2MHZJ481S",
+      "category": "images",
+      "title": {
+        "uz": "Image'ni fayldan yuklash",
+        "en": "Load image from a tar file"
+      },
+      "command": "docker load -i {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "docker save bilan yaratilgan arxivdan image'ni tiklaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Kiruvchi tar fayl."
+            }
+          ],
+          "example": "docker load -i mytool.tar"
+        },
+        "en": {
+          "summary": "Restores an image from an archive created with docker save.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input tar file."
+            }
+          ],
+          "example": "docker load -i mytool.tar"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB8S6WTF07ER52PSP4",
+      "category": "images",
+      "title": {
+        "uz": "Image'ni o'chirish",
+        "en": "Remove an image"
+      },
+      "command": "docker rmi <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal image'ni o'chiradi. Konteyner ishlatayotgan image'ni o'chirib bo'lmaydi.",
+          "example": "docker rmi alpine:3.20"
+        },
+        "en": {
+          "summary": "Deletes a local image. An image used by a container cannot be removed.",
+          "example": "docker rmi alpine:3.20"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB966R4WASWMEVD4YF",
+      "category": "images",
+      "title": {
+        "uz": "Image'ni qidirish",
+        "en": "Search registry"
+      },
+      "command": "docker search --limit 5 nginx",
+      "explanation": {
+        "uz": {
+          "summary": "Docker Hub'dan image'larni nomi bo'yicha qidiradi.",
+          "flags": [
+            {
+              "flag": "--limit",
+              "desc": "Natijalar sonini cheklaydi."
+            }
+          ],
+          "example": "docker search --limit 5 nginx"
+        },
+        "en": {
+          "summary": "Searches Docker Hub for images by name.",
+          "flags": [
+            {
+              "flag": "--limit",
+              "desc": "Limits the number of results."
+            }
+          ],
+          "example": "docker search --limit 5 nginx"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB9DVDPDABW3NK0VPJ",
+      "category": "containers",
+      "title": {
+        "uz": "Konteynerni ishga tushirish",
+        "en": "Run a container"
+      },
+      "command": "docker run -d --name <CONTAINER> <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Image'dan yangi konteyner yaratib, fon rejimida ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Fon (detached) rejimi."
+            },
+            {
+              "flag": "--name",
+              "desc": "Konteynerga qulay nom berish."
+            }
+          ],
+          "example": "docker run -d --name web nginx:stable"
+        },
+        "en": {
+          "summary": "Creates a new container from an image and starts it in the background.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Detached (background) mode."
+            },
+            {
+              "flag": "--name",
+              "desc": "Give the container a friendly name."
+            }
+          ],
+          "example": "docker run -d --name web nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETB9EX15FRSZRERVFPR",
+      "category": "containers",
+      "title": {
+        "uz": "Bir martalik interaktiv konteyner",
+        "en": "Throwaway interactive container"
+      },
+      "command": "docker run --rm -it <IMAGE> sh",
+      "explanation": {
+        "uz": {
+          "summary": "Vaqtinchalik konteyner ichida shell ochadi, chiqqach konteyner o'chadi. Tez sinash uchun qulay.",
+          "flags": [
+            {
+              "flag": "--rm",
+              "desc": "Chiqishda konteynerni avtomatik o'chiradi."
+            },
+            {
+              "flag": "-i",
+              "desc": "stdin'ni ochiq qoldiradi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Pseudo-terminal ajratadi."
+            }
+          ],
+          "example": "docker run --rm -it alpine:3.20 sh"
+        },
+        "en": {
+          "summary": "Opens a shell in a temporary container that is removed on exit. Great for quick experiments.",
+          "flags": [
+            {
+              "flag": "--rm",
+              "desc": "Remove the container when it exits."
+            },
+            {
+              "flag": "-i",
+              "desc": "Keep stdin open."
+            },
+            {
+              "flag": "-t",
+              "desc": "Allocate a pseudo-TTY."
+            }
+          ],
+          "example": "docker run --rm -it alpine:3.20 sh"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBB9PNXM6VGVWM7JDC",
+      "category": "containers",
+      "title": {
+        "uz": "Portni lokalga ochish",
+        "en": "Publish a port on loopback"
+      },
+      "command": "docker run -d --name <CONTAINER> -p 127.0.0.1:{{PORT}}:80 <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner portini faqat localhost'ga ulaydi, shuning uchun boshqa qurilmalar ko'ra olmaydi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "host_ip:host_port:container_port ko'rinishida port ulash."
+            }
+          ],
+          "example": "docker run -d --name web -p 127.0.0.1:8080:80 nginx:stable"
+        },
+        "en": {
+          "summary": "Maps a container port to loopback only, so other machines on the network cannot reach it.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Publish a port as host_ip:host_port:container_port."
+            }
+          ],
+          "example": "docker run -d --name web -p 127.0.0.1:8080:80 nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBBA57RQ8E65BRMYW1",
+      "category": "containers",
+      "title": {
+        "uz": "Muhit o'zgaruvchilari bilan ishga tushirish",
+        "en": "Run with environment variables"
+      },
+      "command": "docker run -d -e <VAR>=<VALUE> --env-file {{FILE}} <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerga sozlamalarni muhit o'zgaruvchisi sifatida beradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Bitta o'zgaruvchi o'rnatadi."
+            },
+            {
+              "flag": "--env-file",
+              "desc": "O'zgaruvchilar yozilgan fayl."
+            }
+          ],
+          "example": "docker run -d -e MODE=test --env-file app.env myapp:latest"
+        },
+        "en": {
+          "summary": "Passes configuration to the container as environment variables.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Set a single variable."
+            },
+            {
+              "flag": "--env-file",
+              "desc": "File containing variables."
+            }
+          ],
+          "example": "docker run -d -e MODE=test --env-file app.env myapp:latest"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBBE48EFH3RM70G43E",
+      "category": "containers",
+      "title": {
+        "uz": "Resurs cheklovlari",
+        "en": "Limit resources"
+      },
+      "command": "docker run -d --memory 512m --cpus 1.5 <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner ishlatadigan RAM va CPU'ni cheklaydi, shunda zaif yoki og'ir ilova mashinani qotirmaydi.",
+          "flags": [
+            {
+              "flag": "--memory",
+              "desc": "Xotira chegarasi."
+            },
+            {
+              "flag": "--cpus",
+              "desc": "CPU yadrolar soni."
+            }
+          ],
+          "example": "docker run -d --memory 512m --cpus 1.5 nginx:stable"
+        },
+        "en": {
+          "summary": "Caps the RAM and CPU a container may use so a heavy or vulnerable app cannot freeze the host.",
+          "flags": [
+            {
+              "flag": "--memory",
+              "desc": "Memory limit."
+            },
+            {
+              "flag": "--cpus",
+              "desc": "Number of CPUs."
+            }
+          ],
+          "example": "docker run -d --memory 512m --cpus 1.5 nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBBP4FYRQTW9W5BFHK",
+      "category": "containers",
+      "title": {
+        "uz": "Avtomatik qayta ishga tushish",
+        "en": "Restart policy"
+      },
+      "command": "docker run -d --restart unless-stopped --name <CONTAINER> <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner qulasa yoki Docker qayta yonsa, uni avtomatik ko'taradi.",
+          "flags": [
+            {
+              "flag": "--restart",
+              "desc": "Siyosat: no, on-failure, always, unless-stopped."
+            }
+          ],
+          "example": "docker run -d --restart unless-stopped --name web nginx:stable"
+        },
+        "en": {
+          "summary": "Restarts the container automatically if it crashes or the Docker daemon restarts.",
+          "flags": [
+            {
+              "flag": "--restart",
+              "desc": "Policy: no, on-failure, always, unless-stopped."
+            }
+          ],
+          "example": "docker run -d --restart unless-stopped --name web nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBBXMA4JZJG8RP8AJC",
+      "category": "containers",
+      "title": {
+        "uz": "Ishlayotgan konteynerlar",
+        "en": "List running containers"
+      },
+      "command": "docker ps",
+      "explanation": {
+        "uz": {
+          "summary": "Hozir ishlayotgan konteynerlarni nomi, porti va holati bilan ko'rsatadi.",
+          "example": "docker ps"
+        },
+        "en": {
+          "summary": "Shows running containers with names, ports and status.",
+          "example": "docker ps"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBCMWC7G1S8Z4395TH",
+      "category": "containers",
+      "title": {
+        "uz": "Barcha konteynerlar",
+        "en": "List all containers"
+      },
+      "command": "docker ps -a",
+      "explanation": {
+        "uz": {
+          "summary": "To'xtagan konteynerlarni ham ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Barcha konteynerlar, to'xtaganlari ham."
+            }
+          ],
+          "example": "docker ps -a"
+        },
+        "en": {
+          "summary": "Includes stopped containers in the listing.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "All containers, including stopped ones."
+            }
+          ],
+          "example": "docker ps -a"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBD6M9KY9JQD81F0C6",
+      "category": "containers",
+      "title": {
+        "uz": "Chiroyli ps chiqishi",
+        "en": "Custom ps format"
+      },
+      "command": "docker ps --format \"table {{.Names}}\\t{{.Image}}\\t{{.Ports}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat kerakli ustunlarni jadval ko'rinishida chiqaradi.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "Go shablon bilan chiqish ko'rinishi."
+            }
+          ],
+          "example": "docker ps --format \"table {{.Names}}\\t{{.Image}}\\t{{.Ports}}\""
+        },
+        "en": {
+          "summary": "Prints only the columns you care about as a table.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "Go template for the output layout."
+            }
+          ],
+          "example": "docker ps --format \"table {{.Names}}\\t{{.Image}}\\t{{.Ports}}\""
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBDCYBQT1PTEN5RXDH",
+      "category": "containers",
+      "title": {
+        "uz": "Konteynerni to'xtatish",
+        "en": "Stop a container"
+      },
+      "command": "docker stop <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerga SIGTERM yuboradi, kutadi va kerak bo'lsa SIGKILL qiladi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Majburiy o'chirishdan oldin kutish soniyalari."
+            }
+          ],
+          "example": "docker stop -t 5 web"
+        },
+        "en": {
+          "summary": "Sends SIGTERM, waits, then SIGKILL if the container does not exit.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Seconds to wait before killing."
+            }
+          ],
+          "example": "docker stop -t 5 web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBDP4KXP2XDZ3DK9JT",
+      "category": "containers",
+      "title": {
+        "uz": "To'xtagan konteynerni boshlash",
+        "en": "Start a stopped container"
+      },
+      "command": "docker start <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "To'xtatilgan konteynerni ma'lumotlari bilan qayta ishga tushiradi.",
+          "example": "docker start web"
+        },
+        "en": {
+          "summary": "Starts a previously stopped container with its data intact.",
+          "example": "docker start web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBE5YAWF3T2BWX6651",
+      "category": "containers",
+      "title": {
+        "uz": "Konteynerni qayta ishga tushirish",
+        "en": "Restart a container"
+      },
+      "command": "docker restart <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerni to'xtatib, qayta boshlaydi. Sozlama o'zgargach foydali.",
+          "example": "docker restart web"
+        },
+        "en": {
+          "summary": "Stops and starts a container. Useful after config changes.",
+          "example": "docker restart web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBF1Y93AQ9RQMXRSWR",
+      "category": "containers",
+      "title": {
+        "uz": "Konteynerni o'chirish",
+        "en": "Remove a container"
+      },
+      "command": "docker rm <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "To'xtagan konteynerni o'chiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Ishlayotgan bo'lsa ham majburan o'chiradi."
+            }
+          ],
+          "example": "docker rm -f web"
+        },
+        "en": {
+          "summary": "Deletes a stopped container.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Force removal even if running."
+            }
+          ],
+          "example": "docker rm -f web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBFEXKAJQ2KR1CN0DP",
+      "category": "containers",
+      "title": {
+        "uz": "Konteynerni nomini o'zgartirish",
+        "en": "Rename a container"
+      },
+      "command": "docker rename <CONTAINER> <NEWNAME>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner nomini qayta yaratmasdan almashtiradi.",
+          "example": "docker rename web web-old"
+        },
+        "en": {
+          "summary": "Renames a container without recreating it.",
+          "example": "docker rename web web-old"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBFNZNJQ08GCQV4ZT7",
+      "category": "containers",
+      "title": {
+        "uz": "Konteynerni pauza qilish",
+        "en": "Pause and unpause"
+      },
+      "command": "docker pause <CONTAINER> && docker unpause <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner jarayonlarini vaqtincha muzlatadi va davom ettiradi.",
+          "example": "docker pause web && docker unpause web"
+        },
+        "en": {
+          "summary": "Temporarily freezes all processes in a container and resumes them.",
+          "example": "docker pause web && docker unpause web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBG320S53XMQA9JH3R",
+      "category": "inspect",
+      "title": {
+        "uz": "Konteyner ichida buyruq",
+        "en": "Exec a command"
+      },
+      "command": "docker exec <CONTAINER> <COMMAND>",
+      "explanation": {
+        "uz": {
+          "summary": "Ishlayotgan konteyner ichida bitta buyruq bajaradi.",
+          "example": "docker exec web nginx -t"
+        },
+        "en": {
+          "summary": "Runs a single command inside a running container.",
+          "example": "docker exec web nginx -t"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBGPQNQJQXVZ8JQESV",
+      "category": "inspect",
+      "title": {
+        "uz": "Konteyner ichida shell",
+        "en": "Interactive shell in container"
+      },
+      "command": "docker exec -it <CONTAINER> sh",
+      "explanation": {
+        "uz": {
+          "summary": "Ishlayotgan konteynerga shell bilan kiradi. bash bo'lmasa sh ishlating.",
+          "flags": [
+            {
+              "flag": "-it",
+              "desc": "Interaktiv terminal."
+            }
+          ],
+          "example": "docker exec -it web sh"
+        },
+        "en": {
+          "summary": "Opens an interactive shell in a running container. Use sh when bash is absent.",
+          "flags": [
+            {
+              "flag": "-it",
+              "desc": "Interactive terminal."
+            }
+          ],
+          "example": "docker exec -it web sh"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBGZM37M26VN88TGRB",
+      "category": "inspect",
+      "title": {
+        "uz": "Boshqa foydalanuvchi sifatida exec",
+        "en": "Exec as another user"
+      },
+      "command": "docker exec -u root -w /tmp -it <CONTAINER> sh",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner ichida root (yoki boshqa user) va berilgan ishchi papka bilan kiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi yoki UID."
+            },
+            {
+              "flag": "-w",
+              "desc": "Ishchi papka."
+            }
+          ],
+          "example": "docker exec -u root -w /tmp -it web sh"
+        },
+        "en": {
+          "summary": "Enters the container as root (or another user) in a chosen working directory.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User name or UID."
+            },
+            {
+              "flag": "-w",
+              "desc": "Working directory."
+            }
+          ],
+          "example": "docker exec -u root -w /tmp -it web sh"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBH10FJKRY287CNN1Y",
+      "category": "inspect",
+      "title": {
+        "uz": "Loglarni ko'rish",
+        "en": "View logs"
+      },
+      "command": "docker logs <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner stdout/stderr chiqishini ko'rsatadi.",
+          "example": "docker logs web"
+        },
+        "en": {
+          "summary": "Prints the container stdout/stderr output.",
+          "example": "docker logs web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBH9BCNRAFWJNVYVD2",
+      "category": "inspect",
+      "title": {
+        "uz": "Loglarni jonli kuzatish",
+        "en": "Follow logs"
+      },
+      "command": "docker logs -f --tail 100 <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Oxirgi 100 qatorni ko'rsatib, yangi loglarni real vaqtda kuzatadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Loglarni davomli kuzatish."
+            },
+            {
+              "flag": "--tail",
+              "desc": "Oxirgi N qator."
+            }
+          ],
+          "example": "docker logs -f --tail 100 web"
+        },
+        "en": {
+          "summary": "Shows the last 100 lines and keeps streaming new output.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Follow log output."
+            },
+            {
+              "flag": "--tail",
+              "desc": "Number of lines from the end."
+            }
+          ],
+          "example": "docker logs -f --tail 100 web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBHHSNVFSY0H6EQQYE",
+      "category": "inspect",
+      "title": {
+        "uz": "Vaqt bo'yicha loglar",
+        "en": "Logs by time"
+      },
+      "command": "docker logs --since 10m -t <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Oxirgi 10 daqiqadagi loglarni vaqt tamg'asi bilan chiqaradi.",
+          "flags": [
+            {
+              "flag": "--since",
+              "desc": "Berilgan vaqtdan beri (10m, 2h yoki sana)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Vaqt tamg'alarini qo'shadi."
+            }
+          ],
+          "example": "docker logs --since 10m -t web"
+        },
+        "en": {
+          "summary": "Prints logs from the last 10 minutes with timestamps.",
+          "flags": [
+            {
+              "flag": "--since",
+              "desc": "Only logs since a time (10m, 2h or a date)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Show timestamps."
+            }
+          ],
+          "example": "docker logs --since 10m -t web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBJ0CHQF4KC14C3JS7",
+      "category": "inspect",
+      "title": {
+        "uz": "Konteyner tafsilotlari",
+        "en": "Inspect a container"
+      },
+      "command": "docker inspect <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner yoki image haqida to'liq JSON ma'lumot beradi: tarmoq, mount, muhit.",
+          "example": "docker inspect web"
+        },
+        "en": {
+          "summary": "Returns full JSON about a container or image: network, mounts, environment.",
+          "example": "docker inspect web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBJEJYY3PAS72JK2N2",
+      "category": "inspect",
+      "title": {
+        "uz": "Konteyner IP manzili",
+        "en": "Get container IP"
+      },
+      "command": "docker inspect <CONTAINER> | grep \"IPAddress\"",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerning ichki IP manzilini chiqaradi. Skaner yoki curl bilan tekshirishda kerak.",
+          "example": "docker inspect web | grep \"IPAddress\""
+        },
+        "en": {
+          "summary": "Prints the container internal IP. Handy when scanning or curling it.",
+          "example": "docker inspect web | grep \"IPAddress\""
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBJFZ1X7WZMKCNGMGM",
+      "category": "inspect",
+      "title": {
+        "uz": "Portlar xaritasi",
+        "en": "Show port mappings"
+      },
+      "command": "docker port <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner portlari host'ning qaysi portiga ulanganini ko'rsatadi.",
+          "example": "docker port web"
+        },
+        "en": {
+          "summary": "Shows which host ports map to the container ports.",
+          "example": "docker port web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBJR6WZ60ES908NTX0",
+      "category": "inspect",
+      "title": {
+        "uz": "Konteyner jarayonlari",
+        "en": "Processes in container"
+      },
+      "command": "docker top <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner ichidagi jarayonlar ro'yxati.",
+          "example": "docker top web"
+        },
+        "en": {
+          "summary": "Lists processes running inside the container.",
+          "example": "docker top web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBJWA57BXDC0NX25HC",
+      "category": "inspect",
+      "title": {
+        "uz": "Resurs sarfi",
+        "en": "Live resource usage"
+      },
+      "command": "docker stats --no-stream",
+      "explanation": {
+        "uz": {
+          "summary": "CPU, xotira va tarmoq sarfini bir martalik ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--no-stream",
+              "desc": "Bir marta chiqarib to'xtaydi."
+            }
+          ],
+          "example": "docker stats --no-stream"
+        },
+        "en": {
+          "summary": "Prints a one-shot snapshot of CPU, memory and network usage.",
+          "flags": [
+            {
+              "flag": "--no-stream",
+              "desc": "Print once instead of streaming."
+            }
+          ],
+          "example": "docker stats --no-stream"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBK41BFJCDCWT9JT08",
+      "category": "inspect",
+      "title": {
+        "uz": "Fayl o'zgarishlari",
+        "en": "Filesystem changes"
+      },
+      "command": "docker diff <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner fayl tizimi image'dan nimasi bilan farq qilishini ko'rsatadi (A, C, D).",
+          "example": "docker diff web"
+        },
+        "en": {
+          "summary": "Shows how the container filesystem differs from its image (A, C, D).",
+          "example": "docker diff web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBKDTCJQKKMGKBE735",
+      "category": "inspect",
+      "title": {
+        "uz": "Docker hodisalari",
+        "en": "Daemon events"
+      },
+      "command": "docker events --since 5m",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner yaratilishi, to'xtashi va boshqa hodisalarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--since",
+              "desc": "Berilgan vaqtdan boshlab."
+            }
+          ],
+          "example": "docker events --since 5m"
+        },
+        "en": {
+          "summary": "Streams events such as container start, stop and die.",
+          "flags": [
+            {
+              "flag": "--since",
+              "desc": "Start from the given time."
+            }
+          ],
+          "example": "docker events --since 5m"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBKF2T4TF4E03GRPJ2",
+      "category": "inspect",
+      "title": {
+        "uz": "Docker versiyasi va ma'lumoti",
+        "en": "Version and system info"
+      },
+      "command": "docker version && docker info",
+      "explanation": {
+        "uz": {
+          "summary": "Client va daemon versiyasi, storage driver va resurs ma'lumotini ko'rsatadi.",
+          "example": "docker version && docker info"
+        },
+        "en": {
+          "summary": "Shows client and daemon versions, storage driver and resource info.",
+          "example": "docker version && docker info"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBKR0SMQ7X17Z63DTF",
+      "category": "volumes",
+      "title": {
+        "uz": "Papkani mount qilish",
+        "en": "Bind mount a directory"
+      },
+      "command": "docker run --rm -v \"$PWD\":/work -w /work <IMAGE> ls -la",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy papkani konteynerga ulaydi, shunda konteyner ichida host fayllari bilan ishlash mumkin.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "host:konteyner ko'rinishida mount."
+            },
+            {
+              "flag": "-w",
+              "desc": "Konteynerdagi ishchi papka."
+            }
+          ],
+          "example": "docker run --rm -v \"$PWD\":/work -w /work alpine:3.20 ls -la"
+        },
+        "en": {
+          "summary": "Mounts the current directory into the container so tools inside can work on host files.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Mount as host:container."
+            },
+            {
+              "flag": "-w",
+              "desc": "Working directory in the container."
+            }
+          ],
+          "example": "docker run --rm -v \"$PWD\":/work -w /work alpine:3.20 ls -la"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBM08JMEGV4ZEQ9DZG",
+      "category": "volumes",
+      "title": {
+        "uz": "Faqat o'qish mount",
+        "en": "Read-only mount"
+      },
+      "command": "docker run --rm -v \"$PWD\":/data:ro <IMAGE> ls /data",
+      "explanation": {
+        "uz": {
+          "summary": "Papkani faqat o'qish rejimida ulaydi, konteyner fayllarni o'zgartira olmaydi.",
+          "flags": [
+            {
+              "flag": ":ro",
+              "desc": "Mount'ni faqat o'qish qiladi."
+            }
+          ],
+          "example": "docker run --rm -v \"$PWD\":/data:ro alpine:3.20 ls /data"
+        },
+        "en": {
+          "summary": "Mounts a directory read-only so the container cannot modify the files.",
+          "flags": [
+            {
+              "flag": ":ro",
+              "desc": "Makes the mount read-only."
+            }
+          ],
+          "example": "docker run --rm -v \"$PWD\":/data:ro alpine:3.20 ls /data"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBMAWJT9966700WEJM",
+      "category": "volumes",
+      "title": {
+        "uz": "Volume yaratish",
+        "en": "Create a volume"
+      },
+      "command": "docker volume create <VOLUME>",
+      "explanation": {
+        "uz": {
+          "summary": "Docker boshqaradigan nomli saqlash joyini yaratadi, konteyner o'chsa ham ma'lumot qoladi.",
+          "example": "docker volume create appdata"
+        },
+        "en": {
+          "summary": "Creates a Docker-managed named volume that survives container removal.",
+          "example": "docker volume create appdata"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBN1VV6GS239E78GE5",
+      "category": "volumes",
+      "title": {
+        "uz": "Volume'lar ro'yxati",
+        "en": "List volumes"
+      },
+      "command": "docker volume ls",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha volume'larni ko'rsatadi.",
+          "example": "docker volume ls"
+        },
+        "en": {
+          "summary": "Lists all volumes.",
+          "example": "docker volume ls"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBND6GGJZD9298F6QY",
+      "category": "volumes",
+      "title": {
+        "uz": "Volume'ni ishlatish",
+        "en": "Use a named volume"
+      },
+      "command": "docker run -d -v <VOLUME>:/var/lib/data <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Nomli volume'ni konteyner ichidagi yo'lga ulaydi.",
+          "example": "docker run -d -v appdata:/var/lib/data myapp:latest"
+        },
+        "en": {
+          "summary": "Attaches a named volume to a path inside the container.",
+          "example": "docker run -d -v appdata:/var/lib/data myapp:latest"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBP9ZKRQJECH3KWZDS",
+      "category": "volumes",
+      "title": {
+        "uz": "Volume tafsilotlari",
+        "en": "Inspect a volume"
+      },
+      "command": "docker volume inspect <VOLUME>",
+      "explanation": {
+        "uz": {
+          "summary": "Volume qayerda saqlanishini (Mountpoint) va drayverini ko'rsatadi.",
+          "example": "docker volume inspect appdata"
+        },
+        "en": {
+          "summary": "Shows where a volume is stored (Mountpoint) and its driver.",
+          "example": "docker volume inspect appdata"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBQ2M0HDZ94F37280G",
+      "category": "volumes",
+      "title": {
+        "uz": "Konteynerdan fayl nusxalash",
+        "en": "Copy file out of container"
+      },
+      "command": "docker cp <CONTAINER>:/etc/hostname {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerdagi faylni hostga ko'chiradi. Ishlamayotgan konteynerda ham ishlaydi.",
+          "example": "docker cp web:/etc/hostname ./hostname.txt"
+        },
+        "en": {
+          "summary": "Copies a file from a container to the host. Works even on stopped containers.",
+          "example": "docker cp web:/etc/hostname ./hostname.txt"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBQKKFM80RFTCKZTH6",
+      "category": "volumes",
+      "title": {
+        "uz": "Konteynerga fayl nusxalash",
+        "en": "Copy file into container"
+      },
+      "command": "docker cp {{FILE}} <CONTAINER>:/tmp/",
+      "explanation": {
+        "uz": {
+          "summary": "Host faylini konteyner ichiga yuboradi.",
+          "example": "docker cp ./config.txt web:/tmp/"
+        },
+        "en": {
+          "summary": "Copies a host file into a container.",
+          "example": "docker cp ./config.txt web:/tmp/"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBRVK460YR5VTV6RAW",
+      "category": "volumes",
+      "title": {
+        "uz": "Volume'ni arxivlash",
+        "en": "Back up a volume"
+      },
+      "command": "docker run --rm -v <VOLUME>:/data -v \"$PWD\":/backup alpine:3.20 tar czf /backup/volume.tgz -C /data .",
+      "explanation": {
+        "uz": {
+          "summary": "Volume ichidagi hamma narsani joriy papkadagi tar.gz fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "tar czf",
+              "desc": "Gzip bilan siqilgan arxiv yaratadi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Arxivlashdan oldin shu papkaga o'tadi."
+            }
+          ],
+          "example": "docker run --rm -v appdata:/data -v \"$PWD\":/backup alpine:3.20 tar czf /backup/volume.tgz -C /data ."
+        },
+        "en": {
+          "summary": "Archives everything in a volume into a tar.gz in the current directory.",
+          "flags": [
+            {
+              "flag": "tar czf",
+              "desc": "Creates a gzip-compressed archive."
+            },
+            {
+              "flag": "-C",
+              "desc": "Change into this directory first."
+            }
+          ],
+          "example": "docker run --rm -v appdata:/data -v \"$PWD\":/backup alpine:3.20 tar czf /backup/volume.tgz -C /data ."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBSAWKGK04P2EHJPRS",
+      "category": "networks",
+      "title": {
+        "uz": "Tarmoqlar ro'yxati",
+        "en": "List networks"
+      },
+      "command": "docker network ls",
+      "explanation": {
+        "uz": {
+          "summary": "Docker tarmoqlarini (bridge, host, none va o'zingiznikini) ko'rsatadi.",
+          "example": "docker network ls"
+        },
+        "en": {
+          "summary": "Lists Docker networks (bridge, host, none and your own).",
+          "example": "docker network ls"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBSEAV3Q6MMJEKT1TK",
+      "category": "networks",
+      "title": {
+        "uz": "Tarmoq yaratish",
+        "en": "Create a network"
+      },
+      "command": "docker network create <NETWORK>",
+      "explanation": {
+        "uz": {
+          "summary": "Alohida bridge tarmoq yaratadi, unda konteynerlar bir-birini nomi bilan topadi.",
+          "example": "docker network create labnet"
+        },
+        "en": {
+          "summary": "Creates a user-defined bridge network where containers resolve each other by name.",
+          "example": "docker network create labnet"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBT37RK8R0BHE7ZGEH",
+      "category": "networks",
+      "title": {
+        "uz": "Ichki (izolyatsiyalangan) tarmoq",
+        "en": "Internal-only network"
+      },
+      "command": "docker network create --internal <NETWORK>",
+      "explanation": {
+        "uz": {
+          "summary": "Tashqi internetga chiqishi yo'q tarmoq. Zararli yoki zaif namunani izolyatsiyada ushlash uchun.",
+          "flags": [
+            {
+              "flag": "--internal",
+              "desc": "Tarmoqni tashqi dunyodan uzadi."
+            }
+          ],
+          "example": "docker network create --internal sandbox"
+        },
+        "en": {
+          "summary": "A network with no outbound access. Useful for isolating suspicious or vulnerable workloads.",
+          "flags": [
+            {
+              "flag": "--internal",
+              "desc": "Restricts external access to the network."
+            }
+          ],
+          "example": "docker network create --internal sandbox"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBTEF0J36N55D1EHV4",
+      "category": "networks",
+      "title": {
+        "uz": "Tarmoqda konteyner ishga tushirish",
+        "en": "Run on a network"
+      },
+      "command": "docker run -d --network <NETWORK> --name <CONTAINER> <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerni tanlangan tarmoqqa ulaydi.",
+          "flags": [
+            {
+              "flag": "--network",
+              "desc": "Ulanadigan tarmoq nomi."
+            }
+          ],
+          "example": "docker run -d --network labnet --name target nginx:stable"
+        },
+        "en": {
+          "summary": "Attaches the container to a chosen network.",
+          "flags": [
+            {
+              "flag": "--network",
+              "desc": "Network to attach to."
+            }
+          ],
+          "example": "docker run -d --network labnet --name target nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBV6612NQ793A900ND",
+      "category": "networks",
+      "title": {
+        "uz": "Konteynerni tarmoqqa ulash",
+        "en": "Connect to a network"
+      },
+      "command": "docker network connect <NETWORK> <CONTAINER>",
+      "explanation": {
+        "uz": {
+          "summary": "Ishlayotgan konteynerni qo'shimcha tarmoqqa ulaydi.",
+          "example": "docker network connect labnet web"
+        },
+        "en": {
+          "summary": "Connects a running container to an additional network.",
+          "example": "docker network connect labnet web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBWFWR3JK65DW1GYAC",
+      "category": "networks",
+      "title": {
+        "uz": "Tarmoq tafsilotlari",
+        "en": "Inspect a network"
+      },
+      "command": "docker network inspect <NETWORK>",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq subnet'i va unga ulangan konteynerlarni ko'rsatadi.",
+          "example": "docker network inspect labnet"
+        },
+        "en": {
+          "summary": "Shows the subnet and the containers attached to a network.",
+          "example": "docker network inspect labnet"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBY08ST6FNNP3F2R1K",
+      "category": "networks",
+      "title": {
+        "uz": "Host tarmog'ida ishga tushirish",
+        "en": "Host networking"
+      },
+      "command": "docker run --rm -it --network host <IMAGE> sh",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner host tarmoq stekidan to'g'ridan-to'g'ri foydalanadi. Faqat ishonchli image bilan ishlating (Linux).",
+          "flags": [
+            {
+              "flag": "--network host",
+              "desc": "Alohida tarmoq izolyatsiyasi yo'q."
+            }
+          ],
+          "example": "docker run --rm -it --network host alpine:3.20 sh"
+        },
+        "en": {
+          "summary": "The container shares the host network stack directly. Use only with trusted images (Linux).",
+          "flags": [
+            {
+              "flag": "--network host",
+              "desc": "No network isolation."
+            }
+          ],
+          "example": "docker run --rm -it --network host alpine:3.20 sh"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBY0GV4NBQETFVRZAR",
+      "category": "networks",
+      "title": {
+        "uz": "Ichki ping tekshiruvi",
+        "en": "Ping another container"
+      },
+      "command": "docker exec <CONTAINER> ping -c 3 <OTHER>",
+      "explanation": {
+        "uz": {
+          "summary": "Bir konteynerdan boshqasiga nom orqali ulanishni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Paketlar soni."
+            }
+          ],
+          "example": "docker exec web ping -c 3 target"
+        },
+        "en": {
+          "summary": "Checks name-based connectivity from one container to another.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Packet count."
+            }
+          ],
+          "example": "docker exec web ping -c 3 target"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBY0JSZNWPNATR96ET",
+      "category": "compose",
+      "title": {
+        "uz": "Compose xizmatlarini ko'tarish",
+        "en": "Start services"
+      },
+      "command": "docker compose up -d",
+      "explanation": {
+        "uz": {
+          "summary": "Compose faylidagi barcha xizmatlarni fon rejimida yaratib ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "up",
+              "desc": "Xizmatlarni yaratadi va ishga tushiradi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Fon rejimi."
+            }
+          ],
+          "example": "docker compose up -d"
+        },
+        "en": {
+          "summary": "Creates and starts every service in the compose file in the background.",
+          "flags": [
+            {
+              "flag": "up",
+              "desc": "Create and start services."
+            },
+            {
+              "flag": "-d",
+              "desc": "Detached mode."
+            }
+          ],
+          "example": "docker compose up -d"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBY2ST4FV09WFTVNDG",
+      "category": "compose",
+      "title": {
+        "uz": "Boshqa compose fayli",
+        "en": "Use another compose file"
+      },
+      "command": "docker compose -f {{FILE}} up -d",
+      "explanation": {
+        "uz": {
+          "summary": "Nomi standart bo'lmagan compose faylidan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Compose fayl yo'li."
+            }
+          ],
+          "example": "docker compose -f lab.yml up -d"
+        },
+        "en": {
+          "summary": "Uses a compose file with a non-default name.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Path to the compose file."
+            }
+          ],
+          "example": "docker compose -f lab.yml up -d"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBY6PGVJMT4PHT8BBP",
+      "category": "compose",
+      "title": {
+        "uz": "Compose holati",
+        "en": "Service status"
+      },
+      "command": "docker compose ps",
+      "explanation": {
+        "uz": {
+          "summary": "Compose loyihasidagi xizmatlar holatini ko'rsatadi.",
+          "example": "docker compose ps"
+        },
+        "en": {
+          "summary": "Shows the state of services in the compose project.",
+          "example": "docker compose ps"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBY7Y2EHKTRZ73JXHA",
+      "category": "compose",
+      "title": {
+        "uz": "Compose loglari",
+        "en": "Service logs"
+      },
+      "command": "docker compose logs -f <SERVICE>",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta yoki barcha xizmat loglarini jonli kuzatadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Davomli kuzatish."
+            }
+          ],
+          "example": "docker compose logs -f web"
+        },
+        "en": {
+          "summary": "Follows logs of one or all services.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Follow output."
+            }
+          ],
+          "example": "docker compose logs -f web"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBZ0RJSW75HA7J762P",
+      "category": "compose",
+      "title": {
+        "uz": "Compose'ni o'chirish",
+        "en": "Tear down"
+      },
+      "command": "docker compose down",
+      "explanation": {
+        "uz": {
+          "summary": "Xizmat konteynerlari va tarmoqlarini to'xtatib o'chiradi (volume'lar qoladi).",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Volume'larni ham o'chiradi."
+            }
+          ],
+          "example": "docker compose down"
+        },
+        "en": {
+          "summary": "Stops and removes the service containers and networks; volumes are kept.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Also remove volumes."
+            }
+          ],
+          "example": "docker compose down"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETBZC69XT0WYMVQMGNZ",
+      "category": "compose",
+      "title": {
+        "uz": "Xizmatni qayta build qilish",
+        "en": "Rebuild services"
+      },
+      "command": "docker compose up -d --build",
+      "explanation": {
+        "uz": {
+          "summary": "Image'larni qayta build qilib, xizmatlarni yangilaydi.",
+          "flags": [
+            {
+              "flag": "--build",
+              "desc": "Ishga tushirishdan oldin image'larni build qiladi."
+            }
+          ],
+          "example": "docker compose up -d --build"
+        },
+        "en": {
+          "summary": "Rebuilds images and recreates services.",
+          "flags": [
+            {
+              "flag": "--build",
+              "desc": "Build images before starting."
+            }
+          ],
+          "example": "docker compose up -d --build"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC0027XTX30B4Z9CKQ",
+      "category": "compose",
+      "title": {
+        "uz": "Xizmat ichida buyruq",
+        "en": "Exec in a service"
+      },
+      "command": "docker compose exec <SERVICE> sh",
+      "explanation": {
+        "uz": {
+          "summary": "Compose xizmati konteyneri ichida shell ochadi.",
+          "example": "docker compose exec web sh"
+        },
+        "en": {
+          "summary": "Opens a shell in a running compose service.",
+          "example": "docker compose exec web sh"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC06MX915RK2675KRX",
+      "category": "compose",
+      "title": {
+        "uz": "Compose konfiguratsiyasini tekshirish",
+        "en": "Validate and render config"
+      },
+      "command": "docker compose config",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl sintaksisini tekshiradi va o'zgaruvchilar o'rniga qo'yilgan yakuniy konfiguratsiyani chiqaradi.",
+          "example": "docker compose config"
+        },
+        "en": {
+          "summary": "Validates the file and prints the final config with variables resolved.",
+          "example": "docker compose config"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC0QNE1T466QDK31V9",
+      "category": "cleanup",
+      "title": {
+        "uz": "Docker disk sarfi",
+        "en": "Disk usage"
+      },
+      "command": "docker system df",
+      "explanation": {
+        "uz": {
+          "summary": "Image, konteyner va volume'lar qancha joy egallayotganini ko'rsatadi.",
+          "example": "docker system df"
+        },
+        "en": {
+          "summary": "Shows how much disk space images, containers and volumes use.",
+          "example": "docker system df"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC0WZD6MC06MV0CXAS",
+      "category": "cleanup",
+      "title": {
+        "uz": "To'xtagan konteynerlarni tozalash",
+        "en": "Prune stopped containers"
+      },
+      "command": "docker container prune",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha to'xtagan konteynerlarni o'chiradi. Tasdiq so'raydi.",
+          "example": "docker container prune"
+        },
+        "en": {
+          "summary": "Removes all stopped containers. Asks for confirmation.",
+          "example": "docker container prune"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC18TV3WJ3A1KWKDFC",
+      "category": "cleanup",
+      "title": {
+        "uz": "Foydalanilmagan image'lar",
+        "en": "Prune unused images"
+      },
+      "command": "docker image prune -a",
+      "explanation": {
+        "uz": {
+          "summary": "Hech bir konteyner ishlatmayotgan barcha image'larni o'chiradi. Keyin qayta yuklab olish kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Faqat dangling emas, barcha ishlatilmayotganlarni."
+            }
+          ],
+          "example": "docker image prune -a"
+        },
+        "en": {
+          "summary": "Removes all images not used by any container; you will need to pull them again later.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "All unused images, not only dangling ones."
+            }
+          ],
+          "example": "docker image prune -a"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC1J63XHC0HFJ7YAZW",
+      "category": "cleanup",
+      "title": {
+        "uz": "Foydalanilmagan volume'lar",
+        "en": "Prune unused volumes"
+      },
+      "command": "docker volume prune",
+      "explanation": {
+        "uz": {
+          "summary": "Hech qaysi konteynerga ulanmagan volume'larni o'chiradi. Ma'lumot yo'qolishi mumkin, avval tekshiring.",
+          "example": "docker volume prune"
+        },
+        "en": {
+          "summary": "Deletes volumes not attached to any container. Data can be lost, so check first.",
+          "example": "docker volume prune"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC1YD7D2PQP3JZ69FA",
+      "category": "cleanup",
+      "title": {
+        "uz": "Umumiy tozalash",
+        "en": "System prune"
+      },
+      "command": "docker system prune",
+      "explanation": {
+        "uz": {
+          "summary": "To'xtagan konteynerlar, ishlatilmayotgan tarmoq va dangling image'larni birga tozalaydi.",
+          "example": "docker system prune"
+        },
+        "en": {
+          "summary": "Cleans stopped containers, unused networks and dangling images in one go.",
+          "example": "docker system prune"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC2C9PBS6A0H34H04J",
+      "category": "cleanup",
+      "title": {
+        "uz": "Barcha konteynerlarni to'xtatish",
+        "en": "Stop all running containers"
+      },
+      "command": "docker stop $(docker ps -q)",
+      "explanation": {
+        "uz": {
+          "summary": "Ishlayotgan hamma konteynerni to'xtatadi. Laboratoriyani tezda o'chirish uchun.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Faqat ID'larni chiqaradi."
+            }
+          ],
+          "example": "docker stop $(docker ps -q)"
+        },
+        "en": {
+          "summary": "Stops every running container. A quick way to shut down a lab.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Print only IDs."
+            }
+          ],
+          "example": "docker stop $(docker ps -q)"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC2E2DZ3XYRY0XP0CN",
+      "category": "cleanup",
+      "title": {
+        "uz": "Buildx keshni tozalash",
+        "en": "Prune build cache"
+      },
+      "command": "docker builder prune",
+      "explanation": {
+        "uz": {
+          "summary": "Build keshini tozalab joy bo'shatadi.",
+          "example": "docker builder prune"
+        },
+        "en": {
+          "summary": "Frees disk space by clearing the build cache.",
+          "example": "docker builder prune"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC2V0FV7WW74476X45",
+      "category": "lab",
+      "title": {
+        "uz": "OWASP Juice Shop",
+        "en": "OWASP Juice Shop"
+      },
+      "command": "docker run -d --rm --name juice -p 127.0.0.1:{{PORT}}:3000 bkimminich/juice-shop",
+      "explanation": {
+        "uz": {
+          "summary": "Zaif veb-ilova Juice Shop'ni faqat localhost'da ko'taradi. Veb zaifliklarni mashq qilish uchun.",
+          "flags": [
+            {
+              "flag": "--rm",
+              "desc": "To'xtaganda o'chadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Loopback'ga bog'langan port."
+            }
+          ],
+          "example": "docker run -d --rm --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop"
+        },
+        "en": {
+          "summary": "Starts the intentionally vulnerable Juice Shop web app on loopback only, for practicing web vulnerabilities.",
+          "flags": [
+            {
+              "flag": "--rm",
+              "desc": "Remove on stop."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port bound to loopback."
+            }
+          ],
+          "example": "docker run -d --rm --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC2VPKZCE2GJW6AMZD",
+      "category": "lab",
+      "title": {
+        "uz": "DVWA",
+        "en": "DVWA"
+      },
+      "command": "docker run -d --rm --name dvwa -p 127.0.0.1:{{PORT}}:80 vulnerables/web-dvwa",
+      "explanation": {
+        "uz": {
+          "summary": "Damn Vulnerable Web Application: SQLi, XSS, command injection kabi zaifliklar uchun poligon.",
+          "example": "docker run -d --rm --name dvwa -p 127.0.0.1:8081:80 vulnerables/web-dvwa"
+        },
+        "en": {
+          "summary": "Damn Vulnerable Web Application: a practice ground for SQLi, XSS, command injection and similar issues.",
+          "example": "docker run -d --rm --name dvwa -p 127.0.0.1:8081:80 vulnerables/web-dvwa"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC30A169VZ8JH6YS88",
+      "category": "lab",
+      "title": {
+        "uz": "WebGoat",
+        "en": "WebGoat"
+      },
+      "command": "docker run -d --rm --name webgoat -p 127.0.0.1:8080:8080 webgoat/webgoat",
+      "explanation": {
+        "uz": {
+          "summary": "OWASP WebGoat: darslar ko'rinishidagi zaif Java ilovasi.",
+          "example": "docker run -d --rm --name webgoat -p 127.0.0.1:8080:8080 webgoat/webgoat"
+        },
+        "en": {
+          "summary": "OWASP WebGoat: a deliberately insecure Java app that teaches through lessons.",
+          "example": "docker run -d --rm --name webgoat -p 127.0.0.1:8080:8080 webgoat/webgoat"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC3BZNWP45VZZ8SQFY",
+      "category": "lab",
+      "title": {
+        "uz": "Lab ilovaga skaner",
+        "en": "Scan a lab app"
+      },
+      "command": "nmap -sV -p {{PORT}} 127.0.0.1",
+      "explanation": {
+        "uz": {
+          "summary": "Lab konteyneri ochgan localhost portida servis versiyasini aniqlaydi. Faqat o'z lab'ingizda.",
+          "flags": [
+            {
+              "flag": "-sV",
+              "desc": "nmap: servis versiyasini aniqlash."
+            }
+          ],
+          "example": "nmap -sV -p 3000 127.0.0.1"
+        },
+        "en": {
+          "summary": "Detects the service version on the localhost port a lab container published. Only against your own lab.",
+          "flags": [
+            {
+              "flag": "-sV",
+              "desc": "nmap: service version detection."
+            }
+          ],
+          "example": "nmap -sV -p 3000 127.0.0.1"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC3DYDFGJG22ZYZAA5",
+      "category": "lab",
+      "title": {
+        "uz": "Pentest vositalari konteyneri",
+        "en": "Throwaway tools container"
+      },
+      "command": "docker run --rm -it --network <NETWORK> kalilinux/kali-rolling bash",
+      "explanation": {
+        "uz": {
+          "summary": "Toza Kali muhitini lab tarmog'iga ulab ochadi, hostni ifloslantirmasdan.",
+          "flags": [
+            {
+              "flag": "--network",
+              "desc": "Lab tarmog'iga ulanish."
+            }
+          ],
+          "example": "docker run --rm -it --network labnet kalilinux/kali-rolling bash"
+        },
+        "en": {
+          "summary": "Opens a clean Kali environment attached to the lab network without cluttering the host.",
+          "flags": [
+            {
+              "flag": "--network",
+              "desc": "Attach to the lab network."
+            }
+          ],
+          "example": "docker run --rm -it --network labnet kalilinux/kali-rolling bash"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC3JYJSZPQGAR3WNVW",
+      "category": "lab",
+      "title": {
+        "uz": "Faqat o'qish va imtiyozsiz",
+        "en": "Hardened run"
+      },
+      "command": "docker run -d --read-only --cap-drop ALL --security-opt no-new-privileges <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Konteynerni minimal huquq bilan ishga tushiradi: yozish yo'q, capability'lar olib tashlangan.",
+          "flags": [
+            {
+              "flag": "--read-only",
+              "desc": "Ildiz fayl tizimi faqat o'qiladi."
+            },
+            {
+              "flag": "--cap-drop",
+              "desc": "Linux capability'larni olib tashlaydi."
+            },
+            {
+              "flag": "--security-opt",
+              "desc": "Xavfsizlik opsiyasi, masalan no-new-privileges."
+            }
+          ],
+          "example": "docker run -d --read-only --cap-drop ALL --security-opt no-new-privileges nginx:stable"
+        },
+        "en": {
+          "summary": "Runs a container with minimal privileges: read-only filesystem and all capabilities dropped.",
+          "flags": [
+            {
+              "flag": "--read-only",
+              "desc": "Root filesystem is read-only."
+            },
+            {
+              "flag": "--cap-drop",
+              "desc": "Drops Linux capabilities."
+            },
+            {
+              "flag": "--security-opt",
+              "desc": "Security option such as no-new-privileges."
+            }
+          ],
+          "example": "docker run -d --read-only --cap-drop ALL --security-opt no-new-privileges nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC3K0DDRPJYR5D1348",
+      "category": "lab",
+      "title": {
+        "uz": "Privileged konteynerlarni topish",
+        "en": "Spot privileged containers"
+      },
+      "command": "docker inspect <CONTAINER> | grep -i privileged",
+      "explanation": {
+        "uz": {
+          "summary": "Konteyner --privileged bilan ishga tushirilganini tekshiradi. Bunday konteyner hostdan deyarli ajratilmagan, auditda birinchi tekshiriladigan narsa.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Katta-kichik harfni farqlamaydi."
+            }
+          ],
+          "example": "docker inspect web | grep -i privileged"
+        },
+        "en": {
+          "summary": "Checks whether a container was started with --privileged. Such a container is barely isolated from the host, so audits check it first.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Case-insensitive match."
+            }
+          ],
+          "example": "docker inspect web | grep -i privileged"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC4GMSKRFG639HJ4HE",
+      "category": "lab",
+      "title": {
+        "uz": "Image'dagi zaifliklarni skanerlash",
+        "en": "Scan an image with Trivy"
+      },
+      "command": "docker run --rm aquasec/trivy image <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Trivy yordamida image'dagi ma'lum zaifliklarni qidiradi.",
+          "example": "docker run --rm aquasec/trivy image nginx:stable"
+        },
+        "en": {
+          "summary": "Looks for known vulnerabilities in an image using Trivy.",
+          "example": "docker run --rm aquasec/trivy image nginx:stable"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5EETC4JJF1DQ45BB12X7D",
+      "category": "lab",
+      "title": {
+        "uz": "Image ichidagi sirlar",
+        "en": "Hunt for secrets in an image"
+      },
+      "command": "docker history --no-trunc <IMAGE> | grep -iE \"password|secret|token\"",
+      "explanation": {
+        "uz": {
+          "summary": "Qatlam buyruqlarida tasodifan qolgan parol yoki tokenlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Katta-kichik harfni farqlamaydi."
+            },
+            {
+              "flag": "-E",
+              "desc": "Kengaytirilgan regex."
+            }
+          ],
+          "example": "docker history --no-trunc myapp:latest | grep -iE \"password|secret|token\""
+        },
+        "en": {
+          "summary": "Searches layer commands for passwords or tokens that were baked in by mistake.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Case-insensitive match."
+            },
+            {
+              "flag": "-E",
+              "desc": "Extended regex."
+            }
+          ],
+          "example": "docker history --no-trunc myapp:latest | grep -iE \"password|secret|token\""
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}

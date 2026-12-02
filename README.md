@@ -108,14 +108,27 @@ Browsers: Chrome, Edge, Firefox, Safari, Brave (latest versions).
 
 ToolBook is a single file: no Node.js, Python or database to install.
 
-### 🐧 Linux
+### 🐧 Debian / Ubuntu / Kali (recommended — updates arrive with `sudo apt update`)
+
+```bash
+curl -fsSL https://yescrypt.github.io/ToolBook/apt/toolbook.gpg | sudo tee /usr/share/keyrings/toolbook.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/toolbook.gpg] https://yescrypt.github.io/ToolBook/apt ./" | sudo tee /etc/apt/sources.list.d/toolbook.list
+sudo apt update && sudo apt install toolbook
+toolbook            # starts the server and opens your browser
+```
+
+Later, `sudo apt update && sudo apt upgrade` brings new versions **and new tools/commands**.
+Your own commands, edits, targets and favorites are never touched by an update.
+
+### 🐧 Linux (any distro, manual)
 
 ```bash
 # for amd64; on arm64 replace amd64 with arm64 in the file name
 VERSION=$(curl -s https://api.github.com/repos/Yescrypt/ToolBook/releases/latest | grep -oP '"tag_name": "v\K[^"]+')
-curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64.tar.gz"
-tar -xzf "toolbook_${VERSION}_linux_amd64.tar.gz"
-sudo install -m 755 toolbook /usr/local/bin/toolbook
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/toolbook_${VERSION}_linux_amd64"
+curl -LO "https://github.com/Yescrypt/ToolBook/releases/download/v${VERSION}/SHA256SUMS"
+sha256sum --ignore-missing -c SHA256SUMS
+sudo install -m 755 "toolbook_${VERSION}_linux_amd64" /usr/local/bin/toolbook
 toolbook --version
 ```
 
@@ -160,7 +173,8 @@ Requires: Go (latest stable), Node.js 22+, pnpm.
 ```bash
 git clone https://github.com/Yescrypt/ToolBook.git
 cd ToolBook
-make build          # builds the web UI and embeds it into a single binary
+./install.sh        # builds, installs the `toolbook` command and starts it
+# or: make build    # builds the web UI and embeds it into a single binary
 ./toolbook --version
 ```
 
@@ -306,7 +320,8 @@ Technical specification: [SPEC.md](SPEC.md)
 - [x] P1–P2: data model, validator, API
 - [x] P3–P5: UI, targets, adding commands, icons
 - [x] P6–P7: workflows, backup, GitHub sync
-- [ ] P8–P9: contribution CI, seed data for 30+ tools
+- [x] P8: contribution CI
+- [x] P9: seed data — 124 tools (31 in depth, 93 starter entries), 2000+ commands, 6 workflows
 - [ ] P10: v1.0.0 release
 
 ## 📄 License

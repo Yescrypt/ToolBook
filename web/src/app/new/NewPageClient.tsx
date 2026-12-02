@@ -36,6 +36,15 @@ function ToolPicker() {
         </Select>
         <span className="mt-1 block text-xs">{t('new.pick_tool_hint')}</span>
       </label>
+      {data && data.items.length === 0 && (
+        <p className="text-sm text-text-muted">{t('new.no_tools')}</p>
+      )}
+      <p className="text-sm text-text-muted">
+        {t('new.tool_missing')}{' '}
+        <Link href="/new?type=tool" className="text-primary hover:underline">
+          {t('add.tool')}
+        </Link>
+      </p>
       <Button
         disabled={!slug}
         onClick={() => router.push(`/new?type=command&tool=${encodeURIComponent(slug)}`)}
@@ -81,6 +90,12 @@ function TypeChooser() {
           </Link>
         ))}
       </div>
+      <ul className="max-w-2xl space-y-1.5 rounded-lg border border-border bg-surface p-4 text-sm text-text-muted">
+        <li className="font-medium text-text">{t('new.which_title')}</li>
+        <li>• {t('new.which_one')}</li>
+        <li>• {t('new.which_tool')}</li>
+        <li>• {t('new.which_json')}</li>
+      </ul>
     </div>
   );
 }

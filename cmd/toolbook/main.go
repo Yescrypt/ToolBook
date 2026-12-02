@@ -20,19 +20,21 @@ import (
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/app"
+	"github.com/Yescrypt/ToolBook/internal/backup"
+	"github.com/Yescrypt/ToolBook/internal/coredata"
 	"github.com/Yescrypt/ToolBook/internal/importer"
 	"github.com/Yescrypt/ToolBook/internal/server"
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
+	"github.com/Yescrypt/ToolBook/internal/update"
 	"github.com/Yescrypt/ToolBook/internal/validate"
 	"github.com/Yescrypt/ToolBook/internal/version"
 	"github.com/oklog/ulid/v2"
 )
 
 func main() {
-	if len(os.Args) < 2 {
-		usage()
-		os.Exit(1)
+	if len(os.Args) < 2 { // plain `toolbook`: start and open the browser
+		os.Exit(runServe([]string{"--open"}))
 	}
 
 	switch os.Args[1] {
@@ -40,6 +42,8 @@ func main() {
 		os.Exit(runServe(os.Args[2:]))
 	case "validate":
 		os.Exit(runValidate(os.Args[2:]))
+	case "restore":
+		os.Exit(runRestore(os.Args[2:]))
 	case "sync":
 		os.Exit(runSync(os.Args[2:]))
 	case "new-id":
@@ -54,7 +58,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|validate|sync|new-id|version> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <serve|restore|validate|sync|new-id|version> [flags]")
 }
 
 func runServe(args []string) int {
@@ -62,9 +66,7 @@ func runServe(args []string) int {
 	port := fs.Int("port", 7777, "listen port (127.0.0.1 only)")
 	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
 	dataDirRepo := fs.String("data-dir-repo", "", "load data/*.json from this repo path on start (dev)")
-	// shortcut: --open is accepted but not wired up yet (no reason to open a
-	// browser automatically until the web UI exists, P3+); upgrade then.
-	_ = fs.Bool("open", false, "open the browser on start")
+	open := fs.Bool("open", false, "open the browser on start")
 	if err := fs.Parse(args); err != nil {
 		return 1
 	}
@@ -96,6 +98,17 @@ func runServe(args []string) int {
 			log.Error("import data-dir-repo", "error", err)
 			return 1
 		}
+	} else if changed, err := importer.SyncCore(context.Background(), st, coredata.FS()); err != nil {
+		log.Error("load built-in data", "error", err)
+		return 1
+	} else if changed {
+		log.Info("built-in tools and commands updated (your own entries were kept)")
+	}
+
+	if p, err := backup.AutoSnapshot(context.Background(), st, dir, time.Now()); err != nil {
+		log.Warn("automatic backup copy failed", "error", err)
+	} else if p != "" {
+		log.Info("database copy saved", "file", p)
 	}
 
 	host := app.ListenHost()
@@ -118,6 +131,7 @@ func runServe(args []string) int {
 	syncSvc := sync.NewService(st, log)
 	syncSvc.Start(ctx)
 
+	updater := update.New(version.Version)
 	assets := app.WebAssets()
 	hashes := server.LoadHashes(assets)
 	srv := server.New(server.Config{
@@ -128,11 +142,16 @@ func runServe(args []string) int {
 		Store:        st,
 		DataDir:      dir,
 		Sync:         syncSvc,
+		Update:       updater,
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
 
 	fmt.Println(version.Banner())
 	fmt.Printf("ToolBook http://%s (data: %s)\n", addr, dir)
+	if *open {
+		app.OpenBrowser("http://" + addr)
+	}
+	go announceUpdate(ctx, st, updater)
 
 	errCh := make(chan error, 1)
 	go func() {
@@ -266,4 +285,24 @@ func runSync(args []string) int {
 		return 1
 	}
 	return 0
+}
+
+// announceUpdate prints a one-line hint when a newer release exists (unless
+// the user switched the check off in Settings).
+func announceUpdate(ctx context.Context, st *store.Store, u *update.Service) {
+	if v, ok, err := st.GetSetting(ctx, "update.check"); err == nil && ok && v == "0" {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	info := u.Check(ctx, false)
+	if !info.Available {
+		return
+	}
+	fmt.Printf("\n  ★ New version available: v%s (you have v%s)\n", info.Latest, info.Current)
+	if info.Command != "" {
+		fmt.Printf("    Update:  %s\n", info.Command)
+	} else {
+		fmt.Println("    Update with one click in the app (banner at the top).")
+	}
 }

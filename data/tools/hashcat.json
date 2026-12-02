@@ -1,0 +1,2286 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "hashcat",
+    "name": "hashcat",
+    "section": "exploitation",
+    "description": {
+      "uz": "Offline parol auditi uchun GPU tezlashtirilgan hash-cracking vositasi: lug'at, qoida, maska va gibrid hujum rejimlarini qo'llab-quvvatlaydi.",
+      "en": "GPU-accelerated offline password-auditing tool, supporting wordlist, rule, mask and hybrid attack modes."
+    },
+    "homepage": "https://hashcat.net/hashcat/",
+    "repo": "https://github.com/hashcat/hashcat",
+    "icon": {
+      "type": "letter",
+      "value": "H"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y hashcat"
+      },
+      {
+        "method": "brew",
+        "command": "brew install hashcat"
+      },
+      {
+        "method": "choco",
+        "command": "choco install hashcat"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy buyruqlar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "attack-modes",
+      "order": 20,
+      "name": {
+        "uz": "Hujum rejimlari",
+        "en": "Attack modes"
+      }
+    },
+    {
+      "slug": "masks-charsets",
+      "order": 30,
+      "name": {
+        "uz": "Maska va belgi to'plamlari",
+        "en": "Masks and charsets"
+      }
+    },
+    {
+      "slug": "rules",
+      "order": 40,
+      "name": {
+        "uz": "Mangling qoidalari (rules)",
+        "en": "Mangling rules"
+      }
+    },
+    {
+      "slug": "hash-modes",
+      "order": 50,
+      "name": {
+        "uz": "Hash turlari (-m)",
+        "en": "Hash modes (-m)"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 60,
+      "name": {
+        "uz": "Qurilma va unumdorlik",
+        "en": "Devices and performance"
+      }
+    },
+    {
+      "slug": "output-potfile",
+      "order": 70,
+      "name": {
+        "uz": "Chiqish va pot-fayl",
+        "en": "Output and potfile"
+      }
+    },
+    {
+      "slug": "special-modes",
+      "order": 80,
+      "name": {
+        "uz": "Maxsus rejimlar",
+        "en": "Special modes"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V55P3QMZE2GAZF5EM0C5KE",
+      "category": "basics",
+      "title": {
+        "uz": "Oddiy lug'at hujumi",
+        "en": "Basic wordlist attack"
+      },
+      "command": "hashcat -m 0 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan hashlarga (bu yerda MD5) lug'atdagi so'zlarni o'zgartirishsiz sinaydi. Har qanday cracking ishining eng oddiy va tezkor birinchi qadami.",
+          "flags": [
+            {
+              "flag": "-m 0",
+              "desc": "Hash turini belgilaydi (0 = MD5)."
+            },
+            {
+              "flag": "-a 0",
+              "desc": "Hujum rejimi: Straight (lug'atdagi so'zlarni to'g'ridan-to'g'ri ishlatish)."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Tries wordlist entries unmodified against the given hashes (MD5 here). The simplest, fastest first step for any cracking job.",
+          "flags": [
+            {
+              "flag": "-m 0",
+              "desc": "Hash type (0 = MD5)."
+            },
+            {
+              "flag": "-a 0",
+              "desc": "Attack mode: Straight (use wordlist words as-is)."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V55R6EQ5BAVFBV04QN09SY",
+      "category": "basics",
+      "title": {
+        "uz": "Qo'llab-quvvatlanadigan hash turlarini ko'rish",
+        "en": "List supported hash types"
+      },
+      "command": "hashcat -hh",
+      "explanation": {
+        "uz": {
+          "summary": "Hashcat tushunadigan barcha -m raqamlari va ularning nomlarini to'liq ro'yxatini chop etadi. To'g'ri -m qiymatini topish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-hh",
+              "desc": "Oddiy --help dan farqli, barcha hash-mode raqamlarini ham ko'rsatadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Prints the full list of -m numbers and names hashcat understands. Use it to find the right -m value for a hash.",
+          "flags": [
+            {
+              "flag": "-hh",
+              "desc": "Unlike plain --help, also lists every hash-mode number."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V55SZY6FNYZ7W9R64B6J0K",
+      "category": "basics",
+      "title": {
+        "uz": "Hash turini avtomatik aniqlash",
+        "en": "Auto-identify a hash's type"
+      },
+      "command": "hashcat --identify {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hash qaysi algoritmga tegishli bo'lishi mumkinligini (bir nechta nomzod bilan) chop etadi, -m ni qo'lda qidirishga hojat qoldirmaydi.",
+          "flags": [
+            {
+              "flag": "--identify",
+              "desc": "Kirish hashi uchun mos keladigan barcha algoritmlarni ko'rsatadi."
+            }
+          ],
+          "example": "hashcat --identify hashes.txt"
+        },
+        "en": {
+          "summary": "Prints which algorithm(s) a hash is likely to be, with multiple candidates when ambiguous, so you don't have to search for -m by hand.",
+          "flags": [
+            {
+              "flag": "--identify",
+              "desc": "Shows every algorithm matching the input hash."
+            }
+          ],
+          "example": "hashcat --identify hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V55VB6N834DTGKNVNM2WVV",
+      "category": "basics",
+      "title": {
+        "uz": "Backend (GPU/CPU) ma'lumotini ko'rish",
+        "en": "Show backend (GPU/CPU) info"
+      },
+      "command": "hashcat -I",
+      "explanation": {
+        "uz": {
+          "summary": "Hashcat ko'radigan OpenCL/CUDA/HIP qurilmalarini, ularning nomi va xususiyatlarini chop etadi. Noto'g'ri qurilma tanlanganda yoki haydovchi muammolarini aniqlashda birinchi tekshiruv.",
+          "flags": [
+            {
+              "flag": "-I, --backend-info",
+              "desc": "Tizim va backend (GPU/CPU) haqida ma'lumot chop etadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Prints the OpenCL/CUDA/HIP devices hashcat can see, with their names and capabilities. A first check when a device isn't picked up or a driver issue is suspected.",
+          "flags": [
+            {
+              "flag": "-I, --backend-info",
+              "desc": "Prints system and backend (GPU/CPU) information."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V55WTKKKP96SMB0GT60V0J",
+      "category": "basics",
+      "title": {
+        "uz": "Benchmark o'tkazish",
+        "en": "Run a benchmark"
+      },
+      "command": "hashcat -b -m 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan hash turi (bu yerda NTLM) uchun qurilmaning soniyadagi taxminiy tezligini o'lchaydi. Uzoq hujumdan oldin vaqtni baholash uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-b, --benchmark",
+              "desc": "Tanlangan hash-mode(lar) uchun benchmark ishga tushiradi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Measures the device's approximate candidates-per-second rate for the given hash type (NTLM here). Run it before a long attack to estimate the time budget.",
+          "flags": [
+            {
+              "flag": "-b, --benchmark",
+              "desc": "Runs a benchmark for the selected hash-mode(s)."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V55YPPF46VD7F9R51GAXX5",
+      "category": "basics",
+      "title": {
+        "uz": "Topilgan parollarni ko'rsatish",
+        "en": "Show cracked hashes"
+      },
+      "command": "hashcat -m 0 --show {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Pot-faylga saqlangan natijalarni hash fayl bilan solishtirib, qaysi hashlar allaqachon ochilganini chop etadi; hujumni qayta boshlamaydi.",
+          "flags": [
+            {
+              "flag": "--show",
+              "desc": "Hashlist bilan pot-faylni solishtiradi va topilgan hashlarni ko'rsatadi."
+            }
+          ],
+          "example": "hashcat -m 0 --show hashes.txt"
+        },
+        "en": {
+          "summary": "Compares the hashlist against the potfile and shows which hashes are already cracked, without starting another attack.",
+          "flags": [
+            {
+              "flag": "--show",
+              "desc": "Compares the hashlist with the potfile and shows cracked hashes."
+            }
+          ],
+          "example": "hashcat -m 0 --show hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V560S4KXK5JM2J4QZ04HWG",
+      "category": "basics",
+      "title": {
+        "uz": "Hali ochilmagan hashlarni ko'rsatish",
+        "en": "Show the still-uncracked hashes"
+      },
+      "command": "hashcat -m 0 --left {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Pot-faylda topilmagan hashlarni ro'yxatlaydi, shunda qolgan nishonlarga boshqa lug'at, qoida yoki maska strategiyasini qo'llash mumkin.",
+          "flags": [
+            {
+              "flag": "--left",
+              "desc": "Hashlist bilan pot-faylni solishtiradi va hali ochilmagan hashlarni ko'rsatadi."
+            }
+          ],
+          "example": "hashcat -m 0 --left hashes.txt"
+        },
+        "en": {
+          "summary": "Lists hashes still missing from the potfile, so you can target the remainder with a different wordlist, rule set or mask.",
+          "flags": [
+            {
+              "flag": "--left",
+              "desc": "Compares the hashlist with the potfile and shows uncracked hashes."
+            }
+          ],
+          "example": "hashcat -m 0 --left hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V562PSBZ90NVX0X2BZRJAS",
+      "category": "attack-modes",
+      "title": {
+        "uz": "Lug'at + qoidalar fayli",
+        "en": "Wordlist with a rules file"
+      },
+      "command": "hashcat -m 0 -a 0 -r {{FILE}} {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir lug'at so'ziga tayyor mangling qoidalarini (katta-kichik harf, raqam qo'shish, almashtirish) qo'llab, ko'proq variantni sinaydi. Sof lug'atdan ko'proq hash topadi.",
+          "flags": [
+            {
+              "flag": "-r, --rules-file",
+              "desc": "Lug'at so'zlariga qo'llanadigan mangling qoidalari faylini belgilaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -r rules/best64.txt hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Applies ready-made mangling rules (case changes, appended digits, substitutions) to every wordlist word, trying far more variants. Catches more hashes than a plain wordlist run.",
+          "flags": [
+            {
+              "flag": "-r, --rules-file",
+              "desc": "Specifies the mangling-rules file applied to wordlist words."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -r rules/best64.txt hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56475V0V3240XB9CPBWDX",
+      "category": "attack-modes",
+      "title": {
+        "uz": "Brute-force (maska) hujumi",
+        "en": "Brute-force (mask) attack"
+      },
+      "command": "hashcat -m 0 -a 3 {{FILE}} ?u?l?l?l?l?d?d",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lum uzunlik/tuzilishdagi (katta harf + 4 kichik harf + 2 raqam) parollarni to'liq qidiradi. Parol siyosati yoki naqshi ma'lum bo'lganda lug'atdan ko'ra aniqroq.",
+          "flags": [
+            {
+              "flag": "-a 3",
+              "desc": "Hujum rejimi: Brute-force, maska bo'yicha barcha kombinatsiyalarni sinaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 hashes.txt ?u?l?l?l?l?d?d"
+        },
+        "en": {
+          "summary": "Exhaustively tries passwords of a known shape (uppercase + 4 lowercase + 2 digits). More precise than a wordlist when the policy or pattern is known.",
+          "flags": [
+            {
+              "flag": "-a 3",
+              "desc": "Attack mode: Brute-force, tries every combination the mask allows."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 hashes.txt ?u?l?l?l?l?d?d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V565N8RZ4NGZ1976SJ2DW0",
+      "category": "attack-modes",
+      "title": {
+        "uz": "Kombinator hujumi (ikki lug'at)",
+        "en": "Combinator attack (two wordlists)"
+      },
+      "command": "hashcat -m 0 -a 1 {{FILE}} {{WORDLIST}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi lug'atdagi har bir so'zni ikkinchi lug'atdagi har bir so'z bilan ketma-ket birlashtirib (masalan \"ism\"+\"yil\") kandidat yaratadi. Ikki qism so'zdan tuzilgan parollarni (masalan ism+sana) qidirishda samarali.",
+          "flags": [
+            {
+              "flag": "-a 1",
+              "desc": "Hujum rejimi: Combination, ikki lug'atning so'zlarini juftlashtirib birlashtiradi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 1 hashes.txt names.txt years.txt"
+        },
+        "en": {
+          "summary": "Concatenates every word from the first list with every word from the second (e.g. \"name\"+\"year\") to build candidates. Effective against passwords built from two concatenated parts.",
+          "flags": [
+            {
+              "flag": "-a 1",
+              "desc": "Attack mode: Combination, pairs words from two wordlists."
+            }
+          ],
+          "example": "hashcat -m 0 -a 1 hashes.txt names.txt years.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V568T1Q1APWMW1FKX3M6VS",
+      "category": "attack-modes",
+      "title": {
+        "uz": "Gibrid: lug'at so'zi + maska qo'shimchasi",
+        "en": "Hybrid: wordlist word + mask suffix"
+      },
+      "command": "hashcat -m 0 -a 6 {{FILE}} {{WORDLIST}} ?d?d?d?d",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir lug'at so'ziga maska bo'yicha qo'shimcha (bu yerda 4 ta raqam) qo'shib sinaydi, masalan \"parol\"+\"2024\". Odatiy \"so'z+sana/raqam\" naqshlariga qarshi juda samarali.",
+          "flags": [
+            {
+              "flag": "-a 6",
+              "desc": "Hujum rejimi: Hybrid Wordlist + Mask, lug'at so'ziga maska qo'shib kengaytiradi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 6 hashes.txt rockyou.txt ?d?d?d?d"
+        },
+        "en": {
+          "summary": "Appends a mask-based suffix (4 digits here) to every wordlist word, e.g. \"password\"+\"2024\". Very effective against common \"word+date/number\" patterns.",
+          "flags": [
+            {
+              "flag": "-a 6",
+              "desc": "Attack mode: Hybrid Wordlist + Mask, extends a wordlist word with a mask."
+            }
+          ],
+          "example": "hashcat -m 0 -a 6 hashes.txt rockyou.txt ?d?d?d?d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V569V82MHFNYYD86TWGM63",
+      "category": "attack-modes",
+      "title": {
+        "uz": "Gibrid: maska prefiksi + lug'at so'zi",
+        "en": "Hybrid: mask prefix + wordlist word"
+      },
+      "command": "hashcat -m 0 -a 7 {{FILE}} ?u?d?d {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "-a 6 ga teskari: maska bo'yicha boshlang'ich qism (bu yerda katta harf + 2 raqam) hosil qilib, har biriga lug'at so'zini qo'shadi. \"2024parol\" kabi prefiksli naqshlar uchun.",
+          "flags": [
+            {
+              "flag": "-a 7",
+              "desc": "Hujum rejimi: Hybrid Mask + Wordlist, maska bilan boshlanib lug'at so'zi bilan tugaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 7 hashes.txt ?u?d?d rockyou.txt"
+        },
+        "en": {
+          "summary": "The reverse of -a 6: generates a mask-based prefix (uppercase + 2 digits here) and appends a wordlist word to it. For prefix patterns like \"2024password\".",
+          "flags": [
+            {
+              "flag": "-a 7",
+              "desc": "Attack mode: Hybrid Mask + Wordlist, starts with a mask and ends with a wordlist word."
+            }
+          ],
+          "example": "hashcat -m 0 -a 7 hashes.txt ?u?d?d rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56BAE51ED9WM21D74DK0M",
+      "category": "attack-modes",
+      "title": {
+        "uz": "Skip/limit bilan kalit maydonining qismini sinash",
+        "en": "Test a slice of the keyspace with skip/limit"
+      },
+      "command": "hashcat -m 0 -a 3 -s 1000000 -l 1000000 {{FILE}} ?a?a?a?a?a?a",
+      "explanation": {
+        "uz": {
+          "summary": "Katta kalit maydonini bir nechta mashina yoki seansga bo'lib ishlash uchun, qaysi kandidatdan boshlab (-s) va qanchasini (-l) sinashni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-s, --skip",
+              "desc": "Kalit maydonining boshidan shuncha kandidatni o'tkazib yuboradi."
+            },
+            {
+              "flag": "-l, --limit",
+              "desc": "O'tkazib yuborilgandan keyin shuncha kandidatni sinab, to'xtaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 -s 1000000 -l 1000000 hashes.txt ?a?a?a?a?a?a"
+        },
+        "en": {
+          "summary": "Splits a large keyspace across several machines or sessions by choosing which candidate to start at (-s) and how many to try (-l).",
+          "flags": [
+            {
+              "flag": "-s, --skip",
+              "desc": "Skips this many candidates from the start of the keyspace."
+            },
+            {
+              "flag": "-l, --limit",
+              "desc": "Stops after trying this many candidates past the skip."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 -s 1000000 -l 1000000 hashes.txt ?a?a?a?a?a?a"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56CVA5BP10B96HX1NP99F",
+      "category": "masks-charsets",
+      "title": {
+        "uz": "Maska uzunligini oshirib borish (increment)",
+        "en": "Incrementing mask length"
+      },
+      "command": "hashcat -m 0 -a 3 -i --increment-min=4 --increment-max=8 {{FILE}} ?a?a?a?a?a?a?a?a",
+      "explanation": {
+        "uz": {
+          "summary": "Maskaning to'liq uzunligidan boshlab, ko'rsatilgan minimumgacha qisqaroq uzunliklarni ham avtomatik sinaydi, shunda parol uzunligini oldindan aniq bilish shart emas.",
+          "flags": [
+            {
+              "flag": "-i, --increment",
+              "desc": "Maska increment rejimini yoqadi."
+            },
+            {
+              "flag": "--increment-min=N",
+              "desc": "Increment qaysi uzunlikdan boshlanishini belgilaydi."
+            },
+            {
+              "flag": "--increment-max=N",
+              "desc": "Increment qaysi uzunlikda tugashini belgilaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 -i --increment-min=4 --increment-max=8 hashes.txt ?a?a?a?a?a?a?a?a"
+        },
+        "en": {
+          "summary": "Starting from the mask's full length, also tries shorter lengths down to the given minimum, so you don't need to know the exact password length in advance.",
+          "flags": [
+            {
+              "flag": "-i, --increment",
+              "desc": "Enables mask increment mode."
+            },
+            {
+              "flag": "--increment-min=N",
+              "desc": "Sets the length increment starts at."
+            },
+            {
+              "flag": "--increment-max=N",
+              "desc": "Sets the length increment stops at."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 -i --increment-min=4 --increment-max=8 hashes.txt ?a?a?a?a?a?a?a?a"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56EBQ02ZHEQ8MNTDMYFET",
+      "category": "masks-charsets",
+      "title": {
+        "uz": "Maxsus belgi to'plami bilan maska",
+        "en": "Mask with a custom charset"
+      },
+      "command": "hashcat -m 0 -a 3 -1 ?l?u {{FILE}} ?1?1?1?1?1?1?d?d",
+      "explanation": {
+        "uz": {
+          "summary": "O'z klassingizni (?1) belgilab, maskani ixtiyoriy belgi to'plamiga moslashtiradi. Bu yerda birinchi 6 belgi katta/kichik harf, oxirgi 2 belgi raqam bo'lishi kerak.",
+          "flags": [
+            {
+              "flag": "-1, --custom-charset1",
+              "desc": "?1 klassini belgilangan belgilar to'plami bilan ta'riflaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 -1 ?l?u hashes.txt ?1?1?1?1?1?1?d?d"
+        },
+        "en": {
+          "summary": "Defines your own character class (?1) and uses it inside the mask. Here the first six positions are letters and the last two are digits.",
+          "flags": [
+            {
+              "flag": "-1, --custom-charset1",
+              "desc": "Defines the ?1 class as the given character set."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 -1 ?l?u hashes.txt ?1?1?1?1?1?1?d?d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56G7C0R8JMD9GCK1VNC6E",
+      "category": "masks-charsets",
+      "title": {
+        "uz": "Maska fayldan (maskalar ro'yxati)",
+        "en": "Masks from a file (mask list)"
+      },
+      "command": "hashcat -m 0 -a 3 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta maska o'rniga, har bir qatorida alohida maska bo'lgan faylni berib, bir nechta uzunlik/naqshni ketma-ket sinaydi. Oxirgi argument maska bo'lmay, maskalar ro'yxati bo'lgan fayl bo'ladi.",
+          "flags": [],
+          "example": "hashcat -m 0 -a 3 hashes.txt masks.txt"
+        },
+        "en": {
+          "summary": "Instead of one mask, pass a file where each line is its own mask, to try several length/pattern combinations in sequence. The final argument becomes a mask-list file rather than a single mask.",
+          "flags": [],
+          "example": "hashcat -m 0 -a 3 hashes.txt masks.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56JVHFY4GZ6J6SXT1SKY6",
+      "category": "masks-charsets",
+      "title": {
+        "uz": "Markov zanjirlarini o'chirish (klassik brute-force)",
+        "en": "Disable Markov chains (classic brute-force)"
+      },
+      "command": "hashcat -m 0 -a 3 --markov-disable {{FILE}} ?a?a?a?a?a?a",
+      "explanation": {
+        "uz": {
+          "summary": "Hashcat odatda ehtimolligi yuqoriroq belgi kombinatsiyalarini avval sinaydi (Markov). Buni o'chirib, haqiqiy to'liq, tartiblanmagan brute-force rejimiga qaytiladi — ba'zan taqqoslash yoki aniq takrorlanuvchan natija uchun kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "--markov-disable",
+              "desc": "Markov zanjirlarini o'chirib, klassik (tartibsiz) brute-force'ga o'tadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 --markov-disable hashes.txt ?a?a?a?a?a?a"
+        },
+        "en": {
+          "summary": "Hashcat normally tries statistically more likely character combinations first (Markov). Disabling this reverts to a true, unordered brute-force, sometimes needed for comparisons or reproducible ordering.",
+          "flags": [
+            {
+              "flag": "--markov-disable",
+              "desc": "Disables Markov chains, reverting to classic (unordered) brute-force."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 --markov-disable hashes.txt ?a?a?a?a?a?a"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56NTWRHAVDHHKW3230EYD",
+      "category": "rules",
+      "title": {
+        "uz": "Bitta inline qoidani chap lug'atga qo'llash",
+        "en": "Apply a single inline rule to the left wordlist"
+      },
+      "command": "hashcat -m 0 -a 1 -j 'c' {{FILE}} {{WORDLIST}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qoidalar fayliga murojaat qilmasdan, bitta oddiy qoidani (bu yerda \"c\" — bosh harfni katta qilib qolganini kichik qiladi) to'g'ridan-to'g'ri buyruq qatorida beradi. Tez tajriba uchun qulay.",
+          "flags": [
+            {
+              "flag": "-j, --rule-left",
+              "desc": "Chap lug'atdagi har bir so'zga qo'llanadigan bitta qoida."
+            }
+          ],
+          "example": "hashcat -m 0 -a 1 -j 'c' hashes.txt names.txt years.txt"
+        },
+        "en": {
+          "summary": "Passes one simple rule inline on the command line (here \"c\" capitalizes the first letter, lowercases the rest) instead of referencing a rules file. Handy for quick experiments.",
+          "flags": [
+            {
+              "flag": "-j, --rule-left",
+              "desc": "A single rule applied to each word from the left wordlist."
+            }
+          ],
+          "example": "hashcat -m 0 -a 1 -j 'c' hashes.txt names.txt years.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56QP9W9C3CY5M2K3GFYQY",
+      "category": "rules",
+      "title": {
+        "uz": "O'ng lug'atga inline qoida qo'llash",
+        "en": "Apply a single inline rule to the right wordlist"
+      },
+      "command": "hashcat -m 0 -a 1 -k '^-' {{FILE}} {{WORDLIST}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kombinator hujumida (-a 1) o'ng tomondagi lug'at so'zlariga bitta qoidani qo'llaydi (bu yerda \"^-\" boshiga tire qo'shadi). -j dan farqi — bu chap emas, o'ng lug'atga ta'sir qiladi.",
+          "flags": [
+            {
+              "flag": "-k, --rule-right",
+              "desc": "O'ng lug'atdagi har bir so'zga qo'llanadigan bitta qoida."
+            }
+          ],
+          "example": "hashcat -m 0 -a 1 -k '^-' hashes.txt names.txt years.txt"
+        },
+        "en": {
+          "summary": "In a combinator attack (-a 1), applies a single rule to the right-hand wordlist's words (here \"^-\" prepends a dash). Unlike -j, this affects the right list rather than the left.",
+          "flags": [
+            {
+              "flag": "-k, --rule-right",
+              "desc": "A single rule applied to each word from the right wordlist."
+            }
+          ],
+          "example": "hashcat -m 0 -a 1 -k '^-' hashes.txt names.txt years.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56SRCQY2NAXKV7Y7T5224",
+      "category": "rules",
+      "title": {
+        "uz": "Tasodifiy qoidalar hosil qilish",
+        "en": "Generate random rules on the fly"
+      },
+      "command": "hashcat -m 0 -a 0 -g 50000 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tayyor qoidalar fayli o'rniga, har ishga tushirishda belgilangan sondagi tasodifiy mangling qoidalarini generatsiya qiladi. Qoidalar to'plami tugab qolganda yoki yangi naqsh qidirishda foydali.",
+          "flags": [
+            {
+              "flag": "-g, --generate-rules=N",
+              "desc": "Shu sondagi tasodifiy qoida hosil qilib, lug'atga qo'llaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -g 50000 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Generates a given number of random mangling rules on each run instead of using a fixed rules file. Useful when existing rule sets are exhausted or to explore new patterns.",
+          "flags": [
+            {
+              "flag": "-g, --generate-rules=N",
+              "desc": "Generates this many random rules and applies them to the wordlist."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -g 50000 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V56XHNQKR3AMQKB5EYDEKF",
+      "category": "rules",
+      "title": {
+        "uz": "Tasodifiy qoidalarning murakkabligini cheklash",
+        "en": "Bound the complexity of generated rules"
+      },
+      "command": "hashcat -m 0 -a 0 -g 50000 --generate-rules-func-min=1 --generate-rules-func-max=4 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "-g bilan hosil qilingan tasodifiy qoidalarda har biriga nechta funksiya (o'zgartirish) qo'shilishini chegaralaydi. Kam funksiya tezroq, ko'p funksiya ko'proq variant beradi, lekin sekinroq.",
+          "flags": [
+            {
+              "flag": "--generate-rules-func-min=N",
+              "desc": "Har bir generatsiya qilingan qoidada kamida shuncha funksiya bo'lishini majburlaydi."
+            },
+            {
+              "flag": "--generate-rules-func-max=N",
+              "desc": "Har bir qoidada ko'pi bilan shuncha funksiya bo'lishini majburlaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -g 50000 --generate-rules-func-min=1 --generate-rules-func-max=4 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Bounds how many functions (transformations) each randomly generated rule gets. Fewer functions run faster; more functions explore more variants but run slower.",
+          "flags": [
+            {
+              "flag": "--generate-rules-func-min=N",
+              "desc": "Forces at least this many functions per generated rule."
+            },
+            {
+              "flag": "--generate-rules-func-max=N",
+              "desc": "Forces at most this many functions per generated rule."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -g 50000 --generate-rules-func-min=1 --generate-rules-func-max=4 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V574WSMMRK2T3M58EGMWYP",
+      "category": "hash-modes",
+      "title": {
+        "uz": "NTLM hashlarini cracking qilish",
+        "en": "Crack NTLM hashes"
+      },
+      "command": "hashcat -m 1000 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Windows tizimida saqlanadigan NTLM hashlarga qarshi lug'at hujumi. Domen controller yoki mahalliy SAM dan ruxsat etilgan auditda olingan dump bilan ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-m 1000",
+              "desc": "Hash turi: NTLM."
+            }
+          ],
+          "example": "hashcat -m 1000 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against Windows NTLM hashes. Used on a dump obtained from a domain controller or local SAM during an authorized assessment.",
+          "flags": [
+            {
+              "flag": "-m 1000",
+              "desc": "Hash type: NTLM."
+            }
+          ],
+          "example": "hashcat -m 1000 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5789VVJCB536XC36FGVYK",
+      "category": "hash-modes",
+      "title": {
+        "uz": "Unix md5crypt ($1$) hashlarini cracking qilish",
+        "en": "Crack Unix md5crypt ($1$) hashes"
+      },
+      "command": "hashcat -m 500 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "/etc/shadow da uchraydigan eski md5crypt ($1$) formatidagi parol hashlariga qarshi lug'at hujumi.",
+          "flags": [
+            {
+              "flag": "-m 500",
+              "desc": "Hash turi: md5crypt, MD5 (Unix), Cisco-IOS $1$."
+            }
+          ],
+          "example": "hashcat -m 500 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against the legacy md5crypt ($1$) hashes found in /etc/shadow.",
+          "flags": [
+            {
+              "flag": "-m 500",
+              "desc": "Hash type: md5crypt, MD5 (Unix), Cisco-IOS $1$."
+            }
+          ],
+          "example": "hashcat -m 500 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57B3VGXN85335DNBE53E3",
+      "category": "hash-modes",
+      "title": {
+        "uz": "sha512crypt ($6$) hashlarini cracking qilish",
+        "en": "Crack sha512crypt ($6$) hashes"
+      },
+      "command": "hashcat -m 1800 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Zamonaviy Linux tarqatmalarida /etc/shadow uchun standart bo'lgan sha512crypt ($6$) formatidagi hashlarga qarshi lug'at hujumi. Iteratsiyalar ko'pligi sababli md5crypt ga qaraganda ancha sekinroq ishlaydi.",
+          "flags": [
+            {
+              "flag": "-m 1800",
+              "desc": "Hash turi: sha512crypt $6$, SHA512 (Unix)."
+            }
+          ],
+          "example": "hashcat -m 1800 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against sha512crypt ($6$) hashes, the default for /etc/shadow on modern Linux distributions. Much slower than md5crypt due to its higher iteration count.",
+          "flags": [
+            {
+              "flag": "-m 1800",
+              "desc": "Hash type: sha512crypt $6$, SHA512 (Unix)."
+            }
+          ],
+          "example": "hashcat -m 1800 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57JT2EEY6734QT9F5G26W",
+      "category": "hash-modes",
+      "title": {
+        "uz": "bcrypt hashlarini cracking qilish",
+        "en": "Crack bcrypt hashes"
+      },
+      "command": "hashcat -m 3200 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'p web-ilovalarda parol saqlash uchun ishlatiladigan bcrypt ($2*$) hashlariga qarshi lug'at hujumi. Cost parametri yuqori bo'lgani uchun GPU tezligi boshqa hashlardan sezilarli past bo'ladi.",
+          "flags": [
+            {
+              "flag": "-m 3200",
+              "desc": "Hash turi: bcrypt $2*$, Blowfish (Unix)."
+            }
+          ],
+          "example": "hashcat -m 3200 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against bcrypt ($2*$) hashes, widely used for password storage in web applications. Its cost factor makes GPU throughput far lower than for most other hash types.",
+          "flags": [
+            {
+              "flag": "-m 3200",
+              "desc": "Hash type: bcrypt $2*$, Blowfish (Unix)."
+            }
+          ],
+          "example": "hashcat -m 3200 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57MSWY579MMCRJCY66C59",
+      "category": "hash-modes",
+      "title": {
+        "uz": "NetNTLMv2 (SMB) hashlarini cracking qilish",
+        "en": "Crack NetNTLMv2 (SMB) hashes"
+      },
+      "command": "hashcat -m 5600 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Responder yoki ntlmrelayx kabi vositalar bilan ushlangan NetNTLMv2 autentifikatsiya javoblariga qarshi lug'at hujumi. Faqat o'z tarmog'ingizda yoki ruxsat etilgan testda qo'lga olingan trafikka qo'llanadi.",
+          "flags": [
+            {
+              "flag": "-m 5600",
+              "desc": "Hash turi: NetNTLMv2 / NetNTLMv2+ESS."
+            }
+          ],
+          "example": "hashcat -m 5600 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against NetNTLMv2 authentication responses captured with tools like Responder or ntlmrelayx. Only applies to traffic captured on your own network or an authorized test.",
+          "flags": [
+            {
+              "flag": "-m 5600",
+              "desc": "Hash type: NetNTLMv2 / NetNTLMv2+ESS."
+            }
+          ],
+          "example": "hashcat -m 5600 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57NZWJH6B6XKMBPN92Z3T",
+      "category": "hash-modes",
+      "title": {
+        "uz": "Kerberos TGS-REP (kerberoasting) hashlarini cracking qilish",
+        "en": "Crack Kerberos TGS-REP (kerberoasting) hashes"
+      },
+      "command": "hashcat -m 13100 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Active Directory dan kerberoasting orqali olingan servis bilet (TGS-REP, etype 23) hashlariga qarshi lug'at hujumi. Xizmat hisoblarining zaif parollarini topish uchun avtorizatsiyalangan ichki testda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-m 13100",
+              "desc": "Hash turi: Kerberos 5, etype 23, TGS-REP."
+            }
+          ],
+          "example": "hashcat -m 13100 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against service-ticket (TGS-REP, etype 23) hashes obtained from Active Directory via kerberoasting. Used in an authorized internal test to find service accounts with weak passwords.",
+          "flags": [
+            {
+              "flag": "-m 13100",
+              "desc": "Hash type: Kerberos 5, etype 23, TGS-REP."
+            }
+          ],
+          "example": "hashcat -m 13100 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57Q6DMN4N6612MHRD2R2C",
+      "category": "hash-modes",
+      "title": {
+        "uz": "WPA/WPA2 EAPOL handshake'ni cracking qilish",
+        "en": "Crack a WPA/WPA2 EAPOL handshake"
+      },
+      "command": "hashcat -m 22000 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "hcxpcapngtool bilan .hc22000 formatiga o'tkazilgan WPA/WPA2 handshake (PMKID yoki EAPOL) fayliga qarshi lug'at hujumi. Faqat o'zingiz boshqargan yoki yozma ruxsat berilgan Wi-Fi tarmoqda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-m 22000",
+              "desc": "Hash turi: WPA-PBKDF2-PMKID+EAPOL (zamonaviy, birlashtirilgan WPA formati)."
+            }
+          ],
+          "example": "hashcat -m 22000 -a 0 wifi.hc22000 rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against a WPA/WPA2 handshake (PMKID or EAPOL) converted to .hc22000 format with hcxpcapngtool. Only for a Wi-Fi network you own or are explicitly authorized to test.",
+          "flags": [
+            {
+              "flag": "-m 22000",
+              "desc": "Hash type: WPA-PBKDF2-PMKID+EAPOL (modern, unified WPA format)."
+            }
+          ],
+          "example": "hashcat -m 22000 -a 0 wifi.hc22000 rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57RSD5H5EER3XHQHVN9C4",
+      "category": "hash-modes",
+      "title": {
+        "uz": "7-Zip arxividan olingan hashni cracking qilish",
+        "en": "Crack a 7-Zip archive hash"
+      },
+      "command": "hashcat -m 11600 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "7z2john yoki shunga o'xshash vosita bilan ajratilgan, parol bilan himoyalangan 7-Zip arxividan olingan hashga qarshi lug'at hujumi.",
+          "flags": [
+            {
+              "flag": "-m 11600",
+              "desc": "Hash turi: 7-Zip."
+            }
+          ],
+          "example": "hashcat -m 11600 -a 0 archive.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against a hash extracted from a password-protected 7-Zip archive with a tool like 7z2john.",
+          "flags": [
+            {
+              "flag": "-m 11600",
+              "desc": "Hash type: 7-Zip."
+            }
+          ],
+          "example": "hashcat -m 11600 -a 0 archive.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57T61N40QXBQPPXKCSDNS",
+      "category": "hash-modes",
+      "title": {
+        "uz": "MS Office hujjat hashini cracking qilish",
+        "en": "Crack an MS Office document hash"
+      },
+      "command": "hashcat -m 9600 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "office2john bilan ajratilgan, parol bilan shifrlangan zamonaviy MS Office (2013+) hujjatining hashiga qarshi lug'at hujumi.",
+          "flags": [
+            {
+              "flag": "-m 9600",
+              "desc": "Hash turi: MS Office 2013 (SHA512 + AES-256)."
+            }
+          ],
+          "example": "hashcat -m 9600 -a 0 office.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "A wordlist attack against the hash of a password-encrypted modern MS Office (2013+) document, extracted with office2john.",
+          "flags": [
+            {
+              "flag": "-m 9600",
+              "desc": "Hash type: MS Office 2013 (SHA512 + AES-256)."
+            }
+          ],
+          "example": "hashcat -m 9600 -a 0 office.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57VTQ9S0NDX0C78EDESHX",
+      "category": "hash-modes",
+      "title": {
+        "uz": "Dynamic ($dynamic_N$) formatidagi hashlarni yuklash",
+        "en": "Load hashes in John's dynamic ($dynamic_N$) format"
+      },
+      "command": "hashcat --dynamic-x -m 0 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "John the Ripper ning $dynamic_N$ belgilashida yozilgan hashlarni Hashcat ichkarisidan to'g'ridan-to'g'ri yuklashga imkon beradi, formatlarni qo'lda moslashtirishga hojat qoldirmaydi.",
+          "flags": [
+            {
+              "flag": "--dynamic-x",
+              "desc": "John'ning $dynamic_X$ formatida yozilgan hashlarni yuklashni yoqadi."
+            }
+          ],
+          "example": "hashcat --dynamic-x -m 0 -a 0 dynamic-hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Lets hashcat load hashes written in John the Ripper's $dynamic_N$ notation directly, without manually converting the format.",
+          "flags": [
+            {
+              "flag": "--dynamic-x",
+              "desc": "Enables loading hashes written in John's $dynamic_X$ format."
+            }
+          ],
+          "example": "hashcat --dynamic-x -m 0 -a 0 dynamic-hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57XAWB50A9XECVTDGYW1J",
+      "category": "performance",
+      "title": {
+        "uz": "Faqat tanlangan qurilmalarda ishlatish",
+        "en": "Restrict to specific devices"
+      },
+      "command": "hashcat -m 0 -a 0 -d 1,2 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta GPU/CPU mavjud bo'lsa, -I chiqishidagi raqamlarga ko'ra faqat ko'rsatilgan qurilmalarda ishlatadi. Boshqa jarayonlar band qilgan qurilmalarni chetlab o'tish uchun foydali.",
+          "flags": [
+            {
+              "flag": "-d, --backend-devices",
+              "desc": "Ishlatiladigan qurilma raqamlarini vergul bilan ajratib beradi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -d 1,2 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "When multiple GPUs/CPUs are present, restricts the run to the device numbers shown by -I. Useful to skip a device that's busy with something else.",
+          "flags": [
+            {
+              "flag": "-d, --backend-devices",
+              "desc": "Comma-separated list of device numbers to use."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -d 1,2 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V57Z57TJE9W7YZ849T7ZEC",
+      "category": "performance",
+      "title": {
+        "uz": "Optimallashtirilgan kernellarni yoqish",
+        "en": "Enable optimized kernels"
+      },
+      "command": "hashcat -m 0 -a 0 -O {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol uzunligi cheklangan (odatda qisqa) bo'lgan optimallashtirilgan kernellarni yoqadi, bu sezilarli tezlik beradi. Agar parollar juda uzun bo'lishi mumkin bo'lsa ishlatmang.",
+          "flags": [
+            {
+              "flag": "-O, --optimized-kernel-enable",
+              "desc": "Optimallashtirilgan kernellarni yoqadi; natijada maksimal parol uzunligi cheklanadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -O hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Enables optimized kernels that assume a limited (usually shorter) password length, giving a significant speed boost. Skip this if passwords could be unusually long.",
+          "flags": [
+            {
+              "flag": "-O, --optimized-kernel-enable",
+              "desc": "Enables optimized kernels, which caps the maximum password length."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -O hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V580D0C80QTYEW74CMHM1A",
+      "category": "performance",
+      "title": {
+        "uz": "Sessiyaga nom berib ishga tushirish",
+        "en": "Start a named session"
+      },
+      "command": "hashcat --session={{OUTPUT}} -m 0 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Uzoq davom etadigan hujumga nom beradi, shunda keyinroq --restore bilan aynan shu seansni tiklab davom ettirish mumkin bo'ladi.",
+          "flags": [
+            {
+              "flag": "--session=NAME",
+              "desc": "Seansga nom beradi; restore fayli shu nom bilan saqlanadi."
+            }
+          ],
+          "example": "hashcat --session=audit1 -m 0 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Names a long-running attack so it can later be resumed with --restore under that exact name.",
+          "flags": [
+            {
+              "flag": "--session=NAME",
+              "desc": "Names the session; its restore file is saved under this name."
+            }
+          ],
+          "example": "hashcat --session=audit1 -m 0 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V581GH4B1ZRN0CX6FYACFH",
+      "category": "performance",
+      "title": {
+        "uz": "To'xtatilgan sessiyani tiklash uchun buyruqni olish",
+        "en": "Get the command to resume an interrupted session"
+      },
+      "command": "hashcat --session={{OUTPUT}} --restore",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan nomdagi seansni davom ettirish uchun to'liq buyruq qatorini chop etadi, so'ng to'xtaydi; shu buyruqni ishga tushirish seansni to'xtagan joyidan davom ettiradi.",
+          "flags": [
+            {
+              "flag": "--restore",
+              "desc": "Seansni --session=NAME bilan davom ettirish uchun kerakli buyruqni ko'rsatib, dasturdan chiqadi."
+            }
+          ],
+          "example": "hashcat --session=audit1 --restore"
+        },
+        "en": {
+          "summary": "Prints the full command line needed to resume the named session, then exits; running that command picks the session up where it stopped.",
+          "flags": [
+            {
+              "flag": "--restore",
+              "desc": "Shows the command to resume the --session=NAME session, then exits."
+            }
+          ],
+          "example": "hashcat --session=audit1 --restore"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V582K5EPFJ7ZK3ZP5QG3Z1",
+      "category": "performance",
+      "title": {
+        "uz": "Vaqt chegarasi bilan ishga tushirish",
+        "en": "Run with a time budget"
+      },
+      "command": "hashcat --runtime=3600 -m 0 -a 0 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hujumga qat'iy vaqt chegarasi (soniyada) qo'yadi, shundan so'ng hashcat holatni saqlab to'xtaydi. Cheklangan oyna ichida ishlaydigan avtorizatsiyalangan tekshiruvlarda foydali.",
+          "flags": [
+            {
+              "flag": "--runtime=N",
+              "desc": "N soniyadan keyin seansni to'xtatadi."
+            }
+          ],
+          "example": "hashcat --runtime=3600 -m 0 -a 0 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Puts a hard time budget (in seconds) on the attack, after which hashcat saves state and exits. Useful for authorized testing with a limited time window.",
+          "flags": [
+            {
+              "flag": "--runtime=N",
+              "desc": "Aborts the session after N seconds."
+            }
+          ],
+          "example": "hashcat --runtime=3600 -m 0 -a 0 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V583TYG93T6J16K243TQJZ",
+      "category": "performance",
+      "title": {
+        "uz": "Qo'lda ishchi yuklamani sozlash",
+        "en": "Manually tune the workload"
+      },
+      "command": "hashcat -m 0 -a 0 -n 256 -u 1024 -T 256 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik sozlash o'rniga, outer/inner loop va thread hajmlarini qo'lda belgilaydi. Qurilma resurslarini aniq nazorat qilish yoki benchmarkni takrorlash kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-n, --kernel-accel",
+              "desc": "Outer loop qadamining hajmini qo'lda belgilaydi."
+            },
+            {
+              "flag": "-u, --kernel-loops",
+              "desc": "Inner loop qadamining hajmini qo'lda belgilaydi."
+            },
+            {
+              "flag": "-T, --kernel-threads",
+              "desc": "Thread sonini qo'lda belgilaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -n 256 -u 1024 -T 256 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Manually sets the outer/inner loop and thread sizes instead of letting hashcat auto-tune them. Used for fine control over device resources or to reproduce a benchmark exactly.",
+          "flags": [
+            {
+              "flag": "-n, --kernel-accel",
+              "desc": "Manually sets the outer-loop step size."
+            },
+            {
+              "flag": "-u, --kernel-loops",
+              "desc": "Manually sets the inner-loop step size."
+            },
+            {
+              "flag": "-T, --kernel-threads",
+              "desc": "Manually sets the thread count."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -n 256 -u 1024 -T 256 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V585C9G3N5JA9XAF1T5H4V",
+      "category": "performance",
+      "title": {
+        "uz": "GPU issiqlik chegarasini belgilash",
+        "en": "Set a GPU temperature abort threshold"
+      },
+      "command": "hashcat -m 0 -a 0 --hwmon-temp-abort=90 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "GPU harorati ko'rsatilgan daraja (Selsiy)ga yetganda, hujumni avtomatik to'xtatadi. Uzoq davom etadigan ishlarda uskunani qizib ketishdan himoya qiladi.",
+          "flags": [
+            {
+              "flag": "--hwmon-temp-abort=N",
+              "desc": "Harorat shu N darajaga (Selsiy) yetganda jarayonni to'xtatadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --hwmon-temp-abort=90 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Automatically stops the attack when GPU temperature reaches the given Celsius value. Protects hardware during long-running jobs.",
+          "flags": [
+            {
+              "flag": "--hwmon-temp-abort=N",
+              "desc": "Aborts when temperature reaches N degrees Celsius."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --hwmon-temp-abort=90 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V586Y393PR3KP3NW1A9B56",
+      "category": "output-potfile",
+      "title": {
+        "uz": "Natijalarni faylga yozish",
+        "en": "Write results to an output file"
+      },
+      "command": "hashcat -m 0 -a 0 -o {{OUTPUT}} {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan hash:parol juftliklarini ekran o'rniga ko'rsatilgan faylga yozadi, hisobot yoki keyingi avtomatlashtirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-o, --outfile",
+              "desc": "Topilgan parollarni shu faylga yozadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -o cracked.txt hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Writes cracked hash:password pairs to the given file instead of the screen, convenient for reporting or further automation.",
+          "flags": [
+            {
+              "flag": "-o, --outfile",
+              "desc": "Writes cracked passwords to this file."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -o cracked.txt hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V588F2X5Q9VT1YC8QAQXYN",
+      "category": "output-potfile",
+      "title": {
+        "uz": "Chiqish formatini belgilash",
+        "en": "Set the output file format"
+      },
+      "command": "hashcat -m 0 -a 0 -o {{OUTPUT}} --outfile-format=2 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "-o fayliga faqat ochilgan parolning o'zini (hash yoki pozitsiyasiz) yozadi. Keyinchalik parollarni boshqa vositaga (masalan yangi lug'at sifatida) uzatishda qulay.",
+          "flags": [
+            {
+              "flag": "--outfile-format=NUM",
+              "desc": "1=hash[:salt], 2=plain, 3=hex_plain, 4=crack_pos; vergul bilan bir nechtasini birlashtirish mumkin."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -o cracked.txt --outfile-format=2 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Writes just the cracked plaintext (no hash or position) to the outfile. Convenient for feeding the recovered passwords into another tool, e.g. as a new wordlist.",
+          "flags": [
+            {
+              "flag": "--outfile-format=NUM",
+              "desc": "1=hash[:salt], 2=plain, 3=hex_plain, 4=crack_pos; comma-separate to combine several."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -o cracked.txt --outfile-format=2 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V589JYYA1605HXG46W8MPM",
+      "category": "output-potfile",
+      "title": {
+        "uz": "Alohida pot-fayl ishlatish",
+        "en": "Use a dedicated potfile"
+      },
+      "command": "hashcat -m 0 -a 0 --potfile-path={{OUTPUT}} {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni standart umumiy pot-fayl o'rniga alohida faylga yozadi/o'qiydi. Bir nechta loyiha yoki mijozni bir-biridan ajratib yuritishda foydali.",
+          "flags": [
+            {
+              "flag": "--potfile-path=FILE",
+              "desc": "Standart potfile o'rniga ishlatiladigan faylni belgilaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --potfile-path=client-a.db hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Writes/reads results from a dedicated file instead of the shared default potfile. Useful to keep multiple projects or clients separated.",
+          "flags": [
+            {
+              "flag": "--potfile-path=FILE",
+              "desc": "Specifies the file used instead of the default potfile."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --potfile-path=client-a.db hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58AS61P7GF7JX4ZCY6S65",
+      "category": "output-potfile",
+      "title": {
+        "uz": "Pot-faylni yaratmaslik",
+        "en": "Disable potfile writes"
+      },
+      "command": "hashcat -m 0 -a 0 --potfile-disable {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni diskka yozmaydi, faqat ekranga va (agar -o berilsa) outfile ga chiqaradi. Maxfiy mijoz muhitida hech qanday izni qoldirmaslik kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--potfile-disable",
+              "desc": "Pot-fayl yozilishini butunlay o'chiradi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --potfile-disable -o cracked.txt hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Skips writing results to disk, sending them only to the screen and (if -o is given) the outfile. Used in a sensitive client environment where no trace should be left behind.",
+          "flags": [
+            {
+              "flag": "--potfile-disable",
+              "desc": "Disables potfile writing entirely."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --potfile-disable -o cracked.txt hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58BTJH85W7NACH3B64M4H",
+      "category": "output-potfile",
+      "title": {
+        "uz": "Hash topilganda uni faylidan olib tashlash",
+        "en": "Remove a hash from the input once cracked"
+      },
+      "command": "hashcat -m 0 -a 0 --remove {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hash ochilgach, uni kirish fayliga qayta yozib, ro'yxatdan chiqarib tashlaydi, shu bilan fayl faqat hali ochilmagan qolgan hashlardan iborat bo'ladi. Keyingi bosqich (masalan boshqa lug'at) uchun faylni avtomatik yangilaydi.",
+          "flags": [
+            {
+              "flag": "--remove",
+              "desc": "Hash topilgandan so'ng kirish faylidan olib tashlanishini yoqadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --remove hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Rewrites the input file once a hash is cracked, dropping it from the list, so the file ends up containing only what's left. Auto-updates the file for the next stage, e.g. a different wordlist.",
+          "flags": [
+            {
+              "flag": "--remove",
+              "desc": "Enables removing hashes from the input file once cracked."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --remove hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58CWCYZG3WW2CCKCQF4P9",
+      "category": "output-potfile",
+      "title": {
+        "uz": "Foydalanuvchi nomli hash faylini e'tiborsiz qoldirish",
+        "en": "Ignore embedded usernames in the hashfile"
+      },
+      "command": "hashcat -m 1000 -a 0 --username {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hash fayl qatorlari \"foydalanuvchi:hash\" ko'rinishida bo'lsa, foydalanuvchi nomi qismini e'tiborsiz qoldirib, faqat hashni yuklaydi. Ko'p vositalardan (masalan secretsdump) kelgan dumplar uchun zarur.",
+          "flags": [
+            {
+              "flag": "--username",
+              "desc": "Hash faylidagi foydalanuvchi nomi ustunini e'tiborsiz qoldirishni yoqadi."
+            }
+          ],
+          "example": "hashcat -m 1000 -a 0 --username dump.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "When hashfile lines are in \"username:hash\" form, skips the username field and loads only the hash. Needed for dumps produced by tools like secretsdump.",
+          "flags": [
+            {
+              "flag": "--username",
+              "desc": "Enables ignoring the username column in the hashfile."
+            }
+          ],
+          "example": "hashcat -m 1000 -a 0 --username dump.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58DXPYSRCZYCJGKP4HD88",
+      "category": "special-modes",
+      "title": {
+        "uz": "Faqat kandidatlarni chop etish (stdout)",
+        "en": "Print candidates only (no cracking)"
+      },
+      "command": "hashcat -a 3 --stdout ?l?l?l?l?d?d",
+      "explanation": {
+        "uz": {
+          "summary": "Hash bermasdan, hashcat qaysi kandidatlarni sinab ko'rayotganini ekranga chiqaradi. Maskani sinab ko'rish yoki kandidatlarni boshqa vositaga uzatish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--stdout",
+              "desc": "Cracking qilmasdan, hosil bo'lgan kandidat parollarni chop etadi."
+            }
+          ],
+          "example": "hashcat -a 3 --stdout ?l?l?l?l?d?d | head"
+        },
+        "en": {
+          "summary": "Prints the candidates hashcat would try, without cracking anything. Useful for sanity-checking a mask or piping candidates into another tool.",
+          "flags": [
+            {
+              "flag": "--stdout",
+              "desc": "Prints generated candidates instead of cracking."
+            }
+          ],
+          "example": "hashcat -a 3 --stdout ?l?l?l?l?d?d | head"
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58F3WZBT73QX059BTHH6T",
+      "category": "special-modes",
+      "title": {
+        "uz": "Kalit maydoni hajmini ko'rish",
+        "en": "Show the total keyspace"
+      },
+      "command": "hashcat -m 0 -a 3 --keyspace {{FILE}} ?a?a?a?a?a?a?a?a",
+      "explanation": {
+        "uz": {
+          "summary": "Haqiqiy cracking boshlanmasdan, hujum necha kandidat ishlab chiqarishini chop etib chiqadi (base:mod ko'rinishida). Vaqtni rejalashtirish yoki node/skip hisob-kitoblarini qilishda foydali.",
+          "flags": [
+            {
+              "flag": "--keyspace",
+              "desc": "Faqat base:mod kalit maydoni qiymatlarini ko'rsatadi va chiqadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 --keyspace hashes.txt ?a?a?a?a?a?a?a?a"
+        },
+        "en": {
+          "summary": "Reports how many candidates the attack would generate (as base:mod) without actually cracking anything. Useful for planning run time or working out skip/limit splits.",
+          "flags": [
+            {
+              "flag": "--keyspace",
+              "desc": "Shows just the base:mod keyspace values and exits."
+            }
+          ],
+          "example": "hashcat -m 0 -a 3 --keyspace hashes.txt ?a?a?a?a?a?a?a?a"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58G6A9AWDWVZXHM208CJA",
+      "category": "special-modes",
+      "title": {
+        "uz": "Kutilgan tezlikni baholash",
+        "en": "Estimate expected attack speed"
+      },
+      "command": "hashcat -m 0 -a 0 --speed-only {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hujumni to'liq ishga tushirmasdan, qurilma aynan shu hujum uchun qanday tezlikka erisha olishini qisqa vaqtda baholaydi, keyin chiqadi.",
+          "flags": [
+            {
+              "flag": "--speed-only",
+              "desc": "Hujumning kutilgan tezligini qaytarib, dasturdan chiqadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --speed-only hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Without fully launching the attack, quickly estimates the speed this device would reach for this exact attack, then exits.",
+          "flags": [
+            {
+              "flag": "--speed-only",
+              "desc": "Returns the expected attack speed, then quits."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --speed-only hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58HKZZ7WZJN31EW3KKQA5",
+      "category": "special-modes",
+      "title": {
+        "uz": "Loopback: yangi topilganlarni induction papkasiga qo'shish",
+        "en": "Loopback: feed new cracks into the induction directory"
+      },
+      "command": "hashcat -m 0 -a 0 --loopback {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shu seansda topilgan yangi parollarni induction papkasiga qo'shadi, shunda ular avtomatik ravishda keyingi (yoki parallel) hujumda qo'shimcha lug'at sifatida ishlatiladi. Katta hash to'plamida bir foydalanuvchida topilgan naqsh boshqalarida ham sinaladi.",
+          "flags": [
+            {
+              "flag": "--loopback",
+              "desc": "Yangi topilgan parollarni induction papkasiga qo'shadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --loopback hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Adds newly cracked plains to the induction directory, so they're automatically used as extra wordlist material in the next (or a parallel) attack. On a large hash set, one person's pattern then also gets tried against the rest.",
+          "flags": [
+            {
+              "flag": "--loopback",
+              "desc": "Adds newly cracked plains to the induction directory."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --loopback hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58KGXAEQ7MZJDS3DQBENR",
+      "category": "special-modes",
+      "title": {
+        "uz": "Brain client: distributed/qayta ishlashni oldini olish",
+        "en": "Brain client: avoid redundant distributed work"
+      },
+      "command": "hashcat -m 0 -a 0 -z --brain-host=127.0.0.1 {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ishga tushirilgan brain-server bilan bog'lanib, bir nechta mashina/seans bir xil kandidatni ikki marta sinamasligini ta'minlaydi. Katta, parallel tarqatilgan hujumlarda vaqtni tejaydi.",
+          "flags": [
+            {
+              "flag": "-z, --brain-client",
+              "desc": "Brain client rejimini yoqadi."
+            },
+            {
+              "flag": "--brain-host=HOST",
+              "desc": "Ulanadigan brain-server manzilini belgilaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -z --brain-host=127.0.0.1 hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Connects to a running brain server so multiple machines/sessions don't retry the same candidate twice. Saves real time on large, parallel distributed attacks.",
+          "flags": [
+            {
+              "flag": "-z, --brain-client",
+              "desc": "Enables brain client mode."
+            },
+            {
+              "flag": "--brain-host=HOST",
+              "desc": "Sets the brain server address to connect to."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 -z --brain-host=127.0.0.1 hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58N912FH9KFFB1XNBNEPY",
+      "category": "special-modes",
+      "title": {
+        "uz": "Brain server'ni ishga tushirish",
+        "en": "Start a brain server"
+      },
+      "command": "hashcat --brain-server",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa mashinalardagi brain client'lar ulanishi uchun, qaysi kandidatlar allaqachon sinalganini kuzatib boradigan markaziy xizmatni ishga tushiradi. Ko'p mashinali tarqatilgan hujumni boshlashdan oldin ishga tushiriladi.",
+          "flags": [
+            {
+              "flag": "--brain-server",
+              "desc": "Brain server rejimini yoqadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Starts the central service that tracks which candidates have already been tried, for brain clients on other machines to connect to. Run before kicking off a multi-machine distributed attack.",
+          "flags": [
+            {
+              "flag": "--brain-server",
+              "desc": "Enables brain server mode."
+            }
+          ]
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58PAW3KASW3A506DQ2V5T",
+      "category": "special-modes",
+      "title": {
+        "uz": "Barcha ogohlantirishlarni e'tiborsiz qoldirish (force)",
+        "en": "Ignore all warnings (force)"
+      },
+      "command": "hashcat -m 0 -a 0 --force {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hashcat odatda to'xtatadigan ogohlantirishlarni (masalan qo'llab-quvvatlanmaydigan qurilma yoki eskirgan modul haqida) e'tiborsiz qoldirib davom ettiradi. Faqat ogohlantirish zararsiz ekanligiga ishonch hosil qilgandan keyin ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--force",
+              "desc": "Ogohlantirishlarni e'tiborsiz qoldiradi va davom etadi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --force hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Continues past warnings hashcat would normally stop on (e.g. an unsupported device or a deprecated plugin). Use only once you've confirmed the warning is harmless.",
+          "flags": [
+            {
+              "flag": "--force",
+              "desc": "Ignores warnings and continues."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --force hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58QDZ9CDXAKCH2HPJVJ1J",
+      "category": "special-modes",
+      "title": {
+        "uz": "Hex-wordlist'ni yoqish",
+        "en": "Enable a hex-encoded wordlist"
+      },
+      "command": "hashcat -m 0 -a 0 --hex-wordlist {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at fayldagi so'zlar oddiy matn emas, hex-kodlangan baytlar ko'rinishida bo'lsa (masalan boshqa vosita bilan tayyorlangan ikkilik mazmunli kandidatlar), buni yoqib to'g'ri hal qilib o'qiydi.",
+          "flags": [
+            {
+              "flag": "--hex-wordlist",
+              "desc": "Lug'atdagi so'zlar hex-kodlangan deb hisoblaydi va dekodlaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --hex-wordlist hashes.txt hex-words.txt"
+        },
+        "en": {
+          "summary": "When wordlist entries are hex-encoded bytes rather than plain text (e.g. binary-content candidates prepared by another tool), this decodes them correctly before use.",
+          "flags": [
+            {
+              "flag": "--hex-wordlist",
+              "desc": "Treats wordlist entries as hex-encoded and decodes them."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --hex-wordlist hashes.txt hex-words.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V58RTH19AYGZXDSX4610JQ",
+      "category": "special-modes",
+      "title": {
+        "uz": "Ichki/tashqi matn kodlashni belgilash",
+        "en": "Set internal/output text encoding"
+      },
+      "command": "hashcat -m 0 -a 0 --encoding-from=iso-8859-1 --encoding-to=utf-32le {{FILE}} {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at qaysi kodlashda ekanini (--encoding-from) va kandidatlar hash bilan solishtirishdan oldin qaysi kodlashga aylantirilishi kerakligini (--encoding-to) belgilaydi. Lotin bo'lmagan alifbodagi parollarda to'g'ri moslik topish uchun zarur.",
+          "flags": [
+            {
+              "flag": "--encoding-from=CODE",
+              "desc": "Lug'at faylining kirish kodlashini belgilaydi."
+            },
+            {
+              "flag": "--encoding-to=CODE",
+              "desc": "Kandidatlarni solishtirishdan oldin aylantiriladigan kodlashni belgilaydi."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --encoding-from=iso-8859-1 --encoding-to=utf-32le hashes.txt rockyou.txt"
+        },
+        "en": {
+          "summary": "Sets the wordlist's actual encoding (--encoding-from) and the encoding candidates must be converted to before comparison (--encoding-to). Needed to get correct matches on non-Latin-alphabet passwords.",
+          "flags": [
+            {
+              "flag": "--encoding-from=CODE",
+              "desc": "Sets the wordlist file's input encoding."
+            },
+            {
+              "flag": "--encoding-to=CODE",
+              "desc": "Sets the encoding candidates are converted to before comparison."
+            }
+          ],
+          "example": "hashcat -m 0 -a 0 --encoding-from=iso-8859-1 --encoding-to=utf-32le hashes.txt rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}
