@@ -240,3 +240,17 @@ func TestParseInfersToolCategoryRiskAndSection(t *testing.T) {
 		t.Fatalf("item should not error: %+v", p.Items[0])
 	}
 }
+
+func TestParseReasonsNeverNil(t *testing.T) {
+	st := bulkStore(t)
+	p, err := importer.Parse(context.Background(), st,
+		`[{"title":"Scan","command":"nmap -sV {{IP}}","explanation":"Scans. Finds versions.","category":"scan","risk":"passive"}]`, importer.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, it := range p.Items {
+		if it.Reasons == nil {
+			t.Fatal("reasons must be [] not null (the UI reads .length)")
+		}
+	}
+}

@@ -773,6 +773,7 @@ function ItemRow({
     (lang === 'en' ? item.command.title.en : item.command.title.uz) ||
     item.command.title.en ||
     item.command.title.uz;
+  const reasons = item.reasons ?? [];
   const disabled = item.status === 'error';
   return (
     <>
@@ -792,13 +793,13 @@ function ItemRow({
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            disabled={item.reasons.length === 0}
+            disabled={reasons.length === 0}
             className={clsx('inline-flex items-center gap-1.5 text-xs', STATUS_STYLE[item.status])}
           >
             <Icon size={14} aria-hidden="true" />
             {t(`import.status.${item.status}`)}
-            {item.reasons.length > 0 && (
-              <span className="text-text-muted">({item.reasons.length})</span>
+            {reasons.length > 0 && (
+              <span className="text-text-muted">({reasons.length})</span>
             )}
           </button>
         </td>
@@ -822,13 +823,13 @@ function ItemRow({
           )}
         </td>
       </tr>
-      {open && item.reasons.length > 0 && (
+      {open && reasons.length > 0 && (
         <tr className="bg-surface-2">
           <td />
           <td colSpan={6} className="px-2 py-2">
             <p className="tb-eyebrow mb-1">{t('import.reasons')}</p>
             <ul className="list-disc space-y-0.5 pl-4 text-xs text-text-muted">
-              {item.reasons.map((r, i) => (
+              {reasons.map((r, i) => (
                 <li key={i}>{r}</li>
               ))}
             </ul>
