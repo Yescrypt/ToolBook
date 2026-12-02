@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package repair is a tolerant JSON parser for the bulk-import flow (SPEC
 // §14.1.2): it reads JSON that humans or AIs got slightly wrong (comments,

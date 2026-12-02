@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package model holds the Go types for ToolBook's data model (SPEC §6):
 // tools, categories, commands and workflows, plus the fixed enums they use.

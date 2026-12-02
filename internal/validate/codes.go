@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package validate implements every data-file check in SPEC §15.3, shared
 // by the CLI (`toolbook validate`), the API write path, and CI.

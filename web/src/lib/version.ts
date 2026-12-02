@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // shortcut: hardcoded until the frontend reads this from GET /api/v1/health
 // (SPEC §8.4); upgrade once that call exists (P2).

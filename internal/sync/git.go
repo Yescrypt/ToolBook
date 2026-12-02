@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package sync implements SPEC §13: a daily, user-triggered export of the
 // local store's data/ back into the user's own clone of the ToolBook repo,
