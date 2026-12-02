@@ -4,8 +4,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Plus, Trash2 } from 'lucide-react';
+import { CheckCircle2, Plus, Trash2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { osKey } from '@/lib/labels';
 import { ApiError } from '@/lib/api';
@@ -60,9 +61,10 @@ function fieldErrors(err: unknown): Record<string, string> {
 }
 
 export function ToolForm({ tool }: { tool?: ToolDetail }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const router = useRouter();
   const { data: sections } = useSections();
+  const [createdSlug, setCreatedSlug] = useState<string | null>(null);
   const isEdit = !!tool;
 
   const [slug, setSlug] = useState(tool?.slug ?? '');
@@ -132,7 +134,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
     create.mutate(body, {
       onSuccess: (created) => {
         if (icon.type !== 'letter') setToolIcon.mutate(icon);
-        router.push(`/tool?slug=${encodeURIComponent(created.slug)}`);
+        setCreatedSlug(created.slug);
       },
       onError: (err) => setErrors(fieldErrors(err)),
     });
@@ -145,64 +147,68 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
 
   const pending = create.isPending || patch.isPending;
 
+  if (createdSlug) {
+    const q = encodeURIComponent(createdSlug);
+    return (
+      <div className="tb-card tb-rise max-w-xl space-y-4 rounded-lg border border-border bg-surface p-6">
+        <h1 className="flex items-center gap-2 text-xl text-text">
+          <CheckCircle2 size={20} className="text-risk-passive" aria-hidden="true" />
+          {t('tool.created_title')}
+        </h1>
+        <p className="text-sm text-text-muted">{t('tool.created_body')}</p>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href={`/new?type=command&tool=${q}`}
+            className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-fg"
+          >
+            {t('tool.created_add_one')}
+          </Link>
+          <Link
+            href={`/import?tool=${q}`}
+            className="inline-flex h-10 items-center rounded-md border border-border bg-surface-2 px-4 text-sm text-text hover:border-primary"
+          >
+            {t('tool.created_add_json')}
+          </Link>
+          <Link
+            href={`/tool?slug=${q}`}
+            className="inline-flex h-10 items-center px-2 text-sm text-text-muted hover:text-text"
+          >
+            {t('tool.created_open')}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-2xl space-y-6">
       <h1 className="text-xl font-semibold text-text">{t(isEdit ? 'tool.edit' : 'tool.new')}</h1>
+      {!isEdit && <p className="text-sm text-text-muted">{t('tool.new_sub')}</p>}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-name">
-            {t('form.name')}
+            {t('form.name')} *
           </label>
           <Input id="tool-name" value={name} onChange={(e) => handleNameChange(e.target.value)} />
           {errors.name && <p className="mt-1 text-xs text-risk-attack">{errors.name}</p>}
-        </div>
-        <div>
-          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-slug">
-            {t('form.slug')}
-          </label>
-          <Input
-            id="tool-slug"
-            value={slug}
-            disabled={isEdit}
-            onChange={(e) => {
-              setSlugTouched(true);
-              setSlug(slugify(e.target.value));
-            }}
-          />
-          {errors.slug && <p className="mt-1 text-xs text-risk-attack">{errors.slug}</p>}
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-section">
-            {t('form.section')}
+            {t('form.section')} *
           </label>
           <Select id="tool-section" value={section} onChange={(e) => setSection(e.target.value)}>
             <option value="">{t('form.select_placeholder')}</option>
             {sections?.map((s) => (
               <option key={s.slug} value={s.slug}>
-                {s.uz}
+                {lang === 'en' ? s.en : s.uz}
               </option>
             ))}
           </Select>
           {errors.section && <p className="mt-1 text-xs text-risk-attack">{errors.section}</p>}
-        </div>
-        <div>
-          <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
-          <div className="flex flex-wrap gap-3">
-            {sections
-              ?.filter((s) => s.slug !== section)
-              .map((s) => (
-                <Checkbox
-                  key={s.slug}
-                  label={s.uz}
-                  checked={extraSections.includes(s.slug)}
-                  onChange={() => toggleExtraSection(s.slug)}
-                />
-              ))}
-          </div>
         </div>
       </div>
 
@@ -230,82 +236,128 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
           />
         </div>
       </div>
+      <p className="-mt-3 text-xs text-text-muted">{t('tool.desc_hint')}</p>
       {errors.description && <p className="text-xs text-risk-attack">{errors.description}</p>}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-homepage">
-            {t('form.homepage')}
-          </label>
-          <Input
-            id="tool-homepage"
-            value={homepage}
-            onChange={(e) => setHomepage(e.target.value)}
-          />
-        </div>
-        <div>
-          <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-repo">
-            {t('form.repo')}
-          </label>
-          <Input id="tool-repo" value={repo} onChange={(e) => setRepo(e.target.value)} />
-        </div>
-      </div>
-
-      <div>
-        <p className="mb-1 text-sm text-text-muted">{t('form.os')}</p>
-        <div className="flex flex-wrap gap-3">
-          {ALL_OS.map((o) => (
-            <Checkbox
-              key={o}
-              label={t(osKey(o))}
-              checked={os.includes(o)}
-              onChange={() => toggleOs(o)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="mb-1 text-sm text-text-muted">{t('form.install')}</p>
-        <div className="space-y-2">
-          {install.map((row, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <Select
-                value={row.method}
-                onChange={(e) => updateInstallRow(i, { method: e.target.value })}
-                className="h-9 w-28 flex-none"
-              >
-                {INSTALL_METHODS.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </Select>
+      <details open={isEdit} className="rounded-md border border-border bg-surface p-4">
+        <summary className="cursor-pointer text-sm font-medium text-primary">
+          {t('tool.more_options')}
+        </summary>
+        <div className="mt-4 space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-slug">
+                {t('form.slug')}
+              </label>
               <Input
-                value={row.command}
-                onChange={(e) => updateInstallRow(i, { command: e.target.value })}
-                className="h-9 flex-1 font-mono"
+                id="tool-slug"
+                value={slug}
+                disabled={isEdit}
+                onChange={(e) => {
+                  setSlugTouched(true);
+                  setSlug(slugify(e.target.value));
+                }}
               />
-              <IconButton
-                aria-label={t('form.remove_row')}
-                size="sm"
-                onClick={() => removeInstallRow(i)}
-              >
-                <Trash2 size={16} />
-              </IconButton>
+              {errors.slug && <p className="mt-1 text-xs text-risk-attack">{errors.slug}</p>}
             </div>
-          ))}
-          <Button type="button" size="sm" variant="secondary" onClick={addInstallRow}>
-            <Plus size={14} aria-hidden="true" />
-            {t('form.add_row')}
-          </Button>
-        </div>
-      </div>
+            <div>
+              <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
+              <div className="flex flex-wrap gap-3">
+                {sections
+                  ?.filter((s) => s.slug !== section)
+                  .map((s) => (
+                    <Checkbox
+                      key={s.slug}
+                      label={lang === 'en' ? s.en : s.uz}
+                      checked={extraSections.includes(s.slug)}
+                      onChange={() => toggleExtraSection(s.slug)}
+                    />
+                  ))}
+              </div>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-homepage">
+                {t('form.homepage')}
+              </label>
+              <Input
+                id="tool-homepage"
+                value={homepage}
+                onChange={(e) => setHomepage(e.target.value)}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-repo">
+                {t('form.repo')}
+              </label>
+              <Input id="tool-repo" value={repo} onChange={(e) => setRepo(e.target.value)} />
+            </div>
+          </div>
 
-      <div>
-        <p className="mb-1 text-sm text-text-muted">{t('form.icon')}</p>
-        <IconPicker slug={slug} name={name} value={icon} onChange={setIcon} canUpload={isEdit} />
-      </div>
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('form.os')}</p>
+            <div className="flex flex-wrap gap-3">
+              {ALL_OS.map((o) => (
+                <Checkbox
+                  key={o}
+                  label={t(osKey(o))}
+                  checked={os.includes(o)}
+                  onChange={() => toggleOs(o)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('form.install')}</p>
+            <div className="space-y-2">
+              {install.map((row, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <Select
+                    value={row.method}
+                    onChange={(e) => updateInstallRow(i, { method: e.target.value })}
+                    className="h-9 w-28 flex-none"
+                  >
+                    {INSTALL_METHODS.map((m) => (
+                      <option key={m} value={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </Select>
+                  <Input
+                    value={row.command}
+                    onChange={(e) => updateInstallRow(i, { command: e.target.value })}
+                    className="h-9 flex-1 font-mono"
+                  />
+                  <IconButton
+                    aria-label={t('form.remove_row')}
+                    size="sm"
+                    onClick={() => removeInstallRow(i)}
+                  >
+                    <Trash2 size={16} />
+                  </IconButton>
+                </div>
+              ))}
+              <Button type="button" size="sm" variant="secondary" onClick={addInstallRow}>
+                <Plus size={14} aria-hidden="true" />
+                {t('form.add_row')}
+              </Button>
+            </div>
+          </div>
+
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('form.icon')}</p>
+            <IconPicker
+              slug={slug}
+              name={name}
+              value={icon}
+              onChange={setIcon}
+              canUpload={isEdit}
+            />
+          </div>
+        </div>
+      </details>
 
       <div className="flex items-center justify-between border-t border-border pt-4">
         <Button onClick={handleSubmit} disabled={pending}>
