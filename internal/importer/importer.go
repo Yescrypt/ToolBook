@@ -7,25 +7,33 @@ package importer
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"os"
-	"path/filepath"
 
 	"github.com/Yescrypt/ToolBook/internal/model"
 	"github.com/Yescrypt/ToolBook/internal/sanitize"
 	"github.com/Yescrypt/ToolBook/internal/store"
 )
 
-// Dir imports every tool and workflow file under root. Missing
-// subdirectories are skipped.
+// Dir imports every tool and workflow file under the directory root.
 func Dir(ctx context.Context, s *store.Store, root string) error {
-	tools, err := filepath.Glob(filepath.Join(root, "tools", "*.json"))
+	return FS(ctx, s, os.DirFS(root))
+}
+
+// FS imports every tool and workflow file of fsys (tools/*.json,
+// workflows/*.json). Missing subdirectories are skipped. Local and override
+// rows are never overwritten (store.UpsertToolFile).
+func FS(ctx context.Context, s *store.Store, fsys fs.FS) error {
+	tools, err := fs.Glob(fsys, "tools/*.json")
 	if err != nil {
 		return fmt.Errorf("importer: glob tools: %w", err)
 	}
 	for _, p := range tools {
-		raw, err := os.ReadFile(p)
+		raw, err := fs.ReadFile(fsys, p)
 		if err != nil {
 			return fmt.Errorf("importer: read %s: %w", p, err)
 		}
@@ -37,12 +45,12 @@ func Dir(ctx context.Context, s *store.Store, root string) error {
 			return fmt.Errorf("importer: %s: %w", p, err)
 		}
 	}
-	wfs, err := filepath.Glob(filepath.Join(root, "workflows", "*.json"))
+	wfs, err := fs.Glob(fsys, "workflows/*.json")
 	if err != nil {
 		return fmt.Errorf("importer: glob workflows: %w", err)
 	}
 	for _, p := range wfs {
-		raw, err := os.ReadFile(p)
+		raw, err := fs.ReadFile(fsys, p)
 		if err != nil {
 			return fmt.Errorf("importer: read %s: %w", p, err)
 		}
@@ -55,6 +63,55 @@ func Dir(ctx context.Context, s *store.Store, root string) error {
 		}
 	}
 	return nil
+}
+
+const coreHashKey = "core_data_hash"
+
+// SyncCore imports the embedded core data when its hash differs from
+// settings.core_data_hash (SPEC §6.8) and reports whether it did. Only core
+// rows are touched, so a user's own and edited entries survive every update.
+func SyncCore(ctx context.Context, s *store.Store, fsys fs.FS) (bool, error) {
+	h, err := hashFS(fsys)
+	if err != nil {
+		return false, err
+	}
+	if h == "" { // nothing embedded (dev build before `make coredata`)
+		return false, nil
+	}
+	if old, ok, err := s.GetSetting(ctx, coreHashKey); err != nil {
+		return false, err
+	} else if ok && old == h {
+		return false, nil
+	}
+	if err := FS(ctx, s, fsys); err != nil {
+		return false, err
+	}
+	return true, s.SetSetting(ctx, coreHashKey, h)
+}
+
+// hashFS is a stable digest of every tools/ and workflows/ JSON file.
+func hashFS(fsys fs.FS) (string, error) {
+	h := sha256.New()
+	n := 0
+	for _, pat := range []string{"tools/*.json", "workflows/*.json"} {
+		names, err := fs.Glob(fsys, pat) // Glob returns sorted names
+		if err != nil {
+			return "", err
+		}
+		for _, name := range names {
+			raw, err := fs.ReadFile(fsys, name)
+			if err != nil {
+				return "", err
+			}
+			fmt.Fprintf(h, "%s\x00%d\x00", name, len(raw))
+			h.Write(raw)
+			n++
+		}
+	}
+	if n == 0 {
+		return "", nil
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
 func lang(l model.LangText) model.LangText {

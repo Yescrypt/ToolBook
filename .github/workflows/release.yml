@@ -1,0 +1,67 @@
+# ToolBook — https://github.com/Yescrypt/ToolBook
+# Copyright (c) 2026 outis (Yescrypt). MIT License.
+#
+# On a v* tag: build linux/macOS/windows binaries, a .deb per arch, a GitHub
+# Release with checksums, and publish the signed apt repository to gh-pages.
+# Secrets: APT_GPG_PRIVATE_KEY (armored), APT_GPG_KEY_ID.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with: { go-version-file: go.mod }
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - name: Web export and embedded data
+        run: make web coredata
+      - name: Build binaries and packages
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist debs
+          for t in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            os=${t%/*}; arch=${t#*/}; ext=""; [ "$os" = windows ] && ext=.exe
+            out="dist/toolbook_${VERSION#v}_${os}_${arch}"
+            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath \
+              -ldflags "-s -w -X github.com/Yescrypt/ToolBook/internal/version.Version=${VERSION#v} -X github.com/Yescrypt/ToolBook/internal/version.Commit=${GITHUB_SHA::7} -X github.com/Yescrypt/ToolBook/internal/version.Date=$(date -u +%F)" \
+              -o "${out}${ext}" ./cmd/toolbook
+            if [ "$os" = linux ]; then scripts/build-deb.sh "$VERSION" "$arch" "${out}" debs; fi
+          done
+          cp debs/*.deb dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --generate-notes
+      - name: Publish apt repository (gh-pages)
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_KEY_ID: ${{ secrets.APT_GPG_KEY_ID }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          echo "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          mkdir pages
+          git fetch origin gh-pages:gh-pages 2>/dev/null && git worktree add pages gh-pages || git worktree add --orphan -b gh-pages pages
+          mkdir -p pages/apt-in
+          cp debs/*.deb pages/apt-in/                      # keep older versions too
+          scripts/make-apt-repo.sh pages/apt-in pages/apt "$APT_GPG_KEY_ID"
+          cd pages
+          git config user.name "toolbook-release"; git config user.email "noreply@users.noreply.github.com"
+          git add -A && git commit -m "apt: $TAG" && git push origin gh-pages
