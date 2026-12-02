@@ -37,7 +37,7 @@ Har bir tool fayli uch qismdan iborat:
 - **`categories`** — tool ichidagi buyruqlarning nomlangan guruhlari (masalan, "Port skanerlash").
 - **`commands`** — har biri ULID `id` (`toolbook new-id` yangisini yaratadi), kategoriya,
   sarlavha, target'ga bog'liq narsalar uchun `{{PLACEHOLDER}}` bilan yozilgan buyruq matni
-  (`{{IP}}`, `{{DOMAIN}}`, `{{PORT}}`, `{{WORDLIST}}`, ... to'liq ro'yxat SPEC §7'da), tushuntirish
+  (`{{IP}}`, `{{DOMAIN}}`, `{{PORT}}`, `{{WORDLIST}}`, ... to'liq ro'yxat `internal/placeholder` da), tushuntirish
   (xulosa + flag jadvali), target turlari, teglar va xavf darajasi.
 
 Buyruqning `id`'si, merge qilingandan keyin, hech qachon o'zgarmasligi kerak — CI'dagi
@@ -46,7 +46,7 @@ o'zgarmagan bo'lsa-yu, `id`'si o'zgargan bo'lsa, xato beradi.
 
 ## Lokal tekshiruv
 
-`make validate` SPEC §15.3'dagi barcha tekshiruvlarni `data/` ustida ishga tushiradi: JSON Schema,
+`make validate` ma'lumot sifatining barcha tekshiruvlarini `data/` ustida ishga tushiradi: JSON Schema,
 dublikat/yaqin-dublikat aniqlash, kamida bitta tilda tushuntirish borligi, noma'lum
 placeholder'lar, ruxsat etilmagan haqiqiy IP/domen/sirlar, taqiqlangan (zararli) buyruq
 pattern'lari va mavjud bo'lmagan buyruqqa havola qiladigan workflow qadamlari. Har bir xato
@@ -69,8 +69,8 @@ tushiring.
 
 ## Kod bo'yicha hissalar
 
-Go/TypeScript o'zgarishlari uchun avval [SPEC.md](SPEC.md)'ning tegishli bo'limini o'qing — u
-bosh manba, va u yerda yozilgan xatti-harakatni o'zgartiradigan PR buni aniq aytishi kerak.
+Go/TypeScript o'zgarishlari uchun hujjatlashtirilgan xatti-harakatni o'zgartiradigan ishdan oldin
+issue oching va PR'da buni aniq ayting.
 PR ochishdan oldin `make lint && make test` ishga tushiring; CI xuddi shu tekshiruvlarni qiladi.
 
 ## Xulq-atvor kodeksi
