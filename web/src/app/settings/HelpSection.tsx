@@ -9,7 +9,8 @@ import { CodeBlock } from '@/components/ui/CodeBlock';
 // [command, i18n key of "what it does and when you need it"]
 const COMMANDS: [string, string][] = [
   ['toolbook', 'help.cmd_start'],
-  ['toolbook serve --port 8080', 'help.cmd_port'],
+  ['toolbook stop', 'help.cmd_stop'],
+  ['toolbook start --port 8080', 'help.cmd_port'],
   ['sudo apt update && sudo apt upgrade', 'help.cmd_upgrade'],
   ['toolbook restore FILE.zip', 'help.cmd_restore'],
   ['toolbook sync', 'help.cmd_sync'],
