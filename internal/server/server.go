@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package server wires the HTTP server: security middleware, static asset
 // serving with per-file CSP, and the /api/v1 mux. Binds loopback only.

@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package sanitize cleans text before it is stored, so the importer and the
 // API write handlers go through the same rules (SPEC §12.4). It never

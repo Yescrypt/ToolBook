@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026 outis (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 #
 # Builds a signed, flat-layout apt repository from .deb files, ready to
 # publish on GitHub Pages. Needs: dpkg-scanpackages, apt-ftparchive, gpg.

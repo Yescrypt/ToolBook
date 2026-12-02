@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package store wraps the SQLite database: pragmas, migrations, and the
 // write-side helpers the importer uses (SPEC §6.6).
