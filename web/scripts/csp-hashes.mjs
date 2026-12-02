@@ -30,7 +30,7 @@ async function listHtmlFiles(dir) {
   return files;
 }
 
-const SCRIPT_TAG_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+const SCRIPT_TAG_RE = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi;
 
 function extractInlineScriptHashes(html) {
   const hashes = [];
