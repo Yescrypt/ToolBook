@@ -16,6 +16,6 @@
 - [ ] `make validate` passes locally with no errors.
 - [ ] If I changed an **existing** command's `id`, I didn't — `id`s must never change once merged (CI will catch this, but please double check).
 
-## SPEC change?
+## Behavior change?
 
-<!-- Only if this PR changes SPEC.md itself — otherwise delete this section. -->
+<!-- Only if this PR changes documented behavior — otherwise delete this section. -->

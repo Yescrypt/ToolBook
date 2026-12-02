@@ -9,7 +9,7 @@ import (
 )
 
 // The two prompt texts are byte-identical to the fenced blocks in
-// docs/AI_IMPORT_PROMPT.md (a test keeps them in sync, SPEC §14.1.6).
+// docs/AI_IMPORT_PROMPT.md (a test keeps them in sync).
 //
 //go:embed aiprompt_uz.txt
 var aiPromptUZ string
