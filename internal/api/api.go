@@ -4,6 +4,8 @@
 package api
 
 import (
+	"net/http"
+
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
 	"github.com/Yescrypt/ToolBook/internal/update"
@@ -24,4 +26,7 @@ type Deps struct {
 	Sync *sync.Service
 	// Update checks for new releases (nil disables /update).
 	Update *update.Service
+	// IconClient fetches user-supplied icon URLs; nil means the locked-down
+	// default (tests inject their own).
+	IconClient *http.Client
 }

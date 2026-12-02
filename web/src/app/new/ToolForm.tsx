@@ -16,6 +16,7 @@ import {
   usePatchTool,
   useSections,
   useSetToolIcon,
+  useSetToolIconFromUrl,
 } from '@/hooks/useTools';
 import type { CreateToolInput } from '@/hooks/useTools';
 import { Input } from '@/components/ui/Input';
@@ -25,6 +26,7 @@ import { Checkbox } from '@/components/ui/Checkbox';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { IconPicker } from '@/components/IconPicker';
+import { useToast } from '@/components/ui/Toast';
 import type { Icon, OS, ToolDetail } from '@/lib/types';
 
 const ALL_OS: OS[] = ['linux', 'macos', 'windows'];
@@ -85,6 +87,9 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
   const patch = usePatchTool(slug);
   const remove = useDeleteTool();
   const setToolIcon = useSetToolIcon(slug);
+  const iconFromUrl = useSetToolIconFromUrl(slug);
+  const { show } = useToast();
+  const [iconUrl, setIconUrl] = useState('');
 
   function handleNameChange(next: string) {
     setName(next);
@@ -133,7 +138,11 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
     }
     create.mutate(body, {
       onSuccess: (created) => {
-        if (icon.type !== 'letter') setToolIcon.mutate(icon);
+        if (iconUrl.trim() !== '') {
+          iconFromUrl.mutate(iconUrl.trim(), {
+            onError: () => show(t('icon.url_failed_after_create')),
+          });
+        } else if (icon.type !== 'letter') setToolIcon.mutate(icon);
         setCreatedSlug(created.slug);
       },
       onError: (err) => setErrors(fieldErrors(err)),
@@ -354,6 +363,8 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
               value={icon}
               onChange={setIcon}
               canUpload={isEdit}
+              stagedUrl={iconUrl}
+              onStageUrl={setIconUrl}
             />
           </div>
         </div>
