@@ -1,5 +1,5 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026 outis (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 #
 # Build:  docker build -t toolbook .
 # Run:    docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data toolbook

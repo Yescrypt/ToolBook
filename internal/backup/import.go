@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
 // Package backup implements SPEC §14's backup zip: Import here restores
 // one (this file is security-critical — zip-slip and decompression-bomb

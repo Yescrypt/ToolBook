@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026 outis (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 #
 # Builds toolbook_<version>_<arch>.deb from an already built binary.
 # Usage: scripts/build-deb.sh <version> <arch: amd64|arm64> <binary> <outdir>

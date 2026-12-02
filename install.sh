@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026 outis (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 #
 # Builds ToolBook from source and installs the `toolbook` command.
 # Nothing is started unless you pass --run. Your data (~/.config/ToolBook) is never touched.

@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026 outis (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 -->
 
 ## What does this PR add or change?
