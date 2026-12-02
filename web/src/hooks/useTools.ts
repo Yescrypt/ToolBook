@@ -112,6 +112,17 @@ export function useUploadToolIcon(slug: string) {
   });
 }
 
+export function useSetToolIconFromUrl(slug: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (url: string) =>
+      apiPost<{ type: string; value: string }>(`/tools/${encodeURIComponent(slug)}/icon/url`, {
+        url,
+      }),
+    onSuccess: () => invalidateToolQueries(qc, slug),
+  });
+}
+
 export function useSetToolIcon(slug: string) {
   const qc = useQueryClient();
   return useMutation({

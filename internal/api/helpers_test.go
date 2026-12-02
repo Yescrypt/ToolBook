@@ -54,7 +54,10 @@ func seedCmd(id, cat, title, command string, risk model.Risk, tg model.TargetKin
 
 // newEnv builds a full server (all middleware) over a temp SQLite file seeded
 // with two core tools: nmap (scanning; categories scan, enum, empty) and curl (web).
-func newEnv(t *testing.T) *env {
+func newEnv(t *testing.T) *env { return newEnvWith(t, nil) }
+
+// newEnvWith is newEnv with a hook to adjust the server config.
+func newEnvWith(t *testing.T, tweak func(*server.Config)) *env {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "api.db")
 	st, err := store.Open(path)
@@ -99,9 +102,13 @@ func newEnv(t *testing.T) *env {
 	if err := os.MkdirAll(filepath.Join(dataDir, "uploads", "icons"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	srv := server.New(server.Config{
+	cfg := server.Config{
 		Addr: testHost, AllowedHosts: map[string]struct{}{testHost: {}}, Version: "test", Store: st, DataDir: dataDir,
-	}, nil, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	}
+	if tweak != nil {
+		tweak(&cfg)
+	}
+	srv := server.New(cfg, nil, nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	ts := httptest.NewServer(srv.Handler())
 	t.Cleanup(ts.Close)
 

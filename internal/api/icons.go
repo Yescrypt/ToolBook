@@ -35,6 +35,7 @@ var iconMIME = map[string]string{"png": "image/png", "webp": "image/webp", "svg"
 func RegisterIconRoutes(mux *http.ServeMux, deps *Deps) {
 	mux.HandleFunc("GET /api/v1/tools/{slug}/icon", deps.handleGetIcon)
 	mux.HandleFunc("PUT /api/v1/tools/{slug}/icon", deps.handlePutIcon)
+	mux.HandleFunc("POST /api/v1/tools/{slug}/icon/url", deps.handleIconFromURL)
 	mux.HandleFunc("GET /api/v1/icons/simpleicons/search", deps.handleSearchSimpleIcons)
 	mux.HandleFunc("GET /api/v1/icons/simpleicons/{slug}", deps.handleGetSimpleIcon)
 }
@@ -123,8 +124,15 @@ func (d *Deps) handlePutIcon(w http.ResponseWriter, r *http.Request) {
 		BadRequest(w, "invalid multipart upload")
 		return
 	}
+	d.finishIcon(w, r, slug, "file", data)
+}
+
+// finishIcon validates the image bytes (type, size, dimensions, SVG
+// sanitizing), stores them as the tool's uploaded icon and answers the request.
+// field names the request field to blame in validation errors.
+func (d *Deps) finishIcon(w http.ResponseWriter, r *http.Request, slug, field string, data []byte) {
 	bad := func(msg string) {
-		ValidationFailed(w, FieldError{Field: "file", Code: "invalid", Message: msg})
+		ValidationFailed(w, FieldError{Field: field, Code: "invalid", Message: msg})
 	}
 	ext := sniffIcon(data)
 	switch ext {
@@ -182,4 +190,36 @@ func (d *Deps) handleSearchSimpleIcons(w http.ResponseWriter, r *http.Request) {
 		limit = min(n, 50)
 	}
 	WriteJSON(w, http.StatusOK, map[string]any{"items": icons.SearchSimpleIcons(q, limit)})
+}
+
+// handleIconFromURL downloads an image the user pointed at (e.g. found through
+// a web search) once and keeps it as the tool's local icon. See iconfetch.go
+// for the SSRF protections.
+func (d *Deps) handleIconFromURL(w http.ResponseWriter, r *http.Request) {
+	slug := r.PathValue("slug")
+	if _, err := d.Store.GetTool(r.Context(), slug); err != nil {
+		fail(w, r, err, "tool not found")
+		return
+	}
+	var req struct {
+		URL string `json:"url"`
+	}
+	if !DecodeJSON(w, r, &req) {
+		return
+	}
+	u, err := parseIconURL(req.URL)
+	if err != nil {
+		ValidationFailed(w, FieldError{Field: "url", Code: "invalid", Message: err.Error()})
+		return
+	}
+	client := d.IconClient
+	if client == nil {
+		client = newIconClient()
+	}
+	data, err := fetchIcon(r.Context(), client, u)
+	if err != nil {
+		ValidationFailed(w, FieldError{Field: "url", Code: "unreachable", Message: err.Error()})
+		return
+	}
+	d.finishIcon(w, r, slug, "url", data)
 }
