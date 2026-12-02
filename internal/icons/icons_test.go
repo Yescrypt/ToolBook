@@ -58,3 +58,20 @@ func TestSearchSimpleIcons(t *testing.T) {
 		t.Fatalf("limit 0 got %v", got)
 	}
 }
+
+func TestBadgeWrapsGlyphOnALightPlate(t *testing.T) {
+	raw, ok := FindSimpleIcon("docker")
+	if !ok {
+		t.Fatal("docker icon missing")
+	}
+	out := string(Badge(raw))
+	if !strings.HasPrefix(out, "<svg") || !strings.Contains(out, "<circle") || !strings.Contains(out, "<path") {
+		t.Fatalf("badge malformed: %.120s", out)
+	}
+	if strings.Count(out, "<svg") != 1 || !strings.HasSuffix(out, "</svg>") {
+		t.Fatal("badge must be one svg document")
+	}
+	if string(Badge([]byte("not svg"))) != "not svg" {
+		t.Fatal("non-svg input must pass through")
+	}
+}
