@@ -26,7 +26,7 @@ while IFS= read -r file; do
     echo "missing authorship header: $file"
     missing=$((missing + 1))
   fi
-done < <(git ls-files -- '*.go' '*.ts' '*.tsx' '*.css' '*.sh' '*.sql' '*.yml' '*.yaml' '*.js' '*.mjs')
+done < <(git ls-files -- '*.go' '*.ts' '*.tsx' '*.css' '*.sh' '*.sql' '*.yml' '*.yaml' '*.js' '*.mjs' '*.ps1')
 
 if [ "$missing" -gt 0 ]; then
   echo "$missing file(s) missing the authorship header (SPEC §19.5)."

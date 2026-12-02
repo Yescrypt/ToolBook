@@ -107,7 +107,6 @@ Browsers: Chrome, Edge, Firefox, Safari, Brave (latest versions).
 
 ToolBook is a single file: no Node.js, Python or database to install.
 
-> **The first release is not published yet** (so the commands below return “Not Found” for now). Until then, build from source (section “Build from source” below). On Windows use WSL2 or Git Bash and run `./install.sh`.
 
 ### 🐧 Debian / Ubuntu / Kali (recommended — updates arrive with `sudo apt update`)
 
@@ -146,22 +145,39 @@ sudo install -m 755 "toolbook_${VERSION}_darwin_arm64" /usr/local/bin/toolbook
 toolbook --version
 ```
 
-### 🪟 Windows (PowerShell)
+### 🪟 Windows
+
+**Easiest — one line.** Press the Windows key, type `PowerShell`, press Enter, paste this and press Enter:
 
 ```powershell
+irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex
+```
+
+It downloads the latest release, **verifies its checksum**, installs it to `%LOCALAPPDATA%\ToolBook`, adds the `toolbook` command, creates a Start Menu shortcut and starts ToolBook (it opens in your browser). Run the same line later to update — your data is kept.
+
+**Don't want to use PowerShell?** Download `toolbook_<version>_windows_amd64.exe` from the [Releases](https://github.com/Yescrypt/ToolBook/releases) page and **double-click it**: a window opens, ToolBook starts and your browser opens. Keep that window open while you use ToolBook; closing it stops the app. Windows SmartScreen may warn about an unsigned program — click **More info → Run anyway**.
+
+<details>
+<summary>Want to read the script first, or install by hand?</summary>
+
+```powershell
+# read it before running it
+irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 -OutFile install.ps1
+notepad install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+# or do every step yourself
 $v   = (Invoke-RestMethod https://api.github.com/repos/Yescrypt/ToolBook/releases/latest).tag_name.TrimStart('v')
-$dir = "$env:LOCALAPPDATA\ToolBook"
-New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = "$env:LOCALAPPDATA\ToolBook"; New-Item -ItemType Directory -Force $dir | Out-Null
 $base = "https://github.com/Yescrypt/ToolBook/releases/download/v$v"
 Invoke-WebRequest "$base/toolbook_${v}_windows_amd64.exe" -OutFile "$dir\toolbook.exe"
 Invoke-WebRequest "$base/SHA256SUMS" -OutFile "$dir\SHA256SUMS"
 $want = ((Select-String "windows_amd64.exe" "$dir\SHA256SUMS").Line -split '\s+')[0]
 if ((Get-FileHash "$dir\toolbook.exe").Hash.ToLower() -ne $want) { throw "checksum mismatch - do not run it" }
-[Environment]::SetEnvironmentVariable("Path", "$([Environment]::GetEnvironmentVariable('Path','User'));$dir", "User")
-& "$dir\toolbook.exe" version     # then open a NEW terminal and just run: toolbook
+& "$dir\toolbook.exe"
 ```
 
-Windows SmartScreen may warn about an unsigned program ("More info" → "Run anyway").
+</details>
 
 ### 🐳 Docker
 
