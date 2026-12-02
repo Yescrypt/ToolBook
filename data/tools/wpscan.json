@@ -1,0 +1,935 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "wpscan",
+    "name": "WPScan",
+    "section": "web",
+    "description": {
+      "uz": "WordPress saytlarini plaginlar, mavzular, foydalanuvchilar va ma'lum zaifliklar bo'yicha tekshiradigan maxsus skaner.",
+      "en": "A WordPress-specific scanner that enumerates plugins, themes, users and checks for known vulnerabilities."
+    },
+    "homepage": "https://wpscan.com",
+    "repo": "https://github.com/wpscanteam/wpscan",
+    "icon": { "type": "simpleicons", "value": "wordpress" },
+    "os": ["linux", "macos"],
+    "install": [
+      { "method": "apt", "command": "sudo apt install -y wpscan" },
+      { "method": "binary", "command": "gem install wpscan" },
+      { "method": "docker", "command": "docker run --rm wpscanteam/wpscan --url {{URL}}" }
+    ],
+    "tags": ["real"]
+  },
+  "categories": [
+    { "slug": "basic", "order": 10, "name": { "uz": "Asosiy skan", "en": "Basic scan" } },
+    { "slug": "detection", "order": 20, "name": { "uz": "Aniqlash rejimlari", "en": "Detection modes" } },
+    { "slug": "enumeration", "order": 30, "name": { "uz": "Enumeratsiya (-e)", "en": "Enumeration (-e)" } },
+    { "slug": "api", "order": 40, "name": { "uz": "API token va zaiflik ma'lumoti", "en": "API token & vulnerability data" } },
+    { "slug": "attacks", "order": 50, "name": { "uz": "Parol va foydalanuvchi hujumlari (faqat ruxsat etilgan nishonlarda)", "en": "Password & user attacks (authorized targets only)" } },
+    { "slug": "network", "order": 60, "name": { "uz": "Tarmoq: proksi, throttling, auth", "en": "Network: proxy, throttling, auth" } },
+    { "slug": "output", "order": 70, "name": { "uz": "Chiqish formatlari", "en": "Output formats" } },
+    { "slug": "misc", "order": 80, "name": { "uz": "Boshqa sozlamalar", "en": "Other settings" } }
+  ],
+  "commands": [
+    {
+      "id": "01M8V5F8CV7MEW3S4REAPH5Z09",
+      "category": "basic",
+      "title": { "uz": "Oddiy skan", "en": "Basic scan" },
+      "command": "wpscan --url {{URL}}",
+      "explanation": {
+        "uz": { "summary": "WordPress versiyasini, standart enumeratsiya natijalarini va ma'lum zaifliklarni tekshirish uchun standart skan ishga tushiradi.", "flags": [{ "flag": "--url", "desc": "Skanerlanadigan WordPress sayt manzili." }], "example": "wpscan --url https://example.com" },
+        "en": { "summary": "Runs the default scan to detect the WordPress version, standard enumeration results and known vulnerabilities.", "flags": [{ "flag": "--url", "desc": "Target WordPress site address." }], "example": "wpscan --url https://example.com" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8DMTJD9A9GVKP8DYB3W",
+      "category": "basic",
+      "title": { "uz": "Bannerni ko'rsatmasdan skan", "en": "Scan without the banner" },
+      "command": "wpscan --url {{URL}} --no-banner",
+      "explanation": {
+        "uz": { "summary": "ASCII banner chiqishini o'chiradi; chiqishni skriptda parse qilish yoki loglarni toza saqlashda qulay.", "flags": [{ "flag": "--no-banner", "desc": "Boshlanish ASCII bannerini ko'rsatmaydi." }], "example": "wpscan --url https://example.com --no-banner" },
+        "en": { "summary": "Suppresses the ASCII banner output; useful when parsing output in scripts or keeping logs clean.", "flags": [{ "flag": "--no-banner", "desc": "Hides the startup ASCII banner." }], "example": "wpscan --url https://example.com --no-banner" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8ETYQDD8BKRRGZXSX6X",
+      "category": "basic",
+      "title": { "uz": "Verbose rejimda skan", "en": "Scan in verbose mode" },
+      "command": "wpscan --url {{URL}} -v",
+      "explanation": {
+        "uz": { "summary": "So'rovlar va topilgan natijalar haqida batafsil chiqish beradi; skan nima uchun kutilganidan boshqacha natija berayotganini tushunishda yordam beradi.", "flags": [{ "flag": "-v", "desc": "Verbose rejim." }], "example": "wpscan --url https://example.com -v" },
+        "en": { "summary": "Gives detailed output about requests and findings; helps understand why a scan behaves differently than expected.", "flags": [{ "flag": "-v", "desc": "Verbose mode." }], "example": "wpscan --url https://example.com -v" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8FK9VGZ31N8K9W7HJAT",
+      "category": "basic",
+      "title": { "uz": "WordPress tekshirishni majburlab o'tkazib yuborish", "en": "Force the scan past WordPress/403 detection" },
+      "command": "wpscan --url {{URL}} --force",
+      "explanation": {
+        "uz": { "summary": "Nishon WordPress ekanligini tasdiqlamasa yoki 403 qaytarsa ham, skanni davom ettirishga majburlaydi; WAF orqasidagi saytlarda ehtiyot bilan ishlatiladi.", "flags": [{ "flag": "--force", "desc": "Nishon WordPress'ni ishlatayotganini yoki 403 qaytarmayotganini tekshirmasdan davom etadi." }], "example": "wpscan --url https://example.com --force" },
+        "en": { "summary": "Forces the scan to continue even if the target doesn't confirm it's WordPress or returns a 403; use carefully on sites behind a WAF.", "flags": [{ "flag": "--force", "desc": "Skips the check for whether the target is running WordPress or returns 403." }], "example": "wpscan --url https://example.com --force" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8GJ4KTYA7PG0GXG3GHE",
+      "category": "basic",
+      "title": { "uz": "Ma'lumotlar bazasini yangilash", "en": "Update the vulnerability database" },
+      "command": "wpscan --update",
+      "explanation": {
+        "uz": { "summary": "WPScan'ning mahalliy zaifliklar ma'lumotlar bazasini (plaginlar/mavzular/core uchun) eng so'nggi holatga yangilaydi; skan sifatini ta'minlash uchun muntazam ishlatish kerak.", "flags": [{ "flag": "--update", "desc": "Faqat ma'lumotlar bazasini yangilaydi, skan qilmaydi." }], "example": "wpscan --update" },
+        "en": { "summary": "Updates WPScan's local vulnerability database (for plugins/themes/core) to the latest state; run regularly to keep scan results accurate.", "flags": [{ "flag": "--update", "desc": "Only updates the database, does not scan a target." }], "example": "wpscan --update" }
+      },
+      "targets": [],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8HBQ7NBS9ZCQGZ2FJAH",
+      "category": "detection",
+      "title": { "uz": "Passiv aniqlash rejimi", "en": "Passive detection mode" },
+      "command": "wpscan --url {{URL}} --detection-mode passive",
+      "explanation": {
+        "uz": { "summary": "Faqat oddiy HTTP so'rovlardan foydalanib, agressiv tekshirishlarsiz aniqlaydi; kamroq izoshtirilgan, lekin ba'zi plagin/mavzu versiyalarini aniqlay olmasligi mumkin.", "flags": [{ "flag": "--detection-mode", "desc": "Aniqlash agressivligi: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --detection-mode passive" },
+        "en": { "summary": "Detects using only ordinary HTTP requests without aggressive probing; leaves fewer traces but may miss some plugin/theme versions.", "flags": [{ "flag": "--detection-mode", "desc": "Detection aggressiveness: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --detection-mode passive" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8J57MAFF0J2SNTTWTYR",
+      "category": "detection",
+      "title": { "uz": "Agressiv aniqlash rejimi", "en": "Aggressive detection mode" },
+      "command": "wpscan --url {{URL}} --detection-mode aggressive",
+      "explanation": {
+        "uz": { "summary": "Ko'proq so'rov yuborib, fingerprinting aniqligini oshiradi; natijalar to'liqroq bo'ladi, ammo WAF/IDS'ga ko'proq tushadi.", "flags": [{ "flag": "--detection-mode", "desc": "Aniqlash agressivligi: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --detection-mode aggressive" },
+        "en": { "summary": "Sends more probing requests to improve fingerprinting accuracy; more complete results but more likely to trip a WAF/IDS.", "flags": [{ "flag": "--detection-mode", "desc": "Detection aggressiveness: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --detection-mode aggressive" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "noisy"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8K5D24RFZZ062M5TCME",
+      "category": "detection",
+      "title": { "uz": "Yashirin skan (stealthy alias)", "en": "Stealthy scan (alias)" },
+      "command": "wpscan --url {{URL}} --stealthy",
+      "explanation": {
+        "uz": { "summary": "--random-user-agent va --detection-mode passive'ning qisqa yozilishi; kamroq diqqat tortib skanerlash uchun.", "flags": [{ "flag": "--stealthy", "desc": "--random-user-agent --detection-mode passive uchun alias." }], "example": "wpscan --url https://example.com --stealthy" },
+        "en": { "summary": "A shorthand for --random-user-agent plus --detection-mode passive, for a less conspicuous scan.", "flags": [{ "flag": "--stealthy", "desc": "Alias for --random-user-agent --detection-mode passive." }], "example": "wpscan --url https://example.com --stealthy" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8MEAQ9SKQXGB3ZTX79K",
+      "category": "detection",
+      "title": { "uz": "Plagin aniqlash rejimini alohida sozlash", "en": "Set plugin detection mode separately" },
+      "command": "wpscan --url {{URL}} --plugins-detection aggressive",
+      "explanation": {
+        "uz": { "summary": "Umumiy --detection-mode'dan farqli ravishda, faqat plaginlarni topish uchun agressivlikni belgilaydi.", "flags": [{ "flag": "--plugins-detection", "desc": "Plaginlarni enumeratsiya qilish uchun maxsus rejim: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --plugins-detection aggressive" },
+        "en": { "summary": "Overrides the overall --detection-mode for plugin discovery specifically.", "flags": [{ "flag": "--plugins-detection", "desc": "Dedicated mode for plugin enumeration: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --plugins-detection aggressive" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8N8P9AE9Q6K7W7JCVTB",
+      "category": "detection",
+      "title": { "uz": "Plagin versiyasini aniqlash rejimini sozlash", "en": "Set plugin version detection mode" },
+      "command": "wpscan --url {{URL}} --plugins-version-detection aggressive",
+      "explanation": {
+        "uz": { "summary": "Topilgan plaginlar uchun versiyani aniqlashtirish bosqichining agressivligini belgilaydi; aniqroq versiya zaiflik moslashtirish uchun foydali.", "flags": [{ "flag": "--plugins-version-detection", "desc": "Plagin versiyasini tekshirish rejimi: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --plugins-version-detection aggressive" },
+        "en": { "summary": "Sets how aggressively WPScan tries to pin down the exact version of each found plugin, for more accurate vulnerability matching.", "flags": [{ "flag": "--plugins-version-detection", "desc": "Mode for plugin version checking: mixed, passive, aggressive." }], "example": "wpscan --url https://example.com --plugins-version-detection aggressive" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8P09QNRZT0B46FFEQE6",
+      "category": "enumeration",
+      "title": { "uz": "Standart enumeratsiya to'plami", "en": "Default enumeration set" },
+      "command": "wpscan --url {{URL}} -e vp,vt,tt,cb,dbe,bf,u,m",
+      "explanation": {
+        "uz": { "summary": "Zaif plagin/mavzular, timthumb'lar, konfiguratsiya zahira fayllari, db eksportlari, backup papkalari, foydalanuvchi va media ID'larini bitta skanda tekshiradi — bu -e berilmaganda ishlaydigan standart to'plam.", "flags": [{ "flag": "-e", "desc": "Enumeratsiya turlari, vergul bilan ajratilgan (vp, vt, tt, cb, dbe, bf, u, m va h.k.)." }], "example": "wpscan --url https://example.com -e vp,vt,tt,cb,dbe,bf,u,m" },
+        "en": { "summary": "Checks vulnerable plugins/themes, timthumbs, config backups, DB exports, backup folders, and user/media IDs in one scan — the default set when -e has no value.", "flags": [{ "flag": "-e", "desc": "Comma-separated enumeration types (vp, vt, tt, cb, dbe, bf, u, m, etc.)." }], "example": "wpscan --url https://example.com -e vp,vt,tt,cb,dbe,bf,u,m" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8PQR5QYFWE09YZ9YERS",
+      "category": "enumeration",
+      "title": { "uz": "Faqat zaif plaginlarni enumeratsiya qilish", "en": "Enumerate only vulnerable plugins" },
+      "command": "wpscan --url {{URL}} -e vp",
+      "explanation": {
+        "uz": { "summary": "Faqat ma'lum zaifliklari bo'lgan plaginlarni qidiradi; to'liq plagin ro'yxatiga nisbatan tezroq va kamroq so'rov yuboradi.", "flags": [{ "flag": "-e vp", "desc": "Faqat zaif plaginlar." }], "example": "wpscan --url https://example.com -e vp" },
+        "en": { "summary": "Only looks for plugins with known vulnerabilities; faster and fewer requests than enumerating all plugins.", "flags": [{ "flag": "-e vp", "desc": "Vulnerable plugins only." }], "example": "wpscan --url https://example.com -e vp" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8QW1NQD3MB1WPQGB5ZZ",
+      "category": "enumeration",
+      "title": { "uz": "Barcha plaginlarni enumeratsiya qilish", "en": "Enumerate all plugins" },
+      "command": "wpscan --url {{URL}} -e ap",
+      "explanation": {
+        "uz": { "summary": "O'rnatilgan har bir plaginni (zaif bo'lishi shart emas) topishga harakat qiladi; ap, vp, p guruhlaridan faqat bittasi bir vaqtda ishlatilishi mumkin.", "flags": [{ "flag": "-e ap", "desc": "Barcha plaginlar (vulnerable yoki popular bilan birgalikda ishlatilmaydi)." }], "example": "wpscan --url https://example.com -e ap" },
+        "en": { "summary": "Tries to discover every installed plugin, not just vulnerable ones; vp/ap/p are mutually exclusive choices.", "flags": [{ "flag": "-e ap", "desc": "All plugins (cannot be combined with vulnerable or popular)." }], "example": "wpscan --url https://example.com -e ap" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "noisy"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8RVB4BC6W0R7K2YT98D",
+      "category": "enumeration",
+      "title": { "uz": "Mashhur plaginlarni enumeratsiya qilish", "en": "Enumerate popular plugins" },
+      "command": "wpscan --url {{URL}} -e p",
+      "explanation": {
+        "uz": { "summary": "Eng ko'p tarqalgan plaginlar ro'yxati bo'yicha tekshiradi; barcha plaginlarni qidirishdan tezroq, lekin kamroq qamrov beradi.", "flags": [{ "flag": "-e p", "desc": "Mashhur plaginlar ro'yxati bo'yicha tekshirish." }], "example": "wpscan --url https://example.com -e p" },
+        "en": { "summary": "Checks against a list of commonly used plugins; faster than scanning all plugins but with less coverage.", "flags": [{ "flag": "-e p", "desc": "Checks the list of popular plugins." }], "example": "wpscan --url https://example.com -e p" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8SYENPV3GGBJHYADK6M",
+      "category": "enumeration",
+      "title": { "uz": "Zaif mavzularni enumeratsiya qilish", "en": "Enumerate vulnerable themes" },
+      "command": "wpscan --url {{URL}} -e vt",
+      "explanation": {
+        "uz": { "summary": "Ma'lum zaifliklarga ega mavzularni qidiradi; vt, at, t guruhlaridan faqat bittasi bir vaqtda ishlatiladi.", "flags": [{ "flag": "-e vt", "desc": "Faqat zaif mavzular." }], "example": "wpscan --url https://example.com -e vt" },
+        "en": { "summary": "Looks for themes with known vulnerabilities; vt/at/t are mutually exclusive choices.", "flags": [{ "flag": "-e vt", "desc": "Vulnerable themes only." }], "example": "wpscan --url https://example.com -e vt" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8TWQG2GDZTR6RJVM4W2",
+      "category": "enumeration",
+      "title": { "uz": "Barcha mavzularni enumeratsiya qilish", "en": "Enumerate all themes" },
+      "command": "wpscan --url {{URL}} -e at",
+      "explanation": {
+        "uz": { "summary": "O'rnatilgan har bir mavzuni (zaif bo'lishi shart emas) topishga harakat qiladi.", "flags": [{ "flag": "-e at", "desc": "Barcha mavzular." }], "example": "wpscan --url https://example.com -e at" },
+        "en": { "summary": "Tries to discover every installed theme, not just vulnerable ones.", "flags": [{ "flag": "-e at", "desc": "All themes." }], "example": "wpscan --url https://example.com -e at" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "noisy"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8W8H1PD8P5Y04ZBT8FX",
+      "category": "enumeration",
+      "title": { "uz": "Timthumb zaifliklarini tekshirish", "en": "Check for timthumb vulnerabilities" },
+      "command": "wpscan --url {{URL}} -e tt",
+      "explanation": {
+        "uz": { "summary": "Rasm o'lchamlarini o'zgartirish uchun ishlatilgan eski timthumb skriptlarining ma'lum zaif nusxalarini qidiradi.", "flags": [{ "flag": "-e tt", "desc": "Timthumb skriptlarini enumeratsiya qilish." }], "example": "wpscan --url https://example.com -e tt" },
+        "en": { "summary": "Looks for known-vulnerable copies of the old timthumb image-resizing script.", "flags": [{ "flag": "-e tt", "desc": "Enumerates timthumb scripts." }], "example": "wpscan --url https://example.com -e tt" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8XMCTCE1A6WBT6J500A",
+      "category": "enumeration",
+      "title": { "uz": "Konfiguratsiya zahira fayllarini qidirish", "en": "Look for config backup files" },
+      "command": "wpscan --url {{URL}} -e cb",
+      "explanation": {
+        "uz": { "summary": "wp-config.php kabi fayllarning oddiy zahira nomlarini (.bak, ~, .old va h.k.) sinab, ochiq qolgan nusxalarini topadi.", "flags": [{ "flag": "-e cb", "desc": "Konfiguratsiya zahira fayllarini enumeratsiya qilish." }], "example": "wpscan --url https://example.com -e cb" },
+        "en": { "summary": "Tries common backup-name variants of files like wp-config.php (.bak, ~, .old, etc.) to find exposed copies.", "flags": [{ "flag": "-e cb", "desc": "Enumerates config backup files." }], "example": "wpscan --url https://example.com -e cb" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8YSZV20THW5SGG44B3M",
+      "category": "enumeration",
+      "title": { "uz": "DB eksport fayllarini qidirish", "en": "Look for database export files" },
+      "command": "wpscan --url {{URL}} -e dbe",
+      "explanation": {
+        "uz": { "summary": "Ochiq qolgan SQL dump yoki database eksport fayllarini topishga harakat qiladi; topilsa, juda jiddiy ma'lumot sizishi hisoblanadi.", "flags": [{ "flag": "-e dbe", "desc": "Db eksport fayllarini enumeratsiya qilish." }], "example": "wpscan --url https://example.com -e dbe" },
+        "en": { "summary": "Attempts to find exposed SQL dumps or database export files; a serious information disclosure if found.", "flags": [{ "flag": "-e dbe", "desc": "Enumerates DB export files." }], "example": "wpscan --url https://example.com -e dbe" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F8ZW0CKBME1ZHBJN1B5M",
+      "category": "enumeration",
+      "title": { "uz": "Zahira papkalarini qidirish", "en": "Look for backup folders" },
+      "command": "wpscan --url {{URL}} -e bf",
+      "explanation": {
+        "uz": { "summary": "backup, old, bak kabi nomlardagi ochiq papkalarni sinab ko'radi, ular ichida manba kod yoki maxfiy fayllar qolgan bo'lishi mumkin.", "flags": [{ "flag": "-e bf", "desc": "Zahira papkalarini enumeratsiya qilish." }], "example": "wpscan --url https://example.com -e bf" },
+        "en": { "summary": "Probes commonly named folders (backup, old, bak) that might expose leftover source code or sensitive files.", "flags": [{ "flag": "-e bf", "desc": "Enumerates backup folders." }], "example": "wpscan --url https://example.com -e bf" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F911Q6TAJQ2S0QFRTP23",
+      "category": "enumeration",
+      "title": { "uz": "Foydalanuvchi ID diapazonini enumeratsiya qilish", "en": "Enumerate a user ID range" },
+      "command": "wpscan --url {{URL}} -e u1-20",
+      "explanation": {
+        "uz": { "summary": "Berilgan foydalanuvchi ID diapazonini author-sitemap yoki REST API orqali tekshirib, foydalanuvchi nomlarini ochadi; parol hujumidan oldingi odatiy qadam.", "flags": [{ "flag": "-e u", "desc": "Foydalanuvchi ID diapazoni, masalan u1-20." }], "example": "wpscan --url https://example.com -e u1-20" },
+        "en": { "summary": "Walks a given user-ID range via author sitemaps or the REST API to reveal usernames; a common step before a password attack.", "flags": [{ "flag": "-e u", "desc": "User ID range, e.g. u1-20." }], "example": "wpscan --url https://example.com -e u1-20" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F924NPWAHNT9J5XE39E2",
+      "category": "enumeration",
+      "title": { "uz": "Media ID diapazonini enumeratsiya qilish", "en": "Enumerate a media ID range" },
+      "command": "wpscan --url {{URL}} -e m1-100",
+      "explanation": {
+        "uz": { "summary": "Media (attachment) ID'lari orqali yuklangan fayllarni topadi; Permalink sozlamasi 'Plain' bo'lmasa, bu usul ishlamasligi mumkin.", "flags": [{ "flag": "-e m", "desc": "Media ID diapazoni, masalan m1-100." }], "example": "wpscan --url https://example.com -e m1-100" },
+        "en": { "summary": "Discovers uploaded media (attachments) by ID; this method may not work unless the Permalink setting is set to 'Plain'.", "flags": [{ "flag": "-e m", "desc": "Media ID range, e.g. m1-100." }], "example": "wpscan --url https://example.com -e m1-100" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F936AETHYGP7FP03FAJM",
+      "category": "enumeration",
+      "title": { "uz": "Mazmunga asoslangan natijalarni istisno qilish", "en": "Exclude content-based matches" },
+      "command": "wpscan --url {{URL}} --exclude-content-based \"not found\"",
+      "explanation": {
+        "uz": { "summary": "Sarlavha yoki javob tanasida berilgan matn/regexga mos keladigan javoblarni enumeratsiya natijalaridan chetlab o'tadi; false-positive'larni kamaytirish uchun.", "flags": [{ "flag": "--exclude-content-based", "desc": "Berilgan regexp yoki matnga mos keladigan javoblarni hisobga olmaydi." }], "example": "wpscan --url https://example.com -e ap --exclude-content-based \"not found\"" },
+        "en": { "summary": "Skips responses matching a given regex/string in headers or body during enumeration; reduces false positives.", "flags": [{ "flag": "--exclude-content-based", "desc": "Excludes responses matching the given regexp or string." }], "example": "wpscan --url https://example.com -e ap --exclude-content-based \"not found\"" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F945YSKFZNBK5MMQ84FX",
+      "category": "enumeration",
+      "title": { "uz": "Shubhali foydalanuvchi nomlarini istisno qilish", "en": "Exclude suspicious usernames" },
+      "command": "wpscan --url {{URL}} -e u --exclude-usernames \"admin-ajax\"",
+      "explanation": {
+        "uz": { "summary": "Noto'g'ri aniqlangan yoki tizim foydalanuvchi nomlariga mos keladigan yozuvlarni foydalanuvchi enumeratsiyasi natijalaridan chiqarib tashlaydi.", "flags": [{ "flag": "--exclude-usernames", "desc": "Berilgan regexp/matnga mos keladigan foydalanuvchi nomlarini istisno qiladi." }], "example": "wpscan --url https://example.com -e u --exclude-usernames \"admin-ajax\"" },
+        "en": { "summary": "Filters out entries matching a given string/regex from the username enumeration results, e.g. system account noise.", "flags": [{ "flag": "--exclude-usernames", "desc": "Excludes usernames matching the given regex/string." }], "example": "wpscan --url https://example.com -e u --exclude-usernames \"admin-ajax\"" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FBEZS4WARK89DR96PFJ4",
+      "category": "api",
+      "title": { "uz": "API token bilan zaiflik ma'lumotini ko'rsatish", "en": "Show vulnerability data with an API token" },
+      "command": "wpscan --url {{URL}} --api-token <TOKEN>",
+      "explanation": {
+        "uz": { "summary": "WPScan xizmatidan olingan API token orqali topilgan plagin/mavzu/core versiyalari uchun to'liq zaiflik tafsilotlarini (CVE, og'irlik darajasi, tuzatish) ko'rsatadi.", "flags": [{ "flag": "--api-token", "desc": "WPScan xizmati profilidan olingan API tokeni." }], "example": "wpscan --url https://example.com --api-token <TOKEN>" },
+        "en": { "summary": "Uses a WPScan API token (from the WPScan web service) to display full vulnerability details — CVE, severity, fix — for detected plugin/theme/core versions.", "flags": [{ "flag": "--api-token", "desc": "WPScan API token obtained from the WPScan web service profile." }], "example": "wpscan --url https://example.com --api-token <TOKEN>" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FD65XDWQH1KWVAYM2EE3",
+      "category": "api",
+      "title": { "uz": "WordPress admin autentifikatsiyasi bilan rasmiy inventarizatsiya", "en": "Authoritative inventory via WordPress admin auth" },
+      "command": "wpscan --url {{URL}} --wp-auth {{USER}}:<TOKEN>",
+      "explanation": {
+        "uz": { "summary": "WordPress Application Password orqali REST API'dan o'rnatilgan plagin/mavzularning aniq ro'yxatini oladi; bu -e orqali taxminiy enumeratsiyani chetlab o'tadi. Parol WP >= 5.6 da Users -> Profile -> Application Passwords'da yaratiladi, oddiy login paroli qabul qilinmaydi.", "flags": [{ "flag": "--wp-auth", "desc": "login:application_password formatida WordPress autentifikatsiyasi." }], "example": "wpscan --url https://example.com --wp-auth admin:<TOKEN>" },
+        "en": { "summary": "Uses a WordPress Application Password to query the REST API for an authoritative plugin/theme inventory, bypassing -e guesswork. Only works with an Application Password (WP >= 5.6, created under Users -> Profile), a normal login password is rejected.", "flags": [{ "flag": "--wp-auth", "desc": "WordPress credentials in login:application_password form." }], "example": "wpscan --url https://example.com --wp-auth admin:<TOKEN>" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FEPHZJZ43FTD2111MN0K",
+      "category": "attacks",
+      "title": { "uz": "Parol hujumi (faqat ruxsat etilgan nishonlarda)", "en": "Password attack (authorized targets only)" },
+      "command": "wpscan --url {{URL}} -U {{USER}} -P {{PASSLIST}}",
+      "explanation": {
+        "uz": { "summary": "Berilgan foydalanuvchi nomi(lari) va parol ro'yxati bilan wp-login/XML-RPC orqali brute-force sinab ko'radi. Faqat yozma ruxsat (rules of engagement) mavjud bo'lgan nishonlarda ishlatiladi.", "flags": [{ "flag": "-U", "desc": "Sinaladigan foydalanuvchi nomi(lari), vergul bilan yoki fayl sifatida." }, { "flag": "-P", "desc": "Parollar ro'yxati fayli." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}}" },
+        "en": { "summary": "Brute-forces login via wp-login/XML-RPC using the given username(s) and a password list. Only for targets with documented, written authorization (rules of engagement).", "flags": [{ "flag": "-U", "desc": "Username(s) to try, comma-separated or a file." }, { "flag": "-P", "desc": "Password list file." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}}" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FG824MY6MRWRP2VBWAC5",
+      "category": "attacks",
+      "title": { "uz": "Parol ro'yxatidan foydalanuvchini ham chiqarib olish", "en": "Discover usernames while running a password list" },
+      "command": "wpscan --url {{URL}} -P {{PASSLIST}}",
+      "explanation": {
+        "uz": { "summary": "-U berilmasa, WPScan avval foydalanuvchi enumeratsiyasini bajarib, topilgan har bir nom uchun parollarni sinaydi. Faqat ruxsat etilgan nishonlarda.", "flags": [{ "flag": "-P", "desc": "Parollar ro'yxati fayli; -U yo'q bo'lsa foydalanuvchilar avtomatik enumeratsiya qilinadi." }], "example": "wpscan --url https://example.com -P {{PASSLIST}}" },
+        "en": { "summary": "Without -U, WPScan first enumerates usernames and then tries the password list against each one found. Only for authorized targets.", "flags": [{ "flag": "-P", "desc": "Password list file; usernames are auto-enumerated if -U is omitted." }], "example": "wpscan --url https://example.com -P {{PASSLIST}}" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FHNZ6MM1ZFW4SD3Y6E92",
+      "category": "attacks",
+      "title": { "uz": "Hujum usulini aniq belgilash", "en": "Force a specific password attack method" },
+      "command": "wpscan --url {{URL}} -U {{USER}} -P {{PASSLIST}} --password-attack xmlrpc",
+      "explanation": {
+        "uz": { "summary": "Avtomatik aniqlash o'rniga brute-force uchun aynan qaysi transportdan (wp-login formasi, XML-RPC yoki XML-RPC multicall) foydalanishni belgilaydi. multicall faqat WordPress < 4.4 versiyalarida ishlaydi. Faqat ruxsat etilgan nishonlarda.", "flags": [{ "flag": "--password-attack", "desc": "Majburan tanlanadigan usul: wp-login, xmlrpc, xmlrpc-multicall." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --password-attack xmlrpc" },
+        "en": { "summary": "Instead of auto-detecting, forces which transport (wp-login form, XML-RPC or XML-RPC multicall) is used for the brute-force. Multicall only works on WordPress < 4.4. Only for authorized targets.", "flags": [{ "flag": "--password-attack", "desc": "Forced attack method: wp-login, xmlrpc, xmlrpc-multicall." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --password-attack xmlrpc" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9A30J5Q7XNNR9C3D82K",
+      "category": "attacks",
+      "title": { "uz": "Wordlist'ning bir qismini o'tkazib yuborish", "en": "Skip ahead in the wordlist" },
+      "command": "wpscan --url {{URL}} -U {{USER}} -P {{PASSLIST}} --wordlist-skip 5000",
+      "explanation": {
+        "uz": { "summary": "Uzilgan brute-force sessiyasini wordlist'dagi ma'lum qatordan boshlab davom ettirish imkonini beradi.", "flags": [{ "flag": "--wordlist-skip", "desc": "Wordlist'dagi birinchi N parolni o'tkazib yuboradi (N+1-qatordan davom etadi)." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --wordlist-skip 5000" },
+        "en": { "summary": "Lets an interrupted brute-force session resume from a known line in the wordlist.", "flags": [{ "flag": "--wordlist-skip", "desc": "Skips the first N passwords in the wordlist (resumes from line N+1)." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --wordlist-skip 5000" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9B4EDJ1JBZN74F2GKMQ",
+      "category": "attacks",
+      "title": { "uz": "Multicall uchun maksimal parol sonini sozlash", "en": "Tune the multicall max password batch size" },
+      "command": "wpscan --url {{URL}} -U {{USER}} -P {{PASSLIST}} --password-attack xmlrpc-multicall --multicall-max-passwords 200",
+      "explanation": {
+        "uz": { "summary": "XML-RPC multicall hujumida bir so'rovda yuborilgan parollar sonini kamaytirib, serverni haddan tashqari yuklamaslik yoki aniqlashdan saqlanishga yordam beradi.", "flags": [{ "flag": "--multicall-max-passwords", "desc": "Bitta XML-RPC multicall so'rovida yuboriladigan maksimal parol soni." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --password-attack xmlrpc-multicall --multicall-max-passwords 200" },
+        "en": { "summary": "Lowers how many passwords are batched into a single XML-RPC multicall request, reducing load on the server or detection footprint.", "flags": [{ "flag": "--multicall-max-passwords", "desc": "Maximum number of passwords sent per XML-RPC multicall request." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --password-attack xmlrpc-multicall --multicall-max-passwords 200" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9BZ6QXTYZNSWFBJ17EW",
+      "category": "attacks",
+      "title": { "uz": "Boshqa login URI bilan parol hujumi", "en": "Password attack with a custom login URI" },
+      "command": "wpscan --url {{URL}} -U {{USER}} -P {{PASSLIST}} --login-uri /custom-login.php",
+      "explanation": {
+        "uz": { "summary": "wp-login.php ko'chirilgan yoki yashirilgan bo'lsa, haqiqiy login sahifasi manzilini ko'rsatadi.", "flags": [{ "flag": "--login-uri", "desc": "Login sahifasining URI, agar /wp-login.php dan farq qilsa." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --login-uri /custom-login.php" },
+        "en": { "summary": "Points to the real login page when wp-login.php has been moved or hidden.", "flags": [{ "flag": "--login-uri", "desc": "URI of the login page if different from /wp-login.php." }], "example": "wpscan --url https://example.com -U admin -P {{PASSLIST}} --login-uri /custom-login.php" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "attack",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9CS58VPJDNGGZ9H1M1M",
+      "category": "network",
+      "title": { "uz": "Max thread sonini sozlash", "en": "Set the max thread count" },
+      "command": "wpscan --url {{URL}} -t {{THREADS}}",
+      "explanation": {
+        "uz": { "summary": "Parallel so'rovlar sonini belgilaydi; yuqori qiymat skanni tezlashtiradi, lekin serverni ko'proq yuklaydi va aniqlanish xavfini oshiradi.", "flags": [{ "flag": "-t", "desc": "Ishlatiladigan maksimal thread soni (standart 5)." }], "example": "wpscan --url https://example.com -t 10" },
+        "en": { "summary": "Controls the number of parallel requests; a higher value speeds up the scan but loads the server more and raises detection risk.", "flags": [{ "flag": "-t", "desc": "Maximum threads to use (default 5)." }], "example": "wpscan --url https://example.com -t 10" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9DM67BJ879GXRSXP2JR",
+      "category": "network",
+      "title": { "uz": "So'rovlar orasiga kechikish qo'shish (throttling)", "en": "Throttle requests with a delay" },
+      "command": "wpscan --url {{URL}} --throttle 2000",
+      "explanation": {
+        "uz": { "summary": "Har bir so'rov orasida millisekund kechikish qo'yadi va avtomatik ravishda thread sonini 1'ga tushiradi; WAF/rate-limitdan saqlanish uchun yashirinroq skan.", "flags": [{ "flag": "--throttle", "desc": "So'rovlar orasidagi kechikish (millisekund); ishlatilsa thread soni 1'ga o'rnatiladi." }], "example": "wpscan --url https://example.com --throttle 2000" },
+        "en": { "summary": "Inserts a millisecond delay between requests and forces threads to 1; makes the scan stealthier against WAFs/rate limiting.", "flags": [{ "flag": "--throttle", "desc": "Milliseconds to wait between requests; forces max threads to 1 when used." }], "example": "wpscan --url https://example.com --throttle 2000" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9ECS32F5J1PQ66ECWNB",
+      "category": "network",
+      "title": { "uz": "HTTP proksi orqali skan", "en": "Scan through an HTTP proxy" },
+      "command": "wpscan --url {{URL}} --proxy http://{{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": { "summary": "Barcha so'rovlarni ko'rsatilgan proksi orqali yo'naltiradi; Burp kabi vositalar orqali trafikni kuzatish uchun ham ishlatiladi.", "flags": [{ "flag": "--proxy", "desc": "protocol://IP:port formatidagi proksi; cURL qo'llab-quvvatlashiga qarab http/socks4/socks5 bo'lishi mumkin." }], "example": "wpscan --url https://example.com --proxy http://10.0.0.1:8080" },
+        "en": { "summary": "Routes every request through the given proxy; also used to inspect traffic via tools like Burp.", "flags": [{ "flag": "--proxy", "desc": "Proxy in protocol://IP:port form; http/socks4/socks5 depending on cURL support." }], "example": "wpscan --url https://example.com --proxy http://10.0.0.1:8080" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9FCN58WWBN50TMA9BSD",
+      "category": "network",
+      "title": { "uz": "Autentifikatsiyali proksi orqali skan", "en": "Scan through an authenticated proxy" },
+      "command": "wpscan --url {{URL}} --proxy http://{{IP}}:{{PORT}} --proxy-auth {{USER}}:<TOKEN>",
+      "explanation": {
+        "uz": { "summary": "Login/parol talab qiladigan proksi orqali ulanishni ta'minlaydi.", "flags": [{ "flag": "--proxy-auth", "desc": "login:password formatida proksi autentifikatsiyasi." }], "example": "wpscan --url https://example.com --proxy http://10.0.0.1:8080 --proxy-auth user:<TOKEN>" },
+        "en": { "summary": "Authenticates to a proxy that requires a login/password before forwarding requests.", "flags": [{ "flag": "--proxy-auth", "desc": "Proxy authentication in login:password form." }], "example": "wpscan --url https://example.com --proxy http://10.0.0.1:8080 --proxy-auth user:<TOKEN>" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9GGT2MJF3KKQ4RNG8SX",
+      "category": "network",
+      "title": { "uz": "Proksini faqat nishonga qo'llash", "en": "Apply the proxy only to the target" },
+      "command": "wpscan --url {{URL}} --proxy http://{{IP}}:{{PORT}} --proxy-target-only",
+      "explanation": {
+        "uz": { "summary": "Proksi faqat nishon saytga yuboriladigan so'rovlarga qo'llanadi, WPScan API va ma'lumotlar bazasiga so'rovlar to'g'ridan-to'g'ri ketadi.", "flags": [{ "flag": "--proxy-target-only", "desc": "Proksi faqat nishonga ketadigan so'rovlar uchun ishlatiladi, --proxy mavjud bo'lishini talab qiladi." }], "example": "wpscan --url https://example.com --proxy http://10.0.0.1:8080 --proxy-target-only" },
+        "en": { "summary": "Limits the proxy to requests made against the target site; requests to the WPScan API and database go out directly.", "flags": [{ "flag": "--proxy-target-only", "desc": "Applies the proxy only to target requests; requires --proxy to be set." }], "example": "wpscan --url https://example.com --proxy http://10.0.0.1:8080 --proxy-target-only" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9HEP083QN28572X8GKN",
+      "category": "network",
+      "title": { "uz": "Basic HTTP autentifikatsiya bilan skan", "en": "Scan with basic HTTP authentication" },
+      "command": "wpscan --url {{URL}} --http-auth {{USER}}:<TOKEN>",
+      "explanation": {
+        "uz": { "summary": "Sayt bosqichida (masalan .htaccess) o'rnatilgan Basic Auth himoyasini bypass qilib skan qiladi.", "flags": [{ "flag": "--http-auth", "desc": "login:password formatidagi Basic HTTP autentifikatsiya; $ belgisi escape qilinishi kerak." }], "example": "wpscan --url https://example.com --http-auth admin:<TOKEN>" },
+        "en": { "summary": "Scans past a site-level Basic Auth gate (e.g. set via .htaccess).", "flags": [{ "flag": "--http-auth", "desc": "Basic HTTP authentication in login:password form; escape any $ character." }], "example": "wpscan --url https://example.com --http-auth admin:<TOKEN>" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9J6EQN1MKJT4FYQX62X",
+      "category": "network",
+      "title": { "uz": "Cookie bilan autentifikatsiyalangan sessiyani skan qilish", "en": "Scan an authenticated session with a cookie" },
+      "command": "wpscan --url {{URL}} --cookie-string \"wordpress_logged_in=<TOKEN>\"",
+      "explanation": {
+        "uz": { "summary": "Avval login qilingan sessiya cookie'sini beradi, shunda login talab qiladigan sahifalar yoki funksiyalar ham skanerlanadi.", "flags": [{ "flag": "--cookie-string", "desc": "So'rovlarda ishlatiladigan cookie satri, cookie1=value1; cookie2=value2 formatida." }], "example": "wpscan --url https://example.com --cookie-string \"wordpress_logged_in=<TOKEN>\"" },
+        "en": { "summary": "Supplies an already-authenticated session cookie, so pages or features behind login are also scanned.", "flags": [{ "flag": "--cookie-string", "desc": "Cookie string used in requests, format cookie1=value1; cookie2=value2." }], "example": "wpscan --url https://example.com --cookie-string \"wordpress_logged_in=<TOKEN>\"" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9K4APY0DF79Y56B6PZJ",
+      "category": "network",
+      "title": { "uz": "Cookie jar faylidan foydalanish", "en": "Use a cookie jar file" },
+      "command": "wpscan --url {{URL}} --cookie-jar {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Sessiya cookie'larini faylga saqlaydi va o'qiydi, shu bilan ketma-ket chaqiruvlar orasida sessiyani saqlab qoladi.", "flags": [{ "flag": "--cookie-jar", "desc": "Cookie'lar o'qiladigan va yoziladigan fayl yo'li." }], "example": "wpscan --url https://example.com --cookie-jar {{FILE}}" },
+        "en": { "summary": "Reads and writes session cookies to a file, preserving session state across separate invocations.", "flags": [{ "flag": "--cookie-jar", "desc": "File path to read and write cookies." }], "example": "wpscan --url https://example.com --cookie-jar {{FILE}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9M2ZZ9RMPZDMR1HP5KH",
+      "category": "network",
+      "title": { "uz": "Maxsus User-Agent bilan skan", "en": "Scan with a custom user agent" },
+      "command": "wpscan --url {{URL}} --user-agent \"Mozilla/5.0\"",
+      "explanation": {
+        "uz": { "summary": "So'rovlarda yuboriladigan User-Agent sarlavhasini o'zgartiradi; standart WPScan UA'ni bloklaydigan WAF'larni chetlab o'tishda foydali.", "flags": [{ "flag": "--user-agent", "desc": "So'rovlarda ishlatiladigan User-Agent qiymati." }], "example": "wpscan --url https://example.com --user-agent \"Mozilla/5.0\"" },
+        "en": { "summary": "Overrides the User-Agent header sent with requests; useful against WAFs that block the default WPScan UA.", "flags": [{ "flag": "--user-agent", "desc": "User-Agent value used in requests." }], "example": "wpscan --url https://example.com --user-agent \"Mozilla/5.0\"" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9MZP2EBSYYTAR16EZN3",
+      "category": "network",
+      "title": { "uz": "Tasodifiy User-Agent bilan skan", "en": "Scan with a randomized user agent" },
+      "command": "wpscan --url {{URL}} --random-user-agent",
+      "explanation": {
+        "uz": { "summary": "Har bir so'rov uchun turli User-Agent qatorlarini tasodifiy tanlaydi, imzo bo'yicha filtrlashni qiyinlashtiradi.", "flags": [{ "flag": "--random-user-agent", "desc": "Har bir so'rov uchun tasodifiy User-Agent." }], "example": "wpscan --url https://example.com --random-user-agent" },
+        "en": { "summary": "Randomly picks a different User-Agent string for each request, making signature-based filtering harder.", "flags": [{ "flag": "--random-user-agent", "desc": "Uses a random user agent per request." }], "example": "wpscan --url https://example.com --random-user-agent" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "stealth"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9NWPVSAC6DA37MM99S3",
+      "category": "network",
+      "title": { "uz": "TLS tekshirishni o'chirish", "en": "Disable TLS certificate checks" },
+      "command": "wpscan --url {{URL}} --disable-tls-checks",
+      "explanation": {
+        "uz": { "summary": "O'z-o'zini sertifikatlagan yoki noto'g'ri sozlangan HTTPS nishonlarda sertifikat tekshirishni o'chiradi; faqat test muhitida ishlatiladi.", "flags": [{ "flag": "--disable-tls-checks", "desc": "SSL/TLS sertifikat tekshirishni o'chiradi va TLS1.0+ gacha tushiradi." }], "example": "wpscan --url https://example.com --disable-tls-checks" },
+        "en": { "summary": "Skips certificate verification for self-signed or misconfigured HTTPS targets; only for lab/test environments.", "flags": [{ "flag": "--disable-tls-checks", "desc": "Disables SSL/TLS certificate verification and downgrades to TLS1.0+." }], "example": "wpscan --url https://example.com --disable-tls-checks" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9PPQE088MN7V3GG4NE7",
+      "category": "network",
+      "title": { "uz": "So'rov va ulanish timeoutlarini sozlash", "en": "Tune request and connect timeouts" },
+      "command": "wpscan --url {{URL}} --request-timeout 30 --connect-timeout 10",
+      "explanation": {
+        "uz": { "summary": "Sekin yoki bandligidan javob bermayotgan nishonlarda kutish vaqtlarini sozlash orqali keraksiz xatolarni kamaytiradi.", "flags": [{ "flag": "--request-timeout", "desc": "Har bir so'rov uchun timeout, sekundda." }, { "flag": "--connect-timeout", "desc": "TCP ulanish uchun timeout, sekundda." }], "example": "wpscan --url https://example.com --request-timeout 30 --connect-timeout 10" },
+        "en": { "summary": "Adjusting wait times reduces spurious errors against slow or overloaded targets.", "flags": [{ "flag": "--request-timeout", "desc": "Timeout per request, in seconds." }, { "flag": "--connect-timeout", "desc": "Timeout for the TCP connection, in seconds." }], "example": "wpscan --url https://example.com --request-timeout 30 --connect-timeout 10" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9QKAH28RDDPE4BHTDTM",
+      "category": "network",
+      "title": { "uz": "Xatolarda qayta urinishlar sonini belgilash", "en": "Set the max retry count on failure" },
+      "command": "wpscan --url {{URL}} --max-retries 3",
+      "explanation": {
+        "uz": { "summary": "Tarmoq yoki proksi xatolari tufayli muvaffaqiyatsiz bo'lgan so'rovlarni avtomatik qayta urinishga majburlaydi; beqaror ulanishlarda skan to'xtab qolishini kamaytiradi.", "flags": [{ "flag": "--max-retries", "desc": "Tarmoq/proksi xatolari bo'yicha maksimal qayta urinishlar soni." }], "example": "wpscan --url https://example.com --max-retries 3" },
+        "en": { "summary": "Automatically retries requests that fail due to network/proxy errors; reduces the scan stalling on an unstable connection.", "flags": [{ "flag": "--max-retries", "desc": "Maximum retry attempts for failed requests due to network/proxy errors." }], "example": "wpscan --url https://example.com --max-retries 3" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9RM6Y0H6R7845DZ1Q7T",
+      "category": "output",
+      "title": { "uz": "Natijalarni JSON faylga yozish", "en": "Write results to a JSON file" },
+      "command": "wpscan --url {{URL}} -f json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": { "summary": "To'liq skan natijasini JSON formatida faylga saqlaydi; keyinchalik skript bilan avtomatik tahlil qilish uchun qulay.", "flags": [{ "flag": "-f", "desc": "Chiqish formati: cli, cli-no-color, json, jsonl, sarif." }, { "flag": "-o", "desc": "Natijalarni yozish uchun fayl." }], "example": "wpscan --url https://example.com -f json -o {{OUTPUT}}" },
+        "en": { "summary": "Saves the full scan result to a file in JSON format, convenient for later automated parsing.", "flags": [{ "flag": "-f", "desc": "Output format: cli, cli-no-color, json, jsonl, sarif." }, { "flag": "-o", "desc": "File to write the output to." }], "example": "wpscan --url https://example.com -f json -o {{OUTPUT}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9SF2PE8J2HTJA5P78XJ",
+      "category": "output",
+      "title": { "uz": "Topilmalarni JSON-lines sifatida oqimda yozish", "en": "Stream findings as JSON Lines" },
+      "command": "wpscan --url {{URL}} -f jsonl -o {{OUTPUT}}",
+      "explanation": {
+        "uz": { "summary": "Har bir topilmani alohida JSON qator sifatida yozadi, shuning uchun skan tugashini kutmasdan natijalarni real vaqtda o'qish mumkin.", "flags": [{ "flag": "-f jsonl", "desc": "JSON Lines chiqish formati." }], "example": "wpscan --url https://example.com -f jsonl -o {{OUTPUT}}" },
+        "en": { "summary": "Writes each finding as its own JSON line, so results can be tailed/read in real time instead of waiting for the scan to finish.", "flags": [{ "flag": "-f jsonl", "desc": "JSON Lines output format." }], "example": "wpscan --url https://example.com -f jsonl -o {{OUTPUT}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9TBTEK1AJ1QX0HHKYPS",
+      "category": "output",
+      "title": { "uz": "SARIF formatida chiqish (CI integratsiyasi)", "en": "Output in SARIF format (CI integration)" },
+      "command": "wpscan --url {{URL}} -f sarif -o {{OUTPUT}}",
+      "explanation": {
+        "uz": { "summary": "Natijalarni SARIF formatida saqlaydi, bu GitHub Code Scanning va boshqa statik tahlil integratsiyalari tomonidan to'g'ridan-to'g'ri o'qiladi.", "flags": [{ "flag": "-f sarif", "desc": "SARIF chiqish formati." }], "example": "wpscan --url https://example.com -f sarif -o {{OUTPUT}}" },
+        "en": { "summary": "Saves results in SARIF format, directly consumable by GitHub Code Scanning and similar static analysis integrations.", "flags": [{ "flag": "-f sarif", "desc": "SARIF output format." }], "example": "wpscan --url https://example.com -f sarif -o {{OUTPUT}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9V5NET9BMMS7H2BK3KB",
+      "category": "output",
+      "title": { "uz": "Rangsiz CLI chiqish", "en": "Plain CLI output without color" },
+      "command": "wpscan --url {{URL}} -f cli-no-color -o {{OUTPUT}}",
+      "explanation": {
+        "uz": { "summary": "ANSI rang kodlarisiz oddiy matn chiqishini saqlaydi; loglarni fayl yoki pipega yozishda tozaroq ko'rinish beradi.", "flags": [{ "flag": "-f cli-no-color", "desc": "Rangsiz CLI formati." }], "example": "wpscan --url https://example.com -f cli-no-color -o {{OUTPUT}}" },
+        "en": { "summary": "Saves plain text output without ANSI color codes; cleaner when logs go to a file or pipe.", "flags": [{ "flag": "-f cli-no-color", "desc": "Plain, colorless CLI format." }], "example": "wpscan --url https://example.com -f cli-no-color -o {{OUTPUT}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9W2XA3WGCR7WM5Q9NZQ",
+      "category": "output",
+      "title": { "uz": "Topilmalarni tugash kutmay oqimda chiqarish", "en": "Stream findings instead of batching" },
+      "command": "wpscan --url {{URL}} --stream",
+      "explanation": {
+        "uz": { "summary": "Plagin/mavzu/foydalanuvchi topilmalarini har bir enumeratsiya bosqichi tugashini kutmasdan, topilgani zahoti chiqaradi; standart yoqilgan, lekin json/sarif formatlarida e'tiborsiz qolinadi.", "flags": [{ "flag": "--stream", "desc": "Topilmalarni topilgani zahoti chiqaradi (json/sarif'da ta'sir qilmaydi)." }], "example": "wpscan --url https://example.com --stream" },
+        "en": { "summary": "Emits plugin/theme/user findings as soon as they're discovered rather than waiting for each step to complete; default on, but has no effect on json/sarif output.", "flags": [{ "flag": "--stream", "desc": "Emits findings as discovered (no effect on json/sarif)." }], "example": "wpscan --url https://example.com --stream" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9X5KMDMHWFYC4HVFA8P",
+      "category": "misc",
+      "title": { "uz": "Maxsus wp-content papkasini ko'rsatish", "en": "Point to a custom wp-content directory" },
+      "command": "wpscan --url {{URL}} --wp-content-dir wp-content-custom",
+      "explanation": {
+        "uz": { "summary": "wp-content nomi yoki joylashuvi standart emasligi aniqlanmasa, uni qo'lda ko'rsatadi, shunda plagin/mavzu yo'llari to'g'ri hisoblanadi.", "flags": [{ "flag": "--wp-content-dir", "desc": "Standart bo'lmagan yoki aniqlanmagan wp-content papkasi nomi." }], "example": "wpscan --url https://example.com --wp-content-dir wp-content-custom" },
+        "en": { "summary": "Manually specifies the wp-content path when it isn't auto-detected or has a non-default name, so plugin/theme paths resolve correctly.", "flags": [{ "flag": "--wp-content-dir", "desc": "Custom or undetected wp-content directory name." }], "example": "wpscan --url https://example.com --wp-content-dir wp-content-custom" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9Y924DZK1955D6SN2SJ",
+      "category": "misc",
+      "title": { "uz": "Maxsus plaginlar papkasini ko'rsatish", "en": "Point to a custom plugins directory" },
+      "command": "wpscan --url {{URL}} --wp-plugins-dir wp-content/plugins-custom",
+      "explanation": {
+        "uz": { "summary": "Plaginlar papkasi nostandart joyda bo'lsa, plagin enumeratsiyasi to'g'ri yo'lni skanlashi uchun aniq ko'rsatiladi.", "flags": [{ "flag": "--wp-plugins-dir", "desc": "Plaginlar papkasi, agar standart yoki aniqlanmagan bo'lsa." }], "example": "wpscan --url https://example.com --wp-plugins-dir wp-content/plugins-custom" },
+        "en": { "summary": "Points plugin enumeration at a non-standard plugins directory so it scans the right path.", "flags": [{ "flag": "--wp-plugins-dir", "desc": "Plugins directory if custom or not detected." }], "example": "wpscan --url https://example.com --wp-plugins-dir wp-content/plugins-custom" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5F9Z7W5WPPJY1A5S9AJTD",
+      "category": "misc",
+      "title": { "uz": "Ma'lumotlar bazasini yangilamaslik", "en": "Skip the database update" },
+      "command": "wpscan --url {{URL}} --no-update",
+      "explanation": {
+        "uz": { "summary": "Skan oldidan avtomatik DB yangilanishini o'chiradi; internetga chiqishi cheklangan izolyatsiya qilingan muhitlarda yoki tezroq takroriy skanlarda foydali.", "flags": [{ "flag": "--no-update", "desc": "Zaifliklar ma'lumotlar bazasini yangilamaydi." }], "example": "wpscan --url https://example.com --no-update" },
+        "en": { "summary": "Skips the automatic DB update before scanning; useful in isolated environments with limited internet access or for faster repeat scans.", "flags": [{ "flag": "--no-update", "desc": "Does not update the vulnerability database." }], "example": "wpscan --url https://example.com --no-update" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA0665XH37SN04SFYDAB",
+      "category": "misc",
+      "title": { "uz": "Qidiruv natijasini faylga yozish", "en": "Write output to a file" },
+      "command": "wpscan --url {{URL}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": { "summary": "Terminal chiqishini standart (cli) formatda ko'rsatilgan faylga saqlaydi; -f bilan birga formatni o'zgartirish mumkin.", "flags": [{ "flag": "-o", "desc": "Natijalarni yozish uchun fayl." }], "example": "wpscan --url https://example.com -o {{OUTPUT}}" },
+        "en": { "summary": "Saves the terminal output (default cli format) to the given file; combine with -f to change the format.", "flags": [{ "flag": "-o", "desc": "File to write results to." }], "example": "wpscan --url https://example.com -o {{OUTPUT}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA18PRHZ92FDJ54MSQ22",
+      "category": "misc",
+      "title": { "uz": "WPScan versiyasini ko'rish", "en": "Show the WPScan version" },
+      "command": "wpscan --version",
+      "explanation": {
+        "uz": { "summary": "O'rnatilgan WPScan versiyasini chop etadi; yangilanish kerakligini tekshirishda birinchi qadam.", "flags": [{ "flag": "--version", "desc": "Versiyani ko'rsatish va chiqish." }], "example": "wpscan --version" },
+        "en": { "summary": "Prints the installed WPScan version; the first check before deciding whether to update.", "flags": [{ "flag": "--version", "desc": "Display the version and exit." }], "example": "wpscan --version" }
+      },
+      "targets": [],
+      "tags": ["real", "beginner"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA2RA9YYJEKC5MDSD8WX",
+      "category": "misc",
+      "title": { "uz": "To'liq yordam matnini ko'rish", "en": "Show the full help text" },
+      "command": "wpscan --hh",
+      "explanation": {
+        "uz": { "summary": "Qisqa --help'ga qaraganda to'liqroq, barcha opsiyalarni ko'rsatuvchi yordam matnini chiqaradi.", "flags": [{ "flag": "--hh", "desc": "To'liq yordam matnini ko'rsatadi." }], "example": "wpscan --hh" },
+        "en": { "summary": "Prints a more complete help listing than --help, covering every available option.", "flags": [{ "flag": "--hh", "desc": "Display the full help and exit." }], "example": "wpscan --hh" }
+      },
+      "targets": [],
+      "tags": ["real"],
+      "risk": "passive",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA44V66ZTC2CTJC6KW12",
+      "category": "misc",
+      "title": { "uz": "Bannerni o'chirmay saqlash (standart)", "en": "Keep the banner enabled (default)" },
+      "command": "wpscan --url {{URL}} --banner",
+      "explanation": {
+        "uz": { "summary": "ASCII bannerni ko'rsatishni aniq yoqadi; standart holat shunday, lekin skriptda aniq belgilash uchun ishlatiladi.", "flags": [{ "flag": "--banner", "desc": "Boshlanish ASCII bannerini ko'rsatish (standart yoqilgan)." }], "example": "wpscan --url https://example.com --banner" },
+        "en": { "summary": "Explicitly enables the startup ASCII banner; the default already does this, but useful to pin down in a script.", "flags": [{ "flag": "--banner", "desc": "Shows the startup ASCII banner (default enabled)." }], "example": "wpscan --url https://example.com --banner" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA5F9TF1FDS8Y7XN4JAX",
+      "category": "misc",
+      "title": { "uz": "Plaginlar ro'yxatidan fayl orqali enumeratsiya", "en": "Enumerate from a plugins list file" },
+      "command": "wpscan --url {{URL}} --plugins-list {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Taxmin qilish o'rniga, berilgan fayldagi aniq plagin slug'lari ro'yxatini tekshiradi; -e orqali berilgan vp/ap/p sozlamasini bekor qiladi.", "flags": [{ "flag": "--plugins-list", "desc": "Tekshiriladigan plagin slug'lari ro'yxati fayli; vp/ap/p ustidan ustunlik qiladi." }], "example": "wpscan --url https://example.com --plugins-list {{FILE}}" },
+        "en": { "summary": "Checks an explicit list of plugin slugs from a file instead of guessing; overrides the vp/ap/p setting from -e.", "flags": [{ "flag": "--plugins-list", "desc": "File with the list of plugin slugs to check; overrides vp/ap/p." }], "example": "wpscan --url https://example.com --plugins-list {{FILE}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA6R9E5BK13RM8B3FMFC",
+      "category": "misc",
+      "title": { "uz": "Mavzular ro'yxatidan fayl orqali enumeratsiya", "en": "Enumerate from a themes list file" },
+      "command": "wpscan --url {{URL}} --themes-list {{FILE}}",
+      "explanation": {
+        "uz": { "summary": "Berilgan fayldagi aniq mavzu slug'lari ro'yxatini tekshiradi; -e orqali berilgan vt/at/t sozlamasini bekor qiladi.", "flags": [{ "flag": "--themes-list", "desc": "Tekshiriladigan mavzu slug'lari ro'yxati fayli; vt/at/t ustidan ustunlik qiladi." }], "example": "wpscan --url https://example.com --themes-list {{FILE}}" },
+        "en": { "summary": "Checks an explicit list of theme slugs from a file; overrides the vt/at/t setting from -e.", "flags": [{ "flag": "--themes-list", "desc": "File with the list of theme slugs to check; overrides vt/at/t." }], "example": "wpscan --url https://example.com --themes-list {{FILE}}" }
+      },
+      "targets": ["url", "domain", "file"],
+      "tags": ["real"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8V5FA7M4640A38MS5H6VKKP",
+      "category": "misc",
+      "title": { "uz": "Nishonni vt/at/t qiymatsiz enumeratsiya qilish (standart diapazon)", "en": "Enumerate themes without an explicit value (default range)" },
+      "command": "wpscan --url {{URL}} -e vt,vp",
+      "explanation": {
+        "uz": { "summary": "Bir nechta enumeratsiya turini birgalikda belgilaydi; bu holda zaif mavzular va zaif plaginlar bitta skanda tekshiriladi.", "flags": [{ "flag": "-e", "desc": "Vergul bilan ajratilgan bir nechta enumeratsiya turi." }], "example": "wpscan --url https://example.com -e vt,vp" },
+        "en": { "summary": "Combines multiple enumeration types in one pass; here vulnerable themes and vulnerable plugins are checked together.", "flags": [{ "flag": "-e", "desc": "Comma-separated combination of enumeration types." }], "example": "wpscan --url https://example.com -e vt,vp" }
+      },
+      "targets": ["url", "domain"],
+      "tags": ["real", "beginner"],
+      "risk": "noisy",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  ]
+}
