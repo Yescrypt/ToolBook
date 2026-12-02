@@ -16,8 +16,8 @@ since that's most people's path in.
 
 1. **Fork** the repo and create a branch.
 2. Edit `data/tools/<tool>.json` directly, or run ToolBook locally and add the command/tool
-   through the UI. If you used the UI: either let Settings → Sync open a PR for you (SPEC §13 —
-   this is the same export the CLI's `toolbook sync` runs), or download a backup
+   through the UI. If you used the UI: either let Settings → Sync open a PR for you
+   (this is the same export the CLI's `toolbook sync` runs), or download a backup
    (Settings → Backup → "Download backup") and copy the relevant `data/tools/<slug>.json` out of
    the zip's `data/` folder into your fork.
 3. Validate locally: `make validate` (or `go run ./cmd/toolbook validate data/`). Fix every error
@@ -36,7 +36,7 @@ Each tool file has three parts:
 - **`categories`** — named groupings of commands within the tool (e.g. "Port scanning").
 - **`commands`** — each with a ULID `id` (`toolbook new-id` generates one), a category, a title,
   the command text with `{{PLACEHOLDER}}`s for anything target-specific (`{{IP}}`, `{{DOMAIN}}`,
-  `{{PORT}}`, `{{WORDLIST}}`, … — the full list is SPEC §7), an explanation (summary + flag
+  `{{PORT}}`, `{{WORDLIST}}`, … — the full list is in `internal/placeholder`), an explanation (summary + flag
   table), targets it applies to, tags, and a risk level.
 
 A command's `id`, once merged, must never change — CI's `E_ID_CHANGED` check compares against the
@@ -44,7 +44,7 @@ PR's base branch and fails if an existing command's text is unchanged but its `i
 
 ## Local validation
 
-`make validate` runs every check from SPEC §15.3 against `data/`: JSON Schema, duplicate/near-duplicate
+`make validate` runs every data-quality check against `data/`: JSON Schema, duplicate/near-duplicate
 detection, required explanations in at least one language, unknown placeholders, disallowed
 real IPs/domains/secrets, forbidden (destructive) command patterns, and workflow references to
 commands that don't exist. Every error it prints is `file:pointer: CODE: message` — fix the file
@@ -65,8 +65,8 @@ at that pointer and re-run.
 
 ## Code contributions
 
-For Go/TypeScript changes, read [SPEC.md](SPEC.md) for the relevant section first — it's the
-source of truth, and a PR that changes behavior described there should say so explicitly. Run
+For Go/TypeScript changes, please open an issue first for anything that changes documented
+behavior, and say so explicitly in the PR. Run
 `make lint && make test` before opening the PR; CI runs the same checks.
 
 ## Code of Conduct
