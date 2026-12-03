@@ -35,6 +35,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "subdomain-bruteforce",
+      "order": 10,
+      "name": {
+        "uz": "Subdomen brute-force",
+        "en": "Subdomain Brute-Force"
+      }
+    },
+    {
+      "slug": "wildcard-and-rate-control",
+      "order": 10,
+      "name": {
+        "uz": "Wildcard filtrlash va tezlikni boshqarish",
+        "en": "Wildcard Filtering and Rate Control"
+      }
+    },
+    {
+      "slug": "output-and-logging",
+      "order": 20,
+      "name": {
+        "uz": "Chiqish va loglash",
+        "en": "Output and Logging"
+      }
+    },
+    {
+      "slug": "subdomain-resolution",
+      "order": 20,
+      "name": {
+        "uz": "Subdomen resolve qilish",
+        "en": "Subdomain Resolution"
+      }
     }
   ],
   "commands": [
@@ -64,6 +96,983 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YGWB5A06GRC5PVY2J1CHER",
+      "category": "subdomain-bruteforce",
+      "title": {
+        "uz": "Wordlist yordamida subdomen brute-force qilish",
+        "en": "Brute-force subdomains using a wordlist"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -mode bruteforce -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun wordlist asosida faol subdomenlarni qidiradi va wildcard DNS yozuvlarini filtrlaydi. Yangi subdomenlarni aniqlash kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan maqsad domen."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen brute-force uchun so'zlar ro'yxati (wordlist) fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-mode bruteforce",
+              "desc": "Brute-force rejimini ishga tushiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar yoziladigan chiqish fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -mode bruteforce -o subs.txt"
+        },
+        "en": {
+          "summary": "Enumerates active subdomains for a target domain using a wordlist while filtering wildcard DNS entries. Useful for active subdomain discovery.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain to enumerate subdomains for."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to the wordlist file used for bruteforcing."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the file containing DNS resolvers."
+            },
+            {
+              "flag": "-mode bruteforce",
+              "desc": "Runs shuffledns in bruteforce mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path to save valid subdomains."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -mode bruteforce -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGWB5BV3Q33XEXWK2S3GXP",
+      "category": "subdomain-resolution",
+      "title": {
+        "uz": "Fayldagi subdomenlar ro'yxatini resolve qilish va wildcard'larni tozalash",
+        "en": "Resolve a list of subdomains and filter wildcards"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -l {{FILE}} -r {{WORDLIST}} -mode resolve -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi subdomenlarni DNS resolverlar orqali tekshiradi va faol hamda wildcard bo'lmagan manzillarni ajratib oladi. Passiv vositalardan olingan ro'yxatlarni tekshirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Wildcard filtrlash uchun asosiy domen."
+            },
+            {
+              "flag": "-l",
+              "desc": "Resolve qilinadigan subdomenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Mavjud subdomen ro'yxatini resolve qilish rejimi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar saqlanadigan fayl."
+            }
+          ],
+          "example": "shuffledns -d example.com -l subdomains.txt -r resolvers.txt -mode resolve -o resolved.txt"
+        },
+        "en": {
+          "summary": "Resolves subdomains from a file using DNS resolvers and filters out wildcard responses. Useful for validating subdomains gathered from passive sources.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain used for wildcard filtering."
+            },
+            {
+              "flag": "-l",
+              "desc": "File containing the list of subdomains to resolve."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Runs shuffledns in resolve mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path for resolved subdomains."
+            }
+          ],
+          "example": "shuffledns -d example.com -l subdomains.txt -r resolvers.txt -mode resolve -o resolved.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T2KS6AXE2PH2R32QH7",
+      "category": "subdomain-bruteforce",
+      "title": {
+        "uz": "Ko'p domenli fayldan subdomen brute-force qilish",
+        "en": "Brute-force subdomains across multiple domains from a file"
+      },
+      "command": "shuffledns -list {{FILE}} -w {{WORDLIST}} -r {{FILE}} -mode bruteforce -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi bir nechta domen uchun wordlist asosida subdomenlarni faol qidiradi. Katta scope ro'yxatlarini bir yo'la tekshirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Maqsad domenlar ro'yxati saqlangan fayl."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen so'zlar ro'yxati (wordlist) fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar ro'yxati fayli."
+            },
+            {
+              "flag": "-mode bruteforce",
+              "desc": "Brute-force rejimini tanlaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "shuffledns -list domains.txt -w wordlist.txt -r resolvers.txt -mode bruteforce -o subs.txt"
+        },
+        "en": {
+          "summary": "Runs active subdomain bruteforcing for multiple target domains listed in a file. Useful when scanning a broad list of root domains.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing target domains."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to the subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-mode bruteforce",
+              "desc": "Sets bruteforce execution mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -list domains.txt -w wordlist.txt -r resolvers.txt -mode bruteforce -o subs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T3CBJZZYC4Z01V7C01",
+      "category": "subdomain-bruteforce",
+      "title": {
+        "uz": "Maxsus massdns ikkilik fayli va konfiguratsiya bilan brute-force qilish",
+        "en": "Brute-force subdomains using a custom massdns binary and config"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -m /usr/local/bin/massdns -mserr {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus massdns yo'li va sozlamalar fayli yordamida subdomen brute-force bajaradi. Maxsus muhit yoki alohida massdns versiyasidan foydalanish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-m",
+              "desc": "massdns ikkilik fayli joylashgan yo'l."
+            },
+            {
+              "flag": "-mserr",
+              "desc": "massdns xatolari yoki konfiguratsiya fayli parametri."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -m /usr/local/bin/massdns -mserr massdns.conf -o subs.txt"
+        },
+        "en": {
+          "summary": "Executes subdomain bruteforcing with a custom massdns binary path and settings. Useful when using a specific massdns build or custom setup.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-m",
+              "desc": "Path to the massdns binary."
+            },
+            {
+              "flag": "-mserr",
+              "desc": "Additional massdns option or configuration argument."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -m /usr/local/bin/massdns -mserr massdns.conf -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T3T87JW08YXA23TYAN",
+      "category": "subdomain-resolution",
+      "title": {
+        "uz": "Standard input (stdin) orqali kelgan subdomenlarni resolve qilish",
+        "en": "Resolve subdomains piped from standard input"
+      },
+      "command": "cat {{FILE}} | shuffledns -d {{DOMAIN}} -r {{WORDLIST}} -mode resolve -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Quvur (pipe) orqali uzatilgan subdomenlarni DNS resolverlar yordamida resolve qiladi va wildcard javoblarni filtrlaydi. Boshqa recon vositalari bilan zanjir (pipeline) qurishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Wildcard filtrlash uchun maqsad domen."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Resolve rejimini ishga tushiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar yoziladigan fayl."
+            }
+          ],
+          "example": "cat subdomains.txt | shuffledns -d example.com -r resolvers.txt -mode resolve -o resolved.txt"
+        },
+        "en": {
+          "summary": "Resolves subdomains streamed via standard input and removes wildcard matches. Ideal for chaining with other subdomain enumeration tools in a pipeline.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain for wildcard filtering."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Runs shuffledns in resolve mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "cat subdomains.txt | shuffledns -d example.com -r resolvers.txt -mode resolve -o resolved.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T44J6XDEKCWYQ2KT92",
+      "category": "wildcard-and-rate-control",
+      "title": {
+        "uz": "Wildcard filtrlashni o'chirib qo'yish",
+        "en": "Disable wildcard filtering during enumeration"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -nw -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard subdomenlarni avtomatik filtrlab tashlash mexanizmini o'chiradi. Xom (raw) DNS javoblarini yoki wildcard yozuvlarning o'zini ko'rish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-nw",
+              "desc": "Wildcard filtrlashni o'chiradi (no-wildcard)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -nw -o raw_subs.txt"
+        },
+        "en": {
+          "summary": "Disables automatic wildcard response filtering so all resolved entries are kept. Useful when inspecting raw DNS results or analyzing wildcard behavior directly.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-nw",
+              "desc": "Disables wildcard filtering."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -nw -o raw_subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T4AG04AMH2B7ZH48N9",
+      "category": "wildcard-and-rate-control",
+      "title": {
+        "uz": "Wildcard subdomenlarni aniqlash va tasodifiy tekshiruvlar sonini sozlash",
+        "en": "Tune wildcard detection with random subdomain probes"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -wt 5 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard javoblarni aniqlash uchun yuboriladigan tasodifiy subdomen so'rovlari (wildcard threshold) sonini belgilaydi. Murakkab yoki beqaror wildcard sozlamalarida aniqlikni oshirish uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-wt",
+              "desc": "Wildcard tekshiruvi uchun tasodifiy subdomenlar soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -wt 5 -o subs.txt"
+        },
+        "en": {
+          "summary": "Sets the number of random subdomain probes used to detect wildcard DNS responses. Helpful for improving wildcard filtering accuracy on inconsistent targets.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-wt",
+              "desc": "Wildcard threshold count of random test subdomains."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -wt 5 -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T4TS205EPB93AR7YDN",
+      "category": "subdomain-resolution",
+      "title": {
+        "uz": "A, AAAA, CNAME va boshqa DNS yozuv turi bilan resolve qilish",
+        "en": "Resolve subdomains for a specific DNS record type"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -l {{FILE}} -r {{WORDLIST}} -t AAAA -mode resolve -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni ko'rsatilgan DNS yozuv turi (masalan AAAA) bo'yicha resolve qiladi. IPv6 yoki ma'lum DNS yozuvlarini alohida tekshirish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Tekshiriladigan subdomenlar fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-t AAAA",
+              "desc": "So'raladigan DNS yozuv turi (masalan A, AAAA, CNAME)."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Resolve rejimini tanlaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -l subdomains.txt -r resolvers.txt -t AAAA -mode resolve -o ipv6.txt"
+        },
+        "en": {
+          "summary": "Resolves candidate subdomains for a specified DNS record type such as AAAA. Useful when targeting IPv6 addresses or specific record types.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-l",
+              "desc": "File containing subdomains to resolve."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-t AAAA",
+              "desc": "DNS record type to query (e.g., A, AAAA, CNAME)."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Runs in resolve mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -l subdomains.txt -r resolvers.txt -t AAAA -mode resolve -o ipv6.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T5PHK8YXN4R8HX76PD",
+      "category": "wildcard-and-rate-control",
+      "title": {
+        "uz": "Faqat aniqlangan IP manzillarni chiqarish",
+        "en": "Print only resolved IP addresses instead of hostnames"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -l {{FILE}} -r {{WORDLIST}} -mode resolve -only-ip -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomen nomlari o'rniga faqat ular mos kelgan IP manzillarni chiqaradi. Infratuzilma yoki IP darajasidagi tahlil uchun qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Subdomenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Resolve rejimini ishga tushiradi."
+            },
+            {
+              "flag": "-only-ip",
+              "desc": "Faqat IP manzillarni ko'rsatadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -l subdomains.txt -r resolvers.txt -mode resolve -only-ip -o ips.txt"
+        },
+        "en": {
+          "summary": "Outputs only the resolved IP addresses rather than subdomain hostnames. Helpful when pivoting to IP-based scanning or infrastructure mapping.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-l",
+              "desc": "File containing subdomains to resolve."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-mode resolve",
+              "desc": "Runs in resolve mode."
+            },
+            {
+              "flag": "-only-ip",
+              "desc": "Outputs only resolved IP addresses."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -l subdomains.txt -r resolvers.txt -mode resolve -only-ip -o ips.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T5QBNJD400CCTR773M",
+      "category": "wildcard-and-rate-control",
+      "title": {
+        "uz": "Paket/so'rov yuborish tezligini (rate limit) cheklash",
+        "en": "Limit the query send rate to avoid rate limiting"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -rl {{THREADS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga yuboriladigan DNS so'rovlari tezligini belgilaydi. Resolverlar yoki tarmoqqa ortiqcha yuklama tushishining oldini olish uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-rl",
+              "desc": "So'rov yuborish tezligi (rate limit)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -rl 500 -o subs.txt"
+        },
+        "en": {
+          "summary": "Caps the outgoing query rate to prevent overwhelming resolvers or triggering network throttling. Useful on bandwidth-limited or rate-sensitive targets.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Maximum send rate limit."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -rl 500 -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T6BJZSQZGH1S6XQDZF",
+      "category": "output-and-logging",
+      "title": {
+        "uz": "JSON formatda natija chiqarish",
+        "en": "Output results in JSON format"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan natijalarni JSON formatida faylga yoki oqimga chiqaradi. Skriptlar va avtomatlashtirilgan vositalar bilan ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-json",
+              "desc": "Chiqishni JSON formatida shakllantiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -json -o subs.json"
+        },
+        "en": {
+          "summary": "Formats discovered subdomain results as JSON lines for easier parsing. Useful when feeding results into scripts or downstream security tools.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-json",
+              "desc": "Outputs results in JSON format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -json -o subs.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T6N84PGB0FDH910AS9",
+      "category": "output-and-logging",
+      "title": {
+        "uz": "Jimgina (silent) rejimda faqat natijalarni chiqarish",
+        "en": "Run in silent mode to print only results"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va ortiqcha xabarlarni yashirib, faqat topilgan subdomenlarni chiqaradi. Avtomatlashtirilgan skriptlar va boshqa vositalarga ulashda juda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha chiqish matnlarini o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -silent -o subs.txt"
+        },
+        "en": {
+          "summary": "Suppresses banners and informational messages so only discovered subdomains are printed. Ideal for clean piping into scripts or other CLI tools.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses non-result output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -silent -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGY3T6VKC20GEY8SRZ6R82",
+      "category": "output-and-logging",
+      "title": {
+        "uz": "Batafsil (verbose) rejimda ishga tushirish",
+        "en": "Run with verbose output enabled"
+      },
+      "command": "shuffledns -d {{DOMAIN}} -w {{WORDLIST}} -r {{FILE}} -v -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv jarayoni haqida qo'shimcha diagnostika va batafsil ma'lumotlarni ko'rsatadi. Nosozliklarni aniqlash yoki jarayonni kuzatishda foydali.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Subdomen wordlist fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil (verbose) chiqishni yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -v -o subs.txt"
+        },
+        "en": {
+          "summary": "Displays additional diagnostic details during subdomain enumeration and resolution. Useful for troubleshooting resolver issues or monitoring progress.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to the DNS resolvers file."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "shuffledns -d example.com -w wordlist.txt -r resolvers.txt -v -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

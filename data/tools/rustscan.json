@@ -5,6 +5,12 @@
     "slug": "rustscan",
     "name": "RustScan",
     "section": "scanning",
+    "extra_sections": [
+      "recon",
+      "web",
+      "bugbounty",
+      "basic"
+    ],
     "description": {
       "uz": "Rust'da yozilgan juda tez port skaneri: ochiq portlarni soniyalarda topadi va ularni batafsil skanerlash uchun nmap'ga uzatadi. Masscan va nmap'ning zamonaviy birikmasi.",
       "en": "A very fast port scanner written in Rust that finds open ports in seconds and pipes them into nmap for detailed scanning. The modern masscan plus nmap combo."
@@ -20,6 +26,10 @@
       "windows"
     ],
     "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install rustscan -y"
+      },
       {
         "method": "cargo",
         "command": "cargo install rustscan"
@@ -47,6 +57,14 @@
       }
     },
     {
+      "slug": "port-scanning-basics",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy port skanerlash",
+        "en": "Port Scanning Basics"
+      }
+    },
+    {
       "slug": "nmap-integration",
       "order": 20,
       "name": {
@@ -55,11 +73,27 @@
       }
     },
     {
+      "slug": "timing-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt, tezlik va filtrlash",
+        "en": "Timing, Rate, and Filtering"
+      }
+    },
+    {
       "slug": "performance",
       "order": 30,
       "name": {
         "uz": "Unumdorlik",
         "en": "Performance"
+      }
+    },
+    {
+      "slug": "rustscan-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "rustscan bilan zanjirli ish oqimlari",
+        "en": "rustscan Pipelines and Chaining"
       }
     },
     {
@@ -2309,6 +2343,465 @@
       "author": "outis",
       "created": "2026-12-01",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8YP42MBGNT31NN75TGYQMFP",
+      "category": "port-scanning-basics",
+      "title": {
+        "uz": "UDP portlarni (--udp) skanerlash",
+        "en": "Scan UDP ports using --udp"
+      },
+      "command": "rustscan -a {{IP}} --udp -p {{PORTS}} --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Javob qaytaruvchi UDP portlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "--udp",
+              "desc": "UDP skanerlash rejimi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan portlar."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --udp -p 53,161 --no-banner"
+        },
+        "en": {
+          "summary": "Finds UDP ports that return responses.",
+          "flags": [
+            {
+              "flag": "--udp",
+              "desc": "UDP scan mode."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target ports."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --udp -p 53,161 --no-banner"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MBM9EVPY8H95PMZYNQ",
+      "category": "port-scanning-basics",
+      "title": {
+        "uz": "Eng mashhur 1000 ta portni (--top) skanerlash",
+        "en": "Scan the top 1000 ports using --top"
+      },
+      "command": "rustscan -a {{IP}} --top --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Eng ko'p uchraydigan 1000 ta portni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Nishon manzil."
+            },
+            {
+              "flag": "--top",
+              "desc": "Top 1000 portni tanlaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --top --no-banner"
+        },
+        "en": {
+          "summary": "Scans the 1000 most common ports on the target.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target address."
+            },
+            {
+              "flag": "--top",
+              "desc": "Uses top 1000 ports."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 --top --no-banner"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MBSH5S52E29F73VG0Q",
+      "category": "port-scanning-basics",
+      "title": {
+        "uz": "Portlar diapazoni (-r) bo'yicha skanerlash",
+        "en": "Scan a port range using -r"
+      },
+      "command": "rustscan -a {{IP}} -r {{PORTS}} --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Boshlanish-oxir formatidagi port diapazonini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Nishon manzil."
+            },
+            {
+              "flag": "-r",
+              "desc": "Port diapazoni (start-end)."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -r 1-1000 --no-banner"
+        },
+        "en": {
+          "summary": "Probes a start-to-end range of ports on the target.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target address."
+            },
+            {
+              "flag": "-r",
+              "desc": "Port range (start-end)."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -r 1-1000 --no-banner"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MBYWYVMZF4GC2E2SWV",
+      "category": "port-scanning-basics",
+      "title": {
+        "uz": "Nishon IPda ko'rsatilgan portlarni skanerlash",
+        "en": "Scan specific ports on a target address"
+      },
+      "command": "rustscan -a {{IP}} -p {{PORTS}} --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP manzilda berilgan portlarni tez tekshiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Nishon IP, host yoki CIDR."
+            },
+            {
+              "flag": "-p",
+              "desc": "Vergul bilan ajratilgan portlar."
+            },
+            {
+              "flag": "--no-banner",
+              "desc": "Bannerni yashiradi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 22,80,443 --no-banner"
+        },
+        "en": {
+          "summary": "Scans specified ports on a target address.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target IP, host, or CIDR."
+            },
+            {
+              "flag": "-p",
+              "desc": "Comma-separated port list."
+            },
+            {
+              "flag": "--no-banner",
+              "desc": "Suppresses banner output."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 22,80,443 --no-banner"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MC9M4WRVNPWZB5YHBF",
+      "category": "timing-and-filtering",
+      "title": {
+        "uz": "Ayrim port (-e) va manzillarni (-x) chiqarib tashlab skanerlash",
+        "en": "Exclude specific ports (-e) and addresses (-x)"
+      },
+      "command": "rustscan -a {{FILE}} -e 22,23 -x 10.0.0.1 --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan port va nishon manzillarni skanerdan chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Chiqarib tashlanadigan portlar."
+            },
+            {
+              "flag": "-x",
+              "desc": "Chiqarib tashlanadigan manzillar."
+            }
+          ],
+          "example": "rustscan -a targets.txt -e 22,23 -x 10.0.0.1 --no-banner"
+        },
+        "en": {
+          "summary": "Skips excluded ports and target addresses during scanning.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Excluded port list."
+            },
+            {
+              "flag": "-x",
+              "desc": "Excluded addresses."
+            }
+          ],
+          "example": "rustscan -a targets.txt -e 22,23 -x 10.0.0.1 --no-banner"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MCR5KKN44ACMQB8RJH",
+      "category": "rustscan-pipelines",
+      "title": {
+        "uz": "Greppable (-g) chiqishdan portlarni ajratib faylga saqlash",
+        "en": "Extract ports from greppable output (-g) into a file"
+      },
+      "command": "rustscan -a {{IP}} -p {{PORTS}} -g --no-banner | grep -oE '[0-9]+' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Greppable rejim natijasidan ochiq port raqamlarini ajratib, takrorlarini o'chiradi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Faqat portlarni greppable formatda chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy qiymatlarni tozalaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 1-1000 -g --no-banner | grep -oE '[0-9]+' | sort -u > ports.txt"
+        },
+        "en": {
+          "summary": "Parses unique port numbers from greppable output and writes them to a file.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable port output mode."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted ports."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 1-1000 -g --no-banner | grep -oE '[0-9]+' | sort -u > ports.txt"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MCWQ7PHW25XCFYMYTR",
+      "category": "timing-and-filtering",
+      "title": {
+        "uz": "Tasodifiy tartibda (--scan-order random) va skriptlarsiz (--scripts none) skanerlash",
+        "en": "Scan in random order without scripts"
+      },
+      "command": "rustscan -a {{IP}} -p {{PORTS}} --scan-order random --scripts none --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Portlarni tasodifiy tartibda tekshiradi va qo'shimcha skript bosqichini o'chiradi.",
+          "flags": [
+            {
+              "flag": "--scan-order",
+              "desc": "Skanerlash tartibi (serial yoki random)."
+            },
+            {
+              "flag": "--scripts",
+              "desc": "Skript darajasi (none, default, custom)."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 80,443,8080 --scan-order random --scripts none --no-banner"
+        },
+        "en": {
+          "summary": "Randomizes port scan order and disables script execution.",
+          "flags": [
+            {
+              "flag": "--scan-order",
+              "desc": "Scan order (serial or random)."
+            },
+            {
+              "flag": "--scripts",
+              "desc": "Scripting level (none, default, custom)."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 80,443,8080 --scan-order random --scripts none --no-banner"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MCXT336Q49C0RM4YXA",
+      "category": "timing-and-filtering",
+      "title": {
+        "uz": "Batch hajmi (-b), timeout (-t) va ulimit (-u) sozlamalari",
+        "en": "Tune batch size (-b), timeout (-t), and ulimit (-u)"
+      },
+      "command": "rustscan -a {{IP}} -b 2000 -t 1000 -u 8192 --no-banner",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel paket hajmi, kutish vaqti va fayl deskriptor limitini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Bir vaqtdagi batch hajmi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Timeout (ms)."
+            },
+            {
+              "flag": "-u",
+              "desc": "ULIMIT qiymati."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -b 2000 -t 1000 -u 8192 --no-banner"
+        },
+        "en": {
+          "summary": "Adjusts scan concurrency batch size, timeout in ms, and ulimit.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Port scan batch size."
+            },
+            {
+              "flag": "-t",
+              "desc": "Timeout in milliseconds."
+            },
+            {
+              "flag": "-u",
+              "desc": "Sets ulimit value."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -b 2000 -t 1000 -u 8192 --no-banner"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YP42MDRN320KHCP9EPJ3DZ",
+      "category": "rustscan-pipelines",
+      "title": {
+        "uz": "rustscan natijasini nmap -sV bilan xizmat versiyalariga tekshirish",
+        "en": "Run nmap service detection on ports found by rustscan"
+      },
+      "command": "rustscan -a {{IP}} -p {{PORTS}} -g --no-banner | grep -oE '[0-9]+' | paste -sd',' - | xargs -I{} nmap -sV -p {} {{IP}} -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "rustscan topgan portlarni nmap -sV ga uzatib, xizmat versiyalarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable port chiqishi."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Xizmat versiyasini aniqlaydi."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 80,443,8080 -g --no-banner | grep -oE '[0-9]+' | paste -sd',' - | xargs -I{} nmap -sV -p {} 10.0.0.1 -oN sv.txt"
+        },
+        "en": {
+          "summary": "Feeds discovered ports into nmap -sV to fingerprint running services.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Greppable port output."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Service version detection."
+            }
+          ],
+          "example": "rustscan -a 10.0.0.1 -p 80,443,8080 -g --no-banner | grep -oE '[0-9]+' | paste -sd',' - | xargs -I{} nmap -sV -p {} 10.0.0.1 -oN sv.txt"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

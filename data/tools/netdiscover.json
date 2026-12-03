@@ -18,7 +18,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install netdiscover"
+        "command": "sudo apt update && sudo apt install netdiscover -y"
       }
     ],
     "tags": [
@@ -27,11 +27,59 @@
   },
   "categories": [
     {
+      "slug": "active-and-passive-discovery",
+      "order": 10,
+      "name": {
+        "uz": "Faol va passiv kashfiyot",
+        "en": "Active and Passive Discovery"
+      }
+    },
+    {
       "slug": "basics",
       "order": 10,
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "parsing-and-modes",
+      "order": 10,
+      "name": {
+        "uz": "Parsing va ish rejimlari",
+        "en": "Parsing and Scan Modes"
+      }
+    },
+    {
+      "slug": "interfaces-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Interfeyslar va chiqish",
+        "en": "Interfaces and Output"
+      }
+    },
+    {
+      "slug": "timing-and-packet-tuning",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt va paket sozlamalari",
+        "en": "Timing and Packet Tuning"
+      }
+    },
+    {
+      "slug": "filtering-and-mac-lists",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlar va MAC ro'yxatlari",
+        "en": "Filters and MAC Lists"
+      }
+    },
+    {
+      "slug": "netdiscover-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "netdiscover bilan zanjirli ish oqimlari",
+        "en": "netdiscover Pipelines and Chaining"
       }
     }
   ],
@@ -62,6 +110,1240 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YN9WQ80NENJAK9CWCH31DA",
+      "category": "active-and-passive-discovery",
+      "title": {
+        "uz": "Fayldagi diapazonlar ro'yxatini ARP orqali skanerlash",
+        "en": "Scan target ranges listed in a file"
+      },
+      "command": "sudo netdiscover -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan IP yoki CIDR diapazonlarini o'qib, ARP so'rovlari orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishon diapazonlar yozilgan fayl."
+            }
+          ],
+          "example": "sudo netdiscover -l ranges.txt"
+        },
+        "en": {
+          "summary": "Reads target ranges from a file and performs ARP discovery across them.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File containing target IP ranges."
+            }
+          ],
+          "example": "sudo netdiscover -l ranges.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN9WQ8BMBZT8Q4TT60CVJF",
+      "category": "active-and-passive-discovery",
+      "title": {
+        "uz": "Passiv rejimda ARP paketlarini tinglash",
+        "en": "Sniff ARP traffic passively without sending probes"
+      },
+      "command": "sudo netdiscover -p",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoqqa so'rov yubormasdan, mavjud ARP trafikni passiv tinglab xostlar va MAC manzillarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Passiv rejimni yoqadi (paket yubormaydi)."
+            }
+          ],
+          "example": "sudo netdiscover -p"
+        },
+        "en": {
+          "summary": "Listens passively to existing ARP traffic on the wire without transmitting probe packets.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Enables passive sniffing mode."
+            }
+          ],
+          "example": "sudo netdiscover -p"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN9WQ8MQYP6M41HXZJQ5FX",
+      "category": "interfaces-and-output",
+      "title": {
+        "uz": "Muayyan tarmoq interfeysi orqali skanerlash",
+        "en": "Scan a CIDR range via a specific network interface"
+      },
+      "command": "sudo netdiscover -i eth0 -r {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "ARP skanerlashni ko'rsatilgan tarmoq interfeysi (masalan eth0) orqali amalga oshiradi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Foydalaniladigan tarmoq interfeysi nomi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Skanerlanadigan CIDR diapazoni."
+            }
+          ],
+          "example": "sudo netdiscover -i eth0 -r 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Runs active ARP discovery out of a specific network interface.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface to use."
+            },
+            {
+              "flag": "-r",
+              "desc": "Target CIDR subnet."
+            }
+          ],
+          "example": "sudo netdiscover -i eth0 -r 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN9WQ9700PX040478GJWG5",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover topgan IP manzillarni naabu bilan tez port skanerlash",
+        "en": "Pipe netdiscover IP addresses into naabu for port scanning"
+      },
+      "command": "sudo netdiscover -N -r {{CIDR}} | grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u | naabu -p {{PORTS}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ARP orqali topilgan faol IP manzillarni naabu skaneriga uzatib, ko'rsatilgan portlardagi ochiq xizmatlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Oddiy matnli chiqish rejimi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "IP manzillarni takrorsiz saralaydi."
+            }
+          ],
+          "example": "sudo netdiscover -N -r 10.0.0.0/24 | grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u | naabu -p 22,80,443 -silent -o open_ports.txt"
+        },
+        "en": {
+          "summary": "Extracts live IPs discovered via ARP and feeds them directly into naabu to scan target ports.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Outputs plain text for piping."
+            },
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates IPs before port scanning."
+            }
+          ],
+          "example": "sudo netdiscover -N -r 10.0.0.0/24 | grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u | naabu -p 22,80,443 -silent -o open_ports.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN9WQ9HP9RAGSS8S3XF7QJ",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover chiqishidan IPv4 manzillarni grep va sort -u bilan ajratish",
+        "en": "Extract unique IPv4 addresses from netdiscover output"
+      },
+      "command": "sudo netdiscover -N -r {{CIDR}} | grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "netdiscover chiqishidan barcha IPv4 manzillarni ajratib oladi, takrorlarini tozalaydi va faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Oddiy matnli chiqish rejimi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "grep -Eo",
+              "desc": "IPv4 formatidagi manzillarni ajratib oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy manzillarni o'chiradi."
+            }
+          ],
+          "example": "sudo netdiscover -N -r 10.0.0.0/24 | grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > live_ips.txt"
+        },
+        "en": {
+          "summary": "Parses IPv4 addresses from non-interactive netdiscover output, deduplicates them, and writes to a file.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Disables interactive UI for plain text output."
+            },
+            {
+              "flag": "-r",
+              "desc": "Target CIDR subnet."
+            },
+            {
+              "flag": "grep -Eo",
+              "desc": "Extracts matching IPv4 addresses."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate IPs."
+            }
+          ],
+          "example": "sudo netdiscover -N -r 10.0.0.0/24 | grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > live_ips.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN9WQ9WMKQNKR3F0AEQA8D",
+      "category": "interfaces-and-output",
+      "title": {
+        "uz": "Faqat konsol/skript chiqishi (NORESCAN) rejimida ishga tushirish",
+        "en": "Run in non-interactive mode without sending scan packets"
+      },
+      "command": "sudo netdiscover -N -r {{CIDR}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv menyusiz chiqishni boshqarish va natijani faylga yo'naltirish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Ncurses interaktiv rejimini o'chirib, oddiy chiqish beradi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Nishon CIDR diapazoni."
+            }
+          ],
+          "example": "sudo netdiscover -N -r 10.0.0.0/24 > netdiscover_out.txt"
+        },
+        "en": {
+          "summary": "Disables the interactive terminal UI so output can be redirected to a file.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Outputs plain text without the interactive ncurses interface."
+            },
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            }
+          ],
+          "example": "sudo netdiscover -N -r 10.0.0.0/24 > netdiscover_out.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ52RDFDGAZKZB75GWAM",
+      "category": "parsing-and-modes",
+      "title": {
+        "uz": "Faol skanerdan keyin ham passiv tinglashni davom ettirish",
+        "en": "Continue listening passively after active scan completes"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -L -N",
+      "explanation": {
+        "uz": {
+          "summary": "Avval faol ARP so'rovlarini yuboradi, so'ng to'xtamasdan tarmoq paketlarini tinglashda davom etadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-L",
+              "desc": "-P kabi formatlaydi va faol bosqichdan keyin tinglashni davom ettiradi."
+            },
+            {
+              "flag": "-N",
+              "desc": "Sarlavhasiz chiqish beradi."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -L -N"
+        },
+        "en": {
+          "summary": "Runs an active scan first and keeps listening for traffic afterward in parseable mode.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-L",
+              "desc": "Like -P, but keeps listening after active scan."
+            },
+            {
+              "flag": "-N",
+              "desc": "Omits header output."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -L -N"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ52YDRW6ARNVWMBNHS2",
+      "category": "parsing-and-modes",
+      "title": {
+        "uz": "Skriptlar uchun parse qilinadigan formatda sarlavhasiz skanerlash",
+        "en": "Output parseable results without header after active scan"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -P -N > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol ARP skanerlashdan so'ng natijani skriptlar o'qiydigan formatda sarlavhasiz chiqaradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parse qilinadigan formatda chiqarib, faol skanerdan keyin to'xtaydi."
+            },
+            {
+              "flag": "-N",
+              "desc": "Sarlavhani chop etmaydi (-P yoki -L bilan ishlaydi)."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N > parsed_hosts.txt"
+        },
+        "en": {
+          "summary": "Prints parseable output without a header and exits after the active scan finishes.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-P",
+              "desc": "Outputs parseable format and stops after active scan."
+            },
+            {
+              "flag": "-N",
+              "desc": "Suppresses header output (requires -P or -L)."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N > parsed_hosts.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ53408T11F8RWQB4PF6",
+      "category": "parsing-and-modes",
+      "title": {
+        "uz": "Avto-skanerni fastmode (-f) bilan tez ishga tushirish",
+        "en": "Run quick auto discovery using fastmode (-f)"
+      },
+      "command": "sudo netdiscover -f",
+      "explanation": {
+        "uz": {
+          "summary": "Standart LAN manzillarini tezlashtirilgan rejimda avtomatik skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fastmode skanerlashni yoqadi."
+            }
+          ],
+          "example": "sudo netdiscover -f"
+        },
+        "en": {
+          "summary": "Performs faster automatic LAN discovery using fastmode.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Enables fastmode scan."
+            }
+          ],
+          "example": "sudo netdiscover -f"
+        }
+      },
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ540V2KNBJ15R8KQVQ6",
+      "category": "timing-and-packet-tuning",
+      "title": {
+        "uz": "So'rovlar oralig'i, qayta yuborish va oxirgi IP oktetini sozlash",
+        "en": "Tune sleep delay, repeat count, and source IP last octet"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -s 5 -c 2 -n 200",
+      "explanation": {
+        "uz": {
+          "summary": "ARP so'rovlar orasidagi kutish vaqti, urinishlar soni va manba IPning oxirgi oktetini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "So'rovlar orasidagi kutish vaqti (ms)."
+            },
+            {
+              "flag": "-c",
+              "desc": "Har bir ARP so'rovni yuborish soni."
+            },
+            {
+              "flag": "-n",
+              "desc": "Manba IPning oxirgi okteti (2-253)."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -s 5 -c 2 -n 200"
+        },
+        "en": {
+          "summary": "Adjusts inter-request sleep time, packet repeat count, and the last octet of the source IP.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Sleep time between ARP requests in milliseconds."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of times to send each ARP request."
+            },
+            {
+              "flag": "-n",
+              "desc": "Last source IP octet (2 to 253)."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -s 5 -c 2 -n 200"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ547P1J1D1CCM3SYEQ7",
+      "category": "filtering-and-mac-lists",
+      "title": {
+        "uz": "Ma'lum MAC va xost nomlari fayli bilan skanerlash",
+        "en": "Scan using a list of known MAC addresses and hostnames"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -m {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq skanerlashda oldindan ma'lum MAC manzillar va nomlar ro'yxatini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-m",
+              "desc": "Ma'lum MAC va xost nomlari fayli."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -m known_macs.txt"
+        },
+        "en": {
+          "summary": "Applies a file of known MAC addresses and hostnames during discovery.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-m",
+              "desc": "File containing known MACs and hostnames."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -m known_macs.txt"
+        }
+      },
+      "targets": [
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ55K8ADQHRYTG1YX46R",
+      "category": "filtering-and-mac-lists",
+      "title": {
+        "uz": "Maxsus pcap filtri bilan passiv trafikni tahlil qilish",
+        "en": "Sniff passively with a custom pcap filter expression"
+      },
+      "command": "sudo netdiscover -p -F 'arp'",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv rejimda ko'rsatilgan pcap filtr ifodasi bo'yicha paketlarni tutadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Passiv tinglash rejimi."
+            },
+            {
+              "flag": "-F",
+              "desc": "Maxsus pcap filtr ifodasi."
+            }
+          ],
+          "example": "sudo netdiscover -p -F 'arp'"
+        },
+        "en": {
+          "summary": "Captures network traffic passively using a custom pcap filter expression.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Passive mode without sending packets."
+            },
+            {
+              "flag": "-F",
+              "desc": "Custom pcap filter expression."
+            }
+          ],
+          "example": "sudo netdiscover -p -F 'arp'"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNAQ56S42C4HCB6SWVMTPR",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover -P -N natijasidan IP manzillarni ajratib faylga saqlash",
+        "en": "Extract IPs from netdiscover -P -N output into a file"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -P -N | awk '{print $1}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parse qilinadigan chiqishdan birinchi ustundagi IP manzillarni ajratib, takrorlarini o'chiradi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Sarlavhasiz, skriptga mos formatda chiqaradi."
+            },
+            {
+              "flag": "awk",
+              "desc": "Birinchi ustunni oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy manzillarni tozalaydi."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $1}' | sort -u > discovered_ips.txt"
+        },
+        "en": {
+          "summary": "Extracts unique IP addresses from parseable headerless output and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Outputs parseable records without a header."
+            },
+            {
+              "flag": "awk",
+              "desc": "Selects the first column."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted IPs."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $1}' | sort -u > discovered_ips.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR0SHG25RX4C2C4GXNT",
+      "category": "timing-and-packet-tuning",
+      "title": {
+        "uz": "So'rovlar orasidagi kutishni o'chirib (hardcore) tezkor skanerlash",
+        "en": "Scan rapidly by suppressing sleep time between requests"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -S",
+      "explanation": {
+        "uz": {
+          "summary": "ARP so'rovlari orasidagi kutish vaqtini o'chirib, tarmoqni imkon qadar tez skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-S",
+              "desc": "So'rovlar orasidagi kutish vaqtini o'chiradi (hardcore rejimi)."
+            }
+          ],
+          "example": "sudo netdiscover -r 10.0.0.0/24 -S"
+        },
+        "en": {
+          "summary": "Disables sleep delay between ARP requests for high-speed subnet scanning.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-S",
+              "desc": "Suppresses sleep time between requests."
+            }
+          ],
+          "example": "sudo netdiscover -r 10.0.0.0/24 -S"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR163GTTQRXV829D4PC",
+      "category": "timing-and-packet-tuning",
+      "title": {
+        "uz": "Manba IP manzilning oxirgi oktetini (-n) belgilab skanerlash",
+        "en": "Set custom last source IP octet during ARP scan"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -n 150",
+      "explanation": {
+        "uz": {
+          "summary": "ARP skanerlashda ishlatiladigan manba IP manzilining oxirgi oktetini (2-253) sozlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-n",
+              "desc": "Manba IPning oxirgi okteti (2-253)."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -n 150"
+        },
+        "en": {
+          "summary": "Specifies the last octet (2 to 253) of the source IP address used while scanning.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-n",
+              "desc": "Last source IP octet (2-253)."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -n 150"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR1JFREMHV9DTNNY5GY",
+      "category": "parsing-and-modes",
+      "title": {
+        "uz": "Uy konfiguratsiya fayllarini e'tiborsiz qoldirib tez skanerlash",
+        "en": "Ignore home config files and run fast scan"
+      },
+      "command": "sudo netdiscover -d -f",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchi uy katalogidagi sozlamalarni o'qimasdan tezlashtirilgan avto-skanerni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Avto-skaner va fastmode uchun uy konfiguratsiya fayllarini e'tiborsiz qoldiradi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Fastmode skanerlashni yoqadi."
+            }
+          ],
+          "example": "sudo netdiscover -d -f"
+        },
+        "en": {
+          "summary": "Ignores home configuration files and executes a fast automatic LAN scan.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Ignores home config files for autoscan and fast mode."
+            },
+            {
+              "flag": "-f",
+              "desc": "Enables fastmode scan."
+            }
+          ],
+          "example": "sudo netdiscover -d -f"
+        }
+      },
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR1PEENDS58J07WNDAE",
+      "category": "timing-and-packet-tuning",
+      "title": {
+        "uz": "Paket yo'qolishi yuqori tarmoqlarda qayta yuborish sonini oshirish",
+        "en": "Increase ARP request count for lossy networks"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -c 4 -s 10",
+      "explanation": {
+        "uz": {
+          "summary": "Paket yo'qolishi kuzatiladigan tarmoqlarda har bir ARP so'rovni bir necha marta yuboradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-c",
+              "desc": "Har bir ARP so'rovni yuborish soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "So'rovlar orasidagi kutish vaqti (ms)."
+            }
+          ],
+          "example": "sudo netdiscover -r 10.0.0.0/24 -c 4 -s 10"
+        },
+        "en": {
+          "summary": "Repeats ARP probes multiple times with a short delay to improve discovery on lossy networks.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of times to send each ARP request."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sleep interval between requests in ms."
+            }
+          ],
+          "example": "sudo netdiscover -r 10.0.0.0/24 -c 4 -s 10"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR2D4ZPC5T3CXDKYFN1",
+      "category": "parsing-and-modes",
+      "title": {
+        "uz": "Root/imtiyoz tekshiruvini o'tkazib yuborib diapazonni tekshirish",
+        "en": "Skip privilege checks and scan a target CIDR range"
+      },
+      "command": "sudo netdiscover -R -r {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha huquq tekshiruvlarini o'tkazib yuborgan holda berilgan diapazonni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Root yoki kerakli imtiyozlar bor deb hisoblab tekshiruvsiz ishlaydi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Maqsad CIDR diapazoni."
+            }
+          ],
+          "example": "sudo netdiscover -R -r 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Assumes required privileges without running checks and scans the target CIDR range.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Assumes root or required capabilities without checks."
+            },
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range."
+            }
+          ],
+          "example": "sudo netdiscover -R -r 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR2NKPKHDSWDB5A1HK7",
+      "category": "filtering-and-mac-lists",
+      "title": {
+        "uz": "Interfeys va maxsus pcap filtri bilan ARP paketlarini tinglash",
+        "en": "Sniff ARP packets on a specific interface with a custom pcap filter"
+      },
+      "command": "sudo netdiscover -i eth0 -p -F 'arp'",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan interfeysda pcap filtri yordamida passiv ARP trafikni tinglaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tinglanadigan tarmoq interfeysi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Passiv rejim (paket yubormaydi)."
+            },
+            {
+              "flag": "-F",
+              "desc": "Maxsus pcap filtr ifodasi."
+            }
+          ],
+          "example": "sudo netdiscover -i eth0 -p -F 'arp'"
+        },
+        "en": {
+          "summary": "Passively monitors a specified interface using a custom pcap filter expression.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface to sniff on."
+            },
+            {
+              "flag": "-p",
+              "desc": "Passive mode without sending packets."
+            },
+            {
+              "flag": "-F",
+              "desc": "Custom pcap filter string."
+            }
+          ],
+          "example": "sudo netdiscover -i eth0 -p -F 'arp'"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR2ZKBM1KVJJJGTKV9G",
+      "category": "filtering-and-mac-lists",
+      "title": {
+        "uz": "Fayldagi diapazonlar va ma'lum MAC ro'yxati bilan skanerlash",
+        "en": "Scan ranges from a file using a known MAC mapping file"
+      },
+      "command": "sudo netdiscover -l {{FILE}} -m known_macs.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi CIDR diapazonlarni o'qib, ma'lum MAC va xost nomlari fayli bilan birga skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishon diapazonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-m",
+              "desc": "Ma'lum MAC manzillar va nomlar fayli."
+            }
+          ],
+          "example": "sudo netdiscover -l ranges.txt -m known_macs.txt"
+        },
+        "en": {
+          "summary": "Scans IP ranges listed in a file while matching against a known MAC and hostname file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File with target IP ranges."
+            },
+            {
+              "flag": "-m",
+              "desc": "Known MAC addresses and hostnames file."
+            }
+          ],
+          "example": "sudo netdiscover -l ranges.txt -m known_macs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR3XTZBTSTQFW4E8HDP",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover -P -N natijasidan MAC manzillarni ajratib faylga saqlash",
+        "en": "Extract MAC addresses from netdiscover -P -N output into a file"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -P -N | awk '{print $2}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parse qilinadigan chiqishdan ikkinchi ustundagi MAC manzillarni ajratib, takrorlarini o'chiradi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Sarlavhasiz parse qilinadigan chiqish beradi."
+            },
+            {
+              "flag": "awk",
+              "desc": "Ikkinchi ustundagi MAC manzilni oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy MAC manzillarni o'chiradi."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $2}' | sort -u > macs.txt"
+        },
+        "en": {
+          "summary": "Extracts unique MAC addresses from the second column of headerless parseable output.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Outputs parseable records without a header."
+            },
+            {
+              "flag": "awk",
+              "desc": "Selects the MAC address column."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted MAC addresses."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $2}' | sort -u > macs.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR3Y0Q0W7RM68FQ30T9",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover topgan IP manzillarni nmap bilan xizmat versiyalariga tekshirish",
+        "en": "Pipe netdiscover discovered IPs into nmap for service detection"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -P -N | awk '{print $1}' | sort -u > {{OUTPUT}} && nmap -sV -iL {{OUTPUT}} -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ARP skaneri topgan faol IP manzillarni faylga yozadi va nmap -sV bilan ochiq portlardagi xizmat versiyalarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Sarlavhasiz parse qilinadigan chiqish beradi."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Ochiq portlardagi xizmat va versiyalarni aniqlaydi."
+            },
+            {
+              "flag": "-iL",
+              "desc": "Fayldan IP ro'yxatini o'qiydi."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $1}' | sort -u > live_ips.txt && nmap -sV -iL live_ips.txt -oN nmap_services.txt"
+        },
+        "en": {
+          "summary": "Saves unique IPs discovered by netdiscover and runs nmap service version detection against them.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Outputs parseable lines without a header."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Probes open ports to determine service and version info."
+            },
+            {
+              "flag": "-iL",
+              "desc": "Reads target IPs from a file."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $1}' | sort -u > live_ips.txt && nmap -sV -iL live_ips.txt -oN nmap_services.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR3ZZMPRVZMNJ7ZYG2K",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover -L -N oqimini jonli ravishda faylga yozib borish",
+        "en": "Stream netdiscover -L -N output live into a file with tee"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -L -N | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol va davomiy passiv skanerlash natijalarini bir vaqtda ekranda ko'rsatadi va faylga yozib boradi.",
+          "flags": [
+            {
+              "flag": "-L -N",
+              "desc": "Davomiy tinglash va sarlavhasiz parse formatini beradi."
+            },
+            {
+              "flag": "tee",
+              "desc": "Chiqishni ham terminalga, ham faylga yozadi."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -L -N | tee live_arp_stream.txt"
+        },
+        "en": {
+          "summary": "Displays continuous active-plus-passive discovery output on screen while logging it to a file via tee.",
+          "flags": [
+            {
+              "flag": "-L -N",
+              "desc": "Keeps listening in parseable mode without a header."
+            },
+            {
+              "flag": "tee",
+              "desc": "Duplicates output to stdout and a file."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -L -N | tee live_arp_stream.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YNDMR4ND88A8DW6S6J09RT",
+      "category": "netdiscover-pipelines",
+      "title": {
+        "uz": "netdiscover topgan IP manzillarni naabu bilan barcha portlarga skanerlash",
+        "en": "Feed netdiscover IP list into naabu for top or custom port scan"
+      },
+      "command": "sudo netdiscover -r {{CIDR}} -P -N | awk '{print $1}' | sort -u | naabu -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ARP skanerlash orqali topilgan noyob IP manzillarni to'g'ridan-to'g'ri naabu port skaneriga uzatadi.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Parse qilinadigan sarlavhasiz ro'yxat beradi."
+            },
+            {
+              "flag": "awk",
+              "desc": "IP manzil ustunini ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy IP manzillarni tozalaydi."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $1}' | sort -u | naabu -silent -o naabu_hosts.txt"
+        },
+        "en": {
+          "summary": "Extracts unique IP addresses from netdiscover output and pipes them into naabu for port discovery.",
+          "flags": [
+            {
+              "flag": "-P -N",
+              "desc": "Produces parseable records without headers."
+            },
+            {
+              "flag": "awk",
+              "desc": "Extracts IPv4 addresses."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate IPs before scanning."
+            }
+          ],
+          "example": "sudo netdiscover -r 192.168.1.0/24 -P -N | awk '{print $1}' | sort -u | naabu -silent -o naabu_hosts.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

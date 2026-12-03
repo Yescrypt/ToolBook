@@ -18,7 +18,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install nbtscan"
+        "command": "sudo apt install -y nbtscan"
       }
     ],
     "tags": [
@@ -32,6 +32,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "nbtscan-pipelines",
+      "order": 10,
+      "name": {
+        "uz": "nbtscan bilan zanjirli ish oqimlari",
+        "en": "nbtscan Pipelines and Chaining"
+      }
+    },
+    {
+      "slug": "netbios-discovery",
+      "order": 10,
+      "name": {
+        "uz": "NetBIOS aniqlash",
+        "en": "NetBIOS Discovery"
+      }
+    },
+    {
+      "slug": "output-and-timing",
+      "order": 20,
+      "name": {
+        "uz": "Chiqish va vaqt sozlamalari",
+        "en": "Output and Timing"
       }
     }
   ],
@@ -62,6 +86,373 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YJRCTCDB2ZAVQ3PJK8SYR1",
+      "category": "netbios-discovery",
+      "title": {
+        "uz": "Fayldagi nishonlar bo'yicha NetBIOS ma'lumotlarini yig'ish",
+        "en": "Scan NetBIOS names from a target list file"
+      },
+      "command": "nbtscan -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda ko'rsatilgan IP yoki diapazonlar uchun NetBIOS javoblarini oladi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Nishon manzillar ro'yxati saqlangan fayl."
+            }
+          ],
+          "example": "nbtscan -f targets.txt"
+        },
+        "en": {
+          "summary": "Reads target addresses from a file and queries NetBIOS name information.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "File containing target IPs or ranges."
+            }
+          ],
+          "example": "nbtscan -f targets.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJRCTDB53XGB89SPDYFDTG",
+      "category": "output-and-timing",
+      "title": {
+        "uz": "Timeout va qayta urinishlarni sozlab skanerlash",
+        "en": "Tune response timeout and bandwidth pacing"
+      },
+      "command": "nbtscan -t 1000 -w 20 {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob kutish vaqti va so'rovlar orasidagi kechikishni sozlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Javob kutish vaqti (millisekundda)."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'rovlar orasidagi kutish vaqti."
+            }
+          ],
+          "example": "nbtscan -t 1000 -w 20 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Adjusts reply timeout and inter-probe wait time for slower networks.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Wait timeout in milliseconds."
+            },
+            {
+              "flag": "-w",
+              "desc": "Delay between outgoing packets."
+            }
+          ],
+          "example": "nbtscan -t 1000 -w 20 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJRCTDDWYZSHXPRV8XXM68",
+      "category": "output-and-timing",
+      "title": {
+        "uz": "Skriptlar uchun ajratuvchi belgili (verbose) natija olish",
+        "en": "Output verbose script-friendly NetBIOS records"
+      },
+      "command": "nbtscan -v {{CIDR}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil NetBIOS yozuvlarini chiqarib, natijani faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil NetBIOS nom jadvalini chiqaradi."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            }
+          ],
+          "example": "nbtscan -v 10.0.0.0/24 > nbt_verbose.txt"
+        },
+        "en": {
+          "summary": "Prints detailed NetBIOS name tables and writes results to a file.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Outputs verbose NetBIOS name details."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            }
+          ],
+          "example": "nbtscan -v 10.0.0.0/24 > nbt_verbose.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJS5BV8RV77PTWCXK63E7N",
+      "category": "nbtscan-pipelines",
+      "title": {
+        "uz": "NetBIOS natijalaridan faol IP manzillarni ajratib faylga saqlash",
+        "en": "Extract active IP addresses from nbtscan output into a file"
+      },
+      "command": "nbtscan {{CIDR}} | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "nbtscan chiqishidan faqat javob qaytgan noyob IP manzillarni ajratib faylga yozadi. Keyingi port skanerlash yoki SMB tekshiruvlar uchun tayyor IP ro'yxat olishda qulay.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Tekshiriladigan IP tarmoq diapazoni."
+            },
+            {
+              "flag": "awk",
+              "desc": "Birinchi ustundagi IPv4 manzilni ajratib oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy IP manzillarni o'chiradi."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u > netbios_ips.txt"
+        },
+        "en": {
+          "summary": "Parses nbtscan output with awk to extract unique responding IPv4 addresses into a file. Useful for building clean IP lists for follow-up port or SMB enumeration.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target IP subnet in CIDR notation."
+            },
+            {
+              "flag": "awk",
+              "desc": "Extracts the IPv4 address from the first column."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted IP addresses."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u > netbios_ips.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJS5BVGZG13195TJ4BE22H",
+      "category": "nbtscan-pipelines",
+      "title": {
+        "uz": "NetBIOS orqali topilgan xostlarda SMB (445) va NetBIOS (139) portlarini nmap bilan tekshirish",
+        "en": "Scan nbtscan discovered hosts for SMB and NetBIOS ports with nmap"
+      },
+      "command": "nbtscan {{CIDR}} | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u > {{OUTPUT}} && nmap -p 139,445 -iL {{OUTPUT}} -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "NetBIOS skaneri topgan xostlardan IP ro'yxat tuzadi va ularda 139 hamda 445 portlarni nmap orqali tekshiradi. Windows/Samba xizmatlarini tez aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad IP tarmoq diapazoni."
+            },
+            {
+              "flag": "-p 139,445",
+              "desc": "NetBIOS va SMB portlarini tekshiradi."
+            },
+            {
+              "flag": "-iL",
+              "desc": "Fayldan IP ro'yxatini o'qiydi."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u > smb_hosts.txt && nmap -p 139,445 -iL smb_hosts.txt -oN smb_scan.txt"
+        },
+        "en": {
+          "summary": "Extracts responding IPs from nbtscan and runs nmap on ports 139 and 445 against that list. Helpful for following up NetBIOS discovery with SMB port checks.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target IP subnet."
+            },
+            {
+              "flag": "-p 139,445",
+              "desc": "Targets NetBIOS and SMB ports."
+            },
+            {
+              "flag": "-iL",
+              "desc": "Reads target IPs from an input file."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u > smb_hosts.txt && nmap -p 139,445 -iL smb_hosts.txt -oN smb_scan.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN6J77F4BS86NC6Z08TH59",
+      "category": "nbtscan-pipelines",
+      "title": {
+        "uz": "NetBIOS xostlarini httpx bilan veb-xizmatlarga tekshirish",
+        "en": "Probe nbtscan IP addresses for web services using httpx"
+      },
+      "command": "nbtscan {{CIDR}} | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "NetBIOS orqali aniqlangan IP manzillarda faol HTTP/HTTPS xizmatlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            },
+            {
+              "flag": "awk",
+              "desc": "IP manzillarni ajratadi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Faol veb-portlarni tekshiradi."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u | httpx -silent -o web_hosts.txt"
+        },
+        "en": {
+          "summary": "Checks discovered NetBIOS IP addresses for active HTTP and HTTPS endpoints.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            },
+            {
+              "flag": "awk",
+              "desc": "Extracts IPv4 addresses."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes live web endpoints."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk '/^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+/ {print $1}' | sort -u | httpx -silent -o web_hosts.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YN6J77J7HJ3MZR07SKVMGN",
+      "category": "nbtscan-pipelines",
+      "title": {
+        "uz": "NetBIOS javoblaridan unikallashgan xost nomlarini ajratish",
+        "en": "Extract unique NetBIOS host names from scan output"
+      },
+      "command": "nbtscan {{CIDR}} | awk 'NF>=2 {print $2}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "NetBIOS natijalaridan nom maydonini ajratib, takroriy nomlarni o'chiradi.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            },
+            {
+              "flag": "awk",
+              "desc": "Ikkinchi ustundagi nomni oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy nomlarni tozalaydi."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk 'NF>=2 {print $2}' | sort -u > netbios_names.txt"
+        },
+        "en": {
+          "summary": "Extracts host names from nbtscan results and removes duplicates.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            },
+            {
+              "flag": "awk",
+              "desc": "Selects the name field."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates host names."
+            }
+          ],
+          "example": "nbtscan 10.0.0.0/24 | awk 'NF>=2 {print $2}' | sort -u > netbios_names.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
