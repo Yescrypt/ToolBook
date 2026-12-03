@@ -10,6 +10,7 @@ VERSION="${VERSION#v}"
 
 root="$(mktemp -d)"; trap 'rm -rf "$root"' EXIT
 install -D -m 0755 "$BIN" "$root/usr/bin/toolbook"
+ln -s toolbook "$root/usr/bin/tbook"   # short alias
 install -D -m 0644 LICENSE "$root/usr/share/doc/toolbook/copyright"
 mkdir -p "$root/DEBIAN" "$OUT"
 cat > "$root/DEBIAN/control" <<CTRL
