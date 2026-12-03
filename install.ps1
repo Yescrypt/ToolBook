@@ -91,6 +91,7 @@ function Install-ToolBook {
             }
         }
         Move-Item -Force $file $exe
+        if ($isExe) { Copy-Item -Force $exe (Join-Path $dir 'tbook.exe') }   # short alias
         Write-Host "      installed $exe" -ForegroundColor Green
     } finally {
         Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue

@@ -134,7 +134,8 @@ elif [ "$(id -u)" -eq 0 ]; then BIN_DIR=/usr/local/bin
 else BIN_DIR="$HOME/.local/bin"; fi
 mkdir -p "$BIN_DIR"
 install -m 0755 toolbook "$BIN_DIR/toolbook"
-ok "installed to $BIN_DIR/toolbook"
+ln -sf toolbook "$BIN_DIR/tbook"   # short alias
+ok "installed to $BIN_DIR/toolbook (alias: tbook)"
 ON_PATH=1
 case ":$PATH:" in *":$BIN_DIR:"*) ;; *) ON_PATH=0 ;; esac
 

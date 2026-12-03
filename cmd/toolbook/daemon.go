@@ -81,7 +81,19 @@ func runStart(args []string) int {
 	fmt.Println(bigName)
 	fmt.Println("  Local, copy-only command reference · by " + version.Author)
 
-	if ver, ok := running(*port); ok {
+	ver, up := running(*port)
+	if up && ver != version.Version {
+		// an older (or newer) build is still serving: replace it so the user always sees this version
+		if dir, ok := dataDirOrExit(); ok {
+			if err := stopServer(dir, *port); err != nil {
+				fmt.Printf("\n  An older ToolBook (%s) is still running and could not be replaced: %v\n", ver, err)
+			} else {
+				fmt.Printf("\n  Replaced the running ToolBook %s with %s.\n", ver, version.Version)
+				up = false
+			}
+		}
+	}
+	if up {
 		fmt.Printf("\n  Already running (%s): %s\n", ver, url)
 	} else {
 		dir, ok := dataDirOrExit()
@@ -155,29 +167,35 @@ func runStop(args []string) int {
 		fmt.Println("ToolBook is not running.")
 		return 0
 	}
+	if err := stopServer(dir, *port); err != nil {
+		fmt.Fprintln(os.Stderr, "toolbook:", err)
+		return 1
+	}
+	fmt.Println("ToolBook stopped.")
+	return 0
+}
+
+// stopServer ends the background server recorded in the pid file and waits until it is gone.
+func stopServer(dir string, port int) error {
 	pid := readPID(dir)
 	if pid <= 0 {
-		fmt.Fprintln(os.Stderr, "ToolBook is running, but not under a background start (press Ctrl+C in its window).")
-		return 1
+		return fmt.Errorf("it is running, but not under a background start (press Ctrl+C in its window)")
 	}
 	p, err := os.FindProcess(pid)
 	if err == nil {
 		err = terminate(p)
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "toolbook: could not stop it:", err)
-		return 1
+		return fmt.Errorf("could not stop it: %w", err)
 	}
 	for i := 0; i < 50; i++ {
-		if _, up := running(*port); !up {
+		if _, up := running(port); !up {
 			_ = os.Remove(pidPath(dir))
-			fmt.Println("ToolBook stopped.")
-			return 0
+			return nil
 		}
 		time.Sleep(200 * time.Millisecond)
 	}
-	fmt.Fprintln(os.Stderr, "toolbook: it is still running; try again.")
-	return 1
+	return fmt.Errorf("it is still running; try again")
 }
 
 // defaultBackground: plain `toolbook` detaches everywhere except Windows, where

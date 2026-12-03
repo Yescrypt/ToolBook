@@ -5,6 +5,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Added
+- `tbook`: short alias for `toolbook` (installers and the .deb create it).
+- `toolbook` replaces a still-running background server of a different version, so you never see stale data after an update.
 - `toolbook` now starts in the background, opens the browser and frees the terminal; `toolbook status` / `toolbook stop` manage it (`toolbook serve` still runs in the foreground; on Windows plain `toolbook` stays in the foreground, use `toolbook start`).
 - `get-toolbook.sh`: one-line installer for Linux and macOS (latest release, SHA-256 verified, installs to `~/.local/bin`).
 - `install.ps1`: one-line Windows installer (downloads the latest release, verifies its SHA-256, installs, adds PATH and a Start Menu shortcut, starts ToolBook).
