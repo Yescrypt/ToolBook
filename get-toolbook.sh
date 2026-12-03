@@ -92,7 +92,8 @@ mkdir -p "$DIR" || die "cannot create $DIR."
 cp "$TMP/$ASSET" "$DIR/.toolbook.new" && chmod 0755 "$DIR/.toolbook.new" && mv -f "$DIR/.toolbook.new" "$DIR/toolbook" \
   || die "cannot write to $DIR (try TOOLBOOK_BIN_DIR=... or run as root)."
 [ "$OS" = darwin ] && xattr -d com.apple.quarantine "$DIR/toolbook" 2>/dev/null || true
-ok "installed $DIR/toolbook"
+ln -sf toolbook "$DIR/tbook" 2>/dev/null || true   # short alias
+ok "installed $DIR/toolbook (alias: tbook)"
 
 LINE="${D}────────────────────────────────────────────────────────────${R}"
 printf '\n%s\n  %s✔ ToolBook is ready.%s\n\n' "$LINE" "$GRN" "$R"
