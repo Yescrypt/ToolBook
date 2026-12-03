@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/workflow.v1.json",
+  "schema_version": 1,
+  "slug": "recon-subdomains-to-live-hosts",
+  "title": {
+    "uz": "Subdomenlardan jonli hostlargacha",
+    "en": "From subdomains to live hosts"
+  },
+  "description": {
+    "uz": "Domen bo'yicha subdomenlarni yig'ing, ularni birlashtiring, DNS orqali jonlisini ajrating va veb xizmatlarini aniqlang.",
+    "en": "Collect subdomains for a domain, merge them, keep the ones that resolve and fingerprint the web services."
+  },
+  "targets": [
+    "domain"
+  ],
+  "risk": "noisy",
+  "tags": [
+    "beginner",
+    "real"
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "command_id": "01M8R3H130TQY7KC737GE26F7W",
+      "note": {
+        "uz": "Passiv manbalardan barcha subdomenlarni oling.",
+        "en": "Pull every subdomain from passive sources."
+      }
+    },
+    {
+      "order": 2,
+      "command_id": "01M8RE55E6RZDKTZHBYXHCJCE3",
+      "note": {
+        "uz": "Ikkinchi manba: assetfinder natijasini ham qo'shing.",
+        "en": "Second source: add assetfinder results."
+      }
+    },
+    {
+      "order": 3,
+      "command_id": "01M8RE2547CT8XW3VK3D2AYXWN",
+      "note": {
+        "uz": "Uchinchi manba: amass passiv rejimi.",
+        "en": "Third source: amass in passive mode."
+      }
+    },
+    {
+      "order": 4,
+      "inline": {
+        "command": "sort -u {{FILE}} > {{OUTPUT}}.txt",
+        "title": {
+          "uz": "Natijalarni birlashtirish",
+          "en": "Merge the results"
+        }
+      },
+      "note": {
+        "uz": "Uchala natijani bitta {{FILE}} ga yig'ib, takrorlarni olib tashlang.",
+        "en": "Put all three outputs into one file and drop duplicates."
+      }
+    },
+    {
+      "order": 5,
+      "command_id": "01M8RE853E5W4KVNK274BPJTDX",
+      "note": {
+        "uz": "DNS'da haqiqatan mavjud hostlarni qoldiring.",
+        "en": "Keep only hosts that really resolve in DNS."
+      }
+    },
+    {
+      "order": 6,
+      "command_id": "01M8RF510THBPSANFFZPPBGC0Z",
+      "note": {
+        "uz": "Jonli veb xizmatlarining holati, sarlavhasi va texnologiyasini aniqlang.",
+        "en": "Get status, title and technology of the live web services."
+      }
+    }
+  ],
+  "created": "2026-12-02",
+  "updated": "2026-12-02"
+}

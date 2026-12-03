@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "smbmap",
+    "name": "SMBMap",
+    "section": "exploitation",
+    "description": {
+      "uz": "SMB ulushlari va ularga ruxsatlarni ko'rsatadi.",
+      "en": "Shows SMB shares and their permissions."
+    },
+    "repo": "https://github.com/ShawnDEvans/smbmap",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install smbmap -y"
+      },
+      {
+        "method": "pipx",
+        "command": "pipx install smbmap"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "basics-and-auth",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar va autentifikatsiya",
+        "en": "Basics & Authentication"
+      }
+    },
+    {
+      "slug": "share-enumeration",
+      "order": 20,
+      "name": {
+        "uz": "Ulushlarni tekshirish",
+        "en": "Share Enumeration"
+      }
+    },
+    {
+      "slug": "output-and-filters",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va filtrlar",
+        "en": "Output & Filters"
+      }
+    },
+    {
+      "slug": "filesystem-and-remote",
+      "order": 40,
+      "name": {
+        "uz": "Fayl tizimi va masofaviy amallar",
+        "en": "Filesystem & Remote Actions"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8V7RMJW1MN7TVT4H90HSW9Q",
+      "category": "basics",
+      "title": {
+        "uz": "Ulush ruxsatlari",
+        "en": "Share permissions"
+      },
+      "command": "smbmap -H {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hostdagi ulushlar va ular uchun o'qish/yozish ruxsatlarini chiqaradi."
+        },
+        "en": {
+          "summary": "Lists the host's shares with read and write permissions."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YZBTBZH8GJFCDNV4D4ASJC",
+      "category": "basics-and-auth",
+      "title": {
+        "uz": "smbmap yordam menyusini ko'rish",
+        "en": "Display smbmap help menu"
+      },
+      "command": "smbmap -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy parametrlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "smbmap -h"
+        },
+        "en": {
+          "summary": "Displays available options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "smbmap -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YZBTBZZ7YQSA76GQV3GKPT",
+      "category": "share-enumeration",
+      "title": {
+        "uz": "SMB signing holatini tekshirish",
+        "en": "Check SMB signing configuration"
+      },
+      "command": "smbmap -H {{IP}} --signing",
+      "explanation": {
+        "uz": {
+          "summary": "Xostda SMB signing yoqilgan yoki majburiyligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--signing",
+              "desc": "SMB signing holatini tekshiradi."
+            }
+          ],
+          "example": "smbmap -H 192.168.86.61 --signing"
+        },
+        "en": {
+          "summary": "Checks whether SMB signing is disabled, enabled, or required.",
+          "flags": [
+            {
+              "flag": "--signing",
+              "desc": "Checks SMB signing."
+            }
+          ],
+          "example": "smbmap -H 192.168.86.61 --signing"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YZCS9BXAY5D6NSC23ASWSZ",
+      "category": "basics-and-auth",
+      "title": {
+        "uz": "Parolni interaktiv so'rab ulushlarni tekshirish",
+        "en": "Prompt interactively for password"
+      },
+      "command": "smbmap -u {{USER}} --prompt -H {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parolni buyruq satrida ko'rsatmasdan so'raydi.",
+          "flags": [
+            {
+              "flag": "--prompt",
+              "desc": "Parol so'rovi."
+            }
+          ],
+          "example": "smbmap -u admin --prompt -H 192.168.86.61"
+        },
+        "en": {
+          "summary": "Prompts for password without exposing it on the CLI.",
+          "flags": [
+            {
+              "flag": "--prompt",
+              "desc": "Password prompt."
+            }
+          ],
+          "example": "smbmap -u admin --prompt -H 192.168.86.61"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    }
+  ]
+}

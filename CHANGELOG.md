@@ -1,0 +1,42 @@
+# Changelog
+
+All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- `tbook`: short alias for `toolbook` (installers and the .deb create it).
+- `toolbook` replaces a still-running background server of a different version, so you never see stale data after an update.
+- `toolbook` now starts in the background, opens the browser and frees the terminal; `toolbook status` / `toolbook stop` manage it (`toolbook serve` still runs in the foreground; on Windows plain `toolbook` stays in the foreground, use `toolbook start`).
+- `get-toolbook.sh`: one-line installer for Linux and macOS (latest release, SHA-256 verified, installs to `~/.local/bin`).
+- `install.ps1`: one-line Windows installer (downloads the latest release, verifies its SHA-256, installs, adds PATH and a Start Menu shortcut, starts ToolBook).
+
+## [0.1.0] - 2026-12-02
+
+First release.
+
+### Added
+- Bulk JSON import: paste, upload or AI-prepared JSON; the tool, section, category and risk are detected when missing; repeated imports into the same tool only add new commands (or overwrite on request).
+- Core data is embedded in the binary and merged on start when it changed (`settings.core_data_hash`); your own and edited entries are never overwritten, and commands dropped upstream are removed.
+- `toolbook` with no arguments starts the server and opens the browser; `install.sh` checks requirements (and tells you exactly what is missing), builds, installs the command and ends with a short "how to start" summary; `--run` starts it right away.
+- Signed apt repository, `.deb` packages and a release workflow (`scripts/`, `.github/workflows/release.yml`).
+- New-version check with a banner (can be switched off in Settings); one-click update for standalone installs, copyable command for apt and Docker.
+- Daily database snapshots (last 5 kept), `toolbook restore`, and a reminder to save a backup file.
+- Settings tabs (Backup, GitHub, Updates, Help) with a plain-language command guide.
+- Simpler Add flows: guided chooser, short tool form with optional details, next-step panel.
+- Author links in the sidebar.
+- Dockerfile.
+
+- Seed data: 124 tools (31 in depth with 50+ commands, 93 starter entries with one command and install info each, incl. wordlists) and 6 workflows.
+- Updater verifies an ed25519 signature on `SHA256SUMS`; core data dropped upstream is pruned on update.
+
+### Changed
+- UI overhaul: interactive dashboard, tilt-in reveal, collapsible sidebar, wider command search, labelled Info button.
+
+### Fixed
+- Import preview crashed on valid items (`reasons: null`); a route error boundary now shows what failed.
+- Category tab and sidebar counters were stale after adding or removing commands.
+- Typing a new category and pressing Save in the command form now works.
+
+### Security
+- Release workflow no longer interpolates `github.ref_name` into shell scripts.

@@ -1,0 +1,2868 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "naabu",
+    "name": "Naabu",
+    "section": "scanning",
+    "description": {
+      "uz": "ProjectDiscovery'ning tez port skaneri: subfinder, dnsx, httpx kabi vositalar bilan bug-bounty recon pipeline'larida oson birlashadi.",
+      "en": "A fast port scanner by ProjectDiscovery, built to chain cleanly with subfinder, dnsx and httpx in bug-bounty recon pipelines."
+    },
+    "homepage": "https://github.com/projectdiscovery/naabu",
+    "repo": "https://github.com/projectdiscovery/naabu",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest"
+      }
+    ],
+    "tags": [
+      "real"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-scan",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy skanerlash",
+        "en": "Basic scanning"
+      }
+    },
+    {
+      "slug": "chaining",
+      "order": 20,
+      "name": {
+        "uz": "Boshqa tool'lar bilan birlashtirish",
+        "en": "Chaining with other tools"
+      }
+    },
+    {
+      "slug": "performance",
+      "order": 30,
+      "name": {
+        "uz": "Tezlik va sozlamalar",
+        "en": "Performance & tuning"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 40,
+      "name": {
+        "uz": "Natija formati",
+        "en": "Output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8RF11963D8TY2FS7JMG22J2",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Domenni skanerlash",
+        "en": "Scan a domain"
+      },
+      "command": "naabu -host {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning eng ko'p uchraydigan 100 ta portini tekshiradi. Birinchi tezkor qarash uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            }
+          ],
+          "example": "naabu -host example.com"
+        },
+        "en": {
+          "summary": "Checks the 100 most common ports of a domain. A quick first look.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            }
+          ],
+          "example": "naabu -host example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF12RFF86K2TKH9Z6XVZD7",
+      "category": "basic-scan",
+      "title": {
+        "uz": "IP manzilni skanerlash",
+        "en": "Scan an IP address"
+      },
+      "command": "naabu -host {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta IP manzildagi ochiq portlarni topadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            }
+          ],
+          "example": "naabu -host 192.0.2.1"
+        },
+        "en": {
+          "summary": "Finds open ports on a single IP address.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            }
+          ],
+          "example": "naabu -host 192.0.2.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF14A95H2V463WV1ATFYMK",
+      "category": "basic-scan",
+      "title": {
+        "uz": "CIDR diapazonini skanerlash",
+        "en": "Scan a CIDR range"
+      },
+      "command": "naabu -host {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Butun tarmoq diapazoni bo'ylab ochiq portlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            }
+          ],
+          "example": "naabu -host 198.51.100.0/24"
+        },
+        "en": {
+          "summary": "Looks for open ports across an entire network range.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            }
+          ],
+          "example": "naabu -host 198.51.100.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF15VR6XMXGKQ8KPW68QW4",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Fayldagi nishonlar",
+        "en": "Targets from a file"
+      },
+      "command": "naabu -list {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir qatordagi host/IP/CIDR'ni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            }
+          ],
+          "example": "naabu -list hosts.txt"
+        },
+        "en": {
+          "summary": "Scans every host/IP/CIDR listed one per line in a file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            }
+          ],
+          "example": "naabu -list hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF17ER2BWH8905FMBMXHZA",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Aniq portlar",
+        "en": "Specific ports"
+      },
+      "command": "naabu -host {{DOMAIN}} -p {{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan portlarni tekshiradi. Vergul bilan ajratiladi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-p",
+              "desc": "Skanerlanadigan port(lar) ro'yxati yoki oralig'i."
+            }
+          ],
+          "example": "naabu -host example.com -p 80,443,8080"
+        },
+        "en": {
+          "summary": "Checks only the given ports, comma separated.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port(s) or range to scan."
+            }
+          ],
+          "example": "naabu -host example.com -p 80,443,8080"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF196Q27HE60KNVKHK3BKZ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Port oralig'i",
+        "en": "Port range"
+      },
+      "command": "naabu -host {{DOMAIN}} -p 1-10000",
+      "explanation": {
+        "uz": {
+          "summary": "1 dan 10000 gacha bo'lgan portlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-p",
+              "desc": "Oraliq `boshi-oxiri` ko'rinishida."
+            }
+          ],
+          "example": "naabu -host example.com -p 1-10000"
+        },
+        "en": {
+          "summary": "Scans ports 1 through 10000.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-p",
+              "desc": "Range in `start-end` form."
+            }
+          ],
+          "example": "naabu -host example.com -p 1-10000"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1ASSXKV67GKS7EBPCN2J",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Barcha 65535 port",
+        "en": "Full port scan"
+      },
+      "command": "naabu -host {{DOMAIN}} -p -",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha 65535 TCP portni tekshiradi. Sekinroq, lekin to'liq.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-p -",
+              "desc": "Barcha portlar uchun qisqa yozuv."
+            }
+          ],
+          "example": "naabu -host example.com -p -"
+        },
+        "en": {
+          "summary": "Scans all 65535 TCP ports. Slower but thorough.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-p -",
+              "desc": "Shorthand for all ports."
+            }
+          ],
+          "example": "naabu -host example.com -p -"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1CCJ96NQMQ19THQRTT9H",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Top 100 port",
+        "en": "Top 100 ports"
+      },
+      "command": "naabu -host {{DOMAIN}} -top-ports 100",
+      "explanation": {
+        "uz": {
+          "summary": "Eng mashhur 100 ta portni tekshiradi (standart tanlov).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-top-ports",
+              "desc": "Mashhur portlar soni: 100, 1000 yoki full."
+            }
+          ],
+          "example": "naabu -host example.com -top-ports 100"
+        },
+        "en": {
+          "summary": "Scans the 100 most popular ports (the default selection).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-top-ports",
+              "desc": "Number of popular ports: 100, 1000 or full."
+            }
+          ],
+          "example": "naabu -host example.com -top-ports 100"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1DYG2V1PMSD8JC2YPJ3Z",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Top 1000 port",
+        "en": "Top 1000 ports"
+      },
+      "command": "naabu -host {{DOMAIN}} -top-ports 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Eng mashhur 1000 ta portni tekshiradi. Qamrov va tezlik o'rtasida yaxshi kelishuv.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-top-ports",
+              "desc": "Mashhur portlar soni."
+            }
+          ],
+          "example": "naabu -host example.com -top-ports 1000"
+        },
+        "en": {
+          "summary": "Scans the 1000 most popular ports. A good balance of coverage and speed.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-top-ports",
+              "desc": "Number of popular ports."
+            }
+          ],
+          "example": "naabu -host example.com -top-ports 1000"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1FHG94E4B42934B0MZWM",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Portlarni chiqarib tashlash",
+        "en": "Exclude ports"
+      },
+      "command": "naabu -host {{DOMAIN}} -top-ports 1000 -exclude-ports {{PORTS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan portlar to'plamidan ba'zilarini o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-top-ports",
+              "desc": "Mashhur portlar soni."
+            },
+            {
+              "flag": "-exclude-ports",
+              "desc": "Skanerlanmaydigan portlar."
+            }
+          ],
+          "example": "naabu -host example.com -top-ports 1000 -exclude-ports 80,443"
+        },
+        "en": {
+          "summary": "Skips some ports from the selected port set.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-top-ports",
+              "desc": "Number of popular ports."
+            },
+            {
+              "flag": "-exclude-ports",
+              "desc": "Ports that are not scanned."
+            }
+          ],
+          "example": "naabu -host example.com -top-ports 1000 -exclude-ports 80,443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1H4TN6K0KHNSW7GBG4GY",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Hostlarni chiqarib tashlash",
+        "en": "Exclude hosts"
+      },
+      "command": "naabu -list {{FILE}} -exclude-hosts {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdan ma'lum host yoki IP'larni olib tashlaydi (scope tashqarisi).",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-exclude-hosts",
+              "desc": "Skanerlanmaydigan host/IP/CIDR ro'yxati."
+            }
+          ],
+          "example": "naabu -list hosts.txt -exclude-hosts 192.0.2.10"
+        },
+        "en": {
+          "summary": "Removes given hosts or IPs from the list (out of scope).",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-exclude-hosts",
+              "desc": "Hosts/IPs/CIDRs to skip."
+            }
+          ],
+          "example": "naabu -list hosts.txt -exclude-hosts 192.0.2.10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1JR94WDKHZQTP0600FW0",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Faqat IPv6",
+        "en": "IPv6 scan"
+      },
+      "command": "naabu -host {{DOMAIN}} -ip-version 6",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning IPv6 manzillarini skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-ip-version",
+              "desc": "IP versiyasi: 4 yoki 6."
+            }
+          ],
+          "example": "naabu -host example.com -ip-version 6"
+        },
+        "en": {
+          "summary": "Scans the IPv6 addresses of a domain.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-ip-version",
+              "desc": "IP version: 4 or 6."
+            }
+          ],
+          "example": "naabu -host example.com -ip-version 6"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1MBDKPDXFZEK16A1HR03",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Barcha IP'larni skanerlash",
+        "en": "Scan all resolved IPs"
+      },
+      "command": "naabu -host {{DOMAIN}} -sa",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bir nechta IP'ga resolve bo'lsa, hammasini skanerlaydi (faqat birinchisini emas).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-sa",
+              "desc": "Barcha IP'larni skanerlash (scan all IPs)."
+            }
+          ],
+          "example": "naabu -host example.com -sa"
+        },
+        "en": {
+          "summary": "If a domain resolves to several IPs, scans all of them, not just the first.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-sa",
+              "desc": "Scan all resolved IPs."
+            }
+          ],
+          "example": "naabu -host example.com -sa"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1NY7EMPB3C5HEQBSWCJ0",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Passiv rejim (InternetDB)",
+        "en": "Passive mode (InternetDB)"
+      },
+      "command": "naabu -host {{DOMAIN}} -passive",
+      "explanation": {
+        "uz": {
+          "summary": "Nishonga paket yubormaydi, Shodan InternetDB'dan ochiq portlarni oladi. Ma'lumot eskirgan bo'lishi mumkin.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-passive",
+              "desc": "Shodan InternetDB orqali passiv skanerlash."
+            }
+          ],
+          "example": "naabu -host example.com -passive"
+        },
+        "en": {
+          "summary": "Sends no packets to the target and pulls open ports from Shodan InternetDB. Data may be stale.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-passive",
+              "desc": "Passive scan through Shodan InternetDB."
+            }
+          ],
+          "example": "naabu -host example.com -passive"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1QNKQZWGN9ZD83Y18AAP",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Passiv: IP uchun",
+        "en": "Passive: for an IP"
+      },
+      "command": "naabu -host {{IP}} -passive -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta IP bo'yicha InternetDB'dagi ochiq portlarni jimgina chiqaradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-passive",
+              "desc": "InternetDB orqali passiv rejim."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "naabu -host 198.51.100.7 -passive -silent"
+        },
+        "en": {
+          "summary": "Quietly prints InternetDB's known open ports for a single IP.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-passive",
+              "desc": "Passive mode via InternetDB."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "naabu -host 198.51.100.7 -passive -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1S9WK0PTCAWC7K4VEVSK",
+      "category": "basic-scan",
+      "title": {
+        "uz": "SYN skanerlash",
+        "en": "SYN scan"
+      },
+      "command": "sudo naabu -host {{DOMAIN}} -scan-type s",
+      "explanation": {
+        "uz": {
+          "summary": "Yarim ochiq SYN skan. Tezroq, lekin root huquqi va raw socket kerak.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-scan-type s",
+              "desc": "SYN skan (Linux/macOS'da standart)."
+            }
+          ],
+          "example": "sudo naabu -host example.com -scan-type s"
+        },
+        "en": {
+          "summary": "Half-open SYN scan. Faster, but needs root and raw sockets.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-scan-type s",
+              "desc": "SYN scan (default on Linux/macOS)."
+            }
+          ],
+          "example": "sudo naabu -host example.com -scan-type s"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1TX2NFV2M5B72X1NBVM8",
+      "category": "basic-scan",
+      "title": {
+        "uz": "CONNECT skanerlash",
+        "en": "CONNECT scan"
+      },
+      "command": "naabu -host {{DOMAIN}} -scan-type c",
+      "explanation": {
+        "uz": {
+          "summary": "To'liq TCP connect skan. Root shart emas, lekin loglarda ko'proq iz qoldiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-scan-type c",
+              "desc": "TCP connect skan."
+            }
+          ],
+          "example": "naabu -host example.com -scan-type c"
+        },
+        "en": {
+          "summary": "Full TCP connect scan. No root needed, but leaves more traces in logs.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-scan-type c",
+              "desc": "TCP connect scan."
+            }
+          ],
+          "example": "naabu -host example.com -scan-type c"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1WF6WX75QK93KHKN9BGK",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Host discovery'siz",
+        "en": "Skip host discovery"
+      },
+      "command": "naabu -host {{DOMAIN}} -Pn",
+      "explanation": {
+        "uz": {
+          "summary": "Hostni 'tirik' deb hisoblab, ping tekshiruvini o'tkazib yuboradi. ICMP bloklangan nishonlarda foydali.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-Pn",
+              "desc": "Host discovery'ni o'chiradi."
+            }
+          ],
+          "example": "naabu -host example.com -Pn"
+        },
+        "en": {
+          "summary": "Treats the host as up and skips the ping check. Useful for targets that block ICMP.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-Pn",
+              "desc": "Disables host discovery."
+            }
+          ],
+          "example": "naabu -host example.com -Pn"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1Y32BDFV9PPCE677FQMS",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Faqat host discovery",
+        "en": "Host discovery only"
+      },
+      "command": "naabu -list {{FILE}} -sn",
+      "explanation": {
+        "uz": {
+          "summary": "Portlarni skanerlamasdan, faqat qaysi hostlar tirikligini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-sn",
+              "desc": "Faqat host discovery (port skanersiz)."
+            }
+          ],
+          "example": "naabu -list hosts.txt -sn"
+        },
+        "en": {
+          "summary": "Only finds which hosts are alive, without scanning ports.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-sn",
+              "desc": "Host discovery only, no port scan."
+            }
+          ],
+          "example": "naabu -list hosts.txt -sn"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF1ZNZ3KACS6JA5K6M1XCJ",
+      "category": "basic-scan",
+      "title": {
+        "uz": "Verbose rejim",
+        "en": "Verbose output"
+      },
+      "command": "naabu -host {{DOMAIN}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Skan jarayoni haqida batafsil ma'lumot chiqaradi. Nosozlikni tekshirishda yordam beradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose chiqish."
+            }
+          ],
+          "example": "naabu -host example.com -v"
+        },
+        "en": {
+          "summary": "Prints detailed information about the scan. Helps when debugging.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "naabu -host example.com -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF218641B0J22N95JV2DYJ",
+      "category": "chaining",
+      "title": {
+        "uz": "Nmap bilan servis aniqlash",
+        "en": "Service detection via Nmap"
+      },
+      "command": "naabu -host {{DOMAIN}} -nmap-cli 'nmap -sV -sC'",
+      "explanation": {
+        "uz": {
+          "summary": "Naabu topgan ochiq portlarni Nmap'ga uzatib, versiya va skriptlar bilan tekshiradi. Nmap o'rnatilgan bo'lishi kerak.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-nmap-cli",
+              "desc": "Topilgan portlar bilan ishga tushiriladigan Nmap buyrug'i."
+            }
+          ],
+          "example": "naabu -host example.com -nmap-cli 'nmap -sV -sC'"
+        },
+        "en": {
+          "summary": "Hands the open ports Naabu finds to Nmap for version detection and scripts. Nmap must be installed.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-nmap-cli",
+              "desc": "Nmap command run against the discovered ports."
+            }
+          ],
+          "example": "naabu -host example.com -nmap-cli 'nmap -sV -sC'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF22TF50N144VYXY1M2KHG",
+      "category": "chaining",
+      "title": {
+        "uz": "Subfinder dan naabu ga",
+        "en": "subfinder to naabu"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | naabu -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomain'larning ochiq portlarini tekshiradi: recon pipeline'ning klassik qadami.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Subfinder uchun nishon domen."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | naabu -silent"
+        },
+        "en": {
+          "summary": "Checks open ports on the discovered subdomains: a classic recon pipeline step.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain for subfinder."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | naabu -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF24DCERSQ871JMFXNSEFP",
+      "category": "chaining",
+      "title": {
+        "uz": "Dnsx orqali tekshirilgan hostlar",
+        "en": "Resolved hosts via dnsx"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | dnsx -silent | naabu -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Avval faqat resolve bo'ladigan subdomain'larni qoldiradi, keyin port skan qiladi. Bekor skanlarni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | dnsx -silent | naabu -silent"
+        },
+        "en": {
+          "summary": "Keeps only resolving subdomains first, then port-scans them. Cuts wasted scans.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Results only."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | dnsx -silent | naabu -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF25YWGTQ54QSKK6MQFH05",
+      "category": "chaining",
+      "title": {
+        "uz": "Naabu dan httpx ga",
+        "en": "naabu to httpx"
+      },
+      "command": "naabu -host {{DOMAIN}} -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq portlardagi veb-servislarni httpx bilan aniqlaydi. host:port formatida uzatiladi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "naabu -host example.com -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "Finds web services on open ports using httpx. Output is passed as host:port.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "naabu -host example.com -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF27NYT5DJNEWK6VP4JWRK",
+      "category": "chaining",
+      "title": {
+        "uz": "Status kod va sarlavha bilan",
+        "en": "With status code and title"
+      },
+      "command": "naabu -list {{FILE}} -silent | httpx -silent -sc -title",
+      "explanation": {
+        "uz": {
+          "summary": "Port skandan so'ng har bir veb-servisning status kodi va sarlavhasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-sc",
+              "desc": "httpx: status kod."
+            },
+            {
+              "flag": "-title",
+              "desc": "httpx: sahifa sarlavhasi."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | httpx -silent -sc -title"
+        },
+        "en": {
+          "summary": "After the port scan, shows each web service's status code and title.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-sc",
+              "desc": "httpx: status code."
+            },
+            {
+              "flag": "-title",
+              "desc": "httpx: page title."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | httpx -silent -sc -title"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF298N4BSD8YVK2G0TKE68",
+      "category": "chaining",
+      "title": {
+        "uz": "Nuclei bilan zaifliklarni qidirish",
+        "en": "Vulnerability scan with nuclei"
+      },
+      "command": "naabu -host {{DOMAIN}} -silent | httpx -silent | nuclei -severity high,critical",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq veb-portlarni topib, faqat yuqori xavfli nuclei shablonlarini ishlatadi. Faqat ruxsat etilgan scope uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-severity",
+              "desc": "nuclei: xavf darajasi filtri."
+            }
+          ],
+          "example": "naabu -host example.com -silent | httpx -silent | nuclei -severity high,critical"
+        },
+        "en": {
+          "summary": "Finds open web ports and runs only high-severity nuclei templates. Authorized scope only.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-severity",
+              "desc": "nuclei: severity filter."
+            }
+          ],
+          "example": "naabu -host example.com -silent | httpx -silent | nuclei -severity high,critical"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2AVHVP6G2PS0WD37SE0Z",
+      "category": "chaining",
+      "title": {
+        "uz": "Nmap'ga to'g'ridan-to'g'ri pipe",
+        "en": "Pipe ports to Nmap"
+      },
+      "command": "naabu -host {{IP}} -silent -o ports.txt && nmap -sV -p $(cut -d: -f2 ports.txt | sort -un | paste -sd,) {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avval Naabu bilan tez portlarni topadi, keyin faqat o'sha portlarga Nmap versiya skanini yuboradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijani faylga yozadi."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Nmap: servis versiyasi."
+            }
+          ],
+          "example": "naabu -host 192.0.2.1 -silent -o ports.txt && nmap -sV -p $(cut -d: -f2 ports.txt | sort -un | paste -sd,) 192.0.2.1"
+        },
+        "en": {
+          "summary": "Quickly finds ports with Naabu, then runs an Nmap version scan on just those ports.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Writes results to a file."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Nmap: service version."
+            }
+          ],
+          "example": "naabu -host 192.0.2.1 -silent -o ports.txt && nmap -sV -p $(cut -d: -f2 ports.txt | sort -un | paste -sd,) 192.0.2.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2CC3F42KGKE9B9SNBW1R",
+      "category": "chaining",
+      "title": {
+        "uz": "Amass/assetfinder natijalari",
+        "en": "Feed other recon tools"
+      },
+      "command": "cat {{FILE}} | naabu -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa vositalar yig'gan hostlar ro'yxatini stdin orqali beradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "cat subdomains.txt | naabu -silent"
+        },
+        "en": {
+          "summary": "Feeds a host list collected by other tools through stdin.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "cat subdomains.txt | naabu -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2E0BFCYTYBREBPNNAHD4",
+      "category": "chaining",
+      "title": {
+        "uz": "Faqat ma'lum portlar, pipe orqali",
+        "en": "Selected ports via pipe"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | naabu -p {{PORTS}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain'lar orasidan faqat tanlangan portlar ochiqlarini ajratadi (masalan, veb-portlar).",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan portlar."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | naabu -p 80,443,8080,8443 -silent"
+        },
+        "en": {
+          "summary": "Picks subdomains that have the chosen ports open (such as web ports).",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Ports to check."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | naabu -p 80,443,8080,8443 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2FNSXWZPW4WA2522KF99",
+      "category": "chaining",
+      "title": {
+        "uz": "Sarlavha bo'yicha texnologiya",
+        "en": "Tech stack of open ports"
+      },
+      "command": "naabu -list {{FILE}} -silent | httpx -silent -tech-detect -title -sc",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq portlardagi servislarni texnologiya va sarlavha bilan boyitadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-tech-detect",
+              "desc": "httpx: texnologiyani aniqlash."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | httpx -silent -tech-detect -title -sc"
+        },
+        "en": {
+          "summary": "Enriches services on open ports with tech stack and title.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-tech-detect",
+              "desc": "httpx: technology detection."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | httpx -silent -tech-detect -title -sc"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2H8VQATGKFP4DG6ZVSN2",
+      "category": "chaining",
+      "title": {
+        "uz": "CDN'siz portlar va httpx",
+        "en": "Non-CDN ports to httpx"
+      },
+      "command": "naabu -list {{FILE}} -exclude-cdn -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "CDN IP'larini o'tkazib yuborib, haqiqiy server portlarini veb tekshiruvga uzatadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-exclude-cdn",
+              "desc": "CDN IP'larida faqat 80/443 tekshiriladi."
+            }
+          ],
+          "example": "naabu -list hosts.txt -exclude-cdn -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "Skips CDN IPs and passes real server ports to the web probe.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-exclude-cdn",
+              "desc": "Only checks 80/443 on CDN IPs."
+            }
+          ],
+          "example": "naabu -list hosts.txt -exclude-cdn -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2JW1TB686K0B6N5K9V1Z",
+      "category": "performance",
+      "title": {
+        "uz": "Tezlik (rate)",
+        "en": "Rate limit"
+      },
+      "command": "naabu -host {{DOMAIN}} -rate 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Soniyada yuboriladigan paketlar sonini cheklaydi. Tarmoq yoki nishon chidamasa, kamaytiring.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-rate",
+              "desc": "Soniyadagi paketlar soni."
+            }
+          ],
+          "example": "naabu -host example.com -rate 1000"
+        },
+        "en": {
+          "summary": "Limits packets sent per second. Lower it if the network or target cannot cope.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-rate",
+              "desc": "Packets per second."
+            }
+          ],
+          "example": "naabu -host example.com -rate 1000"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2MFK9BKVMK61QZSMRT68",
+      "category": "performance",
+      "title": {
+        "uz": "Past tezlik (ehtiyotkor)",
+        "en": "Slow and careful"
+      },
+      "command": "naabu -host {{DOMAIN}} -rate 100 -c 10 -retries 2",
+      "explanation": {
+        "uz": {
+          "summary": "IDS/rate-limit'ga tushmaslik uchun sekin va ehtiyotkor skan.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-rate",
+              "desc": "Paketlar tezligi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel worker'lar soni."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Qayta urinishlar soni."
+            }
+          ],
+          "example": "naabu -host example.com -rate 100 -c 10 -retries 2"
+        },
+        "en": {
+          "summary": "A slow scan to avoid IDS or rate limiting.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-rate",
+              "desc": "Packet rate."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of parallel workers."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Number of retries."
+            }
+          ],
+          "example": "naabu -host example.com -rate 100 -c 10 -retries 2"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2P1R2RTEMVPQSB78HRWF",
+      "category": "performance",
+      "title": {
+        "uz": "Concurrency",
+        "en": "Concurrency"
+      },
+      "command": "naabu -list {{FILE}} -c {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtda ishlaydigan worker'lar sonini belgilaydi (standart 25).",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-c",
+              "desc": "Worker/oqimlar soni."
+            }
+          ],
+          "example": "naabu -list hosts.txt -c 50"
+        },
+        "en": {
+          "summary": "Sets the number of simultaneous workers (default 25).",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of workers/threads."
+            }
+          ],
+          "example": "naabu -list hosts.txt -c 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2QM6PXQ2JGP7DDQ902RH",
+      "category": "performance",
+      "title": {
+        "uz": "Timeout",
+        "en": "Timeout"
+      },
+      "command": "naabu -host {{DOMAIN}} -timeout 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir port uchun kutish vaqtini millisekundda belgilaydi. Sekin tarmoqda oshiring.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Kutish vaqti, millisekund."
+            }
+          ],
+          "example": "naabu -host example.com -timeout 1000"
+        },
+        "en": {
+          "summary": "Sets the per-port wait in milliseconds. Raise it on slow networks.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Wait time in milliseconds."
+            }
+          ],
+          "example": "naabu -host example.com -timeout 1000"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2S7DVYCJ1VYDR1A36448",
+      "category": "performance",
+      "title": {
+        "uz": "Qayta urinishlar",
+        "en": "Retries"
+      },
+      "command": "naabu -host {{DOMAIN}} -retries 3",
+      "explanation": {
+        "uz": {
+          "summary": "Javob kelmasa, paketni qayta yuboradi. Paket yo'qolgan tarmoqda natijani barqarorlashtiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Qayta urinishlar soni."
+            }
+          ],
+          "example": "naabu -host example.com -retries 3"
+        },
+        "en": {
+          "summary": "Resends packets when there is no reply. Stabilizes results on lossy networks.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Number of retries."
+            }
+          ],
+          "example": "naabu -host example.com -retries 3"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2TRTCAXG7GGSNRKCP2EF",
+      "category": "performance",
+      "title": {
+        "uz": "Warm-up vaqti",
+        "en": "Warm-up time"
+      },
+      "command": "naabu -host {{DOMAIN}} -warm-up-time 5",
+      "explanation": {
+        "uz": {
+          "summary": "Skan fazalari orasida kutadi, shunda kechikkan javoblar yo'qolmaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-warm-up-time",
+              "desc": "Fazalar orasidagi kutish, soniya."
+            }
+          ],
+          "example": "naabu -host example.com -warm-up-time 5"
+        },
+        "en": {
+          "summary": "Waits between scan phases so late replies are not lost.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-warm-up-time",
+              "desc": "Wait between phases, in seconds."
+            }
+          ],
+          "example": "naabu -host example.com -warm-up-time 5"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2WDJK835JHNPEF9N5TXE",
+      "category": "performance",
+      "title": {
+        "uz": "Port chegarasi (port threshold)",
+        "en": "Port threshold"
+      },
+      "command": "naabu -list {{FILE}} -port-threshold 50",
+      "explanation": {
+        "uz": {
+          "summary": "Bir hostda juda ko'p port ochiq chiqsa (firewall/honeypot belgisi), uni natijadan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-port-threshold",
+              "desc": "Hostdagi ruxsat etilgan maksimal ochiq portlar."
+            }
+          ],
+          "example": "naabu -list hosts.txt -port-threshold 50"
+        },
+        "en": {
+          "summary": "Drops a host from results when too many ports appear open (a firewall or honeypot sign).",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-port-threshold",
+              "desc": "Max open ports allowed per host."
+            }
+          ],
+          "example": "naabu -list hosts.txt -port-threshold 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2YAGRMCYS81MQHA7NWHW",
+      "category": "performance",
+      "title": {
+        "uz": "Tarmoq interfeysi",
+        "en": "Network interface"
+      },
+      "command": "sudo naabu -host {{DOMAIN}} -interface eth0",
+      "explanation": {
+        "uz": {
+          "summary": "Skanni aniq tarmoq interfeysi orqali yuboradi (bir nechta kartada kerak).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-interface",
+              "desc": "Ishlatiladigan interfeys nomi."
+            }
+          ],
+          "example": "sudo naabu -host example.com -interface eth0"
+        },
+        "en": {
+          "summary": "Sends the scan through a specific network interface (useful with several NICs).",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-interface",
+              "desc": "Interface name to use."
+            }
+          ],
+          "example": "sudo naabu -host example.com -interface eth0"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF2ZYYR33DJF3VKYMR7991",
+      "category": "performance",
+      "title": {
+        "uz": "Manba IP",
+        "en": "Source IP"
+      },
+      "command": "sudo naabu -host {{DOMAIN}} -source-ip {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlarda ko'rsatiladigan manba IP'ni o'rnatadi. Raw skan rejimida ishlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-source-ip",
+              "desc": "Paketlarda ishlatiladigan manba IP."
+            }
+          ],
+          "example": "sudo naabu -host example.com -source-ip 192.0.2.50"
+        },
+        "en": {
+          "summary": "Sets the source IP used in packets. Works in raw scan mode.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-source-ip",
+              "desc": "Source IP used in packets."
+            }
+          ],
+          "example": "sudo naabu -host example.com -source-ip 192.0.2.50"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF31JDYW2RS11ZXNBCYWVS",
+      "category": "performance",
+      "title": {
+        "uz": "Proxy orqali",
+        "en": "Via proxy"
+      },
+      "command": "naabu -host {{DOMAIN}} -scan-type c -proxy socks5://127.0.0.1:9050",
+      "explanation": {
+        "uz": {
+          "summary": "TCP connect skanini SOCKS5 proxy orqali yuboradi (masalan, Tor). Faqat connect skan bilan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-scan-type c",
+              "desc": "Proxy uchun connect skan shart."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "SOCKS5 proxy manzili."
+            }
+          ],
+          "example": "naabu -host example.com -scan-type c -proxy socks5://127.0.0.1:9050"
+        },
+        "en": {
+          "summary": "Sends the TCP connect scan through a SOCKS5 proxy (such as Tor). Works with connect scan only.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-scan-type c",
+              "desc": "Connect scan is required for proxies."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "SOCKS5 proxy address."
+            }
+          ],
+          "example": "naabu -host example.com -scan-type c -proxy socks5://127.0.0.1:9050"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF334PN4VNP51GVFH3R5Z0",
+      "category": "performance",
+      "title": {
+        "uz": "Maxsus DNS resolver",
+        "en": "Custom resolvers"
+      },
+      "command": "naabu -host {{DOMAIN}} -r 192.0.2.53",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlarni resolve qilish uchun o'z DNS serveringizni ishlatadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolver IP yoki fayl."
+            }
+          ],
+          "example": "naabu -host example.com -r 192.0.2.53"
+        },
+        "en": {
+          "summary": "Uses your own DNS server to resolve domains.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-r",
+              "desc": "Resolver IP or file."
+            }
+          ],
+          "example": "naabu -host example.com -r 192.0.2.53"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF34WBGR1RJ41JB7B12XEH",
+      "category": "performance",
+      "title": {
+        "uz": "Skanni davom ettirish",
+        "en": "Resume scan"
+      },
+      "command": "naabu -list {{FILE}} -resume",
+      "explanation": {
+        "uz": {
+          "summary": "Uzilgan skanni oxirgi saqlangan holatdan davom ettiradi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-resume",
+              "desc": "Oldingi skanni davom ettirish."
+            }
+          ],
+          "example": "naabu -list hosts.txt -resume"
+        },
+        "en": {
+          "summary": "Resumes an interrupted scan from the last saved state.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-resume",
+              "desc": "Resume the previous scan."
+            }
+          ],
+          "example": "naabu -list hosts.txt -resume"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF36G4W3VWWSCZB8WBDA37",
+      "category": "performance",
+      "title": {
+        "uz": "Statistika",
+        "en": "Live stats"
+      },
+      "command": "naabu -list {{FILE}} -stats",
+      "explanation": {
+        "uz": {
+          "summary": "Skan jarayonining progressini davriy ko'rsatadi: katta ro'yxatlarda foydali.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-stats",
+              "desc": "Progress statistikasi."
+            }
+          ],
+          "example": "naabu -list hosts.txt -stats"
+        },
+        "en": {
+          "summary": "Periodically prints scan progress: useful on large lists.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-stats",
+              "desc": "Show progress stats."
+            }
+          ],
+          "example": "naabu -list hosts.txt -stats"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3823KZ4B6ACMXYA0GPNG",
+      "category": "performance",
+      "title": {
+        "uz": "Ishga tushirishdan oldin tekshiruv",
+        "en": "Health check"
+      },
+      "command": "naabu -health-check",
+      "explanation": {
+        "uz": {
+          "summary": "Muhit va bog'liqliklarni (libpcap, ruxsatlar) tekshiradi. Nishonga hech narsa yubormaydi.",
+          "flags": [
+            {
+              "flag": "-health-check",
+              "desc": "Diagnostika tekshiruvi."
+            }
+          ],
+          "example": "naabu -health-check"
+        },
+        "en": {
+          "summary": "Checks the environment and dependencies (libpcap, permissions). Sends nothing to a target.",
+          "flags": [
+            {
+              "flag": "-health-check",
+              "desc": "Run a diagnostics check."
+            }
+          ],
+          "example": "naabu -health-check"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF39KTTGFPCD5E37ZHGWD2",
+      "category": "performance",
+      "title": {
+        "uz": "Versiyani tekshirish",
+        "en": "Show version"
+      },
+      "command": "naabu -version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan Naabu versiyasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Versiyani ko'rsatish."
+            }
+          ],
+          "example": "naabu -version"
+        },
+        "en": {
+          "summary": "Prints the installed Naabu version.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Show version."
+            }
+          ],
+          "example": "naabu -version"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3B6K4F58FZMHNG05VV4M",
+      "category": "output",
+      "title": {
+        "uz": "Faylga yozish",
+        "en": "Write to file"
+      },
+      "command": "naabu -host {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan host:port juftliklarini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "naabu -host example.com -o open-ports.txt"
+        },
+        "en": {
+          "summary": "Saves the discovered host:port pairs to a file.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-o",
+              "desc": "File to write results to."
+            }
+          ],
+          "example": "naabu -host example.com -o open-ports.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3CS7DBXABYBBSQ42EW1Y",
+      "category": "output",
+      "title": {
+        "uz": "JSON chiqish",
+        "en": "JSON output"
+      },
+      "command": "naabu -host {{DOMAIN}} -json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani JSON qatorlari sifatida yozadi. Skript va jq bilan qayta ishlash oson.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-json",
+              "desc": "Natijani JSON qatorlari ko'rinishida chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "naabu -host example.com -json -o ports.json"
+        },
+        "en": {
+          "summary": "Writes results as JSON lines. Easy to process with scripts and jq.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-json",
+              "desc": "Output results as JSON lines."
+            },
+            {
+              "flag": "-o",
+              "desc": "File to write results to."
+            }
+          ],
+          "example": "naabu -host example.com -json -o ports.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3EJ6AY7JVJ6HSSBHJTWA",
+      "category": "output",
+      "title": {
+        "uz": "CSV chiqish",
+        "en": "CSV output"
+      },
+      "command": "naabu -host {{DOMAIN}} -csv -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani CSV formatida saqlaydi: jadval dasturlariga import qilish uchun.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-csv",
+              "desc": "CSV formatida chiqarish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "naabu -host example.com -csv -o ports.csv"
+        },
+        "en": {
+          "summary": "Saves results in CSV, ready to import into spreadsheet tools.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-csv",
+              "desc": "Output in CSV format."
+            },
+            {
+              "flag": "-o",
+              "desc": "File to write results to."
+            }
+          ],
+          "example": "naabu -host example.com -csv -o ports.csv"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3GA4FC8S2GV2J364KG3W",
+      "category": "output",
+      "title": {
+        "uz": "Jimgina chiqish",
+        "en": "Silent output"
+      },
+      "command": "naabu -host {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat host:port natijalarini chiqaradi, banner yo'q. Pipe uchun qulay.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "naabu -host example.com -silent"
+        },
+        "en": {
+          "summary": "Prints only host:port results with no banner. Good for pipes.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "naabu -host example.com -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3J0R31YS4CMAH68YYE7C",
+      "category": "output",
+      "title": {
+        "uz": "IP bo'yicha tartiblangan ro'yxat",
+        "en": "Sorted unique results"
+      },
+      "command": "naabu -list {{FILE}} -silent | sort -u > open.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalardagi takrorlarni olib tashlab, tartiblangan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishonlar ro'yxati joylashgan fayl."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va loglarsiz, faqat natija."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | sort -u > open.txt"
+        },
+        "en": {
+          "summary": "Removes duplicates and writes a sorted file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "File containing the list of targets."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Print results only, no banner or logs."
+            }
+          ],
+          "example": "naabu -list hosts.txt -silent | sort -u > open.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3KP85HASY3YV9G1NY61T",
+      "category": "output",
+      "title": {
+        "uz": "CDN ma'lumotini ko'rsatish",
+        "en": "Display CDN info"
+      },
+      "command": "naabu -host {{DOMAIN}} -cdn",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan IP CDN'ga tegishli bo'lsa, natijada CDN nomini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-cdn",
+              "desc": "CDN/WAF nomini ko'rsatish."
+            }
+          ],
+          "example": "naabu -host example.com -cdn"
+        },
+        "en": {
+          "summary": "Shows the CDN name in the output when the IP belongs to a CDN.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-cdn",
+              "desc": "Display CDN/WAF name."
+            }
+          ],
+          "example": "naabu -host example.com -cdn"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3N899FJ51HYVDC3DGXT6",
+      "category": "output",
+      "title": {
+        "uz": "CDN IP'larini chetlab o'tish",
+        "en": "Exclude CDN IPs"
+      },
+      "command": "naabu -host {{DOMAIN}} -exclude-cdn",
+      "explanation": {
+        "uz": {
+          "summary": "CDN orqasidagi IP'larda faqat 80/443 tekshiriladi: ma'nosiz to'liq skandan qochadi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-exclude-cdn",
+              "desc": "CDN IP'larini to'liq skanerlamaslik."
+            }
+          ],
+          "example": "naabu -host example.com -exclude-cdn"
+        },
+        "en": {
+          "summary": "On CDN IPs only 80/443 are checked, avoiding a pointless full scan.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-exclude-cdn",
+              "desc": "Skip full port scanning of CDN IPs."
+            }
+          ],
+          "example": "naabu -host example.com -exclude-cdn"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3Q20BCYHK77RY319MG8B",
+      "category": "output",
+      "title": {
+        "uz": "Portlarni tasdiqlash",
+        "en": "Verify ports"
+      },
+      "command": "naabu -host {{DOMAIN}} -verify",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan ochiq portlarni TCP connect bilan qayta tekshirib, soxta natijalarni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-verify",
+              "desc": "Ochiq portlarni qayta tasdiqlash."
+            }
+          ],
+          "example": "naabu -host example.com -verify"
+        },
+        "en": {
+          "summary": "Re-checks discovered open ports with a TCP connection to reduce false positives.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-verify",
+              "desc": "Verify discovered open ports."
+            }
+          ],
+          "example": "naabu -host example.com -verify"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3RQEEEC0PNHXF5T09WPW",
+      "category": "output",
+      "title": {
+        "uz": "Rangsiz chiqish",
+        "en": "No color"
+      },
+      "command": "naabu -host {{DOMAIN}} -nc",
+      "explanation": {
+        "uz": {
+          "summary": "Terminal ranglarini o'chiradi: log fayllarga yozishda foydali.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Ranglarni o'chirish."
+            }
+          ],
+          "example": "naabu -host example.com -nc"
+        },
+        "en": {
+          "summary": "Disables terminal colors, handy when writing to logs.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Disable colors."
+            }
+          ],
+          "example": "naabu -host example.com -nc"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8RF3TB949AQGHEJZVN98H30",
+      "category": "output",
+      "title": {
+        "uz": "Konfiguratsiya fayli bilan",
+        "en": "With config file"
+      },
+      "command": "naabu -host {{DOMAIN}} -config naabu.yml",
+      "explanation": {
+        "uz": {
+          "summary": "Doimiy sozlamalarni YAML faylidan o'qiydi.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Nishon host, domen yoki IP."
+            },
+            {
+              "flag": "-config",
+              "desc": "Konfiguratsiya fayli yo'li."
+            }
+          ],
+          "example": "naabu -host example.com -config naabu.yml"
+        },
+        "en": {
+          "summary": "Reads persistent settings from a YAML file.",
+          "flags": [
+            {
+              "flag": "-host",
+              "desc": "Target host, domain or IP."
+            },
+            {
+              "flag": "-config",
+              "desc": "Path to a config file."
+            }
+          ],
+          "example": "naabu -host example.com -config naabu.yml"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-12-01",
+      "updated": "2026-12-01"
+    }
+  ]
+}
