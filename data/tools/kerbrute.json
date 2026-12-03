@@ -36,6 +36,62 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "discovery-and-userenum",
+      "order": 10,
+      "name": {
+        "uz": "Hisoblarni aniqlash va kashfiyot",
+        "en": "Account Discovery and Enumeration"
+      }
+    },
+    {
+      "slug": "enumeration-and-discovery",
+      "order": 10,
+      "name": {
+        "uz": "Foydalanuvchilarni aniqlash va kashfiyot",
+        "en": "Principal Enumeration and Discovery"
+      }
+    },
+    {
+      "slug": "auth-and-policy-audit",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya va parol siyosati auditi",
+        "en": "Authentication and Policy Auditing"
+      }
+    },
+    {
+      "slug": "auth-auditing-and-spray",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya auditi va spraying",
+        "en": "Authentication Auditing and Spraying"
+      }
+    },
+    {
+      "slug": "concurrency-and-lockout-safety",
+      "order": 30,
+      "name": {
+        "uz": "Oqimlar, kechikish va bloklash xavfsizligi",
+        "en": "Concurrency, Timing, and Lockout Safety"
+      }
+    },
+    {
+      "slug": "rate-and-lockout-control",
+      "order": 30,
+      "name": {
+        "uz": "Tezlik, kechikish va bloklash nazorati",
+        "en": "Rate Throttling and Lockout Control"
+      }
+    },
+    {
+      "slug": "logging-and-output",
+      "order": 40,
+      "name": {
+        "uz": "Loglash, chiqish fayllari va diagnostika",
+        "en": "Logging, Output Files, and Diagnostics"
+      }
     }
   ],
   "commands": [
@@ -65,6 +121,508 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YWCWJB0P6XEFCF37RBZRVM",
+      "category": "enumeration-and-discovery",
+      "title": {
+        "uz": "Domen va DC ko'rsatib foydalanuvchilarni tekshirish (userenum)",
+        "en": "Enumerate domain usernames with explicit DC (userenum)"
+      },
+      "command": "kerbrute userenum -d {{DOMAIN}} --dc {{IP}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kerberos so'rovlari orqali domendagi foydalanuvchi nomlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsadli domen nomi."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain Controller (KDC) IP yoki manzili."
+            }
+          ],
+          "example": "kerbrute userenum -d corp.local --dc 10.10.10.10 users.txt"
+        },
+        "en": {
+          "summary": "Checks candidate usernames against a domain KDC using Kerberos requests.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target Active Directory domain."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain controller address."
+            }
+          ],
+          "example": "kerbrute userenum -d corp.local --dc 10.10.10.10 users.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJC9BSSCQNJ1XNY09HN",
+      "category": "enumeration-and-discovery",
+      "title": {
+        "uz": "DNS orqali KDC ni avtomatik aniqlab userenum bajarish",
+        "en": "Run userenum resolving KDC automatically via DNS"
+      },
+      "command": "kerbrute userenum -d {{DOMAIN}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "KDC manzili ko'rsatilmasa, DNS yozuvlari orqali domenni aniqlab foydalanuvchilarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsadli domen nomi."
+            }
+          ],
+          "example": "kerbrute userenum -d corp.local users.txt"
+        },
+        "en": {
+          "summary": "Enumerates usernames by discovering the KDC through DNS when --dc is omitted.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            }
+          ],
+          "example": "kerbrute userenum -d corp.local users.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJCRMV3TPV10WSK5C84",
+      "category": "auth-auditing-and-spray",
+      "title": {
+        "uz": "Bitta parolni foydalanuvchilar ro'yxatida sinash (passwordspray)",
+        "en": "Test a single password across a user list (passwordspray)"
+      },
+      "command": "kerbrute passwordspray -d {{DOMAIN}} --dc {{IP}} {{FILE}} Password123",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan foydalanuvchilar ro'yxatida bitta parolni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsadli domen nomi."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain Controller IP manzili."
+            }
+          ],
+          "example": "kerbrute passwordspray -d corp.local --dc 10.10.10.10 users.txt Password123"
+        },
+        "en": {
+          "summary": "Audits a single password value against multiple domain user accounts.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain controller IP."
+            }
+          ],
+          "example": "kerbrute passwordspray -d corp.local --dc 10.10.10.10 users.txt Password123"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJD03D5V3S8RWT6ZPE0",
+      "category": "auth-auditing-and-spray",
+      "title": {
+        "uz": "Bitta foydalanuvchi uchun parollar ro'yxatini sinash (bruteuser)",
+        "en": "Test password candidates for a single user (bruteuser)"
+      },
+      "command": "kerbrute bruteuser -d {{DOMAIN}} --dc {{IP}} {{FILE}} {{USER}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta hisob uchun parollar ro'yxatini tekshiradi (hisob bloklanish siyosatini inobatga oling).",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsadli domen nomi."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain Controller IP manzili."
+            }
+          ],
+          "example": "kerbrute bruteuser -d corp.local --dc 10.10.10.10 passwords.txt jdoe"
+        },
+        "en": {
+          "summary": "Evaluates candidate passwords from a list against a specific account.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain controller IP."
+            }
+          ],
+          "example": "kerbrute bruteuser -d corp.local --dc 10.10.10.10 passwords.txt jdoe"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJDQ625P4JCD1FKR22Z",
+      "category": "auth-auditing-and-spray",
+      "title": {
+        "uz": "Foydalanuvchi:parol juftliklari faylini tekshirish (bruteforce)",
+        "en": "Test username:password pairs from file (bruteforce)"
+      },
+      "command": "kerbrute bruteforce -d {{DOMAIN}} --dc {{IP}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi login:parol juftliklarini Kerberos orqali sinaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsadli domen nomi."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain Controller IP manzili."
+            }
+          ],
+          "example": "kerbrute bruteforce -d corp.local --dc 10.10.10.10 combos.txt"
+        },
+        "en": {
+          "summary": "Reads credential pairs from a file or stdin and validates them via Kerberos.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--dc",
+              "desc": "Domain controller IP."
+            }
+          ],
+          "example": "kerbrute bruteforce -d corp.local --dc 10.10.10.10 combos.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJEGH0DEE9B1N8D0YBA",
+      "category": "concurrency-and-lockout-safety",
+      "title": {
+        "uz": "So'rovlar orasida kechikish (--delay) bilan sekinroq tekshirish",
+        "en": "Throttle requests using --delay"
+      },
+      "command": "kerbrute userenum --delay 50 -t 2 -d {{DOMAIN}} --dc {{IP}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar orasiga millisekundlik kechikish qo'shib yuklamani kamaytiradi.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Urinishlar orasidagi kechikish (ms)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "kerbrute userenum --delay 50 -t 2 -d corp.local --dc 10.10.10.10 users.txt"
+        },
+        "en": {
+          "summary": "Adds a millisecond delay between attempts alongside reduced concurrency to lower request rate.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Delay in milliseconds between attempts."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of worker threads."
+            }
+          ],
+          "example": "kerbrute userenum --delay 50 -t 2 -d corp.local --dc 10.10.10.10 users.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJEH35CDSW3XEMC4V2B",
+      "category": "logging-and-output",
+      "title": {
+        "uz": "Natijani faylga saqlash (-o) va batafsil loglash (-v)",
+        "en": "Write output to file (-o) with verbose logging (-v)"
+      },
+      "command": "kerbrute userenum -v -o {{OUTPUT}} -d {{DOMAIN}} --dc {{IP}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni faylga yozadi va xatolik/muvaffaqiyatsiz urinishlarni ham loglaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil (verbose) loglash."
+            }
+          ],
+          "example": "kerbrute userenum -v -o valid_users.txt -d corp.local --dc 10.10.10.10 users.txt"
+        },
+        "en": {
+          "summary": "Saves results to an output file and logs failures and errors in verbose mode.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-v",
+              "desc": "Log failures and errors."
+            }
+          ],
+          "example": "kerbrute userenum -v -o valid_users.txt -d corp.local --dc 10.10.10.10 users.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWCWJEWZBZVZM0RM2CQKB6",
+      "category": "concurrency-and-lockout-safety",
+      "title": {
+        "uz": "Xavfsiz rejim (--safe) va oqimlar soni (-t) bilan tekshirish",
+        "en": "Run with lockout safety (--safe) and thread limit (-t)"
+      },
+      "command": "kerbrute passwordspray --safe -t 4 -d {{DOMAIN}} --dc {{IP}} {{FILE}} Password123",
+      "explanation": {
+        "uz": {
+          "summary": "Hisob bloklangan holat aniqlansa jarayonni to'xtatadi va oqimlar sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "--safe",
+              "desc": "Hisob bloklanishi aniqlansa to'xtaydi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "kerbrute passwordspray --safe -t 4 -d corp.local --dc 10.10.10.10 users.txt Password123"
+        },
+        "en": {
+          "summary": "Limits thread concurrency and aborts execution if an account lockout response is returned.",
+          "flags": [
+            {
+              "flag": "--safe",
+              "desc": "Abort if a lockout condition is detected."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of worker threads."
+            }
+          ],
+          "example": "kerbrute passwordspray --safe -t 4 -d corp.local --dc 10.10.10.10 users.txt Password123"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWEG604TT44NY6NXHNZBA9",
+      "category": "rate-and-lockout-control",
+      "title": {
+        "uz": "Bloklashdan himoya (--safe) va kam oqim (-t) bilan audit",
+        "en": "Run with lockout abort (--safe) and low thread count (-t)"
+      },
+      "command": "kerbrute passwordspray --safe -t 3 -d {{DOMAIN}} --dc {{IP}} {{FILE}} Password123",
+      "explanation": {
+        "uz": {
+          "summary": "Hisob bloklanishi aniqlansa to'xtaydi va oqimlar sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "--safe",
+              "desc": "Bloklash holatida to'xtatadi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "kerbrute passwordspray --safe -t 3 -d corp.local --dc 10.10.10.10 users.txt Password123"
+        },
+        "en": {
+          "summary": "Stops on lockout detection and restricts concurrent threads.",
+          "flags": [
+            {
+              "flag": "--safe",
+              "desc": "Abort if lockout occurs."
+            },
+            {
+              "flag": "-t",
+              "desc": "Thread concurrency."
+            }
+          ],
+          "example": "kerbrute passwordspray --safe -t 3 -d corp.local --dc 10.10.10.10 users.txt Password123"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWEG61JZ7HH180ZXP0ZW2K",
+      "category": "rate-and-lockout-control",
+      "title": {
+        "uz": "Kechikish (--delay) bilan so'rov tezligini cheklash",
+        "en": "Throttle request rate using --delay"
+      },
+      "command": "kerbrute userenum --delay 100 -t 2 -d {{DOMAIN}} --dc {{IP}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar orasiga kechikish qo'shib tarmoq yuklamasini kamaytiradi.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Urinishlar orasidagi kechikish (ms)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "kerbrute userenum --delay 100 -t 2 -d corp.local --dc 10.10.10.10 users.txt"
+        },
+        "en": {
+          "summary": "Inserts millisecond delays between attempts to reduce request rate.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Delay in milliseconds."
+            },
+            {
+              "flag": "-t",
+              "desc": "Thread concurrency."
+            }
+          ],
+          "example": "kerbrute userenum --delay 100 -t 2 -d corp.local --dc 10.10.10.10 users.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

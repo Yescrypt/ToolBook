@@ -19,12 +19,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install sshuttle"
+        "method": "apt",
+        "command": "sudo apt install sshuttle -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install sshuttle"
+        "method": "pipx",
+        "command": "pipx install sshuttle"
       }
     ],
     "tags": [
@@ -38,6 +38,38 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "basics-and-routing",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar va marshrutlash",
+        "en": "Basics & Routing"
+      }
+    },
+    {
+      "slug": "dns-and-exclusions",
+      "order": 20,
+      "name": {
+        "uz": "DNS va istisnolar",
+        "en": "DNS & Exclusions"
+      }
+    },
+    {
+      "slug": "daemon-and-ssh-options",
+      "order": 30,
+      "name": {
+        "uz": "Daemon va SSH sozlamalari",
+        "en": "Daemon & SSH Options"
+      }
+    },
+    {
+      "slug": "advanced-and-namespaces",
+      "order": 40,
+      "name": {
+        "uz": "Kengaytirilgan va namespace",
+        "en": "Advanced & Namespaces"
       }
     }
   ],
@@ -68,6 +100,659 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Z030MWH2E5QAEYREYE92EE",
+      "category": "basics-and-routing",
+      "title": {
+        "uz": "Masofaviy tarmoqlarni avtomatik aniqlab ulanish",
+        "en": "Auto-discover remote subnets and route"
+      },
+      "command": "sshuttle -N -r {{USER}}@{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy tarmoq subnetlarini avtomatik aniqlab yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Subnetlarni avtomatik aniqlash."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy SSH server."
+            }
+          ],
+          "example": "sshuttle -N -r admin@10.10.10.5"
+        },
+        "en": {
+          "summary": "Automatically determines remote subnets to forward over SSH.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Auto-detect subnets."
+            },
+            {
+              "flag": "-r",
+              "desc": "Remote SSH server."
+            }
+          ],
+          "example": "sshuttle -N -r admin@10.10.10.5"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z030MWP2TG394MFM3J77V8",
+      "category": "basics-and-routing",
+      "title": {
+        "uz": "sshuttle yordam menyusini ko'rish",
+        "en": "Display sshuttle help menu"
+      },
+      "command": "sshuttle -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy argumentlar va parametrlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "sshuttle -h"
+        },
+        "en": {
+          "summary": "Shows usage options and positional subnet arguments.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "sshuttle -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z030MXA2DM5C9A594NWAZB",
+      "category": "dns-and-exclusions",
+      "title": {
+        "uz": "DNS so'rovlarini masofaviy DNS serverga yo'naltirish",
+        "en": "Capture and forward DNS queries over tunnel"
+      },
+      "command": "sshuttle --dns -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mahalliy DNS so'rovlarini tutib, masofaviy DNS serverga yuboradi.",
+          "flags": [
+            {
+              "flag": "--dns",
+              "desc": "DNS so'rovlarini yo'naltirish."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy SSH server."
+            }
+          ],
+          "example": "sshuttle --dns -r root@10.10.10.5 10.20.0.0/16"
+        },
+        "en": {
+          "summary": "Captures local DNS requests and forwards them via the remote side.",
+          "flags": [
+            {
+              "flag": "--dns",
+              "desc": "Forward DNS queries."
+            },
+            {
+              "flag": "-r",
+              "desc": "Remote SSH server."
+            }
+          ],
+          "example": "sshuttle --dns -r root@10.10.10.5 10.20.0.0/16"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z030MXT86SA1QWZEXE4766",
+      "category": "dns-and-exclusions",
+      "title": {
+        "uz": "Muayyan subnetni marshrutdan chiqarib tashlash",
+        "en": "Exclude a subnet from tunnel routing"
+      },
+      "command": "sshuttle -r {{USER}}@{{IP}} {{CIDR}} -x {{IP}}/32",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan subnetni tunnel orqali yo'naltirmaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Istisno qilinadigan subnet."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy SSH server."
+            }
+          ],
+          "example": "sshuttle -r root@10.10.10.5 10.0.0.0/8 -x 10.0.0.5/32"
+        },
+        "en": {
+          "summary": "Excludes a specific IP or subnet from being forwarded.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Exclude subnet."
+            },
+            {
+              "flag": "-r",
+              "desc": "Remote SSH server."
+            }
+          ],
+          "example": "sshuttle -r root@10.10.10.5 10.0.0.0/8 -x 10.0.0.5/32"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z030MXWB4MPRX8XRP54GVE",
+      "category": "advanced-and-namespaces",
+      "title": {
+        "uz": "IPv6 ni o'chirib proxy usulini belgilash",
+        "en": "Disable IPv6 and select firewall method"
+      },
+      "command": "sshuttle --disable-ipv6 --method nat -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "IPv6 ni o'chiradi va nat usuli bilan trafikni yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "--disable-ipv6",
+              "desc": "IPv6 ni o'chirish."
+            },
+            {
+              "flag": "--method",
+              "desc": "Firewall/proxy usuli."
+            }
+          ],
+          "example": "sshuttle --disable-ipv6 --method nat -r root@10.10.10.5 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Disables IPv6 support and uses the nat forwarding method.",
+          "flags": [
+            {
+              "flag": "--disable-ipv6",
+              "desc": "Disable IPv6."
+            },
+            {
+              "flag": "--method",
+              "desc": "Forwarding method."
+            }
+          ],
+          "example": "sshuttle --disable-ipv6 --method nat -r root@10.10.10.5 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z030MXYE7RH7DDRZ9T5CBA",
+      "category": "daemon-and-ssh-options",
+      "title": {
+        "uz": "Maxsus SSH port va batafsil log bilan ulanish",
+        "en": "Connect over custom SSH port with verbose logs"
+      },
+      "command": "sshuttle -vv -r {{USER}}@{{IP}}:{{PORT}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan SSH port orqali ulanib, batafsil diagnostika chiqaradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            },
+            {
+              "flag": "-r",
+              "desc": "SSH xost va port."
+            }
+          ],
+          "example": "sshuttle -vv -r root@10.10.10.5:2222 10.10.20.0/24"
+        },
+        "en": {
+          "summary": "Connects to a custom SSH port with increased debug output.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose logging."
+            },
+            {
+              "flag": "-r",
+              "desc": "SSH host and port."
+            }
+          ],
+          "example": "sshuttle -vv -r root@10.10.10.5:2222 10.10.20.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2DCTY7ZJFDEMH9VXBT",
+      "category": "basics-and-routing",
+      "title": {
+        "uz": "sshuttle versiyasini ko'rish",
+        "en": "Display sshuttle version"
+      },
+      "command": "sshuttle -V",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya raqamini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Versiya ma'lumoti."
+            }
+          ],
+          "example": "sshuttle -V"
+        },
+        "en": {
+          "summary": "Prints the installed version.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Version number."
+            }
+          ],
+          "example": "sshuttle -V"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2EHS9PBT6JG0Q4SNGC",
+      "category": "basics-and-routing",
+      "title": {
+        "uz": "Masofaviy xost nomlarini avtomatik /etc/hosts ga qo'shish",
+        "en": "Auto-scan remote hostnames into /etc/hosts"
+      },
+      "command": "sshuttle -H -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy xost nomlarini aniqlab, /etc/hosts faylini yangilaydi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Xost nomlarini avtomatik aniqlash."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy SSH server."
+            }
+          ],
+          "example": "sshuttle -H -r root@10.10.10.5 10.10.10.0/24"
+        },
+        "en": {
+          "summary": "Scans remote hostnames and updates local /etc/hosts.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Auto-hosts scan."
+            },
+            {
+              "flag": "-r",
+              "desc": "Remote SSH server."
+            }
+          ],
+          "example": "sshuttle -H -r root@10.10.10.5 10.10.10.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2ENKXPWVG26DTC9W9G",
+      "category": "dns-and-exclusions",
+      "title": {
+        "uz": "Muayyan DNS serverga so'rovlarni yo'naltirish",
+        "en": "Forward DNS queries to a specific nameserver"
+      },
+      "command": "sshuttle --dns --to-ns {{IP}}:53 -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlarini ko'rsatilgan DNS serverga yuboradi.",
+          "flags": [
+            {
+              "flag": "--dns",
+              "desc": "DNS yo'naltirish."
+            },
+            {
+              "flag": "--to-ns",
+              "desc": "Maqsad DNS server."
+            }
+          ],
+          "example": "sshuttle --dns --to-ns 10.10.10.2:53 -r root@10.10.10.5 10.10.10.0/24"
+        },
+        "en": {
+          "summary": "Sends captured DNS requests to the specified nameserver.",
+          "flags": [
+            {
+              "flag": "--dns",
+              "desc": "Capture DNS."
+            },
+            {
+              "flag": "--to-ns",
+              "desc": "Target DNS server."
+            }
+          ],
+          "example": "sshuttle --dns --to-ns 10.10.10.2:53 -r root@10.10.10.5 10.10.10.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2ESPQA5XFZ53774T1H",
+      "category": "dns-and-exclusions",
+      "title": {
+        "uz": "Fayldagi subnetlarni marshrutdan chiqarish",
+        "en": "Exclude subnets listed in a file"
+      },
+      "command": "sshuttle -r {{USER}}@{{IP}} {{CIDR}} -X {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda ko'rsatilgan subnetlarni tunneldan tashqarida qoldiradi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Istisno subnetlar fayli."
+            }
+          ],
+          "example": "sshuttle -r root@10.10.10.5 10.0.0.0/8 -X exclude.txt"
+        },
+        "en": {
+          "summary": "Skips forwarding for subnets specified in a file.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Exclude subnets file."
+            }
+          ],
+          "example": "sshuttle -r root@10.10.10.5 10.0.0.0/8 -X exclude.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2ET74W84GPBFEXVQJ2",
+      "category": "basics-and-routing",
+      "title": {
+        "uz": "Fayldan subnetlar ro'yxatini o'qib yo'naltirish",
+        "en": "Load subnets from a file for routing"
+      },
+      "command": "sshuttle -r {{USER}}@{{IP}} -s {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi subnetlarni o'qib, SSH tunnel orqali uzatadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Subnetlar fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy SSH server."
+            }
+          ],
+          "example": "sshuttle -r root@10.10.10.5 -s subnets.txt"
+        },
+        "en": {
+          "summary": "Reads target subnets from a file instead of CLI arguments.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Subnets file path."
+            },
+            {
+              "flag": "-r",
+              "desc": "Remote SSH server."
+            }
+          ],
+          "example": "sshuttle -r root@10.10.10.5 -s subnets.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2FBT1YCXJ5S8CPFRCF",
+      "category": "advanced-and-namespaces",
+      "title": {
+        "uz": "Belgilangan network namespace ichida ishga tushirish",
+        "en": "Run inside a named network namespace"
+      },
+      "command": "sshuttle --namespace {{DOMAIN}} -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan network namespace muhitida trafikni yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "--namespace",
+              "desc": "Network namespace nomi."
+            }
+          ],
+          "example": "sshuttle --namespace ns_lab -r root@10.10.10.5 10.10.0.0/24"
+        },
+        "en": {
+          "summary": "Executes tunnel routing within the named network namespace.",
+          "flags": [
+            {
+              "flag": "--namespace",
+              "desc": "Network namespace name."
+            }
+          ],
+          "example": "sshuttle --namespace ns_lab -r root@10.10.10.5 10.10.0.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2FBWW2XS966V10DFT3",
+      "category": "daemon-and-ssh-options",
+      "title": {
+        "uz": "Maxsus SSH buyrug'i va Python yo'li bilan ulanish",
+        "en": "Use custom SSH command and remote Python path"
+      },
+      "command": "sshuttle -e 'ssh -i {{FILE}}' --python /usr/bin/python3 -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSH kalit fayli va masofaviy Python interpretatorini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "SSH buyrug'i."
+            },
+            {
+              "flag": "--python",
+              "desc": "Masofaviy Python yo'li."
+            }
+          ],
+          "example": "sshuttle -e 'ssh -i id_rsa' --python /usr/bin/python3 -r root@10.10.10.5 10.10.0.0/24"
+        },
+        "en": {
+          "summary": "Specifies custom SSH invocation and remote Python binary.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "SSH command."
+            },
+            {
+              "flag": "--python",
+              "desc": "Remote Python path."
+            }
+          ],
+          "example": "sshuttle -e 'ssh -i id_rsa' --python /usr/bin/python3 -r root@10.10.10.5 10.10.0.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Z03F2FF0Z9RK32Q62KW0MR",
+      "category": "daemon-and-ssh-options",
+      "title": {
+        "uz": "Muayyan foydalanuvchi uchun qoidalarni qo'llash",
+        "en": "Apply routing rules to a specific local user"
+      },
+      "command": "sshuttle --user {{USER}} -r {{USER}}@{{IP}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'naltirish qoidalarini faqat belgilangan foydalanuvchi trafikiga qo'llaydi.",
+          "flags": [
+            {
+              "flag": "--user",
+              "desc": "Mahalliy foydalanuvchi."
+            }
+          ],
+          "example": "sshuttle --user analyst -r root@10.10.10.5 10.10.0.0/24"
+        },
+        "en": {
+          "summary": "Restricts interception rules to traffic from the specified user.",
+          "flags": [
+            {
+              "flag": "--user",
+              "desc": "Target Linux user."
+            }
+          ],
+          "example": "sshuttle --user analyst -r root@10.10.10.5 10.10.0.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

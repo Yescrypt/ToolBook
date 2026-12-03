@@ -46,6 +46,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "methods-and-data",
+      "order": 10,
+      "name": {
+        "uz": "HTTP metodlar, query va JSON/Form ma'lumotlar",
+        "en": "HTTP Methods, Query Params, and JSON/Form Data"
+      }
+    },
+    {
+      "slug": "headers-auth-and-sessions",
+      "order": 20,
+      "name": {
+        "uz": "Sarlavhalar, autentifikatsiya va sessiyalar",
+        "en": "Headers, Authentication, and Sessions"
+      }
+    },
+    {
+      "slug": "redirects-tls-and-output",
+      "order": 30,
+      "name": {
+        "uz": "Redirect, TLS/SSL va chiqishni boshqarish",
+        "en": "Redirects, TLS/SSL, and Output Formatting"
+      }
+    },
+    {
+      "slug": "httpie-pipelines",
+      "order": 40,
+      "name": {
+        "uz": "httpie bilan zanjirli ish oqimlari",
+        "en": "httpie Pipelines and Chaining"
+      }
     }
   ],
   "commands": [
@@ -76,6 +108,114 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YRVE4NANQGTYGG1EY99TV3",
+      "category": "httpie-pipelines",
+      "title": {
+        "uz": "httpx topgan URLlarni httpie ga uzatib, JSON/sarlavhalarni grep bilan filtrlash",
+        "en": "Pipe live httpx URLs into httpie and filter responses with grep"
+      },
+      "command": "httpx -l {{FILE}} -silent | while read u; do http --print=hb GET \"$u\" | grep -E 'HTTP/|Server:|X-Powered-By:'; done > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol URLlarni httpie bilan tekshirib, HTTP status, Server va X-Powered-By satrlarini faylga yig'adi.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Faol veb-manzillarni aniqlaydi."
+            },
+            {
+              "flag": "--print=hb",
+              "desc": "Header va body chiqaradi."
+            },
+            {
+              "flag": "grep -E",
+              "desc": "Kerakli satrlarni filtrlaydi."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | while read u; do http --print=hb GET \"$u\" | grep -E 'HTTP/|Server:|X-Powered-By:'; done > headers_audit.txt"
+        },
+        "en": {
+          "summary": "Probes live URLs with httpx, inspects responses via HTTPie, and extracts key header lines.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Discovers active URLs."
+            },
+            {
+              "flag": "--print=hb",
+              "desc": "Outputs headers and body."
+            },
+            {
+              "flag": "grep -E",
+              "desc": "Filters matching lines."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | while read u; do http --print=hb GET \"$u\" | grep -E 'HTTP/|Server:|X-Powered-By:'; done > headers_audit.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRVE4NPK2V8QG5NFZDP4CM",
+      "category": "httpie-pipelines",
+      "title": {
+        "uz": "Fayldagi URLlarni httpie bilan tekshirib, rangli chiqishni tee orqali saqlash",
+        "en": "Loop over target URLs from a file with httpie and save output"
+      },
+      "command": "while read u; do http --pretty=all --print=hb GET \"$u\"; done < {{FILE}} | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URLga GET so'rov yuborib, javob sarlavha va tanasini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--pretty=all",
+              "desc": "Formatlash va ranglashni majburiy yoqadi."
+            },
+            {
+              "flag": "--print=hb",
+              "desc": "Javob header va body qismini chiqaradi."
+            },
+            {
+              "flag": "tee",
+              "desc": "Natijani faylga saqlaydi."
+            }
+          ],
+          "example": "while read u; do http --pretty=all --print=hb GET \"$u\"; done < urls.txt | tee httpie_responses.txt"
+        },
+        "en": {
+          "summary": "Iterates through target URLs from a file, formats response headers and body, and logs output.",
+          "flags": [
+            {
+              "flag": "--pretty=all",
+              "desc": "Forces formatting when piped."
+            },
+            {
+              "flag": "--print=hb",
+              "desc": "Prints response headers and body."
+            },
+            {
+              "flag": "tee",
+              "desc": "Writes output to file."
+            }
+          ],
+          "example": "while read u; do http --pretty=all --print=hb GET \"$u\"; done < urls.txt | tee httpie_responses.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

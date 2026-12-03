@@ -36,6 +36,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "token-inspection",
+      "order": 10,
+      "name": {
+        "uz": "Tokenni dekodlash va tahlil qilish",
+        "en": "Token Decoding and Inspection"
+      }
+    },
+    {
+      "slug": "claims-and-headers",
+      "order": 20,
+      "name": {
+        "uz": "Header va Claim maydonlarini boshqarish",
+        "en": "Header and Claim Manipulation"
+      }
+    },
+    {
+      "slug": "jwt-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "jwt_tool bilan zanjirli ish oqimlari",
+        "en": "jwt_tool Pipelines and Chaining"
+      }
     }
   ],
   "commands": [
@@ -63,6 +87,90 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YS4CNCWXKDB0PF7VFHSBVG",
+      "category": "jwt-pipelines",
+      "title": {
+        "uz": "Fayldagi tokenlarni jwt_tool bilan tahlil qilib natijani saqlash",
+        "en": "Inspect JWT tokens from a file with jwt_tool and save output"
+      },
+      "command": "while read t; do python3 jwt_tool.py \"$t\"; done < {{FILE}} | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir JWT tokenni o'qib, tahlil natijasini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Chiqishni faylga saqlaydi."
+            }
+          ],
+          "example": "while read t; do python3 jwt_tool.py \"$t\"; done < tokens.txt | tee jwt_audit.txt"
+        },
+        "en": {
+          "summary": "Iterates through tokens in a file, decodes each with jwt_tool, and logs output.",
+          "flags": [
+            {
+              "flag": "tee",
+              "desc": "Writes output to file."
+            }
+          ],
+          "example": "while read t; do python3 jwt_tool.py \"$t\"; done < tokens.txt | tee jwt_audit.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YS5JDSM5ZHTRQNFY5ZN0ST",
+      "category": "jwt-pipelines",
+      "title": {
+        "uz": "Fayldan JWT tokenlarni ajratib jwt_tool bilan tekshirish",
+        "en": "Extract candidate JWTs from a file and inspect them with jwt_tool"
+      },
+      "command": "grep -oE 'eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*' {{FILE}} | sort -u | while read t; do python3 jwt_tool.py \"$t\"; done > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi noyob JWT satrlarini ajratib, har birini tahlil qiladi va natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "grep -oE",
+              "desc": "JWT satrlarini ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlarini tozalaydi."
+            }
+          ],
+          "example": "grep -oE 'eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*' logs.txt | sort -u | while read t; do python3 jwt_tool.py \"$t\"; done > jwt_report.txt"
+        },
+        "en": {
+          "summary": "Extracts unique JWT strings from a file, decodes each with jwt_tool, and saves results.",
+          "flags": [
+            {
+              "flag": "grep -oE",
+              "desc": "Matches JWT format."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates tokens."
+            }
+          ],
+          "example": "grep -oE 'eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]*' logs.txt | sort -u | while read t; do python3 jwt_tool.py \"$t\"; done > jwt_report.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

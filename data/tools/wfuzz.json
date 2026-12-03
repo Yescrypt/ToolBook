@@ -19,12 +19,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install wfuzz"
+        "method": "apt",
+        "command": "sudo apt install wfuzz -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install wfuzz"
+        "method": "pipx",
+        "command": "pipx install wfuzz"
       }
     ],
     "tags": [
@@ -38,6 +38,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "payloads-and-requests",
+      "order": 10,
+      "name": {
+        "uz": "Payload, metod va so'rov sozlamalari",
+        "en": "Payloads, Methods, and Request Options"
+      }
+    },
+    {
+      "slug": "filtering-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va natija formatlari",
+        "en": "Filtering and Output Options"
+      }
+    },
+    {
+      "slug": "tuning-and-scripts",
+      "order": 30,
+      "name": {
+        "uz": "Tezlik, ulanish va skript sozlamalari",
+        "en": "Concurrency, Connection, and Scripts"
       }
     }
   ],
@@ -68,6 +92,832 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YTH1J8GXY2XMY93QVX3335",
+      "category": "basics",
+      "title": {
+        "uz": "Mavjud encoder, payload, iterator, printer va scriptlarni ko'rish (-e)",
+        "en": "List available encoders, payloads, iterators, printers, and scripts (-e)"
+      },
+      "command": "wfuzz -e encoders",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan turdagi mavjud plaginlar ro'yxatini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Encoder/payload/iterator/printer/script ro'yxatini ko'rsatadi."
+            }
+          ],
+          "example": "wfuzz -e encoders"
+        },
+        "en": {
+          "summary": "Lists available plugins for the specified component type.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "List of available encoders/payloads/iterators/printers/scripts."
+            }
+          ],
+          "example": "wfuzz -e encoders"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1J8JFDT43K63WS0E830",
+      "category": "basics",
+      "title": {
+        "uz": "wfuzz versiyasi va filtr yordamini ko'rish (--version, --filter-help)",
+        "en": "Check wfuzz version and filter help (--version, --filter-help)"
+      },
+      "command": "wfuzz --version --filter-help",
+      "explanation": {
+        "uz": {
+          "summary": "wfuzz versiya ma'lumoti va filtr tili spetsifikatsiyasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Versiya ma'lumotini chiqaradi."
+            },
+            {
+              "flag": "--filter-help",
+              "desc": "Filtr tili sintaksisini ko'rsatadi."
+            }
+          ],
+          "example": "wfuzz --version --filter-help"
+        },
+        "en": {
+          "summary": "Shows version details and filter language syntax documentation.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Wfuzz version details."
+            },
+            {
+              "flag": "--filter-help",
+              "desc": "Filter language specification."
+            }
+          ],
+          "example": "wfuzz --version --filter-help"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1J8N0975MY7JMNZXSF5",
+      "category": "basics",
+      "title": {
+        "uz": "wfuzz yordam menyusini ko'rish (-h)",
+        "en": "Display wfuzz help (-h)"
+      },
+      "command": "wfuzz -h",
+      "explanation": {
+        "uz": {
+          "summary": "wfuzz asosiy sintaksisi va parametrlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "wfuzz -h"
+        },
+        "en": {
+          "summary": "Displays wfuzz usage syntax and command-line options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "wfuzz -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1J98M1XNZ5HMGNR3ZHB",
+      "category": "payloads-and-requests",
+      "title": {
+        "uz": "-w flagi va bo'sh javoblarni filtrlash (--hh) bilan parametr tekshirish",
+        "en": "Test query parameters with -w and filter empty responses (--hh)"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} --hh 0 '{{URL}}/search?FUZZ=test'",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov parametr nomlarini wordlist orqali tekshiradi va 0 belgili javoblarni yashiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist faylini ko'rsatadi."
+            },
+            {
+              "flag": "--hh",
+              "desc": "Ko'rsatilgan belgilar soniga teng javoblarni yashiradi."
+            }
+          ],
+          "example": "wfuzz -c -w params.txt --hh 0 'https://example.com/search?FUZZ=test'"
+        },
+        "en": {
+          "summary": "Tests parameter names from a wordlist while hiding responses of a given character length.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Specify a wordlist file."
+            },
+            {
+              "flag": "--hh",
+              "desc": "Hide responses with specified character count."
+            }
+          ],
+          "example": "wfuzz -c -w params.txt --hh 0 'https://example.com/search?FUZZ=test'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1J9F36Z9E0CQZZPBH5N",
+      "category": "basics",
+      "title": {
+        "uz": "So'rovlarni HTTP yubormasdan oldindan ko'rish (--dry-run)",
+        "en": "Preview generated requests without sending (--dry-run)"
+      },
+      "command": "wfuzz -c -z file,{{WORDLIST}} --dry-run {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Haqiqiy HTTP so'rov yubormasdan hosil bo'ladigan so'rovlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Payload manbasini belgilaydi."
+            },
+            {
+              "flag": "--dry-run",
+              "desc": "So'rov yubormasdan natijani ko'rsatadi."
+            }
+          ],
+          "example": "wfuzz -c -z file,common.txt --dry-run http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Renders requests from payload inputs without transmitting network traffic.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Specifies payload source."
+            },
+            {
+              "flag": "--dry-run",
+              "desc": "Print results without making HTTP requests."
+            }
+          ],
+          "example": "wfuzz -c -z file,common.txt --dry-run http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1J9WV6A997KW08Y81WJ",
+      "category": "payloads-and-requests",
+      "title": {
+        "uz": "POST ma'lumotlari, cookie, sarlavha va HTTP metodi bilan so'rov yuborish",
+        "en": "Send requests with POST data, cookie, header, and HTTP method"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} -X POST -b \"session=abc\" -H \"X-Test: 1\" -d \"id=FUZZ\" --hc 404 {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "POST metodi, cookie, qo'shimcha sarlavha va POST ma'lumotlarida FUZZ qiymatini sinaydi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP metodini belgilaydi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Cookie qiymatini uzatadi."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha qo'shadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "POST so'rov ma'lumotlarini belgilaydi."
+            }
+          ],
+          "example": "wfuzz -c -w ids.txt -X POST -b \"session=abc\" -H \"X-Test: 1\" -d \"id=FUZZ\" --hc 404 https://example.com/login"
+        },
+        "en": {
+          "summary": "Tests payload values in POST body data with custom HTTP method, cookie, and header.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Specify an HTTP method."
+            },
+            {
+              "flag": "-b",
+              "desc": "Specify a cookie for requests."
+            },
+            {
+              "flag": "-H",
+              "desc": "Use custom HTTP header."
+            },
+            {
+              "flag": "-d",
+              "desc": "Use POST data."
+            }
+          ],
+          "example": "wfuzz -c -w ids.txt -X POST -b \"session=abc\" -H \"X-Test: 1\" -d \"id=FUZZ\" --hc 404 https://example.com/login"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1JA60NGQ45T94AYDY16",
+      "category": "payloads-and-requests",
+      "title": {
+        "uz": "Iterator, encoder va slice bilan payload sozlash (-m, --zE, --slice)",
+        "en": "Customize payloads with iterator, encoder, and slice (-m, --zE, --slice)"
+      },
+      "command": "wfuzz -c -z file,{{WORDLIST}} --slice \"0:10\" --zE url -m product --hc 404 {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Payload elementlarini kesadi, URL encoder qo'llaydi va iterator rejimini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--slice",
+              "desc": "Payload elementlarini filtrlaydi."
+            },
+            {
+              "flag": "--zE",
+              "desc": "Encoder belgilaydi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Payload birlashtirish iteratorini belgilaydi."
+            }
+          ],
+          "example": "wfuzz -c -z file,common.txt --slice \"0:10\" --zE url -m product --hc 404 http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Slices payload elements, applies URL encoding, and sets the payload iterator.",
+          "flags": [
+            {
+              "flag": "--slice",
+              "desc": "Filter payload elements."
+            },
+            {
+              "flag": "--zE",
+              "desc": "Specify encoder."
+            },
+            {
+              "flag": "-m",
+              "desc": "Specify iterator for combining payloads."
+            }
+          ],
+          "example": "wfuzz -c -z file,common.txt --slice \"0:10\" --zE url -m product --hc 404 http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1JAPGKZCVW2DX5WVRET",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Natijani JSON faylga saqlash va tezlik/kechikishni boshqarish (-t, -s, -f)",
+        "en": "Save results to JSON with threads and delay (-t, -s, -f)"
+      },
+      "command": "wfuzz -c -t 5 -s 0.5 -w {{WORDLIST}} --hc 404 -f {{OUTPUT}},json {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel ulanish va so'rov kechikishini sozlab, filtrlangan natijani JSON faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel ulanishlar soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "So'rovlar orasidagi kutish vaqti (sekund)."
+            },
+            {
+              "flag": "-f",
+              "desc": "Natijani faylga printer formatida saqlaydi."
+            }
+          ],
+          "example": "wfuzz -c -t 5 -s 0.5 -w common.txt --hc 404 -f wfuzz-results.json,json https://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Controls concurrency and delay between requests while writing filtered output to JSON.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent connections."
+            },
+            {
+              "flag": "-s",
+              "desc": "Time delay between requests."
+            },
+            {
+              "flag": "-f",
+              "desc": "Store results in output file using printer."
+            }
+          ],
+          "example": "wfuzz -c -t 5 -s 0.5 -w common.txt --hc 404 -f wfuzz-results.json,json https://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1JB27HKTK9JK1SQ2H0D",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Status kod, qator/so'z/belgi va regex bo'yicha javoblarni filtrlash",
+        "en": "Filter responses by status, lines, words, chars, and regex"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} --sc 200 --hl 10 --hw 50 --ss \"ok\" {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "200 status kodli javoblarni ko'rsatib, qator/so'z soni va regex bo'yicha javoblarni saralaydi.",
+          "flags": [
+            {
+              "flag": "--sc",
+              "desc": "Ko'rsatiladigan status kodlar."
+            },
+            {
+              "flag": "--hl",
+              "desc": "Yashiriladigan qatorlar soni."
+            },
+            {
+              "flag": "--hw",
+              "desc": "Yashiriladigan so'zlar soni."
+            },
+            {
+              "flag": "--ss",
+              "desc": "Matnda regex mos kelsa ko'rsatadi."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --sc 200 --hl 10 --hw 50 --ss \"ok\" http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Filters responses by allowed status codes, hidden line/word counts, and content regex match.",
+          "flags": [
+            {
+              "flag": "--sc",
+              "desc": "Show responses with specified status code."
+            },
+            {
+              "flag": "--hl",
+              "desc": "Hide responses with specified line count."
+            },
+            {
+              "flag": "--hw",
+              "desc": "Hide responses with specified word count."
+            },
+            {
+              "flag": "--ss",
+              "desc": "Show responses matching regex in content."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --sc 200 --hl 10 --hw 50 --ss \"ok\" http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTH1JB50J74115ANBW85Y4",
+      "category": "tuning-and-scripts",
+      "title": {
+        "uz": "Rekursiya, redirect, proksi, timeout va skriptlar bilan tekshirish",
+        "en": "Scan with recursion, redirects, proxy, timeouts, and scripts"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} -R 2 -L -p 10.0.0.1:8080:HTTP --req-delay 30 --conn-delay 15 --script=default --hc 404 {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiv chuqurlik, redirectlarga ergashish, proksi, timeout va script skanerlash bilan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Rekursiv tekshiruv maksimal chuqurligi."
+            },
+            {
+              "flag": "-L",
+              "desc": "HTTP redirectlarga ergashadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proksi manzilini ip:port:type formatida belgilaydi."
+            },
+            {
+              "flag": "--script",
+              "desc": "Belgilangan script plaginlarini ishga tushiradi."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt -R 2 -L -p 10.0.0.1:8080:HTTP --req-delay 30 --conn-delay 15 --script=default --hc 404 http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Combines recursive path discovery, redirect following, proxy routing, timeouts, and script execution.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Recursive path discovery depth."
+            },
+            {
+              "flag": "-L",
+              "desc": "Follow HTTP redirections."
+            },
+            {
+              "flag": "-p",
+              "desc": "Use proxy in ip:port:type format."
+            },
+            {
+              "flag": "--script",
+              "desc": "Runs script scan."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt -R 2 -L -p 10.0.0.1:8080:HTTP --req-delay 30 --conn-delay 15 --script=default --hc 404 http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTJNPS5EPMAYQCKBMVG93T",
+      "category": "payloads-and-requests",
+      "title": {
+        "uz": "-u flagi, payload parametrlari (--zP, --zD) va barcha o'zgaruvchilarni tekshirish (-V)",
+        "en": "Use -u, payload params (--zP, --zD), and all-parameter fuzzing (-V)"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} --zP fn={{WORDLIST}} --zD default_val -V allvars -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Target URL ni -u bilan berib, payload parametrlarini va barcha o'zgaruvchilarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "So'rov uchun target URL."
+            },
+            {
+              "flag": "--zP",
+              "desc": "Payload argumentlari."
+            },
+            {
+              "flag": "--zD",
+              "desc": "Standart qiymat parametri."
+            },
+            {
+              "flag": "-V",
+              "desc": "Barcha parametrlarni tekshirish turi (allvars/allpost)."
+            }
+          ],
+          "example": "wfuzz -c -w params.txt --zP fn=params.txt --zD test -V allvars -u http://example.com/item?id=1"
+        },
+        "en": {
+          "summary": "Specifies target URL with -u, sets payload parameters, and fuzzes variables with -V.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Specify a URL for the request."
+            },
+            {
+              "flag": "--zP",
+              "desc": "Arguments for the specified payload."
+            },
+            {
+              "flag": "--zD",
+              "desc": "Default parameter for the payload."
+            },
+            {
+              "flag": "-V",
+              "desc": "All parameters bruteforcing (allvars and allpost)."
+            }
+          ],
+          "example": "wfuzz -c -w params.txt --zP fn=params.txt --zD test -V allvars -u http://example.com/item?id=1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTJNPTA4P2SJ2PTR2Y5YFS",
+      "category": "payloads-and-requests",
+      "title": {
+        "uz": "Basic, NTLM yoki Digest autentifikatsiya bilan tekshirish",
+        "en": "Test with Basic, NTLM, or Digest HTTP authentication"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} --basic {{USER}}:password --hc 404 {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP Basic autentifikatsiya ma'lumotlari bilan so'rov yuborib tekshiradi.",
+          "flags": [
+            {
+              "flag": "--basic",
+              "desc": "Basic autentifikatsiya (user:pass yoki FUZZ:FUZZ)."
+            },
+            {
+              "flag": "--hc",
+              "desc": "Ko'rsatilgan status kodli javoblarni yashiradi."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --basic admin:password --hc 404 http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Sends requests with HTTP Basic authentication credentials during fuzzing.",
+          "flags": [
+            {
+              "flag": "--basic",
+              "desc": "Basic auth in format user:pass or FUZZ:FUZZ."
+            },
+            {
+              "flag": "--hc",
+              "desc": "Hide responses with specified code."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --basic admin:password --hc 404 http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTJNPV6TSK5QHN9WNFJRBH",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "--filter, --prefilter, --sl, --sw, --sh va --hs bilan batafsil filtrlash",
+        "en": "Advanced filtering with --filter, --prefilter, --sl, --sw, --sh, and --hs"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} --prefilter \"len(x)>2\" --sl 5 --sw 10 --sh 100 --hs \"Not Found\" --filter \"c!=404\" {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Fuzzing oldidan va javoblar bo'yicha qator/so'z/belgi, regex hamda filtr ifodasi bilan saralaydi.",
+          "flags": [
+            {
+              "flag": "--prefilter",
+              "desc": "Fuzzing oldidan elementlarni filtrlaydi."
+            },
+            {
+              "flag": "--sl",
+              "desc": "Ko'rsatiladigan qatorlar soni."
+            },
+            {
+              "flag": "--hs",
+              "desc": "Regex mos kelsa javobni yashiradi."
+            },
+            {
+              "flag": "--filter",
+              "desc": "Filtr ifodasi asosida javoblarni ko'rsatadi/yashiradi."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --prefilter \"len(x)>2\" --sl 5 --sw 10 --sh 100 --hs \"Not Found\" --filter \"c!=404\" http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Applies prefiltering, show counts for lines/words/chars, regex hiding, and filter expressions.",
+          "flags": [
+            {
+              "flag": "--prefilter",
+              "desc": "Filter items before fuzzing."
+            },
+            {
+              "flag": "--sl",
+              "desc": "Show responses with specified line count."
+            },
+            {
+              "flag": "--hs",
+              "desc": "Hide responses matching regex in content."
+            },
+            {
+              "flag": "--filter",
+              "desc": "Show/hide responses using filter expression."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --prefilter \"len(x)>2\" --sl 5 --sw 10 --sh 100 --hs \"Not Found\" --filter \"c!=404\" http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTJNPW8M78KSAJADR4TZ27",
+      "category": "tuning-and-scripts",
+      "title": {
+        "uz": "IP override (--ip), havola chuqurligi (-D), xato ignor (-Z) va --no-cache",
+        "en": "Use --ip override, link depth (-D), ignore errors (-Z), and --no-cache"
+      },
+      "command": "wfuzz -c -w {{WORDLIST}} --ip {{IP}}:80 -D 2 -Z --no-cache -v --hc 404 {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa IP:port ga ulanadi, havola chuqurligini belgilaydi, ulanish xatolarini ignor qiladi va keshni o'chiradi.",
+          "flags": [
+            {
+              "flag": "--ip",
+              "desc": "URL host o'rniga ulanadigan ip:port."
+            },
+            {
+              "flag": "-D",
+              "desc": "Maksimal havola chuqurligi."
+            },
+            {
+              "flag": "-Z",
+              "desc": "Ulanish xatolarini e'tiborsiz qoldiradi (scan mode)."
+            },
+            {
+              "flag": "--no-cache",
+              "desc": "Plaginlar keshini o'chiradi."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --ip 10.0.0.1:80 -D 2 -Z --no-cache -v --hc 404 http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Connects to a specified ip:port, limits link depth, ignores connection errors, and disables plugin cache.",
+          "flags": [
+            {
+              "flag": "--ip",
+              "desc": "Specify an IP to connect to in ip:port format."
+            },
+            {
+              "flag": "-D",
+              "desc": "Maximum link depth level."
+            },
+            {
+              "flag": "-Z",
+              "desc": "Scan mode (connection errors ignored)."
+            },
+            {
+              "flag": "--no-cache",
+              "desc": "Disable plugins cache."
+            }
+          ],
+          "example": "wfuzz -c -w common.txt --ip 10.0.0.1:80 -D 2 -Z --no-cache -v --hc 404 http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTJNPXZ1TJ8Z0TFE0AFAFP",
+      "category": "tuning-and-scripts",
+      "title": {
+        "uz": "-A, --AA va --AAA aliaslari bilan skanerlash",
+        "en": "Run scans using -A, --AA, and --AAA aliases"
+      },
+      "command": "wfuzz -w {{WORDLIST}} --AAA --hc 404 {{URL}}/FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Kengaytirilgan skriptlar (discover), batafsil chiqish va ranglar bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "--AAA",
+              "desc": "--script=discover aliasi."
+            },
+            {
+              "flag": "--hc",
+              "desc": "Ko'rsatilgan status kodli javoblarni yashiradi."
+            }
+          ],
+          "example": "wfuzz -w common.txt --AAA --hc 404 http://example.com/FUZZ"
+        },
+        "en": {
+          "summary": "Runs discovery script checks alongside verbose and colored output aliases.",
+          "flags": [
+            {
+              "flag": "--AAA",
+              "desc": "Alias for --script=discover."
+            },
+            {
+              "flag": "--hc",
+              "desc": "Hide responses with specified code."
+            }
+          ],
+          "example": "wfuzz -w common.txt --AAA --hc 404 http://example.com/FUZZ"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
