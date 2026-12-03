@@ -19,12 +19,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install impacket"
+        "method": "apt",
+        "command": "sudo apt install python3-impacket -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install python3-impacket"
+        "method": "pipx",
+        "command": "pipx install impacket"
       }
     ],
     "tags": [
@@ -39,35 +39,680 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "netview-advanced",
+      "order": 10,
+      "name": {
+        "uz": "impacket-netview kengaytirilgan buyruqlar",
+        "en": "Advanced impacket-netview Commands"
+      }
+    },
+    {
+      "slug": "netview-enumeration",
+      "order": 10,
+      "name": {
+        "uz": "impacket-netview orqali tarmoq va sessiyalar",
+        "en": "Network and Session Discovery (impacket-netview)"
+      }
+    },
+    {
+      "slug": "rpcdump-and-samrdump",
+      "order": 20,
+      "name": {
+        "uz": "RPC endpointlar va SAMR foydalanuvchilari",
+        "en": "RPC Endpoints and SAMR Users (rpcdump, samrdump)"
+      }
+    },
+    {
+      "slug": "rpcdump-samrdump-advanced",
+      "order": 20,
+      "name": {
+        "uz": "rpcdump va samrdump qo'shimcha usullari",
+        "en": "Additional rpcdump and samrdump Usage"
+      }
+    },
+    {
+      "slug": "secretsdump-advanced",
+      "order": 30,
+      "name": {
+        "uz": "secretsdump maxsus bayroqlari",
+        "en": "Specialized secretsdump Flags"
+      }
+    },
+    {
+      "slug": "secretsdump-extraction",
+      "order": 30,
+      "name": {
+        "uz": "secretsdump orqali ma'lumot va hash olish",
+        "en": "Secret and Hash Extraction (impacket-secretsdump)"
+      }
+    },
+    {
+      "slug": "wmiexec-advanced",
+      "order": 40,
+      "name": {
+        "uz": "wmiexec maxsus sozlamalari",
+        "en": "Custom wmiexec Options"
+      }
+    },
+    {
+      "slug": "wmiexec-execution",
+      "order": 40,
+      "name": {
+        "uz": "impacket-wmiexec orqali masofaviy buyruqlar",
+        "en": "Remote Execution via WMI (impacket-wmiexec)"
+      }
     }
   ],
   "commands": [
     {
-      "id": "01M8V7RMJTZVAJ20WA50BVSHPY",
-      "category": "basics",
+      "id": "01M8YW18NVMXKRYAZFED310QVT",
+      "category": "netview-enumeration",
       "title": {
-        "uz": "AS-REP roasting",
-        "en": "AS-REP roasting"
+        "uz": "impacket-netview yordam menyusini ko'rish (-h)",
+        "en": "Display impacket-netview help (-h)"
       },
-      "command": "impacket-GetNPUsers {{DOMAIN}}/ -usersfile {{USERLIST}} -no-pass -dc-ip {{IP}}",
+      "command": "impacket-netview -h",
       "explanation": {
         "uz": {
-          "summary": "Kerberos oldindan autentifikatsiyasi o'chirilgan foydalanuvchilarni topib, hash'larini oladi. Faqat ruxsat etilgan AD muhitida."
+          "summary": "impacket-netview buyruq satri parametrlari va autentifikatsiya variantlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini ko'rsatadi."
+            }
+          ],
+          "example": "impacket-netview -h"
         },
         "en": {
-          "summary": "Finds users with Kerberos pre-authentication disabled and fetches their hashes. Authorized AD environments only."
+          "summary": "Shows command-line arguments and authentication options for impacket-netview.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "impacket-netview -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NVV4V812QQBHXPQCHK",
+      "category": "netview-enumeration",
+      "title": {
+        "uz": "Domen rejimida foydalanuvchi va kechikish filtri bilan netview (-user, -delay)",
+        "en": "Run impacket-netview in domain mode with user filter and delay"
+      },
+      "command": "impacket-netview -user {{USER}} -delay 5 -dc-ip {{IP}} {{DOMAIN}}/{{USER}}:password",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bo'yicha tekshiruvni ma'lum foydalanuvchi filtri va so'rovlar orasidagi kechikish (-delay) bilan bajaradi.",
+          "flags": [
+            {
+              "flag": "-user",
+              "desc": "Natijani ko'rsatilgan foydalanuvchi bo'yicha filtrlaydi."
+            },
+            {
+              "flag": "-delay",
+              "desc": "Har bir batch tekshiruv orasidagi kutish vaqti (sekund)."
+            },
+            {
+              "flag": "-dc-ip",
+              "desc": "Domain Controller IP manzili."
+            }
+          ],
+          "example": "impacket-netview -user jsmith -delay 5 -dc-ip 10.10.10.10 CORP/jdoe:Pass123"
+        },
+        "en": {
+          "summary": "Runs netview in domain mode filtering for a specific user with a delay between batch probes.",
+          "flags": [
+            {
+              "flag": "-user",
+              "desc": "Filter output by this user."
+            },
+            {
+              "flag": "-delay",
+              "desc": "Seconds delay between starting each batch probe."
+            },
+            {
+              "flag": "-dc-ip",
+              "desc": "IP address of the domain controller."
+            }
+          ],
+          "example": "impacket-netview -user jsmith -delay 5 -dc-ip 10.10.10.10 CORP/jdoe:Pass123"
         }
       },
       "targets": [
+        "ip",
         "domain"
       ],
       "tags": [
-        "real"
+        "real",
+        "noisy"
       ],
-      "risk": "attack",
-      "author": "outis",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NW6NPYXCQKK6NBMF01",
+      "category": "netview-enumeration",
+      "title": {
+        "uz": "Targetlar fayli, foydalanuvchilar fayli va -noloop bilan netview",
+        "en": "Query targets and users from files with -noloop in impacket-netview"
+      },
+      "command": "impacket-netview -users {{FILE}} -targets {{FILE}} -noloop -max-connections 200 {{DOMAIN}}/{{USER}}:password",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchilar va targetlar ro'yxati fayllari asosida bir martalik (-noloop) tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-users",
+              "desc": "Filtrlash uchun foydalanuvchilar ro'yxati fayli."
+            },
+            {
+              "flag": "-targets",
+              "desc": "Tekshiriladigan target tizimlar fayli."
+            },
+            {
+              "flag": "-noloop",
+              "desc": "Birinchi tekshiruvdan keyin to'xtaydi."
+            },
+            {
+              "flag": "-max-connections",
+              "desc": "Ochiq saqlanadigan maksimal ulanishlar soni."
+            }
+          ],
+          "example": "impacket-netview -users users.txt -targets targets.txt -noloop -max-connections 200 CORP/admin:Pass123"
+        },
+        "en": {
+          "summary": "Filters by a user list file across target hosts from a file with -noloop and connection limits.",
+          "flags": [
+            {
+              "flag": "-users",
+              "desc": "Input file with list of users to filter output for."
+            },
+            {
+              "flag": "-targets",
+              "desc": "Input file with target systems to query info from."
+            },
+            {
+              "flag": "-noloop",
+              "desc": "Stop after the first probe."
+            },
+            {
+              "flag": "-max-connections",
+              "desc": "Max amount of connections to keep opened."
+            }
+          ],
+          "example": "impacket-netview -users users.txt -targets targets.txt -noloop -max-connections 200 CORP/admin:Pass123"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NWNW18YSWVC2VMYXEN",
+      "category": "rpcdump-and-samrdump",
+      "title": {
+        "uz": "impacket-rpcdump orqali RPC endpointlarni olish (-port, -target-ip)",
+        "en": "Dump remote RPC endpoints with impacket-rpcdump (-port, -target-ip)"
+      },
+      "command": "impacket-rpcdump -port 135 -target-ip {{IP}} {{DOMAIN}}/{{USER}}:password@{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RPC Endpoint Mapper orqali masofaviy tizimdagi RPC servislar va endpointlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-port",
+              "desc": "RPC Endpoint Mapper porti."
+            },
+            {
+              "flag": "-target-ip",
+              "desc": "Target mashina IP manzili."
+            }
+          ],
+          "example": "impacket-rpcdump -port 135 -target-ip 10.10.10.50 CORP/user:Pass123@10.10.10.50"
+        },
+        "en": {
+          "summary": "Queries the RPC Endpoint Mapper to dump available RPC interfaces and bindings.",
+          "flags": [
+            {
+              "flag": "-port",
+              "desc": "Destination port to connect to RPC Endpoint Mapper."
+            },
+            {
+              "flag": "-target-ip",
+              "desc": "IP address of the target machine."
+            }
+          ],
+          "example": "impacket-rpcdump -port 135 -target-ip 10.10.10.50 CORP/user:Pass123@10.10.10.50"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NX23BN6E3JKJ1C5X3N",
+      "category": "wmiexec-execution",
+      "title": {
+        "uz": "impacket-wmiexec yordam menyusini ko'rish (-h)",
+        "en": "Display impacket-wmiexec help (-h)"
+      },
+      "command": "impacket-wmiexec -h",
+      "explanation": {
+        "uz": {
+          "summary": "impacket-wmiexec buyruq satri parametrlari va autentifikatsiya variantlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini ko'rsatadi."
+            }
+          ],
+          "example": "impacket-wmiexec -h"
+        },
+        "en": {
+          "summary": "Displays command-line usage and options for impacket-wmiexec.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "impacket-wmiexec -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NXH9AMPW7BQEVDE4KQ",
+      "category": "rpcdump-and-samrdump",
+      "title": {
+        "uz": "impacket-samrdump yordam menyusini ko'rish (-h)",
+        "en": "Display impacket-samrdump help (-h)"
+      },
+      "command": "impacket-samrdump -h",
+      "explanation": {
+        "uz": {
+          "summary": "impacket-samrdump buyruq satri parametrlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini ko'rsatadi."
+            }
+          ],
+          "example": "impacket-samrdump -h"
+        },
+        "en": {
+          "summary": "Displays command-line usage and options for impacket-samrdump.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "impacket-samrdump -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NXWKJ0CDF8YQPMGX0F",
+      "category": "secretsdump-extraction",
+      "title": {
+        "uz": "impacket-secretsdump yordam menyusini ko'rish (-h)",
+        "en": "Display impacket-secretsdump help (-h)"
+      },
+      "command": "impacket-secretsdump -h",
+      "explanation": {
+        "uz": {
+          "summary": "impacket-secretsdump parametrlarini va ma'lumot olish usullarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini ko'rsatadi."
+            }
+          ],
+          "example": "impacket-secretsdump -h"
+        },
+        "en": {
+          "summary": "Shows command-line options and extraction flags for impacket-secretsdump.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "impacket-secretsdump -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NY7DP8AQZN7VA4KQ8C",
+      "category": "wmiexec-execution",
+      "title": {
+        "uz": "wmiexec orqali PowerShell shell va maxsus share bilan ulanish (-shell-type, -share)",
+        "en": "Launch PowerShell semi-interactive shell via wmiexec (-shell-type, -share)"
+      },
+      "command": "impacket-wmiexec -shell-type powershell -share ADMIN$ {{DOMAIN}}/{{USER}}:password@{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "WMI orqali yarim interaktiv PowerShell sessiyasini ochadi va chiqish uchun shareni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-shell-type",
+              "desc": "Shell turi (cmd yoki powershell)."
+            },
+            {
+              "flag": "-share",
+              "desc": "Natija olinadigan share nomi (standart ADMIN$)."
+            }
+          ],
+          "example": "impacket-wmiexec -shell-type powershell -share ADMIN$ CORP/administrator:Pass123@10.10.10.50"
+        },
+        "en": {
+          "summary": "Opens a semi-interactive PowerShell session over WMI using a specified output share.",
+          "flags": [
+            {
+              "flag": "-shell-type",
+              "desc": "Choose a command processor (cmd or powershell)."
+            },
+            {
+              "flag": "-share",
+              "desc": "Share where output will be grabbed from."
+            }
+          ],
+          "example": "impacket-wmiexec -shell-type powershell -share ADMIN$ CORP/administrator:Pass123@10.10.10.50"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW18NZSAX6CJRT65HV3EN6",
+      "category": "wmiexec-execution",
+      "title": {
+        "uz": "wmiexec orqali Kerberos (-k) va -no-pass bilan masofaviy buyruq bajarish",
+        "en": "Run remote command with Kerberos (-k) and -no-pass in wmiexec"
+      },
+      "command": "impacket-wmiexec -k -no-pass -dc-ip {{IP}} {{DOMAIN}}/{{USER}}@{{IP}} \"whoami\"",
+      "explanation": {
+        "uz": {
+          "summary": "Kerberos autentifikatsiyasi (-k) va parolsiz (-no-pass) rejimda masofaviy buyruqni bajaradi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Kerberos autentifikatsiyasidan foydalanadi."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Parol so'ramaydi."
+            },
+            {
+              "flag": "-dc-ip",
+              "desc": "Domain Controller IP manzili."
+            }
+          ],
+          "example": "impacket-wmiexec -k -no-pass -dc-ip 10.10.10.10 CORP/admin@srv01.corp.local \"whoami\""
+        },
+        "en": {
+          "summary": "Executes a remote command over WMI using Kerberos authentication without prompting for a password.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Use Kerberos authentication."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Do not ask for password."
+            },
+            {
+              "flag": "-dc-ip",
+              "desc": "IP address of the domain controller."
+            }
+          ],
+          "example": "impacket-wmiexec -k -no-pass -dc-ip 10.10.10.10 CORP/admin@srv01.corp.local \"whoami\""
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW26YW0CK6X02B5AMVTJK7",
+      "category": "wmiexec-advanced",
+      "title": {
+        "uz": "wmiexec orqali -nooutput va -silentcommand bilan yashirin buyruq bajarish",
+        "en": "Run command without SMB output via wmiexec (-nooutput, -silentcommand)"
+      },
+      "command": "impacket-wmiexec -nooutput -silentcommand {{DOMAIN}}/{{USER}}:password@{{IP}} \"whoami\"",
+      "explanation": {
+        "uz": {
+          "summary": "SMB ulanish yaratmasdan (-nooutput) va cmd.exe ishga tushirmasdan (-silentcommand) buyruqni bajaradi.",
+          "flags": [
+            {
+              "flag": "-nooutput",
+              "desc": "Chiqishni chop etmaydi va SMB ulanish yaratmaydi."
+            },
+            {
+              "flag": "-silentcommand",
+              "desc": "Buyruqni bajarishda cmd.exe ni ishga tushirmaydi."
+            }
+          ],
+          "example": "impacket-wmiexec -nooutput -silentcommand CORP/admin:Pass123@10.10.10.50 \"whoami\""
+        },
+        "en": {
+          "summary": "Executes a command without creating an output SMB connection or spawning cmd.exe.",
+          "flags": [
+            {
+              "flag": "-nooutput",
+              "desc": "Whether or not to print output (no SMB connection created)."
+            },
+            {
+              "flag": "-silentcommand",
+              "desc": "Does not execute cmd.exe to run given command."
+            }
+          ],
+          "example": "impacket-wmiexec -nooutput -silentcommand CORP/admin:Pass123@10.10.10.50 \"whoami\""
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW26YW7ZEEXV6AVX932WQJ",
+      "category": "netview-advanced",
+      "title": {
+        "uz": "Bitta target host uchun vaqt tamg'asi (-ts) bilan netview",
+        "en": "Query a single target host with timestamps (-target, -ts)"
+      },
+      "command": "impacket-netview -target {{IP}} -ts {{DOMAIN}}/{{USER}}:password",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan bitta target tizimdan ma'lumot oladi va har bir log satriga vaqt tamg'asi qo'shadi.",
+          "flags": [
+            {
+              "flag": "-target",
+              "desc": "Ma'lumot olinadigan target tizim."
+            },
+            {
+              "flag": "-ts",
+              "desc": "Har bir log chiqishiga vaqt tamg'asi qo'shadi."
+            }
+          ],
+          "example": "impacket-netview -target 10.10.10.50 -ts CORP/jdoe:Pass123"
+        },
+        "en": {
+          "summary": "Queries a specific target system rather than domain mode and timestamps each log line.",
+          "flags": [
+            {
+              "flag": "-target",
+              "desc": "Target system to query info from."
+            },
+            {
+              "flag": "-ts",
+              "desc": "Adds timestamp to every logging output."
+            }
+          ],
+          "example": "impacket-netview -target 10.10.10.50 -ts CORP/jdoe:Pass123"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YW26YWK8TD016K211G18YQ",
+      "category": "rpcdump-samrdump-advanced",
+      "title": {
+        "uz": "impacket-samrdump orqali maxsus SMB port va Kerberos (-port, -k, -no-pass)",
+        "en": "Dump users via impacket-samrdump on custom port with Kerberos (-port, -k)"
+      },
+      "command": "impacket-samrdump -port 445 -k -no-pass -dc-ip {{IP}} {{DOMAIN}}/{{USER}}@{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan SMB porti va Kerberos autentifikatsiyasi bilan tizim foydalanuvchilarini yuklab oladi.",
+          "flags": [
+            {
+              "flag": "-port",
+              "desc": "SMB serverga ulanish porti."
+            },
+            {
+              "flag": "-k",
+              "desc": "Kerberos autentifikatsiyasi."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Parol so'ramaydi."
+            },
+            {
+              "flag": "-dc-ip",
+              "desc": "Domain Controller IP manzili."
+            }
+          ],
+          "example": "impacket-samrdump -port 445 -k -no-pass -dc-ip 10.10.10.10 CORP/admin@srv01.corp.local"
+        },
+        "en": {
+          "summary": "Downloads the user list from a target over a specified SMB port using Kerberos authentication.",
+          "flags": [
+            {
+              "flag": "-port",
+              "desc": "Destination port to connect to SMB Server."
+            },
+            {
+              "flag": "-k",
+              "desc": "Use Kerberos authentication."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Don't ask for password."
+            },
+            {
+              "flag": "-dc-ip",
+              "desc": "IP address of the domain controller."
+            }
+          ],
+          "example": "impacket-samrdump -port 445 -k -no-pass -dc-ip 10.10.10.10 CORP/admin@srv01.corp.local"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

@@ -20,12 +20,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install dirsearch"
+        "method": "apt",
+        "command": "sudo apt install dirsearch -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install dirsearch"
+        "method": "pipx",
+        "command": "pipx install dirsearch"
       }
     ],
     "tags": [
@@ -39,6 +39,38 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "targets-and-wordlists",
+      "order": 10,
+      "name": {
+        "uz": "Nishonlar va so'zlik sozlamalari",
+        "en": "Targets and Dictionary Settings"
+      }
+    },
+    {
+      "slug": "filtering-and-recursion",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va rekursiya",
+        "en": "Filtering and Recursion"
+      }
+    },
+    {
+      "slug": "requests-and-output",
+      "order": 30,
+      "name": {
+        "uz": "So'rovlar va natija formatlari",
+        "en": "Requests and Output Formats"
+      }
+    },
+    {
+      "slug": "dirsearch-pipelines",
+      "order": 40,
+      "name": {
+        "uz": "dirsearch bilan zanjirli ish oqimlari",
+        "en": "dirsearch Pipelines and Chaining"
       }
     }
   ],
@@ -69,6 +101,609 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YQRZ827CW5R8S8FQQD59EV",
+      "category": "targets-and-wordlists",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini (-l) va maxsus so'zlikni (-w) ishlatish",
+        "en": "Scan a URL list (-l) with a custom wordlist (-w)"
+      },
+      "command": "dirsearch -l {{FILE}} -w {{FILE}} -t 30 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi URLlarni ko'rsatilgan so'zlik va oqimlar soni bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "URLlar fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "dirsearch -l urls.txt -w wordlist.txt -t 30 -o batch_dirs.txt"
+        },
+        "en": {
+          "summary": "Runs path discovery across URLs from a file using a specified wordlist and thread count.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "URL list file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist path."
+            },
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "dirsearch -l urls.txt -w wordlist.txt -t 30 -o batch_dirs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQRZ82Q8ZF4B16941CEHBY",
+      "category": "requests-and-output",
+      "title": {
+        "uz": "JSON formatda (-O json) va --full-url bilan natija saqlash",
+        "en": "Save results in JSON format (-O json) with --full-url"
+      },
+      "command": "dirsearch -u {{URL}} --full-url -O json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "To'liq URLlarni JSON formatda strukturalangan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--full-url",
+              "desc": "To'liq URL manzillarni chiqaradi."
+            },
+            {
+              "flag": "-O",
+              "desc": "Chiqish formati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "dirsearch -u https://example.com --full-url -O json -o paths.json"
+        },
+        "en": {
+          "summary": "Outputs full URLs in structured JSON format to a specified file.",
+          "flags": [
+            {
+              "flag": "--full-url",
+              "desc": "Prints full URLs."
+            },
+            {
+              "flag": "-O",
+              "desc": "Output format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "dirsearch -u https://example.com --full-url -O json -o paths.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQRZ82RH911Z4ZMCSQ33KD",
+      "category": "filtering-and-recursion",
+      "title": {
+        "uz": "Status kodlarni filtrlash (-i/-x) va rekursiv (-r) tekshirish",
+        "en": "Filter status codes (-i/-x) with recursive scanning (-r)"
+      },
+      "command": "dirsearch -u {{URL}} -r -i 200,301,302 -x 404,500-599 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiv skanerlashda kerakli status kodlarni qoldirib, ortiqchalarini chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Rekursiv tekshiruv."
+            },
+            {
+              "flag": "-i",
+              "desc": "Qoldiriladigan status kodlar."
+            },
+            {
+              "flag": "-x",
+              "desc": "Chiqarib tashlanadigan status kodlar."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -r -i 200,301,302 -x 404,500-599 -o rec_out.txt"
+        },
+        "en": {
+          "summary": "Performs recursive path scanning while including and excluding specified HTTP status codes.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Recursive brute-force."
+            },
+            {
+              "flag": "-i",
+              "desc": "Included status codes."
+            },
+            {
+              "flag": "-x",
+              "desc": "Excluded status codes."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -r -i 200,301,302 -x 404,500-599 -o rec_out.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQRZ83HC8YN1HTVSR7TKM4",
+      "category": "dirsearch-pipelines",
+      "title": {
+        "uz": "httpx topgan faol URLlarni --stdin orqali dirsearch ga uzatish",
+        "en": "Pipe live httpx URLs into dirsearch via --stdin"
+      },
+      "command": "httpx -l {{FILE}} -silent | dirsearch --stdin -q --full-url -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol veb-manzillarni stdin orqali dirsearch ga uzatib, topilgan yo'llarni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "URLlarni standart kiritishdan o'qiydi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet rejim."
+            },
+            {
+              "flag": "--full-url",
+              "desc": "To'liq URL chiqaradi."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | dirsearch --stdin -q --full-url -o found_paths.txt"
+        },
+        "en": {
+          "summary": "Streams live URLs from httpx into dirsearch via stdin and writes full URLs to a file.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Reads URLs from stdin."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet output mode."
+            },
+            {
+              "flag": "--full-url",
+              "desc": "Outputs full URLs."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | dirsearch --stdin -q --full-url -o found_paths.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ268TYM7S0TT4Z1CYBS",
+      "category": "targets-and-wordlists",
+      "title": {
+        "uz": "Xom HTTP so'rov faylidan (--raw) nishonni yuklash",
+        "en": "Load target from a raw HTTP request file (--raw)"
+      },
+      "command": "dirsearch --raw={{FILE}} --scheme=https -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan xom HTTP so'rov asosida yo'llarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--raw",
+              "desc": "Xom so'rov fayli."
+            },
+            {
+              "flag": "--scheme",
+              "desc": "URL sxemasi."
+            }
+          ],
+          "example": "dirsearch --raw=raw_req.txt --scheme=https -o raw_out.txt"
+        },
+        "en": {
+          "summary": "Uses a raw HTTP request file and scheme to scan paths.",
+          "flags": [
+            {
+              "flag": "--raw",
+              "desc": "Raw request file."
+            },
+            {
+              "flag": "--scheme",
+              "desc": "Request scheme."
+            }
+          ],
+          "example": "dirsearch --raw=raw_req.txt --scheme=https -o raw_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ26Z8EZQZHSFGQJ6A3Z",
+      "category": "filtering-and-recursion",
+      "title": {
+        "uz": "Chuqur rekursiya (--deep-recursive) va maksimal chuqurlik (-R)",
+        "en": "Enable deep recursion (--deep-recursive) with max depth (-R)"
+      },
+      "command": "dirsearch -u {{URL}} --deep-recursive -R 3 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir katalog darajasida rekursiv qidiruvni 3-chuqurlikkacha bajaradi.",
+          "flags": [
+            {
+              "flag": "--deep-recursive",
+              "desc": "Chuqur rekursiv rejim."
+            },
+            {
+              "flag": "-R",
+              "desc": "Maksimal rekursiya chuqurligi."
+            }
+          ],
+          "example": "dirsearch -u https://example.com --deep-recursive -R 3 -o deep_rec.txt"
+        },
+        "en": {
+          "summary": "Runs recursive path scans across directory levels up to a set depth.",
+          "flags": [
+            {
+              "flag": "--deep-recursive",
+              "desc": "Deep recursive mode."
+            },
+            {
+              "flag": "-R",
+              "desc": "Max recursion depth."
+            }
+          ],
+          "example": "dirsearch -u https://example.com --deep-recursive -R 3 -o deep_rec.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ27M7PZBTF5WPAMS8SP",
+      "category": "filtering-and-recursion",
+      "title": {
+        "uz": "Javob hajmi chegaralari (--min-response-size, --max-response-size) va tezlik (--max-rate)",
+        "en": "Set response size bounds and max request rate (--max-rate)"
+      },
+      "command": "dirsearch -u {{URL}} --min-response-size=100 --max-response-size=50000 --max-rate=50 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob uzunligi oralig'i va sekundiga maksimal so'rovlar tezligini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--min-response-size",
+              "desc": "Minimal javob hajmi."
+            },
+            {
+              "flag": "--max-response-size",
+              "desc": "Maksimal javob hajmi."
+            },
+            {
+              "flag": "--max-rate",
+              "desc": "Maksimal so'rov/sekund."
+            }
+          ],
+          "example": "dirsearch -u https://example.com --min-response-size=100 --max-response-size=50000 --max-rate=50 -o bounded.txt"
+        },
+        "en": {
+          "summary": "Constrains accepted response lengths and caps outbound requests per second.",
+          "flags": [
+            {
+              "flag": "--min-response-size",
+              "desc": "Minimum response size."
+            },
+            {
+              "flag": "--max-response-size",
+              "desc": "Maximum response size."
+            },
+            {
+              "flag": "--max-rate",
+              "desc": "Max requests per second."
+            }
+          ],
+          "example": "dirsearch -u https://example.com --min-response-size=100 --max-response-size=50000 --max-rate=50 -o bounded.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ27TH6JG64ZBN4QEHTP",
+      "category": "requests-and-output",
+      "title": {
+        "uz": "Asinxron rejim (-a), redirectlarga ergashish (-F) va tasodifiy User-Agent",
+        "en": "Use async mode (-a), follow redirects (-F), and random User-Agent"
+      },
+      "command": "dirsearch -u {{URL}} -a -F --random-agent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asinxron tekshiruvda yo'naltirishlarni kuzatib, tasodifiy User-Agent ishlatadi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Asinxron rejim."
+            },
+            {
+              "flag": "-F",
+              "desc": "Redirectlarga ergashadi."
+            },
+            {
+              "flag": "--random-agent",
+              "desc": "Tasodifiy User-Agent."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -a -F --random-agent -o async_out.txt"
+        },
+        "en": {
+          "summary": "Enables asynchronous scanning, follows redirects, and rotates User-Agent strings.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Asynchronous mode."
+            },
+            {
+              "flag": "-F",
+              "desc": "Follow redirects."
+            },
+            {
+              "flag": "--random-agent",
+              "desc": "Random User-Agent."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -a -F --random-agent -o async_out.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ27ZKWQCC5YC2EANXET",
+      "category": "requests-and-output",
+      "title": {
+        "uz": "Sessiyani saqlash (-s) va mavjud sessiyalarni ko'rish (--list-sessions)",
+        "en": "Save session (-s) or list resumable sessions (--list-sessions)"
+      },
+      "command": "dirsearch -u {{URL}} -s {{OUTPUT}} && dirsearch --list-sessions",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash sessiyasini faylga saqlaydi va sessiyalar ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Sessiya fayli."
+            },
+            {
+              "flag": "--list-sessions",
+              "desc": "Saqlangan sessiyalarni ko'rsatadi."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -s dir_sess.json && dirsearch --list-sessions"
+        },
+        "en": {
+          "summary": "Saves scan session state and lists available resumable sessions.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Session file path."
+            },
+            {
+              "flag": "--list-sessions",
+              "desc": "Lists sessions."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -s dir_sess.json && dirsearch --list-sessions"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ2842J2RE1ZENEYB73F",
+      "category": "dirsearch-pipelines",
+      "title": {
+        "uz": "dirsearch natijasidagi topilgan URLlarni ajratib faylga saqlash",
+        "en": "Extract discovered URLs from dirsearch output into a file"
+      },
+      "command": "dirsearch -u {{URL}} -q --full-url -O plain -o - | grep -oE 'https?://[^ ]+' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdan to'liq URL manzillarni ajratib, takrorlarini o'chiradi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet rejim."
+            },
+            {
+              "flag": "--full-url",
+              "desc": "To'liq URL chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy URLlarni o'chiradi."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -q --full-url -O plain -o - | grep -oE 'https?://[^ ]+' | sort -u > unique_paths.txt"
+        },
+        "en": {
+          "summary": "Parses unique full URLs from plain output and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet mode."
+            },
+            {
+              "flag": "--full-url",
+              "desc": "Full URL output."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -q --full-url -O plain -o - | grep -oE 'https?://[^ ]+' | sort -u > unique_paths.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQSZ28HQ3A36AYJ7QZ2T2Z",
+      "category": "dirsearch-pipelines",
+      "title": {
+        "uz": "Topilgan URLlarni httpx bilan status kodi va hajmiga tekshirish",
+        "en": "Probe discovered dirsearch URLs with httpx for status and length"
+      },
+      "command": "dirsearch -u {{URL}} -q --full-url -O plain -o - | grep -oE 'https?://[^ ]+' | sort -u | httpx -silent -status-code -content-length -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan yo'llarni httpx ga uzatib, HTTP status kodi va hajmini yig'adi.",
+          "flags": [
+            {
+              "flag": "--full-url",
+              "desc": "To'liq URL chiqaradi."
+            },
+            {
+              "flag": "-status-code",
+              "desc": "HTTP status kodi."
+            },
+            {
+              "flag": "-content-length",
+              "desc": "Javob uzunligi."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -q --full-url -O plain -o - | grep -oE 'https?://[^ ]+' | sort -u | httpx -silent -status-code -content-length -o probed_paths.txt"
+        },
+        "en": {
+          "summary": "Pipes extracted URLs into httpx to record HTTP status codes and response lengths.",
+          "flags": [
+            {
+              "flag": "--full-url",
+              "desc": "Full URL output."
+            },
+            {
+              "flag": "-status-code",
+              "desc": "Shows status code."
+            },
+            {
+              "flag": "-content-length",
+              "desc": "Shows content length."
+            }
+          ],
+          "example": "dirsearch -u https://example.com -q --full-url -O plain -o - | grep -oE 'https?://[^ ]+' | sort -u | httpx -silent -status-code -content-length -o probed_paths.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

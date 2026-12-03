@@ -19,7 +19,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install ldap-utils"
+        "command": "sudo apt install ldap-utils -y"
       },
       {
         "method": "brew",
@@ -32,11 +32,75 @@
   },
   "categories": [
     {
+      "slug": "anonymous-and-rootdse",
+      "order": 10,
+      "name": {
+        "uz": "Anonim so'rovlar va RootDSE kashfiyoti",
+        "en": "Anonymous Queries and RootDSE Discovery"
+      }
+    },
+    {
       "slug": "basics",
       "order": 10,
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "starttls-and-sasl-auth",
+      "order": 10,
+      "name": {
+        "uz": "StartTLS (-ZZ), interaktiv parol (-W) va SASL",
+        "en": "StartTLS (-ZZ), Interactive Prompt (-W), and SASL"
+      }
+    },
+    {
+      "slug": "ad-security-attributes",
+      "order": 20,
+      "name": {
+        "uz": "SPN, UAC, gMSA va xavfsizlik atributlari",
+        "en": "SPNs, UAC Flags, gMSA, and Security Attributes"
+      }
+    },
+    {
+      "slug": "authenticated-queries",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya bilan LDAP so'rovlari",
+        "en": "Authenticated LDAP Binds and Queries"
+      }
+    },
+    {
+      "slug": "ad-objects-and-attributes",
+      "order": 30,
+      "name": {
+        "uz": "AD obyektlari, foydalanuvchilar va atributlar",
+        "en": "AD Objects, Users, and Attributes"
+      }
+    },
+    {
+      "slug": "search-scopes-and-filters",
+      "order": 30,
+      "name": {
+        "uz": "Qamrov turlari (-s one, -s sub) va murakkab filtrlar",
+        "en": "Search Scopes (-s one, -s sub) and Compound Filters"
+      }
+    },
+    {
+      "slug": "debugging-and-sorting",
+      "order": 40,
+      "name": {
+        "uz": "Diagnostika (-d), saralash (-S) va natija boshqaruvi",
+        "en": "Debugging (-d), Sorting (-S), and Output Control"
+      }
+    },
+    {
+      "slug": "scope-tls-and-tuning",
+      "order": 40,
+      "name": {
+        "uz": "Qamrov (-s), LDAPS/TLS va sozlamalar",
+        "en": "Search Scope (-s), LDAPS/TLS, and Tuning"
       }
     }
   ],
@@ -67,6 +131,763 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YWJ8YE74AN341548DB5A0B",
+      "category": "anonymous-and-rootdse",
+      "title": {
+        "uz": "Anonim rejimda RootDSE barcha atributlarini ko'rish",
+        "en": "Dump all RootDSE attributes anonymously"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -s base \"(objectClass=*)\" \"+\"",
+      "explanation": {
+        "uz": {
+          "summary": "Serverning RootDSE yozuvidagi operatsion atributlarni (+) anonim so'rov orqali chiqaradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Simple autentifikatsiya."
+            },
+            {
+              "flag": "-H",
+              "desc": "LDAP server URI."
+            },
+            {
+              "flag": "-s base",
+              "desc": "Faqat RootDSE darajasini tekshiradi."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -s base \"(objectClass=*)\" \"+\""
+        },
+        "en": {
+          "summary": "Retrieves operational attributes (+) from the RootDSE entry using an anonymous simple bind.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Use simple authentication."
+            },
+            {
+              "flag": "-H",
+              "desc": "Specify LDAP server URI."
+            },
+            {
+              "flag": "-s base",
+              "desc": "Limit search to the base RootDSE entry."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -s base \"(objectClass=*)\" \"+\""
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWJ8YFVEJ3SMK372N27MGX",
+      "category": "authenticated-queries",
+      "title": {
+        "uz": "Bind DN va parol (-D, -w) bilan baza ostida qidiruv",
+        "en": "Search base DN using Bind DN and password (-D, -w)"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(objectClass=*)\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan hisob ma'lumotlari (-D va -w) orqali berilgan Base DN (-b) ichida obyektlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Autentifikatsiya uchun Bind DN yoki UPN."
+            },
+            {
+              "flag": "-w",
+              "desc": "Bind uchun parol."
+            },
+            {
+              "flag": "-b",
+              "desc": "Qidiruv boshlanadigan Base DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"jdoe@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=*)\""
+        },
+        "en": {
+          "summary": "Authenticates with bind DN and password and searches entries under the specified base DN.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Bind DN or user principal name."
+            },
+            {
+              "flag": "-w",
+              "desc": "Password for simple bind."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base DN for search."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"jdoe@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=*)\""
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWJ8YGB9SFRS92Y09VR1JF",
+      "category": "authenticated-queries",
+      "title": {
+        "uz": "Parol fayli (-y) va maxsus atributlar bilan so'rov",
+        "en": "Query with password file (-y) and selected attributes"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -D \"CN={{USER}},CN=Users,DC=corp,DC=local\" -y {{FILE}} -b \"DC=corp,DC=local\" \"(objectClass=user)\" sAMAccountName mail",
+      "explanation": {
+        "uz": {
+          "summary": "Parolni fayldan (-y) o'qib, foydalanuvchi obyektlarining sAMAccountName va mail atributlarini oladi.",
+          "flags": [
+            {
+              "flag": "-y",
+              "desc": "Bind paroli o'qiladigan fayl."
+            },
+            {
+              "flag": "-D",
+              "desc": "Bind DN."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"CN=admin,CN=Users,DC=corp,DC=local\" -y pass.txt -b \"DC=corp,DC=local\" \"(objectClass=user)\" sAMAccountName mail"
+        },
+        "en": {
+          "summary": "Reads bind password from a file and projects sAMAccountName and mail attributes for user objects.",
+          "flags": [
+            {
+              "flag": "-y",
+              "desc": "File containing bind password."
+            },
+            {
+              "flag": "-D",
+              "desc": "Bind DN."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"CN=admin,CN=Users,DC=corp,DC=local\" -y pass.txt -b \"DC=corp,DC=local\" \"(objectClass=user)\" sAMAccountName mail"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWJ8YH4MFVEB7CFHBGYPG9",
+      "category": "ad-objects-and-attributes",
+      "title": {
+        "uz": "Domen guruhlari va ularning a'zolarini (member) tekshirish",
+        "en": "Enumerate directory groups and group members"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(objectClass=group)\" cn member",
+      "explanation": {
+        "uz": {
+          "summary": "Katalogdagi guruhlar (objectClass=group) nomlari va a'zolarini (member) chiqaradi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=group)\" cn member"
+        },
+        "en": {
+          "summary": "Retrieves group names (cn) and membership attributes (member) for group entries.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Search base DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=group)\" cn member"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWJ8YH57Y33JR8DZBQZS89",
+      "category": "ad-objects-and-attributes",
+      "title": {
+        "uz": "Domen foydalanuvchilari va tavsif (description) atributlarini olish",
+        "en": "List domain users and their description attributes"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(&(objectCategory=person)(objectClass=user))\" sAMAccountName description",
+      "explanation": {
+        "uz": {
+          "summary": "LDAP filtri orqali foydalanuvchi hisoblari ro'yxatini va description maydonlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Qidiruv boshlanadigan Base DN."
+            },
+            {
+              "flag": "-D",
+              "desc": "Bind foydalanuvchisi."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(&(objectCategory=person)(objectClass=user))\" sAMAccountName description"
+        },
+        "en": {
+          "summary": "Queries user accounts matching the filter and returns sAMAccountName and description values.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Search base DN."
+            },
+            {
+              "flag": "-D",
+              "desc": "Bind identity."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(&(objectCategory=person)(objectClass=user))\" sAMAccountName description"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWJ8YJF9XAYVYVBDQJVNTS",
+      "category": "scope-tls-and-tuning",
+      "title": {
+        "uz": "LDAPS (ldaps://) va -LLL toza LDIF chiqishi bilan so'rov",
+        "en": "Query over LDAPS with clean LDIF output (-LLL)"
+      },
+      "command": "ldapsearch -x -LLL -H ldaps://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(objectClass=computer)\" dNSHostName operatingSystem",
+      "explanation": {
+        "uz": {
+          "summary": "LDAPS ulanishi va -LLL bayrog'i yordamida ortiqcha izohlarsiz kompyuter obyektlari ma'lumotini oladi.",
+          "flags": [
+            {
+              "flag": "-LLL",
+              "desc": "LDIF versiya sarlavhasi va izohlarsiz toza chiqish beradi."
+            },
+            {
+              "flag": "-H",
+              "desc": "LDAPS URI manzili."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldaps://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=computer)\" dNSHostName operatingSystem"
+        },
+        "en": {
+          "summary": "Connects via LDAPS and formats results without LDIF comments or version headers using -LLL.",
+          "flags": [
+            {
+              "flag": "-LLL",
+              "desc": "Print entries in LDIF format without comments or version output."
+            },
+            {
+              "flag": "-H",
+              "desc": "LDAPS server URI."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldaps://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=computer)\" dNSHostName operatingSystem"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWJ8YK10CGK39CA751VHGP",
+      "category": "scope-tls-and-tuning",
+      "title": {
+        "uz": "Hajm va vaqt chegaralari (-z, -l) bilan so'rovni boshqarish",
+        "en": "Control result size and time limits (-z, -l)"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" -z 50 -l 15 \"(objectClass=*)\" cn",
+      "explanation": {
+        "uz": {
+          "summary": "Qaytariladigan natijalar soni (-z) va kutish vaqti (-l) chegaralari bilan katalog so'rovini bajaradi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Qaytariladigan maksimal yozuvlar soni."
+            },
+            {
+              "flag": "-l",
+              "desc": "Qidiruv uchun vaqt chegarasi (sekund)."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" -z 50 -l 15 \"(objectClass=*)\" cn"
+        },
+        "en": {
+          "summary": "Applies client-side entry count (-z) and time limit (-l) constraints to directory searches.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Maximum number of entries to return."
+            },
+            {
+              "flag": "-l",
+              "desc": "Time limit in seconds for search."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" -z 50 -l 15 \"(objectClass=*)\" cn"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0B3SQ0YAN3P98JG003",
+      "category": "starttls-and-sasl-auth",
+      "title": {
+        "uz": "StartTLS (-ZZ) va interaktiv parol so'rovi (-W) bilan qidiruv",
+        "en": "Query with StartTLS (-ZZ) and interactive password prompt (-W)"
+      },
+      "command": "ldapsearch -x -ZZ -W -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -b \"DC=corp,DC=local\" \"(objectClass=user)\" cn",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanishni StartTLS (-ZZ) orqali shifrlaydi va parolni buyruq satriga yozmasdan interaktiv (-W) so'raydi.",
+          "flags": [
+            {
+              "flag": "-ZZ",
+              "desc": "StartTLS sessiyasini majburiy boshlaydi (muvaffaqiyatsiz bo'lsa to'xtaydi)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Parolni interaktiv tarzda so'raydi."
+            }
+          ],
+          "example": "ldapsearch -x -ZZ -W -H ldap://10.10.10.10 -D \"jdoe@corp.local\" -b \"DC=corp,DC=local\" \"(objectClass=user)\" cn"
+        },
+        "en": {
+          "summary": "Initiates StartTLS encryption (-ZZ) and prompts interactively (-W) for the bind password.",
+          "flags": [
+            {
+              "flag": "-ZZ",
+              "desc": "Require StartTLS to succeed."
+            },
+            {
+              "flag": "-W",
+              "desc": "Prompt for simple authentication password."
+            }
+          ],
+          "example": "ldapsearch -x -ZZ -W -H ldap://10.10.10.10 -D \"jdoe@corp.local\" -b \"DC=corp,DC=local\" \"(objectClass=user)\" cn"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0CZ48V90VYNJKN7CHH",
+      "category": "starttls-and-sasl-auth",
+      "title": {
+        "uz": "GSSAPI SASL autentifikatsiyasi (-Y GSSAPI) bilan katalog so'rovi",
+        "en": "Run LDAP search using GSSAPI SASL mechanism (-Y GSSAPI)"
+      },
+      "command": "ldapsearch -Y GSSAPI -H ldap://{{IP}} -b \"DC=corp,DC=local\" \"(objectClass=computer)\" dNSHostName",
+      "explanation": {
+        "uz": {
+          "summary": "Kerberos/GSSAPI SASL mexanizmi (-Y GSSAPI) orqali autentifikatsiya qilib kompyuter obyektlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "SASL autentifikatsiya mexanizmi (masalan, GSSAPI)."
+            },
+            {
+              "flag": "-H",
+              "desc": "LDAP server URI."
+            }
+          ],
+          "example": "ldapsearch -Y GSSAPI -H ldap://10.10.10.10 -b \"DC=corp,DC=local\" \"(objectClass=computer)\" dNSHostName"
+        },
+        "en": {
+          "summary": "Authenticates via SASL GSSAPI (-Y GSSAPI) and retrieves computer DNS hostnames.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "Specify SASL mechanism."
+            },
+            {
+              "flag": "-H",
+              "desc": "Specify LDAP server URI."
+            }
+          ],
+          "example": "ldapsearch -Y GSSAPI -H ldap://10.10.10.10 -b \"DC=corp,DC=local\" \"(objectClass=computer)\" dNSHostName"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0D2MMFTPCNN8PD9XKT",
+      "category": "ad-security-attributes",
+      "title": {
+        "uz": "servicePrincipalName (SPN) va userAccountControl atributlarini tekshirish",
+        "en": "Query servicePrincipalName and userAccountControl attributes"
+      },
+      "command": "ldapsearch -x -LLL -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(servicePrincipalName=*)\" sAMAccountName servicePrincipalName userAccountControl",
+      "explanation": {
+        "uz": {
+          "summary": "SPN o'rnatilgan hisoblarning sAMAccountName, servicePrincipalName va userAccountControl qiymatlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-LLL",
+              "desc": "Toza LDIF chiqish."
+            },
+            {
+              "flag": "-b",
+              "desc": "Qidiruv Base DN."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(servicePrincipalName=*)\" sAMAccountName servicePrincipalName userAccountControl"
+        },
+        "en": {
+          "summary": "Fetches accounts that have a servicePrincipalName set along with UAC flags.",
+          "flags": [
+            {
+              "flag": "-LLL",
+              "desc": "Clean LDIF output."
+            },
+            {
+              "flag": "-b",
+              "desc": "Search base DN."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(servicePrincipalName=*)\" sAMAccountName servicePrincipalName userAccountControl"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0EEMHJ2QC8SM9229F2",
+      "category": "ad-security-attributes",
+      "title": {
+        "uz": "gMSA va msDS-GroupManagedServiceAccount obyektlarini ko'rish",
+        "en": "Enumerate group Managed Service Accounts (msDS-GroupManagedServiceAccount)"
+      },
+      "command": "ldapsearch -x -LLL -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(objectClass=msDS-GroupManagedServiceAccount)\" sAMAccountName msDS-AllowedToActOnBehalfOfOtherIdentity",
+      "explanation": {
+        "uz": {
+          "summary": "gMSA obyektlari va delegatsiya bilan bog'liq atributlarni katalogdan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-LLL",
+              "desc": "Toza LDIF format."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=msDS-GroupManagedServiceAccount)\" sAMAccountName msDS-AllowedToActOnBehalfOfOtherIdentity"
+        },
+        "en": {
+          "summary": "Queries gMSA entries and delegation-related attributes across the directory.",
+          "flags": [
+            {
+              "flag": "-LLL",
+              "desc": "Clean LDIF output."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=msDS-GroupManagedServiceAccount)\" sAMAccountName msDS-AllowedToActOnBehalfOfOtherIdentity"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0F4VX2TRN1XEVG7DH4",
+      "category": "search-scopes-and-filters",
+      "title": {
+        "uz": "Bir daraja pastki obyektlarni (-s one) konteyner bo'yicha qidirish",
+        "en": "Search one level below base DN (-s one)"
+      },
+      "command": "ldapsearch -x -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"CN=Users,DC=corp,DC=local\" -s one \"(objectClass=*)\" cn",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan konteynerning bevosita quyi obyektlarini (-s one) tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s one",
+              "desc": "Base DN dan faqat bir daraja pastdagi obyektlarni qidiradi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Boshlang'ich konteyner DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"CN=Users,DC=corp,DC=local\" -s one \"(objectClass=*)\" cn"
+        },
+        "en": {
+          "summary": "Searches immediate child entries under the specified base DN using one-level scope.",
+          "flags": [
+            {
+              "flag": "-s one",
+              "desc": "Search only immediate children of the base DN."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base DN."
+            }
+          ],
+          "example": "ldapsearch -x -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"CN=Users,DC=corp,DC=local\" -s one \"(objectClass=*)\" cn"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0GVA8737DFFJ8CV3AT",
+      "category": "search-scopes-and-filters",
+      "title": {
+        "uz": "Subtree (-s sub) va murakkab AND/OR filtri bilan qidiruv",
+        "en": "Search subtree (-s sub) with compound AND/OR filter"
+      },
+      "command": "ldapsearch -x -LLL -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" -s sub \"(&(objectClass=user)(|(sAMAccountName=*admin*)(sAMAccountName=*svc*)))\" sAMAccountName",
+      "explanation": {
+        "uz": {
+          "summary": "Butun daraxt bo'ylab (-s sub) nomida admin yoki svc qatnashgan foydalanuvchilarni topadi.",
+          "flags": [
+            {
+              "flag": "-s sub",
+              "desc": "Base DN va uning barcha quyi daraxtini qidiradi."
+            },
+            {
+              "flag": "-LLL",
+              "desc": "Toza LDIF chiqish."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" -s sub \"(&(objectClass=user)(|(sAMAccountName=*admin*)(sAMAccountName=*svc*)))\" sAMAccountName"
+        },
+        "en": {
+          "summary": "Searches the entire subtree for user accounts matching wildcard admin or svc patterns.",
+          "flags": [
+            {
+              "flag": "-s sub",
+              "desc": "Search the base entry and all entries below it."
+            },
+            {
+              "flag": "-LLL",
+              "desc": "Clean LDIF output."
+            }
+          ],
+          "example": "ldapsearch -x -LLL -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" -s sub \"(&(objectClass=user)(|(sAMAccountName=*admin*)(sAMAccountName=*svc*)))\" sAMAccountName"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0JM296DVXHN0YY6YKT",
+      "category": "debugging-and-sorting",
+      "title": {
+        "uz": "Debug rejimi (-d) va atribut bo'yicha saralash (-S) bilan qidiruv",
+        "en": "Run with debug level (-d) and server/client sort attribute (-S)"
+      },
+      "command": "ldapsearch -x -d 1 -S sAMAccountName -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" \"(objectClass=user)\" sAMAccountName",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanish diagnostikasi (-d 1) va sAMAccountName bo'yicha tartiblangan (-S) natijalarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug darajasi."
+            },
+            {
+              "flag": "-S",
+              "desc": "Natijalarni ko'rsatilgan atribut bo'yicha saralaydi."
+            }
+          ],
+          "example": "ldapsearch -x -d 1 -S sAMAccountName -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=user)\" sAMAccountName"
+        },
+        "en": {
+          "summary": "Enables debug logging (-d) and sorts returned entries by sAMAccountName (-S).",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Set debug level."
+            },
+            {
+              "flag": "-S",
+              "desc": "Sort results by attribute."
+            }
+          ],
+          "example": "ldapsearch -x -d 1 -S sAMAccountName -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" \"(objectClass=user)\" sAMAccountName"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWKA0MSB66YYKK7CKX4NMG",
+      "category": "debugging-and-sorting",
+      "title": {
+        "uz": "Faqat atribut nomlarini chiqarish (-A) bilan obyekt strukturasini ko'rish",
+        "en": "Show attribute names only without values (-A)"
+      },
+      "command": "ldapsearch -x -A -H ldap://{{IP}} -D \"{{USER}}@{{DOMAIN}}\" -w \"password\" -b \"DC=corp,DC=local\" -s base \"(objectClass=*)\"",
+      "explanation": {
+        "uz": {
+          "summary": "Obyekt qiymatlarisiz faqat mavjud atribut nomlarini (-A) ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Faqat atribut nomlarini chop etadi (qiymatlarsiz)."
+            },
+            {
+              "flag": "-s base",
+              "desc": "Base obyekt darajasini tekshiradi."
+            }
+          ],
+          "example": "ldapsearch -x -A -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" -s base \"(objectClass=*)\""
+        },
+        "en": {
+          "summary": "Retrieves attribute names without their values (-A) for schema and object inspection.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Retrieve attribute names only (no values)."
+            },
+            {
+              "flag": "-s base",
+              "desc": "Search base entry only."
+            }
+          ],
+          "example": "ldapsearch -x -A -H ldap://10.10.10.10 -D \"user@corp.local\" -w \"Pass123\" -b \"DC=corp,DC=local\" -s base \"(objectClass=*)\""
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

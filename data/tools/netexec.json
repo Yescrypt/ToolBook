@@ -19,12 +19,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install git+https://github.com/Pennyw0rth/NetExec"
+        "method": "apt",
+        "command": "sudo apt install netexec -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install netexec"
+        "method": "pipx",
+        "command": "pipx install git+https://github.com/Pennyw0rth/NetExec"
       }
     ],
     "tags": [
@@ -38,6 +38,22 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "smb-enumeration",
+      "order": 10,
+      "name": {
+        "uz": "SMB enumeration va ulashilgan papkalar",
+        "en": "SMB Enumeration & Shares"
+      }
+    },
+    {
+      "slug": "workspaces-and-database",
+      "order": 20,
+      "name": {
+        "uz": "Workspace va ma'lumotlar bazasi",
+        "en": "Workspaces & Database"
       }
     }
   ],
@@ -68,6 +84,666 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YYBGS19TAKQBCSW0CWGFGP",
+      "category": "basics",
+      "title": {
+        "uz": "NetExec yordam menyusini ko'rish",
+        "en": "Show NetExec help menu"
+      },
+      "command": "nxc -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy parametrlarni va qo'llab-quvvatlanadigan protokollarni ko'rsatadi. Mavjud flaglarni tekshirish uchun kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "nxc -h"
+        },
+        "en": {
+          "summary": "Displays generic options and supported protocols. Useful for checking available CLI flags.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows the help message and exits."
+            }
+          ],
+          "example": "nxc -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS27HEFCKY95WH0508A",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "SMB ulanishini asosiy darajada tekshirish",
+        "en": "Perform basic SMB connection check"
+      },
+      "command": "nxc smb {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nishon xostda SMB mavjudligini va asosiy ma'lumotlarni tekshiradi. Dastlabki ulanish tekshiruvi uchun ishlatiladi.",
+          "example": "nxc smb 10.0.0.1"
+        },
+        "en": {
+          "summary": "Checks SMB reachability and basic host details on a target. Used for initial connection verification.",
+          "example": "nxc smb 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS2MT6YEDFSTR2JCP9R",
+      "category": "basics",
+      "title": {
+        "uz": "Thread, timeout va log fayli bilan protokoldan foydalanish",
+        "en": "Run protocol with threads, timeout, and log file"
+      },
+      "command": "nxc -t {{THREADS}} --timeout 5 --log {{OUTPUT}} smb {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Thread soni, kutish vaqti va log faylini ko'rsatgan holda SMB nishonini tekshiradi. Skanerlash tezligi va natijani saqlashni boshqarishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Bir vaqtdagi threadlar sonini belgilaydi."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Har bir thread uchun maksimal timeout (soniyada)."
+            },
+            {
+              "flag": "--log",
+              "desc": "Natijani ko'rsatilgan faylga eksport qiladi."
+            }
+          ],
+          "example": "nxc -t 20 --timeout 5 --log nxc_smb.log smb 10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests an SMB target with configured thread count, timeout, and log file output. Used to control concurrency and save scan records.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Sets how many concurrent threads to use."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Max timeout in seconds of each thread."
+            },
+            {
+              "flag": "--log",
+              "desc": "Exports result into a custom file."
+            }
+          ],
+          "example": "nxc -t 20 --timeout 5 --log nxc_smb.log smb 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS40WSFKN4AYEE08W4W",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "Hisob ma'lumotlari bilan SMB share'larni sanash",
+        "en": "Enumerate SMB shares with credentials"
+      },
+      "command": "nxc smb {{IP}} -u '{{USER}}' -p '{{PASSLIST}}' --shares",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan foydalanuvchi va parol yordamida SMB share'lar va kirish huquqlarini aniqlaydi. Ulashilgan resurslarni ko'rishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol qiymati."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Share'larni va ruxsat darajalarini sanaydi."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares"
+        },
+        "en": {
+          "summary": "Enumerates SMB shares and available access levels using supplied credentials. Used to inspect accessible shared folders.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Password."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Enumerates shares and access levels."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS4GXKQPM9NX6X9VEE4",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "READ va WRITE huquqli SMB share'larni filtrlash",
+        "en": "Filter SMB shares with READ and WRITE access"
+      },
+      "command": "nxc smb {{IP}} -u '{{USER}}' -p '{{PASSLIST}}' --shares READ,WRITE",
+      "explanation": {
+        "uz": {
+          "summary": "Ham o'qish (READ), ham yozish (WRITE) ruxsati mavjud bo'lgan SMB share'larni ajratib ko'rsatadi. Yozish mumkin bo'lgan resurslarni topishda foydali.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol qiymati."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Ko'rsatilgan ruxsatlar bo'yicha share'larni filtrlaydi."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares READ,WRITE"
+        },
+        "en": {
+          "summary": "Filters SMB shares to highlight those with both READ and WRITE permissions. Helpful for spotting writable shares.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Password."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Filters shares matching specified access levels."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares READ,WRITE"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS6R1W910861PGY5N5S",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "O'qish (READ) huquqli SMB share'larni filtrlash",
+        "en": "Filter SMB shares with READ access"
+      },
+      "command": "nxc smb {{IP}} -u '{{USER}}' -p '{{PASSLIST}}' --shares READ",
+      "explanation": {
+        "uz": {
+          "summary": "O'qish huquqi mavjud bo'lgan SMB share'larni ko'rsatadi. O'qish mumkin bo'lgan fayl resurslarini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol qiymati."
+            },
+            {
+              "flag": "--shares",
+              "desc": "READ ruxsatiga mos share'larni ko'rsatadi."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares READ"
+        },
+        "en": {
+          "summary": "Shows SMB shares where the account has READ access. Used to identify readable shared resources.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Password."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Filters shares with READ permission."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares READ"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS70PYXFDX7N2T8RQP0",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "Yozish (WRITE) huquqli SMB share'larni filtrlash",
+        "en": "Filter SMB shares with WRITE access"
+      },
+      "command": "nxc smb {{IP}} -u '{{USER}}' -p '{{PASSLIST}}' --shares WRITE",
+      "explanation": {
+        "uz": {
+          "summary": "Yozish ruxsati berilgan SMB share'larni ajratib ko'rsatadi. Yozish imkoniyati mavjud papkalarni tez aniqlash uchun kerak.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol qiymati."
+            },
+            {
+              "flag": "--shares",
+              "desc": "WRITE ruxsatiga mos share'larni ko'rsatadi."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares WRITE"
+        },
+        "en": {
+          "summary": "Highlights SMB shares that permit WRITE access. Useful for locating writable shares during enumeration.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Password."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Filters shares with WRITE permission."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'jdoe' -p 'Secret123!' --shares WRITE"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS8JFQCP082AAT9Y5QK",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "Lokal hisob bilan SMB share'larni tekshirish",
+        "en": "Enumerate SMB shares using local authentication"
+      },
+      "command": "nxc smb {{IP}} -u '{{USER}}' -p '{{PASSLIST}}' --local-auth --shares",
+      "explanation": {
+        "uz": {
+          "summary": "Domen hisobi o'rniga nishon tizimning lokal hisobi bilan autentifikatsiya qilib, share'larni sanaydi. Lokal administrator yoki lokal foydalanuvchilarni tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Lokal foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Lokal foydalanuvchi paroli."
+            },
+            {
+              "flag": "--local-auth",
+              "desc": "Hisobni domen emas, lokal hisob sifatida ishlatadi."
+            },
+            {
+              "flag": "--shares",
+              "desc": "SMB share'larni sanaydi."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'Administrator' -p 'LocalPass123!' --local-auth --shares"
+        },
+        "en": {
+          "summary": "Authenticates using a target-local account instead of a domain account and enumerates SMB shares. Used when testing local credentials.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Local username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Local password."
+            },
+            {
+              "flag": "--local-auth",
+              "desc": "Authenticates against the local account database."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Enumerates shares."
+            }
+          ],
+          "example": "nxc smb 10.0.0.1 -u 'Administrator' -p 'LocalPass123!' --local-auth --shares"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS9SCAZVDZR1QZVFKM0",
+      "category": "workspaces-and-database",
+      "title": {
+        "uz": "Joriy faol workspace nomini ko'rish",
+        "en": "Get the current workspace name"
+      },
+      "command": "nxcdb -gw",
+      "explanation": {
+        "uz": {
+          "summary": "Hozir tanlangan NetExec workspace nomini ko'rsatadi. Qaysi loyiha bazasida ishlayotganingizni tekshirishda foydali.",
+          "flags": [
+            {
+              "flag": "-gw",
+              "desc": "Joriy workspace'ni qaytaradi."
+            }
+          ],
+          "example": "nxcdb -gw"
+        },
+        "en": {
+          "summary": "Displays the currently active workspace name. Helpful for confirming which engagement workspace is selected.",
+          "flags": [
+            {
+              "flag": "-gw",
+              "desc": "Gets the current workspace."
+            }
+          ],
+          "example": "nxcdb -gw"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBGS9X1Q99S2PSDDEWREY",
+      "category": "workspaces-and-database",
+      "title": {
+        "uz": "Yangi workspace yaratish va unga o'tish",
+        "en": "Create and select a workspace in nxcdb"
+      },
+      "command": "nxcdb -cw {{WORDLIST}} && nxcdb -sw {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "NetExec ma'lumotlar bazasida yangi workspace yaratadi va uni faol ish maydoni sifatida tanlaydi. Loyiha ma'lumotlarini ajratib yuritishda kerak.",
+          "flags": [
+            {
+              "flag": "-cw",
+              "desc": "Yangi workspace yaratadi."
+            },
+            {
+              "flag": "-sw",
+              "desc": "Joriy workspace'ni o'rnatadi."
+            }
+          ],
+          "example": "nxcdb -cw client-audit && nxcdb -sw client-audit"
+        },
+        "en": {
+          "summary": "Creates a new workspace in the NetExec database and selects it as active. Useful for separating engagement data.",
+          "flags": [
+            {
+              "flag": "-cw",
+              "desc": "Creates a new workspace."
+            },
+            {
+              "flag": "-sw",
+              "desc": "Sets the current workspace."
+            }
+          ],
+          "example": "nxcdb -cw client-audit && nxcdb -sw client-audit"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBY1ECPX18WGFCDA697A9",
+      "category": "basics",
+      "title": {
+        "uz": "Batafsil va debug chiqish bilan SMB tekshirish",
+        "en": "Run SMB check with verbose and debug output"
+      },
+      "command": "nxc --verbose --debug smb {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha diagnostika va debug ma'lumotlari bilan SMB tekshiradi. Muammolarni aniqlashda foydali.",
+          "flags": [
+            {
+              "flag": "--verbose",
+              "desc": "Batafsil chiqishni yoqadi."
+            },
+            {
+              "flag": "--debug",
+              "desc": "Debug ma'lumotlarini chiqaradi."
+            }
+          ],
+          "example": "nxc --verbose --debug smb 10.0.0.1"
+        },
+        "en": {
+          "summary": "Checks SMB while enabling verbose and debug logging. Useful for troubleshooting.",
+          "flags": [
+            {
+              "flag": "--verbose",
+              "desc": "Enables verbose output."
+            },
+            {
+              "flag": "--debug",
+              "desc": "Enables debug level details."
+            }
+          ],
+          "example": "nxc --verbose --debug smb 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBY1EQ23DJCKKTGBJE942",
+      "category": "basics",
+      "title": {
+        "uz": "Maxsus DNS server va jitter bilan tekshirish",
+        "en": "Run check with custom DNS server and jitter"
+      },
+      "command": "nxc --dns-server 10.0.0.2 --jitter 2 smb {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan DNS server va so'rovlar orasidagi tasodifiy kechikish bilan tekshiradi. Tarmoq sozlamalarini moslashtirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--dns-server",
+              "desc": "DNS serverni belgilaydi."
+            },
+            {
+              "flag": "--jitter",
+              "desc": "Urinishlar orasida tasodifiy kechikish o'rnatadi."
+            }
+          ],
+          "example": "nxc --dns-server 10.0.0.2 --jitter 2 smb 10.0.0.1"
+        },
+        "en": {
+          "summary": "Runs a check using a specified DNS server and random jitter interval. Used for network tuning.",
+          "flags": [
+            {
+              "flag": "--dns-server",
+              "desc": "Specifies DNS server."
+            },
+            {
+              "flag": "--jitter",
+              "desc": "Sets a random delay interval."
+            }
+          ],
+          "example": "nxc --dns-server 10.0.0.2 --jitter 2 smb 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYBY1FHS49MKXB2G5EWW2B",
+      "category": "smb-enumeration",
+      "title": {
+        "uz": "Tarmoq diapazoni bo'yicha SMB share'larni ko'rish",
+        "en": "Enumerate SMB shares across a CIDR subnet"
+      },
+      "command": "nxc smb {{CIDR}} -u '{{USER}}' -p '{{PASSLIST}}' --shares",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR tarmog'idagi xostlarda SMB share'larni tekshiradi. Ichki tarmoq resurslarini inventarizatsiya qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol qiymati."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Share'larni sanaydi."
+            }
+          ],
+          "example": "nxc smb 10.0.0.0/24 -u 'jdoe' -p 'Secret123!' --shares"
+        },
+        "en": {
+          "summary": "Enumerates SMB shares across hosts in a CIDR range. Useful for inventorying internal shares.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Password."
+            },
+            {
+              "flag": "--shares",
+              "desc": "Enumerates shares."
+            }
+          ],
+          "example": "nxc smb 10.0.0.0/24 -u 'jdoe' -p 'Secret123!' --shares"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

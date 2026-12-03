@@ -19,7 +19,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install onesixtyone"
+        "command": "sudo apt install onesixtyone -y"
       }
     ],
     "tags": [
@@ -34,23 +34,450 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "community-and-targets",
+      "order": 10,
+      "name": {
+        "uz": "Community va nishon fayllari",
+        "en": "Community & Target Files"
+      }
+    },
+    {
+      "slug": "timing-and-output",
+      "order": 10,
+      "name": {
+        "uz": "Vaqt va chiqish",
+        "en": "Timing & Output"
+      }
+    },
+    {
+      "slug": "timing-and-ports",
+      "order": 20,
+      "name": {
+        "uz": "Kechikish va port sozlamalari",
+        "en": "Timing & Port Options"
+      }
+    },
+    {
+      "slug": "output-and-debug",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va debug rejimlari",
+        "en": "Output & Debug Modes"
+      }
+    },
+    {
+      "slug": "tool-chaining",
+      "order": 40,
+      "name": {
+        "uz": "Boshqa vositalar bilan birgalikda",
+        "en": "Combined with Other Tools"
+      }
     }
   ],
   "commands": [
     {
-      "id": "01M8V7RMJXB2TB1JDA0CAVGN7C",
+      "id": "01M8YYEWE52WXHJT7VAEBTE9TE",
       "category": "basics",
       "title": {
-        "uz": "Community satrlarini sinash",
-        "en": "Test community strings"
+        "uz": "onesixtyone yordam menyusini ko'rish",
+        "en": "Display onesixtyone help menu"
       },
-      "command": "onesixtyone -c {{WORDLIST}} {{IP}}",
+      "command": "onesixtyone -h",
       "explanation": {
         "uz": {
-          "summary": "Ro'yxatdagi community nomlarini hostga sinab, ishlaganini ko'rsatadi."
+          "summary": "Buyruq qatori flaglari, chegaralar va sintaksisni ko'rsatadi. Mavjud parametrlarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "onesixtyone -h"
         },
         "en": {
-          "summary": "Tries community names from the list against the host and shows the ones that work."
+          "summary": "Displays CLI options, limits, and usage syntax. Useful for checking available flags.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "onesixtyone -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE6JRSNSVCDJQY8KSCB",
+      "category": "basics",
+      "title": {
+        "uz": "CIDR tarmoq diapazonini community bilan skanerlash",
+        "en": "Scan a CIDR subnet with a community string"
+      },
+      "command": "onesixtyone {{CIDR}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan tarmoq diapazonidagi barcha IP manzillarga SNMP so'rov yuboradi. Tarmoqda SNMP yoqilgan qurilmalarni aniqlashda kerak.",
+          "example": "onesixtyone 10.0.0.0/24 public"
+        },
+        "en": {
+          "summary": "Queries all IP addresses in a CIDR block using the specified community string. Used to discover SNMP hosts across a subnet.",
+          "example": "onesixtyone 10.0.0.0/24 public"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE6JXRB12JT2VEZZCC6",
+      "category": "community-and-targets",
+      "title": {
+        "uz": "Nishonlar fayli va bitta community bilan skanerlash",
+        "en": "Scan target hosts from a file with one community"
+      },
+      "command": "onesixtyone -i {{FILE}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan barcha xostlarga belgilangan community bilan SNMP so'rov yuboradi. Tanlangan IP ro'yxatini tekshirishda qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon xostlar joylashgan kirish fayli."
+            }
+          ],
+          "example": "onesixtyone -i hosts.txt public"
+        },
+        "en": {
+          "summary": "Sends SNMP requests to target hosts listed in a file using a single community string. Convenient for scanning curated host lists.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File with target hosts."
+            }
+          ],
+          "example": "onesixtyone -i hosts.txt public"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE6W9EFXT1WPP8X80GF",
+      "category": "community-and-targets",
+      "title": {
+        "uz": "Community ro'yxati fayli bilan CIDR tarmoqni tekshirish",
+        "en": "Scan a CIDR range using a community file"
+      },
+      "command": "onesixtyone -c {{WORDLIST}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi community nomlari bilan butun CIDR tarmoqni skanerlaydi. Tarmoq bo'ylab kengroq SNMP audit o'tkazishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Community nomlari fayli."
+            }
+          ],
+          "example": "onesixtyone -c communities.txt 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Scans a CIDR subnet using community strings listed in a file. Used for broader network SNMP audits.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "File with community names to try."
+            }
+          ],
+          "example": "onesixtyone -c communities.txt 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE6XPJEP7HSC38QYVRC",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta IP manzilni standart public community bilan tekshirish",
+        "en": "Scan a single IP with public community"
+      },
+      "command": "onesixtyone {{IP}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP manzilga public community orqali SNMP so'rov yuboradi. Bitta qurilma SNMP javobini tez tekshirishda ishlatiladi.",
+          "example": "onesixtyone 10.0.0.1 public"
+        },
+        "en": {
+          "summary": "Sends an SNMP query to a target IP using the public community string. Used for quick single-host SNMP checks.",
+          "example": "onesixtyone 10.0.0.1 public"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE743WR2WDN1SJJA667",
+      "category": "timing-and-ports",
+      "title": {
+        "uz": "Katta tarmoq uchun tezkor -w 10 rejimda skanerlash",
+        "en": "Fast scan with -w 10 across a CIDR range"
+      },
+      "command": "onesixtyone -w 10 {{CIDR}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlar orasida 10 ms kutish bilan tarmoq diapazonini tezkor skanerlaydi. Katta subnetlarni tez tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Paketlar orasidagi kutish vaqti (ms)."
+            }
+          ],
+          "example": "onesixtyone -w 10 10.0.0.0/24 public"
+        },
+        "en": {
+          "summary": "Scans a CIDR range quickly with a 10 ms inter-packet delay. Useful for fast network sweep timing.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wait n milliseconds between sending packets."
+            }
+          ],
+          "example": "onesixtyone -w 10 10.0.0.0/24 public"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE7539BRBKYV8RJ4HR2",
+      "category": "community-and-targets",
+      "title": {
+        "uz": "Nishonlar fayli va community fayli bilan skanerlash",
+        "en": "Scan target file using a community list file"
+      },
+      "command": "onesixtyone -c {{WORDLIST}} -i {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kirish faylidagi xostlarni community ro'yxati fayli bilan tekshiradi. Bir nechta nishon va bir nechta community kombinatsiyasida kerak.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Community nomlari fayli."
+            },
+            {
+              "flag": "-i",
+              "desc": "Nishon xostlar fayli."
+            }
+          ],
+          "example": "onesixtyone -c communities.txt -i hosts.txt"
+        },
+        "en": {
+          "summary": "Checks hosts from an input file against community names from a wordlist file. Used when testing multiple hosts and communities.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "File with community names to try."
+            },
+            {
+              "flag": "-i",
+              "desc": "File with target hosts."
+            }
+          ],
+          "example": "onesixtyone -c communities.txt -i hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE7WH3PXQFXD0TT7KH9",
+      "category": "timing-and-ports",
+      "title": {
+        "uz": "Paketlar orasidagi kutish vaqtini (millisekund) sozlash",
+        "en": "Set wait time in milliseconds between packets"
+      },
+      "command": "onesixtyone -w 100 -c {{WORDLIST}} -i {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yuboriladigan paketlar orasida 100 millisekund kutadi. Tarmoq yuklamasini kamaytirish yoki paket yo'qolishini oldini olishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Paketlar orasida kutish vaqti (millisekundda)."
+            },
+            {
+              "flag": "-c",
+              "desc": "Community fayli."
+            },
+            {
+              "flag": "-i",
+              "desc": "Nishonlar fayli."
+            }
+          ],
+          "example": "onesixtyone -w 100 -c dict.txt -i hosts.txt"
+        },
+        "en": {
+          "summary": "Waits 100 milliseconds between sent packets. Useful for pacing traffic and reducing packet drops.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wait n milliseconds between sending packets."
+            },
+            {
+              "flag": "-c",
+              "desc": "File with community names to try."
+            },
+            {
+              "flag": "-i",
+              "desc": "File with target hosts."
+            }
+          ],
+          "example": "onesixtyone -w 100 -c dict.txt -i hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE7XA2GTWY19SC6KB8E",
+      "category": "output-and-debug",
+      "title": {
+        "uz": "Natijani log faylga yozish",
+        "en": "Save scan results to an output log file"
+      },
+      "command": "onesixtyone -c {{WORDLIST}} -i {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan SNMP javoblarini ko'rsatilgan log faylga saqlaydi. Hisobot va keyingi tahlil uchun natijani saqlashda foydali.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish log fayli."
+            }
+          ],
+          "example": "onesixtyone -c dict.txt -i hosts.txt -o snmp.log"
+        },
+        "en": {
+          "summary": "Writes SNMP responses to an output log file. Helpful for saving scan results for reporting or follow-up.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output log file."
+            }
+          ],
+          "example": "onesixtyone -c dict.txt -i hosts.txt -o snmp.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE7ZVKAEX4W8HCVXZ95",
+      "category": "timing-and-ports",
+      "title": {
+        "uz": "Maxsus SNMP port raqamini ko'rsatib skanerlash",
+        "en": "Scan an alternate destination SNMP port"
+      },
+      "command": "onesixtyone -p {{PORT}} {{IP}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Standart 161-port o'rniga ko'rsatilgan SNMP portga so'rov yuboradi. Nostandart portda ishlaydigan SNMP servislarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Manzil SNMP portini belgilaydi."
+            }
+          ],
+          "example": "onesixtyone -p 161 10.0.0.1 public"
+        },
+        "en": {
+          "summary": "Sends SNMP requests to a specified destination port instead of default 161. Used when SNMP runs on an alternate port.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Specify an alternate destination SNMP port."
+            }
+          ],
+          "example": "onesixtyone -p 161 10.0.0.1 public"
         }
       },
       "targets": [
@@ -60,9 +487,452 @@
         "real"
       ],
       "risk": "noisy",
-      "author": "outis",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE873V9PCM9T1R1S9PN",
+      "category": "output-and-debug",
+      "title": {
+        "uz": "Faqat IP manzillarni chiqarish (-s short mode)",
+        "en": "Print only IP addresses in short mode"
+      },
+      "command": "onesixtyone -s {{CIDR}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha tavsif o'rniga faqat javob qaytargan IP manzillarni chiqaradi. IP ro'yxatini olishda qulay.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Qisqa rejim: faqat IP manzillarni chop etadi."
+            }
+          ],
+          "example": "onesixtyone -s 10.0.0.0/24 public"
+        },
+        "en": {
+          "summary": "Outputs only responding IP addresses instead of full descriptions. Convenient when collecting live SNMP IPs.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Short mode, only print IP addresses."
+            }
+          ],
+          "example": "onesixtyone -s 10.0.0.0/24 public"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE8FE8C0DN23GC1Y5TF",
+      "category": "output-and-debug",
+      "title": {
+        "uz": "Quiet rejimda log faylga yozish",
+        "en": "Write results to log in quiet mode"
+      },
+      "command": "onesixtyone -q -c {{WORDLIST}} -i {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ekranga (stdout) chiqarmasdan natijalarni faqat log faylga yozadi. Fon yoki skript ichida ishlaganda foydali.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet rejim: stdout'ga chiqarmaydi, -o bilan ishlatiladi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish log fayli."
+            }
+          ],
+          "example": "onesixtyone -q -c dict.txt -i hosts.txt -o quiet_snmp.log"
+        },
+        "en": {
+          "summary": "Suppresses stdout output and writes findings to a log file. Useful in scripts or automated runs.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet mode, do not print log to stdout, use with -o."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output log file."
+            }
+          ],
+          "example": "onesixtyone -q -c dict.txt -i hosts.txt -o quiet_snmp.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE8K42STV59R6X4484C",
+      "category": "tool-chaining",
+      "title": {
+        "uz": "Topilgan IP'larni faylga saqlab, snmpwalk bilan chuqurroq tekshirish",
+        "en": "Save discovered IPs and inspect deeper with snmpwalk"
+      },
+      "command": "onesixtyone -s {{CIDR}} public > {{OUTPUT}} && snmpwalk -v2c -c public {{IP}} system",
+      "explanation": {
+        "uz": {
+          "summary": "onesixtyone yordamida faol IP'larni ajratib olib, keyin snmpwalk orqali system tarmog'ini batafsil ko'radi. Ikki bosqichli SNMP tahlilda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Faqat IP manzillarni chiqaradi."
+            }
+          ],
+          "example": "onesixtyone -s 10.0.0.0/24 public > snmp_ips.txt && snmpwalk -v2c -c public 10.0.0.1 system"
+        },
+        "en": {
+          "summary": "Collects responding IPs with onesixtyone and inspects the system MIB tree with snmpwalk. Used in two-stage SNMP enumeration.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Short mode, only print IP addresses."
+            }
+          ],
+          "example": "onesixtyone -s 10.0.0.0/24 public > snmp_ips.txt && snmpwalk -v2c -c public 10.0.0.1 system"
+        }
+      },
+      "targets": [
+        "cidr",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE8R5MJPKR3XT2T4QRM",
+      "category": "output-and-debug",
+      "title": {
+        "uz": "Debug rejimida so'rov va javoblarni kuzatish",
+        "en": "Inspect packets in debug mode"
+      },
+      "command": "onesixtyone -d {{IP}} public",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov va javob jarayoni haqida qo'shimcha diagnostika ma'lumotlarini chiqaradi. Muammolarni aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "onesixtyone -d 10.0.0.1 public"
+        },
+        "en": {
+          "summary": "Prints diagnostic details during SNMP scanning. Useful for troubleshooting timeouts or responses.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "onesixtyone -d 10.0.0.1 public"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYEWE9TDGR1KAGHG6H11EW",
+      "category": "tool-chaining",
+      "title": {
+        "uz": "Nmap'dan 161-port ochiq xostlarni olib onesixtyone bilan tekshirish",
+        "en": "Feed hosts with open port 161 from nmap into onesixtyone"
+      },
+      "command": "nmap -sU -p 161 --open {{CIDR}} -oG - | awk '/Up$/{print $2}' > {{OUTPUT}} && onesixtyone -i {{OUTPUT}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap orqali 161/UDP porti ochiq xostlarni topib, ularni onesixtyone bilan community bo'yicha tekshiradi. Avval ochiq portlarni aniqlab, keyin SNMP so'rov yuborishda qulay.",
+          "flags": [
+            {
+              "flag": "-sU",
+              "desc": "Nmap'da UDP skanerlash."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan port (161)."
+            },
+            {
+              "flag": "--open",
+              "desc": "Faqat ochiq portlarni ko'rsatadi."
+            },
+            {
+              "flag": "-i",
+              "desc": "onesixtyone uchun nishonlar fayli."
+            }
+          ],
+          "example": "nmap -sU -p 161 --open 10.0.0.0/24 -oG - | awk '/Up$/{print $2}' > snmp_hosts.txt && onesixtyone -i snmp_hosts.txt public"
+        },
+        "en": {
+          "summary": "Discovers hosts with open UDP port 161 via nmap and scans them with onesixtyone. Useful for targeting live SNMP ports first.",
+          "flags": [
+            {
+              "flag": "-sU",
+              "desc": "UDP scan in nmap."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target port (161)."
+            },
+            {
+              "flag": "--open",
+              "desc": "Shows only open ports."
+            },
+            {
+              "flag": "-i",
+              "desc": "Input target list for onesixtyone."
+            }
+          ],
+          "example": "nmap -sU -p 161 --open 10.0.0.0/24 -oG - | awk '/Up$/{print $2}' > snmp_hosts.txt && onesixtyone -i snmp_hosts.txt public"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYFQJ2B52R2RC5DV56D02J",
+      "category": "community-and-targets",
+      "title": {
+        "uz": "private community bilan CIDR tarmoqni tekshirish",
+        "en": "Scan CIDR subnet using private community"
+      },
+      "command": "onesixtyone {{CIDR}} private",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq diapazoniga private community bilan SNMP so'rov yuboradi. Standartdan farqli community javobini tekshirishda kerak.",
+          "example": "onesixtyone 10.0.0.0/24 private"
+        },
+        "en": {
+          "summary": "Queries a CIDR range using the private community name. Helpful when checking non-default community responses.",
+          "example": "onesixtyone 10.0.0.0/24 private"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYFQJ2DQVCPCY60CVJYRHJ",
+      "category": "community-and-targets",
+      "title": {
+        "uz": "Nishon fayli va private community bilan skanerlash",
+        "en": "Scan hosts from a file with private community"
+      },
+      "command": "onesixtyone -i {{FILE}} private",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi IP ro'yxatini private community orqali tekshiradi. Tanlangan xostlarni sinashda qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon xostlar fayli."
+            }
+          ],
+          "example": "onesixtyone -i hosts.txt private"
+        },
+        "en": {
+          "summary": "Sends SNMP requests to hosts in a file using the private community string. Convenient for curated IP lists.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "File with target hosts."
+            }
+          ],
+          "example": "onesixtyone -i hosts.txt private"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYFQJ34Q0T8YJY8AD2B7Q9",
+      "category": "timing-and-output",
+      "title": {
+        "uz": "Kechikish va log fayli bilan CIDR skanerlash",
+        "en": "Scan CIDR range with packet delay and log output"
+      },
+      "command": "onesixtyone -w 50 -o {{OUTPUT}} {{CIDR}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlar orasida 50 ms kutib tarmoqni tekshiradi va natijani faylga yozadi. Tarmoq yuklamasini muvozanatlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Paketlar orasidagi kutish (ms)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish log fayli."
+            }
+          ],
+          "example": "onesixtyone -w 50 -o scan.log 10.0.0.0/24 public"
+        },
+        "en": {
+          "summary": "Scans a subnet with a 50 ms delay between packets and logs results. Useful for pacing network traffic.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wait n milliseconds between packets."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output log file."
+            }
+          ],
+          "example": "onesixtyone -w 50 -o scan.log 10.0.0.0/24 public"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYFQJ3Y9NFHNYE5A3FGTT6",
+      "category": "timing-and-output",
+      "title": {
+        "uz": "Ikki marta debug flag bilan batafsil diagnostika",
+        "en": "Detailed diagnostics using double debug flag"
+      },
+      "command": "onesixtyone -d -d {{IP}} public",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha diagnostika ma'lumotlarini ko'rsatadi. Javob kelmaslik sabablarini tekshirishda foydali.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "onesixtyone -d -d 10.0.0.1 public"
+        },
+        "en": {
+          "summary": "Outputs expanded diagnostic details during scanning. Helpful when troubleshooting silent responses.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "onesixtyone -d -d 10.0.0.1 public"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YYFQJ4KCTMNRN7EJCN3T5K",
+      "category": "tool-chaining",
+      "title": {
+        "uz": "Topilgan SNMP xostlarni snmpwalk bilan to'liq o'qish",
+        "en": "Enumerate full system tree with snmpwalk after discovery"
+      },
+      "command": "onesixtyone -s {{CIDR}} public | xargs -I {} snmpwalk -v2c -c public {} system > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol SNMP IP'larni topib, har biri bo'yicha snmpwalk yordamida system ma'lumotlarini faylga yig'adi. Keyingi inventarizatsiya bosqichida kerak.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Faqat IP manzillarni chiqaradi."
+            }
+          ],
+          "example": "onesixtyone -s 10.0.0.0/24 public | xargs -I {} snmpwalk -v2c -c public {} system > walk.txt"
+        },
+        "en": {
+          "summary": "Discovers responding SNMP hosts and collects system details with snmpwalk into a file. Useful for structured follow-up enumeration.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Short mode, only print IP addresses."
+            }
+          ],
+          "example": "onesixtyone -s 10.0.0.0/24 public | xargs -I {} snmpwalk -v2c -c public {} system > walk.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

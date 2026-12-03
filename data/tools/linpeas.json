@@ -9,8 +9,8 @@
       "uz": "Linux'da privilege escalation yo'llarini avtomatik qidiruvchi skript.",
       "en": "A script that automatically looks for Linux privilege escalation paths."
     },
-    "homepage": "https://book.hacktricks.xyz",
-    "repo": "https://github.com/peass-ng/PEASS-ng",
+    "homepage": "https://linpeas.org/",
+    "repo": "https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS",
     "icon": {
       "type": "letter"
     },
@@ -19,8 +19,8 @@
     ],
     "install": [
       {
-        "method": "binary",
-        "command": "Download linpeas.sh from the PEASS-ng releases page"
+        "method": "source",
+        "command": "wget https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh"
       }
     ],
     "tags": [
@@ -34,6 +34,62 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "container-and-cloud-checks",
+      "order": 10,
+      "name": {
+        "uz": "Konteyner va Cloud tekshiruvlari",
+        "en": "Container and Cloud Enumeration"
+      }
+    },
+    {
+      "slug": "full-audit-and-output",
+      "order": 10,
+      "name": {
+        "uz": "To'liq audit va natijalarni saqlash",
+        "en": "Full Audits and Output Capture"
+      }
+    },
+    {
+      "slug": "network-and-port-checks",
+      "order": 20,
+      "name": {
+        "uz": "Tarmoq kashfiyoti va port skanerlash",
+        "en": "Network Discovery and Port Scanning"
+      }
+    },
+    {
+      "slug": "targeted-sections",
+      "order": 20,
+      "name": {
+        "uz": "Bo'limlar bo'yicha yo'naltirilgan tekshiruv (-o)",
+        "en": "Targeted Section Enumeration (-o)"
+      }
+    },
+    {
+      "slug": "debug-and-password-options",
+      "order": 30,
+      "name": {
+        "uz": "Debug (-D) va parol (-P) parametrlari",
+        "en": "Debug (-D) and Password (-P) Options"
+      }
+    },
+    {
+      "slug": "search-modes-and-regex",
+      "order": 30,
+      "name": {
+        "uz": "Kengaytirilgan qidiruv (-a) va regex (-r)",
+        "en": "Extended Checks (-a) and Regex Search (-r)"
+      }
+    },
+    {
+      "slug": "transfer-and-execution",
+      "order": 40,
+      "name": {
+        "uz": "Yuklab olish, ruxsatlar va ishga tushirish",
+        "en": "Download, Permissions, and Execution"
       }
     }
   ],
@@ -61,6 +117,511 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YWT2QP18VW74KNS8K3G27Z",
+      "category": "full-audit-and-output",
+      "title": {
+        "uz": "Saqlangan rangli hisobotni terminalda ko'rish (less -r)",
+        "en": "View saved colorized LinPEAS output in terminal (less -r)"
+      },
+      "command": "less -r {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "ANSI rang kodlarini saqlagan holda LinPEAS hisobot faylini qulay ko'rib chiqadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Raw boshqaruv/rang belgilarini terminalda ko'rsatadi."
+            }
+          ],
+          "example": "less -r linpeas_output.txt"
+        },
+        "en": {
+          "summary": "Reads a saved LinPEAS output file while preserving color escape sequences.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Display raw control characters including colors."
+            }
+          ],
+          "example": "less -r linpeas_output.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QPSXYMY0HPH2JVQPRY",
+      "category": "full-audit-and-output",
+      "title": {
+        "uz": "To'liq auditni ekranga chiqarib faylga saqlash (tee)",
+        "en": "Run full LinPEAS audit while saving output to a file (tee)"
+      },
+      "command": "./linpeas.sh | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart imtiyoz oshirish tekshiruvlarini bajaradi va natijani bir vaqtning o'zida ekranda hamda faylda saqlaydi.",
+          "example": "./linpeas.sh | tee linpeas_output.txt"
+        },
+        "en": {
+          "summary": "Executes standard privilege escalation checks and writes output to both terminal and a file.",
+          "example": "./linpeas.sh | tee linpeas_output.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QQ153CZE4RXG6WJGM3",
+      "category": "targeted-sections",
+      "title": {
+        "uz": "Faqat dasturiy ta'minot va sozlamalarni tekshirish (-o software_information)",
+        "en": "Enumerate software configurations and credentials (-o software_information)"
+      },
+      "command": "./linpeas.sh -o software_information",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan dasturlar, kompilyatorlar va servis konfiguratsiyalarini tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Faqat ko'rsatilgan audit bo'limini ishga tushiradi."
+            }
+          ],
+          "example": "./linpeas.sh -o software_information"
+        },
+        "en": {
+          "summary": "Audits installed tools, compilers, and application configurations/credentials.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Limit execution to the specified section."
+            }
+          ],
+          "example": "./linpeas.sh -o software_information"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QQ1HDCB8KJXKH4QHYD",
+      "category": "targeted-sections",
+      "title": {
+        "uz": "Faqat tizim ma'lumotlarini tekshirish (-o system_information)",
+        "en": "Enumerate only system information (-o system_information)"
+      },
+      "command": "./linpeas.sh -o system_information",
+      "explanation": {
+        "uz": {
+          "summary": "OS, yadro versiyasi, sudo versiyasi, muhit o'zgaruvchilari va tizim himoyalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Faqat ko'rsatilgan audit bo'limini ishga tushiradi."
+            }
+          ],
+          "example": "./linpeas.sh -o system_information"
+        },
+        "en": {
+          "summary": "Runs checks focused on OS/kernel details, sudo version, mounts, environment, and kernel exploits.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Limit execution to the specified section."
+            }
+          ],
+          "example": "./linpeas.sh -o system_information"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QQ6M8JY0MQ3A6M6Z6F",
+      "category": "targeted-sections",
+      "title": {
+        "uz": "Jarayonlar, cron, timer, servis va socketlarni tekshirish (-o procs_crons_timers_srvcs_sockets)",
+        "en": "Enumerate processes, crons, timers, services, and sockets (-o)"
+      },
+      "command": "./linpeas.sh -o procs_crons_timers_srvcs_sockets",
+      "explanation": {
+        "uz": {
+          "summary": "Ishlayotgan jarayonlar, cron vazifalari, systemd servislari va tarmoq socketlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Ko'rsatilgan bo'lim tekshiruvlarini bajaradi."
+            }
+          ],
+          "example": "./linpeas.sh -o procs_crons_timers_srvcs_sockets"
+        },
+        "en": {
+          "summary": "Inspects running processes, cron jobs, systemd units/timers, and local sockets.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Limit execution to the specified section."
+            }
+          ],
+          "example": "./linpeas.sh -o procs_crons_timers_srvcs_sockets"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QR9YDEVJENRRF7DPVA",
+      "category": "targeted-sections",
+      "title": {
+        "uz": "SUID/SGID, capabilities va muhim fayl ruxsatlarini tekshirish (-o interesting_perms_files)",
+        "en": "Enumerate SUID/SGID, capabilities, and permissions (-o interesting_perms_files)"
+      },
+      "command": "./linpeas.sh -o interesting_perms_files",
+      "explanation": {
+        "uz": {
+          "summary": "SUID/SGID binar fayllar, capabilities, ACL va yozish mumkin bo'lgan muhim fayllarni izlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Ko'rsatilgan bo'lim bo'yicha tekshiruv."
+            }
+          ],
+          "example": "./linpeas.sh -o interesting_perms_files"
+        },
+        "en": {
+          "summary": "Checks SUID/SGID binaries, file capabilities, ACLs, and writable privileged files.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Limit execution to the specified section."
+            }
+          ],
+          "example": "./linpeas.sh -o interesting_perms_files"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QRZFX5DJ0WQ8T28YHD",
+      "category": "search-modes-and-regex",
+      "title": {
+        "uz": "Regex qidiruv (-r) va natijani faylga yozish",
+        "en": "Run regex secret search (-r) and save to file"
+      },
+      "command": "./linpeas.sh -r | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hashlar, kalitlar va maxfiy satrlarni regex orqali qidiradi va natijani faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Regex asosida kalitlar va ma'lumotlarni qidirishni faollashtiradi."
+            }
+          ],
+          "example": "./linpeas.sh -r | tee linpeas_regex.txt"
+        },
+        "en": {
+          "summary": "Enables regex matching for keys, hashes, and secrets and saves output via tee.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Enable regex search checks."
+            }
+          ],
+          "example": "./linpeas.sh -r | tee linpeas_regex.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QSMKXKN0SCKF4CGK8V",
+      "category": "transfer-and-execution",
+      "title": {
+        "uz": "linpeas.sh ni yuklab olish va bajarish huquqini berish",
+        "en": "Download linpeas.sh and set executable permissions"
+      },
+      "command": "wget https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh && chmod +x linpeas.sh",
+      "explanation": {
+        "uz": {
+          "summary": "Rasmiy PEASS-ng relizidan linpeas.sh skriptini yuklab oladi va ishga tushirish uchun chmod +x beradi.",
+          "example": "wget https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh && chmod +x linpeas.sh"
+        },
+        "en": {
+          "summary": "Downloads the latest linpeas.sh release script and marks it executable.",
+          "example": "wget https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh && chmod +x linpeas.sh"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWT2QSZR0QVKXV29FMZM99",
+      "category": "search-modes-and-regex",
+      "title": {
+        "uz": "Sekinroq kengaytirilgan tekshiruvlarni qo'shib ishga tushirish (-a)",
+        "en": "Run extended/slower checks included (-a)"
+      },
+      "command": "./linpeas.sh -a | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart tekshiruvlarga qo'shimcha ravishda ko'proq vaqt talab qiluvchi qo'shimcha tekshiruvlarni ham bajaradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Sekinroq qo'shimcha tekshiruvlarni ham qo'shadi."
+            }
+          ],
+          "example": "./linpeas.sh -a | tee linpeas_all.txt"
+        },
+        "en": {
+          "summary": "Runs standard checks plus additional slower enumeration checks.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Include slower additional checks."
+            }
+          ],
+          "example": "./linpeas.sh -a | tee linpeas_all.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWV59B5CN5ERM4JJA27P33",
+      "category": "container-and-cloud-checks",
+      "title": {
+        "uz": "Bulut (Cloud) metadata va kalitlarini tekshirish (-o cloud)",
+        "en": "Enumerate cloud metadata and credentials (-o cloud)"
+      },
+      "command": "./linpeas.sh -o cloud",
+      "explanation": {
+        "uz": {
+          "summary": "AWS, GCP, Azure va boshqa bulut provayderlariga oid metadata hamda hisob ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Faqat cloud bo'limini ishga tushiradi."
+            }
+          ],
+          "example": "./linpeas.sh -o cloud"
+        },
+        "en": {
+          "summary": "Checks cloud provider metadata endpoints and local cloud credentials.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Run only the cloud checks section."
+            }
+          ],
+          "example": "./linpeas.sh -o cloud"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWV59BEGGSVF0VMVWVD0HZ",
+      "category": "container-and-cloud-checks",
+      "title": {
+        "uz": "Konteyner muhitini tekshirish (-o container)",
+        "en": "Check container environment indicators (-o container)"
+      },
+      "command": "./linpeas.sh -o container",
+      "explanation": {
+        "uz": {
+          "summary": "Docker, LXC yoki konteyner ichidagi sozlamalar va maxfiy ma'lumotlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Faqat ko'rsatilgan bo'lim tekshiruvlarini bajaradi."
+            }
+          ],
+          "example": "./linpeas.sh -o container"
+        },
+        "en": {
+          "summary": "Enumerates container context, mounts, and potential breakout indicators.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Run only the specified check category."
+            }
+          ],
+          "example": "./linpeas.sh -o container"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWV59CS40Q8JP40X8QDVWS",
+      "category": "network-and-port-checks",
+      "title": {
+        "uz": "Lokal host va portlarni tekshirish (-i, -p)",
+        "en": "Scan local IP and ports using LinPEAS (-i, -p)"
+      },
+      "command": "./linpeas.sh -i {{IP}} -p 22,80,443,8080",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP manzil va portlar bo'yicha ulanish/port tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tekshiriladigan IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan portlar ro'yxati."
+            }
+          ],
+          "example": "./linpeas.sh -i 127.0.0.1 -p 22,80,443,8080"
+        },
+        "en": {
+          "summary": "Runs port scanning against a specified IP address and port list.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Target IP address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Comma-separated ports to check."
+            }
+          ],
+          "example": "./linpeas.sh -i 127.0.0.1 -p 22,80,443,8080"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YWV59CZT5FB7XTDKQ3R42F",
+      "category": "debug-and-password-options",
+      "title": {
+        "uz": "Debug rejimi (-D) bilan tekshiruv vaqti va natijalarini ko'rish",
+        "en": "Run LinPEAS with debug output enabled (-D)"
+      },
+      "command": "./linpeas.sh -D -o system_information",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir tekshiruvga ketgan vaqt va bo'sh qaytgan tekshiruvlar haqida debug ma'lumot chiqaradi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Debug ma'lumotlarini va tekshiruv vaqtlarini ko'rsatadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Tanlangan bo'lim bo'yicha ishlaydi."
+            }
+          ],
+          "example": "./linpeas.sh -D -o system_information"
+        },
+        "en": {
+          "summary": "Prints execution timing and details for checks that did not find matches.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Enable debug output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Limit to selected section."
+            }
+          ],
+          "example": "./linpeas.sh -D -o system_information"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

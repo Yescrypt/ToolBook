@@ -12,8 +12,7 @@
     "homepage": "https://morningstarsecurity.com/research/whatweb",
     "repo": "https://github.com/urbanadventurer/WhatWeb",
     "icon": {
-      "type": "letter",
-      "value": "W"
+      "type": "letter"
     },
     "os": [
       "linux",
@@ -47,11 +46,35 @@
       }
     },
     {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy buyruqlar va ma'lumot",
+        "en": "Basics and Reference"
+      }
+    },
+    {
       "slug": "aggression",
       "order": 20,
       "name": {
         "uz": "Agressiya darajalari",
         "en": "Aggression levels"
+      }
+    },
+    {
+      "slug": "targets-and-aggression",
+      "order": 20,
+      "name": {
+        "uz": "Target va aggression sozlamalari",
+        "en": "Targets and Aggression"
+      }
+    },
+    {
+      "slug": "http-and-auth",
+      "order": 30,
+      "name": {
+        "uz": "HTTP, autentifikatsiya va proksi",
+        "en": "HTTP, Auth, and Proxy"
       }
     },
     {
@@ -68,6 +91,22 @@
       "name": {
         "uz": "HTTP, cookie va proksi",
         "en": "HTTP, cookies & proxy"
+      }
+    },
+    {
+      "slug": "plugins-and-grep",
+      "order": 40,
+      "name": {
+        "uz": "Plaginlar va grep filtrlari",
+        "en": "Plugins and Grep"
+      }
+    },
+    {
+      "slug": "output-logging-and-tuning",
+      "order": 50,
+      "name": {
+        "uz": "Chiqish, loglash va tezlik",
+        "en": "Output, Logging, and Tuning"
       }
     },
     {
@@ -3151,6 +3190,844 @@
       "risk": "noisy",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YTRCGCM2XY2YFDBQEV0X85",
+      "category": "basics",
+      "title": {
+        "uz": "whatweb yordam menyusini ko'rish (-h)",
+        "en": "Display whatweb help (-h)"
+      },
+      "command": "whatweb -h",
+      "explanation": {
+        "uz": {
+          "summary": "whatweb parametrlarini va foydalanish misollarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "To'liq yordam chiqaradi."
+            }
+          ],
+          "example": "whatweb -h"
+        },
+        "en": {
+          "summary": "Prints full usage help and options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Complete usage help."
+            }
+          ],
+          "example": "whatweb -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGDK5MZMVPHEEK34GVP",
+      "category": "targets-and-aggression",
+      "title": {
+        "uz": "URL suffiks qo'shib fayldagi targetlarni tekshirish",
+        "en": "Scan targets with URL suffix"
+      },
+      "command": "whatweb -i {{FILE}} --url-suffix /robots.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi targetlar oxiriga /robots.txt qo'shib tekshiradi.",
+          "flags": [
+            {
+              "flag": "--url-suffix",
+              "desc": "Target URL oxiriga suffiks qo'shadi."
+            }
+          ],
+          "example": "whatweb -i targets.txt --url-suffix /robots.txt"
+        },
+        "en": {
+          "summary": "Appends /robots.txt to targets read from file.",
+          "flags": [
+            {
+              "flag": "--url-suffix",
+              "desc": "Add a suffix to target URLs."
+            }
+          ],
+          "example": "whatweb -i targets.txt --url-suffix /robots.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGDVKG3Y581G4DE53ZR",
+      "category": "targets-and-aggression",
+      "title": {
+        "uz": "Stealthy aggression (1) rejimida tekshirish",
+        "en": "Scan in stealthy aggression mode (-a 1)"
+      },
+      "command": "whatweb -a 1 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Targetga bitta HTTP so'rov yuborib kam iz bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Aggression darajasi (1: Stealthy)."
+            }
+          ],
+          "example": "whatweb -a 1 example.com"
+        },
+        "en": {
+          "summary": "Makes one HTTP request per target for minimal footprint.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Aggression level (1: Stealthy)."
+            }
+          ],
+          "example": "whatweb -a 1 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGDZ4EGECZQV690807R",
+      "category": "targets-and-aggression",
+      "title": {
+        "uz": "--url-pattern orqali targetni URL ichiga joylashtirish",
+        "en": "Insert target into URL pattern"
+      },
+      "command": "whatweb -i {{FILE}} --url-pattern {{DOMAIN}}/%insert%/status",
+      "explanation": {
+        "uz": {
+          "summary": "%insert% o'rniga target qiymatini qo'yib URL hosil qiladi.",
+          "flags": [
+            {
+              "flag": "--url-pattern",
+              "desc": "Targetni URL naqshiga joylashtiradi."
+            }
+          ],
+          "example": "whatweb -i paths.txt --url-pattern example.com/%insert%/status"
+        },
+        "en": {
+          "summary": "Replaces %insert% in a URL pattern with each target.",
+          "flags": [
+            {
+              "flag": "--url-pattern",
+              "desc": "Insert the targets into a URL."
+            }
+          ],
+          "example": "whatweb -i paths.txt --url-pattern example.com/%insert%/status"
+        }
+      },
+      "targets": [
+        "file",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGE8W9G33TC4Y3D33Z7",
+      "category": "http-and-auth",
+      "title": {
+        "uz": "Maxsus User-Agent va HTTP header bilan so'rov yuborish",
+        "en": "Set custom User-Agent and HTTP header (-U, -H)"
+      },
+      "command": "whatweb -U \"CustomAgent/1.0\" -H \"X-Env: lab\" {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "User-Agent qiymatini o'zgartiradi va qo'shimcha HTTP sarlavha qo'shadi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Maxsus User-Agent."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha."
+            }
+          ],
+          "example": "whatweb -U \"CustomAgent/1.0\" -H \"X-Env: lab\" example.com"
+        },
+        "en": {
+          "summary": "Sends a custom User-Agent and adds an extra HTTP header.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Custom User-Agent string."
+            },
+            {
+              "flag": "-H",
+              "desc": "Add an HTTP header."
+            }
+          ],
+          "example": "whatweb -U \"CustomAgent/1.0\" -H \"X-Env: lab\" example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGEM278JHMQD505FWRS",
+      "category": "targets-and-aggression",
+      "title": {
+        "uz": "Aggressive (3) rejimida chuqurroq tekshirish",
+        "en": "Scan in aggressive mode (-a 3)"
+      },
+      "command": "whatweb -a 3 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mos kelgan plaginlar uchun qo'shimcha so'rovlar yuborib aniqlikni oshiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Aggression darajasi (3: Aggressive)."
+            }
+          ],
+          "example": "whatweb -a 3 example.com"
+        },
+        "en": {
+          "summary": "Sends extra requests when level 1 plugins match.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Aggression level (3: Aggressive)."
+            }
+          ],
+          "example": "whatweb -a 3 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGEP2FAFRM0WQ2GM3TA",
+      "category": "targets-and-aggression",
+      "title": {
+        "uz": "Heavy (4) rejimida barcha plagin URL larini sinash",
+        "en": "Scan in heavy mode (-a 4)"
+      },
+      "command": "whatweb -a 4 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'plab qo'shimcha so'rovlar bilan barcha plagin URL larini sinaydi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Aggression darajasi (4: Heavy)."
+            }
+          ],
+          "example": "whatweb -a 4 example.com"
+        },
+        "en": {
+          "summary": "Makes extensive requests across plugin URLs.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Aggression level (4: Heavy)."
+            }
+          ],
+          "example": "whatweb -a 4 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGFM91K92WSY3H6AB5J",
+      "category": "http-and-auth",
+      "title": {
+        "uz": "HTTP Basic auth va cookie bilan tekshirish (-u, -c)",
+        "en": "Scan with HTTP Basic auth and cookies (-u, -c)"
+      },
+      "command": "whatweb -u {{USER}}:password -c \"session=test\" {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Basic autentifikatsiya va cookie qiymatlari bilan so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "HTTP basic auth (user:password)."
+            },
+            {
+              "flag": "-c",
+              "desc": "Cookie satri."
+            }
+          ],
+          "example": "whatweb -u admin:password -c \"session=test\" example.com"
+        },
+        "en": {
+          "summary": "Provides HTTP Basic authentication credentials and session cookies.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "HTTP basic authentication."
+            },
+            {
+              "flag": "-c",
+              "desc": "Use cookies."
+            }
+          ],
+          "example": "whatweb -u admin:password -c \"session=test\" example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGFMPKN3D7SWFYCVQY7",
+      "category": "http-and-auth",
+      "title": {
+        "uz": "Redirect siyosati va maksimal redirect sonini sozlash",
+        "en": "Configure redirect policy and max redirects"
+      },
+      "command": "whatweb --follow-redirect=same-site --max-redirects=5 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Redirectlarga ergashish qoidasi va maksimal sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--follow-redirect",
+              "desc": "Redirect rejimi (never, http-only, meta-only, same-site, always)."
+            },
+            {
+              "flag": "--max-redirects",
+              "desc": "Maksimal redirectlar soni."
+            }
+          ],
+          "example": "whatweb --follow-redirect=same-site --max-redirects=5 example.com"
+        },
+        "en": {
+          "summary": "Sets redirect following behavior and redirect hop limit.",
+          "flags": [
+            {
+              "flag": "--follow-redirect",
+              "desc": "Control when to follow redirects."
+            },
+            {
+              "flag": "--max-redirects",
+              "desc": "Maximum number of redirects."
+            }
+          ],
+          "example": "whatweb --follow-redirect=same-site --max-redirects=5 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGGCD91XZHN25Q3EDWK",
+      "category": "plugins-and-grep",
+      "title": {
+        "uz": "Barcha plaginlar ro'yxati va kalit so'z bo'yicha qidirish",
+        "en": "List plugins and search by keyword (-l, --search-plugins)"
+      },
+      "command": "whatweb --search-plugins wordpress",
+      "explanation": {
+        "uz": {
+          "summary": "Kalit so'z bo'yicha mos plaginlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "--search-plugins",
+              "desc": "Kalit so'z bo'yicha plagin izlaydi."
+            }
+          ],
+          "example": "whatweb --search-plugins wordpress"
+        },
+        "en": {
+          "summary": "Searches available plugins matching a keyword.",
+          "flags": [
+            {
+              "flag": "--search-plugins",
+              "desc": "Search plugins for a keyword."
+            }
+          ],
+          "example": "whatweb --search-plugins wordpress"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGGQE71WH80YBCRGCP2",
+      "category": "http-and-auth",
+      "title": {
+        "uz": "Proksi va proksi autentifikatsiyasi orqali tekshirish",
+        "en": "Scan through proxy with proxy credentials"
+      },
+      "command": "whatweb --proxy 10.0.0.1:8080 --proxy-user {{USER}}:password {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni autentifikatsiyali proksi server orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proksi hostname[:port]."
+            },
+            {
+              "flag": "--proxy-user",
+              "desc": "Proksi username:password."
+            }
+          ],
+          "example": "whatweb --proxy 10.0.0.1:8080 --proxy-user user:password example.com"
+        },
+        "en": {
+          "summary": "Routes traffic through an authenticated proxy server.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Set proxy hostname and port."
+            },
+            {
+              "flag": "--proxy-user",
+              "desc": "Set proxy user and password."
+            }
+          ],
+          "example": "whatweb --proxy 10.0.0.1:8080 --proxy-user user:password example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGGZRNXF6HR8KP4BDNP",
+      "category": "http-and-auth",
+      "title": {
+        "uz": "Cookie jar fayli yoki --no-cookies bilan ishlash",
+        "en": "Use cookie jar or disable cookies (--no-cookies)"
+      },
+      "command": "whatweb --cookie-jar={{OUTPUT}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie'larni fayldan o'qiydi va yangilangan cookie'larni shu faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--cookie-jar",
+              "desc": "Cookie faylini o'qish va saqlash."
+            }
+          ],
+          "example": "whatweb --cookie-jar=cookies.txt example.com"
+        },
+        "en": {
+          "summary": "Reads and persists cookies in a jar file.",
+          "flags": [
+            {
+              "flag": "--cookie-jar",
+              "desc": "Read and save cookies to file."
+            }
+          ],
+          "example": "whatweb --cookie-jar=cookies.txt example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGHFEJB8HSJW3WE193H",
+      "category": "plugins-and-grep",
+      "title": {
+        "uz": "Custom plugin ta'rifi bilan tekshirish (--custom-plugin)",
+        "en": "Scan using a custom plugin definition (--custom-plugin)"
+      },
+      "command": "whatweb --custom-plugin \":text=>'powered by'\" {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Vaqtinchalik custom plugin qoidasi asosida targetni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--custom-plugin",
+              "desc": "Custom plugin ta'rifini belgilaydi."
+            }
+          ],
+          "example": "whatweb --custom-plugin \":text=>'powered by'\" example.com"
+        },
+        "en": {
+          "summary": "Defines an inline custom plugin rule for matching target responses.",
+          "flags": [
+            {
+              "flag": "--custom-plugin",
+              "desc": "Define a custom plugin."
+            }
+          ],
+          "example": "whatweb --custom-plugin \":text=>'powered by'\" example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGHSTFD9ZNFM15AHVF2",
+      "category": "plugins-and-grep",
+      "title": {
+        "uz": "Batafsil plagin ma'lumotlari va dorklarni ko'rish (-I, --dorks)",
+        "en": "Show detailed plugin info and dorks (-I, --dorks)"
+      },
+      "command": "whatweb -I title --dorks title",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan plagin haqida batafsil ma'lumot va Google dorklarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Batafsil plagin ma'lumotlari."
+            },
+            {
+              "flag": "--dorks",
+              "desc": "Plagin dorklarini ko'rsatadi."
+            }
+          ],
+          "example": "whatweb -I title --dorks title"
+        },
+        "en": {
+          "summary": "Displays plugin details and search dorks for a plugin.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "List plugins with detailed info."
+            },
+            {
+              "flag": "--dorks",
+              "desc": "List Google dorks for plugin."
+            }
+          ],
+          "example": "whatweb -I title --dorks title"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGHTW4XTG7SFA8JP5MQ",
+      "category": "plugins-and-grep",
+      "title": {
+        "uz": "Tanlangan plaginlar va grep filtri bilan tekshirish (-p, -g)",
+        "en": "Select plugins and filter matches with grep (-p, -g)"
+      },
+      "command": "whatweb -p title,md5 -g \"example\" {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan plaginlarni ishlatib, regex/satrga mos natijalarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Ishlatiladigan plaginlar ro'yxati."
+            },
+            {
+              "flag": "-g",
+              "desc": "Satr yoki regex bo'yicha mos natijalarni ko'rsatadi."
+            }
+          ],
+          "example": "whatweb -p title,md5 -g \"example\" example.com"
+        },
+        "en": {
+          "summary": "Runs selected plugins and filters output matching a string or regex.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Select plugins."
+            },
+            {
+              "flag": "-g",
+              "desc": "Search for STRING or Regular Expression."
+            }
+          ],
+          "example": "whatweb -p title,md5 -g \"example\" example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGJ4JQ7G5J1DV17QD25",
+      "category": "output-logging-and-tuning",
+      "title": {
+        "uz": "Verbose chiqish, rang va --no-cookies bilan tekshirish",
+        "en": "Verbose scan with color option and disabled cookies"
+      },
+      "command": "whatweb -v --color=always --no-cookies {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Plagin tavsiflari bilan batafsil natija chiqaradi va cookie boshqaruvini o'chiradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            },
+            {
+              "flag": "--color",
+              "desc": "Rang rejimi (never, always, auto)."
+            },
+            {
+              "flag": "--no-cookies",
+              "desc": "Avtomatik cookie boshqaruvini o'chiradi."
+            }
+          ],
+          "example": "whatweb -v --color=always --no-cookies example.com"
+        },
+        "en": {
+          "summary": "Prints verbose plugin descriptions with forced color and disables automatic cookies.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            },
+            {
+              "flag": "--color",
+              "desc": "Control whether colour is used."
+            },
+            {
+              "flag": "--no-cookies",
+              "desc": "Disable automatic cookie handling."
+            }
+          ],
+          "example": "whatweb -v --color=always --no-cookies example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGJ649VAH54VZH0QFXH",
+      "category": "output-logging-and-tuning",
+      "title": {
+        "uz": "JSON, XML va brief fayllarga log yozish",
+        "en": "Write JSON, XML, and brief logs to files"
+      },
+      "command": "whatweb --log-json={{OUTPUT}} --log-xml=out.xml --log-brief=brief.log {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni JSON, XML va bir qatorli brief log fayllarga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--log-json",
+              "desc": "JSON formatda log yozadi."
+            },
+            {
+              "flag": "--log-xml",
+              "desc": "XML formatda log yozadi."
+            },
+            {
+              "flag": "--log-brief",
+              "desc": "Qisqa bir qatorli log yozadi."
+            }
+          ],
+          "example": "whatweb --log-json=out.json --log-xml=out.xml --log-brief=brief.log example.com"
+        },
+        "en": {
+          "summary": "Saves scan results to JSON, XML, and brief one-line log files.",
+          "flags": [
+            {
+              "flag": "--log-json",
+              "desc": "Log JSON format."
+            },
+            {
+              "flag": "--log-xml",
+              "desc": "Log XML format."
+            },
+            {
+              "flag": "--log-brief",
+              "desc": "Log brief, one-line output."
+            }
+          ],
+          "example": "whatweb --log-json=out.json --log-xml=out.xml --log-brief=brief.log example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YTRCGKKN3DXVCAF6E9PECN",
+      "category": "output-logging-and-tuning",
+      "title": {
+        "uz": "Thread, timeout va kutish vaqtini sozlab tekshirish",
+        "en": "Tune threads, timeouts, and wait interval"
+      },
+      "command": "whatweb -t 10 --open-timeout 10 --read-timeout 20 --wait 1 -q {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Thread soni, ulanish/o'qish timeoutlari va ulanishlar orasidagi kutish vaqtini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Bir vaqtdagi threadlar soni."
+            },
+            {
+              "flag": "--open-timeout",
+              "desc": "Ulanish timeout (sekund)."
+            },
+            {
+              "flag": "--read-timeout",
+              "desc": "O'qish timeout (sekund)."
+            },
+            {
+              "flag": "--wait",
+              "desc": "Ulanishlar orasidagi kutish (sekund)."
+            }
+          ],
+          "example": "whatweb -t 10 --open-timeout 10 --read-timeout 20 --wait 1 -q example.com"
+        },
+        "en": {
+          "summary": "Configures thread count, open/read timeouts, delay between connections, and quiet output.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of simultaneous threads."
+            },
+            {
+              "flag": "--open-timeout",
+              "desc": "Open timeout in seconds."
+            },
+            {
+              "flag": "--read-timeout",
+              "desc": "Read timeout in seconds."
+            },
+            {
+              "flag": "--wait",
+              "desc": "Wait SECONDS between connections."
+            }
+          ],
+          "example": "whatweb -t 10 --open-timeout 10 --read-timeout 20 --wait 1 -q example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

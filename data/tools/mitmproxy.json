@@ -21,6 +21,10 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install mitmproxy -y"
+      },
+      {
         "method": "pipx",
         "command": "pipx install mitmproxy"
       },
@@ -40,6 +44,38 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "proxy-modes-and-ports",
+      "order": 10,
+      "name": {
+        "uz": "Proksi rejimlari va port sozlamalari",
+        "en": "Proxy Modes and Port Options"
+      }
+    },
+    {
+      "slug": "traffic-capture-and-replay",
+      "order": 20,
+      "name": {
+        "uz": "Trafikni yozish va qayta ijro etish (Replay)",
+        "en": "Traffic Capture and Replay"
+      }
+    },
+    {
+      "slug": "rewriting-and-ssl",
+      "order": 30,
+      "name": {
+        "uz": "Sarlavha/tana o'zgartirish va SSL sozlamalari",
+        "en": "Modification and SSL Options"
+      }
+    },
+    {
+      "slug": "mitmproxy-pipelines",
+      "order": 40,
+      "name": {
+        "uz": "mitmdump bilan zanjirli ish oqimlari",
+        "en": "mitmdump Pipelines and Chaining"
       }
     }
   ],
@@ -68,6 +104,1457 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YSA2GN87QZ9JMM67ATWXDK",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Reverse yoki SOCKS5 proksi rejimini (-m) ishga tushirish",
+        "en": "Start reverse or SOCKS5 proxy mode (-m)"
+      },
+      "command": "mitmdump -m reverse:{{URL}} -p 8081 --flow-detail 1",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikni ko'rsatilgan manzilga yo'naltiruvchi reverse proksi rejimini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Proksi rejimi (reverse, socks5, regular va b.)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            },
+            {
+              "flag": "--flow-detail",
+              "desc": "Batafsillik darajasi."
+            }
+          ],
+          "example": "mitmdump -m reverse:https://example.com -p 8081 --flow-detail 1"
+        },
+        "en": {
+          "summary": "Runs a reverse proxy forwarding traffic to the target URL on port 8081.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Proxy server mode."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            },
+            {
+              "flag": "--flow-detail",
+              "desc": "Detail level."
+            }
+          ],
+          "example": "mitmdump -m reverse:https://example.com -p 8081 --flow-detail 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSA2GPBNJ1YFP6QZJTE19Z",
+      "category": "rewriting-and-ssl",
+      "title": {
+        "uz": "--anticache, --anticomp va -k (--ssl-insecure) bilan so'rovlarni kuzatish",
+        "en": "Inspect traffic with --anticache, --anticomp, and -k (--ssl-insecure)"
+      },
+      "command": "mitmdump --anticache --anticomp -k --flow-detail 2",
+      "explanation": {
+        "uz": {
+          "summary": "Kesh va siqish sarlavhalarini olib tashlab, upstream SSL tekshiruvsiz trafikni kuzatadi.",
+          "flags": [
+            {
+              "flag": "--anticache",
+              "desc": "304 javoblarga sabab bo'luvchi sarlavhalarni olib tashlaydi."
+            },
+            {
+              "flag": "--anticomp",
+              "desc": "Siqilmagan javob so'rashga harakat qiladi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Upstream SSL sertifikatni tekshirmaydi."
+            }
+          ],
+          "example": "mitmdump --anticache --anticomp -k --flow-detail 2"
+        },
+        "en": {
+          "summary": "Strips cache/compression headers and skips upstream TLS verification while logging flows.",
+          "flags": [
+            {
+              "flag": "--anticache",
+              "desc": "Strips cache validators."
+            },
+            {
+              "flag": "--anticomp",
+              "desc": "Requests uncompressed responses."
+            },
+            {
+              "flag": "-k",
+              "desc": "Skips upstream SSL verification."
+            }
+          ],
+          "example": "mitmdump --anticache --anticomp -k --flow-detail 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYE2YAY7YH2RB2K1NEH",
+      "category": "basics",
+      "title": {
+        "uz": "mitmdump yordam menyusini ko'rish (-h)",
+        "en": "Display mitmdump help (-h)"
+      },
+      "command": "mitmdump -h",
+      "explanation": {
+        "uz": {
+          "summary": "mitmdump CLI buyrug'i variantlari va filtr sintaksisi haqida qisqa ma'lumot beradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "mitmdump -h"
+        },
+        "en": {
+          "summary": "Shows CLI options and filter syntax help for mitmdump.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message and exits."
+            }
+          ],
+          "example": "mitmdump -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYE8VXWBV4F3VV7EYGA",
+      "category": "basics",
+      "title": {
+        "uz": "Barcha mavjud option qiymatlarini ko'rish (--options)",
+        "en": "List all options and defaults (--options)"
+      },
+      "command": "mitmdump --options",
+      "explanation": {
+        "uz": {
+          "summary": "mitmdump sozlamalari va ularning standart qiymatlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--options",
+              "desc": "Barcha option'lar ro'yxatini chiqaradi."
+            }
+          ],
+          "example": "mitmdump --options"
+        },
+        "en": {
+          "summary": "Prints all available options and their default values.",
+          "flags": [
+            {
+              "flag": "--options",
+              "desc": "Shows all options and defaults."
+            }
+          ],
+          "example": "mitmdump --options"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYEGS01HGCAJHKG49N0",
+      "category": "basics",
+      "title": {
+        "uz": "mitmdump versiyasini ko'rish (--version)",
+        "en": "Check mitmdump version (--version)"
+      },
+      "command": "mitmdump --version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan mitmdump/mitmproxy versiyasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Versiya raqamini chiqaradi."
+            }
+          ],
+          "example": "mitmdump --version"
+        },
+        "en": {
+          "summary": "Displays the installed mitmdump version.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Shows version number and exits."
+            }
+          ],
+          "example": "mitmdump --version"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYFG99CPTDT6QZXCWZR",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Proksi rejimi, host va port bilan mitmdump ishga tushirish",
+        "en": "Run mitmdump with proxy mode, host, and port"
+      },
+      "command": "mitmdump -m reverse:{{URL}} --listen-host {{IP}} -p {{PORT}} --flow-detail 2",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP va portda proksi rejimini ishga tushirib, trafik tafsilotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Proksi rejimi (regular, local, transparent, socks5, reverse, upstream, wireguard)."
+            },
+            {
+              "flag": "--listen-host",
+              "desc": "Bog'lanadigan IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            },
+            {
+              "flag": "--flow-detail",
+              "desc": "Chiqish tafsilot darajasi (0-4)."
+            }
+          ],
+          "example": "mitmdump -m reverse:https://example.com --listen-host 10.0.0.1 -p 8080 --flow-detail 2"
+        },
+        "en": {
+          "summary": "Starts the specified proxy mode on a given host and port with flow detail output.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Proxy server mode to spawn."
+            },
+            {
+              "flag": "--listen-host",
+              "desc": "Address to bind proxy server to."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            },
+            {
+              "flag": "--flow-detail",
+              "desc": "Flow output detail level (0-4)."
+            }
+          ],
+          "example": "mitmdump -m reverse:https://example.com --listen-host 10.0.0.1 -p 8080 --flow-detail 2"
+        }
+      },
+      "targets": [
+        "url",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYFJNYPD287J6VD3VRZ",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Hostlarni e'tiborsiz qoldirish yoki ruxsat berish (--ignore-hosts, --allow-hosts)",
+        "en": "Ignore or allow specific hosts (--ignore-hosts, --allow-hosts)"
+      },
+      "command": "mitmdump --ignore-hosts '{{DOMAIN}}' --allow-hosts '{{SUBDOMAIN}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Regex naqshi bo'yicha ayrim hostlarni o'tkazib yuboradi yoki ularga ruxsat beradi.",
+          "flags": [
+            {
+              "flag": "--ignore-hosts",
+              "desc": "Mos host trafikini qayta ishlamasdan yo'naltiradi."
+            },
+            {
+              "flag": "--allow-hosts",
+              "desc": "Faqat ruxsat etilgan hostlarni qayta ishlaydi."
+            }
+          ],
+          "example": "mitmdump --ignore-hosts 'example.com' --allow-hosts 'api.example.com'"
+        },
+        "en": {
+          "summary": "Bypasses TLS interception for ignored host patterns or limits processing to allowed hosts.",
+          "flags": [
+            {
+              "flag": "--ignore-hosts",
+              "desc": "Forwards matching host traffic without interception."
+            },
+            {
+              "flag": "--allow-hosts",
+              "desc": "Opposite of --ignore-hosts."
+            }
+          ],
+          "example": "mitmdump --ignore-hosts 'example.com' --allow-hosts 'api.example.com'"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYFPYCXXB7NESXGRE70",
+      "category": "basics",
+      "title": {
+        "uz": "Barcha buyruqlar va imzolarni ko'rish (--commands)",
+        "en": "List all commands and signatures (--commands)"
+      },
+      "command": "mitmdump --commands",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud ichki buyruqlar va ularning signaturalarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--commands",
+              "desc": "Buyruqlar va signaturalarni chiqaradi."
+            }
+          ],
+          "example": "mitmdump --commands"
+        },
+        "en": {
+          "summary": "Displays available commands and their signatures.",
+          "flags": [
+            {
+              "flag": "--commands",
+              "desc": "Shows all commands and signatures."
+            }
+          ],
+          "example": "mitmdump --commands"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYG7AMAHG3NYFTV63BG",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Proksi autentifikatsiyasi va HTTP/2 boshqaruvi (--proxyauth, --no-http2)",
+        "en": "Configure proxy auth and HTTP/2 (--proxyauth, --no-http2)"
+      },
+      "command": "mitmdump --proxyauth {{USER}}:password --no-http2",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi kirish autentifikatsiyasini talab qiladi va HTTP/2 qo'llab-quvvatlashini o'chiradi.",
+          "flags": [
+            {
+              "flag": "--proxyauth",
+              "desc": "Proksi autentifikatsiya sozlamasi."
+            },
+            {
+              "flag": "--no-http2",
+              "desc": "HTTP/2 qo'llab-quvvatlashini o'chiradi."
+            }
+          ],
+          "example": "mitmdump --proxyauth admin:password --no-http2"
+        },
+        "en": {
+          "summary": "Enforces proxy authentication and disables HTTP/2 support.",
+          "flags": [
+            {
+              "flag": "--proxyauth",
+              "desc": "Requires proxy authentication."
+            },
+            {
+              "flag": "--no-http2",
+              "desc": "Disables HTTP/2 support."
+            }
+          ],
+          "example": "mitmdump --proxyauth admin:password --no-http2"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYG8JP9WKR3A1ZK956F",
+      "category": "rewriting-and-ssl",
+      "title": {
+        "uz": "Sarlavha, tana va masofaviy/lokal resurslarni o'zgartirish (-H, -B, -M, --map-local)",
+        "en": "Modify headers, body, and map remote/local (-H, -B, -M, --map-local)"
+      },
+      "command": "mitmdump -H '/~d {{DOMAIN}}/X-Test/1' -B '/~d {{DOMAIN}}/foo/bar' -M '/~d {{DOMAIN}}/{{URL}}/{{URL}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Mos oqimlar uchun HTTP sarlavha, tana matni va masofaviy URL xaritasini o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "HTTP sarlavhalarni o'zgartiradi yoki o'chiradi."
+            },
+            {
+              "flag": "-B",
+              "desc": "So'rov/javob tanasini regex bo'yicha almashtiradi."
+            },
+            {
+              "flag": "-M",
+              "desc": "Masofaviy resursni boshqa URL'ga yo'naltiradi."
+            }
+          ],
+          "example": "mitmdump -H '/~d example.com/X-Test/1' -B '/~d example.com/foo/bar' -M '/~d example.com/https://example.com/https://api.example.com'"
+        },
+        "en": {
+          "summary": "Modifies headers and response/request bodies and remaps remote URLs for matching flows.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Modifies or removes headers matching pattern."
+            },
+            {
+              "flag": "-B",
+              "desc": "Replaces body content matching regex."
+            },
+            {
+              "flag": "-M",
+              "desc": "Maps remote resources to another URL."
+            }
+          ],
+          "example": "mitmdump -H '/~d example.com/X-Test/1' -B '/~d example.com/foo/bar' -M '/~d example.com/https://example.com/https://api.example.com'"
+        }
+      },
+      "targets": [
+        "domain",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYGCJ5M9AG6N97QHYHZ",
+      "category": "rewriting-and-ssl",
+      "title": {
+        "uz": "SSL sertifikat va upstream tekshiruvsiz rejim (--certs, -k)",
+        "en": "Use custom SSL cert and skip upstream verification (--certs, -k)"
+      },
+      "command": "mitmdump --certs {{DOMAIN}}=cert.pem -k --anticache --anticomp",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus SSL sertifikat ulaydi, upstream TLS tekshiruvini o'chiradi va kesh/siqishni chetlab o'tadi.",
+          "flags": [
+            {
+              "flag": "--certs",
+              "desc": "Domen uchun PEM SSL sertifikat belgilaydi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Upstream SSL/TLS sertifikatlarini tekshirmaydi."
+            },
+            {
+              "flag": "--anticache",
+              "desc": "304 javoblarga sabab bo'luvchi header'larni olib tashlaydi."
+            }
+          ],
+          "example": "mitmdump --certs example.com=cert.pem -k --anticache --anticomp"
+        },
+        "en": {
+          "summary": "Configures a custom PEM certificate, disables upstream SSL verification, and strips cache/compression headers.",
+          "flags": [
+            {
+              "flag": "--certs",
+              "desc": "Specifies SSL certificate in PEM format."
+            },
+            {
+              "flag": "-k",
+              "desc": "Skips upstream server SSL/TLS certificate verification."
+            },
+            {
+              "flag": "--anticache",
+              "desc": "Strips request headers that trigger 304 responses."
+            }
+          ],
+          "example": "mitmdump --certs example.com=cert.pem -k --anticache --anticomp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYHS5S1WJE112M3TT1A",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Web interfeys (mitmweb) bilan trafikni kuzatish",
+        "en": "Run web UI with mitmweb (--web-host, --web-port)"
+      },
+      "command": "mitmweb --web-host {{IP}} --web-port {{PORT}} -p 8080",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzer orqali trafikni tahlil qilish uchun mitmweb interfeysini ko'rsatilgan host va portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "--web-host",
+              "desc": "Web UI bog'lanadigan manzil."
+            },
+            {
+              "flag": "--web-port",
+              "desc": "Web UI porti."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proksi tinglash porti."
+            }
+          ],
+          "example": "mitmweb --web-host 10.0.0.1 --web-port 8081 -p 8080"
+        },
+        "en": {
+          "summary": "Starts the browser-based mitmweb interface on the specified host and port alongside the proxy.",
+          "flags": [
+            {
+              "flag": "--web-host",
+              "desc": "Web UI host address."
+            },
+            {
+              "flag": "--web-port",
+              "desc": "Web UI port."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proxy listen port."
+            }
+          ],
+          "example": "mitmweb --web-host 10.0.0.1 --web-port 8081 -p 8080"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSCEYHX1VS2R2YF9X5R12R",
+      "category": "basics",
+      "title": {
+        "uz": "Interaktiv konsol interfeysini ishga tushirish (mitmproxy)",
+        "en": "Launch interactive terminal UI (mitmproxy)"
+      },
+      "command": "mitmproxy -p {{PORT}} --intercept '~d {{DOMAIN}}' --view-filter '~d {{DOMAIN}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Terminal ichida interaktiv mitmproxy interfeysini ochib, filtrlangan oqimlarni tutadi va ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            },
+            {
+              "flag": "--intercept",
+              "desc": "Tutib qolinadigan oqim filtri."
+            },
+            {
+              "flag": "--view-filter",
+              "desc": "Ko'rinadigan oqimlar filtri."
+            }
+          ],
+          "example": "mitmproxy -p 8080 --intercept '~d example.com' --view-filter '~d example.com'"
+        },
+        "en": {
+          "summary": "Starts the interactive console UI with interception and view filters applied.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            },
+            {
+              "flag": "--intercept",
+              "desc": "Intercept filter expression."
+            },
+            {
+              "flag": "--view-filter",
+              "desc": "Limit view to matching flows."
+            }
+          ],
+          "example": "mitmproxy -p 8080 --intercept '~d example.com' --view-filter '~d example.com'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5M6VY73AZ5MQWCWPMJ",
+      "category": "basics",
+      "title": {
+        "uz": "mitmweb versiyasini ko'rish (--version)",
+        "en": "Show mitmweb version (--version)"
+      },
+      "command": "mitmweb --version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan mitmweb versiyasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Versiya raqamini ko'rsatadi."
+            }
+          ],
+          "example": "mitmweb --version"
+        },
+        "en": {
+          "summary": "Displays the installed mitmweb version.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Shows version number."
+            }
+          ],
+          "example": "mitmweb --version"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5MSJFZV1NXKZ87TVRH",
+      "category": "basics",
+      "title": {
+        "uz": "mitmproxy versiyasini ko'rish (--version)",
+        "en": "Show mitmproxy version (--version)"
+      },
+      "command": "mitmproxy --version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan mitmproxy versiyasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Versiya raqamini ko'rsatadi."
+            }
+          ],
+          "example": "mitmproxy --version"
+        },
+        "en": {
+          "summary": "Displays the installed mitmproxy version.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Shows version number."
+            }
+          ],
+          "example": "mitmproxy --version"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5N0NH2YASR5YD3TPN3",
+      "category": "basics",
+      "title": {
+        "uz": "Batafsil log rejimi (-v)",
+        "en": "Increase log verbosity (-v)"
+      },
+      "command": "mitmdump -v",
+      "explanation": {
+        "uz": {
+          "summary": "Log tafsilotlarini oshiradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Log darajasini oshiradi."
+            }
+          ],
+          "example": "mitmdump -v"
+        },
+        "en": {
+          "summary": "Increases log verbosity.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Increases log output."
+            }
+          ],
+          "example": "mitmdump -v"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5N968WC3KDXGVVYB6T",
+      "category": "basics",
+      "title": {
+        "uz": "Option qiymatini --set bilan o'rnatish",
+        "en": "Set an option value with --set"
+      },
+      "command": "mitmdump --set flow_detail=2",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan option qiymatini sozlaydi.",
+          "flags": [
+            {
+              "flag": "--set",
+              "desc": "Option qiymatini belgilaydi."
+            }
+          ],
+          "example": "mitmdump --set flow_detail=2"
+        },
+        "en": {
+          "summary": "Sets the specified configuration option.",
+          "flags": [
+            {
+              "flag": "--set",
+              "desc": "Sets an option value."
+            }
+          ],
+          "example": "mitmdump --set flow_detail=2"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5NBVMDKMQX7M47Y5G2",
+      "category": "basics",
+      "title": {
+        "uz": "Jimgina rejimda ishga tushirish (-q)",
+        "en": "Run in quiet mode (-q)"
+      },
+      "command": "mitmdump -q",
+      "explanation": {
+        "uz": {
+          "summary": "Konsol chiqishini kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Jimgina rejim."
+            }
+          ],
+          "example": "mitmdump -q"
+        },
+        "en": {
+          "summary": "Reduces console output verbosity.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet mode."
+            }
+          ],
+          "example": "mitmdump -q"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5P1RSJVKX413WKW4JS",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Transparent proksi rejimini ishga tushirish",
+        "en": "Run transparent proxy mode"
+      },
+      "command": "mitmdump -m transparent -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Transparent proksi rejimini ko'rsatilgan portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-m transparent",
+              "desc": "Transparent proksi rejimi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "mitmdump -m transparent -p 8080"
+        },
+        "en": {
+          "summary": "Starts transparent proxy mode on the specified port.",
+          "flags": [
+            {
+              "flag": "-m transparent",
+              "desc": "Transparent proxy mode."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            }
+          ],
+          "example": "mitmdump -m transparent -p 8080"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5P2M612C0114EFF107",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "WireGuard proksi rejimini ishga tushirish",
+        "en": "Run WireGuard proxy mode"
+      },
+      "command": "mitmdump -m wireguard:{{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "WireGuard interfeys kalit fayli bilan proksi rejimini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-m wireguard",
+              "desc": "WireGuard proksi rejimi."
+            }
+          ],
+          "example": "mitmdump -m wireguard:wg.conf"
+        },
+        "en": {
+          "summary": "Starts WireGuard proxy mode with a key configuration path.",
+          "flags": [
+            {
+              "flag": "-m wireguard",
+              "desc": "WireGuard proxy mode."
+            }
+          ],
+          "example": "mitmdump -m wireguard:wg.conf"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5PXD43TSW7KBGPSGHE",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Local proksi rejimini ishga tushirish",
+        "en": "Run local proxy mode"
+      },
+      "command": "mitmdump -m local",
+      "explanation": {
+        "uz": {
+          "summary": "Mahalliy trafikni ushlash uchun local proksi rejimini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-m local",
+              "desc": "Local proksi rejimi."
+            }
+          ],
+          "example": "mitmdump -m local"
+        },
+        "en": {
+          "summary": "Starts local proxy mode for local traffic capture.",
+          "flags": [
+            {
+              "flag": "-m local",
+              "desc": "Local proxy mode."
+            }
+          ],
+          "example": "mitmdump -m local"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5PY8S61G8K5T825B90",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "SOCKS5 proksi rejimini ishga tushirish",
+        "en": "Start SOCKS5 proxy mode"
+      },
+      "command": "mitmdump -m socks5 --listen-host {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "SOCKS5 proksi serverni ko'rsatilgan manzil va portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-m socks5",
+              "desc": "SOCKS5 proksi rejimi."
+            },
+            {
+              "flag": "--listen-host",
+              "desc": "Tinglash IP manzili."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "mitmdump -m socks5 --listen-host 10.0.0.1 -p 1080"
+        },
+        "en": {
+          "summary": "Starts a SOCKS5 proxy on the specified address and port.",
+          "flags": [
+            {
+              "flag": "-m socks5",
+              "desc": "SOCKS5 proxy mode."
+            },
+            {
+              "flag": "--listen-host",
+              "desc": "Listen IP address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            }
+          ],
+          "example": "mitmdump -m socks5 --listen-host 10.0.0.1 -p 1080"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5PY9FQZZFD7S1ZCNPC",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Upstream proksi rejimini sozlash",
+        "en": "Configure upstream proxy mode"
+      },
+      "command": "mitmdump -m upstream:{{URL}} --upstream-auth {{USER}}:pass",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikni yuqori proksi orqali autentifikatsiya bilan yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "-m upstream",
+              "desc": "Upstream proksi rejimi."
+            },
+            {
+              "flag": "--upstream-auth",
+              "desc": "Upstream autentifikatsiya ma'lumotlari."
+            }
+          ],
+          "example": "mitmdump -m upstream:http://10.0.0.2:8080 --upstream-auth admin:pass"
+        },
+        "en": {
+          "summary": "Forwards traffic through an upstream proxy with authentication.",
+          "flags": [
+            {
+              "flag": "-m upstream",
+              "desc": "Upstream proxy mode."
+            },
+            {
+              "flag": "--upstream-auth",
+              "desc": "Upstream proxy credentials."
+            }
+          ],
+          "example": "mitmdump -m upstream:http://10.0.0.2:8080 --upstream-auth admin:pass"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5Q2CDFPCPBC32VTBBF",
+      "category": "rewriting-and-ssl",
+      "title": {
+        "uz": "Masofaviy resursni lokal faylga xaritalash (--map-local)",
+        "en": "Map remote resources to a local file (--map-local)"
+      },
+      "command": "mitmdump --map-local '/~d {{DOMAIN}}/app.js/{{FILE}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy resurs so'roviga lokal fayl mazmunini qaytaradi.",
+          "flags": [
+            {
+              "flag": "--map-local",
+              "desc": "URL regex ni lokal faylga bog'laydi."
+            }
+          ],
+          "example": "mitmdump --map-local '/~d example.com/app.js/local_app.js'"
+        },
+        "en": {
+          "summary": "Serves a local file in place of a matching remote resource.",
+          "flags": [
+            {
+              "flag": "--map-local",
+              "desc": "Maps URL pattern to a local file or directory."
+            }
+          ],
+          "example": "mitmdump --map-local '/~d example.com/app.js/local_app.js'"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5QGFG8JSS0645JVSJW",
+      "category": "traffic-capture-and-replay",
+      "title": {
+        "uz": "Client so'rovlarini fayldan qayta ijro etish (-C)",
+        "en": "Replay client requests from file (-C)"
+      },
+      "command": "mitmdump -C {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan fayldagi mijoz so'rovlarini qayta yuboradi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Mijoz so'rovlarini qayta ijro etuvchi fayl."
+            }
+          ],
+          "example": "mitmdump -C client_flows.mitm"
+        },
+        "en": {
+          "summary": "Replays saved client requests from a flow file.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "File containing client requests to replay."
+            }
+          ],
+          "example": "mitmdump -C client_flows.mitm"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5QH1QBFKSVZ6RZY2WQ",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "Raw TCP va HTTP/2 holatini boshqarish",
+        "en": "Toggle raw TCP and HTTP/2 options"
+      },
+      "command": "mitmdump --no-rawtcp --no-http2",
+      "explanation": {
+        "uz": {
+          "summary": "Raw TCP va HTTP/2 qo'llab-quvvatlashini o'chiradi.",
+          "flags": [
+            {
+              "flag": "--no-rawtcp",
+              "desc": "Raw TCP ulanishlarni o'chiradi."
+            },
+            {
+              "flag": "--no-http2",
+              "desc": "HTTP/2 ni o'chiradi."
+            }
+          ],
+          "example": "mitmdump --no-rawtcp --no-http2"
+        },
+        "en": {
+          "summary": "Disables raw TCP and HTTP/2 support.",
+          "flags": [
+            {
+              "flag": "--no-rawtcp",
+              "desc": "Disables raw TCP connections."
+            },
+            {
+              "flag": "--no-http2",
+              "desc": "Disables HTTP/2."
+            }
+          ],
+          "example": "mitmdump --no-rawtcp --no-http2"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5QSZNCPPNCRCB9GMD4",
+      "category": "proxy-modes-and-ports",
+      "title": {
+        "uz": "TCP hostlarni intercept qilish (--tcp-hosts)",
+        "en": "Intercept generic TCP SSL hosts (--tcp-hosts)"
+      },
+      "command": "mitmdump --tcp-hosts '{{DOMAIN}}' -v",
+      "explanation": {
+        "uz": {
+          "summary": "Mos hostlar uchun generic TCP/SSL ulanishlarini kuzatadi.",
+          "flags": [
+            {
+              "flag": "--tcp-hosts",
+              "desc": "TCP SSL rejimi uchun host naqshi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Aloqa mazmunini logda ko'rsatadi."
+            }
+          ],
+          "example": "mitmdump --tcp-hosts 'api.example.com' -v"
+        },
+        "en": {
+          "summary": "Intercepts matching hosts in generic TCP SSL mode.",
+          "flags": [
+            {
+              "flag": "--tcp-hosts",
+              "desc": "Host pattern for TCP SSL mode."
+            },
+            {
+              "flag": "-v",
+              "desc": "Prints communication contents in verbose mode."
+            }
+          ],
+          "example": "mitmdump --tcp-hosts 'api.example.com' -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5R0AJS2T0686E6YX1D",
+      "category": "basics",
+      "title": {
+        "uz": "mitmweb brauzerni avtomatik ochmasdan ishga tushirish",
+        "en": "Run mitmweb without opening browser (--no-web-open-browser)"
+      },
+      "command": "mitmweb --no-web-open-browser --web-host {{IP}} --web-port {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzerni avtomatik ochmasdan Web UI ni ko'rsatilgan manzil va portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "--no-web-open-browser",
+              "desc": "Brauzerni ochmaydi."
+            },
+            {
+              "flag": "--web-host",
+              "desc": "Web UI manzili."
+            },
+            {
+              "flag": "--web-port",
+              "desc": "Web UI porti."
+            }
+          ],
+          "example": "mitmweb --no-web-open-browser --web-host 10.0.0.1 --web-port 8081"
+        },
+        "en": {
+          "summary": "Starts mitmweb on a specified host and port without launching a browser.",
+          "flags": [
+            {
+              "flag": "--no-web-open-browser",
+              "desc": "Prevents automatic browser launch."
+            },
+            {
+              "flag": "--web-host",
+              "desc": "Web UI host address."
+            },
+            {
+              "flag": "--web-port",
+              "desc": "Web UI port."
+            }
+          ],
+          "example": "mitmweb --no-web-open-browser --web-host 10.0.0.1 --web-port 8081"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5R1Y0WMD9QGN9B7F1Q",
+      "category": "rewriting-and-ssl",
+      "title": {
+        "uz": "Host header asosida URL ko'rsatish va e'tiborsiz oqimlarni saqlash",
+        "en": "Display URL from Host header and record ignored flows"
+      },
+      "command": "mitmdump --showhost --show-ignored-hosts",
+      "explanation": {
+        "uz": {
+          "summary": "URL ni Host header asosida ko'rsatadi va e'tiborsiz qoldirilgan oqimlarni qayd etadi.",
+          "flags": [
+            {
+              "flag": "--showhost",
+              "desc": "Host header'dan URL yasaydi."
+            },
+            {
+              "flag": "--show-ignored-hosts",
+              "desc": "E'tiborsiz oqimlarni saqlaydi."
+            }
+          ],
+          "example": "mitmdump --showhost --show-ignored-hosts"
+        },
+        "en": {
+          "summary": "Constructs displayed URLs from Host headers and records ignored host flows.",
+          "flags": [
+            {
+              "flag": "--showhost",
+              "desc": "Uses Host header to construct URLs."
+            },
+            {
+              "flag": "--show-ignored-hosts",
+              "desc": "Records ignored flows."
+            }
+          ],
+          "example": "mitmdump --showhost --show-ignored-hosts"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5R6H097BC255EF3GTK",
+      "category": "rewriting-and-ssl",
+      "title": {
+        "uz": "Sticky cookie va sticky auth filtrlarini sozlash",
+        "en": "Configure sticky cookie and sticky auth filters"
+      },
+      "command": "mitmdump --stickycookie '~d {{DOMAIN}}' --stickyauth '~d {{DOMAIN}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Mos domen so'rovlari uchun cookie va autentifikatsiya qiymatlarini saqlab boradi.",
+          "flags": [
+            {
+              "flag": "--stickycookie",
+              "desc": "Sticky cookie filtri."
+            },
+            {
+              "flag": "--stickyauth",
+              "desc": "Sticky auth filtri."
+            }
+          ],
+          "example": "mitmdump --stickycookie '~d example.com' --stickyauth '~d example.com'"
+        },
+        "en": {
+          "summary": "Applies sticky cookies and authentication headers across matching requests.",
+          "flags": [
+            {
+              "flag": "--stickycookie",
+              "desc": "Filter expression for sticky cookies."
+            },
+            {
+              "flag": "--stickyauth",
+              "desc": "Filter expression for sticky authentication."
+            }
+          ],
+          "example": "mitmdump --stickycookie '~d example.com' --stickyauth '~d example.com'"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YSDR5RSW6069YASGD8DW6M",
+      "category": "basics",
+      "title": {
+        "uz": "mitmproxy konsol tartibi va sarlavhalarini sozlash",
+        "en": "Configure mitmproxy console layout and headers"
+      },
+      "command": "mitmproxy --console-layout vertical --console-layout-headers",
+      "explanation": {
+        "uz": {
+          "summary": "Terminal interfeysining panel joylashuvini va komponent sarlavhalarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--console-layout",
+              "desc": "Konsol tartibi (horizontal, single, vertical)."
+            },
+            {
+              "flag": "--console-layout-headers",
+              "desc": "Komponent sarlavhalarini ko'rsatadi."
+            }
+          ],
+          "example": "mitmproxy --console-layout vertical --console-layout-headers"
+        },
+        "en": {
+          "summary": "Sets the console pane layout and displays layout component headers.",
+          "flags": [
+            {
+              "flag": "--console-layout",
+              "desc": "Console layout mode."
+            },
+            {
+              "flag": "--console-layout-headers",
+              "desc": "Shows layout component headers."
+            }
+          ],
+          "example": "mitmproxy --console-layout vertical --console-layout-headers"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
