@@ -35,6 +35,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "dns-record-checks",
+      "order": 10,
+      "name": {
+        "uz": "DNS yozuvlari va zona tekshiruvi",
+        "en": "DNS Records and Zone Checks"
+      }
+    },
+    {
+      "slug": "subdomain-bruteforce",
+      "order": 10,
+      "name": {
+        "uz": "Subdomen brute-force",
+        "en": "Subdomain Brute-Force"
+      }
+    },
+    {
+      "slug": "dns-resolution-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "DNS resolve va wildcard filtrlash",
+        "en": "DNS Resolution and Wildcard Filtering"
+      }
+    },
+    {
+      "slug": "subdomain-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Subdomen qidirish va chiqish",
+        "en": "Subdomain Discovery and Output"
+      }
     }
   ],
   "commands": [
@@ -64,6 +96,393 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YG0B0VXX45T8C9HCMD462K",
+      "category": "subdomain-bruteforce",
+      "title": {
+        "uz": "Wordlist yordamida subdomenlarni aniqlash va wildcard filtrlash",
+        "en": "Brute-force subdomains with a wordlist and filter wildcards"
+      },
+      "command": "puredns bruteforce {{WORDLIST}} {{DOMAIN}} -r {{FILE}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun wordlist asosida subdomenlarni tekshiradi va soxta wildcard javoblarni chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "puredns bruteforce wordlist.txt example.com -r resolvers.txt -w subs.txt"
+        },
+        "en": {
+          "summary": "Enumerates subdomains for a domain using a wordlist while filtering out wildcard responses.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "puredns bruteforce wordlist.txt example.com -r resolvers.txt -w subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YG0B0VY1209YCGP01B305J",
+      "category": "dns-resolution-and-filtering",
+      "title": {
+        "uz": "Fayldagi subdomen ro'yxatini resolve qilish va wildcard'larni tozalash",
+        "en": "Resolve a list of subdomains and filter wildcards"
+      },
+      "command": "puredns resolve {{FILE}} -r {{WORDLIST}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi subdomenlarni DNS orqali tekshirib, faol va wildcard bo'lmagan yozuvlarni saqlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "puredns resolve candidates.txt -r resolvers.txt -w resolved.txt"
+        },
+        "en": {
+          "summary": "Resolves candidate subdomains from a file and filters out wildcard entries.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "DNS resolvers file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "puredns resolve candidates.txt -r resolvers.txt -w resolved.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YG4KQN0P54SN69HMRE049Y",
+      "category": "dns-resolution-and-filtering",
+      "title": {
+        "uz": "Stdin orqali kelgan subdomenlarni resolve qilib wildcard'larni filtrlash",
+        "en": "Resolve subdomains from stdin and filter wildcard responses"
+      },
+      "command": "cat {{FILE}} | puredns resolve -r {{WORDLIST}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Stdin quvuri orqali berilgan subdomen ro'yxatini DNS bo'yicha tekshirib, wildcard javoblarsiz toza natijani faylga yozadi. Boshqa subdomen vositalari chiqishini darhol tekshirishda qulay.",
+          "flags": [
+            {
+              "flag": "resolve",
+              "desc": "Kiruvchi subdomen ro'yxatini DNS orqali hal qilib filtrlaydi."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "cat candidates.txt | puredns resolve -r resolvers.txt -w live_subs.txt"
+        },
+        "en": {
+          "summary": "Reads candidate subdomains from stdin, resolves them via DNS, and writes non-wildcard results to a file. Useful when chaining subdomain enumeration tools in a pipeline.",
+          "flags": [
+            {
+              "flag": "resolve",
+              "desc": "Resolves input subdomains and filters out wildcard records."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "cat candidates.txt | puredns resolve -r resolvers.txt -w live_subs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YG4KQP1Y4ZMQ36P2W7R6A9",
+      "category": "subdomain-bruteforce",
+      "title": {
+        "uz": "Subdomen brute-force natijalarini boshqa vositaga pipe orqali uzatish",
+        "en": "Pipe bruteforced subdomains into a downstream HTTP probe"
+      },
+      "command": "puredns bruteforce {{WORDLIST}} {{DOMAIN}} -r {{FILE}} -q | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun subdomen brute-force qilib, wildcard'lardan tozalangan natijalarni darhol HTTP tekshiruv vositasiga uzatadi. Faol veb-subdomenlarni tez topishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Wordlist asosida subdomenlarni qidiradi."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-q",
+              "desc": "Ortiqcha statistikani chiqarmay, faqat subdomenlarni beradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Yakuniy natija saqlanadigan fayl."
+            }
+          ],
+          "example": "puredns bruteforce wordlist.txt example.com -r resolvers.txt -q | httpx -silent -o web_subs.txt"
+        },
+        "en": {
+          "summary": "Bruteforces subdomains for a target domain, filters wildcards, and streams clean hosts into an HTTP prober. Useful for quickly identifying live web services.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Enumerates subdomains using a wordlist."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-q",
+              "desc": "Suppresses extra progress output for clean piping."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path for downstream results."
+            }
+          ],
+          "example": "puredns bruteforce wordlist.txt example.com -r resolvers.txt -q | httpx -silent -o web_subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YG4KQQ9BA2N7E1JT4N22NY",
+      "category": "dns-resolution-and-filtering",
+      "title": {
+        "uz": "Wildcard filtrlash bilan resolve qilingan unikal subdomenlar sonini hisoblash",
+        "en": "Count unique resolved subdomains after wildcard filtering"
+      },
+      "command": "puredns resolve {{FILE}} -r {{WORDLIST}} -q | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi subdomenlarni resolve qilib, wildcard yozuvlarni olib tashlagach unikal subdomenlar sonini hisoblaydi. Enumeratsiya samaradorligini baholashda qulay.",
+          "flags": [
+            {
+              "flag": "resolve",
+              "desc": "Subdomenlarni tekshirib wildcard'larni filtrlaydi."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-q",
+              "desc": "Faqat subdomen satrlarini chiqaradi."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Unikal subdomenlar sonini sanaydi."
+            }
+          ],
+          "example": "puredns resolve candidates.txt -r resolvers.txt -q | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Resolves candidate subdomains, removes wildcard entries, and counts unique valid hostnames. Helpful for gauging enumeration coverage before deeper scanning.",
+          "flags": [
+            {
+              "flag": "resolve",
+              "desc": "Resolves domains and filters wildcard responses."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-q",
+              "desc": "Prints clean host lines for piping."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts unique resulting lines."
+            }
+          ],
+          "example": "puredns resolve candidates.txt -r resolvers.txt -q | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YG52CQK580ECYGGYPHSSR0",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Go' (GO) DNS yozuvlarini qidirish",
+        "en": "Search for Go (GO) DNS records"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -t go",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bilan bog'liq qo'shimcha DNS yozuvlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "-t go",
+              "desc": "Go tekshiruv turini tanlaydi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t go"
+        },
+        "en": {
+          "summary": "Checks additional DNS record groupings for a target domain.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-t go",
+              "desc": "Selects Go check type."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t go"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YG52CRENB76ZGHCCFM5MAQ",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "DNS cache snooping tekshiruvini o'tkazish",
+        "en": "Run DNS cache snooping checks"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -D {{WORDLIST}} -t snoop -n {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan DNS server keshidagi yozuvlar holatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-t snoop",
+              "desc": "Cache snooping rejimini yoqadi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Tekshiriladigan DNS server IP manzili."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -t snoop -n 10.0.0.1"
+        },
+        "en": {
+          "summary": "Checks cached record presence on a specified DNS server.",
+          "flags": [
+            {
+              "flag": "-t snoop",
+              "desc": "Enables cache snooping mode."
+            },
+            {
+              "flag": "-n",
+              "desc": "Target DNS server IP."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -t snoop -n 10.0.0.1"
+        }
+      },
+      "targets": [
+        "domain",
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

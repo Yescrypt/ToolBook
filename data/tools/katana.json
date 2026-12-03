@@ -24,6 +24,10 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y katana"
+      },
+      {
         "method": "go",
         "command": "go install github.com/projectdiscovery/katana/cmd/katana@latest"
       },
@@ -4496,6 +4500,895 @@
         "beginner"
       ],
       "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM1BBCYBWR0HHF34VNW",
+      "category": "basics",
+      "title": {
+        "uz": "Vergul bilan ajratilgan bir nechta URL manzilni bir vaqtda krauling qilish",
+        "en": "Crawl multiple comma-separated target URLs in a single command"
+      },
+      "command": "katana -u {{URL}},https://api.example.com -d 2 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta -u bayrog'i orqali vergul bilan ajratilgan bir nechta URL'ni krauling qiladi. Qisqa ro'yxatdagi asosiy va API hostlarni tezda tekshirishda foydali.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Vergul bilan ajratilgan nishon URL'lar."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija havolalarini chiqaradi."
+            }
+          ],
+          "example": "katana -u https://example.com,https://api.example.com -d 2 -silent"
+        },
+        "en": {
+          "summary": "Crawls multiple comma-separated URLs passed to -u in one run. Handy when quickly checking a small set of main and API entry points.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Comma-separated target URLs."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs discovered URLs only."
+            }
+          ],
+          "example": "katana -u https://example.com,https://api.example.com -d 2 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM2XJFD58AYE6NWMXGG",
+      "category": "basics",
+      "title": {
+        "uz": "Stdin quvuri (pipe) orqali URL ro'yxatini krauling qilish",
+        "en": "Crawl URLs streamed via standard input (stdin)"
+      },
+      "command": "cat {{FILE}} | katana -c {{THREADS}} -d 2 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl yoki boshqa vositadan kelayotgan URL oqimini stdin orqali qabul qilib krauling qiladi. Bash pipeline'larida vaqtinchalik faylsiz ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Bir vaqtdagi parallel so'rov oqimlari soni."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Qo'shimcha matnlarni chiqarmaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "cat urls.txt | katana -c 20 -d 2 -silent -o piped_urls.txt"
+        },
+        "en": {
+          "summary": "Reads target URLs piped through stdin and crawls them concurrently. Useful in shell pipelines without creating intermediate files.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent fetchers."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses banner and log noise."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "cat urls.txt | katana -c 20 -d 2 -silent -o piped_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM4THY111VN4JT650HW",
+      "category": "basics",
+      "title": {
+        "uz": "Maxsus DNS resolverlar (-r) va parallel host ishlov (-p) bilan krauling",
+        "en": "Crawl with custom DNS resolvers (-r) and host parallelism (-p)"
+      },
+      "command": "katana -list {{FILE}} -r {{WORDLIST}} -p {{THREADS}} -c 20 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlarini belgilangan resolver ro'yxati orqali bajaradi va bir vaqtda bir nechta nishonni parallel qayta ishlaydi. Ko'p domenli skanlarda DNS cheklovlarini kamaytirish uchun kerak.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishon URL'lar fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "Maxsus DNS resolver fayli yoki ro'yxati."
+            },
+            {
+              "flag": "-p",
+              "desc": "Bir vaqtda ishlanadigan parallel input/host soni."
+            },
+            {
+              "flag": "-c",
+              "desc": "Har bir oqimdagi parallel so'rovlar soni."
+            }
+          ],
+          "example": "katana -list targets.txt -r resolvers.txt -p 15 -c 20 -silent"
+        },
+        "en": {
+          "summary": "Uses custom DNS resolvers while processing multiple target inputs in parallel. Helps scale multi-host crawling and avoid single-resolver bottlenecks.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input file of target URLs."
+            },
+            {
+              "flag": "-r",
+              "desc": "Custom DNS resolver file or list."
+            },
+            {
+              "flag": "-p",
+              "desc": "Number of concurrent inputs processed."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent fetchers."
+            }
+          ],
+          "example": "katana -list targets.txt -r resolvers.txt -p 15 -c 20 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM5M9Z5ZS35Y5MWJJH0",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Krauling davomiyligini vaqt bo'yicha (-ct) cheklab ishlash",
+        "en": "Cap crawl runtime per target using crawl duration (-ct)"
+      },
+      "command": "katana -u {{URL}} -d 4 -jc -ct 120 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling jarayonini ko'rsatilgan soniya bilan cheklab, katta yoki cheksiz sahifalarda jarayonning haddan tashqari cho'zilishining oldini oladi. Avtomatlashtirilgan skanlarda vaqt nazorati uchun kerak.",
+          "flags": [
+            {
+              "flag": "-ct",
+              "desc": "Maksimal krauling davomiyligi (sekundlarda)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -jc -ct 120 -silent -o timed_crawl.txt"
+        },
+        "en": {
+          "summary": "Stops crawling after a set number of seconds so large or dynamic sites do not stall automated pipelines. Useful when bounding scan time per target.",
+          "flags": [
+            {
+              "flag": "-ct",
+              "desc": "Maximum crawl duration in seconds."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -jc -ct 120 -silent -o timed_crawl.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM6JCKDD0TB58MRAN6A",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "O'xshash dinamik yo'llarni normallashtirib (-fsu) ortiqcha aylanishni kamaytirish",
+        "en": "Normalize variable path segments (-fsu) to skip near-duplicate URLs"
+      },
+      "command": "katana -u {{URL}} -d 4 -fsu -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ID, UUID yoki sana kabi o'zgaruvchan path qismlarini normallashtirib, bir xil shablondagi minglab sahifalarni takror-takror krauling qilmaydi. Katta katalog yoki post arxivlarida tezlikni oshiradi.",
+          "flags": [
+            {
+              "flag": "-fsu",
+              "desc": "O'zgaruvchan path segmentlarini normallashtirib o'xshash URL'larni filtrlaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -fsu -silent -o normalized.txt"
+        },
+        "en": {
+          "summary": "Normalizes dynamic path segments like IDs or UUIDs and learns repeating patterns to avoid crawling redundant pages. Helpful on large blogs, feeds, or record listings.",
+          "flags": [
+            {
+              "flag": "-fsu",
+              "desc": "Filters similar URLs by normalizing variable path segments."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -fsu -silent -o normalized.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM6PJ02Y2BA7EN5CQRN",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Doirani ildiz domen (rdn) bo'yicha cheklab barcha subdomenlarni qamrab olish",
+        "en": "Scope crawling to the root domain (rdn) across subdomains"
+      },
+      "command": "katana -u {{URL}} -fs rdn -d 3 -jc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Kraulingni berilgan ildiz domen va uning subdomenlari doirasida ushlab turadi. Asosiy sayt va subdomenlardagi o'zaro bog'langan endpoint'larni bir joyda yig'ishda foydali.",
+          "flags": [
+            {
+              "flag": "-fs",
+              "desc": "Doira maydoni: rdn (ildiz domen va subdomenlar)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            }
+          ],
+          "example": "katana -u https://example.com -fs rdn -d 3 -jc -silent"
+        },
+        "en": {
+          "summary": "Scopes crawling to the root domain name and its subdomains while staying off unrelated external domains. Useful for mapping interconnected endpoints across a root domain.",
+          "flags": [
+            {
+              "flag": "-fs",
+              "desc": "Sets predefined scope field such as rdn."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            }
+          ],
+          "example": "katana -u https://example.com -fs rdn -d 3 -jc -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM7W0J7PC488EAPM3F9",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Faqat unikal katalog (-f udir) va fayl nomlarini (-f ufile) ajratib olish",
+        "en": "Extract unique directories (-f udir) and unique files (-f ufile)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -f udir,ufile -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling davomida topilgan unikal kataloglar va fayl URL'larini ajratib oladi. Keyingi bosqichda wordlist tuzish yoki maxfiy fayllarni tekshirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Chiqariladigan maydonlar: udir (unikal katalog) va ufile (unikal fayl)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -f udir,ufile -silent -o dirs_files.txt"
+        },
+        "en": {
+          "summary": "Extracts unique directory and file URLs discovered during crawling. Useful for targeted content discovery, wordlist building, or backup/config file hunting.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Selects output fields such as udir and ufile."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -f udir,ufile -silent -o dirs_files.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRM83P7WMJ4HH381R384",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Parametr kalit-qiymat juftliklarini (-f kv) va kalitlarni (-f key) chiqarish",
+        "en": "Extract parameter key-value pairs (-f kv) and parameter keys (-f key)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -f kv -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan URL'lardagi query parametr kalit va qiymatlarini ajratib oladi. Parametr nomi bo'yicha tahlil qilish yoki maxsus test ro'yxatini shakllantirishda kerak.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Chiqish maydoni (masalan kv yoki key)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -f kv -silent -o params_kv.txt"
+        },
+        "en": {
+          "summary": "Extracts parameter key-value pairs found across crawled URLs. Useful for inspecting input parameters and preparing parameter-focused security checks.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Filters output to a field such as kv."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -f kv -silent -o params_kv.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRMB1S99S1PFK4A1MV2S",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Fayldagi Cookie va headerlar (-H) hamda proksi (-proxy) bilan autentifikatsiyalangan krauling",
+        "en": "Authenticated crawl with header/cookie file (-H) and upstream proxy (-proxy)"
+      },
+      "command": "katana -u {{URL}} -H {{FILE}} -proxy http://127.0.0.1:8080 -d 3 -jc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi Cookie yoki token sarlavhalari bilan autentifikatsiyalangan sahifalarni krauling qiladi va trafikni lokal proksiga yo'naltiradi. Faqat tizimga kirganda ko'rinadigan sahifalarni tahlil qilishda foydali.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Cookie yoki HTTP headerlar saqlangan fayl."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "So'rovlar yuboriladigan HTTP/SOCKS proksi manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            }
+          ],
+          "example": "katana -u https://example.com -H headers.txt -proxy http://127.0.0.1:8080 -d 3 -jc -silent"
+        },
+        "en": {
+          "summary": "Sends session cookies or custom headers from a file while routing traffic through a proxy such as Burp Suite. Useful for mapping authenticated areas and reviewing requests manually.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Custom header string or file containing headers/cookies."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Upstream proxy URL for outbound crawl requests."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            }
+          ],
+          "example": "katana -u https://example.com -H headers.txt -proxy http://127.0.0.1:8080 -d 3 -jc -silent"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRMCBS46K78ZCFT9FV6B",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejimda (-hl) login ma'lumotlari (-al) bilan sahifaga kirib krauling qilish",
+        "en": "Headless crawl (-hl) with automatic form login credentials (-al)"
+      },
+      "command": "katana -hl -u {{URL}} -al '{{USER}}:{{PASSLIST}}' -d 3 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Headless brauzerda oddiy login formasini aniqlab, ko'rsatilgan login va parol bilan kiradi va sessiya davomida ichki sahifalarni krauling qiladi. Autentifikatsiya talab qiluvchi veb-ilovalarni tekshirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless brauzer krauling rejimini yoqadi."
+            },
+            {
+              "flag": "-al",
+              "desc": "Avtomatik login uchun username:password qiymati."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -hl -u https://example.com/login -al 'testuser:TestPass123!' -d 3 -silent"
+        },
+        "en": {
+          "summary": "Launches headless crawling and attempts automatic form authentication using supplied credentials before exploring reachable pages. Helpful for simple login forms in authorized testing.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Enables headless browser crawling."
+            },
+            {
+              "flag": "-al",
+              "desc": "Credentials in username:password format for form login."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            }
+          ],
+          "example": "katana -hl -u https://example.com/login -al 'testuser:TestPass123!' -d 3 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRMDH68GNYRDQ75XBRHK",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejimda yozib olingan login ssenariysi (-rf) bilan krauling qilish",
+        "en": "Headless crawl (-hl) replaying a recorded login flow (-rf)"
+      },
+      "command": "katana -hl -u {{URL}} -rf {{FILE}} -al '{{USER}}:{{PASSLIST}}' -d 3 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzerda yozib olingan login qadamlarini (-rf) qayta ijro etib, sessiya cookie yoki web storage o'zgargach sahifalarni krauling qiladi. Ko'p bosqichli yoki SPA login oqimlari uchun foydali.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless brauzer rejimini yoqadi."
+            },
+            {
+              "flag": "-rf",
+              "desc": "Yozib olingan login/harakat ssenariysi fayli."
+            },
+            {
+              "flag": "-al",
+              "desc": "Ssenariydagi username va password o'rinbosarlari uchun qiymat."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            }
+          ],
+          "example": "katana -hl -u https://example.com/app -rf login_flow.json -al 'testuser:TestPass123!' -d 3 -silent"
+        },
+        "en": {
+          "summary": "Replays a recorded authentication flow in headless Chrome to establish session state before crawling target pages. Useful for multi-step or SPA login flows.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Enables headless browser crawling."
+            },
+            {
+              "flag": "-rf",
+              "desc": "Path to recorded flow file."
+            },
+            {
+              "flag": "-al",
+              "desc": "Credentials passed into recorded flow placeholders."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            }
+          ],
+          "example": "katana -hl -u https://example.com/app -rf login_flow.json -al 'testuser:TestPass123!' -d 3 -silent"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRMEHMG4SKVTBCGRG4GG",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Keraksiz statik kengaytmalarni (-ef) va regex naqshlarini (-fr) chiqarib tashlab krauling",
+        "en": "Exclude static extensions (-ef) and regex patterns (-fr) from crawl output"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -ef css,png,jpg,jpeg,gif,svg,woff,woff2 -fr '/(logout|signout)/' -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Rasm, shrift va CSS kabi statik fayllarni (-ef) hamda logout kabi yo'llarni (-fr) chiqishdan olib tashlaydi. Foydali sahifa va endpoint'larni shovqinsiz ko'rishda yordam beradi.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Chiqarib tashlanadigan fayl kengaytmalari ro'yxati."
+            },
+            {
+              "flag": "-fr",
+              "desc": "Mos kelgan URL'larni filtrlab olib tashlaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -ef css,png,jpg,jpeg,gif,svg,woff,woff2 -fr '/(logout|signout)/' -silent"
+        },
+        "en": {
+          "summary": "Filters out static asset extensions and unwanted URL patterns such as logout routes. Helps keep crawl results focused on interesting pages and API endpoints.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Excludes URLs ending with listed extensions."
+            },
+            {
+              "flag": "-fr",
+              "desc": "Filters out URLs matching the regular expression."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -ef css,png,jpg,jpeg,gif,svg,woff,woff2 -fr '/(logout|signout)/' -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRMFNN5J8FAFJ784ERR8",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "So'rovlar orasiga kechikish (-rd) qo'yib sekin va ehtiyotkor krauling qilish",
+        "en": "Crawl with per-request delay (-rd) to slow down traffic"
+      },
+      "command": "katana -u {{URL}} -d 2 -rd 2 -c 3 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'rov orasida belgilangan soniya kutadi va oqimlar sonini kamaytiradi. Server yuklamasini oshirmaslik yoki rate-limit/WAF blokirovkasini yumshatishda foydali.",
+          "flags": [
+            {
+              "flag": "-rd",
+              "desc": "So'rovlar orasidagi kutish vaqti (sekundlarda)."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -d 2 -rd 2 -c 3 -silent -o slow_crawl.txt"
+        },
+        "en": {
+          "summary": "Adds a delay between requests and lowers concurrency to reduce load on the target. Helpful when testing sensitive or rate-limited environments.",
+          "flags": [
+            {
+              "flag": "-rd",
+              "desc": "Delay between requests in seconds."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent fetchers."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 2 -rd 2 -c 3 -silent -o slow_crawl.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFFRMG2RGGDCKT8S1J9HGB",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Topilgan endpoint'larni Nuclei shablonlari bilan zanjirlab zaifliklarni tekshirish",
+        "en": "Pipe crawled endpoints into Nuclei to scan for vulnerabilities"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | sort -u | nuclei -t http/vulnerabilities/ -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katana topgan unikal sahifa va JS endpoint'larni Nuclei'ga uzatib, tegishli HTTP zaiflik shablonlari bilan tekshiradi. Faqat bosh sahifani emas, aniq topilgan yo'llarni skanerlashda samarali.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni olib tashlaydi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Nuclei shablonlar katalogi yoki fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Nuclei natijasini saqlash fayli."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u | nuclei -t http/vulnerabilities/ -o nuclei_findings.txt"
+        },
+        "en": {
+          "summary": "Sends deduplicated endpoints discovered by Katana into Nuclei to test discovered paths against HTTP vulnerability templates. Focuses scanning on actual reachable routes and JS endpoints.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs before scanning."
+            },
+            {
+              "flag": "-t",
+              "desc": "Nuclei template directory or file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file for Nuclei results."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u | nuclei -t http/vulnerabilities/ -o nuclei_findings.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
       "author": "local",
       "created": "2026-12-03",
       "updated": "2026-12-03"

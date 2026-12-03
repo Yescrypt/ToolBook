@@ -31,11 +31,35 @@
   },
   "categories": [
     {
+      "slug": "account-and-utils",
+      "order": 10,
+      "name": {
+        "uz": "Sozlamalar, API va yordamchi buyruqlar",
+        "en": "Configuration, API, and Utilities"
+      }
+    },
+    {
       "slug": "basics",
       "order": 10,
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "host-and-search",
+      "order": 20,
+      "name": {
+        "uz": "Host ma'lumotlari va qidiruv",
+        "en": "Host Lookup and Search"
+      }
+    },
+    {
+      "slug": "export-and-parse",
+      "order": 30,
+      "name": {
+        "uz": "Eksport qilish va natijalarni ajratish",
+        "en": "Exporting and Parsing Results"
       }
     }
   ],
@@ -67,6 +91,379 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YGEM0Y57ACPTJKGG6E6MV1",
+      "category": "host-and-search",
+      "title": {
+        "uz": "Host ma'lumotlarini tarixiy o'zgarishlar (--history) bilan tekshirish",
+        "en": "Inspect host information including historical banner changes (--history)"
+      },
+      "command": "shodan host --history {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzilga tegishli joriy va avvalgi servis bannerlari hamda port o'zgarishlarini ko'rsatadi. Vaqt o'tishi bilan ochilgan yoki yopilgan xizmatlarni tahlil qilishda foydali.",
+          "flags": [
+            {
+              "flag": "host",
+              "desc": "IP manzil ma'lumotlarini oladi."
+            },
+            {
+              "flag": "--history",
+              "desc": "Tarixiy banner va port yozuvlarini ham qo'shadi."
+            }
+          ],
+          "example": "shodan host --history 10.0.0.1"
+        },
+        "en": {
+          "summary": "Displays historical service banners and port changes recorded for an IP address alongside current data. Helpful for spotting previously exposed services.",
+          "flags": [
+            {
+              "flag": "host",
+              "desc": "Retrieves host information for the IP."
+            },
+            {
+              "flag": "--history",
+              "desc": "Includes historical banner records."
+            }
+          ],
+          "example": "shodan host --history 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM0YF1VJGDKH5RD5YCE2",
+      "category": "host-and-search",
+      "title": {
+        "uz": "Domen filtri orqali Shodan'dan mos host va servislarni qidirish",
+        "en": "Search Shodan using hostname/domain query filters"
+      },
+      "command": "shodan search --fields ip_str,port,org,hostnames --limit {{THREADS}} \"hostname:{{DOMAIN}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen yoki subdomen bilan bog'liq Shodan yozuvlarini qidirib, faqat kerakli maydonlarni jadval ko'rinishida chiqaradi. Tashqi ko'rinadigan port va servislarni tez ko'rishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "search",
+              "desc": "Shodan qidiruv so'rovini bajaradi."
+            },
+            {
+              "flag": "--fields",
+              "desc": "Chiqariladigan maydonlar ro'yxati."
+            },
+            {
+              "flag": "--limit",
+              "desc": "Qaytariladigan natijalar soni chegarasi."
+            }
+          ],
+          "example": "shodan search --fields ip_str,port,org,hostnames --limit 100 \"hostname:example.com\""
+        },
+        "en": {
+          "summary": "Queries Shodan for records matching a target hostname or domain and prints selected fields. Useful for quickly mapping exposed ports and services associated with a domain.",
+          "flags": [
+            {
+              "flag": "search",
+              "desc": "Runs a Shodan search query."
+            },
+            {
+              "flag": "--fields",
+              "desc": "Comma-separated fields to display."
+            },
+            {
+              "flag": "--limit",
+              "desc": "Maximum number of results to return."
+            }
+          ],
+          "example": "shodan search --fields ip_str,port,org,hostnames --limit 100 \"hostname:example.com\""
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM0YS4HG6NS1PVB0ETND",
+      "category": "account-and-utils",
+      "title": {
+        "uz": "Shodan API kalitini CLI'ga ulash va sozlash",
+        "en": "Initialize and configure the Shodan CLI API key"
+      },
+      "command": "shodan init {{USER}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shodan hisobidagi API kalitni mahalliy CLI konfiguratsiyasiga saqlaydi. Boshqa Shodan buyruqlarini ishlatishdan oldin bir marta bajariladi.",
+          "flags": [
+            {
+              "flag": "init",
+              "desc": "API kalitni saqlab CLI'ni ishga tayyorlaydi."
+            }
+          ],
+          "example": "shodan init YOUR_SHODAN_API_KEY"
+        },
+        "en": {
+          "summary": "Saves your Shodan API key to the local CLI configuration so search, host lookup, and download commands can authenticate.",
+          "flags": [
+            {
+              "flag": "init",
+              "desc": "Initializes the CLI with a Shodan API key."
+            }
+          ],
+          "example": "shodan init YOUR_SHODAN_API_KEY"
+        }
+      },
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM0ZAJ44FTN9RQDDYQTX",
+      "category": "host-and-search",
+      "title": {
+        "uz": "CIDR tarmoq diapazoni bo'yicha Shodan'dan ochiq port va servislarni qidirish",
+        "en": "Search Shodan across a CIDR network range"
+      },
+      "command": "shodan search --fields ip_str,port,product --limit {{THREADS}} \"net:{{CIDR}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan CIDR diapazonidagi IP manzillar bo'yicha Shodan'da indekslangan port va dasturiy ta'minotlarni ko'rsatadi. Katta tarmoq blokini aktiv port skansiz dastlabki baholashda foydali.",
+          "flags": [
+            {
+              "flag": "search",
+              "desc": "Shodan bazasida qidiruv bajaradi."
+            },
+            {
+              "flag": "--fields",
+              "desc": "Ko'rsatiladigan maydonlar (ip_str, port, product)."
+            },
+            {
+              "flag": "--limit",
+              "desc": "Natijalar soni chegarasi."
+            }
+          ],
+          "example": "shodan search --fields ip_str,port,product --limit 200 \"net:10.0.0.0/24\""
+        },
+        "en": {
+          "summary": "Searches Shodan for indexed services and open ports within a CIDR range. Helpful for initial passive assessment of a network block without sending direct scan packets.",
+          "flags": [
+            {
+              "flag": "search",
+              "desc": "Executes a Shodan search."
+            },
+            {
+              "flag": "--fields",
+              "desc": "Fields to print in output."
+            },
+            {
+              "flag": "--limit",
+              "desc": "Maximum number of matching banners to retrieve."
+            }
+          ],
+          "example": "shodan search --fields ip_str,port,product --limit 200 \"net:10.0.0.0/24\""
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM0ZS64V4NBRF6S3B7Y4",
+      "category": "host-and-search",
+      "title": {
+        "uz": "Qidiruv natijalari bo'yicha umumiy yozuvlar sonini (-c / --count) tekshirish",
+        "en": "Get total result count for a Shodan search query (--count)"
+      },
+      "command": "shodan count \"hostname:{{DOMAIN}} port:{{PORT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan qidiruv filtri bo'yicha Shodan'da nechta mos yozuv borligini query kredit sarflamasdan ko'rsatadi. Qidiruv hajmini oldindan baholashda qulay.",
+          "flags": [
+            {
+              "flag": "count",
+              "desc": "Mos keluvchi natijalar sonini qaytaradi."
+            }
+          ],
+          "example": "shodan count \"hostname:example.com port:443\""
+        },
+        "en": {
+          "summary": "Returns the number of matching results for a query in Shodan without consuming query credits. Useful for sizing a search before downloading or listing banners.",
+          "flags": [
+            {
+              "flag": "count",
+              "desc": "Returns the total matching count for the query."
+            }
+          ],
+          "example": "shodan count \"hostname:example.com port:443\""
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM100Y257EM5RAQ7PBCQ",
+      "category": "account-and-utils",
+      "title": {
+        "uz": "Domenning DNS yozuvlari va subdomenlarini Shodan orqali ko'rish",
+        "en": "Query Shodan DNS data for a target domain"
+      },
+      "command": "shodan domain {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun Shodan'da qayd etilgan DNS yozuvlari, subdomenlar va IP bog'lanishlarini ko'rsatadi. Domen infratuzilmasini passiv aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "domain",
+              "desc": "Domen bo'yicha DNS va subdomen ma'lumotlarini qaytaradi."
+            }
+          ],
+          "example": "shodan domain example.com"
+        },
+        "en": {
+          "summary": "Retrieves DNS records, subdomains, and IP associations known to Shodan for a target domain. Useful for passive domain footprinting.",
+          "flags": [
+            {
+              "flag": "domain",
+              "desc": "Fetches DNS and subdomain details for a domain."
+            }
+          ],
+          "example": "shodan domain example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM10G5TTHKKQ9DEZV4JM",
+      "category": "account-and-utils",
+      "title": {
+        "uz": "Tashqi IP manzilni va Shodan hisobidagi query/scan kreditlarini tekshirish",
+        "en": "Check external IP and remaining Shodan query/scan credits"
+      },
+      "command": "shodan myip && shodan info",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoqdan ko'rinadigan tashqi IP manzilni aniqlaydi va Shodan hisobidagi qolgan qidiruv/skan kreditlarini ko'rsatadi. Ish jarayonini rejalashtirishda foydali.",
+          "flags": [
+            {
+              "flag": "myip",
+              "desc": "Tashqi IP manzilni chiqaradi."
+            },
+            {
+              "flag": "info",
+              "desc": "Hisob ma'lumotlari va qolgan kreditlarni ko'rsatadi."
+            }
+          ],
+          "example": "shodan myip && shodan info"
+        },
+        "en": {
+          "summary": "Displays your external IP address and checks remaining Shodan query and scan credits. Helpful before running large searches.",
+          "flags": [
+            {
+              "flag": "myip",
+              "desc": "Prints your external IP address."
+            },
+            {
+              "flag": "info",
+              "desc": "Shows account plan and credit balance."
+            }
+          ],
+          "example": "shodan myip && shodan info"
+        }
+      },
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YGEM10NV4B40S5N6008CBM",
+      "category": "export-and-parse",
+      "title": {
+        "uz": "Yuklab olingan Shodan faylini CSV yoki boshqa formatga eksport qilish",
+        "en": "Convert a downloaded Shodan file to CSV format"
+      },
+      "command": "shodan convert {{FILE}} csv",
+      "explanation": {
+        "uz": {
+          "summary": "Yuklab olingan Shodan JSON arxivini jadval ko'rinishidagi CSV faylga aylantiradi. Hisobot tayyorlash yoki elektron jadvallarda tahlil qilishda qulay.",
+          "flags": [
+            {
+              "flag": "convert",
+              "desc": "Shodan ma'lumot faylini ko'rsatilgan formatga o'tkazadi."
+            }
+          ],
+          "example": "shodan convert example_hosts.json.gz csv"
+        },
+        "en": {
+          "summary": "Converts a downloaded Shodan archive into CSV format for spreadsheet review or reporting workflows.",
+          "flags": [
+            {
+              "flag": "convert",
+              "desc": "Converts a Shodan data file to the target format."
+            }
+          ],
+          "example": "shodan convert example_hosts.json.gz csv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
