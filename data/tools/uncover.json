@@ -35,6 +35,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "search-engine-queries",
+      "order": 10,
+      "name": {
+        "uz": "Qidiruv tizimlari so'rovlari",
+        "en": "Search Engine Queries"
+      }
+    },
+    {
+      "slug": "uncover-pipelines",
+      "order": 10,
+      "name": {
+        "uz": "uncover bilan zanjirli ish oqimlari",
+        "en": "uncover Pipelines and Chaining"
+      }
+    },
+    {
+      "slug": "engines-and-fields",
+      "order": 20,
+      "name": {
+        "uz": "Manbalar va chiqish maydonlari",
+        "en": "Engines and Output Fields"
+      }
+    },
+    {
+      "slug": "output-and-limits",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va limitlar",
+        "en": "Output and Limits"
+      }
     }
   ],
   "commands": [
@@ -62,6 +94,754 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YHVMXMNHGADAKV28DP29QC",
+      "category": "search-engine-queries",
+      "title": {
+        "uz": "IP tarmoq (CIDR) bo'yicha ochiq xostlarni qidirish",
+        "en": "Search exposed hosts within a CIDR range"
+      },
+      "command": "uncover -q 'net:{{CIDR}}' -e shodan,censys -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR diapazonidagi indekslangan xostlarni qidiradi. Tashkilotning IP blokidagi aktivlarni passiv usulda aniqlashda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "CIDR filtri bilan qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Ishlatiladigan qidiruv tizimlari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "uncover -q 'net:10.0.0.0/24' -e shodan,censys -o cidr_hosts.txt"
+        },
+        "en": {
+          "summary": "Searches indexed hosts within a specified CIDR block across selected engines. Helpful for passively mapping assets inside an IP range.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Query string targeting a CIDR range."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engines to query."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'net:10.0.0.0/24' -e shodan,censys -o cidr_hosts.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHVMXMWRJ4DDX3SH3PDG5X",
+      "category": "search-engine-queries",
+      "title": {
+        "uz": "Domen bo'yicha bir nechta qidiruv tizimidan xostlarni topish",
+        "en": "Search hosts for a domain across multiple engines"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,censys,fofa -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan domen uchun bir nechta qidiruv tizimidan natijalarni yig'adi va faylga saqlaydi. Domen bilan bog'liq tashqi xostlarni kengroq qamrab olishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi (domen nomi)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Vergul bilan ajratilgan qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar yoziladigan chiqish fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys,fofa -o uncover_hosts.txt"
+        },
+        "en": {
+          "summary": "Queries multiple search engines for a target domain and writes results to an output file. Useful for broadening external host discovery from public search indexes.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string (target domain)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Comma-separated list of search engines."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys,fofa -o uncover_hosts.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHVMXMYFAEFZTHCB5Z11AS",
+      "category": "engines-and-fields",
+      "title": {
+        "uz": "Chiqish maydonlarini (IP, port, host) sozlab qidirish",
+        "en": "Customize output fields such as IP, port, and host"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan -f ip,port,host -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarda qaysi maydonlar (masalan ip, port, host) chiqarilishini belgilaydi. Keyingi port yoki xizmat tahlili uchun strukturalangan ma'lumot olishda qulay.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimi nomi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Chiqariladigan maydonlar ro'yxati (ip, port, host)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan -f ip,port,host -o fields.txt"
+        },
+        "en": {
+          "summary": "Selects specific output fields such as ip, port, and host for each matched result. Useful for preparing structured host and port lists.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engine to use."
+            },
+            {
+              "flag": "-f",
+              "desc": "Comma-separated fields to output (ip, port, host)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan -f ip,port,host -o fields.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHVMXN2K92ZGXS1QHEG89R",
+      "category": "engines-and-fields",
+      "title": {
+        "uz": "Natijalarni JSON formatda chiqarish",
+        "en": "Output search results in JSON format"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,censys -json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan xost va meta-ma'lumotlarni JSON formatida faylga yozadi. Skriptlar va boshqa vositalar bilan avtomatlashtirilgan ishlov berishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-json",
+              "desc": "Chiqishni JSON formatida beradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -json -o uncover.json"
+        },
+        "en": {
+          "summary": "Writes matched host records and metadata in JSON format. Helpful for automated parsing and integration with scripts.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Comma-separated search engines."
+            },
+            {
+              "flag": "-json",
+              "desc": "Outputs results in JSON format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -json -o uncover.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHVMXNHQ19P73H9J510QN6",
+      "category": "output-and-limits",
+      "title": {
+        "uz": "Natijalar sonini cheklab (limit) tezkor qidirish",
+        "en": "Limit the number of returned search results"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan -l 100 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qaytariladigan natijalar sonini belgilangan limit bilan cheklaydi. API kvotasini tejash yoki katta natijalarda tezkor namuna olishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimi nomi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Qaytariladigan natijalar maksimal soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan -l 100 -o limited.txt"
+        },
+        "en": {
+          "summary": "Caps the number of results returned per query to conserve API quota or get a quick sample. Useful on high-volume search terms.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engine name."
+            },
+            {
+              "flag": "-l",
+              "desc": "Result limit count."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan -l 100 -o limited.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHVMXNZ8FG157MEJFANTVX",
+      "category": "output-and-limits",
+      "title": {
+        "uz": "Jimgina (silent) rejimda faqat natijalarni chiqarish",
+        "en": "Run in silent mode to output only results"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,fofa -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Banner va qo'shimcha xabarlarni yashirib, faqat topilgan natijalarni chiqaradi. Quvur (pipe) yoki boshqa recon vositalari bilan ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha chiqish matnlarini yashiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,fofa -silent -o hosts.txt"
+        },
+        "en": {
+          "summary": "Suppresses banners and status messages so only matching hosts are printed. Ideal for piping into downstream tools or scripts.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Comma-separated search engines."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses non-result output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,fofa -silent -o hosts.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHXBPT7PPQRCMA0RN1G2DT",
+      "category": "engines-and-fields",
+      "title": {
+        "uz": "Fofa, Quake va Hunter manbalaridan xostlarni yig'ish",
+        "en": "Query Fofa, Quake, and Hunter search engines"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e fofa,quake,hunter -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fofa, Quake va Hunter qidiruv tizimlaridan maqsad domen bo'yicha topilgan xostlarni birlashtiradi. Qo'shimcha qidiruv indekslaridan ko'proq natija olishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi (domen nomi)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Tanlangan qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e fofa,quake,hunter -o alt_engines.txt"
+        },
+        "en": {
+          "summary": "Collects host matches for a target domain across Fofa, Quake, and Hunter. Useful for expanding coverage beyond a single search engine.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "List of search engines to query."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e fofa,quake,hunter -o alt_engines.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHXBPTKMG8CJVXJG2VJX3A",
+      "category": "search-engine-queries",
+      "title": {
+        "uz": "SSL/TLS sertifikat so'rovi (ssl:) bilan domen xostlarini qidirish",
+        "en": "Search hosts matching an SSL/TLS query across search engines"
+      },
+      "command": "uncover -q 'ssl:{{DOMAIN}}' -e shodan,censys -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat maydonlarida maqsad domen uchraydigan xostlarni qidiradi. Subdomen yoki sertifikatga bog'liq boshqa serverlarni aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "ssl: filtri bilan domen qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "uncover -q 'ssl:example.com' -e shodan,censys -o ssl_hosts.txt"
+        },
+        "en": {
+          "summary": "Searches indexed hosts whose TLS certificates match the target domain. Helpful for finding related hosts and subdomains from certificate data.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query using the ssl: filter."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engines to query."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'ssl:example.com' -e shodan,censys -o ssl_hosts.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHXBPV78WW5HPTNN8AQXF9",
+      "category": "uncover-pipelines",
+      "title": {
+        "uz": "uncover natijalarini sort -u bilan tozalab faylga saqlash",
+        "en": "Deduplicate uncover output into a clean file"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,censys,fofa -silent -o {{OUTPUT}} && sort -u {{OUTPUT}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta qidiruv tizimidan olingan natijalarni faylga yozadi va takroriy yozuvlarni sort -u bilan o'chiradi. Keyingi tekshiruvlar uchun toza ro'yxat tayyorlashda qulay.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha chiqishni yashiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys,fofa -silent -o hosts.txt && sort -u hosts.txt -o hosts.txt"
+        },
+        "en": {
+          "summary": "Saves results from multiple search engines and removes duplicate lines with sort -u. Useful for preparing clean target lists for follow-up scans.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engines to query."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys,fofa -silent -o hosts.txt && sort -u hosts.txt -o hosts.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHXBPVK212ACYVCREFR0BJ",
+      "category": "output-and-limits",
+      "title": {
+        "uz": "Batafsil (verbose) rejimda qidiruv jarayonini kuzatish",
+        "en": "Run uncover with verbose diagnostics enabled"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,censys -v -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qidiruv tizimlariga yuborilayotgan so'rovlar va xatoliklar haqida batafsil ma'lumot chiqaradi. API kalitlari yoki so'rov sozlamalarini tekshirishda foydali.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil (verbose) diagnostika chiqishini yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -v -o debug.txt"
+        },
+        "en": {
+          "summary": "Prints detailed request and diagnostic logs during search engine queries. Helpful for debugging API configuration or query behavior.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Comma-separated search engines."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -v -o debug.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHXBPWF3GYDBBZZBCT5B4E",
+      "category": "uncover-pipelines",
+      "title": {
+        "uz": "uncover topgan xostlarni httpx bilan faol veb-serverlarga tekshirish",
+        "en": "Pipe uncover hosts into httpx to probe live web servers"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,censys -silent -o {{OUTPUT}} && httpx -l {{OUTPUT}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qidiruv tizimlaridan topilgan xostlarni httpx orqali tekshirib, faol HTTP/HTTPS veb-serverlarni ajratadi. Passiv topilmalardan jonli veb-xizmatlarni saralashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Jimgina rejimni yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -silent -o live_web.txt && httpx -l live_web.txt -silent -o live_web.txt"
+        },
+        "en": {
+          "summary": "Probes hosts discovered by uncover with httpx to identify active HTTP and HTTPS endpoints. Useful for validating live web services from search engine results.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engines to query."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -silent -o live_web.txt && httpx -l live_web.txt -silent -o live_web.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHXBPX7TCED560W52CKD8G",
+      "category": "uncover-pipelines",
+      "title": {
+        "uz": "uncover topgan xostlarni naabu bilan ochiq portlarga skanerlash",
+        "en": "Pipe uncover hosts into naabu for port scanning"
+      },
+      "command": "uncover -q '{{DOMAIN}}' -e shodan,censys -silent -o {{OUTPUT}} && naabu -l {{OUTPUT}} -p {{PORTS}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "uncover orqali topilgan xostlarni naabu skaneriga uzatib, ko'rsatilgan portlardagi ochiq xizmatlarni aniqlaydi. Passiv qidiruvdan keyin portlarni tez tekshirishda qulay.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Qidiruv so'rovi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv tizimlari ro'yxati."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha matnlarni yashiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -silent -o open_ports.txt && naabu -l open_ports.txt -p 80,443,8080 -silent -o open_ports.txt"
+        },
+        "en": {
+          "summary": "Feeds hosts discovered by uncover into naabu to check open ports across specified targets. Helpful for following up passive host discovery with active port checks.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Search query string."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engines to query."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses non-result output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "uncover -q 'example.com' -e shodan,censys -silent -o open_ports.txt && naabu -l open_ports.txt -p 80,443,8080 -silent -o open_ports.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

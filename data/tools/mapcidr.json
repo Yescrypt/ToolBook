@@ -35,6 +35,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "expansion-and-slicing",
+      "order": 10,
+      "name": {
+        "uz": "CIDR kengaytirish va bo'lish",
+        "en": "CIDR Expansion and Slicing"
+      }
+    },
+    {
+      "slug": "aggregation-and-counting",
+      "order": 20,
+      "name": {
+        "uz": "Birlashtirish va hostlarni sanash",
+        "en": "Aggregation and Host Counting"
+      }
+    },
+    {
+      "slug": "matching-filtering-and-output",
+      "order": 30,
+      "name": {
+        "uz": "Moslash, filtrlash va chiqish",
+        "en": "Matching, Filtering, and Output"
+      }
     }
   ],
   "commands": [
@@ -65,6 +89,622 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YFQBEX3VCS4A0CZ8QSCTB7",
+      "category": "expansion-and-slicing",
+      "title": {
+        "uz": "CIDR diapazonni alohida IP manzillarga kengaytirish",
+        "en": "Expand a CIDR range into individual IP addresses"
+      },
+      "command": "mapcidr -cidr {{CIDR}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR tarmoq diapazonidagi barcha IP manzillarni alohida qatorlarda chiqaradi va faylga saqlaydi. Port yoki servis skaneriga aniq IP ro'yxat berish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Kengaytiriladigan CIDR diapazon, IP yoki ro'yxat fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha banner va loglarni chiqarmaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -silent -o ips.txt"
+        },
+        "en": {
+          "summary": "Expands a given CIDR block into individual IP addresses and writes them to an output file. Useful when downstream tools expect explicit IP lines instead of CIDR notation.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR range, IP, or input list."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses banner and extra output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -silent -o ips.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBEY42MWFMR3KNJ4CF3N",
+      "category": "expansion-and-slicing",
+      "title": {
+        "uz": "CIDR blokni belgilangan sonli kichik tarmoqlarga bo'lish (-sbc)",
+        "en": "Slice a CIDR range into a target number of subnets (-sbc)"
+      },
+      "command": "mapcidr -cidr {{CIDR}} -sbc {{THREADS}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Katta CIDR diapazonini ko'rsatilgan bo'laklar soniga bo'lib beradi. Skanerlash vazifasini bir nechta worker yoki bosqichlarga taqsimlashda qulay.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Bo'linadigan CIDR diapazon."
+            },
+            {
+              "flag": "-sbc",
+              "desc": "Hosil qilinadigan kichik subnet'lar soni."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija subnet'larni chiqaradi."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -sbc 4 -silent"
+        },
+        "en": {
+          "summary": "Splits a CIDR block into the requested number of smaller subnets. Helpful when partitioning large target ranges across distributed workers or scan batches.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR range to slice."
+            },
+            {
+              "flag": "-sbc",
+              "desc": "Desired number of resulting CIDR slices."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints resulting subnets only."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -sbc 4 -silent"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBEY6GFQZ6WG6WCZ46KF",
+      "category": "expansion-and-slicing",
+      "title": {
+        "uz": "CIDR blokni har birida ma'lum sondagi host bo'ladigan subnet'larga bo'lish (-sbh)",
+        "en": "Slice a CIDR range by host count per subnet (-sbh)"
+      },
+      "command": "mapcidr -cidr {{CIDR}} -sbh 64 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "CIDR diapazonni har bir bo'lakda taxminan ko'rsatilgan sondagi IP/host sig'adigan kichik subnet'larga ajratadi. Skanerlash paket hajmini nazorat qilishda foydali.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Bo'linadigan CIDR diapazon."
+            },
+            {
+              "flag": "-sbh",
+              "desc": "Har bir kichik tarmoq uchun mo'ljallangan host soni."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza natija chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -sbh 64 -silent -o slices.txt"
+        },
+        "en": {
+          "summary": "Divides a CIDR block into subnets sized around the specified host count per slice. Useful for keeping scan chunks manageable and uniform.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR range to slice."
+            },
+            {
+              "flag": "-sbh",
+              "desc": "Target host count per resulting subnet."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -sbh 64 -silent -o slices.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBEYQ2BS2KJNXWGS5B4C",
+      "category": "expansion-and-slicing",
+      "title": {
+        "uz": "IP diapazonini (start-end) alohida IP'larga yoyib chiqish",
+        "en": "Expand an explicit IP range (start-end) into individual IPs"
+      },
+      "command": "echo {{IP}}-10.0.0.5 | mapcidr -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Boshlang'ich va oxirgi IP bilan berilgan oraliqdagi barcha IP manzillarni ketma-ket chiqaradi. CIDR yozilmagan IP oraliqlarini standart ro'yxatga aylantirishda kerak.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha ma'lumotlarsiz faqat IP ro'yxatini chiqaradi."
+            }
+          ],
+          "example": "echo 10.0.0.1-10.0.0.5 | mapcidr -silent"
+        },
+        "en": {
+          "summary": "Expands a hyphenated start-to-end IP range piped via stdin into individual IP addresses. Helpful when working with raw IP intervals instead of CIDR prefixes.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra text and prints IPs only."
+            }
+          ],
+          "example": "echo 10.0.0.1-10.0.0.5 | mapcidr -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBEZ5JV7SPGCWPB9XGV9",
+      "category": "aggregation-and-counting",
+      "title": {
+        "uz": "Fayldagi CIDR va IP ro'yxatini eng ixcham subnet'larga birlashtirish (-aggregate)",
+        "en": "Aggregate CIDR blocks and IPs from a file into minimal subnets (-aggregate)"
+      },
+      "command": "mapcidr -cl {{FILE}} -aggregate -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi bir nechta CIDR yoki IP manzillarni qo'shni va mos keluvchi eng kichik umumiy subnet'larga birlashtiradi. Takroriy yoki mayda diapazonlarni qisqartirishda foydali.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "CIDR yoki IP manzillar ro'yxati saqlangan fayl."
+            },
+            {
+              "flag": "-aggregate",
+              "desc": "IP va CIDR'larni minimal subnet bloklariga birlashtiradi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "mapcidr -cl cidrs.txt -aggregate -silent -o aggregated.txt"
+        },
+        "en": {
+          "summary": "Coalesces overlapping or adjacent CIDRs and IPs from an input file into minimal covering subnets. Useful for cleaning up fragmented target lists before scanning.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "File containing list of CIDRs or IPs to process."
+            },
+            {
+              "flag": "-aggregate",
+              "desc": "Aggregates IPs/CIDRs into minimal subnets."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "mapcidr -cl cidrs.txt -aggregate -silent -o aggregated.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBEZKS9CPYDP3234FENC",
+      "category": "aggregation-and-counting",
+      "title": {
+        "uz": "CIDR diapazonidagi umumiy host/IP sonini hisoblash (-count)",
+        "en": "Count the total number of hosts in a CIDR range (-count)"
+      },
+      "command": "mapcidr -cidr {{CIDR}} -count -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR tarmoq diapazoni nechta IP manzilni o'z ichiga olishini hisoblab chiqaradi. Skanerlash hajmini oldindan baholashda juda qulay.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Host soni hisoblanadigan CIDR diapazon."
+            },
+            {
+              "flag": "-count",
+              "desc": "CIDR blokdagi umumiy IP/host sonini chiqaradi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat son qiymatini chiqaradi."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -count -silent"
+        },
+        "en": {
+          "summary": "Outputs the total count of IP addresses contained within a CIDR range. Useful for estimating scan size before expanding or probing large blocks.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR range."
+            },
+            {
+              "flag": "-count",
+              "desc": "Prints total host/IP count in the CIDR."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs the count only."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -count -silent"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBEZNAREWRJSNRG1FXJ4",
+      "category": "aggregation-and-counting",
+      "title": {
+        "uz": "Tarqoq IPv4 manzillarni taxminiy umumiy subnet'ga birlashtirish (-aggregate-approx)",
+        "en": "Approximate sparse IPv4 addresses into covering subnets (-aggregate-approx)"
+      },
+      "command": "cat {{FILE}} | mapcidr -aggregate-approx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Bir-biridan biroz uzoq joylashgan IPv4 manzillarni ham qamrab oluvchi taxminiy subnet'ga birlashtiradi. Oradagi bo'sh IP'lar ham yakuniy blok ichida qolishini hisobga olib ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-aggregate-approx",
+              "desc": "Tarqoq IPv4 manzillarni taxminiy subnet'ga birlashtiradi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija subnet'larni chiqaradi."
+            }
+          ],
+          "example": "cat ips.txt | mapcidr -aggregate-approx -silent"
+        },
+        "en": {
+          "summary": "Aggregates sparse IPv4 addresses into an approximate covering subnet, including intervening IPs within the resulting block. Useful when grouping scattered hosts into broader ranges.",
+          "flags": [
+            {
+              "flag": "-aggregate-approx",
+              "desc": "Aggregates sparse IPv4 addresses into a covering subnet."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints resulting subnets only."
+            }
+          ],
+          "example": "cat ips.txt | mapcidr -aggregate-approx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBF09YNASEDJAK7C23GA",
+      "category": "matching-filtering-and-output",
+      "title": {
+        "uz": "Fayldagi IP'lardan berilgan CIDR doirasiga kiradiganlarini moslash (-mi)",
+        "en": "Match IPs from a file that fall inside a target CIDR (-mi)"
+      },
+      "command": "mapcidr -cidr {{CIDR}} -mi {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi IP ro'yxatidan faqat ko'rsatilgan CIDR diapazonga kiruvchi manzillarni ajratib ko'rsatadi. Katta IP ro'yxatini muayyan tarmoq doirasiga moslab tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Tekshiruv uchun asos bo'ladigan CIDR diapazon."
+            },
+            {
+              "flag": "-mi",
+              "desc": "Moslashtiriladigan IP manzillar ro'yxati yoki fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -mi candidate_ips.txt -silent"
+        },
+        "en": {
+          "summary": "Prints only the IPs from a given list or file that belong to the target CIDR block. Helpful for isolating hosts inside an authorized network range.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Reference CIDR block to match against."
+            },
+            {
+              "flag": "-mi",
+              "desc": "IP list or file to match against the CIDR."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints matching IPs only."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -mi candidate_ips.txt -silent"
+        }
+      },
+      "targets": [
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFQBF0FWBBJ5B4MED37PSA",
+      "category": "matching-filtering-and-output",
+      "title": {
+        "uz": "CIDR diapazondan fayldagi IP'larni chiqarib tashlab filtrlash (-fi)",
+        "en": "Filter out listed IPs from a CIDR range (-fi)"
+      },
+      "command": "mapcidr -cidr {{CIDR}} -fi {{FILE}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR blokdagi IP'lardan ko'rsatilgan fayldagi manzillarni olib tashlab, qolganlarini chiqaradi. Scope'dan chiqarilgan yoki alohida tekshirilgan IP'larni istisno qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Asosiy CIDR diapazon."
+            },
+            {
+              "flag": "-fi",
+              "desc": "Chiqarib tashlanadigan IP'lar ro'yxati yoki fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -fi excluded_ips.txt -silent -o remaining_ips.txt"
+        },
+        "en": {
+          "summary": "Expands or evaluates a CIDR range while excluding any IPs listed in the filter file. Useful for removing out-of-scope or already-scanned hosts from a target block.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Source CIDR range."
+            },
+            {
+              "flag": "-fi",
+              "desc": "IP list or file to filter out."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints remaining IPs only."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "mapcidr -cidr 10.0.0.0/24 -fi excluded_ips.txt -silent -o remaining_ips.txt"
+        }
+      },
+      "targets": [
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFR8VH8TJR3G7KCQFV7ZET",
+      "category": "aggregation-and-counting",
+      "title": {
+        "uz": "CIDR diapazonlarni boshqa vositaga pipe orqali uzatish",
+        "en": "Pipe aggregated CIDRs to another tool"
+      },
+      "command": "cat {{FILE}} | mapcidr -aggregate -silent | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Birlashtirilgan CIDR bloklarni keyingi vositaga uzatadi.",
+          "flags": [
+            {
+              "flag": "-aggregate",
+              "desc": "Bloklarni ixchamlashtiradi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "cat cidrs.txt | mapcidr -aggregate -silent | httpx -silent"
+        },
+        "en": {
+          "summary": "Pipes aggregated CIDR ranges into a downstream tool.",
+          "flags": [
+            {
+              "flag": "-aggregate",
+              "desc": "Aggregates ranges."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cat cidrs.txt | mapcidr -aggregate -silent | httpx -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFR8VHB20S9QMQRTQYK58Y",
+      "category": "expansion-and-slicing",
+      "title": {
+        "uz": "Fayldagi CIDR ro'yxatini IP manzillarga kengaytirish (-cl)",
+        "en": "Expand CIDR list from file into IPs (-cl)"
+      },
+      "command": "mapcidr -cl {{FILE}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi CIDR diapazonlarni alohida IP qatorlariga yoyadi.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "CIDR ro'yxati fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "mapcidr -cl cidrs.txt -silent -o all_ips.txt"
+        },
+        "en": {
+          "summary": "Expands CIDRs from a file into individual IP lines.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "Input CIDR list file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "mapcidr -cl cidrs.txt -silent -o all_ips.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
