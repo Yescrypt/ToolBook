@@ -100,1321 +100,6 @@
   ],
   "commands": [
     {
-      "id": "01NMAP00000000000000000001",
-      "category": "host-discovery",
-      "title": {
-        "uz": "Ping skan (faqat hostlarni topish)",
-        "en": "Ping sweep (find live hosts)"
-      },
-      "command": "nmap -sn {{CIDR}}",
-      "explanation": {
-        "uz": {
-          "summary": "Port skanerlamasdan, tarmoqda qaysi hostlar tirik ekanini aniqlaydi. Yangi tarmoqni xaritalashni shu bilan boshlang.",
-          "flags": [
-            {
-              "flag": "-sn",
-              "desc": "Port skanerini o'chiradi, faqat host discovery qiladi."
-            }
-          ],
-          "example": "nmap -sn 192.168.1.0/24"
-        },
-        "en": {
-          "summary": "Finds live hosts in a network without port scanning. A good first step when mapping a new network.",
-          "flags": [
-            {
-              "flag": "-sn",
-              "desc": "Disables port scan, host discovery only."
-            }
-          ],
-          "example": "nmap -sn 192.168.1.0/24"
-        }
-      },
-      "targets": [
-        "cidr",
-        "ip"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000002",
-      "category": "host-discovery",
-      "title": {
-        "uz": "Faqat ro'yxat (DNS) skani",
-        "en": "List scan (DNS resolve only)"
-      },
-      "command": "nmap -sL {{CIDR}}",
-      "explanation": {
-        "uz": {
-          "summary": "Targetlarga paket yubormasdan, faqat ularni ro'yxatlaydi va teskari DNS nomlarini ko'rsatadi. Skanerlash doirasini oldindan tekshirish uchun qulay.",
-          "flags": [
-            {
-              "flag": "-sL",
-              "desc": "List scan: hech qanday paket yubormaydi, faqat nomlarni hal qiladi."
-            }
-          ],
-          "example": "nmap -sL 192.168.1.0/24",
-          "notes": "Teskari DNS so'rovlari sozlangan DNS serverga boradi, targetga emas."
-        },
-        "en": {
-          "summary": "Lists targets and reverse-DNS names without sending probes to them. Handy to verify scan scope beforehand.",
-          "flags": [
-            {
-              "flag": "-sL",
-              "desc": "List scan: sends no probes, only resolves names."
-            }
-          ],
-          "example": "nmap -sL 192.168.1.0/24"
-        }
-      },
-      "targets": [
-        "cidr",
-        "ip",
-        "domain"
-      ],
-      "tags": [
-        "real",
-        "stealth"
-      ],
-      "risk": "passive",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000003",
-      "category": "host-discovery",
-      "title": {
-        "uz": "ARP orqali lokal tarmoqda host topish",
-        "en": "ARP discovery on local network"
-      },
-      "command": "nmap -sn -PR {{CIDR}}",
-      "explanation": {
-        "uz": {
-          "summary": "Bir xil lokal tarmoqda ARP so'rovlari bilan hostlarni aniqlaydi. Firewall ICMP'ni to'sgan bo'lsa ham ishonchli ishlaydi.",
-          "flags": [
-            {
-              "flag": "-PR",
-              "desc": "ARP ping (faqat lokal Ethernet segmentda)."
-            }
-          ],
-          "example": "nmap -sn -PR 192.168.1.0/24"
-        },
-        "en": {
-          "summary": "Discovers hosts on the same LAN using ARP requests. Reliable even when firewalls drop ICMP.",
-          "flags": [
-            {
-              "flag": "-PR",
-              "desc": "ARP ping (local Ethernet segment only)."
-            }
-          ],
-          "example": "nmap -sn -PR 192.168.1.0/24"
-        }
-      },
-      "targets": [
-        "cidr"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000004",
-      "category": "host-discovery",
-      "title": {
-        "uz": "TCP SYN/ACK orqali host topish (ICMP bloklangan)",
-        "en": "TCP SYN/ACK discovery (ICMP blocked)"
-      },
-      "command": "nmap -sn -PS{{PORTS}} -PA{{PORTS}} {{CIDR}}",
-      "explanation": {
-        "uz": {
-          "summary": "ICMP ping to'silgan tarmoqlarda hostlarni TCP SYN va ACK paketlar bilan aniqlaydi.",
-          "flags": [
-            {
-              "flag": "-PS",
-              "desc": "Berilgan portlarga TCP SYN ping."
-            },
-            {
-              "flag": "-PA",
-              "desc": "Berilgan portlarga TCP ACK ping."
-            }
-          ],
-          "example": "nmap -sn -PS22,80,443 -PA80,443 10.0.0.0/24"
-        },
-        "en": {
-          "summary": "Detects hosts behind ICMP filtering using TCP SYN and ACK probes.",
-          "flags": [
-            {
-              "flag": "-PS",
-              "desc": "TCP SYN ping to given ports."
-            },
-            {
-              "flag": "-PA",
-              "desc": "TCP ACK ping to given ports."
-            }
-          ],
-          "example": "nmap -sn -PS22,80,443 -PA80,443 10.0.0.0/24"
-        }
-      },
-      "targets": [
-        "cidr",
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000005",
-      "category": "host-discovery",
-      "title": {
-        "uz": "Ping'siz skan (host tirik deb faraz qilish)",
-        "en": "Skip host discovery"
-      },
-      "command": "nmap -Pn {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Host discovery bosqichini o'tkazib yuboradi va hamma targetni tirik deb hisoblaydi. Ping'ga javob bermaydigan hostlar uchun kerak.",
-          "flags": [
-            {
-              "flag": "-Pn",
-              "desc": "Host discovery o'tkazilmaydi, to'g'ridan-to'g'ri port skan."
-            }
-          ],
-          "example": "nmap -Pn 10.0.0.1"
-        },
-        "en": {
-          "summary": "Skips host discovery and treats every target as up. Needed for hosts that do not answer pings.",
-          "flags": [
-            {
-              "flag": "-Pn",
-              "desc": "No host discovery, go straight to port scan."
-            }
-          ],
-          "example": "nmap -Pn 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000006",
-      "category": "port-scanning",
-      "title": {
-        "uz": "Tezkor skan (eng ko'p ishlatiladigan 100 port)",
-        "en": "Fast scan (top 100 ports)"
-      },
-      "command": "nmap -F {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Faqat eng ko'p uchraydigan 100 ta portni tekshiradi. Tezkor dastlabki baho uchun.",
-          "flags": [
-            {
-              "flag": "-F",
-              "desc": "Fast mode: odatdagi 1000 o'rniga 100 port."
-            }
-          ],
-          "example": "nmap -F 10.0.0.1"
-        },
-        "en": {
-          "summary": "Scans only the 100 most common ports. Quick first look.",
-          "flags": [
-            {
-              "flag": "-F",
-              "desc": "Fast mode: 100 ports instead of the default 1000."
-            }
-          ],
-          "example": "nmap -F 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000007",
-      "category": "port-scanning",
-      "title": {
-        "uz": "Barcha 65535 TCP portni skanerlash",
-        "en": "Scan all 65535 TCP ports"
-      },
-      "command": "nmap -p- --min-rate {{THREADS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Barcha TCP portlarni tekshiradi, standart ro'yxatda yo'q portlardagi servislarni ham topadi. --min-rate tezlikni oshiradi.",
-          "flags": [
-            {
-              "flag": "-p-",
-              "desc": "1 dan 65535 gacha barcha portlar."
-            },
-            {
-              "flag": "--min-rate",
-              "desc": "Sekundiga kamida shuncha paket yuboradi (masalan 1000)."
-            }
-          ],
-          "example": "nmap -p- --min-rate 1000 10.0.0.1",
-          "notes": "Yuqori --min-rate aniqlikni pasaytirishi va IDS'ni ishga tushirishi mumkin."
-        },
-        "en": {
-          "summary": "Scans every TCP port, finding services outside the default list. --min-rate speeds it up.",
-          "flags": [
-            {
-              "flag": "-p-",
-              "desc": "All ports 1-65535."
-            },
-            {
-              "flag": "--min-rate",
-              "desc": "Send at least this many packets per second (e.g. 1000)."
-            }
-          ],
-          "example": "nmap -p- --min-rate 1000 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000008",
-      "category": "port-scanning",
-      "title": {
-        "uz": "Aniq portlarni skanerlash",
-        "en": "Scan specific ports"
-      },
-      "command": "nmap -p {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Faqat ko'rsatilgan port yoki diapazonlarni tekshiradi. Kerakli portlar oldindan ma'lum bo'lganda eng tez usul.",
-          "flags": [
-            {
-              "flag": "-p",
-              "desc": "Vergul bilan ajratilgan portlar yoki diapazon (22,80,8000-8100)."
-            }
-          ],
-          "example": "nmap -p 22,80,443,8000-8100 10.0.0.1"
-        },
-        "en": {
-          "summary": "Scans only the listed ports or ranges. Fastest when you already know which ports matter.",
-          "flags": [
-            {
-              "flag": "-p",
-              "desc": "Comma-separated ports or ranges (22,80,8000-8100)."
-            }
-          ],
-          "example": "nmap -p 22,80,443,8000-8100 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000009",
-      "category": "port-scanning",
-      "title": {
-        "uz": "TCP SYN (yarim ochiq) skan",
-        "en": "TCP SYN (stealth) scan"
-      },
-      "command": "sudo nmap -sS {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Ulanishni oxirigacha bajarmasdan ochiq portlarni aniqlaydi. Root huquqi bilan standart va tez skan turi.",
-          "flags": [
-            {
-              "flag": "-sS",
-              "desc": "SYN skan: SYN yuboradi, SYN/ACK kelsa RST bilan uzadi."
-            }
-          ],
-          "example": "sudo nmap -sS 10.0.0.1"
-        },
-        "en": {
-          "summary": "Detects open ports without completing the TCP handshake. Default and fast scan type when run as root.",
-          "flags": [
-            {
-              "flag": "-sS",
-              "desc": "SYN scan: sends SYN, resets on SYN/ACK."
-            }
-          ],
-          "example": "sudo nmap -sS 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "stealth"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000010",
-      "category": "port-scanning",
-      "title": {
-        "uz": "TCP connect skan (root'siz)",
-        "en": "TCP connect scan (no root)"
-      },
-      "command": "nmap -sT {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "To'liq TCP ulanish o'rnatib portlarni tekshiradi. Root huquqi bo'lmaganda ishlatiladi, lekin loglarda ko'proq iz qoldiradi.",
-          "flags": [
-            {
-              "flag": "-sT",
-              "desc": "Operatsion tizimning connect() chaqiruvi orqali skan."
-            }
-          ],
-          "example": "nmap -sT 10.0.0.1"
-        },
-        "en": {
-          "summary": "Opens full TCP connections to test ports. Use when you lack root; leaves more traces in logs.",
-          "flags": [
-            {
-              "flag": "-sT",
-              "desc": "Scan via the OS connect() call."
-            }
-          ],
-          "example": "nmap -sT 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000011",
-      "category": "port-scanning",
-      "title": {
-        "uz": "UDP skan (eng ko'p ishlatiladigan portlar)",
-        "en": "UDP scan (top ports)"
-      },
-      "command": "sudo nmap -sU --top-ports {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "DNS, SNMP, DHCP kabi UDP servislarni qidiradi. UDP skan sekin, shuning uchun top portlar bilan cheklang.",
-          "flags": [
-            {
-              "flag": "-sU",
-              "desc": "UDP skan."
-            },
-            {
-              "flag": "--top-ports",
-              "desc": "Eng ko'p uchraydigan N ta portni skanerlash (masalan 20)."
-            }
-          ],
-          "example": "sudo nmap -sU --top-ports 20 10.0.0.1",
-          "notes": "Natijada open|filtered ko'p chiqadi; -sV bilan aniqlashtiring."
-        },
-        "en": {
-          "summary": "Looks for UDP services such as DNS, SNMP, DHCP. UDP scans are slow, so limit to top ports.",
-          "flags": [
-            {
-              "flag": "-sU",
-              "desc": "UDP scan."
-            },
-            {
-              "flag": "--top-ports",
-              "desc": "Scan the N most common ports (e.g. 20)."
-            }
-          ],
-          "example": "sudo nmap -sU --top-ports 20 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000012",
-      "category": "service-version",
-      "title": {
-        "uz": "Servis versiyasini aniqlash",
-        "en": "Service version detection"
-      },
-      "command": "nmap -sV -p {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Ochiq portlarda qaysi servis va qaysi versiya ishlayotganini aniqlaydi. Zaiflik qidirishdan oldingi asosiy qadam.",
-          "flags": [
-            {
-              "flag": "-sV",
-              "desc": "Version detection."
-            },
-            {
-              "flag": "-p",
-              "desc": "Portlar ro'yxati."
-            }
-          ],
-          "example": "nmap -sV -p 22,80,443 10.0.0.1"
-        },
-        "en": {
-          "summary": "Identifies the service and version on open ports. Core step before searching for vulnerabilities.",
-          "flags": [
-            {
-              "flag": "-sV",
-              "desc": "Version detection."
-            },
-            {
-              "flag": "-p",
-              "desc": "Ports list."
-            }
-          ],
-          "example": "nmap -sV -p 22,80,443 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000013",
-      "category": "service-version",
-      "title": {
-        "uz": "Chuqur versiya aniqlash",
-        "en": "Aggressive version probing"
-      },
-      "command": "nmap -sV --version-intensity 9 -p {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Standart versiya aniqlash natija bermasa, barcha proba'larni sinab ko'radi. Sekinroq, lekin aniqroq.",
-          "flags": [
-            {
-              "flag": "--version-intensity",
-              "desc": "0 (yengil) dan 9 (hamma proba) gacha daraja."
-            }
-          ],
-          "example": "nmap -sV --version-intensity 9 -p 8080 10.0.0.1"
-        },
-        "en": {
-          "summary": "Tries all probes when the default version detection is inconclusive. Slower but more accurate.",
-          "flags": [
-            {
-              "flag": "--version-intensity",
-              "desc": "Level from 0 (light) to 9 (all probes)."
-            }
-          ],
-          "example": "nmap -sV --version-intensity 9 -p 8080 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000014",
-      "category": "service-version",
-      "title": {
-        "uz": "Operatsion tizimni aniqlash",
-        "en": "OS detection"
-      },
-      "command": "sudo nmap -O --osscan-guess {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "TCP/IP stek xususiyatlari bo'yicha target OT'sini taxmin qiladi. Kamida bitta ochiq va bitta yopiq port bo'lsa yaxshi ishlaydi.",
-          "flags": [
-            {
-              "flag": "-O",
-              "desc": "OS detection."
-            },
-            {
-              "flag": "--osscan-guess",
-              "desc": "Aniq mos kelmasa ham eng yaqin taxminni beradi."
-            }
-          ],
-          "example": "sudo nmap -O --osscan-guess 10.0.0.1"
-        },
-        "en": {
-          "summary": "Guesses the target OS from TCP/IP stack fingerprints. Works best with at least one open and one closed port.",
-          "flags": [
-            {
-              "flag": "-O",
-              "desc": "OS detection."
-            },
-            {
-              "flag": "--osscan-guess",
-              "desc": "Reports closest guess even without exact match."
-            }
-          ],
-          "example": "sudo nmap -O --osscan-guess 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000015",
-      "category": "service-version",
-      "title": {
-        "uz": "Agressiv skan (OS, versiya, skript, traceroute)",
-        "en": "Aggressive scan"
-      },
-      "command": "sudo nmap -A -T4 {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Bir buyruqda OS, versiya, default skriptlar va traceroute'ni yoqadi. CTF va labda tez umumiy rasm uchun; real tarmoqda juda shovqinli.",
-          "flags": [
-            {
-              "flag": "-A",
-              "desc": "-O -sV -sC --traceroute ning qisqa yozuvi."
-            },
-            {
-              "flag": "-T4",
-              "desc": "Tez vaqt shabloni."
-            }
-          ],
-          "example": "sudo nmap -A -T4 10.0.0.1"
-        },
-        "en": {
-          "summary": "Enables OS, version, default scripts and traceroute in one go. Good for CTFs and labs; very noisy on real networks.",
-          "flags": [
-            {
-              "flag": "-A",
-              "desc": "Shortcut for -O -sV -sC --traceroute."
-            },
-            {
-              "flag": "-T4",
-              "desc": "Faster timing template."
-            }
-          ],
-          "example": "sudo nmap -A -T4 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner",
-        "noisy"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000016",
-      "category": "script-scan",
-      "title": {
-        "uz": "Default NSE skriptlar",
-        "en": "Default NSE scripts"
-      },
-      "command": "nmap -sC -sV -p {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Xavfsiz hisoblangan default skriptlar to'plamini ishga tushiradi (banner, sarlavha, SSH kalitlari va h.k.). Versiya aniqlash bilan birga standart juftlik.",
-          "flags": [
-            {
-              "flag": "-sC",
-              "desc": "--script=default ga teng."
-            }
-          ],
-          "example": "nmap -sC -sV -p 22,80 10.0.0.1"
-        },
-        "en": {
-          "summary": "Runs the default set of safe scripts (banners, titles, SSH keys, etc.). Standard companion to version detection.",
-          "flags": [
-            {
-              "flag": "-sC",
-              "desc": "Equivalent to --script=default."
-            }
-          ],
-          "example": "nmap -sC -sV -p 22,80 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000017",
-      "category": "script-scan",
-      "title": {
-        "uz": "HTTP sarlavhasi va metodlarini olish",
-        "en": "HTTP title and methods"
-      },
-      "command": "nmap -p {{PORTS}} --script http-title,http-methods,http-headers {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Veb serverlarning sahifa sarlavhasi, ruxsat etilgan HTTP metodlari va header'larini yig'adi. Ko'p hostli tarmoqda veb servislarni saralash uchun.",
-          "flags": [
-            {
-              "flag": "--script",
-              "desc": "Vergul bilan ajratilgan skript nomlari."
-            }
-          ],
-          "example": "nmap -p 80,443,8080 --script http-title,http-methods,http-headers 10.0.0.1"
-        },
-        "en": {
-          "summary": "Collects page title, allowed HTTP methods and headers from web servers. Useful to triage web services across many hosts.",
-          "flags": [
-            {
-              "flag": "--script",
-              "desc": "Comma-separated script names."
-            }
-          ],
-          "example": "nmap -p 80,443,8080 --script http-title,http-methods,http-headers 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000018",
-      "category": "script-scan",
-      "title": {
-        "uz": "SSL/TLS sertifikat va shifrlarni tekshirish",
-        "en": "SSL certificate and cipher check"
-      },
-      "command": "nmap -p {{PORTS}} --script ssl-cert,ssl-enum-ciphers {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Sertifikat ma'lumotlari (CN, SAN, muddat) va qo'llab-quvvatlanadigan shifrlarni ko'rsatadi; zaif protokollarni topishga yordam beradi.",
-          "flags": [
-            {
-              "flag": "ssl-cert",
-              "desc": "Sertifikat ma'lumotlari."
-            },
-            {
-              "flag": "ssl-enum-ciphers",
-              "desc": "Shifr va protokollarni baholaydi."
-            }
-          ],
-          "example": "nmap -p 443 --script ssl-cert,ssl-enum-ciphers example.com"
-        },
-        "en": {
-          "summary": "Shows certificate details (CN, SAN, expiry) and supported ciphers; helps spot weak protocols.",
-          "flags": [
-            {
-              "flag": "ssl-cert",
-              "desc": "Certificate details."
-            },
-            {
-              "flag": "ssl-enum-ciphers",
-              "desc": "Rates supported ciphers and protocols."
-            }
-          ],
-          "example": "nmap -p 443 --script ssl-cert,ssl-enum-ciphers example.com"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000019",
-      "category": "script-scan",
-      "title": {
-        "uz": "Ma'lum zaifliklarni qidirish (vuln)",
-        "en": "Vulnerability scripts (vuln)"
-      },
-      "command": "nmap -sV --script vuln -p {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "vuln kategoriyasidagi skriptlar bilan ma'lum zaifliklarni tekshiradi. Ba'zi skriptlar zaiflikni faol sinaydi, shuning uchun faqat ruxsat berilgan targetlarda ishlating.",
-          "flags": [
-            {
-              "flag": "--script vuln",
-              "desc": "vuln kategoriyasidagi barcha skriptlar."
-            }
-          ],
-          "example": "nmap -sV --script vuln -p 80,443 10.0.0.1",
-          "notes": "Natijalarni qo'lda tasdiqlang: false positive uchraydi."
-        },
-        "en": {
-          "summary": "Checks for known vulnerabilities with the vuln script category. Some scripts actively probe the flaw, so use only on authorized targets.",
-          "flags": [
-            {
-              "flag": "--script vuln",
-              "desc": "All scripts in the vuln category."
-            }
-          ],
-          "example": "nmap -sV --script vuln -p 80,443 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "noisy"
-      ],
-      "risk": "attack",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000020",
-      "category": "script-scan",
-      "title": {
-        "uz": "SMB skriptlari (versiya va zaiflik)",
-        "en": "SMB enumeration scripts"
-      },
-      "command": "nmap -p 139,445 --script smb-os-discovery,smb-protocols,smb-security-mode {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "SMB servisdan OT, qo'llab-quvvatlanadigan protokol versiyalari va xavfsizlik rejimini (signing) oladi. Windows tarmoqlarida foydali.",
-          "flags": [
-            {
-              "flag": "smb-protocols",
-              "desc": "SMB dialektlarini ko'rsatadi."
-            },
-            {
-              "flag": "smb-security-mode",
-              "desc": "Signing va autentifikatsiya rejimi."
-            }
-          ],
-          "example": "nmap -p 139,445 --script smb-os-discovery,smb-protocols,smb-security-mode 10.0.0.1"
-        },
-        "en": {
-          "summary": "Pulls OS info, supported protocol versions and security mode (signing) from SMB. Useful in Windows networks.",
-          "flags": [
-            {
-              "flag": "smb-protocols",
-              "desc": "Lists SMB dialects."
-            },
-            {
-              "flag": "smb-security-mode",
-              "desc": "Signing and authentication mode."
-            }
-          ],
-          "example": "nmap -p 139,445 --script smb-os-discovery,smb-protocols,smb-security-mode 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000021",
-      "category": "script-scan",
-      "title": {
-        "uz": "Skript yordamini ko'rish",
-        "en": "Show script documentation"
-      },
-      "command": "nmap --script-help {{FILE}}",
-      "explanation": {
-        "uz": {
-          "summary": "NSE skript yoki kategoriya haqida lokal hujjatni chiqaradi, hech narsani skanerlamaydi. Skriptni ishga tushirishdan oldin nima qilishini bilib oling.",
-          "flags": [
-            {
-              "flag": "--script-help",
-              "desc": "Skript nomi, wildcard (http-*) yoki kategoriya nomi."
-            }
-          ],
-          "example": "nmap --script-help http-title",
-          "notes": "{{FILE}} o'rniga skript nomi yoki wildcard yozing."
-        },
-        "en": {
-          "summary": "Prints local documentation for an NSE script or category; scans nothing. Read what a script does before running it.",
-          "flags": [
-            {
-              "flag": "--script-help",
-              "desc": "Script name, wildcard (http-*) or category."
-            }
-          ],
-          "example": "nmap --script-help http-title"
-        }
-      },
-      "targets": [],
-      "tags": [
-        "beginner"
-      ],
-      "risk": "passive",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000022",
-      "category": "firewall-evasion",
-      "title": {
-        "uz": "Paketlarni bo'laklash va tezlikni pasaytirish",
-        "en": "Fragment packets and slow down"
-      },
-      "command": "sudo nmap -f -T2 {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "IP paketlarni kichik bo'laklarga bo'lib va sekin skanerlab, oddiy paket filtrlari va IDS'dan o'tishga urinadi. Zamonaviy IDS'larga qarshi kafolat bermaydi.",
-          "flags": [
-            {
-              "flag": "-f",
-              "desc": "Paketlarni 8 baytlik fragmentlarga bo'ladi."
-            },
-            {
-              "flag": "-T2",
-              "desc": "Sekin 'polite' vaqt shabloni."
-            }
-          ],
-          "example": "sudo nmap -f -T2 10.0.0.1"
-        },
-        "en": {
-          "summary": "Splits IP packets into small fragments and scans slowly to slip past simple packet filters and IDS. No guarantee against modern IDS.",
-          "flags": [
-            {
-              "flag": "-f",
-              "desc": "Fragments packets into 8-byte pieces."
-            },
-            {
-              "flag": "-T2",
-              "desc": "Slow 'polite' timing template."
-            }
-          ],
-          "example": "sudo nmap -f -T2 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "stealth"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000023",
-      "category": "firewall-evasion",
-      "title": {
-        "uz": "Decoy (soxta manba) bilan skan",
-        "en": "Decoy scan"
-      },
-      "command": "sudo nmap -D RND:5 {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Skan paketlari bilan birga tasodifiy soxta manba IP'lardan ham paket yuboradi, shunda haqiqiy manbani ajratish qiyinlashadi.",
-          "flags": [
-            {
-              "flag": "-D RND:5",
-              "desc": "5 ta tasodifiy decoy IP ishlatadi."
-            }
-          ],
-          "example": "sudo nmap -D RND:5 10.0.0.1"
-        },
-        "en": {
-          "summary": "Sends probes from random decoy source IPs alongside yours, making the real source harder to identify.",
-          "flags": [
-            {
-              "flag": "-D RND:5",
-              "desc": "Use 5 random decoy IPs."
-            }
-          ],
-          "example": "sudo nmap -D RND:5 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "stealth"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000024",
-      "category": "firewall-evasion",
-      "title": {
-        "uz": "Manba port va soxta MAC/TTL bilan skan",
-        "en": "Spoof source port"
-      },
-      "command": "sudo nmap --source-port 53 -Pn {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Ba'zi noto'g'ri sozlangan firewall'lar DNS (53) kabi manba portdan kelgan trafikka ruxsat beradi. Shuni tekshirish uchun.",
-          "flags": [
-            {
-              "flag": "--source-port",
-              "desc": "Paketlarning manba portini belgilaydi (-g bilan bir xil)."
-            }
-          ],
-          "example": "sudo nmap --source-port 53 -Pn 10.0.0.1"
-        },
-        "en": {
-          "summary": "Some misconfigured firewalls trust traffic from a source port like 53 (DNS). Use this to test that.",
-          "flags": [
-            {
-              "flag": "--source-port",
-              "desc": "Sets the source port of probes (same as -g)."
-            }
-          ],
-          "example": "sudo nmap --source-port 53 -Pn 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "stealth"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000025",
-      "category": "firewall-evasion",
-      "title": {
-        "uz": "Firewall qoidalarini aniqlash (ACK skan)",
-        "en": "Map firewall rules (ACK scan)"
-      },
-      "command": "sudo nmap -sA -p {{PORTS}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Portlar ochiq/yopiqligini emas, filtrlanganligini (stateful firewall bor-yo'qligini) aniqlaydi.",
-          "flags": [
-            {
-              "flag": "-sA",
-              "desc": "ACK skan: unfiltered yoki filtered natija beradi."
-            }
-          ],
-          "example": "sudo nmap -sA -p 22,80,443 10.0.0.1"
-        },
-        "en": {
-          "summary": "Determines whether ports are filtered (stateful firewall present) rather than open or closed.",
-          "flags": [
-            {
-              "flag": "-sA",
-              "desc": "ACK scan: reports unfiltered or filtered."
-            }
-          ],
-          "example": "sudo nmap -sA -p 22,80,443 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000026",
-      "category": "output",
-      "title": {
-        "uz": "Natijani barcha formatlarda saqlash",
-        "en": "Save results in all formats"
-      },
-      "command": "nmap -sV -oA {{OUTPUT}} {{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Natijani bir vaqtda oddiy (.nmap), grep'lanadigan (.gnmap) va XML formatlarda saqlaydi. Keyin boshqa vositalarga import qilish uchun qulay.",
-          "flags": [
-            {
-              "flag": "-oA",
-              "desc": "Berilgan prefiks bilan uchala formatni yozadi."
-            }
-          ],
-          "example": "nmap -sV -oA scan_example 10.0.0.1"
-        },
-        "en": {
-          "summary": "Saves results as normal (.nmap), greppable (.gnmap) and XML at once. Handy for importing into other tools later.",
-          "flags": [
-            {
-              "flag": "-oA",
-              "desc": "Writes all three formats with the given prefix."
-            }
-          ],
-          "example": "nmap -sV -oA scan_example 10.0.0.1"
-        }
-      },
-      "targets": [
-        "ip",
-        "cidr",
-        "domain",
-        "subdomain"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000027",
-      "category": "output",
-      "title": {
-        "uz": "Ro'yxat fayldan targetlarni o'qish",
-        "en": "Read targets from a file"
-      },
-      "command": "nmap -iL {{FILE}} -oN {{OUTPUT}}",
-      "explanation": {
-        "uz": {
-          "summary": "Targetlar ro'yxatini (har qatorda bittadan) fayldan o'qib skanerlaydi va natijani oddiy matn faylga yozadi.",
-          "flags": [
-            {
-              "flag": "-iL",
-              "desc": "Targetlar ro'yxati fayli."
-            },
-            {
-              "flag": "-oN",
-              "desc": "Oddiy matn natija fayli."
-            }
-          ],
-          "example": "nmap -iL targets -oN results"
-        },
-        "en": {
-          "summary": "Scans targets listed in a file (one per line) and writes results as plain text.",
-          "flags": [
-            {
-              "flag": "-iL",
-              "desc": "File with the target list."
-            },
-            {
-              "flag": "-oN",
-              "desc": "Normal-format output file."
-            }
-          ],
-          "example": "nmap -iL targets -oN results"
-        }
-      },
-      "targets": [
-        "file"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
-      "id": "01NMAP00000000000000000028",
-      "category": "output",
-      "title": {
-        "uz": "Faqat ochiq portlarni ko'rsatish",
-        "en": "Show only open ports"
-      },
-      "command": "nmap --open -T4 -p {{PORTS}} {{CIDR}}",
-      "explanation": {
-        "uz": {
-          "summary": "Yopiq va filtrlangan portlarni natijadan olib tashlaydi, katta tarmoq skanida chiqishni o'qishga qulay qiladi.",
-          "flags": [
-            {
-              "flag": "--open",
-              "desc": "Faqat ochiq (yoki ochiq bo'lishi mumkin) portlarni ko'rsatadi."
-            },
-            {
-              "flag": "-T4",
-              "desc": "Tez vaqt shabloni."
-            }
-          ],
-          "example": "nmap --open -T4 -p 22,80,443 10.0.0.0/24"
-        },
-        "en": {
-          "summary": "Hides closed and filtered ports from output, keeping large network scans readable.",
-          "flags": [
-            {
-              "flag": "--open",
-              "desc": "Show only open (or possibly open) ports."
-            },
-            {
-              "flag": "-T4",
-              "desc": "Faster timing template."
-            }
-          ],
-          "example": "nmap --open -T4 -p 22,80,443 10.0.0.0/24"
-        }
-      },
-      "targets": [
-        "cidr",
-        "ip",
-        "domain"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-11-30",
-      "updated": "2026-11-30"
-    },
-    {
       "id": "01M8RDZJS4P2HGFA84S6XS2C0Z",
       "category": "port-scanning",
       "title": {
@@ -1432,7 +117,7 @@
             }
           ],
           "example": "sudo nmap -sN -p 22,80 10.0.0.1",
-          "notes": "Faqat Unix-ga o'xshash TCP/IP stack'lar uchun ishonchli ishlaydi; Windows noto'g'ri javob beradi."
+          "notes": "Faqat Unix-ga o&#39;xshash TCP/IP stack&#39;lar uchun ishonchli ishlaydi; Windows noto&#39;g&#39;ri javob beradi."
         },
         "en": {
           "summary": "Sends TCP packets with no flags set; tries to slip past simple stateless filters.",
@@ -1610,7 +295,7 @@
             }
           ],
           "example": "sudo nmap -6 -sS -sV 2001:db8::1",
-          "notes": "{{IP6}} o'rniga IPv6 manzil yozing, masalan 2001:db8::1."
+          "notes": "{{IP6}} o&#39;rniga IPv6 manzil yozing, masalan 2001:db8::1."
         },
         "en": {
           "summary": "Runs a SYN port scan plus service version detection against an IPv6 target in one command.",
@@ -2467,6 +1152,1320 @@
       "author": "outis",
       "created": "2026-12-01",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "01NMAP00000000000000000001",
+      "category": "host-discovery",
+      "title": {
+        "uz": "Ping skan (faqat hostlarni topish)",
+        "en": "Ping sweep (find live hosts)"
+      },
+      "command": "nmap -sn {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Port skanerlamasdan, tarmoqda qaysi hostlar tirik ekanini aniqlaydi. Yangi tarmoqni xaritalashni shu bilan boshlang.",
+          "flags": [
+            {
+              "flag": "-sn",
+              "desc": "Port skanerini o'chiradi, faqat host discovery qiladi."
+            }
+          ],
+          "example": "nmap -sn 192.168.1.0/24"
+        },
+        "en": {
+          "summary": "Finds live hosts in a network without port scanning. A good first step when mapping a new network.",
+          "flags": [
+            {
+              "flag": "-sn",
+              "desc": "Disables port scan, host discovery only."
+            }
+          ],
+          "example": "nmap -sn 192.168.1.0/24"
+        }
+      },
+      "targets": [
+        "cidr",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000002",
+      "category": "host-discovery",
+      "title": {
+        "uz": "Faqat ro'yxat (DNS) skani",
+        "en": "List scan (DNS resolve only)"
+      },
+      "command": "nmap -sL {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Targetlarga paket yubormasdan, faqat ularni ro'yxatlaydi va teskari DNS nomlarini ko'rsatadi. Skanerlash doirasini oldindan tekshirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-sL",
+              "desc": "List scan: hech qanday paket yubormaydi, faqat nomlarni hal qiladi."
+            }
+          ],
+          "example": "nmap -sL 192.168.1.0/24",
+          "notes": "Teskari DNS so&#39;rovlari sozlangan DNS serverga boradi, targetga emas."
+        },
+        "en": {
+          "summary": "Lists targets and reverse-DNS names without sending probes to them. Handy to verify scan scope beforehand.",
+          "flags": [
+            {
+              "flag": "-sL",
+              "desc": "List scan: sends no probes, only resolves names."
+            }
+          ],
+          "example": "nmap -sL 192.168.1.0/24"
+        }
+      },
+      "targets": [
+        "cidr",
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000003",
+      "category": "host-discovery",
+      "title": {
+        "uz": "ARP orqali lokal tarmoqda host topish",
+        "en": "ARP discovery on local network"
+      },
+      "command": "nmap -sn -PR {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil lokal tarmoqda ARP so'rovlari bilan hostlarni aniqlaydi. Firewall ICMP'ni to'sgan bo'lsa ham ishonchli ishlaydi.",
+          "flags": [
+            {
+              "flag": "-PR",
+              "desc": "ARP ping (faqat lokal Ethernet segmentda)."
+            }
+          ],
+          "example": "nmap -sn -PR 192.168.1.0/24"
+        },
+        "en": {
+          "summary": "Discovers hosts on the same LAN using ARP requests. Reliable even when firewalls drop ICMP.",
+          "flags": [
+            {
+              "flag": "-PR",
+              "desc": "ARP ping (local Ethernet segment only)."
+            }
+          ],
+          "example": "nmap -sn -PR 192.168.1.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000004",
+      "category": "host-discovery",
+      "title": {
+        "uz": "TCP SYN/ACK orqali host topish (ICMP bloklangan)",
+        "en": "TCP SYN/ACK discovery (ICMP blocked)"
+      },
+      "command": "nmap -sn -PS{{PORTS}} -PA{{PORTS}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "ICMP ping to'silgan tarmoqlarda hostlarni TCP SYN va ACK paketlar bilan aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-PS",
+              "desc": "Berilgan portlarga TCP SYN ping."
+            },
+            {
+              "flag": "-PA",
+              "desc": "Berilgan portlarga TCP ACK ping."
+            }
+          ],
+          "example": "nmap -sn -PS22,80,443 -PA80,443 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Detects hosts behind ICMP filtering using TCP SYN and ACK probes.",
+          "flags": [
+            {
+              "flag": "-PS",
+              "desc": "TCP SYN ping to given ports."
+            },
+            {
+              "flag": "-PA",
+              "desc": "TCP ACK ping to given ports."
+            }
+          ],
+          "example": "nmap -sn -PS22,80,443 -PA80,443 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000005",
+      "category": "host-discovery",
+      "title": {
+        "uz": "Ping'siz skan (host tirik deb faraz qilish)",
+        "en": "Skip host discovery"
+      },
+      "command": "nmap -Pn {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Host discovery bosqichini o'tkazib yuboradi va hamma targetni tirik deb hisoblaydi. Ping'ga javob bermaydigan hostlar uchun kerak.",
+          "flags": [
+            {
+              "flag": "-Pn",
+              "desc": "Host discovery o'tkazilmaydi, to'g'ridan-to'g'ri port skan."
+            }
+          ],
+          "example": "nmap -Pn 10.0.0.1"
+        },
+        "en": {
+          "summary": "Skips host discovery and treats every target as up. Needed for hosts that do not answer pings.",
+          "flags": [
+            {
+              "flag": "-Pn",
+              "desc": "No host discovery, go straight to port scan."
+            }
+          ],
+          "example": "nmap -Pn 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000006",
+      "category": "port-scanning",
+      "title": {
+        "uz": "Tezkor skan (eng ko'p ishlatiladigan 100 port)",
+        "en": "Fast scan (top 100 ports)"
+      },
+      "command": "nmap -F {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat eng ko'p uchraydigan 100 ta portni tekshiradi. Tezkor dastlabki baho uchun.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Fast mode: odatdagi 1000 o'rniga 100 port."
+            }
+          ],
+          "example": "nmap -F 10.0.0.1"
+        },
+        "en": {
+          "summary": "Scans only the 100 most common ports. Quick first look.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Fast mode: 100 ports instead of the default 1000."
+            }
+          ],
+          "example": "nmap -F 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000007",
+      "category": "port-scanning",
+      "title": {
+        "uz": "Barcha 65535 TCP portni skanerlash",
+        "en": "Scan all 65535 TCP ports"
+      },
+      "command": "nmap -p- --min-rate {{THREADS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha TCP portlarni tekshiradi, standart ro'yxatda yo'q portlardagi servislarni ham topadi. --min-rate tezlikni oshiradi.",
+          "flags": [
+            {
+              "flag": "-p-",
+              "desc": "1 dan 65535 gacha barcha portlar."
+            },
+            {
+              "flag": "--min-rate",
+              "desc": "Sekundiga kamida shuncha paket yuboradi (masalan 1000)."
+            }
+          ],
+          "example": "nmap -p- --min-rate 1000 10.0.0.1",
+          "notes": "Yuqori --min-rate aniqlikni pasaytirishi va IDS&#39;ni ishga tushirishi mumkin."
+        },
+        "en": {
+          "summary": "Scans every TCP port, finding services outside the default list. --min-rate speeds it up.",
+          "flags": [
+            {
+              "flag": "-p-",
+              "desc": "All ports 1-65535."
+            },
+            {
+              "flag": "--min-rate",
+              "desc": "Send at least this many packets per second (e.g. 1000)."
+            }
+          ],
+          "example": "nmap -p- --min-rate 1000 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000008",
+      "category": "port-scanning",
+      "title": {
+        "uz": "Aniq portlarni skanerlash",
+        "en": "Scan specific ports"
+      },
+      "command": "nmap -p {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan port yoki diapazonlarni tekshiradi. Kerakli portlar oldindan ma'lum bo'lganda eng tez usul.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Vergul bilan ajratilgan portlar yoki diapazon (22,80,8000-8100)."
+            }
+          ],
+          "example": "nmap -p 22,80,443,8000-8100 10.0.0.1"
+        },
+        "en": {
+          "summary": "Scans only the listed ports or ranges. Fastest when you already know which ports matter.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Comma-separated ports or ranges (22,80,8000-8100)."
+            }
+          ],
+          "example": "nmap -p 22,80,443,8000-8100 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000009",
+      "category": "port-scanning",
+      "title": {
+        "uz": "TCP SYN (yarim ochiq) skan",
+        "en": "TCP SYN (stealth) scan"
+      },
+      "command": "sudo nmap -sS {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanishni oxirigacha bajarmasdan ochiq portlarni aniqlaydi. Root huquqi bilan standart va tez skan turi.",
+          "flags": [
+            {
+              "flag": "-sS",
+              "desc": "SYN skan: SYN yuboradi, SYN/ACK kelsa RST bilan uzadi."
+            }
+          ],
+          "example": "sudo nmap -sS 10.0.0.1"
+        },
+        "en": {
+          "summary": "Detects open ports without completing the TCP handshake. Default and fast scan type when run as root.",
+          "flags": [
+            {
+              "flag": "-sS",
+              "desc": "SYN scan: sends SYN, resets on SYN/ACK."
+            }
+          ],
+          "example": "sudo nmap -sS 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000010",
+      "category": "port-scanning",
+      "title": {
+        "uz": "TCP connect skan (root'siz)",
+        "en": "TCP connect scan (no root)"
+      },
+      "command": "nmap -sT {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "To'liq TCP ulanish o'rnatib portlarni tekshiradi. Root huquqi bo'lmaganda ishlatiladi, lekin loglarda ko'proq iz qoldiradi.",
+          "flags": [
+            {
+              "flag": "-sT",
+              "desc": "Operatsion tizimning connect() chaqiruvi orqali skan."
+            }
+          ],
+          "example": "nmap -sT 10.0.0.1"
+        },
+        "en": {
+          "summary": "Opens full TCP connections to test ports. Use when you lack root; leaves more traces in logs.",
+          "flags": [
+            {
+              "flag": "-sT",
+              "desc": "Scan via the OS connect() call."
+            }
+          ],
+          "example": "nmap -sT 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000011",
+      "category": "port-scanning",
+      "title": {
+        "uz": "UDP skan (eng ko'p ishlatiladigan portlar)",
+        "en": "UDP scan (top ports)"
+      },
+      "command": "sudo nmap -sU --top-ports {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS, SNMP, DHCP kabi UDP servislarni qidiradi. UDP skan sekin, shuning uchun top portlar bilan cheklang.",
+          "flags": [
+            {
+              "flag": "-sU",
+              "desc": "UDP skan."
+            },
+            {
+              "flag": "--top-ports",
+              "desc": "Eng ko'p uchraydigan N ta portni skanerlash (masalan 20)."
+            }
+          ],
+          "example": "sudo nmap -sU --top-ports 20 10.0.0.1",
+          "notes": "Natijada open|filtered ko&#39;p chiqadi; -sV bilan aniqlashtiring."
+        },
+        "en": {
+          "summary": "Looks for UDP services such as DNS, SNMP, DHCP. UDP scans are slow, so limit to top ports.",
+          "flags": [
+            {
+              "flag": "-sU",
+              "desc": "UDP scan."
+            },
+            {
+              "flag": "--top-ports",
+              "desc": "Scan the N most common ports (e.g. 20)."
+            }
+          ],
+          "example": "sudo nmap -sU --top-ports 20 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000012",
+      "category": "service-version",
+      "title": {
+        "uz": "Servis versiyasini aniqlash",
+        "en": "Service version detection"
+      },
+      "command": "nmap -sV -p {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq portlarda qaysi servis va qaysi versiya ishlayotganini aniqlaydi. Zaiflik qidirishdan oldingi asosiy qadam.",
+          "flags": [
+            {
+              "flag": "-sV",
+              "desc": "Version detection."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "nmap -sV -p 22,80,443 10.0.0.1"
+        },
+        "en": {
+          "summary": "Identifies the service and version on open ports. Core step before searching for vulnerabilities.",
+          "flags": [
+            {
+              "flag": "-sV",
+              "desc": "Version detection."
+            },
+            {
+              "flag": "-p",
+              "desc": "Ports list."
+            }
+          ],
+          "example": "nmap -sV -p 22,80,443 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000013",
+      "category": "service-version",
+      "title": {
+        "uz": "Chuqur versiya aniqlash",
+        "en": "Aggressive version probing"
+      },
+      "command": "nmap -sV --version-intensity 9 -p {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart versiya aniqlash natija bermasa, barcha proba'larni sinab ko'radi. Sekinroq, lekin aniqroq.",
+          "flags": [
+            {
+              "flag": "--version-intensity",
+              "desc": "0 (yengil) dan 9 (hamma proba) gacha daraja."
+            }
+          ],
+          "example": "nmap -sV --version-intensity 9 -p 8080 10.0.0.1"
+        },
+        "en": {
+          "summary": "Tries all probes when the default version detection is inconclusive. Slower but more accurate.",
+          "flags": [
+            {
+              "flag": "--version-intensity",
+              "desc": "Level from 0 (light) to 9 (all probes)."
+            }
+          ],
+          "example": "nmap -sV --version-intensity 9 -p 8080 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000014",
+      "category": "service-version",
+      "title": {
+        "uz": "Operatsion tizimni aniqlash",
+        "en": "OS detection"
+      },
+      "command": "sudo nmap -O --osscan-guess {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "TCP/IP stek xususiyatlari bo'yicha target OT'sini taxmin qiladi. Kamida bitta ochiq va bitta yopiq port bo'lsa yaxshi ishlaydi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OS detection."
+            },
+            {
+              "flag": "--osscan-guess",
+              "desc": "Aniq mos kelmasa ham eng yaqin taxminni beradi."
+            }
+          ],
+          "example": "sudo nmap -O --osscan-guess 10.0.0.1"
+        },
+        "en": {
+          "summary": "Guesses the target OS from TCP/IP stack fingerprints. Works best with at least one open and one closed port.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OS detection."
+            },
+            {
+              "flag": "--osscan-guess",
+              "desc": "Reports closest guess even without exact match."
+            }
+          ],
+          "example": "sudo nmap -O --osscan-guess 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000015",
+      "category": "service-version",
+      "title": {
+        "uz": "Agressiv skan (OS, versiya, skript, traceroute)",
+        "en": "Aggressive scan"
+      },
+      "command": "sudo nmap -A -T4 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir buyruqda OS, versiya, default skriptlar va traceroute'ni yoqadi. CTF va labda tez umumiy rasm uchun; real tarmoqda juda shovqinli.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "-O -sV -sC --traceroute ning qisqa yozuvi."
+            },
+            {
+              "flag": "-T4",
+              "desc": "Tez vaqt shabloni."
+            }
+          ],
+          "example": "sudo nmap -A -T4 10.0.0.1"
+        },
+        "en": {
+          "summary": "Enables OS, version, default scripts and traceroute in one go. Good for CTFs and labs; very noisy on real networks.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Shortcut for -O -sV -sC --traceroute."
+            },
+            {
+              "flag": "-T4",
+              "desc": "Faster timing template."
+            }
+          ],
+          "example": "sudo nmap -A -T4 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000016",
+      "category": "script-scan",
+      "title": {
+        "uz": "Default NSE skriptlar",
+        "en": "Default NSE scripts"
+      },
+      "command": "nmap -sC -sV -p {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xavfsiz hisoblangan default skriptlar to'plamini ishga tushiradi (banner, sarlavha, SSH kalitlari va h.k.). Versiya aniqlash bilan birga standart juftlik.",
+          "flags": [
+            {
+              "flag": "-sC",
+              "desc": "--script=default ga teng."
+            }
+          ],
+          "example": "nmap -sC -sV -p 22,80 10.0.0.1"
+        },
+        "en": {
+          "summary": "Runs the default set of safe scripts (banners, titles, SSH keys, etc.). Standard companion to version detection.",
+          "flags": [
+            {
+              "flag": "-sC",
+              "desc": "Equivalent to --script=default."
+            }
+          ],
+          "example": "nmap -sC -sV -p 22,80 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000017",
+      "category": "script-scan",
+      "title": {
+        "uz": "HTTP sarlavhasi va metodlarini olish",
+        "en": "HTTP title and methods"
+      },
+      "command": "nmap -p {{PORTS}} --script http-title,http-methods,http-headers {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Veb serverlarning sahifa sarlavhasi, ruxsat etilgan HTTP metodlari va header'larini yig'adi. Ko'p hostli tarmoqda veb servislarni saralash uchun.",
+          "flags": [
+            {
+              "flag": "--script",
+              "desc": "Vergul bilan ajratilgan skript nomlari."
+            }
+          ],
+          "example": "nmap -p 80,443,8080 --script http-title,http-methods,http-headers 10.0.0.1"
+        },
+        "en": {
+          "summary": "Collects page title, allowed HTTP methods and headers from web servers. Useful to triage web services across many hosts.",
+          "flags": [
+            {
+              "flag": "--script",
+              "desc": "Comma-separated script names."
+            }
+          ],
+          "example": "nmap -p 80,443,8080 --script http-title,http-methods,http-headers 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000018",
+      "category": "script-scan",
+      "title": {
+        "uz": "SSL/TLS sertifikat va shifrlarni tekshirish",
+        "en": "SSL certificate and cipher check"
+      },
+      "command": "nmap -p {{PORTS}} --script ssl-cert,ssl-enum-ciphers {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat ma'lumotlari (CN, SAN, muddat) va qo'llab-quvvatlanadigan shifrlarni ko'rsatadi; zaif protokollarni topishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "ssl-cert",
+              "desc": "Sertifikat ma'lumotlari."
+            },
+            {
+              "flag": "ssl-enum-ciphers",
+              "desc": "Shifr va protokollarni baholaydi."
+            }
+          ],
+          "example": "nmap -p 443 --script ssl-cert,ssl-enum-ciphers example.com"
+        },
+        "en": {
+          "summary": "Shows certificate details (CN, SAN, expiry) and supported ciphers; helps spot weak protocols.",
+          "flags": [
+            {
+              "flag": "ssl-cert",
+              "desc": "Certificate details."
+            },
+            {
+              "flag": "ssl-enum-ciphers",
+              "desc": "Rates supported ciphers and protocols."
+            }
+          ],
+          "example": "nmap -p 443 --script ssl-cert,ssl-enum-ciphers example.com"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000019",
+      "category": "script-scan",
+      "title": {
+        "uz": "Ma'lum zaifliklarni qidirish (vuln)",
+        "en": "Vulnerability scripts (vuln)"
+      },
+      "command": "nmap -sV --script vuln -p {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "vuln kategoriyasidagi skriptlar bilan ma'lum zaifliklarni tekshiradi. Ba'zi skriptlar zaiflikni faol sinaydi, shuning uchun faqat ruxsat berilgan targetlarda ishlating.",
+          "flags": [
+            {
+              "flag": "--script vuln",
+              "desc": "vuln kategoriyasidagi barcha skriptlar."
+            }
+          ],
+          "example": "nmap -sV --script vuln -p 80,443 10.0.0.1",
+          "notes": "Natijalarni qo&#39;lda tasdiqlang: false positive uchraydi."
+        },
+        "en": {
+          "summary": "Checks for known vulnerabilities with the vuln script category. Some scripts actively probe the flaw, so use only on authorized targets.",
+          "flags": [
+            {
+              "flag": "--script vuln",
+              "desc": "All scripts in the vuln category."
+            }
+          ],
+          "example": "nmap -sV --script vuln -p 80,443 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000020",
+      "category": "script-scan",
+      "title": {
+        "uz": "SMB skriptlari (versiya va zaiflik)",
+        "en": "SMB enumeration scripts"
+      },
+      "command": "nmap -p 139,445 --script smb-os-discovery,smb-protocols,smb-security-mode {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMB servisdan OT, qo'llab-quvvatlanadigan protokol versiyalari va xavfsizlik rejimini (signing) oladi. Windows tarmoqlarida foydali.",
+          "flags": [
+            {
+              "flag": "smb-protocols",
+              "desc": "SMB dialektlarini ko'rsatadi."
+            },
+            {
+              "flag": "smb-security-mode",
+              "desc": "Signing va autentifikatsiya rejimi."
+            }
+          ],
+          "example": "nmap -p 139,445 --script smb-os-discovery,smb-protocols,smb-security-mode 10.0.0.1"
+        },
+        "en": {
+          "summary": "Pulls OS info, supported protocol versions and security mode (signing) from SMB. Useful in Windows networks.",
+          "flags": [
+            {
+              "flag": "smb-protocols",
+              "desc": "Lists SMB dialects."
+            },
+            {
+              "flag": "smb-security-mode",
+              "desc": "Signing and authentication mode."
+            }
+          ],
+          "example": "nmap -p 139,445 --script smb-os-discovery,smb-protocols,smb-security-mode 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000021",
+      "category": "script-scan",
+      "title": {
+        "uz": "Skript yordamini ko'rish",
+        "en": "Show script documentation"
+      },
+      "command": "nmap --script-help {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "NSE skript yoki kategoriya haqida lokal hujjatni chiqaradi, hech narsani skanerlamaydi. Skriptni ishga tushirishdan oldin nima qilishini bilib oling.",
+          "flags": [
+            {
+              "flag": "--script-help",
+              "desc": "Skript nomi, wildcard (http-*) yoki kategoriya nomi."
+            }
+          ],
+          "example": "nmap --script-help http-title",
+          "notes": "{{FILE}} o&#39;rniga skript nomi yoki wildcard yozing."
+        },
+        "en": {
+          "summary": "Prints local documentation for an NSE script or category; scans nothing. Read what a script does before running it.",
+          "flags": [
+            {
+              "flag": "--script-help",
+              "desc": "Script name, wildcard (http-*) or category."
+            }
+          ],
+          "example": "nmap --script-help http-title"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000022",
+      "category": "firewall-evasion",
+      "title": {
+        "uz": "Paketlarni bo'laklash va tezlikni pasaytirish",
+        "en": "Fragment packets and slow down"
+      },
+      "command": "sudo nmap -f -T2 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP paketlarni kichik bo'laklarga bo'lib va sekin skanerlab, oddiy paket filtrlari va IDS'dan o'tishga urinadi. Zamonaviy IDS'larga qarshi kafolat bermaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Paketlarni 8 baytlik fragmentlarga bo'ladi."
+            },
+            {
+              "flag": "-T2",
+              "desc": "Sekin 'polite' vaqt shabloni."
+            }
+          ],
+          "example": "sudo nmap -f -T2 10.0.0.1"
+        },
+        "en": {
+          "summary": "Splits IP packets into small fragments and scans slowly to slip past simple packet filters and IDS. No guarantee against modern IDS.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fragments packets into 8-byte pieces."
+            },
+            {
+              "flag": "-T2",
+              "desc": "Slow 'polite' timing template."
+            }
+          ],
+          "example": "sudo nmap -f -T2 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000023",
+      "category": "firewall-evasion",
+      "title": {
+        "uz": "Decoy (soxta manba) bilan skan",
+        "en": "Decoy scan"
+      },
+      "command": "sudo nmap -D RND:5 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skan paketlari bilan birga tasodifiy soxta manba IP'lardan ham paket yuboradi, shunda haqiqiy manbani ajratish qiyinlashadi.",
+          "flags": [
+            {
+              "flag": "-D RND:5",
+              "desc": "5 ta tasodifiy decoy IP ishlatadi."
+            }
+          ],
+          "example": "sudo nmap -D RND:5 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends probes from random decoy source IPs alongside yours, making the real source harder to identify.",
+          "flags": [
+            {
+              "flag": "-D RND:5",
+              "desc": "Use 5 random decoy IPs."
+            }
+          ],
+          "example": "sudo nmap -D RND:5 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000024",
+      "category": "firewall-evasion",
+      "title": {
+        "uz": "Manba port va soxta MAC/TTL bilan skan",
+        "en": "Spoof source port"
+      },
+      "command": "sudo nmap --source-port 53 -Pn {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ba'zi noto'g'ri sozlangan firewall'lar DNS (53) kabi manba portdan kelgan trafikka ruxsat beradi. Shuni tekshirish uchun.",
+          "flags": [
+            {
+              "flag": "--source-port",
+              "desc": "Paketlarning manba portini belgilaydi (-g bilan bir xil)."
+            }
+          ],
+          "example": "sudo nmap --source-port 53 -Pn 10.0.0.1"
+        },
+        "en": {
+          "summary": "Some misconfigured firewalls trust traffic from a source port like 53 (DNS). Use this to test that.",
+          "flags": [
+            {
+              "flag": "--source-port",
+              "desc": "Sets the source port of probes (same as -g)."
+            }
+          ],
+          "example": "sudo nmap --source-port 53 -Pn 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000025",
+      "category": "firewall-evasion",
+      "title": {
+        "uz": "Firewall qoidalarini aniqlash (ACK skan)",
+        "en": "Map firewall rules (ACK scan)"
+      },
+      "command": "sudo nmap -sA -p {{PORTS}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Portlar ochiq/yopiqligini emas, filtrlanganligini (stateful firewall bor-yo'qligini) aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-sA",
+              "desc": "ACK skan: unfiltered yoki filtered natija beradi."
+            }
+          ],
+          "example": "sudo nmap -sA -p 22,80,443 10.0.0.1"
+        },
+        "en": {
+          "summary": "Determines whether ports are filtered (stateful firewall present) rather than open or closed.",
+          "flags": [
+            {
+              "flag": "-sA",
+              "desc": "ACK scan: reports unfiltered or filtered."
+            }
+          ],
+          "example": "sudo nmap -sA -p 22,80,443 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000026",
+      "category": "output",
+      "title": {
+        "uz": "Natijani barcha formatlarda saqlash",
+        "en": "Save results in all formats"
+      },
+      "command": "nmap -sV -oA {{OUTPUT}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani bir vaqtda oddiy (.nmap), grep'lanadigan (.gnmap) va XML formatlarda saqlaydi. Keyin boshqa vositalarga import qilish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "Berilgan prefiks bilan uchala formatni yozadi."
+            }
+          ],
+          "example": "nmap -sV -oA scan_example 10.0.0.1"
+        },
+        "en": {
+          "summary": "Saves results as normal (.nmap), greppable (.gnmap) and XML at once. Handy for importing into other tools later.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "Writes all three formats with the given prefix."
+            }
+          ],
+          "example": "nmap -sV -oA scan_example 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr",
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000027",
+      "category": "output",
+      "title": {
+        "uz": "Ro'yxat fayldan targetlarni o'qish",
+        "en": "Read targets from a file"
+      },
+      "command": "nmap -iL {{FILE}} -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Targetlar ro'yxatini (har qatorda bittadan) fayldan o'qib skanerlaydi va natijani oddiy matn faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-iL",
+              "desc": "Targetlar ro'yxati fayli."
+            },
+            {
+              "flag": "-oN",
+              "desc": "Oddiy matn natija fayli."
+            }
+          ],
+          "example": "nmap -iL targets -oN results"
+        },
+        "en": {
+          "summary": "Scans targets listed in a file (one per line) and writes results as plain text.",
+          "flags": [
+            {
+              "flag": "-iL",
+              "desc": "File with the target list."
+            },
+            {
+              "flag": "-oN",
+              "desc": "Normal-format output file."
+            }
+          ],
+          "example": "nmap -iL targets -oN results"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "01NMAP00000000000000000028",
+      "category": "output",
+      "title": {
+        "uz": "Faqat ochiq portlarni ko'rsatish",
+        "en": "Show only open ports"
+      },
+      "command": "nmap --open -T4 -p {{PORTS}} {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yopiq va filtrlangan portlarni natijadan olib tashlaydi, katta tarmoq skanida chiqishni o'qishga qulay qiladi.",
+          "flags": [
+            {
+              "flag": "--open",
+              "desc": "Faqat ochiq (yoki ochiq bo'lishi mumkin) portlarni ko'rsatadi."
+            },
+            {
+              "flag": "-T4",
+              "desc": "Tez vaqt shabloni."
+            }
+          ],
+          "example": "nmap --open -T4 -p 22,80,443 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Hides closed and filtered ports from output, keeping large network scans readable.",
+          "flags": [
+            {
+              "flag": "--open",
+              "desc": "Show only open (or possibly open) ports."
+            },
+            {
+              "flag": "-T4",
+              "desc": "Faster timing template."
+            }
+          ],
+          "example": "nmap --open -T4 -p 22,80,443 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr",
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "outis",
+      "created": "2026-11-30",
+      "updated": "2026-11-30"
     }
   ]
 }

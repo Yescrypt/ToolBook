@@ -39,6 +39,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "dns-records",
+      "order": 10,
+      "name": {
+        "uz": "DNS yozuvlari",
+        "en": "DNS Records"
+      }
+    },
+    {
+      "slug": "whois-and-zone",
+      "order": 20,
+      "name": {
+        "uz": "WHOIS va zona tekshiruvlari",
+        "en": "WHOIS and Zone Checks"
+      }
     }
   ],
   "commands": [
@@ -69,6 +85,683 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y136CP6SFPY0QQNTN9N5XR",
+      "category": "dns-records",
+      "title": {
+        "uz": "TXT va SPF/DKIM yozuvlarini tekshirish",
+        "en": "Check TXT records including SPF and DKIM policies"
+      },
+      "command": "dig {{DOMAIN}} TXT +short",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning TXT yozuvlarini (SPF, DMARC, domen tasdiqlash kodlari) ko'rsatadi. Pochta xavfsizligi va uchinchi tomon servislarini aniqlashda foydali.",
+          "flags": [
+            {
+              "flag": "TXT",
+              "desc": "Matnli (TXT) DNS yozuvlarini so'raydi."
+            },
+            {
+              "flag": "+short",
+              "desc": "Qisqa matn qiymatlarini chiqaradi."
+            }
+          ],
+          "example": "dig example.com TXT +short"
+        },
+        "en": {
+          "summary": "Displays TXT records such as SPF, verification tokens, and service policies. Helpful for email posture and SaaS footprinting.",
+          "flags": [
+            {
+              "flag": "TXT",
+              "desc": "Queries TXT DNS records."
+            },
+            {
+              "flag": "+short",
+              "desc": "Outputs concise record values."
+            }
+          ],
+          "example": "dig example.com TXT +short"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CP9VHS9JEBJZKRVFK9",
+      "category": "dns-records",
+      "title": {
+        "uz": "NS (Name Server) yozuvlarini ko'rish",
+        "en": "View NS (Name Server) records"
+      },
+      "command": "dig {{DOMAIN}} NS +short",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning avtoritar DNS serverlarini aniqlaydi. DNS infratuzilmasini xaritalashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "NS",
+              "desc": "Name Server yozuvlarini so'raydi."
+            },
+            {
+              "flag": "+short",
+              "desc": "Faqat server nomlarini chiqaradi."
+            }
+          ],
+          "example": "dig example.com NS +short"
+        },
+        "en": {
+          "summary": "Identifies authoritative name servers for a domain. Useful for mapping DNS infrastructure.",
+          "flags": [
+            {
+              "flag": "NS",
+              "desc": "Queries Name Server records."
+            },
+            {
+              "flag": "+short",
+              "desc": "Displays server names only."
+            }
+          ],
+          "example": "dig example.com NS +short"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CPC9P95EFSC3J4FA35",
+      "category": "dns-records",
+      "title": {
+        "uz": "A va AAAA yozuvlarini qisqa ko'rinishda ko'rish",
+        "en": "View A and AAAA address records concisely"
+      },
+      "command": "dig {{DOMAIN}} A +short && dig {{DOMAIN}} AAAA +short",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning IPv4 (A) va IPv6 (AAAA) manzillarini chiqaradi. Target host manzillarini tez aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "A",
+              "desc": "IPv4 manzil yozuvini so'raydi."
+            },
+            {
+              "flag": "AAAA",
+              "desc": "IPv6 manzil yozuvini so'raydi."
+            },
+            {
+              "flag": "+short",
+              "desc": "Faqat qisqa javob qiymatlarini ko'rsatadi."
+            }
+          ],
+          "example": "dig example.com A +short && dig example.com AAAA +short"
+        },
+        "en": {
+          "summary": "Outputs IPv4 (A) and IPv6 (AAAA) records for a domain. Useful for quickly identifying target host addresses.",
+          "flags": [
+            {
+              "flag": "A",
+              "desc": "Queries IPv4 address records."
+            },
+            {
+              "flag": "AAAA",
+              "desc": "Queries IPv6 address records."
+            },
+            {
+              "flag": "+short",
+              "desc": "Displays terse answer values only."
+            }
+          ],
+          "example": "dig example.com A +short && dig example.com AAAA +short"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CQ1FKSAEE8FKMEPG8E",
+      "category": "whois-and-zone",
+      "title": {
+        "uz": "DNS zona transferini (AXFR) sinab ko'rish",
+        "en": "Attempt a DNS zone transfer (AXFR)"
+      },
+      "command": "dig @10.0.0.1 {{DOMAIN}} AXFR",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan name serverdan domenning to'liq DNS zonasini (AXFR) olishga urinadi. Noto'g'ri sozlangan DNS serverlarni tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "@10.0.0.1",
+              "desc": "Tekshiriladigan avtoritar DNS server."
+            },
+            {
+              "flag": "AXFR",
+              "desc": "To'liq DNS zona transferini so'raydi."
+            }
+          ],
+          "example": "dig @10.0.0.1 example.com AXFR"
+        },
+        "en": {
+          "summary": "Requests a full zone transfer (AXFR) from a target nameserver. Useful for auditing misconfigured authoritative DNS servers.",
+          "flags": [
+            {
+              "flag": "@10.0.0.1",
+              "desc": "Target authoritative nameserver."
+            },
+            {
+              "flag": "AXFR",
+              "desc": "Requests full zone transfer."
+            }
+          ],
+          "example": "dig @10.0.0.1 example.com AXFR"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CQ3SVBQ1V882XRJK73",
+      "category": "dns-records",
+      "title": {
+        "uz": "CNAME yozuvini tekshirish",
+        "en": "Check CNAME record for a subdomain"
+      },
+      "command": "dig {{SUBDOMAIN}} CNAME +short",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenning CNAME yo'naltirish manzilini ko'rsatadi. Subdomain takeover yoki tashqi servis bog'lanishlarini tekshirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "CNAME",
+              "desc": "Canonical Name yozuvini so'raydi."
+            },
+            {
+              "flag": "+short",
+              "desc": "Faqat maqsad nomni chiqaradi."
+            }
+          ],
+          "example": "dig api.example.com CNAME +short"
+        },
+        "en": {
+          "summary": "Shows the CNAME alias target for a subdomain. Useful when checking external service bindings or takeover exposure.",
+          "flags": [
+            {
+              "flag": "CNAME",
+              "desc": "Queries CNAME records."
+            },
+            {
+              "flag": "+short",
+              "desc": "Displays target alias only."
+            }
+          ],
+          "example": "dig api.example.com CNAME +short"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CQQJKH1VW8X0H74NW3",
+      "category": "dns-records",
+      "title": {
+        "uz": "PTR (Reverse DNS) yozuvini IP orqali tekshirish",
+        "en": "Perform reverse DNS (PTR) lookup for an IP"
+      },
+      "command": "dig -x {{IP}} +short",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzilga bog'langan teskari DNS (PTR) hostname yozuvini qaytaradi. Server nomini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "IP manzil uchun reverse DNS so'rovini bajaradi."
+            },
+            {
+              "flag": "+short",
+              "desc": "Faqat PTR nomini chiqaradi."
+            }
+          ],
+          "example": "dig -x 10.0.0.1 +short"
+        },
+        "en": {
+          "summary": "Resolves the reverse DNS (PTR) hostname associated with an IP address. Useful for identifying host naming patterns.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Executes a reverse lookup for an IP address."
+            },
+            {
+              "flag": "+short",
+              "desc": "Outputs PTR hostname only."
+            }
+          ],
+          "example": "dig -x 10.0.0.1 +short"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CQS1PGZFF9XYTTEEWB",
+      "category": "whois-and-zone",
+      "title": {
+        "uz": "Maxsus DNS server orqali yozuvni tekshirish",
+        "en": "Query a record using a specific DNS server"
+      },
+      "command": "dig @10.0.0.1 {{DOMAIN}} A +short",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovni tizim resolveri o'rniga ko'rsatilgan DNS serverga yuboradi. Split-horizon DNS yoki kesh farqlarini tekshirishda foydali.",
+          "flags": [
+            {
+              "flag": "@10.0.0.1",
+              "desc": "So'rov yuboriladigan DNS server manzili."
+            },
+            {
+              "flag": "A",
+              "desc": "A yozuvini so'raydi."
+            }
+          ],
+          "example": "dig @10.0.0.1 example.com A +short"
+        },
+        "en": {
+          "summary": "Sends the DNS query to a specified nameserver instead of the default resolver. Useful for testing split-horizon or custom DNS responses.",
+          "flags": [
+            {
+              "flag": "@10.0.0.1",
+              "desc": "Target DNS server address."
+            },
+            {
+              "flag": "A",
+              "desc": "Queries A records."
+            }
+          ],
+          "example": "dig @10.0.0.1 example.com A +short"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CR3KMKD807T5WHHQHX",
+      "category": "whois-and-zone",
+      "title": {
+        "uz": "Domen WHOIS ro'yxatdan o'tish ma'lumotlarini olish",
+        "en": "Retrieve WHOIS registration details for a domain"
+      },
+      "command": "whois {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen registratori, yaratilgan/tugash sanalari va tashkilot ma'lumotlarini qaytaradi. Razvedka bosqichida domen egasini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "{{DOMAIN}}",
+              "desc": "WHOIS so'rovi yuboriladigan domen nomi."
+            }
+          ],
+          "example": "whois example.com"
+        },
+        "en": {
+          "summary": "Fetches registrar, registration dates, and ownership details for a domain. Useful early in reconnaissance to identify domain attribution.",
+          "flags": [
+            {
+              "flag": "{{DOMAIN}}",
+              "desc": "Target domain name for WHOIS lookup."
+            }
+          ],
+          "example": "whois example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CRGSFK05V7C0SFP7R1",
+      "category": "whois-and-zone",
+      "title": {
+        "uz": "Fayldagi domenlar bo'yicha WHOIS ma'lumotlarini yig'ish",
+        "en": "Gather WHOIS info for domains listed in a file"
+      },
+      "command": "xargs -a {{FILE}} -I {} whois {}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan har bir domen uchun WHOIS so'rovini ketma-ket bajaradi. Ko'p domenli ro'yxatlarni tekshirishda qulay.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Kirish faylidan elementlarni o'qiydi."
+            },
+            {
+              "flag": "-I {}",
+              "desc": "Har bir elementni {} o'rniga qo'yib buyruqni bajaradi."
+            }
+          ],
+          "example": "xargs -a domains.txt -I {} whois {}"
+        },
+        "en": {
+          "summary": "Runs a WHOIS lookup for each domain listed in a file. Useful for batch ownership checks across multiple domains.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Reads items from the specified file."
+            },
+            {
+              "flag": "-I {}",
+              "desc": "Replaces {} with each item per execution."
+            }
+          ],
+          "example": "xargs -a domains.txt -I {} whois {}"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y136CRQ9E9110NY8BMHG06",
+      "category": "whois-and-zone",
+      "title": {
+        "uz": "IP manzil bo'yicha WHOIS tarmoq blokini tekshirish",
+        "en": "Query WHOIS network block information for an IP"
+      },
+      "command": "whois {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzilga biriktirilgan tarmoq bloki (netblock), provayder va tashkilot ma'lumotlarini ko'rsatadi. Infratuzilma egasini aniqlashda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "{{IP}}",
+              "desc": "WHOIS so'rovi yuboriladigan IP manzil."
+            }
+          ],
+          "example": "whois 10.0.0.1"
+        },
+        "en": {
+          "summary": "Returns netblock, allocation, and organization details for a target IP address. Useful for identifying hosting providers or network owners.",
+          "flags": [
+            {
+              "flag": "{{IP}}",
+              "desc": "Target IP address for WHOIS lookup."
+            }
+          ],
+          "example": "whois 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1GCTZAEA8B40RPWXGTDZP",
+      "category": "dns-records",
+      "title": {
+        "uz": "SOA (Start of Authority) yozuvini ko'rish",
+        "en": "View SOA (Start of Authority) record"
+      },
+      "command": "dig {{DOMAIN}} SOA +short",
+      "explanation": {
+        "uz": {
+          "summary": "Zona boshqaruv ma'lumotlari va asosiy name serverni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "SOA",
+              "desc": "Start of Authority yozuvini so'raydi."
+            },
+            {
+              "flag": "+short",
+              "desc": "Qisqa javob chiqaradi."
+            }
+          ],
+          "example": "dig example.com SOA +short"
+        },
+        "en": {
+          "summary": "Shows zone authority metadata and primary nameserver details.",
+          "flags": [
+            {
+              "flag": "SOA",
+              "desc": "Queries SOA record."
+            },
+            {
+              "flag": "+short",
+              "desc": "Outputs concise answer."
+            }
+          ],
+          "example": "dig example.com SOA +short"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1GCTZEB4TGHB9F5VMDHXD",
+      "category": "dns-records",
+      "title": {
+        "uz": "Faqat javob qismini ko'rsatib DNS so'rov yuborish",
+        "en": "Display only the answer section of a DNS query"
+      },
+      "command": "dig {{DOMAIN}} A +noall +answer",
+      "explanation": {
+        "uz": {
+          "summary": "Ortiqcha sarlavhalarsiz faqat javob yozuvlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "+noall",
+              "desc": "Barcha standart bo'limlarni o'chiradi."
+            },
+            {
+              "flag": "+answer",
+              "desc": "Javob qismini ko'rsatadi."
+            }
+          ],
+          "example": "dig example.com A +noall +answer"
+        },
+        "en": {
+          "summary": "Prints only answer records without header or statistics sections.",
+          "flags": [
+            {
+              "flag": "+noall",
+              "desc": "Clears default sections."
+            },
+            {
+              "flag": "+answer",
+              "desc": "Shows answer section."
+            }
+          ],
+          "example": "dig example.com A +noall +answer"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1GCV0KN8DQZ6K4VCARYK9",
+      "category": "dns-records",
+      "title": {
+        "uz": "Barcha mavjud DNS yozuvlarini (ANY) so'rash",
+        "en": "Query ANY available DNS records for a domain"
+      },
+      "command": "dig {{DOMAIN}} ANY +noall +answer",
+      "explanation": {
+        "uz": {
+          "summary": "Serverda mavjud yozuvlarni umumiy so'rov orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "ANY",
+              "desc": "Mavjud yozuv turlarini so'raydi."
+            },
+            {
+              "flag": "+answer",
+              "desc": "Javob yozuvlarini ko'rsatadi."
+            }
+          ],
+          "example": "dig example.com ANY +noall +answer"
+        },
+        "en": {
+          "summary": "Requests available records in a single query for quick inspection.",
+          "flags": [
+            {
+              "flag": "ANY",
+              "desc": "Queries available record types."
+            },
+            {
+              "flag": "+answer",
+              "desc": "Shows answer section."
+            }
+          ],
+          "example": "dig example.com ANY +noall +answer"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1GCV0YT250HW4G5YZZX6Y",
+      "category": "whois-and-zone",
+      "title": {
+        "uz": "WHOIS natijasidan tashkilot va tarmoq satrlarini filtrlash",
+        "en": "Filter organization and netblock lines from WHOIS output"
+      },
+      "command": "whois {{IP}} | grep -iE \"orgname|netrange|cidr|descr\"",
+      "explanation": {
+        "uz": {
+          "summary": "WHOIS javobidan tashkilot va tarmoq diapazoniga oid asosiy satrlarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Katta-kichik harfni farqlamay bir nechta naqshni izlaydi."
+            }
+          ],
+          "example": "whois 10.0.0.1 | grep -iE \"orgname|netrange|cidr|descr\""
+        },
+        "en": {
+          "summary": "Extracts key organization and network range fields from WHOIS output.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Case-insensitive extended regex match."
+            }
+          ],
+          "example": "whois 10.0.0.1 | grep -iE \"orgname|netrange|cidr|descr\""
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
