@@ -35,6 +35,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "certificate-inspection",
+      "order": 10,
+      "name": {
+        "uz": "Sertifikatlarni tekshirish",
+        "en": "Certificate Inspection"
+      }
+    },
+    {
+      "slug": "tlsx-pipelines",
+      "order": 10,
+      "name": {
+        "uz": "tlsx bilan zanjirli ish oqimlari",
+        "en": "tlsx Pipelines and Chaining"
+      }
+    },
+    {
+      "slug": "tls-versions-and-ciphers",
+      "order": 20,
+      "name": {
+        "uz": "TLS versiyalari va shifrlar",
+        "en": "TLS Versions and Ciphers"
+      }
+    },
+    {
+      "slug": "output-and-performance",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va unumdorlik",
+        "en": "Output and Performance"
+      }
     }
   ],
   "commands": [
@@ -64,6 +96,990 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YHQSPB7ECZ66PPN8EDXP3W",
+      "category": "certificate-inspection",
+      "title": {
+        "uz": "Domenning TLS sertifikat ma'lumotlarini olish",
+        "en": "Grab TLS certificate details for a domain"
+      },
+      "command": "tlsx -u {{DOMAIN}} -san -cn -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun TLS sertifikatining SAN va Common Name (CN) maydonlarini yig'adi. Qo'shimcha subdomen va domen nomlarini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan maqsad host yoki domen."
+            },
+            {
+              "flag": "-san",
+              "desc": "Subject Alternative Names (SAN) yozuvlarini chiqaradi."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Common Name (CN) qiymatini chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar saqlanadigan fayl."
+            }
+          ],
+          "example": "tlsx -u example.com -san -cn -o tls_certs.txt"
+        },
+        "en": {
+          "summary": "Collects Subject Alternative Names and Common Name fields from a target's TLS certificate. Useful for discovering related domains and subdomains.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target host or domain to inspect."
+            },
+            {
+              "flag": "-san",
+              "desc": "Displays Subject Alternative Names from the certificate."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Displays the certificate Common Name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -u example.com -san -cn -o tls_certs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPBTNGRJCBPQ6P8961M",
+      "category": "certificate-inspection",
+      "title": {
+        "uz": "Fayldagi hostlar ro'yxati bo'yicha sertifikatlarni tekshirish",
+        "en": "Inspect TLS certificates across a list of hosts from a file"
+      },
+      "command": "tlsx -l {{FILE}} -san -cn -expired -self-signed -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha hostlarning TLS sertifikatlarini tekshirib, muddati o'tgan va o'z-o'zidan imzolangan sertifikatlarni belgilaydi. Katta hostlar ro'yxatini tahlil qilishda qulay.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Tekshiriladigan hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN domenlarini ko'rsatadi."
+            },
+            {
+              "flag": "-cn",
+              "desc": "CN qiymatini ko'rsatadi."
+            },
+            {
+              "flag": "-expired",
+              "desc": "Muddati o'tgan sertifikatlarni aniqlaydi."
+            },
+            {
+              "flag": "-self-signed",
+              "desc": "Self-signed sertifikatlarni belgilaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -cn -expired -self-signed -o certs_audit.txt"
+        },
+        "en": {
+          "summary": "Audits TLS certificates for hosts listed in a file while flagging expired and self-signed certificates. Useful for large-scale certificate hygiene checks.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file containing target hosts."
+            },
+            {
+              "flag": "-san",
+              "desc": "Outputs SAN entries."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Outputs Common Name."
+            },
+            {
+              "flag": "-expired",
+              "desc": "Flags expired certificates."
+            },
+            {
+              "flag": "-self-signed",
+              "desc": "Flags self-signed certificates."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -cn -expired -self-signed -o certs_audit.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPCFC53XB4NVVR5TKRJ",
+      "category": "certificate-inspection",
+      "title": {
+        "uz": "Maxsus portdagi xizmatning TLS sertifikatini olish",
+        "en": "Grab TLS certificate details on a custom port"
+      },
+      "command": "tlsx -u {{DOMAIN}} -p {{PORT}} -san -cn -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart bo'lmagan portda ishlayotgan TLS xizmatidan sertifikat ma'lumotlarini oladi. Maxsus HTTPS, mail yoki boshqa TLS portlarni tekshirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad domen yoki host."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan port raqami."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN yozuvlarini chiqaradi."
+            },
+            {
+              "flag": "-cn",
+              "desc": "CN maydonini chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -u example.com -p 8443 -san -cn -o port8443.txt"
+        },
+        "en": {
+          "summary": "Extracts TLS certificate metadata from a service listening on a custom port. Useful for non-standard TLS endpoints such as alt-HTTPS or mail ports.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target host or domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target port number."
+            },
+            {
+              "flag": "-san",
+              "desc": "Outputs SAN entries."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Outputs Common Name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -u example.com -p 8443 -san -cn -o port8443.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPCFQ062H7N5VN3JK2G",
+      "category": "tls-versions-and-ciphers",
+      "title": {
+        "uz": "Tanlangan shifr (cipher) suite bilan ulanishni tekshirish",
+        "en": "Test TLS connection using a specific cipher suite"
+      },
+      "command": "tlsx -u {{DOMAIN}} -cipher TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad server ko'rsatilgan cipher suite'ni qo'llab-quvvatlashini tekshiradi. Zaif yoki eskirgan shifrlash algoritmlarini aniqlashda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad domen yoki host."
+            },
+            {
+              "flag": "-cipher",
+              "desc": "Tekshiriladigan cipher suite nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -u example.com -cipher TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 -o cipher_check.txt"
+        },
+        "en": {
+          "summary": "Checks whether a target accepts a specified TLS cipher suite. Helpful for verifying weak or legacy cipher configurations.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target host or domain."
+            },
+            {
+              "flag": "-cipher",
+              "desc": "Cipher suite to test."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -u example.com -cipher TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 -o cipher_check.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPCQ9H6R0DJB0G4YY52",
+      "category": "tls-versions-and-ciphers",
+      "title": {
+        "uz": "Qo'llab-quvvatlanadigan TLS versiyalarini aniqlash",
+        "en": "Detect supported TLS protocol versions"
+      },
+      "command": "tlsx -l {{FILE}} -tv -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir host qaysi TLS protokol versiyasini (masalan TLS 1.2 yoki TLS 1.3) ishlatayotganini aniqlaydi. Eskirgan TLS versiyalarini topishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-tv",
+              "desc": "Aniqlangan TLS versiyasini chiqaradi (tls-version)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -tv -o tls_versions.txt"
+        },
+        "en": {
+          "summary": "Reports the negotiated TLS version for each target host. Useful for spotting outdated TLS protocols across infrastructure.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File containing target hosts."
+            },
+            {
+              "flag": "-tv",
+              "desc": "Outputs the TLS version."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -tv -o tls_versions.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPDAB1B76PXXNJP9RAT",
+      "category": "output-and-performance",
+      "title": {
+        "uz": "JSON formatda va yuqori oqim (concurrency) bilan skanerlash",
+        "en": "Scan in JSON format with custom concurrency"
+      },
+      "command": "tlsx -l {{FILE}} -san -cn -json -c {{THREADS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan parallel oqimlar soni bilan sertifikat ma'lumotlarini yig'ib, natijalarni JSON formatida saqlaydi. Avtomatlashtirish va skriptlar bilan ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN yozuvlarini oladi."
+            },
+            {
+              "flag": "-cn",
+              "desc": "CN qiymatini oladi."
+            },
+            {
+              "flag": "-json",
+              "desc": "Chiqishni JSON formatida chiqaradi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel ishlaydigan oqimlar soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -cn -json -c 100 -o tls_results.json"
+        },
+        "en": {
+          "summary": "Gathers certificate details using custom concurrency and outputs structured JSON lines. Useful for automation and downstream parsing.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file with target hosts."
+            },
+            {
+              "flag": "-san",
+              "desc": "Includes SAN fields."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Includes Common Name."
+            },
+            {
+              "flag": "-json",
+              "desc": "Formats output as JSON."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent workers."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -cn -json -c 100 -o tls_results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPDPXDZ4DM5AM7696RD",
+      "category": "output-and-performance",
+      "title": {
+        "uz": "Stdin orqali kelgan ro'yxatni jimgina (silent) rejimda tekshirish",
+        "en": "Probe piped hosts silently from standard input"
+      },
+      "command": "cat {{FILE}} | tlsx -san -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Quvur orqali uzatilgan hostlar ro'yxatini ortiqcha xabarlarsiz tekshiradi va faqat natijalarni chiqaradi. Boshqa recon vositalari bilan zanjir qurishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-san",
+              "desc": "SAN domenlarini ajratib oladi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Banner va qo'shimcha xabarlarni yashiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "cat hosts.txt | tlsx -san -silent -o san_subs.txt"
+        },
+        "en": {
+          "summary": "Reads hosts from standard input and outputs results in silent mode without extra logs. Ideal for chaining in CLI reconnaissance pipelines.",
+          "flags": [
+            {
+              "flag": "-san",
+              "desc": "Extracts SAN entries."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses banner and non-result output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "cat hosts.txt | tlsx -san -silent -o san_subs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHQSPDR5ZC48825ZR4VY0B",
+      "category": "tls-versions-and-ciphers",
+      "title": {
+        "uz": "JARM barmoq izi (fingerprint) va TLS ma'lumotlarini olish",
+        "en": "Collect JARM fingerprint and TLS metadata"
+      },
+      "command": "tlsx -l {{FILE}} -jarm -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Serverlarning JARM TLS barmoq izini hisoblaydi. Bir xil TLS stack yoki infratuzilmani guruhlash va aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-jarm",
+              "desc": "JARM fingerprint qiymatini hisoblaydi va chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -jarm -o jarm.txt"
+        },
+        "en": {
+          "summary": "Computes JARM TLS fingerprints for target servers. Useful for clustering similar TLS configurations or identifying infrastructure.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File containing target hosts."
+            },
+            {
+              "flag": "-jarm",
+              "desc": "Generates JARM TLS fingerprints."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -jarm -o jarm.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP6WQ6BB94V4SN2AXG3E",
+      "category": "certificate-inspection",
+      "title": {
+        "uz": "Sertifikat beruvchi (issuer) va muddat ma'lumotlarini olish",
+        "en": "Inspect certificate issuer and validity fields"
+      },
+      "command": "tlsx -l {{FILE}} -san -cn -o {{OUTPUT}} && grep -E 'example.com' {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi hostlarning sertifikat ma'lumotlarini yig'adi va maqsad domen bilan bog'liq satrlarni filtrlaydi. Sertifikat qamrovini tez tekshirishda qulay.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN maydonlarini chiqaradi."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Common Name maydonini chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -cn -o certs.txt && grep -E 'example.com' certs.txt"
+        },
+        "en": {
+          "summary": "Collects certificate fields across hosts in a file and filters entries matching the target domain. Useful for quick certificate scope verification.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file of target hosts."
+            },
+            {
+              "flag": "-san",
+              "desc": "Outputs SAN entries."
+            },
+            {
+              "flag": "-cn",
+              "desc": "Outputs Common Name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -cn -o certs.txt && grep -E 'example.com' certs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP6WTBC7FNZXH7KHDG35",
+      "category": "certificate-inspection",
+      "title": {
+        "uz": "Wildcard sertifikat va SAN yozuvlarini chiqarish",
+        "en": "Extract wildcard SAN entries from TLS certificates"
+      },
+      "command": "tlsx -u {{DOMAIN}} -san -wildcard -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikatdagi wildcard SAN yozuvlarini ajratib oladi. Keng qamrovli subdomen maskalarini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan maqsad domen."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN yozuvlarini oladi."
+            },
+            {
+              "flag": "-wildcard",
+              "desc": "Wildcard sertifikat nomlarini ko'rsatadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -u example.com -san -wildcard -o wildcards.txt"
+        },
+        "en": {
+          "summary": "Extracts wildcard SAN entries from target TLS certificates. Useful for identifying broad subdomain coverage masks.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target domain to inspect."
+            },
+            {
+              "flag": "-san",
+              "desc": "Extracts SAN fields."
+            },
+            {
+              "flag": "-wildcard",
+              "desc": "Filters or highlights wildcard SAN entries."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -u example.com -san -wildcard -o wildcards.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP6X7H12QVCHFT4VMXQ8",
+      "category": "tls-versions-and-ciphers",
+      "title": {
+        "uz": "TLS 1.2 versiyasini majburiy tanlab ulanishni tekshirish",
+        "en": "Test TLS connectivity forcing TLS 1.2"
+      },
+      "command": "tlsx -u {{DOMAIN}} -tls-version tls12 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad server TLS 1.2 protokolini qo'llab-quvvatlashini tekshiradi. Protokol mosligini tekshirish yoki eskirgan TLS qo'llab-quvvatlovini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad domen yoki host."
+            },
+            {
+              "flag": "-tls-version tls12",
+              "desc": "Tekshiriladigan TLS versiyasini belgilaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -u example.com -tls-version tls12 -o tls12.txt"
+        },
+        "en": {
+          "summary": "Checks whether the target host negotiates TLS 1.2. Helpful for verifying protocol support and auditing legacy TLS versions.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target host or domain."
+            },
+            {
+              "flag": "-tls-version tls12",
+              "desc": "Specifies the TLS version to test."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -u example.com -tls-version tls12 -o tls12.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP6YM16R2HQ24V9JVRGS",
+      "category": "output-and-performance",
+      "title": {
+        "uz": "Timeout va retry qiymatlarini sozlab TLS skanerlash",
+        "en": "Scan TLS endpoints with custom timeout and retries"
+      },
+      "command": "tlsx -l {{FILE}} -san -timeout 5 -retries 2 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanish kutish vaqti (timeout) va qayta urinishlar sonini (retries) belgilab sertifikatlarni yig'adi. Sekin yoki beqaror tarmoq/serverlarda xatoliklarni kamaytirish uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN yozuvlarini oladi."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Ulanish kutish vaqti (sekundda)."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Muvaffaqiyatsiz urinishlarni qaytarish soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -timeout 5 -retries 2 -o tls_stable.txt"
+        },
+        "en": {
+          "summary": "Collects TLS certificate data while tuning connection timeout and retry count. Useful for slow or intermittently responsive hosts.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file containing target hosts."
+            },
+            {
+              "flag": "-san",
+              "desc": "Extracts SAN entries."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Connection timeout in seconds."
+            },
+            {
+              "flag": "-retries",
+              "desc": "Number of retry attempts on failure."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -timeout 5 -retries 2 -o tls_stable.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP6ZD43K5JCNWMAPXBSP",
+      "category": "tlsx-pipelines",
+      "title": {
+        "uz": "tlsx SAN natijalarini sort -u bilan tozalab saqlash",
+        "en": "Deduplicate tlsx SAN output into a clean file"
+      },
+      "command": "tlsx -l {{FILE}} -san -silent -o {{OUTPUT}} && sort -u {{OUTPUT}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "SAN domenlarini tlsx orqali yig'adi va takroriy yozuvlarni sort -u bilan tozalaydi. Keyingi recon bosqichlari uchun tartibli host ro'yxatini tayyorlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Kirish hostlar fayli."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN yozuvlarini oladi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha chiqishni yashiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -silent -o san_clean.txt && sort -u san_clean.txt -o san_clean.txt"
+        },
+        "en": {
+          "summary": "Collects SAN domains with tlsx and deduplicates entries using sort -u. Useful for producing clean host lists for downstream recon tools.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file of target hosts."
+            },
+            {
+              "flag": "-san",
+              "desc": "Extracts SAN domains."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra console output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -silent -o san_clean.txt && sort -u san_clean.txt -o san_clean.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP6ZS30YP18P9ZY0Z05K",
+      "category": "tlsx-pipelines",
+      "title": {
+        "uz": "tlsx topgan SAN domenlarni httpx bilan faol veb-serverlarga tekshirish",
+        "en": "Pipe tlsx SAN domains into httpx to probe live web servers"
+      },
+      "command": "tlsx -u {{DOMAIN}} -san -silent -o {{OUTPUT}} && httpx -l {{OUTPUT}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikatdan olingan SAN domenlarni httpx orqali tekshirib, faol HTTP/HTTPS manzillarni ajratadi. Sertifikat razvedkasidan veb-tahlilga o'tishda qulay.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Boshlang'ich maqsad domen."
+            },
+            {
+              "flag": "-san",
+              "desc": "Sertifikat SAN domenlarini oladi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha matnlarni o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -u example.com -san -silent -o san.txt && httpx -l san.txt -silent -o san.txt"
+        },
+        "en": {
+          "summary": "Probes SAN domains extracted by tlsx with httpx to identify live web endpoints. Helpful for moving from TLS certificate recon to HTTP probing.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Initial target domain."
+            },
+            {
+              "flag": "-san",
+              "desc": "Extracts SAN entries."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -u example.com -san -silent -o san.txt && httpx -l san.txt -silent -o san.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHRP707G5AEC0QCXCZV50C",
+      "category": "tlsx-pipelines",
+      "title": {
+        "uz": "tlsx natijalarini dnsx bilan resolve qilib IP manzillarini olish",
+        "en": "Resolve tlsx output hosts using dnsx"
+      },
+      "command": "tlsx -l {{FILE}} -san -silent -o {{OUTPUT}} && dnsx -l {{OUTPUT}} -silent -a -resp -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "tlsx orqali topilgan SAN hostlarni dnsx bilan resolve qilib, A yozuvlari va IP manzillarini chiqaradi. Sertifikatdan chiqqan yangi nomlarning DNS holatini tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Kirish hostlar yoki resolve qilinadigan fayl."
+            },
+            {
+              "flag": "-san",
+              "desc": "SAN domenlarini ajratib oladi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Jimgina rejimni yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -silent -o san.txt && dnsx -l san.txt -silent -a -resp -o san.txt"
+        },
+        "en": {
+          "summary": "Resolves SAN hostnames gathered by tlsx using dnsx to query A records and IP responses. Useful for validating DNS resolution of certificate-derived hosts.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file of hosts or domains to resolve."
+            },
+            {
+              "flag": "-san",
+              "desc": "Extracts SAN domains."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "tlsx -l hosts.txt -san -silent -o san.txt && dnsx -l san.txt -silent -a -resp -o san.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

@@ -20,7 +20,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install arp-scan"
+        "command": "sudo apt update && sudo apt install arp-scan -y"
       },
       {
         "method": "brew",
@@ -38,6 +38,54 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "host-selection-and-dns",
+      "order": 10,
+      "name": {
+        "uz": "Xostlarni tanlash va DNS",
+        "en": "Host Selection and DNS"
+      }
+    },
+    {
+      "slug": "local-network-discovery",
+      "order": 10,
+      "name": {
+        "uz": "Lokal tarmoqni aniqlash",
+        "en": "Local Network Discovery"
+      }
+    },
+    {
+      "slug": "formatting-and-timing",
+      "order": 20,
+      "name": {
+        "uz": "Formatlash va vaqt sozlamalari",
+        "en": "Formatting and Timing"
+      }
+    },
+    {
+      "slug": "interface-and-timing",
+      "order": 20,
+      "name": {
+        "uz": "Interfeys va vaqt sozlamalari",
+        "en": "Interface and Timing Controls"
+      }
+    },
+    {
+      "slug": "output-and-filtering",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va filtrlash",
+        "en": "Output and Filtering"
+      }
+    },
+    {
+      "slug": "packet-and-capture-options",
+      "order": 30,
+      "name": {
+        "uz": "Paket sozlamalari va pcap yozish",
+        "en": "Packet and Capture Options"
       }
     }
   ],
@@ -65,6 +113,603 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YJ58AWBQY3RHG4MA171BKT",
+      "category": "local-network-discovery",
+      "title": {
+        "uz": "Berilgan CIDR subnetni ARP so'rovlari bilan tekshirish",
+        "en": "Scan a specified CIDR subnet using ARP"
+      },
+      "command": "sudo arp-scan {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP subnet ichidagi xostlarning IP va MAC manzillarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Tekshiriladigan tarmoq manzili diapazoni."
+            }
+          ],
+          "example": "sudo arp-scan 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Identifies active hosts and MAC addresses within a given CIDR range.",
+          "flags": [
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target IP subnet in CIDR notation."
+            }
+          ],
+          "example": "sudo arp-scan 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ58AWYM2V3PNN0XE4FXC0",
+      "category": "local-network-discovery",
+      "title": {
+        "uz": "Fayldagi IP yoki subnet ro'yxatini ARP orqali skanerlash",
+        "en": "Scan targets listed in a file using ARP"
+      },
+      "command": "sudo arp-scan --file={{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan IP yoki tarmoq manzillarini ketma-ket ARP orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "Maqsad manzillar yozilgan kirish fayli."
+            }
+          ],
+          "example": "sudo arp-scan --file=targets.txt"
+        },
+        "en": {
+          "summary": "Reads target IPs or subnets from a file and scans them via ARP.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "Input file containing target addresses."
+            }
+          ],
+          "example": "sudo arp-scan --file=targets.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ58AXFNV3BD088JA68DVQ",
+      "category": "interface-and-timing",
+      "title": {
+        "uz": "Muayyan tarmoq interfeysi orqali ARP skanerlash",
+        "en": "Scan a subnet through a specific network interface"
+      },
+      "command": "sudo arp-scan --interface=eth0 {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "ARP paketlarini tanlangan tarmoq interfeysi orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "--interface",
+              "desc": "Foydalaniladigan tarmoq interfeysi nomi."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet diapazoni."
+            }
+          ],
+          "example": "sudo arp-scan --interface=eth0 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Sends ARP discovery packets out of a specified network interface.",
+          "flags": [
+            {
+              "flag": "--interface",
+              "desc": "Network interface used for scanning."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet range."
+            }
+          ],
+          "example": "sudo arp-scan --interface=eth0 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ58AXMT8FRZHR7M1CJ21A",
+      "category": "output-and-filtering",
+      "title": {
+        "uz": "Faqat IP va MAC manzillarni sarlavhasiz chiqarish",
+        "en": "Print plain IP and MAC pairs without header or footer"
+      },
+      "command": "sudo arp-scan --quiet --plain {{CIDR}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha matnlarsiz faqat topilgan xost yozuvlarini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--quiet",
+              "desc": "Ortiqcha chiqish xabarlarini kamaytiradi."
+            },
+            {
+              "flag": "--plain",
+              "desc": "Sarlavha va yakuniy izohlarsiz oddiy jadval ko'rinishida chiqaradi."
+            }
+          ],
+          "example": "sudo arp-scan --quiet --plain 10.0.0.0/24 > arp_hosts.txt"
+        },
+        "en": {
+          "summary": "Outputs clean host records without headers or footers and writes them to a file.",
+          "flags": [
+            {
+              "flag": "--quiet",
+              "desc": "Reduces informational output."
+            },
+            {
+              "flag": "--plain",
+              "desc": "Prints plain records without header or summary lines."
+            }
+          ],
+          "example": "sudo arp-scan --quiet --plain 10.0.0.0/24 > arp_hosts.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ58AXZ80H1XAV0N9SFDQ0",
+      "category": "interface-and-timing",
+      "title": {
+        "uz": "Paket yuborish tezligi va qayta urinishlarni sozlash",
+        "en": "Tune packet bandwidth rate and retry count"
+      },
+      "command": "sudo arp-scan --bandwidth=256k --retry=3 {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Paket uzatish tezligi va javob kelmaganda qayta urinishlar sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--bandwidth",
+              "desc": "Yuborish tezligi chegarasi."
+            },
+            {
+              "flag": "--retry",
+              "desc": "Har bir xost uchun qayta urinishlar soni."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            }
+          ],
+          "example": "sudo arp-scan --bandwidth=256k --retry=3 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Adjusts outgoing bandwidth and retry attempts to balance speed and reliability.",
+          "flags": [
+            {
+              "flag": "--bandwidth",
+              "desc": "Outgoing packet bandwidth limit."
+            },
+            {
+              "flag": "--retry",
+              "desc": "Number of retries per host."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            }
+          ],
+          "example": "sudo arp-scan --bandwidth=256k --retry=3 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVF2Q81JK2SS2YN4MXT",
+      "category": "host-selection-and-dns",
+      "title": {
+        "uz": "Javob bergan IP manzillarni hostname'ga resolve qilish",
+        "en": "Resolve responding IP addresses to hostnames"
+      },
+      "command": "sudo arp-scan --resolve {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan xostlarning IP manzillarini DNS orqali nomga aylantiradi.",
+          "flags": [
+            {
+              "flag": "--resolve",
+              "desc": "Javob qaytaruvchi manzillarni resolve qiladi."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            }
+          ],
+          "example": "sudo arp-scan --resolve 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Resolves responding IPv4 addresses to hostnames.",
+          "flags": [
+            {
+              "flag": "--resolve",
+              "desc": "Resolves responding addresses to names."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            }
+          ],
+          "example": "sudo arp-scan --resolve 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVFSXDB7DD2Z156T7QE",
+      "category": "host-selection-and-dns",
+      "title": {
+        "uz": "Faqat IP manzillarni qabul qilib tez ishga tushirish",
+        "en": "Treat targets as numeric IPs to skip name resolution"
+      },
+      "command": "sudo arp-scan --numeric --file={{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kirishdagi yozuvlarni faqat IP sifatida ishlaydi va boshlang'ich tayyorlanishni tezlashtiradi.",
+          "flags": [
+            {
+              "flag": "--numeric",
+              "desc": "Targetlarni faqat IP deb hisoblaydi."
+            },
+            {
+              "flag": "--file",
+              "desc": "IP manzillar fayli."
+            }
+          ],
+          "example": "sudo arp-scan --numeric --file=ips.txt"
+        },
+        "en": {
+          "summary": "Requires numeric IP targets to reduce startup overhead on large lists.",
+          "flags": [
+            {
+              "flag": "--numeric",
+              "desc": "Targets must be IP addresses."
+            },
+            {
+              "flag": "--file",
+              "desc": "Input file of IP addresses."
+            }
+          ],
+          "example": "sudo arp-scan --numeric --file=ips.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVFVC1S0A8SVHS7GPCY",
+      "category": "host-selection-and-dns",
+      "title": {
+        "uz": "Xostlar ro'yxatini tasodifiy tartibda skanerlash",
+        "en": "Scan target hosts in randomized order"
+      },
+      "command": "sudo arp-scan --random {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nishon ro'yxatini aralashtirib ARP so'rovlari yuboradi.",
+          "flags": [
+            {
+              "flag": "--random",
+              "desc": "Xostlar tartibini tasodifiy qiladi."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            }
+          ],
+          "example": "sudo arp-scan --random 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Randomizes target order before sending ARP probes.",
+          "flags": [
+            {
+              "flag": "--random",
+              "desc": "Randomizes target host list."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            }
+          ],
+          "example": "sudo arp-scan --random 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVG3D557VQ5HTYD838M",
+      "category": "formatting-and-timing",
+      "title": {
+        "uz": "Timeout, backoff va paket oralig'i (interval) sozlamalari",
+        "en": "Configure timeout, backoff multiplier, and packet interval"
+      },
+      "command": "sudo arp-scan --timeout=500 --backoff=1.5 --interval=10 {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kutish vaqti, ko'paytiruvchi koeffitsient va paketlar orasidagi intervalni belgilaydi.",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Boshlang'ich kutish vaqti (ms)."
+            },
+            {
+              "flag": "--backoff",
+              "desc": "Keyingi urinishlarda timeout ko'paytiruvchisi."
+            },
+            {
+              "flag": "--interval",
+              "desc": "Paketlar orasidagi minimal interval."
+            }
+          ],
+          "example": "sudo arp-scan --timeout=500 --backoff=1.5 --interval=10 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Sets initial timeout, exponential backoff factor, and minimum send interval.",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Initial per-host timeout in ms."
+            },
+            {
+              "flag": "--backoff",
+              "desc": "Timeout multiplier across passes."
+            },
+            {
+              "flag": "--interval",
+              "desc": "Minimum interval between packets."
+            }
+          ],
+          "example": "sudo arp-scan --timeout=500 --backoff=1.5 --interval=10 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVGJ7MZV12XZ5MPD95W",
+      "category": "formatting-and-timing",
+      "title": {
+        "uz": "RTT vaqti hamda takroriy paketlarni filtrlash bilan skanerlash",
+        "en": "Include RTT measurements and suppress duplicate replies"
+      },
+      "command": "sudo arp-scan --rtt --ignoredups {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob vaqtini (RTT) ko'rsatadi va takroriy javoblarni yashiradi.",
+          "flags": [
+            {
+              "flag": "--rtt",
+              "desc": "Round-trip vaqtini hisoblaydi."
+            },
+            {
+              "flag": "--ignoredups",
+              "desc": "Takroriy paketlarni ko'rsatmaydi."
+            }
+          ],
+          "example": "sudo arp-scan --rtt --ignoredups 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Displays packet round-trip time while hiding duplicate responses.",
+          "flags": [
+            {
+              "flag": "--rtt",
+              "desc": "Calculates and shows RTT."
+            },
+            {
+              "flag": "--ignoredups",
+              "desc": "Suppresses duplicate packet notices."
+            }
+          ],
+          "example": "sudo arp-scan --rtt --ignoredups 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVGY40QAZCCVK2Z36DZ",
+      "category": "formatting-and-timing",
+      "title": {
+        "uz": "Maxsus format satri (IP, MAC, Vendor) bilan chiqarish",
+        "en": "Format output with custom IP, MAC, and vendor fields"
+      },
+      "command": "sudo arp-scan --format='${{IP}}\\t${mac}\\t${vendor}' {{CIDR}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni berilgan shablon bo'yicha formatlab faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "Chiqish format shabloni."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Maqsad subnet."
+            }
+          ],
+          "example": "sudo arp-scan --format='${ip}\\t${mac}\\t${vendor}' 10.0.0.0/24 > formatted.txt"
+        },
+        "en": {
+          "summary": "Outputs host fields according to a format string and saves to a file.",
+          "flags": [
+            {
+              "flag": "--format",
+              "desc": "Custom output format string."
+            },
+            {
+              "flag": "{{CIDR}}",
+              "desc": "Target subnet."
+            }
+          ],
+          "example": "sudo arp-scan --format='${ip}\\t${mac}\\t${vendor}' 10.0.0.0/24 > formatted.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ7JVHTF7KRFZW7MCS1Q32",
+      "category": "packet-and-capture-options",
+      "title": {
+        "uz": "802.1Q VLAN teglash va manba IP/MAC ko'rsatib skanerlash",
+        "en": "Scan with 802.1Q VLAN tagging and custom source ARP fields"
+      },
+      "command": "sudo arp-scan --vlan=10 --arpspa={{IP}} --arpsha=00:11:22:33:44:55 {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "VLAN ID hamda ARP so'rovidagi manba IP va MAC maydonlarini sozlab yuboradi.",
+          "flags": [
+            {
+              "flag": "--vlan",
+              "desc": "802.1Q VLAN identifikatori."
+            },
+            {
+              "flag": "--arpspa",
+              "desc": "ARP paketidagi manba IPv4 manzili."
+            },
+            {
+              "flag": "--arpsha",
+              "desc": "ARP paketidagi manba MAC manzili."
+            }
+          ],
+          "example": "sudo arp-scan --vlan=10 --arpspa=10.0.0.1 --arpsha=00:11:22:33:44:55 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Sends ARP probes with an 802.1Q VLAN tag and specified source IP and MAC fields.",
+          "flags": [
+            {
+              "flag": "--vlan",
+              "desc": "802.1Q VLAN ID."
+            },
+            {
+              "flag": "--arpspa",
+              "desc": "ARP source IPv4 address."
+            },
+            {
+              "flag": "--arpsha",
+              "desc": "ARP source hardware address."
+            }
+          ],
+          "example": "sudo arp-scan --vlan=10 --arpspa=10.0.0.1 --arpsha=00:11:22:33:44:55 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "ip",
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

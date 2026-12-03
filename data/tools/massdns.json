@@ -18,6 +18,10 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y massdns"
+      },
+      {
         "method": "source",
         "command": "git clone https://github.com/blechschmidt/massdns && cd massdns && make"
       }
@@ -33,6 +37,38 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "dns-resolution",
+      "order": 10,
+      "name": {
+        "uz": "DNS so'rovlarini bajarish",
+        "en": "DNS Resolution"
+      }
+    },
+    {
+      "slug": "live-http-probing",
+      "order": 10,
+      "name": {
+        "uz": "Faol HTTP/HTTPS tekshiruvi",
+        "en": "Live HTTP/HTTPS Probing"
+      }
+    },
+    {
+      "slug": "output-and-performance",
+      "order": 20,
+      "name": {
+        "uz": "Chiqish formatlari va tezlik",
+        "en": "Output Formats and Performance"
+      }
+    },
+    {
+      "slug": "ports-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Portlar va natijalarni filtrlash",
+        "en": "Ports and Output Filtering"
       }
     }
   ],
@@ -63,6 +99,325 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YFWZQD7AW7N0A6WCMH2SEW",
+      "category": "dns-resolution",
+      "title": {
+        "uz": "Fayldagi domenlar bo'yicha A yozuvlarini hal qilish",
+        "en": "Resolve A records for domains from a file"
+      },
+      "command": "massdns -r {{WORDLIST}} -t A -o S -w {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domenlar uchun A DNS yozuvlarini resolver ro'yxati yordamida tekshiradi. Katta subdomen ro'yxatlarini tez aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "DNS so'rov turi (masalan A, AAAA, CNAME, PTR)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish formati (masalan S)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "massdns -r resolvers.txt -t A -o S -w resolved.txt subdomains.txt"
+        },
+        "en": {
+          "summary": "Resolves A DNS records for domains in a file using a resolver list. Useful for fast bulk subdomain validation.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            },
+            {
+              "flag": "-t",
+              "desc": "DNS record type (e.g., A, AAAA, CNAME, PTR)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output format option (e.g., S)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "massdns -r resolvers.txt -t A -o S -w resolved.txt subdomains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFWZQER12F8B02VSABT50S",
+      "category": "dns-resolution",
+      "title": {
+        "uz": "PTR yozuvlari orqali IP diapazonni teskari tekshirish",
+        "en": "Perform reverse PTR lookups for expanded IPs"
+      },
+      "command": "massdns -r {{WORDLIST}} -t PTR -o S -w {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi manzillar uchun PTR yozuvlarini so'raydi. IP bloklardagi host nomlarini aniqlashda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "PTR teskari DNS so'rov turi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish formati."
+            },
+            {
+              "flag": "-w",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "massdns -r resolvers.txt -t PTR -o S -w ptr.txt ips.txt"
+        },
+        "en": {
+          "summary": "Queries PTR records for entries in a file. Helpful for identifying hostnames across target IP lists.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "DNS resolvers file."
+            },
+            {
+              "flag": "-t",
+              "desc": "PTR reverse lookup record type."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output format."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "massdns -r resolvers.txt -t PTR -o S -w ptr.txt ips.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFWZQEXWMCSKBXRWZCZGR9",
+      "category": "output-and-performance",
+      "title": {
+        "uz": "JSON formatda natija olish va so'rov tezligini sozlash",
+        "en": "Output results in JSON format with tuned send rate"
+      },
+      "command": "massdns -r {{WORDLIST}} -t A -o J -s {{THREADS}} -w {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS javoblarini JSON formatda saqlaydi va yuborish tezligini sozlaydi. Avtomatlashtirilgan tahlil va tarmoq yuklamasini nazorat qilishda qulay.",
+          "flags": [
+            {
+              "flag": "-o J",
+              "desc": "JSON chiqish formatini tanlaydi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sekundiga yuboriladigan paket/so'rov tezligi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "massdns -r resolvers.txt -t A -o J -s 1000 -w out.json domains.txt"
+        },
+        "en": {
+          "summary": "Writes DNS responses in JSON format while configuring the send rate. Useful for structured parsing and pacing network traffic.",
+          "flags": [
+            {
+              "flag": "-o J",
+              "desc": "Selects JSON output format."
+            },
+            {
+              "flag": "-s",
+              "desc": "Target packet/query send rate."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "massdns -r resolvers.txt -t A -o J -s 1000 -w out.json domains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFXD35DDEB790HNVNP3KMK",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Qo'shimcha portlarda HTTP xizmatlarini tekshirish",
+        "en": "Probe additional HTTP ports"
+      },
+      "command": "cat {{FILE}} | httprobe -p http:8080 -p https:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart portlardan tashqari qo'shimcha portlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Qo'shimcha protokol va port."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:8080 -p https:8443"
+        },
+        "en": {
+          "summary": "Checks extra protocol and port combinations.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Additional protocol and port."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:8080 -p https:8443"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFXD35N278B122VR5E1GZB",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faol URL'larni faylga saqlash",
+        "en": "Save live probed URLs to a file"
+      },
+      "command": "cat {{FILE}} | httprobe -c {{THREADS}} | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Unikal faol URL'larni oqimlar sonini sozlab faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy yozuvlarni olib tashlaydi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 25 | sort -u > live.txt"
+        },
+        "en": {
+          "summary": "Writes deduplicated live URLs to a file with concurrency.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Worker concurrency."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates output lines."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 25 | sort -u > live.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YFXD35YVZNFEJ9KX9DB633",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "Faol HTTP va HTTPS manzillarni aniqlash",
+        "en": "Probe live HTTP and HTTPS URLs"
+      },
+      "command": "cat {{FILE}} | httprobe",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domenlar uchun ishlayotgan HTTP/HTTPS URL'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "cat",
+              "desc": "Domenlar ro'yxatini uzatadi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe"
+        },
+        "en": {
+          "summary": "Outputs reachable HTTP/HTTPS URLs from domain input.",
+          "flags": [
+            {
+              "flag": "cat",
+              "desc": "Streams domain list to stdin."
+            }
+          ],
+          "example": "cat domains.txt | httprobe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

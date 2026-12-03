@@ -35,6 +35,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "domains-and-paths",
+      "order": 10,
+      "name": {
+        "uz": "Domenlar va yo'llar",
+        "en": "Domains and Paths"
+      }
+    },
+    {
+      "slug": "query-parameters",
+      "order": 20,
+      "name": {
+        "uz": "Query parametrlar va qiymatlar",
+        "en": "Query Parameters and Values"
+      }
+    },
+    {
+      "slug": "formatting-and-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "Formatlash va zanjirli oqimlar",
+        "en": "Formatting and Pipelines"
+      }
     }
   ],
   "commands": [
@@ -65,6 +89,710 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YHZAWPNYV1FDKB8RTM2H8E",
+      "category": "domains-and-paths",
+      "title": {
+        "uz": "URL'lardan to'liq host (domen va port) qismini olish",
+        "en": "Extract hostnames including ports from URLs"
+      },
+      "command": "cat {{FILE}} | unfurl format '%h'",
+      "explanation": {
+        "uz": {
+          "summary": "URL'larning host qismini (kerak bo'lsa port bilan birga) ajratib oladi. Standart bo'lmagan portlardagi hostlarni ko'rishda qulay.",
+          "flags": [
+            {
+              "flag": "format '%h'",
+              "desc": "URL'ning host qismini chiqaruvchi format belgisi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%h'"
+        },
+        "en": {
+          "summary": "Extracts the host portion of each URL using a custom format string. Helpful when inspecting hosts with explicit ports.",
+          "flags": [
+            {
+              "flag": "format '%h'",
+              "desc": "Format directive that outputs the URL host."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%h'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWQPKGNS7EVCMP9XZBR",
+      "category": "domains-and-paths",
+      "title": {
+        "uz": "URL'lardan yo'l (path) qismlarini ajratib olish",
+        "en": "Extract path components from URLs"
+      },
+      "command": "cat {{FILE}} | unfurl paths",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL'ning yo'l (path) qismini ajratib chiqaradi. Endpoint va katalog tuzilmasini tahlil qilishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "paths",
+              "desc": "URL'lardan path qismini chiqaruvchi subkomanda."
+            }
+          ],
+          "example": "cat urls.txt | unfurl paths"
+        },
+        "en": {
+          "summary": "Extracts the path segment from each URL in the input stream. Useful for analyzing discovered endpoints and directory paths.",
+          "flags": [
+            {
+              "flag": "paths",
+              "desc": "Subcommand that extracts URL paths."
+            }
+          ],
+          "example": "cat urls.txt | unfurl paths"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWRPPZPXSC99PZBPYAZ",
+      "category": "domains-and-paths",
+      "title": {
+        "uz": "URL'lardan sxema, host va path'ni birga formatlab chiqarish",
+        "en": "Format URLs into scheme, host, and path"
+      },
+      "command": "cat {{FILE}} | unfurl format '%s://%h%p'",
+      "explanation": {
+        "uz": {
+          "summary": "URL'larni sxema, host va path ko'rinishida normallashtirib chiqaradi. Query parametrlarsiz toza endpoint ro'yxatini olishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "format '%s://%h%p'",
+              "desc": "Sxema (%s), host (%h) va path (%p) ni birlashtirib chiqaradi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s://%h%p'"
+        },
+        "en": {
+          "summary": "Reconstructs URLs using scheme, host, and path without query strings. Useful for obtaining clean endpoint URLs stripped of parameters.",
+          "flags": [
+            {
+              "flag": "format '%s://%h%p'",
+              "desc": "Combines scheme (%s), host (%h), and path (%p)."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s://%h%p'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWRRT14PCMY53ZC52M8",
+      "category": "query-parameters",
+      "title": {
+        "uz": "URL'lardan barcha query parametr kalitlarini olish",
+        "en": "Extract query parameter keys from URLs"
+      },
+      "command": "cat {{FILE}} | unfurl keys",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi barcha query parametr nomlarini (key) ajratib chiqaradi. Foydalanuvchi kiritish nuqtalari va potensial parametr hujum yuzasini topishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "keys",
+              "desc": "URL query parametr kalitlarini chiqaruvchi subkomanda."
+            }
+          ],
+          "example": "cat urls.txt | unfurl keys"
+        },
+        "en": {
+          "summary": "Extracts all query parameter keys from input URLs. Helpful for spotting user-controlled parameters and potential injection points.",
+          "flags": [
+            {
+              "flag": "keys",
+              "desc": "Subcommand that extracts query parameter keys."
+            }
+          ],
+          "example": "cat urls.txt | unfurl keys"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWSY0BNED63CKC0SZX9",
+      "category": "query-parameters",
+      "title": {
+        "uz": "URL'lardan query parametr qiymatlarini ajratib olish",
+        "en": "Extract query parameter values from URLs"
+      },
+      "command": "cat {{FILE}} | unfurl values",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi query parametrlarning qiymatlarini chiqaradi. Ichki URL'lar, tokenlar yoki qiziqarli qiymatlarni ko'rishda qulay.",
+          "flags": [
+            {
+              "flag": "values",
+              "desc": "Query parametr qiymatlarini ajratib chiqaruvchi subkomanda."
+            }
+          ],
+          "example": "cat urls.txt | unfurl values"
+        },
+        "en": {
+          "summary": "Extracts values assigned to query parameters across input URLs. Useful for spotting embedded URLs, identifiers, or interesting parameter data.",
+          "flags": [
+            {
+              "flag": "values",
+              "desc": "Subcommand that extracts query parameter values."
+            }
+          ],
+          "example": "cat urls.txt | unfurl values"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWTH0QFFP00QJ5876NE",
+      "category": "query-parameters",
+      "title": {
+        "uz": "URL'larni alohida elementlarga (segments) bo'lib chiqarish",
+        "en": "Break URLs down into individual segments"
+      },
+      "command": "cat {{FILE}} | unfurl format '%s://%h%p?%@'",
+      "explanation": {
+        "uz": {
+          "summary": "Sxema, host, path va query parametr satrini to'liq formatlab chiqaradi. URL'larni standart ko'rinishga keltirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "format '%s://%h%p?%@'",
+              "desc": "Sxema, host, path va query qismini (%@) formatlaydi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s://%h%p?%@'"
+        },
+        "en": {
+          "summary": "Formats URLs with scheme, host, path, and query string (%@). Helpful for normalizing URLs prior to filtering or deduplication.",
+          "flags": [
+            {
+              "flag": "format '%s://%h%p?%@'",
+              "desc": "Outputs scheme, host, path, and full query string (%@)."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s://%h%p?%@'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWTHS471ABPNJH97W97",
+      "category": "query-parameters",
+      "title": {
+        "uz": "Kalit va qiymat juftliklarini (key=value) ko'rinishida chiqarish",
+        "en": "Output query parameter key-value pairs"
+      },
+      "command": "cat {{FILE}} | unfurl keypairs",
+      "explanation": {
+        "uz": {
+          "summary": "URL query qismidagi parametr kaliti va qiymatini juftlik shaklida ajratadi. Parametr qiymatlarini kalitiga bog'liq holda tahlil qilishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "keypairs",
+              "desc": "Query parametr kalit-qiymat juftliklarini chiqaradi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl keypairs"
+        },
+        "en": {
+          "summary": "Extracts query parameter key and value pairs from URLs. Useful for analyzing parameter names alongside their observed values.",
+          "flags": [
+            {
+              "flag": "keypairs",
+              "desc": "Subcommand that outputs query key-value pairs."
+            }
+          ],
+          "example": "cat urls.txt | unfurl keypairs"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWVCBNHTNTM9KR69QDA",
+      "category": "formatting-and-pipelines",
+      "title": {
+        "uz": "Noyob query parametr kalitlarini ajratib faylga saqlash",
+        "en": "Extract unique query parameter keys into an output file"
+      },
+      "command": "cat {{FILE}} | unfurl keys | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardan parametr kalitlarini ajratib, takroriy nomlarni o'chiradi va natijani faylga saqlaydi. Parametr fuzzing yoki tahlil ro'yxatini tuzishda qulay.",
+          "flags": [
+            {
+              "flag": "keys",
+              "desc": "Parametr kalitlarini chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy kalitlarni olib tashlaydi va tartiblaydi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl keys | sort -u > params.txt"
+        },
+        "en": {
+          "summary": "Extracts query parameter keys, deduplicates them with sort -u, and writes them to a file. Useful for building unique parameter lists for testing.",
+          "flags": [
+            {
+              "flag": "keys",
+              "desc": "Extracts query parameter keys."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate keys and sorts output."
+            }
+          ],
+          "example": "cat urls.txt | unfurl keys | sort -u > params.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWW667GD5SF8VCQPJZD",
+      "category": "formatting-and-pipelines",
+      "title": {
+        "uz": "Noyob domenlarni ajratib faylga saqlash",
+        "en": "Extract unique domains from URLs and save to a file"
+      },
+      "command": "cat {{FILE}} | unfurl domains | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL ro'yxatidan barcha noyob domenlarni ajratib oladi va faylga yozadi. Keyingi subdomen yoki HTTP tekshiruvlar uchun toza domen ro'yxatini beradi.",
+          "flags": [
+            {
+              "flag": "domains",
+              "desc": "URL'lardan domen nomlarini chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy domenlarni olib tashlaydi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl domains | sort -u > unique_domains.txt"
+        },
+        "en": {
+          "summary": "Extracts unique domains from a list of URLs and saves them to a file. Helpful for preparing clean domain lists for further reconnaissance.",
+          "flags": [
+            {
+              "flag": "domains",
+              "desc": "Extracts domains from URLs."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates and sorts domain names."
+            }
+          ],
+          "example": "cat urls.txt | unfurl domains | sort -u > unique_domains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWWCS7A86WM5FBVJJXR",
+      "category": "formatting-and-pipelines",
+      "title": {
+        "uz": "Noyob path'larni ajratib faylga yozish",
+        "en": "Extract unique URL paths and save to a file"
+      },
+      "command": "cat {{FILE}} | unfurl paths | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi barcha noyob yo'llarni (path) ajratadi va faylga saqlaydi. Veb-ilova yo'llarini takrorsiz ko'rish va tahlil qilishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "paths",
+              "desc": "URL path qismlarini chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy path'larni o'chiradi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl paths | sort -u > unique_paths.txt"
+        },
+        "en": {
+          "summary": "Extracts unique path segments from input URLs and saves them to a file. Useful for reviewing distinct application routes without duplicates.",
+          "flags": [
+            {
+              "flag": "paths",
+              "desc": "Extracts path segments from URLs."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate paths and sorts results."
+            }
+          ],
+          "example": "cat urls.txt | unfurl paths | sort -u > unique_paths.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHZAWXPVJC0PW8TRBJH5W0",
+      "category": "formatting-and-pipelines",
+      "title": {
+        "uz": "unfurl orqali olingan noyob domenlarni httpx bilan tekshirish",
+        "en": "Pipe unique unfurl domains into httpx to probe live hosts"
+      },
+      "command": "cat {{FILE}} | unfurl domains | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardan ajratilgan noyob domenlarni httpx'ga uzatib, faol HTTP/HTTPS veb-serverlarni aniqlaydi. URL arxivlaridan jonli veb-nishonlarni tez saralashda qulay.",
+          "flags": [
+            {
+              "flag": "domains",
+              "desc": "URL'lardan domenlarni ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy domenlarni filtrlaydi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl domains | sort -u | httpx -silent -o live_hosts.txt"
+        },
+        "en": {
+          "summary": "Extracts unique domains from URLs with unfurl and pipes them to httpx to detect live web servers. Useful for validating active targets from historical URLs.",
+          "flags": [
+            {
+              "flag": "domains",
+              "desc": "Extracts domains from URLs."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates domains before probing."
+            }
+          ],
+          "example": "cat urls.txt | unfurl domains | sort -u | httpx -silent -o live_hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ0AA47H04Y34WQZW23PF2",
+      "category": "domains-and-paths",
+      "title": {
+        "uz": "URL'lardan fragment (#) qismini ajratib olish",
+        "en": "Extract fragment components from URLs"
+      },
+      "command": "cat {{FILE}} | unfurl format '%f'",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi '#' belgisidan keyingi fragment qismini chiqaradi. Client-side routing yoki anchor qismlarini tahlil qilishda foydali.",
+          "flags": [
+            {
+              "flag": "format '%f'",
+              "desc": "URL fragment qismini (%f) chiqaradi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%f'"
+        },
+        "en": {
+          "summary": "Extracts the fragment portion after '#' from each URL. Helpful when analyzing client-side routes or anchor segments.",
+          "flags": [
+            {
+              "flag": "format '%f'",
+              "desc": "Outputs the URL fragment (%f)."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%f'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ0AA4FDA1NPWQ4EECFB6G",
+      "category": "domains-and-paths",
+      "title": {
+        "uz": "URL'lardan faqat sxema (protokol) qismini olish",
+        "en": "Extract URL schemes (http or https)"
+      },
+      "command": "cat {{FILE}} | unfurl format '%s'",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL'ning sxema qismini (masalan http yoki https) ajratib oladi. Protokol taqsimotini ko'rish yoki HTTP/HTTPS bo'yicha ajratishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "format '%s'",
+              "desc": "URL sxema qismini (%s) chiqaradi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s'"
+        },
+        "en": {
+          "summary": "Extracts the scheme component such as http or https from each input URL. Useful for inspecting protocol distribution across URLs.",
+          "flags": [
+            {
+              "flag": "format '%s'",
+              "desc": "Outputs the URL scheme (%s)."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ0AA5AD7X9RV49H036X83",
+      "category": "query-parameters",
+      "title": {
+        "uz": "URL'lardan to'liq query satrini (query string) olish",
+        "en": "Extract full query strings from URLs"
+      },
+      "command": "cat {{FILE}} | unfurl format '%q'",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir URL'ning '?' belgisidan keyingi to'liq query satrini ajratib chiqaradi. Parametrli so'rovlarni ko'rish va tahlil qilishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "format '%q'",
+              "desc": "URL query satrini (%q) chiqaradi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%q'"
+        },
+        "en": {
+          "summary": "Extracts the full query string following '?' for each URL. Useful for reviewing parameterized endpoints at a glance.",
+          "flags": [
+            {
+              "flag": "format '%q'",
+              "desc": "Outputs the query string (%q)."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%q'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ0AA5XZ359YS0F1D6SY28",
+      "category": "formatting-and-pipelines",
+      "title": {
+        "uz": "Noyob query parametr qiymatlarini ajratib faylga saqlash",
+        "en": "Extract unique query parameter values into a file"
+      },
+      "command": "cat {{FILE}} | unfurl values | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi barcha noyob query parametr qiymatlarini ajratib faylga yozadi. Takroriy qiymatlarni tozalab, qiziqarli parametrlarni tahlil qilishda qulay.",
+          "flags": [
+            {
+              "flag": "values",
+              "desc": "Query parametr qiymatlarini chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy qiymatlarni olib tashlaydi va tartiblaydi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl values | sort -u > unique_values.txt"
+        },
+        "en": {
+          "summary": "Extracts unique query parameter values from URLs and writes them to an output file. Helpful for reviewing distinct parameter inputs without duplicates.",
+          "flags": [
+            {
+              "flag": "values",
+              "desc": "Extracts query parameter values."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate values and sorts results."
+            }
+          ],
+          "example": "cat urls.txt | unfurl values | sort -u > unique_values.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJ0AA6M3SFS2F5VDS2NSJ5",
+      "category": "formatting-and-pipelines",
+      "title": {
+        "uz": "unfurl orqali olingan URL'larni httpx bilan tekshirib faylga saqlash",
+        "en": "Format URLs with unfurl and probe live targets using httpx"
+      },
+      "command": "cat {{FILE}} | unfurl format '%s://%h%p' | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL'larni sxema, host va path ko'rinishida tozalab, takrorlarini o'chiradi va httpx orqali faol veb-manzillarni tekshiradi. Query parametrlarsiz jonli endpointlarni topishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "format '%s://%h%p'",
+              "desc": "Sxema, host va path qismlarini birlashtiradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy URL'larni filtrlaydi."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s://%h%p' | sort -u | httpx -silent -o clean_live.txt"
+        },
+        "en": {
+          "summary": "Normalizes URLs to scheme, host, and path, deduplicates them, and probes live endpoints with httpx. Useful for validating clean endpoint URLs.",
+          "flags": [
+            {
+              "flag": "format '%s://%h%p'",
+              "desc": "Combines scheme, host, and path."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates formatted URLs."
+            }
+          ],
+          "example": "cat urls.txt | unfurl format '%s://%h%p' | sort -u | httpx -silent -o clean_live.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

@@ -5,6 +5,10 @@
     "slug": "sublist3r",
     "name": "Sublist3r",
     "section": "recon",
+    "extra_sections": [
+      "web",
+      "scanning"
+    ],
     "description": {
       "uz": "Qidiruv tizimlari va ochiq manbalar orqali subdomenlarni topadi.",
       "en": "Finds subdomains through search engines and public sources."
@@ -20,7 +24,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install sublist3r"
+        "command": "sudo apt install sublist3r -y"
       },
       {
         "method": "pip",
@@ -38,6 +42,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "sublist3r-pipelines",
+      "order": 10,
+      "name": {
+        "uz": "Sublist3r bilan zanjirli ish oqimlari",
+        "en": "Sublist3r Pipelines and Chaining"
+      }
+    },
+    {
+      "slug": "bruteforce-and-ports",
+      "order": 20,
+      "name": {
+        "uz": "Brute-force va portlar",
+        "en": "Brute-Force and Ports"
+      }
+    },
+    {
+      "slug": "engines-threads-and-output",
+      "order": 30,
+      "name": {
+        "uz": "Manbalar, threadlar va chiqish",
+        "en": "Engines, Threads, and Output"
       }
     }
   ],
@@ -69,6 +97,837 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YH8A2T7C9090DAMGJ1STKV",
+      "category": "bruteforce-and-ports",
+      "title": {
+        "uz": "Topilgan subdomenlarda ochiq TCP portlarni skanerlash",
+        "en": "Scan discovered subdomains for open TCP ports"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -p {{PORTS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan subdomenlarni ko'rsatilgan TCP portlar bo'yicha tekshiradi. Subdomen enumeratsiyasi bilan birga ochiq portlarni tez ko'rish uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan TCP portlar ro'yxati (vergul bilan ajratilgan)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar yoziladigan chiqish fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -p 80,443,8080 -o ports.txt"
+        },
+        "en": {
+          "summary": "Checks discovered subdomains against specified TCP ports. Useful for spotting exposed services right after subdomain enumeration.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-p",
+              "desc": "Comma-separated list of TCP ports to scan."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -p 80,443,8080 -o ports.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YH8A2T90HE8ZMVNV897ERS",
+      "category": "bruteforce-and-ports",
+      "title": {
+        "uz": "Sublist3r brute-force rejimini yoqib subdomen qidirish",
+        "en": "Enable Sublist3r bruteforce during subdomain enumeration"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -b -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv manbalarga qo'shimcha ravishda o'rnatilgan brute-force lug'ati yordamida subdomenlarni faol tekshiradi. Ko'proq subdomen topish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Sublist3r brute-force rejimini yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Topilgan subdomenlar saqlanadigan chiqish fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -b -o subs.txt"
+        },
+        "en": {
+          "summary": "Combines passive collection with built-in bruteforce to uncover additional subdomains. Helpful when passive sources alone return limited results.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-b",
+              "desc": "Enables bruteforce module."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path for discovered subdomains."
+            }
+          ],
+          "example": "sublist3r -d example.com -b -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YH8A2VHM5TZAQ5RZWWRVVY",
+      "category": "engines-threads-and-output",
+      "title": {
+        "uz": "Muayyan qidiruv manbalarini tanlab subdomen qidirish",
+        "en": "Enumerate subdomains using specific search engines"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -e google,yahoo,bing,crtsh -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan manbalar/qidiruv tizimlari orqali subdomenlarni qidiradi. Tezroq ishlash yoki ayrim manbalarga e'tibor qaratish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Ishlatiladigan qidiruv tizimlari va manbalar ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "sublist3r -d example.com -e google,yahoo,bing,crtsh -o subs.txt"
+        },
+        "en": {
+          "summary": "Restricts subdomain enumeration to a selected list of search engines or sources. Useful for faster runs or focusing on specific sources.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-e",
+              "desc": "Comma-separated list of search engines/sources."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -e google,yahoo,bing,crtsh -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YH8A2WCJZAVNDK9BEGFWRS",
+      "category": "engines-threads-and-output",
+      "title": {
+        "uz": "Brute-force threadlar sonini belgilab subdomen qidirish",
+        "en": "Set number of threads for bruteforce mode"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -b -t {{THREADS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Brute-force jarayonida ishlaydigan parallel threadlar sonini belgilaydi. Skanerlash tezligini tarmoq va tizim imkoniyatiga moslash uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Brute-force rejimini yoqadi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel ishlaydigan threadlar soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "sublist3r -d example.com -b -t 50 -o subs.txt"
+        },
+        "en": {
+          "summary": "Controls the number of concurrent threads used during bruteforce enumeration. Useful for balancing speed against network stability.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-b",
+              "desc": "Enables bruteforce mode."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of threads to use."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -b -t 50 -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YH8A2WGS6KQVY6PQ3WQEPD",
+      "category": "engines-threads-and-output",
+      "title": {
+        "uz": "Natijalarni faylga saqlab passiv qidiruv bajarish",
+        "en": "Save passive enumeration results to an output file"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv usulda topilgan subdomenlarni keyingi tahlil yoki boshqa vositalarga uzatish uchun faylga saqlaydi. Hujjatlashtirish va avtomatlashtirishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar yoziladigan matn fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subdomains.txt"
+        },
+        "en": {
+          "summary": "Writes passively discovered subdomains to a file for later analysis or chaining with other tools. Useful for reporting and recon pipelines.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subdomains.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHBJ4V7WNPS1NQ68AHAZZG",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Sublist3r natijalarini shuffledns bilan resolve qilib wildcard'larni tozalash",
+        "en": "Pipe Sublist3r output into shuffledns to resolve and filter wildcards"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && shuffledns -d {{DOMAIN}} -l {{OUTPUT}} -r {{FILE}} -mode resolve -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sublist3r yig'gan subdomenlarni shuffledns orqali DNS resolverlarda tekshiradi va wildcard javoblarni filtrlaydi. Passiv ro'yxatdan haqiqiy faol subdomenlarni ajratishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Subdomenlar saqlanadigan fayl."
+            },
+            {
+              "flag": "-l",
+              "desc": "Resolve qilinadigan subdomenlar fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "DNS resolverlar ro'yxati fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && shuffledns -d example.com -l subs.txt -r resolvers.txt -mode resolve -o subs.txt"
+        },
+        "en": {
+          "summary": "Validates subdomains collected by Sublist3r through shuffledns resolvers while filtering out wildcard DNS records. Useful for turning passive findings into resolved hosts.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-l",
+              "desc": "Input file of subdomains to resolve."
+            },
+            {
+              "flag": "-r",
+              "desc": "Path to DNS resolvers file."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && shuffledns -d example.com -l subs.txt -r resolvers.txt -mode resolve -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHBJ4V9QCA2856FVN7WRF1",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Sublist3r natijalarini sort -u bilan tozalab faylga saqlash",
+        "en": "Deduplicate Sublist3r output into a clean file"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && sort -u {{OUTPUT}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sublist3r orqali topilgan subdomenlarni faylga yozib, takroriy yozuvlarni sort -u yordamida o'chiradi. Keyingi vositalarga toza ro'yxat berish uchun foydali.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy satrlarni olib tashlaydi va tartiblaydi."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && sort -u subs.txt -o subs.txt"
+        },
+        "en": {
+          "summary": "Saves enumerated subdomains to a file and deduplicates entries using sort -u. Useful for preparing clean lists for downstream recon steps.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate lines and sorts results."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && sort -u subs.txt -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHBJ4VDCQJ572J36KFPC5D",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Sublist3r natijalarini httpx bilan faol veb-serverlarga tekshirish",
+        "en": "Pipe Sublist3r output into httpx to find live web servers"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && httpx -l {{OUTPUT}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sublist3r topgan subdomenlarni httpx orqali tekshirib, faqat javob qaytarayotgan HTTP/HTTPS veb-xizmatlarni ajratadi. Subdomen qidiruvidan keyin darhol veb-yuzani ko'rishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Subdomenlar va natijalar fayli."
+            },
+            {
+              "flag": "-l",
+              "desc": "Tekshiriladigan hostlar ro'yxati fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha chiqishni yashiradi."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && httpx -l subs.txt -silent -o subs.txt"
+        },
+        "en": {
+          "summary": "Probes subdomains discovered by Sublist3r with httpx to identify live HTTP and HTTPS endpoints. Helpful for moving quickly from enumeration to web application assessment.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-l",
+              "desc": "Input file containing candidate hosts."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra console output."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && httpx -l subs.txt -silent -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHBJ4W9GR2H2RRS42R1E06",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Sublist3r natijalarini naabu bilan ochiq portlarga skanerlash",
+        "en": "Pipe Sublist3r subdomains into naabu for port scanning"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && naabu -l {{OUTPUT}} -p {{PORTS}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sublist3r orqali topilgan subdomenlarni naabu port skaneriga uzatib, ko'rsatilgan portlardagi ochiq xizmatlarni aniqlaydi. Subdomen razvedkasidan port skanerlashga o'tishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Subdomenlar va natijalar fayli."
+            },
+            {
+              "flag": "-l",
+              "desc": "Port skanerlash uchun hostlar fayli."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan portlar ro'yxati."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && naabu -l subs.txt -p 80,443,8080,8443 -silent -o subs.txt"
+        },
+        "en": {
+          "summary": "Feeds Sublist3r subdomains into naabu to discover open ports across specified targets. Useful for transitioning from subdomain enumeration to port scanning.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-l",
+              "desc": "File containing target hosts."
+            },
+            {
+              "flag": "-p",
+              "desc": "Ports to scan."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && naabu -l subs.txt -p 80,443,8080,8443 -silent -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHBJ4WPS7XVARFJFYEQ8B1",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Sublist3r topgan subdomenlarni dnsx bilan resolve qilish",
+        "en": "Resolve Sublist3r subdomains using dnsx"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && dnsx -l {{OUTPUT}} -silent -a -resp -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sublist3r natijalaridagi subdomenlarni dnsx orqali resolve qilib, A yozuvlari va IP javoblarini chiqaradi. Topilgan hostlarning DNS holatini tez tekshirish uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar saqlanadigan fayl."
+            },
+            {
+              "flag": "-l",
+              "desc": "DNS so'rovi yuboriladigan subdomenlar fayli."
+            },
+            {
+              "flag": "-a",
+              "desc": "A DNS yozuvlarini so'raydi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "DNS javob qiymatini ko'rsatadi."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && dnsx -l subs.txt -silent -a -resp -o subs.txt"
+        },
+        "en": {
+          "summary": "Resolves subdomains found by Sublist3r using dnsx to query A records and display responses. Useful for checking DNS resolution status across enumerated hosts.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-l",
+              "desc": "File containing subdomains to resolve."
+            },
+            {
+              "flag": "-a",
+              "desc": "Queries A records."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Displays DNS response data."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && dnsx -l subs.txt -silent -a -resp -o subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHCTS9GMMWS2RWB5KW9W8B",
+      "category": "engines-threads-and-output",
+      "title": {
+        "uz": "Faqat bitta qidiruv manbaidan foydalanib tekshirish",
+        "en": "Query subdomains using a single specified source"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -e crtsh -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta manba orqali tezkor passiv tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-e",
+              "desc": "Tanlangan manba nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -e crtsh -o crtsh.txt"
+        },
+        "en": {
+          "summary": "Runs a quick passive check against a single source.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-e",
+              "desc": "Source engine name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -e crtsh -o crtsh.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHCTS9W82E9CTN4YC97PXY",
+      "category": "bruteforce-and-ports",
+      "title": {
+        "uz": "Brute-force va port tekshiruvini birgalikda bajarish",
+        "en": "Run bruteforce together with TCP port checks"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -b -p {{PORTS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Brute-force orqali topilgan subdomenlarda portlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-b",
+              "desc": "Brute-force rejimi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan portlar."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -b -p 80,443 -o out.txt"
+        },
+        "en": {
+          "summary": "Checks ports on subdomains found during bruteforce.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-b",
+              "desc": "Enables bruteforce."
+            },
+            {
+              "flag": "-p",
+              "desc": "Ports to check."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -b -p 80,443 -o out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHCTSA4QBV62M4C9FD93JZ",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Natijalarni noyob subdomenlarga filtrlash",
+        "en": "Filter unique discovered subdomains to stdout"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && grep -E '\\.{{DOMAIN}}$' {{OUTPUT}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdagi maqsad domen subdomenlarini ajratib, takrorlarini o'chiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && grep -E '\\.example.com$' subs.txt | sort -u"
+        },
+        "en": {
+          "summary": "Filters matching subdomains and outputs unique entries.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && grep -E '\\.example.com$' subs.txt | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YHCTSA6GG8X6PCE1GSV7VE",
+      "category": "sublist3r-pipelines",
+      "title": {
+        "uz": "Topilgan subdomenlar sonini hisoblash",
+        "en": "Count unique discovered subdomains"
+      },
+      "command": "sublist3r -d {{DOMAIN}} -o {{OUTPUT}} && sort -u {{OUTPUT}} | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Noyob subdomenlar umumiy sonini hisoblab chiqaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && sort -u subs.txt | wc -l"
+        },
+        "en": {
+          "summary": "Counts unique subdomains written to the output file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sublist3r -d example.com -o subs.txt && sort -u subs.txt | wc -l"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

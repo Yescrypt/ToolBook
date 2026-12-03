@@ -18,7 +18,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install hping3"
+        "command": "sudo apt update && sudo apt install -y hping3"
       }
     ],
     "tags": [
@@ -32,6 +32,46 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "hping3-pipelines",
+      "order": 10,
+      "name": {
+        "uz": "hping3 bilan zanjirli ish oqimlari",
+        "en": "hping3 Pipelines and Chaining"
+      }
+    },
+    {
+      "slug": "port-and-traceroute",
+      "order": 10,
+      "name": {
+        "uz": "Port va traceroute rejimlar",
+        "en": "Port Scan and Traceroute Modes"
+      }
+    },
+    {
+      "slug": "tcp-and-icmp-probes",
+      "order": 10,
+      "name": {
+        "uz": "TCP va ICMP tekshiruvlari",
+        "en": "TCP and ICMP Probes"
+      }
+    },
+    {
+      "slug": "ip-and-packet-options",
+      "order": 20,
+      "name": {
+        "uz": "IP va paket parametrlari",
+        "en": "IP and Packet Options"
+      }
+    },
+    {
+      "slug": "timing-and-routing",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt va marshrutlash",
+        "en": "Timing and Routing"
       }
     }
   ],
@@ -62,6 +102,718 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YJAJWQMPK38W8WDJYX4QHS",
+      "category": "basics",
+      "title": {
+        "uz": "SYN paketi yuborish",
+        "en": "Send TCP SYN packets to a target host"
+      },
+      "command": "sudo hping3 -S -p 80 -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad IP manzilning 80-portiga 3 ta SYN paketi yuboradi. Port javobini tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "-p 80",
+              "desc": "Nishon TCP port raqami."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Yuboriladigan paketlar soni."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends three TCP SYN packets to port 80 on the target IP. Useful for basic port reachability checks.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sets the TCP SYN flag."
+            },
+            {
+              "flag": "-p 80",
+              "desc": "Sets destination TCP port."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Sends a fixed count of three packets."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAJWRKC26SSE7AX8SH3G0",
+      "category": "timing-and-routing",
+      "title": {
+        "uz": "TTL qiymatini o'zgartirib marshrutni kuzatish",
+        "en": "Trace path hops by adjusting IP TTL values"
+      },
+      "command": "sudo hping3 -S -p {{PORT}} --ttl 1 -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Boshlang'ich TTL qiymatini belgilab, paketlarning o'tish yo'lini kuzatadi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "--ttl",
+              "desc": "IP paketining Time-To-Live qiymati."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Paketlar sonini belgilaydi."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 --ttl 1 -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sets a custom IP TTL value to observe hop behavior toward a target port.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sets the TCP SYN flag."
+            },
+            {
+              "flag": "--ttl",
+              "desc": "Sets initial IP Time-To-Live."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Sends three packets."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 --ttl 1 -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAJWRKN2GJ2YNAE8FF48T",
+      "category": "timing-and-routing",
+      "title": {
+        "uz": "Paketlar orasidagi intervalni belgilab yuborish",
+        "en": "Send probes with a fixed inter-packet interval"
+      },
+      "command": "sudo hping3 -S -p {{PORT}} -i u100000 -c 5 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlar yuborish orasidagi kechikishni mikrosekundlarda belgilaydi.",
+          "flags": [
+            {
+              "flag": "-i u100000",
+              "desc": "Paketlar orasidagi interval (mikrosekundda)."
+            },
+            {
+              "flag": "-c 5",
+              "desc": "5 ta paket yuboradi."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 -i u100000 -c 5 10.0.0.1"
+        },
+        "en": {
+          "summary": "Spaces outgoing probe packets using a microsecond interval.",
+          "flags": [
+            {
+              "flag": "-i u100000",
+              "desc": "Sets packet interval in microseconds."
+            },
+            {
+              "flag": "-c 5",
+              "desc": "Sends five packets."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 -i u100000 -c 5 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAJWRQ6N08V7PHV5T7D8J",
+      "category": "tcp-and-icmp-probes",
+      "title": {
+        "uz": "ACK bayrog'i bilan filtrlangan portni tekshirish",
+        "en": "Probe port responsiveness using TCP ACK packets"
+      },
+      "command": "sudo hping3 -A -p {{PORT}} -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "ACK paketlari yuborib, filtr yoki xost javobini tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "TCP ACK bayrog'ini yoqadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan port raqami."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Paketlar sonini cheklaydi."
+            }
+          ],
+          "example": "sudo hping3 -A -p 443 -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends TCP ACK packets to observe filtering behavior on a target port.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Sets the TCP ACK flag."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target TCP port."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Sends three packets."
+            }
+          ],
+          "example": "sudo hping3 -A -p 443 -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAJWRYDTDXRGY3D0WKMEW",
+      "category": "tcp-and-icmp-probes",
+      "title": {
+        "uz": "ICMP echo so'rovlari bilan xostni tekshirish",
+        "en": "Check host reachability using ICMP echo packets"
+      },
+      "command": "sudo hping3 -1 -c 4 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "ICMP echo rejimida 4 ta paket yuborib, xost mavjudligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-1",
+              "desc": "ICMP rejimini tanlaydi."
+            },
+            {
+              "flag": "-c 4",
+              "desc": "4 ta paket yuboradi."
+            }
+          ],
+          "example": "sudo hping3 -1 -c 4 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends four ICMP echo packets to verify host reachability.",
+          "flags": [
+            {
+              "flag": "-1",
+              "desc": "Selects ICMP mode."
+            },
+            {
+              "flag": "-c 4",
+              "desc": "Sends four packets."
+            }
+          ],
+          "example": "sudo hping3 -1 -c 4 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAYBBJ8WG7BG6G0CBHZ7A",
+      "category": "tcp-and-icmp-probes",
+      "title": {
+        "uz": "UDP paketlari bilan port holatini tekshirish",
+        "en": "Probe a target port using UDP packets"
+      },
+      "command": "sudo hping3 -2 -p {{PORT}} -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "UDP rejimida ko'rsatilgan portga paket yuborib javobni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-2",
+              "desc": "UDP rejimini tanlaydi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Nishon port raqami."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "3 ta paket yuboradi."
+            }
+          ],
+          "example": "sudo hping3 -2 -p 53 -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends UDP packets to a target port to check responsiveness.",
+          "flags": [
+            {
+              "flag": "-2",
+              "desc": "Selects UDP mode."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target port number."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Sends three packets."
+            }
+          ],
+          "example": "sudo hping3 -2 -p 53 -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAYBBQF0N8K811XH67YB7",
+      "category": "tcp-and-icmp-probes",
+      "title": {
+        "uz": "ICMP timestamp so'rovi yuborish",
+        "en": "Send an ICMP timestamp request"
+      },
+      "command": "sudo hping3 --icmp-ts -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "ICMP timestamp (type 13) so'rovi yuborib vaqt javobini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--icmp-ts",
+              "desc": "ICMP timestamp so'rovini yuboradi."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "3 ta paket yuboradi."
+            }
+          ],
+          "example": "sudo hping3 --icmp-ts -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends ICMP timestamp probes to observe host responses.",
+          "flags": [
+            {
+              "flag": "--icmp-ts",
+              "desc": "Uses ICMP timestamp request."
+            },
+            {
+              "flag": "-c 3",
+              "desc": "Sends three packets."
+            }
+          ],
+          "example": "sudo hping3 --icmp-ts -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAYBC0E97MNWSG2Q5B08B",
+      "category": "port-and-traceroute",
+      "title": {
+        "uz": "Traceroute rejimida marshrutni aniqlash",
+        "en": "Run traceroute mode toward a target host"
+      },
+      "command": "sudo hping3 -T -S -p {{PORT}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Traceroute rejimini yoqib, maqsad portgacha o'tuvchi tugunlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Traceroute rejimini yoqadi."
+            },
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Nishon TCP port."
+            }
+          ],
+          "example": "sudo hping3 -T -S -p 80 10.0.0.1"
+        },
+        "en": {
+          "summary": "Traces network hops to a target port in traceroute mode.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Enables traceroute mode."
+            },
+            {
+              "flag": "-S",
+              "desc": "Sets TCP SYN flag."
+            },
+            {
+              "flag": "-p",
+              "desc": "Destination TCP port."
+            }
+          ],
+          "example": "sudo hping3 -T -S -p 80 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAYBC5HNXKYNY4YXV2NFP",
+      "category": "port-and-traceroute",
+      "title": {
+        "uz": "Portlar diapazonini SCAN rejimida tekshirish",
+        "en": "Scan a port range using scan mode"
+      },
+      "command": "sudo hping3 --scan {{PORTS}} -S {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan portlar diapazonini SYN bayrog'i bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "Skanerlanadigan portlar ro'yxati yoki diapazoni."
+            },
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            }
+          ],
+          "example": "sudo hping3 --scan 1-100 -S 10.0.0.1"
+        },
+        "en": {
+          "summary": "Scans specified target ports using SYN probes.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "Port list or range to scan."
+            },
+            {
+              "flag": "-S",
+              "desc": "Sets TCP SYN flag."
+            }
+          ],
+          "example": "sudo hping3 --scan 1-100 -S 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAYBC7MC1J01HBYV3EVQT",
+      "category": "ip-and-packet-options",
+      "title": {
+        "uz": "Paketni fragmentlarga bo'lib yuborish",
+        "en": "Fragment packets before transmission"
+      },
+      "command": "sudo hping3 -f -S -p {{PORT}} -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP paketlarni kichik fragmentlarga bo'lib yuboradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Paketni fragmentlarga ajratadi."
+            },
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Nishon port."
+            }
+          ],
+          "example": "sudo hping3 -f -S -p 80 -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Splits probe packets into smaller IP fragments.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fragments IP packets."
+            },
+            {
+              "flag": "-S",
+              "desc": "Sets TCP SYN flag."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            }
+          ],
+          "example": "sudo hping3 -f -S -p 80 -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJAYBDJDFC456P408764B1",
+      "category": "ip-and-packet-options",
+      "title": {
+        "uz": "TCP timestamp parametrini yoqib tekshirish",
+        "en": "Enable TCP timestamp option during probing"
+      },
+      "command": "sudo hping3 -S -p {{PORT}} --tcp-timestamp -c 3 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "TCP timestamp opsiyasi bilan SYN paketlari yuboradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "--tcp-timestamp",
+              "desc": "TCP timestamp opsiyasini yoqadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Nishon port."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 --tcp-timestamp -c 3 10.0.0.1"
+        },
+        "en": {
+          "summary": "Sends SYN packets with the TCP timestamp option enabled.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sets TCP SYN flag."
+            },
+            {
+              "flag": "--tcp-timestamp",
+              "desc": "Enables TCP timestamp option."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 --tcp-timestamp -c 3 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJCAD8GCRZXPTTJ06JK5T8",
+      "category": "hping3-pipelines",
+      "title": {
+        "uz": "hping3 javoblaridan faqat SA (SYN-ACK) satrlarni ajratish",
+        "en": "Filter hping3 output for SYN-ACK flags using grep"
+      },
+      "command": "sudo hping3 -S -p {{PORT}} -c 5 {{IP}} 2>&1 | grep -E 'flags=SA'",
+      "explanation": {
+        "uz": {
+          "summary": "hping3 chiqishini grep orqali filtrlab, faqat SYN-ACK (`flags=SA`) javob qaytgan satrlarni ko'rsatadi. Ochiq port javoblarini tez ajratib olishda qulay.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Nishon TCP port."
+            },
+            {
+              "flag": "-c 5",
+              "desc": "5 ta paket yuboradi."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 -c 5 10.0.0.1 2>&1 | grep -E 'flags=SA'"
+        },
+        "en": {
+          "summary": "Filters hping3 output with grep to highlight lines containing SYN-ACK flags. Useful for quickly spotting open port responses.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sets the TCP SYN flag."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target TCP port."
+            },
+            {
+              "flag": "-c 5",
+              "desc": "Sends five packets."
+            }
+          ],
+          "example": "sudo hping3 -S -p 80 -c 5 10.0.0.1 2>&1 | grep -E 'flags=SA'"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YJCAD8NHBA8SP1Y7N6EEG5",
+      "category": "hping3-pipelines",
+      "title": {
+        "uz": "hping3 paketlarini tcpdump bilan pcap faylga yozib olish",
+        "en": "Capture hping3 probe traffic to a pcap file with tcpdump"
+      },
+      "command": "sudo tcpdump -i eth0 host {{IP}} -w {{OUTPUT}} & sudo hping3 -S -p {{PORT}} -c 5 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad IP bilan almashinadigan paketlarni tcpdump orqali pcap faylga yozib, parallel ravishda hping3 SYN so'rovlarini yuboradi. Tarmoq javoblarini chuqur tahlil qilishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "TCP SYN bayrog'ini o'rnatadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Nishon TCP port."
+            },
+            {
+              "flag": "-c 5",
+              "desc": "5 ta paket yuboradi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 host 10.0.0.1 -w hping_capture.pcap & sudo hping3 -S -p 443 -c 5 10.0.0.1"
+        },
+        "en": {
+          "summary": "Starts a background packet capture filtered on the target IP while sending hping3 SYN probes. Useful for inspecting raw wire responses in Wireshark or tcpdump.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Sets the TCP SYN flag."
+            },
+            {
+              "flag": "-p",
+              "desc": "Target TCP port."
+            },
+            {
+              "flag": "-c 5",
+              "desc": "Sends five packets."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 host 10.0.0.1 -w hping_capture.pcap & sudo hping3 -S -p 443 -c 5 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
