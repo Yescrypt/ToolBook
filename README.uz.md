@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/Yescrypt/ToolBook/main/get-toolbook
 irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex
 ```
 
-Keyin `toolbook` ni ishga tushiring: ilova fonda ishga tushadi, brauzerda **http://127.0.0.1:7777** ochiladi, terminal band bo'lmaydi (`toolbook status`, `toolbook stop`). Ikkala o'rnatuvchi ham oxirgi release'ni yuklaydi, SHA-256 checksum'ini tekshiradi va administrator huquqisiz o'rnatadi. Yangilash uchun shu qatorni qayta ishga tushiring, ma'lumotlaringiz saqlanadi. Skriptlarni avval o'qishingiz mumkin: [get-toolbook.sh](get-toolbook.sh), [install.ps1](install.ps1).
+Keyin `toolbook` (yoki qisqa `tbook`) ni ishga tushiring: ilova fonda ishga tushadi, brauzerda **http://127.0.0.1:7777** ochiladi, terminal band bo'lmaydi (`toolbook status`, `toolbook stop`). Ikkala o'rnatuvchi ham oxirgi release'ni yuklaydi, SHA-256 checksum'ini tekshiradi va administrator huquqisiz o'rnatadi. Yangilash uchun shu qatorni qayta ishga tushiring, ma'lumotlaringiz saqlanadi. Skriptlarni avval o'qishingiz mumkin: [get-toolbook.sh](get-toolbook.sh), [install.ps1](install.ps1).
 
 Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, Docker va manbadan yig'ish [Boshqa o'rnatish usullari](#boshqa-ornatish-usullari) bo'limida.
 

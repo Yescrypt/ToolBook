@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/Yescrypt/ToolBook/main/get-toolbook
 irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex
 ```
 
-Then run `toolbook`. It starts the app in the background and opens **http://127.0.0.1:7777** in your browser; the terminal stays free (`toolbook status`, `toolbook stop`). Both installers download the latest release, verify its SHA-256 checksum and install without administrator rights. Run the same line again to update; your data is kept. You can read the scripts first: [get-toolbook.sh](get-toolbook.sh), [install.ps1](install.ps1).
+Then run `toolbook` (or the short `tbook`). It starts the app in the background and opens **http://127.0.0.1:7777** in your browser; the terminal stays free (`toolbook status`, `toolbook stop`). Both installers download the latest release, verify its SHA-256 checksum and install without administrator rights. Run the same line again to update; your data is kept. You can read the scripts first: [get-toolbook.sh](get-toolbook.sh), [install.ps1](install.ps1).
 
 Prefer a different way? Windows without PowerShell (double-click the `.exe`), apt, Docker and building from source are under [Other installation methods](#other-installation-methods).
 
