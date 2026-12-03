@@ -35,6 +35,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "cdn-waf-detection",
+      "order": 10,
+      "name": {
+        "uz": "CDN, bulut va WAF aniqlash",
+        "en": "CDN, Cloud, and WAF Detection"
+      }
+    },
+    {
+      "slug": "filtering-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va chiqish formatlari",
+        "en": "Filtering and Output Formats"
+      }
     }
   ],
   "commands": [
@@ -65,6 +81,736 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y0XM4F03Q8YH8EZNJM8CN9",
+      "category": "cdn-waf-detection",
+      "title": {
+        "uz": "Provayder nomini ko'rsatib tekshirish",
+        "en": "Display matching provider name in output"
+      },
+      "command": "cdncheck -i {{IP}} -resp -silent",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzil qaysi CDN, bulut yoki WAF provayderiga mos kelishini ko'rsatadi. Infratuzilma turini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tekshiriladigan IP manzil."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Mos kelgan provayder nomini chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i 10.0.0.1 -resp -silent"
+        },
+        "en": {
+          "summary": "Shows the matched CDN, cloud, or WAF provider for a target IP. Useful for identifying edge vendors.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Target IP address."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Displays matched provider details."
+            }
+          ],
+          "example": "cdncheck -i 10.0.0.1 -resp -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4F60Y1X7X7ZWEFHAKB",
+      "category": "cdn-waf-detection",
+      "title": {
+        "uz": "Domen CDN yoki bulut ortida ekanini tekshirish",
+        "en": "Check if a domain is behind a CDN or cloud"
+      },
+      "command": "cdncheck -d {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning aniqlangan IP manzillari CDN, bulut yoki WAF ga tegishli ekanini ko'rsatadi. Asosiy serverni ajratishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan maqsad domen."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -d example.com -silent"
+        },
+        "en": {
+          "summary": "Checks whether a domain's resolved IPs belong to a CDN, cloud, or WAF. Helps separate edge services from origin hosts.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -d example.com -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4FTN10C0NJQS7RMVFD",
+      "category": "cdn-waf-detection",
+      "title": {
+        "uz": "Fayldagi IP va domenlarni ommaviy tekshirish",
+        "en": "Batch check IPs and domains from a file"
+      },
+      "command": "cdncheck -i {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan bir nechta IP yoki domenlarni ketma-ket CDN va bulut bo'yicha tekshiradi. Katta ro'yxatlarni saralashda qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "IP yoki domenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i targets.txt -silent"
+        },
+        "en": {
+          "summary": "Evaluates multiple IPs or domains from a file against CDN and cloud ranges. Useful for triage on large target lists.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file containing IPs or domains."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -i targets.txt -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4G965C4CFQTE8HT40T",
+      "category": "cdn-waf-detection",
+      "title": {
+        "uz": "STDIN orqali IP manzilni uzatib tekshirish",
+        "en": "Pipe an IP via STDIN for CDN detection"
+      },
+      "command": "echo {{IP}} | cdncheck -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kirish orqali kelgan IP manzilni CDN yoki bulutga tekshiradi. Skript va pipeline zanjirlarida qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "echo 10.0.0.1 | cdncheck -silent"
+        },
+        "en": {
+          "summary": "Reads an IP from standard input and checks its CDN or cloud status. Useful in shell pipelines.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "echo 10.0.0.1 | cdncheck -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4GDMQGTJ5XDZ0ARXAX",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Natijalarni JSON formatda chiqarish",
+        "en": "Output detection results in JSON format"
+      },
+      "command": "cdncheck -i {{IP}} -json -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlash natijalarini JSON formatda chiqaradi. Avtomatlashtirilgan tahlil va boshqa vositalarga uzatishda qulay.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish formatini yoqadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i 10.0.0.1 -json -silent"
+        },
+        "en": {
+          "summary": "Formats detection findings as JSON records. Useful for scripting and downstream parsing.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "Enables JSON output."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -i 10.0.0.1 -json -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4H9Y4TZQJSGCM9A7BG",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat CDN bo'lmagan IP manzillarni ajratish",
+        "en": "Filter for IPs not behind a CDN"
+      },
+      "command": "cdncheck -i {{FILE}} -nc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "CDN diapazoniga kirmaydigan IP manzillarni ajratadi. To'g'ridan-to'g'ri origin infratuzilmani topishda foydali.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "CDN bo'lmagan yozuvlarni tanlaydi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -nc -silent"
+        },
+        "en": {
+          "summary": "Filters results to show IPs outside known CDN ranges. Useful when isolating potential origin hosts.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Selects non-CDN matches."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -nc -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4HGYX2V2MHGCT3E0B0",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat bulut provayderiga tegishli IP larni ko'rsatish",
+        "en": "Filter for cloud-hosted IPs only"
+      },
+      "command": "cdncheck -i {{FILE}} -c -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Bulut provayderlari diapazoniga kiruvchi IP manzillarni filtrlash uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Bulut provayderi yozuvlarini ajratadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -c -silent"
+        },
+        "en": {
+          "summary": "Filters output to IPs belonging to cloud providers. Useful for cloud asset classification.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Selects cloud provider matches."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -c -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4HQAHMDQ0FZ94YHNY8",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Natijalarni faylga saqlash",
+        "en": "Save detection output to a file"
+      },
+      "command": "cdncheck -d {{DOMAIN}} -o {{OUTPUT}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv natijalarini belgilangan faylga yozadi. Hisobot yoki keyingi bosqichlar uchun saqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -d example.com -o cdn_results.txt -silent"
+        },
+        "en": {
+          "summary": "Writes detection output to a specified file. Helpful for archiving results or chaining steps.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -d example.com -o cdn_results.txt -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4JCZ6YT82G8M93DA7W",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Yangilanish tekshiruvini o'chirib batafsil chiqish olish",
+        "en": "Disable update checks with verbose output"
+      },
+      "command": "cdncheck -i {{IP}} -v -duc",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya tekshiruvini o'chirib batafsil diagnostika ma'lumotlari bilan IP ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqishni yoqadi."
+            },
+            {
+              "flag": "-duc",
+              "desc": "Yangilanish tekshiruvini o'chiradi."
+            }
+          ],
+          "example": "cdncheck -i 10.0.0.1 -v -duc"
+        },
+        "en": {
+          "summary": "Runs verbose inspection while skipping automatic update checks.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            },
+            {
+              "flag": "-duc",
+              "desc": "Disables update check."
+            }
+          ],
+          "example": "cdncheck -i 10.0.0.1 -v -duc"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0XM4JN3XRVBBDFJX8QNYP",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat WAF ortidagi IP manzillarni filtrlash",
+        "en": "Filter for IPs behind a WAF"
+      },
+      "command": "cdncheck -i {{FILE}} -w -silent",
+      "explanation": {
+        "uz": {
+          "summary": "WAF infratuzilmasiga mos keladigan IP manzillarni ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "WAF mosliklarini filtrlash."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -w -silent"
+        },
+        "en": {
+          "summary": "Filters results to IPs associated with WAF infrastructure. Helpful for scoping protected endpoints.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Selects WAF matches."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -w -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0Y5EH63TGGXEDW2XVZQTN",
+      "category": "cdn-waf-detection",
+      "title": {
+        "uz": "CDN bo'lmagan IP manzillarni faylga saqlash",
+        "en": "Save non-CDN IP addresses to a file"
+      },
+      "command": "cdncheck -i {{FILE}} -nc -o {{OUTPUT}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "CDN diapazonidan tashqaridagi IP larni ajratib faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "CDN bo'lmagan IP larni filtrlash."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -nc -o origin_ips.txt -silent"
+        },
+        "en": {
+          "summary": "Filters non-CDN IPs and writes them to an output file.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Filters non-CDN matches."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -nc -o origin_ips.txt -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0Y5EHVK107AF29D8PE6HZ",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Domen bo'yicha JSON natijani faylga yozish",
+        "en": "Save domain detection output as JSON to a file"
+      },
+      "command": "cdncheck -d {{DOMAIN}} -json -o {{OUTPUT}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domen tekshiruvi JSON natijalarini belgilangan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish formati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "cdncheck -d example.com -json -o cdn.json -silent"
+        },
+        "en": {
+          "summary": "Writes domain CDN detection output in JSON format to a file.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSON output format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "cdncheck -d example.com -json -o cdn.json -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0Y5EJ4NJS2SJPC7ABDW43",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "STDIN orqali kelgan ro'yxatdan CDN bo'lmagan IP larni ajratish",
+        "en": "Filter non-CDN IPs from STDIN input"
+      },
+      "command": "cat {{FILE}} | cdncheck -nc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kirishdagi ro'yxatdan faqat CDN bo'lmagan IP larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "CDN bo'lmaganlarni tanlaydi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijani chiqaradi."
+            }
+          ],
+          "example": "cat ips.txt | cdncheck -nc -silent"
+        },
+        "en": {
+          "summary": "Outputs only non-CDN IPs read from standard input.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Selects non-CDN matches."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "cat ips.txt | cdncheck -nc -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0Y5EJBAGDKKWNGEC51CWH",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Bulut provayderlarini provayder nomi bilan ko'rsatish",
+        "en": "Show matching cloud provider names for IPs"
+      },
+      "command": "cdncheck -i {{FILE}} -c -resp -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Bulut IP manzillarini qaysi provayderga tegishliligi bilan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Bulut mosliklarini tanlaydi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Provayder nomini ko'rsatadi."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -c -resp -silent"
+        },
+        "en": {
+          "summary": "Displays cloud-matched IPs along with matched provider names.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Selects cloud matches."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows matched provider."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -c -resp -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0Y5EKBSZNW1XKN8TBX7H1",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "WAF ortidagi IP larni provayder nomi bilan chiqarish",
+        "en": "Show WAF matches with provider details"
+      },
+      "command": "cdncheck -i {{FILE}} -w -resp -silent",
+      "explanation": {
+        "uz": {
+          "summary": "WAF ga mos keluvchi IP manzillar va provayder nomlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "WAF mosliklarini tanlaydi."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Provayder nomini chiqaradi."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -w -resp -silent"
+        },
+        "en": {
+          "summary": "Displays WAF-matched IPs along with matched WAF provider names.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Selects WAF matches."
+            },
+            {
+              "flag": "-resp",
+              "desc": "Shows matched provider."
+            }
+          ],
+          "example": "cdncheck -i ips.txt -w -resp -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

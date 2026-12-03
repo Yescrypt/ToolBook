@@ -5,6 +5,10 @@
     "slug": "hakrawler",
     "name": "hakrawler",
     "section": "recon",
+    "extra_sections": [
+      "web",
+      "bugbounty"
+    ],
     "description": {
       "uz": "Tezkor veb-kraler: havola va endpoint'larni stdin'dan oladi.",
       "en": "A fast web crawler that reads URLs from stdin and lists links and endpoints."
@@ -35,6 +39,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "crawling-and-scope",
+      "order": 10,
+      "name": {
+        "uz": "Kraling va doira sozlamalari",
+        "en": "Crawling and Scope"
+      }
+    },
+    {
+      "slug": "endpoints-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Endpoint'lar va filtrlash",
+        "en": "Endpoints and Filtering"
+      }
     }
   ],
   "commands": [
@@ -64,6 +84,669 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y6ET1K4MQF5SGXP38W205J",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Maxsus HTTP sarlavha (header) bilan so'rov yuborish",
+        "en": "Crawl using a custom HTTP header"
+      },
+      "command": "echo {{URL}} | hakrawler -h \"User-Agent: Mozilla/5.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga qo'shimcha HTTP sarlavha qo'shib server javobini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Maxsus HTTP sarlavha."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -h \"User-Agent: Mozilla/5.0\""
+        },
+        "en": {
+          "summary": "Adds a custom HTTP header to requests made during crawling.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Custom HTTP header."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -h \"User-Agent: Mozilla/5.0\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1K7YP5K7XB4AJVCCY4",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Proksi server orqali trafikni yo'naltirish",
+        "en": "Route crawl traffic through a proxy"
+      },
+      "command": "echo {{URL}} | hakrawler -p http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni ko'rsatilgan proksi server orqali o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Proksi server URL manzili."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -p http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Sends crawl requests via a specified proxy endpoint.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Proxy URL."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -p http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1KB4WA1VZP2ZXH0ND4",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Kraling chuqurligini (depth) belgilab tekshirish",
+        "en": "Set crawl depth when enumerating links"
+      },
+      "command": "echo {{URL}} | hakrawler -d 3",
+      "explanation": {
+        "uz": {
+          "summary": "Havolalarga kirish chuqurligini 3 darajagacha cheklab saytni o'rganadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maksimal kraling chuqurligi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3"
+        },
+        "en": {
+          "summary": "Limits link traversal depth to 3 levels during crawling.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1KBGB5ERKWNBP7VX44",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Subdomenlarni ham skan doirasiga qo'shish",
+        "en": "Include subdomains during crawling"
+      },
+      "command": "echo {{URL}} | hakrawler -d 2 -subs",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy domen havolalari bilan birga uning subdomenlaridagi havolalarni ham qamrab oladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Kraling chuqurligi."
+            },
+            {
+              "flag": "-subs",
+              "desc": "Subdomenlarni qo'shadi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 2 -subs"
+        },
+        "en": {
+          "summary": "Expands link discovery to include discovered subdomains.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-subs",
+              "desc": "Includes subdomains."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 2 -subs"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1KCQG1656BNPKMRDVB",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini ko'p oqimli tekshirish",
+        "en": "Crawl URLs from a file with concurrent threads"
+      },
+      "command": "cat {{FILE}} | hakrawler -t 20",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larni ko'rsatilgan oqimlar soni bilan parallel o'rganadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "cat urls.txt | hakrawler -t 20"
+        },
+        "en": {
+          "summary": "Crawls multiple URLs from a file concurrently using worker threads.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of threads."
+            }
+          ],
+          "example": "cat urls.txt | hakrawler -t 20"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1MDQ5XBBXE0EF0E6HS",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "Unikal topilgan havolalarni faylga saqlash",
+        "en": "Save unique discovered URLs to a file"
+      },
+      "command": "echo {{URL}} | hakrawler -d 3 | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan havolalarni takrorlanishlarsiz saralab faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Kraling chuqurligi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal qilib saralaydi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 | sort -u > links.txt"
+        },
+        "en": {
+          "summary": "Deduplicates discovered URLs and saves them to an output file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 | sort -u > links.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1MS86YTAS13YYE46GA",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "JavaScript (.js) fayl havolalarini ajratib olish",
+        "en": "Extract JavaScript file URLs from crawl results"
+      },
+      "command": "echo {{URL}} | hakrawler -d 3 | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Kraling natijasidan unikal .js fayl manzillarini ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Kraling chuqurligi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni olib tashlaydi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique JavaScript asset URLs from crawled output.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1MWY62D8XP8E8X5FVJ",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "Parametrli ('=') va API endpoint URL'larni filtrlash",
+        "en": "Filter parameterized and API endpoint URLs"
+      },
+      "command": "echo {{URL}} | hakrawler -d 2 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -iE '(=|/api/)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlar bilan topilgan havolalar orasidan query parametri yoki API yo'li bor unikal URL'larni ajratadi.",
+          "flags": [
+            {
+              "flag": "-subs",
+              "desc": "Subdomenlarni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 2 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -iE '(=|/api/)' | sort -u"
+        },
+        "en": {
+          "summary": "Filters unique crawled URLs containing query parameters or API path segments.",
+          "flags": [
+            {
+              "flag": "-subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 2 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -iE '(=|/api/)' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6ET1N2857FR3D3WGNH49V",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal endpoint'larni ajratib saqlash",
+        "en": "Crawl file input and save unique endpoints to a file"
+      },
+      "command": "cat {{FILE}} | hakrawler -d 2 -t 15 | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi manzillarni tekshirib, unikal havola va endpoint'larni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlanishlarni o'chiradi."
+            }
+          ],
+          "example": "cat urls.txt | hakrawler -d 2 -t 15 | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u > endpoints.txt"
+        },
+        "en": {
+          "summary": "Processes input URLs and writes deduplicated links and endpoints to an output file.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates results."
+            }
+          ],
+          "example": "cat urls.txt | hakrawler -d 2 -t 15 | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u > endpoints.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8QYGDGHMZTCG3FCWVQK88",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Maxsus sarlavha va proksi bilan kraling",
+        "en": "Crawl with custom header and proxy routing"
+      },
+      "command": "echo {{URL}} | hakrawler -h \"User-Agent: Mozilla/5.0\" -p http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus HTTP sarlavha qo'shib trafikni proksi orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP sarlavha."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proksi manzili."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -h \"User-Agent: Mozilla/5.0\" -p http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Sends crawl requests with a custom header through a proxy server.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP header."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proxy URL."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -h \"User-Agent: Mozilla/5.0\" -p http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8QYGDTFRSZM5NCQ1YEZ63",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Chuqurlik, subdomen va oqimlar bilan to'liq kraling",
+        "en": "Full crawl with depth, subdomains, and thread count"
+      },
+      "command": "echo {{URL}} | hakrawler -d 3 -subs -t 25",
+      "explanation": {
+        "uz": {
+          "summary": "3 darajali chuqurlik va subdomenlar bilan parallel kraling bajaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Kraling chuqurligi."
+            },
+            {
+              "flag": "-subs",
+              "desc": "Subdomenlarni qo'shadi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 -subs -t 25"
+        },
+        "en": {
+          "summary": "Crawls up to depth 3 across subdomains using 25 worker threads.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 -subs -t 25"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8QYGDY3C9XNY3XECB82SN",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "Statik media fayllarsiz unikal URL'larni ajratish",
+        "en": "Extract unique URLs excluding static media extensions"
+      },
+      "command": "echo {{URL}} | hakrawler -d 3 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -viE '\\.(png|jpg|jpeg|gif|svg|css|woff|woff2)(\\?|$)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Statik rasm, uslub va shrift URL'larini chiqarib tashlab unikal havolalarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-subs",
+              "desc": "Subdomenlarni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -viE '\\.(png|jpg|jpeg|gif|svg|css|woff|woff2)(\\?|$)' | sort -u"
+        },
+        "en": {
+          "summary": "Excludes common static asset extensions and outputs deduplicated URLs.",
+          "flags": [
+            {
+              "flag": "-subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -viE '\\.(png|jpg|jpeg|gif|svg|css|woff|woff2)(\\?|$)' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8QYGE0NC5DPAXWCBSXHS3",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal domen va subdomenlarni ajratish",
+        "en": "Extract unique hostnames from crawled file input"
+      },
+      "command": "cat {{FILE}} | hakrawler -d 2 -subs -t 20 | grep -oE 'https?://[^\"'\\''[:space:]]+' | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Kraling natijasidan unikal host nomlarini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "-subs",
+              "desc": "Subdomenlarni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlanishlarni o'chiradi."
+            }
+          ],
+          "example": "cat urls.txt | hakrawler -d 2 -subs -t 20 | grep -oE 'https?://[^\"'\\''[:space:]]+' | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts deduplicated hostnames from discovered URLs across file targets.",
+          "flags": [
+            {
+              "flag": "-subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates hosts."
+            }
+          ],
+          "example": "cat urls.txt | hakrawler -d 2 -subs -t 20 | grep -oE 'https?://[^\"'\\''[:space:]]+' | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8QYGEBQBH6M4GXP22F7EZ",
+      "category": "endpoints-and-filtering",
+      "title": {
+        "uz": "Unikal JS fayllarni ajratib faylga saqlash",
+        "en": "Save deduplicated JavaScript URLs to an output file"
+      },
+      "command": "echo {{URL}} | hakrawler -d 3 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan unikal JavaScript fayl manzillarini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Kraling chuqurligi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_list.txt"
+        },
+        "en": {
+          "summary": "Extracts unique JavaScript asset URLs and writes them to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "echo https://example.com | hakrawler -d 3 -subs | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_list.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

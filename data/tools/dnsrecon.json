@@ -19,7 +19,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install dnsrecon"
+        "command": "sudo apt update && sudo apt install dnsrecon -y"
       },
       {
         "method": "pipx",
@@ -37,6 +37,29 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "dns-record-checks",
+      "order": 10,
+      "name": {
+        "uz": "DNS yozuvlari va zona tekshiruvi",
+        "en": "DNS Records and Zone Checks"
+      }
+    },
+    {
+      "slug": "subdomain-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Subdomen qidirish va chiqish",
+        "en": "Subdomain Discovery and Output"
+      }
+    },
+    {
+      "slug": "general",
+      "order": 30,
+      "name": {
+        "en": "General"
       }
     }
   ],
@@ -67,6 +90,805 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y1Y1S07E2A1GR3ABEBCR6A",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "SRV va TLD yozuvlarini qidirish",
+        "en": "Enumerate SRV records and TLD expansions"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -s",
+      "explanation": {
+        "uz": {
+          "summary": "SRV yozuvlari va qo'shimcha domen kengaytmalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "SRV va TLD qidiruvini yoqadi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -s"
+        },
+        "en": {
+          "summary": "Inspects SRV records and related top-level domain variations.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Enables SRV and TLD checks."
+            }
+          ],
+          "example": "dnsrecon -d example.com -s"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S0C2TNSWXRRJM6B6NE",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Standart DNS yozuvlarini tekshirish",
+        "en": "Run standard DNS enumeration on a domain"
+      },
+      "command": "dnsrecon -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun asosiy DNS yozuvlari va zona holatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            }
+          ],
+          "example": "dnsrecon -d example.com"
+        },
+        "en": {
+          "summary": "Checks core DNS records and basic zone posture for a target domain.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            }
+          ],
+          "example": "dnsrecon -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S0QCZW0QA2KVSW7XAY",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Reverse (PTR) qidiruvni CIDR diapazonda bajarish",
+        "en": "Run reverse PTR lookups across a CIDR range"
+      },
+      "command": "dnsrecon -r {{IP}}/24",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq diapazonidagi IP manzillar uchun PTR yozuvlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Reverse qidiruv uchun CIDR diapazon."
+            }
+          ],
+          "example": "dnsrecon -r 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Performs reverse PTR resolution over a target CIDR subnet.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Target CIDR range for PTR lookups."
+            }
+          ],
+          "example": "dnsrecon -r 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S0TC42FAMY598NMGWX",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Zona transferini (AXFR) tekshirish",
+        "en": "Test for DNS zone transfer (AXFR)"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -t axfr",
+      "explanation": {
+        "uz": {
+          "summary": "Name serverlarda zona transferi imkoniyatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-t axfr",
+              "desc": "AXFR tekshiruv turini tanlaydi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t axfr"
+        },
+        "en": {
+          "summary": "Checks authoritative nameservers for permissive zone transfer configuration.",
+          "flags": [
+            {
+              "flag": "-t axfr",
+              "desc": "Selects AXFR test type."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t axfr"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S1D5VSF7CYYZVANMFA",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "Natijalarni JSON faylga saqlash",
+        "en": "Save enumeration output to a JSON file"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -j {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv natijalarini JSON formatda faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON chiqish fayli yo'li."
+            }
+          ],
+          "example": "dnsrecon -d example.com -j results.json"
+        },
+        "en": {
+          "summary": "Exports DNS enumeration findings as structured JSON to a file.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Output JSON file path."
+            }
+          ],
+          "example": "dnsrecon -d example.com -j results.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S1J6G811E7741QMRNF",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "Natijalarni CSV formatda faylga yozish",
+        "en": "Export enumeration results to a CSV file"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -c {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni jadval (CSV) ko'rinishida faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "CSV chiqish fayli yo'li."
+            }
+          ],
+          "example": "dnsrecon -d example.com -c results.csv"
+        },
+        "en": {
+          "summary": "Writes DNS findings to a CSV file for spreadsheet or log review.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Output CSV file path."
+            }
+          ],
+          "example": "dnsrecon -d example.com -c results.csv"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S1TFMV3R08V0BJZQTN",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "Wordlist yordamida standart subdomenlarni qidirish",
+        "en": "Enumerate subdomains using a wordlist"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -D {{WORDLIST}} -t std",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at fayli asosida standart subdomen tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-t std",
+              "desc": "Standart sanash rejimi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -t std"
+        },
+        "en": {
+          "summary": "Tests candidate subdomain names from a wordlist in standard mode.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-t std",
+              "desc": "Standard enumeration type."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -t std"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1Y1S1VZT4D0T7J0XBWD18",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "Oqimlar sonini (threads) sozlab tekshirish",
+        "en": "Set worker thread count for lookups"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -D {{WORDLIST}} --threads 16",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel so'rovlar sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt --threads 16"
+        },
+        "en": {
+          "summary": "Controls concurrency by setting the worker thread count.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Number of threads."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt --threads 16"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7TPGN4RTRKRGEH8CYX",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "DNSSEC tekshiruvini faollashtirish",
+        "en": "Enable DNSSEC record checks"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} --dnssec",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning DNSSEC (DS, DNSKEY, RRSIG) yozuvlari va kriptografik imzolarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "--dnssec",
+              "desc": "DNSSEC tekshiruvini yoqadi."
+            }
+          ],
+          "example": "dnsrecon -d example.com --dnssec"
+        },
+        "en": {
+          "summary": "Inspects DNSSEC records and signature posture for a target domain.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "--dnssec",
+              "desc": "Enables DNSSEC checks."
+            }
+          ],
+          "example": "dnsrecon -d example.com --dnssec"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7V17GT4FZS04CN7MS4",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Google qidiruv orqali subdomenlarni qidirish",
+        "en": "Search for subdomains using Google dorking"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -t goo",
+      "explanation": {
+        "uz": {
+          "summary": "Google qidiruv natijalari orqali maqsad domen bilan bog'liq host va subdomenlarni yig'adi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-t goo",
+              "desc": "Google qidiruv sanash turini tanlaydi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t goo"
+        },
+        "en": {
+          "summary": "Collects hostnames and subdomains associated with the domain via Google search queries.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-t goo",
+              "desc": "Selects Google enumeration type."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t goo"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7VF6G69J1HGP0JJW5G",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Wildcard DNS yozuvlarini aniqlash va o'chirish",
+        "en": "Detect and filter wildcard DNS responses"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -D {{WORDLIST}} -w",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomen tekshiruvida wildcard DNS javoblarini aniqlab, soxta natijalarni filtrlashga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-D",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wildcard tekshiruv rejimini faollashtiradi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -w"
+        },
+        "en": {
+          "summary": "Identifies wildcard DNS catch-all responses during brute-force checks to reduce false positives.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-D",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Enables wildcard detection."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -w"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7W1Y0SZCSJFK36KADR",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "WHOIS ma'lumotlari asosida tarmoq diapazonlarini tekshirish",
+        "en": "Enumerate network ranges from WHOIS records"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -t whois",
+      "explanation": {
+        "uz": {
+          "summary": "WHOIS yozuvlaridan aniqlangan IP diapazonlar bo'yicha reverse DNS tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-t whois",
+              "desc": "WHOIS diapazon tekshiruv turini tanlaydi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t whois"
+        },
+        "en": {
+          "summary": "Runs reverse lookups across IP ranges discovered from WHOIS records for the target.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-t whois",
+              "desc": "Selects WHOIS range enumeration."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t whois"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7WTJQ1XZRTPRYDS0VN",
+      "category": "dns-record-checks",
+      "title": {
+        "uz": "Certificate Transparency (CRT) loglaridan subdomen olish",
+        "en": "Enumerate subdomains from Certificate Transparency logs"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -t crt",
+      "explanation": {
+        "uz": {
+          "summary": "SSL/TLS sertifikat shaffoflik loglaridan domen va uning subdomenlarini passiv usulda aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-t crt",
+              "desc": "Certificate Transparency manbasini tanlaydi."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t crt"
+        },
+        "en": {
+          "summary": "Discovers domain and subdomain names passively from Certificate Transparency logs.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-t crt",
+              "desc": "Selects Certificate Transparency source."
+            }
+          ],
+          "example": "dnsrecon -d example.com -t crt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7X7Z16P0GZ5AQQ0FKC",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "Fayldagi domenlar ro'yxati bo'yicha tekshirish",
+        "en": "Enumerate multiple domains listed in a file"
+      },
+      "command": "dnsrecon -f {{FILE}} -t std",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan har bir domen uchun standart DNS sanashni ketma-ket bajaradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Domenlar ro'yxati fayli yo'li."
+            },
+            {
+              "flag": "-t std",
+              "desc": "Standart sanash rejimini tanlaydi."
+            }
+          ],
+          "example": "dnsrecon -f domains.txt -t std"
+        },
+        "en": {
+          "summary": "Runs standard DNS enumeration across each domain listed in an input file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Path to domain list file."
+            },
+            {
+              "flag": "-t std",
+              "desc": "Selects standard enumeration mode."
+            }
+          ],
+          "example": "dnsrecon -f domains.txt -t std"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7X9558S8VRMX2NB1Z8",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "So'rovlar orasida kutish vaqti (lifetime/delay) bilan tekshirish",
+        "en": "Configure query delay to reduce rate limiting"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -D {{WORDLIST}} --lifetime 5",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlari kutish vaqtini (lifetime) sozlab, tarmoq yuklamasi va cheklovlarni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "--lifetime",
+              "desc": "So'rov kutish vaqti (sekund)."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt --lifetime 5"
+        },
+        "en": {
+          "summary": "Sets query lifetime timeout to handle slower resolvers or reduce burst pressure.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "--lifetime",
+              "desc": "Query timeout in seconds."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt --lifetime 5"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7XJAMDCYBA243RPH31",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "XML hisobot faylini yaratish",
+        "en": "Export enumeration results to an XML file"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -x {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv natijalarini strukturalangan XML formatda faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-x",
+              "desc": "XML chiqish fayli yo'li."
+            }
+          ],
+          "example": "dnsrecon -d example.com -x report.xml"
+        },
+        "en": {
+          "summary": "Writes enumeration results to an XML report file for archiving or parsing.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-x",
+              "desc": "Output XML file path."
+            }
+          ],
+          "example": "dnsrecon -d example.com -x report.xml"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1YW7XPNEV924HPXWGN543",
+      "category": "subdomain-and-output",
+      "title": {
+        "uz": "Batafsil log bilan wordlist brute-force va JSON chiqish",
+        "en": "Run verbose wordlist enumeration with JSON export"
+      },
+      "command": "dnsrecon -d {{DOMAIN}} -D {{WORDLIST}} -v -j {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist asosida subdomenlarni tekshiradi, batafsil jarayon logini chiqaradi va natijani JSON faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish rejimini yoqadi."
+            },
+            {
+              "flag": "-j",
+              "desc": "JSON chiqish fayli yo'li."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -v -j detailed.json"
+        },
+        "en": {
+          "summary": "Executes wordlist subdomain checks with verbose console output and saves structured JSON results.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            },
+            {
+              "flag": "-j",
+              "desc": "Output JSON file path."
+            }
+          ],
+          "example": "dnsrecon -d example.com -D subs.txt -v -j detailed.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

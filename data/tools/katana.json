@@ -5,6 +5,10 @@
     "slug": "katana",
     "name": "Katana",
     "section": "recon",
+    "extra_sections": [
+      "bugbounty",
+      "web"
+    ],
     "description": {
       "uz": "ProjectDiscovery'ning tezkor veb-krauleri: sahifa, JS va endpoint'larni topadi.",
       "en": "ProjectDiscovery's fast web crawler that discovers pages, JS files and endpoints."
@@ -40,6 +44,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "crawling-and-scope",
+      "order": 10,
+      "name": {
+        "uz": "Krauling, chuqurlik va doira (scope)",
+        "en": "Crawling, Depth, and Scope"
+      }
+    },
+    {
+      "slug": "js-endpoints-and-forms",
+      "order": 20,
+      "name": {
+        "uz": "JS fayllar, endpoint'lar va formalar",
+        "en": "JS Files, Endpoints, and Forms"
+      }
+    },
+    {
+      "slug": "headers-proxy-and-headless",
+      "order": 30,
+      "name": {
+        "uz": "Sarlavhalar, proksi va headless rejim",
+        "en": "Headers, Proxy, and Headless Mode"
+      }
+    },
+    {
+      "slug": "filtering-rate-and-output",
+      "order": 40,
+      "name": {
+        "uz": "Filtrlash, tezlik va natijalarni saqlash",
+        "en": "Filtering, Rate Limiting, and Output"
+      }
     }
   ],
   "commands": [
@@ -69,6 +105,4400 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y97ZTZ6FB6V0WADZZ0XCTB",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Bitta URL manzilni standart krauling qilish",
+        "en": "Crawl a single target URL with default settings"
+      },
+      "command": "katana -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL manzildagi sahifalarni aylanib chiqib, topilgan havola va endpoint'larni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Krauling qilinadigan maqsad URL manzili."
+            }
+          ],
+          "example": "katana -u https://example.com"
+        },
+        "en": {
+          "summary": "Crawls reachable web assets starting from a target URL and prints discovered links and endpoints.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL to crawl."
+            }
+          ],
+          "example": "katana -u https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV0WHQ4BYX8M1Z9KSAQ",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini ko'p oqimli tekshirish",
+        "en": "Crawl target URLs from a file with concurrency"
+      },
+      "command": "katana -list {{FILE}} -c 25",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda berilgan URL manzillarni 25 ta parallel oqim bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Maqsad URL'lar ro'yxati fayli yo'li."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar (concurrency) soni."
+            }
+          ],
+          "example": "katana -list urls.txt -c 25"
+        },
+        "en": {
+          "summary": "Crawls multiple target URLs listed in a file across 25 concurrent workers.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Path to file containing target URLs."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent workers."
+            }
+          ],
+          "example": "katana -list urls.txt -c 25"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV1BHNCH0G3W1XHDGKM",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Krauling chuqurligi (depth) bilan chuqur tekshirish",
+        "en": "Crawl with a custom recursion depth"
+      },
+      "command": "katana -u {{URL}} -d 4",
+      "explanation": {
+        "uz": {
+          "summary": "Havolalarga kirish chuqurligini 4 darajagacha belgilab sayt tuzilmasini chuqurroq o'rganadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal krauling chuqurligi (depth)."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4"
+        },
+        "en": {
+          "summary": "Sets maximum crawl depth to 4 levels to traverse deeper application paths.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV1FX4DF3Q3GQSR648B",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "STDIN orqali kelgan URL'larni krauling qilish",
+        "en": "Pipe URLs via stdin into katana"
+      },
+      "command": "cat {{FILE}} | katana -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kirish (stdin) orqali uzatilgan URL ro'yxatini ortiqcha bannerlarsiz tekshiradi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi, banner va qo'shimcha xabarlarni yashiradi."
+            }
+          ],
+          "example": "cat live_urls.txt | katana -silent"
+        },
+        "en": {
+          "summary": "Reads target URLs from standard input and outputs findings cleanly without banner noise.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Suppresses banner and non-result log output."
+            }
+          ],
+          "example": "cat live_urls.txt | katana -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV2DCGAPV6R12Q7A77T",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Scope regex filtri bilan faqat maqsad domen doirasida tekshirish",
+        "en": "Restrict crawling within a regex scope pattern"
+      },
+      "command": "katana -u {{URL}} -d 3 -cs '{{DOMAIN}}'",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan domen yoki regex naqshiga mos URL'lar ichida kraulingni davom ettiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Boshlang'ich URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-cs",
+              "desc": "Ruxsat etilgan doira (scope) regex ifodasi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -cs 'example\\.com'"
+        },
+        "en": {
+          "summary": "Constrains crawling to URLs matching the specified scope regular expression.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Starting target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-cs",
+              "desc": "Regex pattern defining allowed crawl scope."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -cs 'example\\.com'"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV2E1353HB815DB7079",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Out-of-scope regex bilan keraksiz yo'llarni chetlab o'tish",
+        "en": "Exclude paths matching an out-of-scope regex"
+      },
+      "command": "katana -u {{URL}} -d 3 -cos '(logout|signup|static)'",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan regex naqshiga mos URL'larni skan doirasidan chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-cos",
+              "desc": "Chiqarib tashlanadigan yo'llar regex ifodasi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -cos '(logout|signup|static)'"
+        },
+        "en": {
+          "summary": "Skips URLs matching the out-of-scope regular expression during traversal.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-cos",
+              "desc": "Regex pattern for out-of-scope URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -cos '(logout|signup|static)'"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV338MBK6QE9C55NE3G",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Tashqi/qo'shimcha manbalarni ham jalb qilib krauling (-aff)",
+        "en": "Include additional sources during crawling (-aff)"
+      },
+      "command": "katana -u {{URL}} -aff",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifalarni aylanib chiqish bilan birga qo'shimcha manbalardan ham havolalar yig'adi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-aff",
+              "desc": "Qo'shimcha manbalar/havolalarni qo'shadi."
+            }
+          ],
+          "example": "katana -u https://example.com -aff"
+        },
+        "en": {
+          "summary": "Enables additional link sources alongside standard page traversal.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-aff",
+              "desc": "Includes additional link sources."
+            }
+          ],
+          "example": "katana -u https://example.com -aff"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV37M4G5W5T7FCT3MHP",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Barcha subdomenlarni ham skan doirasiga qo'shish (-ps)",
+        "en": "Include subdomains across target scope (-ps)"
+      },
+      "command": "katana -u {{URL}} -d 3 -ps",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy domen bilan birga topilgan subdomenlarni ham krauling jarayoniga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni ham doiraga (scope) qo'shadi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ps"
+        },
+        "en": {
+          "summary": "Includes discovered subdomains in the crawl scope alongside the root target.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains in scope."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ps"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV3DM3ZKT6H38ZD0HND",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Faqat JavaScript (.js) fayl manzillarini filtrlash",
+        "en": "Extract only JavaScript file URLs from crawl output"
+      },
+      "command": "katana -u {{URL}} -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling natijasidan unikal JavaScript (.js) fayl URL'larini ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal qilib saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts deduplicated JavaScript asset URLs from crawled output.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Quiet output."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV3QFM18AP6KPDSFACM",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JavaScript (.js) fayllardan yashirin endpoint'larni ajratish (-jc)",
+        "en": "Parse JavaScript files to discover hidden endpoints (-jc)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan JavaScript fayllarni tahlil qilib, ular ichidagi API va endpoint yo'llarini ajratib chiqaradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratish (JS crawl) rejimini yoqadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni ko'rsatadi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent"
+        },
+        "en": {
+          "summary": "Parses discovered JavaScript files to extract embedded endpoints and API routes.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Enables JavaScript endpoint parsing."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra log lines."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV471WSA1X0PP6XY8TJ",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Parametrli ('=') URL'larni fuzzing va tahlil uchun ajratish",
+        "en": "Extract parameterized URLs containing query strings"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep '=' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "JS tahlil bilan birga topilgan URL'lar orasidan query parametri ('=') mavjud unikal manzillarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal qilib saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '=' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique URLs containing query parameters from crawled pages and JS endpoints.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Parses JS files for endpoints."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '=' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV4N6B5CDCZMCXDAHY0",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Forma (form), autentifikatsiya va API endpoint'larni filtrlash",
+        "en": "Filter form, authentication, and API endpoints"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep -iE '(/api/|form|login|auth|register|upload)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan havola va endpoint'lar orasidan API, forma, kirish va yuklash bilan bog'liq unikal manzillarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardagi yo'llarni ham qamrab oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan satrlarni olib tashlaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '(/api/|form|login|auth|register|upload)' | sort -u"
+        },
+        "en": {
+          "summary": "Filters unique discovered URLs matching API paths, forms, authentication, or upload endpoints.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes endpoints from JS files."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates matching URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '(/api/|form|login|auth|register|upload)' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV4NDMCNCER66BP17DQ",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Maydon (field) bo'yicha faqat URL yoki endpointlarni chiqarish (-f)",
+        "en": "Select specific output fields such as URL (-f url)"
+      },
+      "command": "katana -u {{URL}} -d 3 -f url -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdan faqat tanlangan maydonni (masalan, url) ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Chiqariladigan maydon nomi (masalan: url)."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Ortiqcha chiqishni yashiradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -f url -silent"
+        },
+        "en": {
+          "summary": "Filters output to display only the requested field such as discovered URLs.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-f",
+              "desc": "Output field to extract (e.g., url)."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses banner output."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -f url -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV58GA52XMD873ZTPNT",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal JS fayllarni ajratib saqlash",
+        "en": "Crawl input list and save unique JavaScript URLs to a file"
+      },
+      "command": "katana -list {{FILE}} -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL ro'yxatini tekshirib, topilgan unikal .js fayl manzillarini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Maqsad URL'lar fayli."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_endpoints.txt"
+        },
+        "en": {
+          "summary": "Crawls URLs from a list, extracts unique JavaScript file URLs, and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL list file."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_endpoints.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV5G3WCJXT6JCWQ9SET",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "HTTP/SOCKS5 proksi orqali trafikni yo'naltirish (-proxy)",
+        "en": "Route crawl traffic through an HTTP or SOCKS5 proxy"
+      },
+      "command": "katana -u {{URL}} -proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling so'rovlarini proksi server (masalan, Burp Suite yoki ZAP) orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Proksi server URL manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -proxy http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Routes HTTP crawl requests through a proxy endpoint for inspection or interception.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Proxy URL."
+            }
+          ],
+          "example": "katana -u https://example.com -proxy http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV5GR10WZQ4WKW411VG",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless brauzer rejimida dinamik JS sahifalarni krauling (-hl)",
+        "en": "Crawl dynamic JavaScript-rendered pages in headless mode (-hl)"
+      },
+      "command": "katana -u {{URL}} -hl -d 3",
+      "explanation": {
+        "uz": {
+          "summary": "Headless brauzer yordamida SPA va JavaScript orqali yuklanadigan sahifa havolalarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-hl",
+              "desc": "Headless brauzer rejimini yoqadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 3"
+        },
+        "en": {
+          "summary": "Uses a headless browser to render JavaScript-heavy and single-page applications during crawling.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-hl",
+              "desc": "Enables headless browser crawling."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV5MTK4WV7D6FZZ1RZ4",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejimda JS endpoint ajratish bilan birga tekshirish",
+        "en": "Combine headless crawling with JS endpoint extraction"
+      },
+      "command": "katana -u {{URL}} -hl -jc -d 2 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzerda render qilingan sahifalar va JS fayllardan endpoint'larni birgalikda yig'adi.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless brauzer rejimi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -jc -d 2 -silent"
+        },
+        "en": {
+          "summary": "Combines headless browser rendering with JavaScript endpoint parsing for modern web apps.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Enables headless browser."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Enables JS endpoint parsing."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -jc -d 2 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV6C74MSCE8MXC2WSWV",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "So'rov tezligini (rate limit) cheklab ehtiyotkor krauling (-rl)",
+        "en": "Rate-limit requests per second during crawling (-rl)"
+      },
+      "command": "katana -u {{URL}} -rl 10 -c 5",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga yuboriladigan so'rovlar sonini 10 tagacha cheklab, WAF/rate-limit bloklanish xavfini kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Sekundiga maksimal so'rovlar soni (rate limit)."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 10 -c 5"
+        },
+        "en": {
+          "summary": "Caps request rate to 10 requests per second with lower concurrency to avoid rate limits.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Maximum requests per second."
+            },
+            {
+              "flag": "-c",
+              "desc": "Concurrent worker count."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 10 -c 5"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV6DPWSR497H9B8MRHN",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Statik kengaytmalarni (-ef) chiqarib tashlab krauling qilish",
+        "en": "Exclude static extensions during crawling (-ef)"
+      },
+      "command": "katana -u {{URL}} -d 3 -ef png,jpg,jpeg,gif,svg,css,woff,woff2 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Rasm, uslub (CSS) va shrift kengaytmalarini chiqarib tashlab, foydali sahifa va endpoint'larni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Chiqarib tashlanadigan kengaytmalar ro'yxati."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ef png,jpg,jpeg,gif,svg,css,woff,woff2 -silent"
+        },
+        "en": {
+          "summary": "Excludes static media, stylesheet, and font extensions during crawling to reduce noise.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Comma-separated file extensions to exclude."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Quiet output."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ef png,jpg,jpeg,gif,svg,css,woff,woff2 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV6V5AZF3BY08RKWFDK",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Natijalarni faylga saqlash (-o)",
+        "en": "Save crawl output to a file (-o)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "JS tahlil bilan olingan barcha natijalarni belgilangan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -o katana_urls.txt"
+        },
+        "en": {
+          "summary": "Writes crawled URLs and JavaScript-derived endpoints to an output file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts JS endpoints."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -o katana_urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV6ZTF8RKX0JVHPFHDX",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Natijalarni JSON formatda chiqarish (-j)",
+        "en": "Output crawl findings as JSON lines (-j)"
+      },
+      "command": "katana -u {{URL}} -d 2 -j -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan havola va so'rov ma'lumotlarini JSON formatda chiqaradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-j",
+              "desc": "JSON chiqish formatini yoqadi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 2 -j -silent"
+        },
+        "en": {
+          "summary": "Formats crawled endpoints and request metadata as JSON lines for pipeline consumption.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-j",
+              "desc": "Enables JSON output format."
+            }
+          ],
+          "example": "katana -u https://example.com -d 2 -j -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV74ZDK1GBY3NJQ3T33",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Topilgan URL'lardan unikal domen/subdomenlarni ajratish",
+        "en": "Extract unique hostnames from crawled URLs"
+      },
+      "command": "katana -u {{URL}} -d 3 -ps -silent | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni ham qamrab olgan krauling natijasidan unikal host nomlarini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni doiraga qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ps -silent | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique hostnames from URLs discovered across the root domain and subdomains.",
+          "flags": [
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains in scope."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates hostnames."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ps -silent | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y97ZV7QPAFGXE0VJZDR7QG",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Statik fayllarsiz unikal URL'larni saralab faylga yozish",
+        "en": "Save deduplicated non-static URLs to a file"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -ef png,jpg,jpeg,gif,svg,css,woff,woff2 -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Statik fayllarni olib tashlab, unikal URL va endpoint'larni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Statik kengaytmalarni chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal qilib saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -ef png,jpg,jpeg,gif,svg,css,woff,woff2 -silent | sort -u > clean_endpoints.txt"
+        },
+        "en": {
+          "summary": "Filters out static extensions, deduplicates discovered URLs, and saves the clean list to a file.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes JS endpoints."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Excludes static extensions."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -ef png,jpg,jpeg,gif,svg,css,woff,woff2 -silent | sort -u > clean_endpoints.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996EZ57S3XDWSV8652QFR",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Ko'p oqimli va chuqur kraulingni birgalikda qo'llash",
+        "en": "Combine concurrency and crawl depth"
+      },
+      "command": "katana -u {{URL}} -d 4 -c 30 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "4 chuqurlik va 30 oqim bilan saytni tez o'rganadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -c 30 -silent"
+        },
+        "en": {
+          "summary": "Crawls up to depth 4 with 30 concurrent workers.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-c",
+              "desc": "Worker concurrency."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -c 30 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F0AKBGYSXRX18T37S7",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini scope va subdomenlar bilan tekshirish",
+        "en": "Crawl file list with scope and subdomains"
+      },
+      "command": "katana -list {{FILE}} -d 3 -ps -c 25 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi URL'larni subdomenlar bilan 3 chuqurlikkacha tekshiradi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni qo'shadi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -ps -c 25 -silent"
+        },
+        "en": {
+          "summary": "Crawls URLs from a file to depth 3 including subdomains.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL file."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -ps -c 25 -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F1A5KW97H9BAAFZ283",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Scope va out-of-scope regex filtrlarini birga ishlatish",
+        "en": "Combine include and exclude scope regex filters"
+      },
+      "command": "katana -u {{URL}} -d 3 -cs '{{DOMAIN}}' -cos '(logout|admin/logout)' -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat maqsad domen ichida va chiqish yo'llarisiz krauling qiladi.",
+          "flags": [
+            {
+              "flag": "-cs",
+              "desc": "Ruxsat etilgan doira regex'i."
+            },
+            {
+              "flag": "-cos",
+              "desc": "Chiqarib tashlanadigan yo'llar regex'i."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -cs 'example\\.com' -cos '(logout|admin/logout)' -silent"
+        },
+        "en": {
+          "summary": "Restricts crawling to target scope while skipping excluded paths.",
+          "flags": [
+            {
+              "flag": "-cs",
+              "desc": "Allowed scope regex."
+            },
+            {
+              "flag": "-cos",
+              "desc": "Excluded path regex."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -cs 'example\\.com' -cos '(logout|admin/logout)' -silent"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F1SDQ2XPBXGXE1RXVV",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JS fayllardan endpoint ajratib statik fayllarsiz ko'rsatish",
+        "en": "Extract JS endpoints while excluding static assets"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -ef png,jpg,gif,css,svg,woff,woff2 -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "JS endpoint'larni yig'adi va statik fayl kengaytmalarini olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS tahlil rejimi."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Statik kengaytmalarni chiqaradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -ef png,jpg,gif,css,svg,woff,woff2 -silent | sort -u"
+        },
+        "en": {
+          "summary": "Extracts deduplicated JS-derived endpoints and excludes static media.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Enables JS parsing."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Excludes static extensions."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -ef png,jpg,gif,css,svg,woff,woff2 -silent | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F2VGXJDZ44MQBCZT4N",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Parametrli URL'larni ajratib faylga saqlash",
+        "en": "Extract and save unique parameterized URLs"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep '=' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Query parametrli unikal URL'larni filtrlash va faylga yozish.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS tahlil."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '=' | sort -u > params.txt"
+        },
+        "en": {
+          "summary": "Saves unique URLs with query parameters to an output file.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS parsing."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '=' | sort -u > params.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F2VZQD906ENE0PX3C4",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "GraphQL, Swagger va API endpoint'larni ajratib olish",
+        "en": "Filter GraphQL, API, and documentation endpoints"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep -iE '(/api/|graphql|swagger|openapi|v1/|v2/)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "API, GraphQL va hujjat endpoint'lariga mos unikal URL'larni ajratadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '(/api/|graphql|swagger|openapi|v1/|v2/)' | sort -u"
+        },
+        "en": {
+          "summary": "Filters unique discovered endpoints matching API, GraphQL, or schema paths.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes JS endpoints."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates results."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '(/api/|graphql|swagger|openapi|v1/|v2/)' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F3AYB6BVJAXRND33JY",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Rate limit va o'chirish filtri bilan ehtiyotkor krauling",
+        "en": "Rate-limited crawl excluding static assets"
+      },
+      "command": "katana -u {{URL}} -rl 8 -c 4 -ef png,jpg,css,svg -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga 8 so'rov tezligi va statik fayllarsiz ehtiyotkor krauling.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Sekundiga so'rovlar limiti."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Chiqarib tashlanadigan kengaytmalar."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 8 -c 4 -ef png,jpg,css,svg -silent"
+        },
+        "en": {
+          "summary": "Limits throughput to 8 req/s while skipping static assets.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Rate limit per second."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Excluded extensions."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 8 -c 4 -ef png,jpg,css,svg -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F3FBBGC4R1MDG3GAY5",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejimda statik fayllarsiz unikal URL'larni ajratish",
+        "en": "Headless crawl filtering out static extensions"
+      },
+      "command": "katana -u {{URL}} -hl -d 2 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Headless brauzer rejimida statik resurslarsiz unikal URL'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless rejim."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Statik kengaytmalarni chiqaradi."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 2 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u"
+        },
+        "en": {
+          "summary": "Runs headless rendering while excluding static file extensions.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless mode."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Excludes extensions."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 2 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y996F3VAW657CJ9QBVTTW3",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "JSON chiqishni faylga saqlash (-j -o)",
+        "en": "Save JSON-formatted crawl output to a file"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -j -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "JS endpoint'larni o'z ichiga olgan krauling natijasini JSON faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -j -silent -o katana.json"
+        },
+        "en": {
+          "summary": "Exports structured JSON lines including JS endpoints to an output file.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -j -silent -o katana.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9BFNPHGZ57FVWV08CDV5F",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Barcha topilgan URL'lar sonini hisoblash",
+        "en": "Count unique discovered URLs"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "JS tahlil bilan topilgan unikal URL va endpoint'lar sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Satrlar sonini hisoblaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Returns the total count of unique URLs and JS-derived endpoints discovered.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Parses JS files for endpoints."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9BFNQ2DRXNERTYS9CQAB1",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Subdomenlar va JS endpoint'lardan parametrli URL'larni ajratish",
+        "en": "Extract parameterized URLs across subdomains and JS endpoints"
+      },
+      "command": "katana -u {{URL}} -d 3 -ps -jc -silent | grep '=' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlar va JS endpoint'lar orasidan query parametri ('=') bor unikal URL'larni ajratadi.",
+          "flags": [
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni doiraga qo'shadi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni ajratadi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ps -jc -silent | grep '=' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique URLs containing query parameters from subdomains and parsed JS endpoints.",
+          "flags": [
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains in scope."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts JS endpoints."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ps -jc -silent | grep '=' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9BFNRB858ANKC2YD91S5J",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal parametrli URL'larni faylga saqlash",
+        "en": "Crawl list and save unique parameterized URLs to a file"
+      },
+      "command": "katana -list {{FILE}} -d 3 -jc -c 25 -silent | grep '=' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi manzillarni tekshirib, query parametri bor unikal URL'larni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -c 25 -silent | grep '=' | sort -u > params_all.txt"
+        },
+        "en": {
+          "summary": "Crawls input URLs concurrently and saves unique parameterized URLs to an output file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL file."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Includes JS endpoints."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -c 25 -silent | grep '=' | sort -u > params_all.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9BFNRYFZVMDANZD7WVWYV",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal hostlarni ajratib faylga saqlash",
+        "en": "Extract and save unique hostnames from list crawl"
+      },
+      "command": "katana -list {{FILE}} -d 2 -ps -c 25 -silent | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larni tekshirib, topilgan unikal domen va subdomenlarni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni qo'shadi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 2 -ps -c 25 -silent | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u > discovered_hosts.txt"
+        },
+        "en": {
+          "summary": "Crawls URLs from a file, extracts deduplicated hostnames, and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL list file."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains."
+            }
+          ],
+          "example": "katana -list urls.txt -d 2 -ps -c 25 -silent | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u > discovered_hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CD9151KKR0F70VVRF56M",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Konfiguratsiya fayli bilan krauling bajarish (-config)",
+        "en": "Crawl using a configuration file (-config)"
+      },
+      "command": "katana -u {{URL}} -config {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Oldindan tayyorlangan konfiguratsiya fayli parametrlari asosida kraulingni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Konfiguratsiya fayli yo'li."
+            }
+          ],
+          "example": "katana -u https://example.com -config katana-config.yaml -silent"
+        },
+        "en": {
+          "summary": "Runs crawling using settings defined in a configuration file.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Path to configuration file."
+            }
+          ],
+          "example": "katana -u https://example.com -config katana-config.yaml -silent"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CD9271RCCG5X8SCZA2QH",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JSON chiqishdan faqat unikal URL'larni ajratish",
+        "en": "Extract unique URLs from JSON output"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -j -silent | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "JSON formatdagi natijalardan unikal URL manzillarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON chiqish."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -j -silent | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts deduplicated URLs from JSON crawl output.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON output."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -j -silent | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CD9284GG4YFNYD52M524",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejim va proksi bilan krauling qilish",
+        "en": "Crawl in headless mode routed through a proxy"
+      },
+      "command": "katana -u {{URL}} -hl -proxy http://127.0.0.1:8080 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Headless brauzer so'rovlarini ko'rsatilgan proksi orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless rejim."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Proksi manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -proxy http://127.0.0.1:8080 -silent"
+        },
+        "en": {
+          "summary": "Routes headless browser crawl traffic through a proxy endpoint.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless mode."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Proxy URL."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -proxy http://127.0.0.1:8080 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CD93PC9F9JGEXBZFVR3H",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Fayldagi URL'lardan statik fayllarsiz unikal URL'larni saqlash",
+        "en": "Save unique non-static URLs from a list crawl"
+      },
+      "command": "katana -list {{FILE}} -d 3 -jc -ef png,jpg,css,svg,woff,woff2 -c 25 -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi URL'larni tekshirib, statik fayllarsiz unikal URL'larni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Statik kengaytmalarni chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -ef png,jpg,css,svg,woff,woff2 -c 25 -silent | sort -u > filtered_urls.txt"
+        },
+        "en": {
+          "summary": "Crawls input URLs concurrently and saves deduplicated non-static URLs to a file.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Excludes static extensions."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -ef png,jpg,css,svg,woff,woff2 -c 25 -silent | sort -u > filtered_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CD94SY0MJAPGBXC01ME4",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Rate limit va chiqish fayli bilan natijalarni saqlash",
+        "en": "Save rate-limited crawl output to a file"
+      },
+      "command": "katana -u {{URL}} -rl 10 -c 5 -ef png,jpg,css,svg -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga 10 so'rov tezligi va statik fayllarsiz natijalarni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Sekundiga so'rovlar limiti."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 10 -c 5 -ef png,jpg,css,svg -silent -o paced_urls.txt"
+        },
+        "en": {
+          "summary": "Writes rate-limited, non-static crawl results to an output file.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Rate limit per second."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 10 -c 5 -ef png,jpg,css,svg -silent -o paced_urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CQ29YF3GZSM6GE670B2B",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Bitta URL uchun chuqur krauling va natijani faylga yozish",
+        "en": "Crawl a single URL to depth 4 and save output"
+      },
+      "command": "katana -u {{URL}} -d 4 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifalarga 4 chuqurlikkacha kirib, topilgan URL'larni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -silent -o depth4.txt"
+        },
+        "en": {
+          "summary": "Crawls up to depth 4 and saves discovered URLs to an output file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 4 -silent -o depth4.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CQ2BF38FSN4NRARTB0AQ",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal API va GraphQL endpoint'larni ajratish",
+        "en": "Extract unique API and GraphQL endpoints from list crawl"
+      },
+      "command": "katana -list {{FILE}} -d 3 -jc -c 25 -silent | grep -iE '(/api/|graphql|v1/|v2/)' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi manzillardan JS tahlil orqali topilgan unikal API va GraphQL yo'llarini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -c 25 -silent | grep -iE '(/api/|graphql|v1/|v2/)' | sort -u > api_endpoints.txt"
+        },
+        "en": {
+          "summary": "Crawls input URLs, extracts unique API and GraphQL endpoints including JS routes, and saves to a file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL list file."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Parses JS files for endpoints."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -c 25 -silent | grep -iE '(/api/|graphql|v1/|v2/)' | sort -u > api_endpoints.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CQ2DT8X198ZVM4Q9K5B9",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Forma (form) va foydalanuvchi kiritish endpoint'larini ajratish",
+        "en": "Filter form and input-related endpoints from crawl results"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep -iE '(form|submit|input|login|search|query)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifa va JS manbalardan forma, qidiruv yoki kirishga aloqador unikal URL'larni filtrlash.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '(form|submit|input|login|search|query)' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique crawled URLs matching form, input, login, or search patterns.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes JS endpoints."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates results."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '(form|submit|input|login|search|query)' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9CQ2E6CJ5ATK5C2FK8S9N",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal JS fayllar sonini hisoblash",
+        "en": "Count unique JavaScript URLs discovered from a list crawl"
+      },
+      "command": "katana -list {{FILE}} -d 3 -c 25 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi manzillardan topilgan unikal JavaScript (.js) fayllar sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Satrlar sonini hisoblaydi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -c 25 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Counts unique JavaScript file URLs found while crawling a list of target URLs.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL file."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -c 25 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VMGNXHC5HEKAQ7K8E0",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Passiv arxiv URL'lar va jonli katana kraulingini birlashtirish (gau + katana)",
+        "en": "Merge passive archive URLs with live katana crawling (gau + katana)"
+      },
+      "command": "(gau --subs {{DOMAIN}}; echo https://{{DOMAIN}} | katana -d 3 -jc -silent) | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Tarixiy arxiv manbalari va jonli kraulingdan olingan unikal URL'larni yagona ro'yxatga birlashtiradi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Arxivdan subdomen URL'larini qo'shadi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Jonli JS endpoint'larni ajratadi."
+            }
+          ],
+          "example": "(gau --subs example.com; echo https://example.com | katana -d 3 -jc -silent) | sort -u"
+        },
+        "en": {
+          "summary": "Combines historical archive URLs with live crawled pages and JS endpoints into one deduplicated list.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomain URLs from archives."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Parses live JS files for endpoints."
+            }
+          ],
+          "example": "(gau --subs example.com; echo https://example.com | katana -d 3 -jc -silent) | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VMVKR0M0YG82XHCYN2",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Subdomenlarni aniqlab, faol veb-hostlarda krauling qilish (subfinder + httpx + katana)",
+        "en": "Discover subdomains, probe live hosts, and crawl endpoints (subfinder + httpx + katana)"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent | katana -d 3 -jc -ps -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni va faol veb-serverlarni aniqlab, ularning barcha sahifa hamda JS endpoint'larini yig'adi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni doiraga qo'shadi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | katana -d 3 -jc -ps -silent | sort -u"
+        },
+        "en": {
+          "summary": "Enumerates subdomains, probes live web hosts, and crawls reachable pages and JS endpoints.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains in scope."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | katana -d 3 -jc -ps -silent | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VNEEWTRACVGD6JJPWC",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Topilgan JS fayllarni ajratib, faol ekanligini httpx bilan tekshirish",
+        "en": "Extract crawled JS files and verify live status with httpx"
+      },
+      "command": "katana -u {{URL}} -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | httpx -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling natijasidan unikal .js fayl havolalarini ajratadi va faqat mavjud (200/faol) JS fayllarni saralaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza URL chiqishini ta'minlaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | httpx -silent"
+        },
+        "en": {
+          "summary": "Extracts unique JavaScript URLs from crawl output and filters for live accessible assets.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs clean URL lines."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | httpx -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VNR74N3ABM803PJAV7",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Fayldagi domenlarni httprobe orqali tekshirib katana bilan krauling qilish",
+        "en": "Probe domain list with httprobe and crawl live URLs with katana"
+      },
+      "command": "cat {{FILE}} | httprobe -c 40 | katana -d 3 -jc -c 25 -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxatidan tirik HTTP/HTTPS xizmatlarni ajratib, ularni ko'p oqimda krauling qiladi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | katana -d 3 -jc -c 25 -silent | sort -u"
+        },
+        "en": {
+          "summary": "Probes candidate domains for live HTTP/HTTPS services and crawls active hosts concurrently.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrent worker threads."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts JS endpoints."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | katana -d 3 -jc -c 25 -silent | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VP4ZSWES1K6AKJRQRQ",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JS fayllarni yig'ib nuclei exposure/secret shablonlari bilan tekshirish",
+        "en": "Collect JS assets and scan with nuclei exposure templates"
+      },
+      "command": "katana -u {{URL}} -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | nuclei -t http/exposures/ -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan barcha unikal JavaScript fayllar ichidan ochiq token, kalit va konfiguratsiya izlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Tekshiruv shablonlari katalogi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | nuclei -t http/exposures/ -silent"
+        },
+        "en": {
+          "summary": "Extracts unique JavaScript files and scans them for exposed tokens or sensitive artifacts.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-t",
+              "desc": "Template directory path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u | nuclei -t http/exposures/ -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VPMH7MS15DV6KEZEKD",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "URL'lardagi query parametr nomlarini ajratib parametr wordlist tuzish",
+        "en": "Extract unique query parameter names for parameter fuzzing"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep '?' | awk -F'?' '{print $2}' | tr '&' '\\n' | cut -d'=' -f1 | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan havola va JS endpoint'lardagi barcha query parametr nomlarini ajratib, unikal ro'yxat sifatida saqlaydi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni ham qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal parametr nomlarini saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '?' | awk -F'?' '{print $2}' | tr '&' '\\n' | cut -d'=' -f1 | sort -u > custom_params.txt"
+        },
+        "en": {
+          "summary": "Parses query strings from crawled URLs and JS endpoints to generate a unique parameter name list.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes JS endpoints."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates parameter names."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '?' | awk -F'?' '{print $2}' | tr '&' '\\n' | cut -d'=' -f1 | sort -u > custom_params.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VPZTMBVDMCKQZNVZWR",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Parametrli URL'larni ajratib nuclei zaiflik tekshiruviga uzatish",
+        "en": "Filter parameterized crawled URLs and pass to nuclei"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep '=' | sort -u | nuclei -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Query parametrli ('=') unikal endpoint'larni yig'ib, shablon asosidagi tekshiruvga uzatadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni o'chiradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '=' | sort -u | nuclei -silent"
+        },
+        "en": {
+          "summary": "Collects unique parameterized URLs from pages and JS assets and pipes them into template scanning.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Extracts JS endpoints."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep '=' | sort -u | nuclei -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9G9VQG6SEAB6D7KY2FEGH",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "To'liq razvedka zanjiri: faol hostlar -> katana -> httpx status tekshiruvi",
+        "en": "Full recon chain: probe live hosts, crawl endpoints, and verify HTTP status"
+      },
+      "command": "cat {{FILE}} | httpx -silent | katana -d 3 -jc -ef png,jpg,css,svg,woff,woff2 -silent | sort -u | httpx -sc -title -silent > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol hostlarni krauling qiladi, statik fayllarsiz unikal endpoint'larni ajratadi va har birining status kodi hamda sarlavhasini saqlaydi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Statik kengaytmalarni chiqaradi."
+            }
+          ],
+          "example": "cat domains.txt | httpx -silent | katana -d 3 -jc -ef png,jpg,css,svg,woff,woff2 -silent | sort -u | httpx -sc -title -silent > verified_endpoints.txt"
+        },
+        "en": {
+          "summary": "Probes live hosts, crawls deduplicated non-static endpoints, and records status codes and page titles.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes JS endpoints."
+            },
+            {
+              "flag": "-ef",
+              "desc": "Excludes static extensions."
+            }
+          ],
+          "example": "cat domains.txt | httpx -silent | katana -d 3 -jc -ef png,jpg,css,svg,woff,woff2 -silent | sort -u | httpx -sc -title -silent > verified_endpoints.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9H5DFS9J9H8V9MNVSGXSA",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Subdomen va faol hostlarni krauling qilish",
+        "en": "Crawl discovered subdomains and live hosts"
+      },
+      "command": "subfinder -d {{DOMAIN}} -silent | httpx -silent | katana -d 2 -ps -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomen va faol veb-manzillarni aniqlab, ulardagi unikal havolalarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Subdomenlarni doiraga qo'shadi."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | katana -d 2 -ps -silent | sort -u"
+        },
+        "en": {
+          "summary": "Discovers subdomains and live web endpoints, then crawls unique links.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-ps",
+              "desc": "Includes subdomains in scope."
+            }
+          ],
+          "example": "subfinder -d example.com -silent | httpx -silent | katana -d 2 -ps -silent | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9H5DGY62Q0PZ472753P4R",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JS fayllarni ajratib unikal ro'yxatga saqlash",
+        "en": "Extract unique JavaScript URLs into a file"
+      },
+      "command": "katana -u {{URL}} -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan .js fayl manzillarini takrorlanishlarsiz faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_files.txt"
+        },
+        "en": {
+          "summary": "Collects unique JavaScript file URLs from crawl results and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -silent | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_files.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9H5DH547ZQSGJ9V2G9JH8",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Proksi va maxsus sarlavha bilan krauling",
+        "en": "Crawl with custom header through a proxy"
+      },
+      "command": "katana -u {{URL}} -H 'User-Agent: AuditBot/1.0' -proxy http://127.0.0.1:8080 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus HTTP sarlavha bilan so'rovlarni proksi orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "HTTP sarlavha."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Proksi manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -H 'User-Agent: AuditBot/1.0' -proxy http://127.0.0.1:8080 -silent"
+        },
+        "en": {
+          "summary": "Sends crawl traffic with a custom header through a proxy endpoint.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "HTTP header."
+            },
+            {
+              "flag": "-proxy",
+              "desc": "Proxy URL."
+            }
+          ],
+          "example": "katana -u https://example.com -H 'User-Agent: AuditBot/1.0' -proxy http://127.0.0.1:8080 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9H5DHJ56S160TMZMTPSFW",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Statik fayllarsiz unikal URL'larni faylga yozish",
+        "en": "Save deduplicated non-static URLs to a file"
+      },
+      "command": "katana -u {{URL}} -d 3 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Statik resurslarni chiqarib tashlab, unikal URL'larni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Chiqarib tashlanadigan kengaytmalar."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u > clean_urls.txt"
+        },
+        "en": {
+          "summary": "Excludes static asset extensions and writes unique URLs to a file.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Excluded extensions."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u > clean_urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9H5DJ1ZRM82P5M2GKXTZB",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Rate limit va unikal saralash bilan krauling",
+        "en": "Rate-limited crawl with deduplicated output"
+      },
+      "command": "katana -u {{URL}} -rl 10 -c 5 -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga 10 so'rov chegarasi bilan unikal URL'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Sekundiga so'rovlar limiti."
+            },
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 10 -c 5 -silent | sort -u"
+        },
+        "en": {
+          "summary": "Crawls at 10 requests per second and outputs deduplicated URLs.",
+          "flags": [
+            {
+              "flag": "-rl",
+              "desc": "Rate limit per second."
+            },
+            {
+              "flag": "-c",
+              "desc": "Concurrency count."
+            }
+          ],
+          "example": "katana -u https://example.com -rl 10 -c 5 -silent | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9HY5R104KQNGPANCRKEP6",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JS endpoint'lardan unikal yo'llarni faylga yozish",
+        "en": "Save unique JS endpoints to a file"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "JS tahlil natijasidagi unikal URL'larni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS tahlil."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u > js_endpoints.txt"
+        },
+        "en": {
+          "summary": "Writes deduplicated JS-derived URLs to a file.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS parsing."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u > js_endpoints.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9HY5R6FCB1MKJA6Q4H4FK",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal endpoint'larni ajratish",
+        "en": "Extract unique endpoints from a URL list"
+      },
+      "command": "katana -list {{FILE}} -d 3 -jc -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi URL'lardan sahifa va JS endpoint'larni yig'adi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni ajratadi."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -silent | sort -u"
+        },
+        "en": {
+          "summary": "Collects deduplicated page and JS endpoints from a file list.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input URL file."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts JS endpoints."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -silent | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9HY5S5S30TJBCN6Z88SWK",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejimda unikal havolalarni ajratish",
+        "en": "Extract unique links in headless mode"
+      },
+      "command": "katana -u {{URL}} -hl -d 2 -silent | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzerda ochilgan sahifalardan unikal URL'larni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless rejim."
+            },
+            {
+              "flag": "-d",
+              "desc": "Chuqurlik."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 2 -silent | sort -u"
+        },
+        "en": {
+          "summary": "Outputs unique URLs rendered in headless browser mode.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless mode."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 2 -silent | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9HY5SM6FF8JCXS1CEFPAM",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Fayldagi URL'lardan unikal endpoint'larni saqlash",
+        "en": "Save deduplicated endpoints from file input"
+      },
+      "command": "katana -list {{FILE}} -d 2 -c 20 -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi manzillarni tekshirib, unikal havolalarni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -list urls.txt -d 2 -c 20 -silent | sort -u > out_urls.txt"
+        },
+        "en": {
+          "summary": "Crawls URLs from a file and saves unique endpoints.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -list urls.txt -d 2 -c 20 -silent | sort -u > out_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9MF097T31YXDNM1B5XDAZ",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Fayl yuklash, parol tiklash va admin yo'llarini hunting uchun ajratish",
+        "en": "Hunt for upload, password reset, and administrative endpoints"
+      },
+      "command": "katana -list {{FILE}} -d 3 -jc -c 25 -silent | grep -iE '(upload|import|export|reset|forgot|password|admin|dashboard|internal|debug|actuator)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsadlar ro'yxatini krauling qilib, yuklash, parol tiklash, debug va admin funksiyalariga oid unikal yo'llarni topadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Maqsad URL'lar fayli."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni ajratadi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "katana -list live_urls.txt -d 3 -jc -c 25 -silent | grep -iE '(upload|import|export|reset|forgot|password|admin|dashboard|internal|debug|actuator)' | sort -u"
+        },
+        "en": {
+          "summary": "Crawls target URLs concurrently and filters unique endpoints tied to uploads, password resets, admin panels, and debug routes.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input file containing target URLs."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS assets."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent workers."
+            }
+          ],
+          "example": "katana -list live_urls.txt -d 3 -jc -c 25 -silent | grep -iE '(upload|import|export|reset|forgot|password|admin|dashboard|internal|debug|actuator)' | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9MF09K5868D8S00Y53XQ2",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Open Redirect va SSRF ehtimolli parametrli URL'larni filtrlash",
+        "en": "Filter candidate URLs with redirect or URL parameters for Open Redirect / SSRF review"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | grep -iE '[?&](url|uri|next|redirect|return|dest|destination|callback|continue|out|view|link|go)=' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan URL'lar orasidan redirect, callback yoki tashqi manzil qabul qiluvchi query parametrli endpoint'larni ajratadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardagi endpoint'larni ham qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal URL'larni saralaydi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '[?&](url|uri|next|redirect|return|dest|destination|callback|continue|out|view|link|go)=' | sort -u"
+        },
+        "en": {
+          "summary": "Filters unique discovered URLs containing common redirect, callback, or URL-accepting query parameters.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes endpoints parsed from JS files."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates matching URLs."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | grep -iE '[?&](url|uri|next|redirect|return|dest|destination|callback|continue|out|view|link|go)=' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9MF0AB1B88APE3J9BFNF4",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "waybackurls va katana natijalarini birlashtirib parametrli URL'larni ajratish",
+        "en": "Combine waybackurls with katana and extract unique parameterized URLs"
+      },
+      "command": "(waybackurls {{DOMAIN}}; echo https://{{DOMAIN}} | katana -d 3 -jc -silent) | grep '=' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Arxivdagi eski havolalar va katana topgan jonli/JS endpoint'larni birlashtirib, query parametrli unikal URL'larni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Katana krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni olib tashlaydi."
+            }
+          ],
+          "example": "(waybackurls example.com; echo https://example.com | katana -d 3 -jc -silent) | grep '=' | sort -u > wayback_katana_params.txt"
+        },
+        "en": {
+          "summary": "Merges historical URLs from waybackurls with live and JS-derived endpoints from katana, saving unique parameterized URLs to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Katana crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Includes JS-derived endpoints."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "(waybackurls example.com; echo https://example.com | katana -d 3 -jc -silent) | grep '=' | sort -u > wayback_katana_params.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9MF0ABAJ8QNJ1V97W0ZXN",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Katana endpoint'larini httpx bilan tekshirib 401/403/500 javoblarni ajratish",
+        "en": "Probe crawled endpoints with httpx and filter 401, 403, or 500 responses"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -silent | sort -u | httpx -sc -mc 401,403,500 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan unikal endpoint'larni httpx orqali tekshirib, kirish cheklangan (401/403) yoki server xatosi (500) qaytaradigan yo'llarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'larni qo'shadi."
+            },
+            {
+              "flag": "-sc",
+              "desc": "HTTP status kodini chiqaradi."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Faqat belgilangan status kodlarga mos javoblarni qoldiradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u | httpx -sc -mc 401,403,500 -silent"
+        },
+        "en": {
+          "summary": "Pipes deduplicated crawled endpoints into httpx and matches status codes 401, 403, or 500 for access-control or error review.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Includes JS-derived endpoints."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Displays HTTP status codes."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Matches only specified status codes."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -silent | sort -u | httpx -sc -mc 401,403,500 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9NGTESVFWH96ZNTX35607",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless rejimda dinamik URL'larni faylga saqlash",
+        "en": "Save unique URLs discovered in headless mode to a file"
+      },
+      "command": "katana -u {{URL}} -hl -d 2 -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Brauzerda render qilingan unikal URL'larni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless rejim."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 2 -silent | sort -u > headless_urls.txt"
+        },
+        "en": {
+          "summary": "Writes deduplicated URLs from headless browser mode to a file.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless mode."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -d 2 -silent | sort -u > headless_urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9NGTEZN2FZFQBWJZA1BGH",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Fayldagi domenlarni tekshirib unikal endpoint'larni ajratish",
+        "en": "Crawl target URLs from a file and output unique endpoints"
+      },
+      "command": "katana -list {{FILE}} -d 3 -jc -silent | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'lardan sahifa va JS endpoint'larni unikal holda faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS endpoint'lar."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -silent | sort -u > endpoints.txt"
+        },
+        "en": {
+          "summary": "Writes deduplicated page and JS endpoints from a file list to an output file.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input file."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS parsing."
+            }
+          ],
+          "example": "katana -list urls.txt -d 3 -jc -silent | sort -u > endpoints.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y9NGTFB919TSQGAVSQTXWT",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Statik kengaytmalarsiz unikal URL'lar sonini hisoblash",
+        "en": "Count unique non-static URLs discovered"
+      },
+      "command": "katana -u {{URL}} -d 3 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Statik fayllarsiz topilgan unikal URL'lar sonini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Kengaytmalarni chiqaradi."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Satrlar soni."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Outputs the count of unique URLs excluding static assets.",
+          "flags": [
+            {
+              "flag": "-ef",
+              "desc": "Excluded extensions."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Line count."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -ef png,jpg,css,svg,woff,woff2 -silent | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFPV4AR85DNSF7S22X1",
+      "category": "basics",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini ko'p oqimda krauling qilish",
+        "en": "Crawl a list of URLs from a file with concurrency"
+      },
+      "command": "katana -list {{FILE}} -c {{THREADS}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi bir nechta URL manzilni belgilangan parallel oqimlar soni bilan krauling qilib, natijani faylga yozadi. Ko'p hostli ro'yxatlarni tez skanerlashda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Nishon URL'lar saqlangan matn fayli."
+            },
+            {
+              "flag": "-c",
+              "desc": "Bir vaqtdagi parallel so'rov oqimlari soni."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natija URL'larini chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani saqlash fayli."
+            }
+          ],
+          "example": "katana -list urls.txt -c 25 -silent -o crawled.txt"
+        },
+        "en": {
+          "summary": "Crawls multiple URLs from an input file using concurrent workers and saves output to a file. Ideal for batch scanning large host or URL lists.",
+          "flags": [
+            {
+              "flag": "-list",
+              "desc": "Input file containing target URLs."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent fetchers."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses banner and extra logs in output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -list urls.txt -c 25 -silent -o crawled.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFQ75H2MKVN43D9PRKN",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "robots.txt va sitemap.xml fayllaridan boshlab chuqur krauling qilish",
+        "en": "Crawl starting from robots.txt and sitemap.xml at specified depth"
+      },
+      "command": "katana -u {{URL}} -kf all -d 3 -jc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "robots.txt va sitemap.xml manbalaridagi yo'llarni ham krauling navbatiga qo'shib, JS endpoint'lar bilan birga chuqurlikni tekshiradi. Yashirin yoki indekslanmagan yo'llarni topishda foydali.",
+          "flags": [
+            {
+              "flag": "-kf",
+              "desc": "Ma'lum fayllarni (all, robotstxt, sitemapxml) krauling qiladi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JavaScript fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -kf all -d 3 -jc -silent"
+        },
+        "en": {
+          "summary": "Seeds crawling from known files like robots.txt and sitemap.xml while parsing JS endpoints up to the given depth. Helpful for surfacing unlinked or hidden paths.",
+          "flags": [
+            {
+              "flag": "-kf",
+              "desc": "Crawls known files such as all, robotstxt, or sitemapxml."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JavaScript files."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            }
+          ],
+          "example": "katana -u https://example.com -kf all -d 3 -jc -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFREJJ40EREHQTQHN80",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Doirani (scope) faqat aniq FQDN bilan cheklash va kenglik bo'yicha (breadth-first) yurish",
+        "en": "Restrict scope to exact FQDN using breadth-first crawl strategy"
+      },
+      "command": "katana -u {{URL}} -fs fqdn -s breadth-first -d 4 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Kraulingni faqat aniq domen/host (FQDN) ichida ushlab turadi va kenglik bo'yicha (breadth-first) yuradi. Boshqa subdomen yoki tashqi saytlarga chiqib ketmaslik uchun kerak.",
+          "flags": [
+            {
+              "flag": "-fs",
+              "desc": "Doira (scope) maydoni: fqdn, rdn, dn yoki regex."
+            },
+            {
+              "flag": "-s",
+              "desc": "Krauling strategiyasi: breadth-first yoki depth-first."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza natija chiqaradi."
+            }
+          ],
+          "example": "katana -u https://example.com -fs fqdn -s breadth-first -d 4 -silent"
+        },
+        "en": {
+          "summary": "Keeps crawling strictly within the exact FQDN scope while traversing links breadth-first. Useful for broad surface discovery on a single host without drifting to other subdomains.",
+          "flags": [
+            {
+              "flag": "-fs",
+              "desc": "Scope field mode such as fqdn, rdn, dn, or regex."
+            },
+            {
+              "flag": "-s",
+              "desc": "Crawl traversal strategy (breadth-first or depth-first)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs clean URLs only."
+            }
+          ],
+          "example": "katana -u https://example.com -fs fqdn -s breadth-first -d 4 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFSZ70A57NYXJF6D1JF",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Doira ichiga kiruvchi va chiqaruvchi regex ro'yxatlar bilan krauling qilish",
+        "en": "Crawl with regex allow-scope and out-of-scope exclusion files"
+      },
+      "command": "katana -u {{URL}} -cs {{FILE}} -cos {{OUTPUT}} -d 4 -jc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ruxsat etilgan regex naqshlariga mos URL'larga kiradi va taqiqlangan (masalan logout yoki static) yo'llarni chetlab o'tadi. Qat'iy bug bounty scope qoidalariga rioya qilishda zarur.",
+          "flags": [
+            {
+              "flag": "-cs",
+              "desc": "Doira ichidagi (in-scope) regex fayli yoki ifodasi."
+            },
+            {
+              "flag": "-cos",
+              "desc": "Doiradan tashqari (out-of-scope) regex fayli yoki ifodasi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal krauling chuqurligi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            }
+          ],
+          "example": "katana -u https://example.com -cs in_scope.txt -cos out_scope.txt -d 4 -jc -silent"
+        },
+        "en": {
+          "summary": "Follows only URLs matching allow-scope regex rules while skipping out-of-scope patterns. Essential when enforcing strict program scope and avoiding logout or restricted routes.",
+          "flags": [
+            {
+              "flag": "-cs",
+              "desc": "In-scope URL regex rule or file."
+            },
+            {
+              "flag": "-cos",
+              "desc": "Out-of-scope URL regex rule or file."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            }
+          ],
+          "example": "katana -u https://example.com -cs in_scope.txt -cos out_scope.txt -d 4 -jc -silent"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFTNXRP99QGNHE9HPEC",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Passiv manbalar (Wayback, CommonCrawl, AlienVault) orqali URL'larni yig'ish",
+        "en": "Discover URLs passively using configured passive sources"
+      },
+      "command": "katana -u {{URL}} -ps -pss waybackarchive,commoncrawl,alienvault -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv arxiv va razvedka manbalaridan nishon bilan bog'liq URL'larni yig'adi. Boshlang'ich bosqichda yoki aktiv so'rovlarni kamaytirish uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-ps",
+              "desc": "Passiv URL aniqlash rejimini yoqadi."
+            },
+            {
+              "flag": "-pss",
+              "desc": "Foydalaniladigan passiv manbalar ro'yxati."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -ps -pss waybackarchive,commoncrawl,alienvault -silent"
+        },
+        "en": {
+          "summary": "Queries passive archive and threat-intelligence sources for target URLs. Useful during early recon or when gathering historical endpoints before active probing.",
+          "flags": [
+            {
+              "flag": "-ps",
+              "desc": "Enables passive endpoint discovery."
+            },
+            {
+              "flag": "-pss",
+              "desc": "Specifies passive sources to query."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs clean results only."
+            }
+          ],
+          "example": "katana -u https://example.com -ps -pss waybackarchive,commoncrawl,alienvault -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFTP81N0STBEESQEV6M",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Doira cheklovisiz (-ns) tashqi havolalarni ham kuzatib krauling qilish",
+        "en": "Crawl across external domains by disabling host scope (-ns)"
+      },
+      "command": "katana -u {{URL}} -ns -d 2 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Standart host bo'yicha doira cheklovini o'chirib, sahifadagi tashqi domen va integratsiya havolalarini ham ko'radi. OAuth, SSO yoki uchinchi tomon endpoint'larini aniqlashda foydali.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "Host asosidagi standart doira cheklovini o'chiradi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -ns -d 2 -silent"
+        },
+        "en": {
+          "summary": "Disables default host-based scope so the crawler follows external links and third-party references. Useful for spotting SSO callbacks, redirects, or external API dependencies.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "Disables host-based default scope."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            }
+          ],
+          "example": "katana -u https://example.com -ns -d 2 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFV0PYA5PM1VSE0JNDD",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "JSLuice bilan JavaScript ichidan yashirin endpoint va yo'llarni chuqur ajratish",
+        "en": "Extract hidden JS endpoints and paths using JSLuice (-jsl)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -jsl -silent",
+      "explanation": {
+        "uz": {
+          "summary": "JavaScript kodini AST tahlili asosida tekshirib, statik matn yoki dinamik qurilgan API yo'llarini ham ajratadi. Oddiy regex yoki -jc yetarli bo'lmagan murakkab bundle'larda kerak.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratishni yoqadi."
+            },
+            {
+              "flag": "-jsl",
+              "desc": "JSLuice tahlil mexanizmini faollashtiradi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -jsl -silent"
+        },
+        "en": {
+          "summary": "Uses JSLuice parsing on JavaScript assets to uncover endpoints and routes missed by basic extraction. Valuable on heavy SPA bundles where API paths are constructed inside scripts.",
+          "flags": [
+            {
+              "flag": "-jc",
+              "desc": "Enables JavaScript endpoint parsing."
+            },
+            {
+              "flag": "-jsl",
+              "desc": "Enables JSLuice extraction engine."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -jsl -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFW63QEG99AX3V8JG8P",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Headless brauzerda (-hl) XHR so'rovlarini (-xhr) tutib JSONL formatda saqlash",
+        "en": "Capture XHR requests in headless mode (-hl -xhr) to JSONL"
+      },
+      "command": "katana -u {{URL}} -hl -xhr -j -d 3 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Haqiqiy brauzer kontekstida sahifalarni ochib, fon rejimida yuborilgan XHR so'rovlarini JSONL formatida qayd etadi. SPA ilovalardagi yashirin API endpoint'larini aniqlash uchun juda samarali.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Headless brauzer rejimini yoqadi."
+            },
+            {
+              "flag": "-xhr",
+              "desc": "XHR so'rovlari URL va metodini JSONL chiqishga yozadi."
+            },
+            {
+              "flag": "-j",
+              "desc": "JSONL formatida chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -xhr -j -d 3 -silent -o xhr_apis.jsonl"
+        },
+        "en": {
+          "summary": "Renders pages in a headless browser and records XHR calls in JSONL format. Effective for uncovering dynamic API endpoints triggered after JavaScript execution.",
+          "flags": [
+            {
+              "flag": "-hl",
+              "desc": "Enables headless browser crawling."
+            },
+            {
+              "flag": "-xhr",
+              "desc": "Extracts XHR URL and method into JSONL output."
+            },
+            {
+              "flag": "-j",
+              "desc": "Formats output as JSONL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -hl -xhr -j -d 3 -silent -o xhr_apis.jsonl"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFWZRDN2BA23G1G3SC3",
+      "category": "js-endpoints-and-forms",
+      "title": {
+        "uz": "Faqat query parametrli URL'larni (-f qurl) ajratib olish",
+        "en": "Extract only URLs containing query parameters using field filter (-f qurl)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -f qurl -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling va JS tahlili davomida faqat query parametrga ega URL'larni ajratib faylga saqlaydi. XSS, SQLi, SSRF yoki open redirect tekshiruvi uchun kirish nuqtalarini saralashda kerak.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Chiqish maydoni filtri (masalan qurl, ufile, keyval)."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli manzili."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -f qurl -silent -o qurls.txt"
+        },
+        "en": {
+          "summary": "Filters crawled and JS-discovered endpoints to keep only URLs carrying query parameters. Helpful when building injection or parameter-testing target lists.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Filters output to a specific field such as qurl."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -f qurl -silent -o qurls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFXT8Q2GBXT2F01VF8M",
+      "category": "headers-proxy-and-headless",
+      "title": {
+        "uz": "Maxsus sarlavhalar (-H) va TLS/JA3 impersonation (-tlsi) bilan krauling qilish",
+        "en": "Crawl with custom headers (-H) and experimental TLS impersonation (-tlsi)"
+      },
+      "command": "katana -u {{URL}} -H 'Authorization: Bearer {{USER}}' -tlsi -d 3 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga maxsus HTTP sarlavha qo'shadi va TLS ClientHello barmoq izini simulyatsiya qiladi. Autentifikatsiyalangan sessiya yoki qattiq TLS/WAF tekshiruvlarida kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "So'rovga qo'shiladigan maxsus header yoki header fayli."
+            },
+            {
+              "flag": "-tlsi",
+              "desc": "Eksperimental JA3/TLS impersonation rejimini yoqadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -H 'Authorization: Bearer token_value' -tlsi -d 3 -silent"
+        },
+        "en": {
+          "summary": "Sends custom HTTP headers alongside TLS fingerprint impersonation. Helpful when accessing token-protected routes or handling strict edge TLS checks.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Custom header string or headers file."
+            },
+            {
+              "flag": "-tlsi",
+              "desc": "Enables experimental TLS/JA3 impersonation."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs clean results only."
+            }
+          ],
+          "example": "katana -u https://example.com -H 'Authorization: Bearer token_value' -tlsi -d 3 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFY1A2JZR7AVFX276M3",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Query qiymatlari farq qiluvchi bir xil yo'llarni o'tkazib yuborish (-iqp) va tezlikni cheklash (-rl)",
+        "en": "Ignore duplicate query-param values (-iqp) and cap request rate (-rl)"
+      },
+      "command": "katana -u {{URL}} -d 3 -iqp -rl 25 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Bir xil path uchun faqat query qiymati o'zgargan takroriy URL'larni o'tkazib yuboradi va sekundiga so'rovlar sonini cheklaydi. Cheksiz kalendar/sahifa URL'lariga kirib ketmaslik va WAF blokirovkasini kamaytirishda foydali.",
+          "flags": [
+            {
+              "flag": "-iqp",
+              "desc": "Bir xil path bilan farqli query qiymatli URL'larni e'tiborsiz qoldiradi."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Sekundiga yuboriladigan maksimal so'rovlar soni."
+            },
+            {
+              "flag": "-d",
+              "desc": "Krauling chuqurligi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -iqp -rl 25 -silent"
+        },
+        "en": {
+          "summary": "Skips paths already seen with different query parameter values while capping requests per second. Helps prevent crawler traps and reduces rate-limit blocks.",
+          "flags": [
+            {
+              "flag": "-iqp",
+              "desc": "Ignores crawling the same path with different query parameter values."
+            },
+            {
+              "flag": "-rl",
+              "desc": "Maximum requests to send per second."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Outputs clean results only."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -iqp -rl 25 -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFYWQA052YNNEABJD11",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Kengaytma bo'yicha saralash (-em) va regex mosligi (-mr) bilan krauling",
+        "en": "Crawl with extension matching (-em) and regex match filter (-mr)"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -em js,json,xml -mr '/(api|v1|v2|admin)/' -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat belgilangan kengaytmadagi fayllarni (-em) va regex naqshiga mos yo'llarni (-mr) ajratib ko'rsatadi. Katta saytlarda API, konfiguratsiya yoki ma'lumot fayllarini tez topishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "-em",
+              "desc": "Faqat shu kengaytmadagi URL'larni qaytaradi."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Regex naqshiga mos URL'larni filtrlab qoldiradi."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -em js,json,xml -mr '/(api|v1|v2|admin)/' -silent"
+        },
+        "en": {
+          "summary": "Filters crawled endpoints by matching file extensions and regex patterns. Useful for isolating API routes, JSON feeds, or sensitive paths from noisy output.",
+          "flags": [
+            {
+              "flag": "-em",
+              "desc": "Matches only URLs ending with specified extensions."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Keeps URLs matching the provided regular expression."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -em js,json,xml -mr '/(api|v1|v2|admin)/' -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YETPFZKVYT6ZZN452MBKXA",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Xom (raw) HTTP javoblarni diskka saqlab (-sr -srd) dalil yig'ish",
+        "en": "Store raw HTTP responses to disk (-sr -srd) during crawling"
+      },
+      "command": "katana -u {{URL}} -d 3 -jc -sr -srd {{OUTPUT}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Krauling davomida olingan xom HTTP javoblarni ko'rsatilgan katalogga saqlaydi. Keyinchalik maxfiy kalit, token yoki POC dalillarini chuqur tahlil qilish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-sr",
+              "desc": "Xom HTTP javoblarni saqlashni yoqadi."
+            },
+            {
+              "flag": "-srd",
+              "desc": "Xom javoblar saqlanadigan katalog yo'li."
+            },
+            {
+              "flag": "-jc",
+              "desc": "JS fayllardan endpoint ajratadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Toza chiqish beradi."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -sr -srd raw_responses -silent"
+        },
+        "en": {
+          "summary": "Saves raw HTTP responses to a specified directory for offline inspection. Useful when reviewing full response bodies for secrets, comments, or vulnerability evidence.",
+          "flags": [
+            {
+              "flag": "-sr",
+              "desc": "Enables storing raw HTTP responses."
+            },
+            {
+              "flag": "-srd",
+              "desc": "Directory path where raw responses are stored."
+            },
+            {
+              "flag": "-jc",
+              "desc": "Extracts endpoints from JS files."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Prints clean output only."
+            }
+          ],
+          "example": "katana -u https://example.com -d 3 -jc -sr -srd raw_responses -silent"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YEVV5SCKSJQSA67136KZJQ",
+      "category": "filtering-rate-and-output",
+      "title": {
+        "uz": "Natijani faylga yozish",
+        "en": "Save output to file"
+      },
+      "command": "katana -u {{URL}} -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan havolalarni toza holda faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Qo'shimcha loglarni yashiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "katana -u https://example.com -silent -o out.txt"
+        },
+        "en": {
+          "summary": "Writes discovered links cleanly to a file.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "katana -u https://example.com -silent -o out.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
