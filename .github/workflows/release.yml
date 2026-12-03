@@ -1,0 +1,100 @@
+# ToolBook — https://github.com/Yescrypt/ToolBook
+# Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+#
+# On a v* tag: build linux/macOS/windows binaries, a .deb per arch, a GitHub
+# Release with checksums, and publish the signed apt repository to gh-pages.
+# Secrets: APT_GPG_PRIVATE_KEY (armored), APT_GPG_KEY_ID.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  packages: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version-file: go.mod }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - name: Web export and embedded data
+        run: make web coredata
+      - name: Build binaries and packages
+        env:
+          VERSION: ${{ github.ref_name }}
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          # ed25519 key pair for the in-app updater; the public half is baked into the binary
+          printf '%s' "$UPDATE_SIGNING_KEY" > /tmp/update-key.pem
+          PUBHEX=$(openssl pkey -in /tmp/update-key.pem -pubout -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n')
+          mkdir -p dist debs
+          for t in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            os=${t%/*}; arch=${t#*/}; ext=""; [ "$os" = windows ] && ext=.exe
+            out="dist/toolbook_${VERSION#v}_${os}_${arch}"
+            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath \
+              -ldflags "-s -w -X github.com/Yescrypt/ToolBook/internal/version.Version=${VERSION#v} -X github.com/Yescrypt/ToolBook/internal/version.Commit=${GITHUB_SHA::7} -X github.com/Yescrypt/ToolBook/internal/version.Date=$(date -u +%F) -X github.com/Yescrypt/ToolBook/internal/update.PubKeyHex=${PUBHEX}" \
+              -o "${out}${ext}" ./cmd/toolbook
+            if [ "$os" = linux ]; then bash scripts/build-deb.sh "$VERSION" "$arch" "${out}" debs; fi
+          done
+          cp debs/*.deb dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+          openssl pkeyutl -sign -inkey /tmp/update-key.pem -rawin -in dist/SHA256SUMS -out dist/SHA256SUMS.sig
+          rm -f /tmp/update-key.pem
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --generate-notes
+      - name: Tools for the apt repository
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq apt-utils dpkg-dev
+      - name: Publish apt repository (gh-pages)
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_KEY_ID: ${{ secrets.APT_GPG_KEY_ID }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          echo "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          mkdir pages
+          git fetch origin gh-pages:gh-pages 2>/dev/null && git worktree add pages gh-pages || git worktree add --orphan -b gh-pages pages
+          mkdir -p pages/apt-in
+          cp debs/*.deb pages/apt-in/                      # keep older versions too
+          bash scripts/make-apt-repo.sh pages/apt-in pages/apt "$APT_GPG_KEY_ID"
+          cd pages
+          git config user.name "toolbook-release"; git config user.email "noreply@users.noreply.github.com"
+          git add -A && git commit -m "apt: $TAG" && git push origin gh-pages
+  docker:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image tags
+        id: tags
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          echo "list=ghcr.io/yescrypt/toolbook:${TAG#v},ghcr.io/yescrypt/toolbook:latest" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.tags.outputs.list }}
