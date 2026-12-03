@@ -3,7 +3,7 @@
   "schema_version": 1,
   "tool": {
     "slug": "bloodhound",
-    "name": "BloodHound.py",
+    "name": "BloodHound",
     "section": "exploitation",
     "description": {
       "uz": "Active Directory ma'lumotlarini BloodHound uchun yig'uvchi Python kollektori.",
@@ -19,12 +19,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install bloodhound"
+        "method": "apt",
+        "command": "sudo apt install bloodhound -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install bloodhound.py"
+        "method": "pipx",
+        "command": "pipx install bloodhound"
       }
     ],
     "tags": [
@@ -39,35 +39,199 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "lifecycle-and-setup",
+      "order": 10,
+      "name": {
+        "uz": "Sozlash, ishga tushirish va to'xtatish",
+        "en": "Setup, Startup, and Shutdown"
+      }
+    },
+    {
+      "slug": "service-management",
+      "order": 10,
+      "name": {
+        "uz": "Xizmatni boshqarish va holati",
+        "en": "Service Management and Status"
+      }
+    },
+    {
+      "slug": "admin-and-database",
+      "order": 20,
+      "name": {
+        "uz": "Admin sozlamalari va baza holati",
+        "en": "Admin Configuration and Database"
+      }
+    },
+    {
+      "slug": "service-and-admin",
+      "order": 20,
+      "name": {
+        "uz": "Xizmat holati va admin boshqaruvi",
+        "en": "Service Status and Admin Management"
+      }
     }
   ],
   "commands": [
     {
-      "id": "01M8V7RMJVA8GSMGE2WAPQPQQA",
-      "category": "basics",
+      "id": "01M8YVBJJD4ZJJFR5CJD9M131H",
+      "category": "lifecycle-and-setup",
       "title": {
-        "uz": "AD ma'lumotlarini yig'ish",
-        "en": "Collect AD data"
+        "uz": "BloodHound muhitini dastlabki sozlash (bloodhound-setup)",
+        "en": "Run initial BloodHound environment setup (bloodhound-setup)"
       },
-      "command": "bloodhound-python -u {{USER}} -p '<PASS>' -d {{DOMAIN}} -c All -ns {{IP}}",
+      "command": "bloodhound-setup",
       "explanation": {
         "uz": {
-          "summary": "Domen foydalanuvchi, guruh va sessiyalarini yig'adi, keyin BloodHound'ga yuklanadi. Ruxsat etilgan muhitda."
+          "summary": "BloodHound CE va Neo4j muhitini dastlabki sozlash jarayonini ishga tushiradi.",
+          "example": "bloodhound-setup"
         },
         "en": {
-          "summary": "Collects users, groups and sessions for the domain to load into BloodHound. Authorized environments only."
+          "summary": "Runs initial setup steps for BloodHound and its database backend.",
+          "example": "bloodhound-setup"
         }
       },
-      "targets": [
-        "domain"
+      "tags": [
+        "real",
+        "beginner"
       ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVBJJDRB5R17VCJS18FYFQ",
+      "category": "lifecycle-and-setup",
+      "title": {
+        "uz": "BloodHound va Neo4j xizmatini ishga tushirish (bloodhound-start)",
+        "en": "Start BloodHound and Neo4j (bloodhound-start)"
+      },
+      "command": "bloodhound-start",
+      "explanation": {
+        "uz": {
+          "summary": "Neo4j ma'lumotlar bazasini kutib, BloodHound xizmatini ishga tushiradi.",
+          "example": "bloodhound-start"
+        },
+        "en": {
+          "summary": "Starts Neo4j and launches the BloodHound service.",
+          "example": "bloodhound-start"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVBJJE3GEBR5M7XHJCS2WH",
+      "category": "service-and-admin",
+      "title": {
+        "uz": "Standart admin hisobini qayta yaratish / parolni tiklash",
+        "en": "Recreate default admin account / reset admin password"
+      },
+      "command": "sudo env bhe_recreate_default_admin=true bloodhound-start",
+      "explanation": {
+        "uz": {
+          "summary": "bhe_recreate_default_admin=true muhit o'zgaruvchisi bilan standart admin hisobini qayta yaratadi.",
+          "example": "sudo env bhe_recreate_default_admin=true bloodhound-start"
+        },
+        "en": {
+          "summary": "Sets bhe_recreate_default_admin=true to recreate the default administrator account.",
+          "example": "sudo env bhe_recreate_default_admin=true bloodhound-start"
+        }
+      },
       "tags": [
         "real"
       ],
-      "risk": "noisy",
-      "author": "outis",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVBJJEB7JJ8NVTN7VQ8C5A",
+      "category": "lifecycle-and-setup",
+      "title": {
+        "uz": "BloodHound xizmatini to'xtatish (bloodhound-stop)",
+        "en": "Stop the BloodHound service (bloodhound-stop)"
+      },
+      "command": "bloodhound-stop",
+      "explanation": {
+        "uz": {
+          "summary": "Ishlab turgan BloodHound xizmatini to'xtatadi va holatini ko'rsatadi.",
+          "example": "bloodhound-stop"
+        },
+        "en": {
+          "summary": "Stops the BloodHound service and displays service status.",
+          "example": "bloodhound-stop"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVC8TR5VVZV3Y8VEBBTG7V",
+      "category": "admin-and-database",
+      "title": {
+        "uz": "Standart admin hisobini qayta yaratish (bhe_recreate_default_admin)",
+        "en": "Recreate default admin with bhe_recreate_default_admin"
+      },
+      "command": "sudo env bhe_recreate_default_admin=true bloodhound",
+      "explanation": {
+        "uz": {
+          "summary": "bhe_recreate_default_admin=true o'zgaruvchisi bilan standart admin hisobini tiklaydi.",
+          "example": "sudo env bhe_recreate_default_admin=true bloodhound"
+        },
+        "en": {
+          "summary": "Recreates the default administrator account using bhe_recreate_default_admin=true.",
+          "example": "sudo env bhe_recreate_default_admin=true bloodhound"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVC8TR70HVFT7MHSCYMAC7",
+      "category": "admin-and-database",
+      "title": {
+        "uz": "Neo4j xizmati holatini tekshirish",
+        "en": "Check Neo4j database service status"
+      },
+      "command": "systemctl status neo4j",
+      "explanation": {
+        "uz": {
+          "summary": "BloodHound ishlatadigan Neo4j ma'lumotlar bazasi xizmati holatini ko'rsatadi.",
+          "example": "systemctl status neo4j"
+        },
+        "en": {
+          "summary": "Checks the status of the Neo4j service used by BloodHound.",
+          "example": "systemctl status neo4j"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

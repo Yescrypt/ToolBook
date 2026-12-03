@@ -21,7 +21,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install tcpdump"
+        "command": "sudo apt install tcpdump -y"
       },
       {
         "method": "brew",
@@ -39,6 +39,54 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "capture-and-rotation",
+      "order": 10,
+      "name": {
+        "uz": "Tutish va fayl rotatsiyasi",
+        "en": "Capture and File Rotation"
+      }
+    },
+    {
+      "slug": "packet-capture-basics",
+      "order": 10,
+      "name": {
+        "uz": "Paket tutish asoslari",
+        "en": "Packet Capture Basics"
+      }
+    },
+    {
+      "slug": "filters-and-pcap-files",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlar va pcap fayllar",
+        "en": "Filters and pcap Files"
+      }
+    },
+    {
+      "slug": "timestamps-and-direction",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt belgilari va yo'nalish",
+        "en": "Timestamps and Direction"
+      }
+    },
+    {
+      "slug": "payload-and-filter-files",
+      "order": 30,
+      "name": {
+        "uz": "Foydali yuk va filtr fayllari",
+        "en": "Payload and Filter Files"
+      }
+    },
+    {
+      "slug": "tcpdump-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "tcpdump bilan zanjirli ish oqimlari",
+        "en": "tcpdump Pipelines and Chaining"
       }
     }
   ],
@@ -67,6 +115,609 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YPRBJHQQ5SFGPNQ0S9QS01",
+      "category": "packet-capture-basics",
+      "title": {
+        "uz": "Interfeys bo'yicha trafikni ko'rish",
+        "en": "Capture traffic on a network interface"
+      },
+      "command": "sudo tcpdump -i eth0 -n -c 20",
+      "explanation": {
+        "uz": {
+          "summary": "Interfeysdan 20 ta paketni nomlarni hal qilmasdan ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tarmoq interfeysi."
+            },
+            {
+              "flag": "-n",
+              "desc": "IP/portlarni nomga o'girmaydi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Paketlar soni."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -n -c 20"
+        },
+        "en": {
+          "summary": "Captures 20 packets on an interface without resolving hostnames or ports.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface."
+            },
+            {
+              "flag": "-n",
+              "desc": "Disables name resolution."
+            },
+            {
+              "flag": "-c",
+              "desc": "Packet count limit."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -n -c 20"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPRBJJ7WE8APCG6DMEN1YF",
+      "category": "packet-capture-basics",
+      "title": {
+        "uz": "Muayyan IP va port bo'yicha trafikni kuzatish",
+        "en": "Filter traffic by host IP and port"
+      },
+      "command": "sudo tcpdump -i eth0 -n host {{IP}} and port {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP va portga oid paketlarni ajratadi.",
+          "flags": [
+            {
+              "flag": "host",
+              "desc": "IP manzil filtri."
+            },
+            {
+              "flag": "port",
+              "desc": "Port raqami filtri."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -n host 10.0.0.1 and port 80"
+        },
+        "en": {
+          "summary": "Filters packets matching a target host IP and port.",
+          "flags": [
+            {
+              "flag": "host",
+              "desc": "Host IP filter."
+            },
+            {
+              "flag": "port",
+              "desc": "Port number filter."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -n host 10.0.0.1 and port 80"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPRBJKXJENRZVD6Z55C48N",
+      "category": "filters-and-pcap-files",
+      "title": {
+        "uz": "TCP SYN paketlarini filtrlab ko'rish",
+        "en": "Filter TCP SYN packets using TCP flag expression"
+      },
+      "command": "sudo tcpdump -i eth0 -nn 'tcp[tcpflags] & tcp-syn != 0'",
+      "explanation": {
+        "uz": {
+          "summary": "TCP SYN bayrog'i o'rnatilgan paketlarni ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Xost va port nomlarini o'girmaydi."
+            },
+            {
+              "flag": "tcp-syn",
+              "desc": "SYN bayroq filtri."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn 'tcp[tcpflags] & tcp-syn != 0'"
+        },
+        "en": {
+          "summary": "Matches packets with the TCP SYN flag set.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Numeric hosts and ports."
+            },
+            {
+              "flag": "tcp-syn",
+              "desc": "SYN flag filter expression."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn 'tcp[tcpflags] & tcp-syn != 0'"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPRBJKZ2W85WMPZQWJ40AS",
+      "category": "tcpdump-pipelines",
+      "title": {
+        "uz": "tcpdump oqimidan faol IP manzillarni ajratib faylga saqlash",
+        "en": "Extract unique IPv4 addresses from tcpdump output into a file"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -c 200 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikdagi IPv4 manzillarni ajratib, takrorlarini o'chiradi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Raqamli ko'rinish."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy IP manzillarni o'chiradi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 200 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > seen_ips.txt"
+        },
+        "en": {
+          "summary": "Extracts unique IPv4 addresses from captured packets into a file.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Numeric output."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates IP addresses."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 200 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > seen_ips.txt"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPRBJMCF98NRHMJW86TP3R",
+      "category": "tcpdump-pipelines",
+      "title": {
+        "uz": "Trafikdan olingan IP manzillarni nmap bilan tekshirish",
+        "en": "Feed IP addresses observed by tcpdump into nmap"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -c 200 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > {{OUTPUT}} && nmap -p {{PORTS}} -iL {{OUTPUT}} -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kuzatilgan IP manzillarni ro'yxatga olib, nmap orqali portlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Raqamli chiqish."
+            },
+            {
+              "flag": "-iL",
+              "desc": "Fayldan IP ro'yxatini o'qiydi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 200 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > observed_ips.txt && nmap -p 80,443 -iL observed_ips.txt -oN scan.txt"
+        },
+        "en": {
+          "summary": "Collects observed IP addresses and runs nmap against them.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Numeric output."
+            },
+            {
+              "flag": "-iL",
+              "desc": "Reads targets from file."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 200 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u > observed_ips.txt && nmap -p 80,443 -iL observed_ips.txt -oN scan.txt"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZGWDBKRE487H2JNH3P0",
+      "category": "capture-and-rotation",
+      "title": {
+        "uz": "Bir nechta pcap faylni (-V) ketma-ket o'qish",
+        "en": "Read multiple pcap files listed in a file (-V)"
+      },
+      "command": "sudo tcpdump -nn -V {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan pcap fayllar ro'yxatini ketma-ket o'qib tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "pcap fayllar ro'yxati saqlangan fayl."
+            },
+            {
+              "flag": "-nn",
+              "desc": "Raqamli ko'rinish."
+            }
+          ],
+          "example": "sudo tcpdump -nn -V pcap_list.txt"
+        },
+        "en": {
+          "summary": "Reads capture data from a list of pcap files specified in an input file.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "File listing pcap filenames."
+            },
+            {
+              "flag": "-nn",
+              "desc": "Numeric hosts and ports."
+            }
+          ],
+          "example": "sudo tcpdump -nn -V pcap_list.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZGWG7WXKR5Y7R0S06T1",
+      "category": "capture-and-rotation",
+      "title": {
+        "uz": "Fayl hajmi (-C) va soni (-W) bilan rotatsiyali yozish",
+        "en": "Rotate capture files by size (-C) and count (-W)"
+      },
+      "command": "sudo tcpdump -i eth0 -n -C 10 -W 5 -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har 10 MB hajmda yangi fayl ochib, 5 tagacha faylni aylantirib saqlaydi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Fayl hajmi chegarasi (1,000,000 bayt birlikda)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Maksimal fayllar soni."
+            },
+            {
+              "flag": "-w",
+              "desc": "Asosiy yozish fayli."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -n -C 10 -W 5 -w rot_cap.pcap"
+        },
+        "en": {
+          "summary": "Rotates capture files every 10 MB up to a fixed count of files.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "File size limit in 1,000,000-byte units."
+            },
+            {
+              "flag": "-W",
+              "desc": "Maximum number of rotated files."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output capture filename."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -n -C 10 -W 5 -w rot_cap.pcap"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZGXB2MVBG6ZM9Z764J2",
+      "category": "timestamps-and-direction",
+      "title": {
+        "uz": "Paket yo'nalishini (-Q) va nanosekund vaqt belgisini (--nano) sozlash",
+        "en": "Filter packet direction (-Q) with nanosecond timestamps (--nano)"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -Q in --nano -c 50",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat kiruvchi paketlarni nanosekund aniqlikdagi vaqt belgisi bilan ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-Q",
+              "desc": "Yo'nalish filtri (in, out, inout)."
+            },
+            {
+              "flag": "--nano",
+              "desc": "Nanosekund aniqlikdagi timestamp."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -Q in --nano -c 50"
+        },
+        "en": {
+          "summary": "Captures incoming packets with nanosecond timestamp precision.",
+          "flags": [
+            {
+              "flag": "-Q",
+              "desc": "Direction filter (in, out, inout)."
+            },
+            {
+              "flag": "--nano",
+              "desc": "Nanosecond timestamp precision."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -Q in --nano -c 50"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZGYC9VYHGA6T3SW12SE",
+      "category": "payload-and-filter-files",
+      "title": {
+        "uz": "Filtr ifodasini fayldan (-F) o'qib, paketlarni ASCII va hex (-XX) ko'rish",
+        "en": "Read filter from file (-F) and print hex and ASCII (-XX)"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -F {{FILE}} -XX -c 20",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi BPF filtr ifodasini qo'llab, paket sarlavha va foydali yukini hex/ASCII formatda ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Filtr ifodasi saqlangan fayl."
+            },
+            {
+              "flag": "-XX",
+              "desc": "Link va tarmoq/transport ma'lumotlarini hex va ASCII ko'rinishda chiqaradi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -F bpf_filter.txt -XX -c 20"
+        },
+        "en": {
+          "summary": "Applies a filter expression from a file and dumps packet data in hex and ASCII.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Filter expression file."
+            },
+            {
+              "flag": "-XX",
+              "desc": "Prints hex and ASCII packet dump."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -F bpf_filter.txt -XX -c 20"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZGYXNDV785XD1GJW2MY",
+      "category": "timestamps-and-direction",
+      "title": {
+        "uz": "Tezkor (immediate mode) va raqamlangan (--number) ko'rinishda tutish",
+        "en": "Capture with --immediate-mode and packet numbers (--number)"
+      },
+      "command": "sudo tcpdump -i eth0 -nn --immediate-mode --number -c 50",
+      "explanation": {
+        "uz": {
+          "summary": "Bufer kutmasdan paketlarni darhol chiqaradi va har birini tartib raqami bilan ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--immediate-mode",
+              "desc": "Kechikishsiz darhol paketni uzatadi."
+            },
+            {
+              "flag": "--number",
+              "desc": "Paket tartib raqamini chiqaradi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn --immediate-mode --number -c 50"
+        },
+        "en": {
+          "summary": "Delivers packets immediately without buffering and prints packet numbers.",
+          "flags": [
+            {
+              "flag": "--immediate-mode",
+              "desc": "Immediate packet delivery."
+            },
+            {
+              "flag": "--number",
+              "desc": "Prints packet numbers."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn --immediate-mode --number -c 50"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZGZP9RJEZ2HMN18VB9D",
+      "category": "payload-and-filter-files",
+      "title": {
+        "uz": "Snaplen (-s) hajmini belgilab paketlarning to'liq yoki qisman qismini olish",
+        "en": "Set capture snapshot length (-s) for packet inspection"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -s 256 -A -c 30",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir paketdan 256 baytgacha ma'lumot olib, ASCII belgilarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Tutib olinadigan baytlar hajmi (snaplen)."
+            },
+            {
+              "flag": "-A",
+              "desc": "Paket foydali yukini ASCII formatda ko'rsatadi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -s 256 -A -c 30"
+        },
+        "en": {
+          "summary": "Captures up to 256 bytes per packet and prints ASCII payload characters.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Snapshot length in bytes."
+            },
+            {
+              "flag": "-A",
+              "desc": "Prints ASCII payloads."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -s 256 -A -c 30"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZH1Y8D851WRMVMN7KRB",
+      "category": "tcpdump-pipelines",
+      "title": {
+        "uz": "tcpdump oqimidan eng faol IP manzillarni sort va uniq -c bilan sanash",
+        "en": "Count top IPv4 addresses from tcpdump output using sort and uniq -c"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -c 500 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikdagi IPv4 manzillar uchrash sonini hisoblab, eng faollarini yuqoridan pastga saralaydi.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Raqamli ko'rinish."
+            },
+            {
+              "flag": "uniq -c",
+              "desc": "Har bir manzil uchrash sonini sanaydi."
+            },
+            {
+              "flag": "sort -nr",
+              "desc": "Son bo'yicha kamayish tartibida saralaydi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 500 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr > top_ips.txt"
+        },
+        "en": {
+          "summary": "Counts IPv4 occurrence frequency in captured output and sorts from highest to lowest.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Numeric output."
+            },
+            {
+              "flag": "uniq -c",
+              "desc": "Counts occurrences per address."
+            },
+            {
+              "flag": "sort -nr",
+              "desc": "Sorts numerically in descending order."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 500 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort | uniq -c | sort -nr > top_ips.txt"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YPSZH2Y8SXNC7GCCH1F93Q",
+      "category": "tcpdump-pipelines",
+      "title": {
+        "uz": "Kuzatilgan veb-IP manzillarni httpx bilan tekshirib faylga saqlash",
+        "en": "Probe observed IP addresses for HTTP services using httpx"
+      },
+      "command": "sudo tcpdump -i eth0 -nn -c 300 port {{PORTS}} | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan portdagi trafikdan noyob IP manzillarni ajratib, httpx orqali faol veb-xizmatlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Raqamli ko'rinish."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy IP manzillarni tozalaydi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "HTTP/HTTPS xizmatlarni tekshiradi."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 300 port 80 or port 443 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u | httpx -silent -o live_web.txt"
+        },
+        "en": {
+          "summary": "Extracts unique IPv4 addresses from port-filtered traffic and checks them with httpx.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Numeric output."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted IPs."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes active web endpoints."
+            }
+          ],
+          "example": "sudo tcpdump -i eth0 -nn -c 300 port 80 or port 443 | grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' | sort -u | httpx -silent -o live_web.txt"
+        }
+      },
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

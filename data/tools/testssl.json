@@ -21,7 +21,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install testssl.sh"
+        "command": "sudo apt install testssl.sh -y"
       },
       {
         "method": "brew",
@@ -40,35 +40,2289 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "vulnerability-checks",
+      "order": 10,
+      "name": {
+        "uz": "TLS/SSL zaiflik tekshiruvlari",
+        "en": "Vulnerability Checks"
+      }
+    },
+    {
+      "slug": "starttls-and-tuning",
+      "order": 20,
+      "name": {
+        "uz": "STARTTLS, ulanish va tuning",
+        "en": "STARTTLS, Connection, and Tuning"
+      }
+    },
+    {
+      "slug": "output-and-reporting",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va hisobot sozlamalari",
+        "en": "Output and Reporting Options"
+      }
     }
   ],
   "commands": [
     {
-      "id": "01M8V7RMJNSFXXDB5DF7R04PGR",
+      "id": "01M8YT3P3F4DHGRP73WM412GWJ",
       "category": "basics",
       "title": {
-        "uz": "To'liq TLS tekshiruvi",
-        "en": "Full TLS check"
+        "uz": "Banner va versiya ma'lumotini ko'rish (-b, -v)",
+        "en": "Show banner and version (-b, -v)"
       },
-      "command": "testssl.sh {{URL}}",
+      "command": "testssl -b",
       "explanation": {
         "uz": {
-          "summary": "Protokollar, shifrlar, sertifikat va Heartbleed kabi zaifliklarni tekshiradi."
+          "summary": "testssl banneri va versiyasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Banner va versiyani chiqaradi."
+            }
+          ],
+          "example": "testssl -b"
         },
         "en": {
-          "summary": "Checks protocols, ciphers, the certificate and issues like Heartbleed."
+          "summary": "Displays testssl banner and version details.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Displays banner and version."
+            }
+          ],
+          "example": "testssl -b"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3FEWNXM69ANM364QT7",
+      "category": "basics",
+      "title": {
+        "uz": "testssl yordam menyusini ko'rish (--help)",
+        "en": "Display testssl help (--help)"
+      },
+      "command": "testssl --help",
+      "explanation": {
+        "uz": {
+          "summary": "testssl buyruq satri parametrlarini va foydalanish formatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Yordam matnini chiqaradi."
+            }
+          ],
+          "example": "testssl --help"
+        },
+        "en": {
+          "summary": "Displays testssl command-line options and usage syntax.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Shows help output."
+            }
+          ],
+          "example": "testssl --help"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3FQQ2QC4Q9SCP69RGP",
+      "category": "basics",
+      "title": {
+        "uz": "URI bo'yicha standart TLS tekshiruvini bajarish",
+        "en": "Run standard TLS audit against target URI"
+      },
+      "command": "testssl {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP va portdagi standart TLS tekshiruvlarini bajaradi.",
+          "example": "testssl 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Runs standard TLS checks against the target host and port.",
+          "example": "testssl 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3FSY0MYVXD1JQ75K00",
+      "category": "basics",
+      "title": {
+        "uz": "Lokal shifrlarni naqsh bo'yicha ko'rish (-V)",
+        "en": "List local ciphers matching pattern (-V)"
+      },
+      "command": "testssl -V AES",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal OpenSSL shifrlari orasidan berilgan naqshga moslarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Lokal shifrlarni filtrlab chiqaradi."
+            }
+          ],
+          "example": "testssl -V AES"
+        },
+        "en": {
+          "summary": "Prints local ciphers matching a case-insensitive word pattern.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Pretty print local ciphers with optional pattern."
+            }
+          ],
+          "example": "testssl -V AES"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3G1QTBWB2CWKFX3G3Y",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "Barcha qo'llab-quvvatlanadigan TLS zaifliklarini tekshirish (-U)",
+        "en": "Run all supported vulnerability checks (-U)"
+      },
+      "command": "testssl -U {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Target uchun barcha tegishli TLS/SSL zaiflik testlarini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Barcha zaiflik testlarini bajaradi."
+            }
+          ],
+          "example": "testssl -U 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Runs all applicable vulnerability checks against the target.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Tests all applicable vulnerabilities."
+            }
+          ],
+          "example": "testssl -U 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3GFXHY58DPTC0JCS4J",
+      "category": "basics",
+      "title": {
+        "uz": "Server standart tanlovlari, afzalliklari va client simulation",
+        "en": "Inspect server defaults, preferences, and client simulation"
+      },
+      "command": "testssl -S -P -c {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Serverning standart sertifikat/shifr tanlovi, ustuvorligi va mijoz simulyatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Server standart tanlovlari va sertifikat ma'lumoti."
+            },
+            {
+              "flag": "-P",
+              "desc": "Server protokoli va shifr ustuvorligi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Client simulation testlari."
+            }
+          ],
+          "example": "testssl -S -P -c example.com:443"
+        },
+        "en": {
+          "summary": "Checks server default picks, protocol/cipher preference, and client simulation results.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Displays server default picks and certificate info."
+            },
+            {
+              "flag": "-P",
+              "desc": "Displays server protocol and cipher preference."
+            },
+            {
+              "flag": "-c",
+              "desc": "Runs client simulations."
+            }
+          ],
+          "example": "testssl -S -P -c example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3GPDYFPPPFYM9SMA67",
+      "category": "basics",
+      "title": {
+        "uz": "Protokollar, forward secrecy va HTTP sarlavhalarni tekshirish",
+        "en": "Check protocols, forward secrecy, and HTTP headers"
+      },
+      "command": "testssl -p -f -h {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS/SSL protokollari, forward secrecy sozlamalari va HTTP xavfsizlik sarlavhalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "TLS/SSL protokollarini tekshiradi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Forward secrecy sozlamalarini tekshiradi."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP sarlavhalar va cookie'larni tekshiradi."
+            }
+          ],
+          "example": "testssl -p -f -h example.com:443"
+        },
+        "en": {
+          "summary": "Audits supported protocols, forward secrecy ciphers, and security headers.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Checks TLS/SSL protocols."
+            },
+            {
+              "flag": "-f",
+              "desc": "Checks forward secrecy settings."
+            },
+            {
+              "flag": "-h",
+              "desc": "Checks HTTP headers and cookies."
+            }
+          ],
+          "example": "testssl -p -f -h example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3GZ9JKNBQ3QP7Y40QK",
+      "category": "basics",
+      "title": {
+        "uz": "Barcha lokal shifrlarni va naqshga mos shifrni tekshirish",
+        "en": "Test each local cipher and a specific cipher pattern"
+      },
+      "command": "testssl -e -x AES128 {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir lokal shifrni alohida va berilgan naqshdagi shifrni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Har bir lokal shifrni masofadan tekshiradi."
+            },
+            {
+              "flag": "-x",
+              "desc": "Naqshga mos shifrni tekshiradi."
+            }
+          ],
+          "example": "testssl -e -x AES128 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Remotely tests each local cipher and filters for ciphers matching a pattern.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Checks each local cipher remotely."
+            },
+            {
+              "flag": "-x",
+              "desc": "Tests ciphers matching pattern."
+            }
+          ],
+          "example": "testssl -e -x AES128 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3H9DZ8ZSGES1SSJH27",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "Heartbleed, CCS injection va Ticketbleed zaifliklarini tekshirish",
+        "en": "Check Heartbleed, CCS injection, and Ticketbleed"
+      },
+      "command": "testssl -H -I -T {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Heartbleed, CCS injection va Ticketbleed zaifliklari mavjudligini sinaydi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Heartbleed zaifligini tekshiradi."
+            },
+            {
+              "flag": "-I",
+              "desc": "CCS injection zaifligini tekshiradi."
+            },
+            {
+              "flag": "-T",
+              "desc": "Ticketbleed zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -H -I -T 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests target for Heartbleed, CCS injection, and Ticketbleed vulnerabilities.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Tests for Heartbleed."
+            },
+            {
+              "flag": "-I",
+              "desc": "Tests for CCS injection."
+            },
+            {
+              "flag": "-T",
+              "desc": "Tests for Ticketbleed."
+            }
+          ],
+          "example": "testssl -H -I -T 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3HBW9VVXKSBJWRM50R",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "STARTTLS protokoli va XMPP host bilan tekshirish (-t, --xmpphost)",
+        "en": "Test STARTTLS service with optional XMPP domain (-t, --xmpphost)"
+      },
+      "command": "testssl -t smtp {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "STARTTLS qo'llab-quvvatlaydigan xizmat (masalan SMTP, IMAP, POP3, LDAP, MySQL) ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "STARTTLS protokoli turi."
+            }
+          ],
+          "example": "testssl -t smtp example.com:25"
+        },
+        "en": {
+          "summary": "Tests a STARTTLS-enabled service on the specified target.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "STARTTLS protocol name."
+            }
+          ],
+          "example": "testssl -t smtp example.com:25"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3HH9F4ZTNYNJKY7X1Z",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "SWEET32, BEAST, LUCKY13, FREAK, LOGJAM, DROWN va RC4 tekshiruvi",
+        "en": "Check SWEET32, BEAST, LUCKY13, FREAK, LOGJAM, DROWN, and RC4"
+      },
+      "command": "testssl -W -A -L -F -J -D -4 {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mashhur shifr va protokol zaifliklari (SWEET32, BEAST, LUCKY13, FREAK, LOGJAM, DROWN, RC4) ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "SWEET32 zaifligini tekshiradi."
+            },
+            {
+              "flag": "-F",
+              "desc": "FREAK zaifligini tekshiradi."
+            },
+            {
+              "flag": "-J",
+              "desc": "LOGJAM zaifligini tekshiradi."
+            },
+            {
+              "flag": "-D",
+              "desc": "DROWN zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -W -A -L -F -J -D -4 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Checks SWEET32, BEAST, LUCKY13, FREAK, LOGJAM, DROWN, and RC4 cipher weaknesses.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Tests for SWEET32."
+            },
+            {
+              "flag": "-F",
+              "desc": "Tests for FREAK."
+            },
+            {
+              "flag": "-J",
+              "desc": "Tests for LOGJAM."
+            },
+            {
+              "flag": "-D",
+              "desc": "Tests for DROWN."
+            }
+          ],
+          "example": "testssl -W -A -L -F -J -D -4 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3HW0V3DVSBFHK8TMYA",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "ROBOT, CRIME, BREACH va POODLE zaifliklarini tekshirish",
+        "en": "Check ROBOT, CRIME, BREACH, and POODLE"
+      },
+      "command": "testssl --BB -C -B -O {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ROBOT, CRIME, BREACH va POODLE zaifliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--BB",
+              "desc": "ROBOT zaifligini tekshiradi."
+            },
+            {
+              "flag": "-C",
+              "desc": "CRIME (TLS siqish) zaifligini tekshiradi."
+            },
+            {
+              "flag": "-B",
+              "desc": "BREACH (HTTP siqish) zaifligini tekshiradi."
+            },
+            {
+              "flag": "-O",
+              "desc": "POODLE zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl --BB -C -B -O example.com:443"
+        },
+        "en": {
+          "summary": "Tests for ROBOT, CRIME, BREACH, and POODLE issues.",
+          "flags": [
+            {
+              "flag": "--BB",
+              "desc": "Tests for ROBOT."
+            },
+            {
+              "flag": "-C",
+              "desc": "Tests for CRIME."
+            },
+            {
+              "flag": "-B",
+              "desc": "Tests for BREACH."
+            },
+            {
+              "flag": "-O",
+              "desc": "Tests for POODLE."
+            }
+          ],
+          "example": "testssl --BB -C -B -O example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3J0VPE22NYZNHG7CGW",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "Proksi, IP override, IDS-friendly va maxsus sarlavhalar bilan tekshirish",
+        "en": "Scan with proxy, IP override, IDS-friendly mode, and custom header"
+      },
+      "command": "testssl --proxy 10.0.0.1:8080 --ip {{IP}} --ids-friendly --sneaky --reqheader \"X-Test: 1\" {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi va ko'rsatilgan IP orqali izni kamaytiruvchi va IDS-friendly sozlamalarda tekshiradi.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proksi host:port manzili."
+            },
+            {
+              "flag": "--ip",
+              "desc": "DNS o'rniga ko'rsatilgan IP manzilni tekshiradi."
+            },
+            {
+              "flag": "--ids-friendly",
+              "desc": "IDS bloklashiga sabab bo'luvchi ayrim testlarni o'tkazib yuboradi."
+            },
+            {
+              "flag": "--sneaky",
+              "desc": "Loglarda kamroq iz qoldiradi."
+            }
+          ],
+          "example": "testssl --proxy 10.0.0.1:8080 --ip 10.0.0.2 --ids-friendly --sneaky --reqheader \"X-Test: 1\" example.com:443"
+        },
+        "en": {
+          "summary": "Scans via proxy and specified IP using IDS-friendly, stealthy, and custom header options.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Connects via proxy host:port."
+            },
+            {
+              "flag": "--ip",
+              "desc": "Tests supplied IP address."
+            },
+            {
+              "flag": "--ids-friendly",
+              "desc": "Skips checks likely to trigger IDSs."
+            },
+            {
+              "flag": "--sneaky",
+              "desc": "Leaves fewer traces in target logs."
+            }
+          ],
+          "example": "testssl --proxy 10.0.0.1:8080 --ip 10.0.0.2 --ids-friendly --sneaky --reqheader \"X-Test: 1\" example.com:443"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3JC0G0460P1JG319VE",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "Domen MX yozuvlarini STARTTLS orqali tekshirish (--mx)",
+        "en": "Test MX records of a domain via STARTTLS (--mx)"
+      },
+      "command": "testssl --mx {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domenning MX yozuvlarini ustuvorlik tartibida port 25 da STARTTLS bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "--mx",
+              "desc": "Domen MX yozuvlarini tekshiradi."
+            }
+          ],
+          "example": "testssl --mx example.com"
+        },
+        "en": {
+          "summary": "Tests MX records from highest to lowest priority using STARTTLS on port 25.",
+          "flags": [
+            {
+              "flag": "--mx",
+              "desc": "Tests MX records for domain."
+            }
+          ],
+          "example": "testssl --mx example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3JJ143ER02NWRCY9DN",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "Fayldagi targetlarni parallel rejimda ommaviy tekshirish (--file, --parallel)",
+        "en": "Mass test targets from file in parallel (--file, --parallel)"
+      },
+      "command": "testssl --file {{FILE}} --parallel --warnings batch",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi buyruqlar/targetlarni parallel rejimda va batch ogohlantirish bilan bajaradi.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "Targetlar yoki buyruqlar fayli."
+            },
+            {
+              "flag": "--parallel",
+              "desc": "Parallel tekshiruv rejimi."
+            },
+            {
+              "flag": "--warnings",
+              "desc": "Ogohlantirish rejimi (batch yoki off)."
+            }
+          ],
+          "example": "testssl --file targets.txt --parallel --warnings batch"
+        },
+        "en": {
+          "summary": "Runs mass tests from an input file in parallel mode with batch warnings.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "Input file containing targets or command lines."
+            },
+            {
+              "flag": "--parallel",
+              "desc": "Runs mass tests in parallel."
+            },
+            {
+              "flag": "--warnings",
+              "desc": "Controls warning behavior (batch or off)."
+            }
+          ],
+          "example": "testssl --file targets.txt --parallel --warnings batch"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3K59K7QR9FJKG67VD7",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "Keng ko'rinish, IANA nomlari va qo'shimcha maslahatlar bilan chiqarish",
+        "en": "Show wide output with IANA cipher names and hints"
+      },
+      "command": "testssl --quiet --wide --mapping iana --hints {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bannerni yashirgan holda keng jadval, IANA shifr nomlari va qo'shimcha tavsiyalarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "--quiet",
+              "desc": "Bannerni chiqarmaydi."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Kengaytirilgan chiqish formati."
+            },
+            {
+              "flag": "--mapping",
+              "desc": "Shifr nomi formati (openssl, iana, rfc va h.k.)."
+            },
+            {
+              "flag": "--hints",
+              "desc": "Natijalarga qo'shimcha izoh/maslahatlar qo'shadi."
+            }
+          ],
+          "example": "testssl --quiet --wide --mapping iana --hints example.com:443"
+        },
+        "en": {
+          "summary": "Suppresses the banner and outputs wide details with IANA cipher names and hints.",
+          "flags": [
+            {
+              "flag": "--quiet",
+              "desc": "Suppresses banner output."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Enables wide output format."
+            },
+            {
+              "flag": "--mapping",
+              "desc": "Selects cipher suite naming scheme."
+            },
+            {
+              "flag": "--hints",
+              "desc": "Adds extra hints to findings."
+            }
+          ],
+          "example": "testssl --quiet --wide --mapping iana --hints example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3K79062ZP2ZWZ9C8W9",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "Timeout, DNS sozlamalari va qo'shimcha CA sertifikat bilan tekshirish",
+        "en": "Scan with connect/openssl timeouts, DNS mode, and custom CA"
+      },
+      "command": "testssl --connect-timeout 10 --openssl-timeout 15 -n min --add-ca ca.pem {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanish va OpenSSL timeout vaqtlarini, minimal DNS so'rovini va qo'shimcha CA ni sozlaydi.",
+          "flags": [
+            {
+              "flag": "--connect-timeout",
+              "desc": "TCP ulanish kutish vaqti (sekund)."
+            },
+            {
+              "flag": "--openssl-timeout",
+              "desc": "OpenSSL ulanish kutish vaqti (sekund)."
+            },
+            {
+              "flag": "-n",
+              "desc": "DNS so'rov rejimi (min yoki none)."
+            },
+            {
+              "flag": "--add-ca",
+              "desc": "Qo'shimcha CA fayl yoki katalog."
+            }
+          ],
+          "example": "testssl --connect-timeout 10 --openssl-timeout 15 -n min --add-ca ca.pem example.com:443"
+        },
+        "en": {
+          "summary": "Sets socket and OpenSSL timeouts, minimal DNS lookups, and additional CA certificates.",
+          "flags": [
+            {
+              "flag": "--connect-timeout",
+              "desc": "Max seconds to wait for TCP connect."
+            },
+            {
+              "flag": "--openssl-timeout",
+              "desc": "Max seconds before OpenSSL connect terminates."
+            },
+            {
+              "flag": "-n",
+              "desc": "DNS lookup mode (min or none)."
+            },
+            {
+              "flag": "--add-ca",
+              "desc": "Additional CA files or directory."
+            }
+          ],
+          "example": "testssl --connect-timeout 10 --openssl-timeout 15 -n min --add-ca ca.pem example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT3P3KQWNDCBQCM3S40R2G",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "JSON, CSV, HTML va LOG fayllarga hisobot saqlash (-oA)",
+        "en": "Export log, JSON, CSV, and HTML reports (-oA)"
+      },
+      "command": "testssl -oA {{OUTPUT}} --severity MEDIUM --overwrite {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni LOG, JSON, CSV va HTML fayllarga belgilangan daraja bo'yicha saqlaydi.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "LOG, JSON, CSV va HTML fayllarga yozadi."
+            },
+            {
+              "flag": "--severity",
+              "desc": "Minimal daraja filtri (LOW, MEDIUM, HIGH, CRITICAL)."
+            },
+            {
+              "flag": "--overwrite",
+              "desc": "Mavjud faylni ogohlantirishsiz qayta yozadi."
+            }
+          ],
+          "example": "testssl -oA report --severity MEDIUM --overwrite example.com:443"
+        },
+        "en": {
+          "summary": "Writes log, JSON, CSV, and HTML outputs filtered by minimum severity.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "Outputs to LOG, JSON, CSV, and HTML files."
+            },
+            {
+              "flag": "--severity",
+              "desc": "Filters severities below threshold."
+            },
+            {
+              "flag": "--overwrite",
+              "desc": "Overwrites existing output files without warning."
+            }
+          ],
+          "example": "testssl -oA report --severity MEDIUM --overwrite example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX816BVEQ8862YMM7MK",
+      "category": "basics",
+      "title": {
+        "uz": "Barcha lokal OpenSSL shifrlarni ko'rish (-V)",
+        "en": "List all local OpenSSL ciphers (-V)"
+      },
+      "command": "testssl -V",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal OpenSSL kutubxonasidagi barcha shifrlarni chiroyli formatda ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Lokal shifrlarni chiqaradi."
+            }
+          ],
+          "example": "testssl -V"
+        },
+        "en": {
+          "summary": "Pretty prints all local ciphers supported by OpenSSL.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Pretty print local ciphers."
+            }
+          ],
+          "example": "testssl -V"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX83784RQ1MT1GRRQ09",
+      "category": "basics",
+      "title": {
+        "uz": "HTTPS URL bo'yicha standart TLS tekshiruvi",
+        "en": "Run standard TLS scan against HTTPS URL"
+      },
+      "command": "testssl {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan HTTPS URL manzili bo'yicha standart TLS tekshiruvlarini bajaradi.",
+          "example": "testssl https://example.com:443"
+        },
+        "en": {
+          "summary": "Performs standard TLS checks against the given HTTPS URL.",
+          "example": "testssl https://example.com:443"
         }
       },
       "targets": [
         "url"
       ],
       "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX8TQAX4W5TCD174J7M",
+      "category": "basics",
+      "title": {
+        "uz": "testssl versiyasini tekshirish (-v)",
+        "en": "Check testssl version (-v)"
+      },
+      "command": "testssl -v",
+      "explanation": {
+        "uz": {
+          "summary": "testssl banneri va versiya ma'lumotini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Banner va versiyani chiqaradi."
+            }
+          ],
+          "example": "testssl -v"
+        },
+        "en": {
+          "summary": "Displays banner and version information for testssl.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Displays banner and version."
+            }
+          ],
+          "example": "testssl -v"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX93Q3PNDY01CEDTWVT",
+      "category": "basics",
+      "title": {
+        "uz": "Server standart tanlovlari va afzalliklarini ko'rish (-S, -P)",
+        "en": "Show server defaults and cipher/protocol preferences (-S, -P)"
+      },
+      "command": "testssl -S -P {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Serverning standart sertifikat/shifr tanlovi va ustuvor protokol+shifrini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Server standart tanlovlari va sertifikat ma'lumoti."
+            },
+            {
+              "flag": "-P",
+              "desc": "Server protokoli va shifr ustuvorligi."
+            }
+          ],
+          "example": "testssl -S -P 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Displays server default picks, certificate info, and protocol/cipher preference.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Displays server default picks and certificate info."
+            },
+            {
+              "flag": "-P",
+              "desc": "Displays server protocol and cipher preference."
+            }
+          ],
+          "example": "testssl -S -P 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
         "real"
       ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX9C3HT25V35GHMKX08",
+      "category": "basics",
+      "title": {
+        "uz": "Faqat protokollar va ALPN/HTTP2/SPDY ni tekshirish (-p)",
+        "en": "Check protocols including ALPN/HTTP2/SPDY (-p)"
+      },
+      "command": "testssl -p {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS/SSL protokollarini hamda ALPN, HTTP/2 va SPDY qo'llab-quvvatlanishini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Protokollar va ALPN/HTTP2/SPDY ni tekshiradi."
+            }
+          ],
+          "example": "testssl -p example.com:443"
+        },
+        "en": {
+          "summary": "Checks supported SSL/TLS protocols along with ALPN, HTTP/2, and SPDY.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Checks TLS/SSL protocols (including ALPN/HTTP2 and SPDY)."
+            }
+          ],
+          "example": "testssl -p example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX9FKM2Z425YRW7V2MG",
+      "category": "basics",
+      "title": {
+        "uz": "Standart shifr kategoriyalari va GREASE testlari (-s, -g)",
+        "en": "Test standard cipher categories and GREASE (-s, -g)"
+      },
+      "command": "testssl -s -g {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart shifr kategoriyalarini kuchliligi bo'yicha va GREASE/hajm cheklovlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Standart shifr kategoriyalarini tekshiradi."
+            },
+            {
+              "flag": "-g",
+              "desc": "GREASE va o'lcham cheklovlarini tekshiradi."
+            }
+          ],
+          "example": "testssl -s -g example.com:443"
+        },
+        "en": {
+          "summary": "Tests cipher strength categories and checks GREASE and size handling bugs.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Tests standard cipher categories by strength."
+            },
+            {
+              "flag": "-g",
+              "desc": "Tests GREASE and size limitations."
+            }
+          ],
+          "example": "testssl -s -g example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZX9MWZT69F2FZKBT7P1",
+      "category": "basics",
+      "title": {
+        "uz": "Har bir protokol bo'yicha lokal shifrlarni tekshirish (-E)",
+        "en": "Check ciphers per protocol (-E)"
+      },
+      "command": "testssl -E {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir protokol kesimida qo'llab-quvvatlanadigan shifrlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Har bir protokol bo'yicha shifrlarni tekshiradi."
+            }
+          ],
+          "example": "testssl -E 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests local ciphers remotely on a per-protocol basis.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Checks ciphers per protocol."
+            }
+          ],
+          "example": "testssl -E 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
       "risk": "noisy",
-      "author": "outis",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXA6RJV28E43EP4CPYQ",
+      "category": "basics",
+      "title": {
+        "uz": "HTTP xavfsizlik sarlavhalari va cookie'larni tekshirish (-h)",
+        "en": "Check HTTP security headers, HSTS, HPKP, and cookies (-h)"
+      },
+      "command": "testssl -h {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HSTS, HPKP, server banneri, xavfsizlik sarlavhalari va cookie sozlamalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP sarlavhalar va cookie'larni tekshiradi."
+            }
+          ],
+          "example": "testssl -h example.com:443"
+        },
+        "en": {
+          "summary": "Checks HSTS, HPKP, server banner, security headers, cookies, and proxy details.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Tests HSTS, HPKP, server/app banner, security headers, cookie."
+            }
+          ],
+          "example": "testssl -h example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXAEW96SAX7E66FAJS9",
+      "category": "basics",
+      "title": {
+        "uz": "Naqshga mos shifrni va client simulation ni tekshirish (-x, -c)",
+        "en": "Test matching cipher pattern and client simulations (-x, -c)"
+      },
+      "command": "testssl -x ECDHE -c {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan naqshdagi shifrni tekshiradi va turli mijozlar bilan kelishuvni sinaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Naqshga mos shifrlarni tekshiradi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Client simulation testlarini bajaradi."
+            }
+          ],
+          "example": "testssl -x ECDHE -c example.com:443"
+        },
+        "en": {
+          "summary": "Tests ciphers matching a pattern and runs client handshake simulations.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Tests matched pattern of ciphers."
+            },
+            {
+              "flag": "-c",
+              "desc": "Test client simulations."
+            }
+          ],
+          "example": "testssl -x ECDHE -c example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXASWS50SA94QZ72VNF",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "CCS injection zaifligini tekshirish (-I)",
+        "en": "Check for CCS injection vulnerability (-I)"
+      },
+      "command": "testssl -I {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Change Cipher Spec (CCS) injection zaifligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "CCS injection zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -I 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests the target for CCS injection vulnerability.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Tests for CCS injection vulnerability."
+            }
+          ],
+          "example": "testssl -I 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXAYBX5MJX3847P46N4",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "Heartbleed zaifligini tekshirish (-H)",
+        "en": "Check for Heartbleed vulnerability (-H)"
+      },
+      "command": "testssl -H {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OpenSSL Heartbleed zaifligi mavjudligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Heartbleed zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -H 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests the target for the Heartbleed vulnerability.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Tests for Heartbleed vulnerability."
+            }
+          ],
+          "example": "testssl -H 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXB6W45RBM8JGM93CKM",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "STARTTLS injection muammolarini tekshirish (--SI)",
+        "en": "Check for STARTTLS injection issues (--SI)"
+      },
+      "command": "testssl --SI -t smtp {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "STARTTLS protokolidagi injection zaifliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--SI",
+              "desc": "STARTTLS injection zaifligini tekshiradi."
+            },
+            {
+              "flag": "-t",
+              "desc": "STARTTLS protokoli."
+            }
+          ],
+          "example": "testssl --SI -t smtp example.com:25"
+        },
+        "en": {
+          "summary": "Tests a STARTTLS service for injection vulnerabilities.",
+          "flags": [
+            {
+              "flag": "--SI",
+              "desc": "Tests for STARTTLS injection issues."
+            },
+            {
+              "flag": "-t",
+              "desc": "STARTTLS protocol."
+            }
+          ],
+          "example": "testssl --SI -t smtp example.com:25"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXBG762D9327CN41VR2",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "Ticketbleed zaifligini tekshirish (-T)",
+        "en": "Check for Ticketbleed vulnerability (-T)"
+      },
+      "command": "testssl -T {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "BigIP load balancerlardagi Ticketbleed zaifligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Ticketbleed zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -T 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests for Ticketbleed vulnerability in BigIP load balancers.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Tests for Ticketbleed vulnerability."
+            }
+          ],
+          "example": "testssl -T 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXBYF4DA2CBE7DEHY8Y",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "ROBOT zaifligini tekshirish (--BB)",
+        "en": "Check for ROBOT vulnerability (--BB)"
+      },
+      "command": "testssl --BB {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bleichenbacher's Oracle Threat (ROBOT) zaifligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--BB",
+              "desc": "ROBOT zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl --BB example.com:443"
+        },
+        "en": {
+          "summary": "Tests for Return of Bleichenbacher's Oracle Threat (ROBOT).",
+          "flags": [
+            {
+              "flag": "--BB",
+              "desc": "Tests for ROBOT vulnerability."
+            }
+          ],
+          "example": "testssl --BB example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXC7CJTRRSGPZJRC2PF",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "Renegotiation va TLS_FALLBACK_SCSV himoyasini tekshirish (-R, -Z)",
+        "en": "Check renegotiation and TLS_FALLBACK_SCSV (-R, -Z)"
+      },
+      "command": "testssl -R -Z {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS renegotiation zaifligini va TLS_FALLBACK_SCSV himoyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Renegotiation zaifligini tekshiradi."
+            },
+            {
+              "flag": "-Z",
+              "desc": "TLS_FALLBACK_SCSV himoyasini tekshiradi."
+            }
+          ],
+          "example": "testssl -R -Z 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests for renegotiation vulnerabilities and checks TLS_FALLBACK_SCSV mitigation.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Tests for renegotiation vulnerabilities."
+            },
+            {
+              "flag": "-Z",
+              "desc": "Checks TLS_FALLBACK_SCSV mitigation."
+            }
+          ],
+          "example": "testssl -R -Z 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXCVYKRQCBDHXWQS7ZF",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "SWEET32, BEAST, LUCKY13 va Winshock tekshiruvi (-W, -A, -L, -WS)",
+        "en": "Check SWEET32, BEAST, LUCKY13, and Winshock (-W, -A, -L, -WS)"
+      },
+      "command": "testssl -W -A -L -WS {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "64-bit blok shifrlar (SWEET32), BEAST, LUCKY13 va Winshock zaifliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "SWEET32 zaifligini tekshiradi."
+            },
+            {
+              "flag": "-A",
+              "desc": "BEAST zaifligini tekshiradi."
+            },
+            {
+              "flag": "-L",
+              "desc": "LUCKY13 zaifligini tekshiradi."
+            },
+            {
+              "flag": "-WS",
+              "desc": "Winshock zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -W -A -L -WS 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests for SWEET32, BEAST, LUCKY13, and Winshock vulnerabilities.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Tests for SWEET32 vulnerability."
+            },
+            {
+              "flag": "-A",
+              "desc": "Tests for BEAST vulnerability."
+            },
+            {
+              "flag": "-L",
+              "desc": "Tests for LUCKY13."
+            },
+            {
+              "flag": "-WS",
+              "desc": "Tests for winshock vulnerability."
+            }
+          ],
+          "example": "testssl -W -A -L -WS 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXCYVNNW4XFS9VRTEDR",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "CRIME, BREACH va POODLE zaifliklarini tekshirish (-C, -B, -O)",
+        "en": "Check CRIME, BREACH, and POODLE (-C, -B, -O)"
+      },
+      "command": "testssl -C -B -O {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS siqish (CRIME), HTTP siqish (BREACH) va POODLE zaifliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "CRIME zaifligini tekshiradi."
+            },
+            {
+              "flag": "-B",
+              "desc": "BREACH zaifligini tekshiradi."
+            },
+            {
+              "flag": "-O",
+              "desc": "POODLE zaifligini tekshiradi."
+            }
+          ],
+          "example": "testssl -C -B -O example.com:443"
+        },
+        "en": {
+          "summary": "Tests for CRIME, BREACH, and POODLE vulnerabilities.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Tests for CRIME vulnerability."
+            },
+            {
+              "flag": "-B",
+              "desc": "Tests for BREACH vulnerability."
+            },
+            {
+              "flag": "-O",
+              "desc": "Tests for POODLE vulnerability."
+            }
+          ],
+          "example": "testssl -C -B -O example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXDHMXRV8Q2NNAK1PMX",
+      "category": "vulnerability-checks",
+      "title": {
+        "uz": "FREAK, LOGJAM, DROWN va RC4 shifrlarini tekshirish (-F, -J, -D, -4)",
+        "en": "Check FREAK, LOGJAM, DROWN, and RC4 ciphers (-F, -J, -D, -4)"
+      },
+      "command": "testssl -F -J -D -4 {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "FREAK, LOGJAM, DROWN zaifliklari va taklif etilayotgan RC4 shifrlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "FREAK zaifligini tekshiradi."
+            },
+            {
+              "flag": "-J",
+              "desc": "LOGJAM zaifligini tekshiradi."
+            },
+            {
+              "flag": "-D",
+              "desc": "DROWN zaifligini tekshiradi."
+            },
+            {
+              "flag": "-4",
+              "desc": "RC4 shifrlarini tekshiradi."
+            }
+          ],
+          "example": "testssl -F -J -D -4 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Tests for FREAK, LOGJAM, and DROWN vulnerabilities and checks offered RC4 ciphers.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Tests for FREAK vulnerability."
+            },
+            {
+              "flag": "-J",
+              "desc": "Tests for LOGJAM vulnerability."
+            },
+            {
+              "flag": "-D",
+              "desc": "Tests for DROWN vulnerability."
+            },
+            {
+              "flag": "-4",
+              "desc": "Checks RC4 ciphers offered."
+            }
+          ],
+          "example": "testssl -F -J -D -4 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXESWAR5CBB7HR5VS8Y",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "XMPP STARTTLS ulanishida target domen ko'rsatish (--xmpphost)",
+        "en": "Supply target domain for XMPP STARTTLS (--xmpphost)"
+      },
+      "command": "testssl -t xmpp --xmpphost {{DOMAIN}} {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "XMPP STARTTLS tekshiruvida maqsadli domen nomini SNI kabi uzatadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "STARTTLS protokoli (xmpp)."
+            },
+            {
+              "flag": "--xmpphost",
+              "desc": "XMPP STARTTLS uchun domen nomi."
+            }
+          ],
+          "example": "testssl -t xmpp --xmpphost example.com example.com:5222"
+        },
+        "en": {
+          "summary": "Supplies the target domain name for XMPP or xmpp-server STARTTLS checks.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "STARTTLS protocol."
+            },
+            {
+              "flag": "--xmpphost",
+              "desc": "Domain name for XMPP STARTTLS."
+            }
+          ],
+          "example": "testssl -t xmpp --xmpphost example.com example.com:5222"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXETTCBHNJHGA17R53Z",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "Fayldagi targetlarni ketma-ket ommaviy tekshirish (--iL, --mode serial)",
+        "en": "Mass test targets sequentially from file (-iL, --mode serial)"
+      },
+      "command": "testssl -iL {{FILE}} --mode serial",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi buyruqlar yoki targetlarni ketma-ket (serial) rejimda tekshiradi.",
+          "flags": [
+            {
+              "flag": "-iL",
+              "desc": "Kirish faylidan buyruqlar/targetlarni o'qiydi."
+            },
+            {
+              "flag": "--mode",
+              "desc": "Mass testing rejimi (serial yoki parallel)."
+            }
+          ],
+          "example": "testssl -iL targets.txt --mode serial"
+        },
+        "en": {
+          "summary": "Reads test lines from a file and runs mass testing sequentially.",
+          "flags": [
+            {
+              "flag": "-iL",
+              "desc": "Reads one command line per line from file."
+            },
+            {
+              "flag": "--mode",
+              "desc": "Mass testing mode (serial or parallel)."
+            }
+          ],
+          "example": "testssl -iL targets.txt --mode serial"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXFDYX4FY8EEE0H9KAJ",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "To'liq tekshiruv va moslik tuzatmalari bilan skanerlash (-9, --bugs)",
+        "en": "Run full check including bugs and cipher per proto (-9, --bugs)"
+      },
+      "command": "testssl -9 --bugs {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ilova xatolari va protokol bo'yicha shifrlarni qo'shib, s_client --bugs rejimida tekshiradi.",
+          "flags": [
+            {
+              "flag": "-9",
+              "desc": "Implementation bugs va cipher-per-proto testlarini qo'shadi."
+            },
+            {
+              "flag": "--bugs",
+              "desc": "s_client -bugs parametrini yoqadi."
+            }
+          ],
+          "example": "testssl -9 --bugs 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Includes implementation bug checks and cipher-per-protocol tests with s_client bug workarounds.",
+          "flags": [
+            {
+              "flag": "-9",
+              "desc": "Includes tests for implementation bugs and cipher per protocol."
+            },
+            {
+              "flag": "--bugs",
+              "desc": "Enables the -bugs option of s_client."
+            }
+          ],
+          "example": "testssl -9 --bugs 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXFE8QT3PBXAH01WSMA",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "HTTP fallback, OpenSSL binary va IPv6 bilan tekshirish",
+        "en": "Scan with assume-http, custom openssl binary, and IPv6"
+      },
+      "command": "testssl --assume-http --openssl /usr/bin/openssl -6 {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Protokol tekshiruvi muvaffaqiyatsiz bo'lsa HTTP ni taxmin qiladi, maxsus OpenSSL binaridan foydalanadi va IPv6 ni ham yoqadi.",
+          "flags": [
+            {
+              "flag": "--assume-http",
+              "desc": "Protokol tekshiruvi o'tmasa HTTP ni qo'llaydi."
+            },
+            {
+              "flag": "--openssl",
+              "desc": "Ishlatiladigan openssl binary yo'li."
+            },
+            {
+              "flag": "-6",
+              "desc": "IPv6 ni ham ishlatadi."
+            }
+          ],
+          "example": "testssl --assume-http --openssl /usr/bin/openssl -6 example.com:443"
+        },
+        "en": {
+          "summary": "Assumes HTTP if protocol check fails, uses a specified OpenSSL binary, and enables IPv6.",
+          "flags": [
+            {
+              "flag": "--assume-http",
+              "desc": "Assumes HTTP protocol if protocol check fails."
+            },
+            {
+              "flag": "--openssl",
+              "desc": "Use this openssl binary."
+            },
+            {
+              "flag": "-6",
+              "desc": "Also use IPv6."
+            }
+          ],
+          "example": "testssl --assume-http --openssl /usr/bin/openssl -6 example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXGWBTCM2F3DRAK0ZQJ",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "DNS o'chirilgan holda, maxsus User-Agent va CRL/OCSP ruxsati bilan tekshirish",
+        "en": "Scan with DNS disabled, custom User-Agent, and phone-out enabled"
+      },
+      "command": "testssl -n none --user-agent \"Mozilla/5.0\" --phone-out {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovisiz ishlaydi, maxsus User-Agent yuboradi va CRL/OCSP uchun tashqi ulanishga ruxsat beradi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "DNS so'rovlarini o'chiradi (none)."
+            },
+            {
+              "flag": "--user-agent",
+              "desc": "Maxsus HTTP User-Agent."
+            },
+            {
+              "flag": "--phone-out",
+              "desc": "CRL va OCSP tekshiruvi uchun tashqi serverlarga ruxsat beradi."
+            }
+          ],
+          "example": "testssl -n none --user-agent \"Mozilla/5.0\" --phone-out example.com:443"
+        },
+        "en": {
+          "summary": "Skips DNS lookups, sets a custom User-Agent, and allows external CRL/OCSP queries.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Do not try any DNS lookups (none)."
+            },
+            {
+              "flag": "--user-agent",
+              "desc": "Set a custom user agent."
+            },
+            {
+              "flag": "--phone-out",
+              "desc": "Allow contacting external servers for CRL and OCSP."
+            }
+          ],
+          "example": "testssl -n none --user-agent \"Mozilla/5.0\" --phone-out example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXHWWF6NX8W1GBF8Z7D",
+      "category": "starttls-and-tuning",
+      "title": {
+        "uz": "mTLS sertifikat, HTTP basic auth va qo'shimcha sarlavha bilan tekshirish",
+        "en": "Scan with client mTLS cert, HTTP basic auth, and custom header"
+      },
+      "command": "testssl --mtls client.pem --basicauth user:password --reqheader \"X-Forwarded-For: 10.0.0.1\" {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "PEM mijoz sertifikati, HTTP Basic Auth va maxsus HTTP sarlavha bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "--mtls",
+              "desc": "PEM formatdagi mijoz sertifikati fayli."
+            },
+            {
+              "flag": "--basicauth",
+              "desc": "HTTP basic auth ma'lumotlari (user:pass)."
+            },
+            {
+              "flag": "--reqheader",
+              "desc": "Qo'shimcha HTTP so'rov sarlavhasi."
+            }
+          ],
+          "example": "testssl --mtls client.pem --basicauth user:password --reqheader \"X-Forwarded-For: 10.0.0.1\" example.com:443"
+        },
+        "en": {
+          "summary": "Uses a client PEM certificate, HTTP basic authentication, and a custom request header.",
+          "flags": [
+            {
+              "flag": "--mtls",
+              "desc": "CLIENT CERT file in PEM format."
+            },
+            {
+              "flag": "--basicauth",
+              "desc": "Provide HTTP basic auth information."
+            },
+            {
+              "flag": "--reqheader",
+              "desc": "Add custom http request headers."
+            }
+          ],
+          "example": "testssl --mtls client.pem --basicauth user:password --reqheader \"X-Forwarded-For: 10.0.0.1\" example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXJ4X1ZEBFP6315GJ7F",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "Rang, rangblind rejimi, debug darajasi va reytingni o'chirish sozlamalari",
+        "en": "Configure color mode, colorblind swap, debug level, and disable rating"
+      },
+      "command": "testssl --color 0 --colorblind --debug 1 --disable-rating {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Rang kodlarini boshqaradi, yashil/ko'k rangni almashtiradi, debug log saqlaydi va yakuniy reytingni o'chiradi.",
+          "flags": [
+            {
+              "flag": "--color",
+              "desc": "Rang chiqish rejimi (0-3)."
+            },
+            {
+              "flag": "--colorblind",
+              "desc": "Yashil va ko'k ranglarni almashtiradi."
+            },
+            {
+              "flag": "--debug",
+              "desc": "Debug darajasi (0-6)."
+            },
+            {
+              "flag": "--disable-rating",
+              "desc": "Reyting chiqarishni o'chiradi."
+            }
+          ],
+          "example": "testssl --color 0 --colorblind --debug 1 --disable-rating 10.0.0.1:443"
+        },
+        "en": {
+          "summary": "Sets color output level, swaps green and blue for colorblind viewing, saves debug info, and disables rating.",
+          "flags": [
+            {
+              "flag": "--color",
+              "desc": "Color output mode (0-3)."
+            },
+            {
+              "flag": "--colorblind",
+              "desc": "Swap green and blue in output."
+            },
+            {
+              "flag": "--debug",
+              "desc": "Debug level (0-6)."
+            },
+            {
+              "flag": "--disable-rating",
+              "desc": "Explicitly disables rating output."
+            }
+          ],
+          "example": "testssl --color 0 --colorblind --debug 1 --disable-rating 10.0.0.1:443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXJCSTHWX2ND7SJSB3V",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "Log, JSON, CSV va HTML fayllarga natija yozish (--logfile, --jsonfile-pretty, --csvfile, --htmlfile)",
+        "en": "Write log, pretty JSON, CSV, and HTML output files"
+      },
+      "command": "testssl --logfile {{OUTPUT}} --jsonfile-pretty {{OUTPUT}} --csvfile {{OUTPUT}} --htmlfile {{OUTPUT}} {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni alohida log, chiroyli JSON, CSV va HTML fayllarga yozadi.",
+          "flags": [
+            {
+              "flag": "--logfile",
+              "desc": "Stdout ni log faylga yozadi."
+            },
+            {
+              "flag": "--jsonfile-pretty",
+              "desc": "Tuzilgan JSON faylga yozadi."
+            },
+            {
+              "flag": "--csvfile",
+              "desc": "CSV faylga yozadi."
+            },
+            {
+              "flag": "--htmlfile",
+              "desc": "HTML faylga yozadi."
+            }
+          ],
+          "example": "testssl --logfile scan.log --jsonfile-pretty scan.json --csvfile scan.csv --htmlfile scan.html example.com:443"
+        },
+        "en": {
+          "summary": "Outputs scan results to separate log, pretty JSON, CSV, and HTML files.",
+          "flags": [
+            {
+              "flag": "--logfile",
+              "desc": "Logs stdout to specified logfile or directory."
+            },
+            {
+              "flag": "--jsonfile-pretty",
+              "desc": "Writes structured JSON output."
+            },
+            {
+              "flag": "--csvfile",
+              "desc": "Writes CSV output."
+            },
+            {
+              "flag": "--htmlfile",
+              "desc": "Writes HTML output."
+            }
+          ],
+          "example": "testssl --logfile scan.log --jsonfile-pretty scan.json --csvfile scan.csv --htmlfile scan.html example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YT5ZXKXETCM4A9SBNHK4SV",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "Prefiks va append/show-each bilan faylga natija saqlash",
+        "en": "Save results with outprefix, append, and show-each"
+      },
+      "command": "testssl --show-each --json --csv --html --log --outprefix prod --append {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha tekshirilgan shifrlarni ko'rsatib, natijalarni prefiks bilan mavjud fayllarga qo'shib yozadi.",
+          "flags": [
+            {
+              "flag": "--show-each",
+              "desc": "Barcha tekshirilgan shifrlarni ko'rsatadi."
+            },
+            {
+              "flag": "--outprefix",
+              "desc": "Chiqish fayl nomi oldiga prefiks qo'shadi."
+            },
+            {
+              "flag": "--append",
+              "desc": "Mavjud chiqish fayllariga qo'shib yozadi."
+            }
+          ],
+          "example": "testssl --show-each --json --csv --html --log --outprefix prod --append example.com:443"
+        },
+        "en": {
+          "summary": "Displays all tested ciphers and appends log, JSON, CSV, and HTML outputs with a custom filename prefix.",
+          "flags": [
+            {
+              "flag": "--show-each",
+              "desc": "Display all ciphers tested."
+            },
+            {
+              "flag": "--outprefix",
+              "desc": "Prepend prefix before output filename."
+            },
+            {
+              "flag": "--append",
+              "desc": "Append to existing output files."
+            }
+          ],
+          "example": "testssl --show-each --json --csv --html --log --outprefix prod --append example.com:443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

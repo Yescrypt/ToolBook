@@ -19,6 +19,10 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y cmseek"
+      },
+      {
         "method": "source",
         "command": "git clone https://github.com/Tuhinshubhra/CMSeeK && cd CMSeeK && pip install -r requirements.txt"
       }
@@ -34,6 +38,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "target-and-scan-modes",
+      "order": 10,
+      "name": {
+        "uz": "Nishon va skanerlash rejimlari",
+        "en": "Target and Scan Modes"
+      }
+    },
+    {
+      "slug": "filtering-and-user-agent",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va User-Agent",
+        "en": "Filtering and User-Agent"
+      }
+    },
+    {
+      "slug": "cmseek-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "cmseek bilan zanjirli ish oqimlari",
+        "en": "cmseek Pipelines and Chaining"
       }
     }
   ],
@@ -64,6 +92,603 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YQ7VTY6AT3H79FBYJAQNT3",
+      "category": "target-and-scan-modes",
+      "title": {
+        "uz": "Faqat CMSni aniqlash (-o) yoki yengil skanerlash (--light-scan)",
+        "en": "Run CMS-only (-o) or light detection (--light-scan)"
+      },
+      "command": "python3 cmseek.py -u {{URL}} -o --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Chuqur skanerlash va versiya tekshiruvini o'tkazib, faqat CMSni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Faqat CMS aniqlash."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Interaktiv rejimni o'chiradi."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com -o --batch"
+        },
+        "en": {
+          "summary": "Detects CMS without running deep or version scans.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "CMS detection only."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Non-interactive mode."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com -o --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ7VTY9RE2YX9F4WXETSFZ",
+      "category": "target-and-scan-modes",
+      "title": {
+        "uz": "Fayldagi saytlar ro'yxatini (--batch) skanerlash",
+        "en": "Scan a list of target URLs from a file in batch mode"
+      },
+      "command": "python3 cmseek.py -l {{FILE}} --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi saytlarni ketma-ket tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Saytlar ro'yxati fayli."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Avtomatik davom etadi."
+            }
+          ],
+          "example": "python3 cmseek.py -l targets.txt --batch"
+        },
+        "en": {
+          "summary": "Scans multiple targets listed in a file without pausing between sites.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Target list file."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Unattended list execution."
+            }
+          ],
+          "example": "python3 cmseek.py -l targets.txt --batch"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ7VTYTWYVM1MSTEFQGF85",
+      "category": "target-and-scan-modes",
+      "title": {
+        "uz": "Bitta URL nishonni CMS ga tekshirish",
+        "en": "Scan a single target URL for CMS detection"
+      },
+      "command": "python3 cmseek.py -u {{URL}} --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL manzilni interaktiv so'rovlarsiz CMS platformasiga tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Interaktiv so'rovlarsiz ishlaydi."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --batch"
+        },
+        "en": {
+          "summary": "Scans a single URL for CMS fingerprints in non-interactive batch mode.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Skips interactive prompts."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ7VTZ174J2HHAK72PVYA9",
+      "category": "filtering-and-user-agent",
+      "title": {
+        "uz": "Ayrim CMSlarni o'tkazib yuborish (-i) va oldindan skanerlanganlarni tashlash",
+        "en": "Ignore CMS IDs (-i) and skip already scanned targets"
+      },
+      "command": "python3 cmseek.py -l {{FILE}} -i wp,joom --skip-scanned --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan CMS IDlarni o'tkazib, avval aniqlangan nishonlarni qayta tekshirmaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "O'tkazib yuboriladigan CMS IDlar."
+            },
+            {
+              "flag": "--skip-scanned",
+              "desc": "Oldin tekshirilganlarni o'tkazadi."
+            }
+          ],
+          "example": "python3 cmseek.py -l targets.txt -i wp,joom --skip-scanned --batch"
+        },
+        "en": {
+          "summary": "Skips specified CMS IDs and bypasses previously scanned targets.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "CMS IDs to ignore."
+            },
+            {
+              "flag": "--skip-scanned",
+              "desc": "Skips already detected targets."
+            }
+          ],
+          "example": "python3 cmseek.py -l targets.txt -i wp,joom --skip-scanned --batch"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ7VTZVP710SY4M5574BTA",
+      "category": "cmseek-pipelines",
+      "title": {
+        "uz": "httpx topgan URLlarni cmseek ga uzatib natijani loglash",
+        "en": "Pipe live httpx URLs into cmseek and log output"
+      },
+      "command": "httpx -l {{FILE}} -silent | xargs -I{} python3 cmseek.py -u {} -o --batch | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol veb-manzillarni cmseek ga uzatib, chiqishni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Faol URLlarni aniqlaydi."
+            },
+            {
+              "flag": "tee",
+              "desc": "Natijani faylga saqlaydi."
+            }
+          ],
+          "example": "httpx -l hosts.txt -silent | xargs -I{} python3 cmseek.py -u {} -o --batch | tee cmseek_out.txt"
+        },
+        "en": {
+          "summary": "Feeds live URLs into cmseek and logs terminal output to a file.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Probes live URLs."
+            },
+            {
+              "flag": "tee",
+              "desc": "Writes output to file."
+            }
+          ],
+          "example": "httpx -l hosts.txt -silent | xargs -I{} python3 cmseek.py -u {} -o --batch | tee cmseek_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ7VTZW6GD7JCG60YXRVQ1",
+      "category": "filtering-and-user-agent",
+      "title": {
+        "uz": "Tasodifiy User-Agent (-r) va redirect boshqaruvi bilan tekshirish",
+        "en": "Scan with random User-Agent (-r) and redirect control"
+      },
+      "command": "python3 cmseek.py -u {{URL}} -r --follow-redirect --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Tasodifiy User-Agent qo'llab, yo'naltirishlarni (redirects) kuzatadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Tasodifiy User-Agent."
+            },
+            {
+              "flag": "--follow-redirect",
+              "desc": "Redirectlarga ergashadi."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com -r --follow-redirect --batch"
+        },
+        "en": {
+          "summary": "Uses a random User-Agent string and follows HTTP redirects.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Random User-Agent."
+            },
+            {
+              "flag": "--follow-redirect",
+              "desc": "Follows redirects."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com -r --follow-redirect --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ9YK8X4KRZDXEBJQWQ0VQ",
+      "category": "target-and-scan-modes",
+      "title": {
+        "uz": "Batafsil skanerlashni (-v) yoqib bitta saytni tekshirish",
+        "en": "Scan a single URL with verbose output (-v)"
+      },
+      "command": "python3 cmseek.py -u {{URL}} -v --batch",
+      "explanation": {
+        "uz": {
+          "summary": "CMS tekshiruvini batafsil chiqish bilan bajaradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Avtomatik rejim."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com -v --batch"
+        },
+        "en": {
+          "summary": "Runs CMS detection with verbose terminal output.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose logging."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Non-interactive run."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com -v --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ9YK9BDGNG4622TH0RY6E",
+      "category": "target-and-scan-modes",
+      "title": {
+        "uz": "Yengil rejimda (--light-scan) saytni tekshirish",
+        "en": "Run light CMS and version detection (--light-scan)"
+      },
+      "command": "python3 cmseek.py -u {{URL}} --light-scan --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Chuqur bosqichlarsiz CMS va versiyani aniqlaydi.",
+          "flags": [
+            {
+              "flag": "--light-scan",
+              "desc": "Yengil skanerlash."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Avtomatik rejim."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --light-scan --batch"
+        },
+        "en": {
+          "summary": "Performs CMS and version checks while skipping deep scans.",
+          "flags": [
+            {
+              "flag": "--light-scan",
+              "desc": "Skips deep scan."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Non-interactive run."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --light-scan --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ9YK9N6DVGRBXADTAGY2W",
+      "category": "filtering-and-user-agent",
+      "title": {
+        "uz": "Googlebot User-Agent bilan nishonni tekshirish",
+        "en": "Scan a target using the Googlebot User-Agent"
+      },
+      "command": "python3 cmseek.py -u {{URL}} --googlebot --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Googlebot sarlavhasi bilan CMS aniqlashni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "--googlebot",
+              "desc": "Googlebot User-Agent."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Avtomatik rejim."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --googlebot --batch"
+        },
+        "en": {
+          "summary": "Uses a Googlebot User-Agent header during CMS scanning.",
+          "flags": [
+            {
+              "flag": "--googlebot",
+              "desc": "Googlebot header."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Non-interactive run."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --googlebot --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ9YKAH38JFPSGFXE03HM1",
+      "category": "filtering-and-user-agent",
+      "title": {
+        "uz": "Redirectlarsiz (--no-redirect) va qat'iy CMS (--strict-cms) tekshiruvi",
+        "en": "Scan without redirects (--no-redirect) and with --strict-cms"
+      },
+      "command": "python3 cmseek.py -u {{URL}} --no-redirect --strict-cms wp --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'naltirishlarsiz faqat ko'rsatilgan CMS ID bo'yicha tekshiradi.",
+          "flags": [
+            {
+              "flag": "--no-redirect",
+              "desc": "Redirectlarni o'tkazadi."
+            },
+            {
+              "flag": "--strict-cms",
+              "desc": "Belgilangan CMS IDlar."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --no-redirect --strict-cms wp --batch"
+        },
+        "en": {
+          "summary": "Skips redirects and checks only against specified CMS IDs.",
+          "flags": [
+            {
+              "flag": "--no-redirect",
+              "desc": "Skips redirects."
+            },
+            {
+              "flag": "--strict-cms",
+              "desc": "Restricts CMS IDs."
+            }
+          ],
+          "example": "python3 cmseek.py -u https://example.com --no-redirect --strict-cms wp --batch"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ9YKB5WAJANFYNNXCK8R3",
+      "category": "cmseek-pipelines",
+      "title": {
+        "uz": "Fayldagi URLlarni cmseek ga uzatib natijani faylga saqlash",
+        "en": "Run cmseek on URLs from a file and save output"
+      },
+      "command": "cat {{FILE}} | xargs -I{} python3 cmseek.py -u {} -o --batch > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URLni tekshirib, chiqishni natija fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Faqat CMS aniqlash."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Avtomatik rejim."
+            }
+          ],
+          "example": "cat urls.txt | xargs -I{} python3 cmseek.py -u {} -o --batch > cms_results.txt"
+        },
+        "en": {
+          "summary": "Iterates over URLs from a file in CMS-only mode and writes output to a file.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "CMS-only mode."
+            },
+            {
+              "flag": "--batch",
+              "desc": "Batch mode."
+            }
+          ],
+          "example": "cat urls.txt | xargs -I{} python3 cmseek.py -u {} -o --batch > cms_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ9YKCGM2FP7A3SDAYEPTW",
+      "category": "cmseek-pipelines",
+      "title": {
+        "uz": "httpx natijasini faylga olib, cmseek bilan tekshirish",
+        "en": "Save httpx live targets to a file and run cmseek"
+      },
+      "command": "httpx -l {{FILE}} -silent -o {{OUTPUT}} && python3 cmseek.py -l {{OUTPUT}} -o --batch",
+      "explanation": {
+        "uz": {
+          "summary": "Faol manzillarni faylga saqlab, cmseek orqali CMSni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Faol URLlarni topadi."
+            },
+            {
+              "flag": "-l",
+              "desc": "URLlar fayli."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent -o live.txt && python3 cmseek.py -l live.txt -o --batch"
+        },
+        "en": {
+          "summary": "Collects live URLs with httpx and runs cmseek against the saved list.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Live URL probe."
+            },
+            {
+              "flag": "-l",
+              "desc": "Target list file."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent -o live.txt && python3 cmseek.py -l live.txt -o --batch"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

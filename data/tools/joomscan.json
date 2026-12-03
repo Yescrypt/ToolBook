@@ -34,6 +34,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "joomla-scanning",
+      "order": 10,
+      "name": {
+        "uz": "Joomla skanerlash va komponentlar",
+        "en": "Joomla Scanning and Components"
+      }
+    },
+    {
+      "slug": "headers-and-proxies",
+      "order": 20,
+      "name": {
+        "uz": "Sarlavhalar, timeout va proksi",
+        "en": "Headers, Timeout, and Proxies"
+      }
+    },
+    {
+      "slug": "joomscan-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "joomscan bilan zanjirli ish oqimlari",
+        "en": "joomscan Pipelines and Chaining"
+      }
     }
   ],
   "commands": [
@@ -63,6 +87,251 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YS0JN020PVWZH3Z4R27JJV",
+      "category": "joomla-scanning",
+      "title": {
+        "uz": "Joomla komponentlarini (-ec) qo'shimcha tekshirish",
+        "en": "Enumerate Joomla components with -ec"
+      },
+      "command": "joomscan -u {{URL}} -ec",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy tekshiruv bilan birga Joomla komponentlarini ham aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-ec",
+              "desc": "Komponentlarni sanab o'tadi."
+            }
+          ],
+          "example": "joomscan -u https://example.com -ec"
+        },
+        "en": {
+          "summary": "Runs Joomla scanning while attempting to enumerate installed components.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-ec",
+              "desc": "Enumerates components."
+            }
+          ],
+          "example": "joomscan -u https://example.com -ec"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YS0JN0DGADH7NEETVF7HQ6",
+      "category": "joomscan-pipelines",
+      "title": {
+        "uz": "URL ro'yxatini joomscan bilan tekshirib natijani faylga yozish",
+        "en": "Scan URLs from a file with joomscan and save output"
+      },
+      "command": "while read u; do joomscan -u \"$u\" -ec; done < {{FILE}} | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URLlarni navbatma-navbat komponentlar bilan tekshirib, natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-ec",
+              "desc": "Komponentlarni tekshiradi."
+            },
+            {
+              "flag": "tee",
+              "desc": "Natijani faylga yozadi."
+            }
+          ],
+          "example": "while read u; do joomscan -u \"$u\" -ec; done < urls.txt | tee joomscan_out.txt"
+        },
+        "en": {
+          "summary": "Iterates over target URLs from a file, checks components, and logs output.",
+          "flags": [
+            {
+              "flag": "-ec",
+              "desc": "Enumerates components."
+            },
+            {
+              "flag": "tee",
+              "desc": "Saves output to file."
+            }
+          ],
+          "example": "while read u; do joomscan -u \"$u\" -ec; done < urls.txt | tee joomscan_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YS228SNXPV0GPR60VPDS92",
+      "category": "joomla-scanning",
+      "title": {
+        "uz": "Joomla versiyasi va umumiy imzolarni tezkor tekshirish",
+        "en": "Quickly check Joomla version and baseline fingerprints"
+      },
+      "command": "joomscan -u {{URL}} --timeout 10",
+      "explanation": {
+        "uz": {
+          "summary": "Joomla saytni 10 sekundlik timeout bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Kutish vaqti."
+            }
+          ],
+          "example": "joomscan -u https://example.com --timeout 10"
+        },
+        "en": {
+          "summary": "Checks a Joomla target using a 10-second timeout.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Request timeout."
+            }
+          ],
+          "example": "joomscan -u https://example.com --timeout 10"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YS228TZ248Z379CWPJ84VP",
+      "category": "headers-and-proxies",
+      "title": {
+        "uz": "SOCKS proksi (--proxy) va komponentlar (-ec) bilan tekshirish",
+        "en": "Scan via SOCKS proxy (--proxy) with component enumeration (-ec)"
+      },
+      "command": "joomscan -u {{URL}} -ec --proxy socks://127.0.0.1:414",
+      "explanation": {
+        "uz": {
+          "summary": "SOCKS proksi orqali Joomla komponentlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-ec",
+              "desc": "Komponentlarni sanaydi."
+            },
+            {
+              "flag": "--proxy",
+              "desc": "Proksi manzili."
+            }
+          ],
+          "example": "joomscan -u https://example.com -ec --proxy socks://127.0.0.1:414"
+        },
+        "en": {
+          "summary": "Enumerates Joomla components through a SOCKS proxy.",
+          "flags": [
+            {
+              "flag": "-ec",
+              "desc": "Enumerates components."
+            },
+            {
+              "flag": "--proxy",
+              "desc": "Proxy URL."
+            }
+          ],
+          "example": "joomscan -u https://example.com -ec --proxy socks://127.0.0.1:414"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YS228VK75640R7HR608J6R",
+      "category": "joomscan-pipelines",
+      "title": {
+        "uz": "joomscan chiqishidan komponent satrlarini grep bilan ajratib saqlash",
+        "en": "Filter component lines from joomscan output using grep"
+      },
+      "command": "joomscan -u {{URL}} -ec | grep -iE 'component|com_|version' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdan komponent va versiya satrlarini ajratib faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-ec",
+              "desc": "Komponentlarni tekshiradi."
+            },
+            {
+              "flag": "grep -iE",
+              "desc": "Mos satrlarni filtrlaydi."
+            }
+          ],
+          "example": "joomscan -u https://example.com -ec | grep -iE 'component|com_|version' | sort -u > joomla_findings.txt"
+        },
+        "en": {
+          "summary": "Extracts unique component and version lines from scan output.",
+          "flags": [
+            {
+              "flag": "-ec",
+              "desc": "Enumerates components."
+            },
+            {
+              "flag": "grep -iE",
+              "desc": "Filters matching lines."
+            }
+          ],
+          "example": "joomscan -u https://example.com -ec | grep -iE 'component|com_|version' | sort -u > joomla_findings.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

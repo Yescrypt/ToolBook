@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "dirbuster",
+    "name": "dirbuster",
+    "section": "recon",
+    "extra_sections": [
+      "web",
+      "scanning",
+      "bugbounty"
+    ],
+    "description": {
+      "uz": "Veb-serverlardagi kataloglar va fayllarni tekshirish vositasi (OWASP DirBuster).",
+      "en": "Multi-threaded web application directory and file brute-forcer."
+    },
+    "homepage": "https://owasp.org/www-project-dirbuster/",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y dirbuster"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "headless-and-target-scan",
+      "order": 10,
+      "name": {
+        "uz": "Headless va nishonni skanerlash",
+        "en": "Headless and Target Scanning"
+      }
+    },
+    {
+      "slug": "wordlists-and-extensions",
+      "order": 20,
+      "name": {
+        "uz": "So'zlik va fayl kengaytmalari",
+        "en": "Wordlists and Extensions"
+      }
+    },
+    {
+      "slug": "scan-behavior-and-reports",
+      "order": 30,
+      "name": {
+        "uz": "Skanerlash rejimi va hisobotlar",
+        "en": "Scan Behavior and Reports"
+      }
+    },
+    {
+      "slug": "dirbuster-pipelines",
+      "order": 40,
+      "name": {
+        "uz": "dirbuster bilan zanjirli ish oqimlari",
+        "en": "dirbuster Pipelines and Chaining"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M8YR134TXSZTMS9W2AN6G119",
+      "category": "dirbuster-pipelines",
+      "title": {
+        "uz": "httpx topgan URLlarni dirbuster ga uzatib hisobotlarni jamlash",
+        "en": "Run DirBuster on live httpx URLs and collect outputs"
+      },
+      "command": "httpx -l {{FILE}} -silent | while read u; do safe=$(echo \"$u\" | tr '/:' '_'); java -jar DirBuster-1.0-RC1.jar -H -u \"$u\" -R -r \"${safe}.txt\"; done",
+      "explanation": {
+        "uz": {
+          "summary": "Faol URLlar ro'yxatidagi har bir manzilni dirbuster bilan tekshirib, alohida hisobot fayllariga saqlaydi.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Faol veb-manzillarni aniqlaydi."
+            },
+            {
+              "flag": "-H",
+              "desc": "Headless rejim."
+            },
+            {
+              "flag": "-r",
+              "desc": "Hisobot fayli."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | while read u; do safe=$(echo \"$u\" | tr '/:' '_'); java -jar DirBuster-1.0-RC1.jar -H -u \"$u\" -R -r \"${safe}.txt\"; done"
+        },
+        "en": {
+          "summary": "Iterates over live URLs from httpx and runs headless DirBuster scans saving individual reports.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Probes active web URLs."
+            },
+            {
+              "flag": "-H",
+              "desc": "Headless execution mode."
+            },
+            {
+              "flag": "-r",
+              "desc": "Output report filename."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | while read u; do safe=$(echo \"$u\" | tr '/:' '_'); java -jar DirBuster-1.0-RC1.jar -H -u \"$u\" -R -r \"${safe}.txt\"; done"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR134VVTTGHFXZ3907A10A",
+      "category": "dirbuster-pipelines",
+      "title": {
+        "uz": "DirBuster hisobotidan topilgan yo'llarni grep va sort -u bilan ajratish",
+        "en": "Extract discovered paths from a DirBuster report using grep and sort -u"
+      },
+      "command": "grep -oE '/[A-Za-z0-9_./-]+' {{FILE}} | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan DirBuster hisobot faylidan yo'llarni ajratib, takrorlarini o'chiradi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "grep -oE",
+              "desc": "Mos yo'l satrlarini ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy yozuvlarni o'chiradi."
+            }
+          ],
+          "example": "grep -oE '/[A-Za-z0-9_./-]+' dirbuster_report.txt | sort -u > extracted_paths.txt"
+        },
+        "en": {
+          "summary": "Extracts deduplicated path entries from a DirBuster report file into a clean output list.",
+          "flags": [
+            {
+              "flag": "grep -oE",
+              "desc": "Extracts matching paths."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted entries."
+            }
+          ],
+          "example": "grep -oE '/[A-Za-z0-9_./-]+' dirbuster_report.txt | sort -u > extracted_paths.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR2EA94C2FVKSYGEV6RZ8Z",
+      "category": "dirbuster-pipelines",
+      "title": {
+        "uz": "DirBuster hisobotidan 200/301/302 kodli yo'llarni ajratib httpx ga uzatish",
+        "en": "Extract status-matched paths from a DirBuster report and probe with httpx"
+      },
+      "command": "grep -E '200|301|302' {{FILE}} | grep -oE '/[A-Za-z0-9_./-]+' | sort -u | sed \"s|^|{{URL}}#PLACEHOLDER#\" | sed 's|#PLACEHOLDER#||' | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hisobotdagi mos yo'llarni ajratib, nishon URL bilan birlashtiradi va httpx orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "grep -oE",
+              "desc": "Yo'l qismlarini ajratadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlarini tozalaydi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Faol URLlarni tekshiradi."
+            }
+          ],
+          "example": "grep -E '200|301|302' dirbuster_report.txt | grep -oE '/[A-Za-z0-9_./-]+' | sort -u | awk '{print \"https://example.com\"$0}' | httpx -silent -o checked_urls.txt"
+        },
+        "en": {
+          "summary": "Extracts matching paths from a report, prepends the target base URL, and probes them with httpx.",
+          "flags": [
+            {
+              "flag": "grep -oE",
+              "desc": "Extracts path strings."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates paths."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes resulting URLs."
+            }
+          ],
+          "example": "grep -E '200|301|302' dirbuster_report.txt | grep -oE '/[A-Za-z0-9_./-]+' | sort -u | awk '{print \"https://example.com\"$0}' | httpx -silent -o checked_urls.txt"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    }
+  ]
+}

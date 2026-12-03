@@ -35,6 +35,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "cms-scanning",
+      "order": 10,
+      "name": {
+        "uz": "CMS platformalarini skanerlash",
+        "en": "CMS Scanning"
+      }
+    },
+    {
+      "slug": "performance-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Tezlik va chiqish sozlamalari",
+        "en": "Performance and Output Options"
+      }
+    },
+    {
+      "slug": "droopescan-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "droopescan bilan zanjirli ish oqimlari",
+        "en": "droopescan Pipelines and Chaining"
+      }
     }
   ],
   "commands": [
@@ -64,6 +88,300 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YR72GHJ38MAK39FYAPY5WQ",
+      "category": "cms-scanning",
+      "title": {
+        "uz": "SilverStripe saytni skanerlash",
+        "en": "Scan a SilverStripe target URL"
+      },
+      "command": "droopescan scan silverstripe -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "SilverStripe saytdagi mavjud modul va yo'llarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "scan silverstripe",
+              "desc": "SilverStripe skanerlash moduli."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "droopescan scan silverstripe -u https://example.com"
+        },
+        "en": {
+          "summary": "Inspects a SilverStripe site for common modules and paths.",
+          "flags": [
+            {
+              "flag": "scan silverstripe",
+              "desc": "SilverStripe scan subcommand."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "droopescan scan silverstripe -u https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR72GJSS8X1J3TTV3K4C1X",
+      "category": "droopescan-pipelines",
+      "title": {
+        "uz": "Fayldagi URLlarni droopescan bilan tekshirib natijani saqlash",
+        "en": "Scan URLs from a file with droopescan and save output"
+      },
+      "command": "while read u; do droopescan scan drupal -u \"$u\" -t 15; done < {{FILE}} | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URLlarni navbatma-navbat tekshirib, chiqishni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "tee",
+              "desc": "Chiqishni faylga saqlaydi."
+            }
+          ],
+          "example": "while read u; do droopescan scan drupal -u \"$u\" -t 15; done < urls.txt | tee scan_out.txt"
+        },
+        "en": {
+          "summary": "Iterates through target URLs in a file and logs scan output.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            },
+            {
+              "flag": "tee",
+              "desc": "Saves output to file."
+            }
+          ],
+          "example": "while read u; do droopescan scan drupal -u \"$u\" -t 15; done < urls.txt | tee scan_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR72GJXBHK6HRPF1E4D7ZG",
+      "category": "performance-and-output",
+      "title": {
+        "uz": "Oqimlar soni (-t) va JSON format (-o json) bilan tekshirish",
+        "en": "Scan with thread count (-t) and JSON output (-o json)"
+      },
+      "command": "droopescan scan drupal -u {{URL}} -t 20 -o json > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "20 ta oqim bilan tekshirib, natijani JSON formatda faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "-o json",
+              "desc": "JSON chiqish formati."
+            }
+          ],
+          "example": "droopescan scan drupal -u https://example.com -t 20 -o json > drupal.json"
+        },
+        "en": {
+          "summary": "Runs scanning with 20 threads and writes JSON output to a file.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of threads."
+            },
+            {
+              "flag": "-o json",
+              "desc": "JSON output format."
+            }
+          ],
+          "example": "droopescan scan drupal -u https://example.com -t 20 -o json > drupal.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR836YWAFTEBBY3XW5FF9R",
+      "category": "cms-scanning",
+      "title": {
+        "uz": "Avtomatik CMS turini aniqlab skanerlash",
+        "en": "Auto-detect CMS platform and scan target"
+      },
+      "command": "droopescan scan -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nishon URLdagi CMSni avtomatik aniqlab, mos plagin yo'llarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "scan",
+              "desc": "Skanerlash buyrug'i."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "droopescan scan -u https://example.com"
+        },
+        "en": {
+          "summary": "Auto-detects the CMS type on a URL and checks matching paths.",
+          "flags": [
+            {
+              "flag": "scan",
+              "desc": "Scan subcommand."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "droopescan scan -u https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR836ZFJNQEGWN9FAAPD0D",
+      "category": "performance-and-output",
+      "title": {
+        "uz": "Oqimlar sonini (-t) sozlab natijani faylga yozish",
+        "en": "Configure thread count (-t) and save scan output"
+      },
+      "command": "droopescan scan silverstripe -u {{URL}} -t 25 > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "25 ta oqim bilan SilverStripe tekshiruvini bajarib, natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "droopescan scan silverstripe -u https://example.com -t 25 > silverstripe.txt"
+        },
+        "en": {
+          "summary": "Runs SilverStripe checks with 25 threads and redirects output to a file.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "droopescan scan silverstripe -u https://example.com -t 25 > silverstripe.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YR8370JQ7N7KM1GYTJ7W46",
+      "category": "droopescan-pipelines",
+      "title": {
+        "uz": "httpx topgan URLlarni droopescan bilan tekshirib saqlash",
+        "en": "Probe live URLs with httpx and scan with droopescan"
+      },
+      "command": "httpx -l {{FILE}} -silent | while read u; do droopescan scan -u \"$u\" -t 20; done > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol URLlarni aniqlab, droopescan orqali tekshiradi va natijani faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Faol URLlarni tekshiradi."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | while read u; do droopescan scan -u \"$u\" -t 20; done > cms_check.txt"
+        },
+        "en": {
+          "summary": "Probes live URLs with httpx, scans each with droopescan, and saves output.",
+          "flags": [
+            {
+              "flag": "httpx",
+              "desc": "Live URL probe."
+            },
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | while read u; do droopescan scan -u \"$u\" -t 20; done > cms_check.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
