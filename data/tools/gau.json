@@ -40,6 +40,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "url-collection",
+      "order": 10,
+      "name": {
+        "uz": "URL manzillarni yig'ish",
+        "en": "URL Collection"
+      }
+    },
+    {
+      "slug": "filtering-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va natijani saqlash",
+        "en": "Filtering and Output"
+      }
     }
   ],
   "commands": [
@@ -70,6 +86,752 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y2EPFV5WRRS679K665XRGN",
+      "category": "url-collection",
+      "title": {
+        "uz": "Ma'lum manbalar (providers) orqali URL yig'ish",
+        "en": "Collect URLs from specific providers"
+      },
+      "command": "gau --providers wayback,commoncrawl {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat belgilangan manbalardan (masalan, wayback va commoncrawl) URL larni so'raydi.",
+          "flags": [
+            {
+              "flag": "--providers",
+              "desc": "Foydalaniladigan manbalar ro'yxati."
+            }
+          ],
+          "example": "gau --providers wayback,commoncrawl example.com"
+        },
+        "en": {
+          "summary": "Restricts URL retrieval to selected data providers.",
+          "flags": [
+            {
+              "flag": "--providers",
+              "desc": "Comma-separated list of providers to query."
+            }
+          ],
+          "example": "gau --providers wayback,commoncrawl example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFVRESRTMQXXAMZDA6P",
+      "category": "url-collection",
+      "title": {
+        "uz": "Subdomenlarni ham qo'shib URL manzillarni yig'ish",
+        "en": "Include subdomains when collecting URLs"
+      },
+      "command": "gau --subs {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy domen bilan birga uning subdomenlariga tegishli URL manzillarni ham qo'shib qaytaradi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Subdomenlarga oid URL larni ham qo'shadi."
+            }
+          ],
+          "example": "gau --subs example.com"
+        },
+        "en": {
+          "summary": "Expands URL collection to include matching subdomains alongside the root domain.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes URLs belonging to subdomains."
+            }
+          ],
+          "example": "gau --subs example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFWPZGNV2P88WTPXAWQ",
+      "category": "url-collection",
+      "title": {
+        "uz": "STDIN orqali domenlar ro'yxatini uzatib URL yig'ish",
+        "en": "Pipe domains via STDIN to collect URLs"
+      },
+      "command": "cat {{FILE}} | gau",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domenlar ro'yxatini standart kirish orqali gau ga uzatib URL manzillarini yig'adi.",
+          "flags": [
+            {
+              "flag": "cat {{FILE}}",
+              "desc": "Domenlar ro'yxati faylini o'qib uzatadi."
+            }
+          ],
+          "example": "cat domains.txt | gau"
+        },
+        "en": {
+          "summary": "Reads target domains from standard input and collects associated URLs across providers.",
+          "flags": [
+            {
+              "flag": "cat {{FILE}}",
+              "desc": "Streams target domains from file into stdin."
+            }
+          ],
+          "example": "cat domains.txt | gau"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFWW5T71WARZHHV3NZY",
+      "category": "url-collection",
+      "title": {
+        "uz": "Oqimlar (threads) sonini sozlab URL yig'ish",
+        "en": "Set concurrency threads for URL collection"
+      },
+      "command": "gau --threads 20 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni parallel bajarish uchun oqimlar (threads) sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Parallel ishlaydigan oqimlar soni."
+            }
+          ],
+          "example": "gau --threads 20 example.com"
+        },
+        "en": {
+          "summary": "Configures concurrent worker threads when querying URL sources.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Number of concurrent workers."
+            }
+          ],
+          "example": "gau --threads 20 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFX7KYH6N9D82N0SSAV",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Natijalarni belgilangan faylga saqlash",
+        "en": "Save collected URLs to an output file"
+      },
+      "command": "gau --o {{OUTPUT}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yig'ilgan URL manzillarni keyingi tahlil yoki boshqa vositalarda ishlatish uchun faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "gau --o urls.txt example.com"
+        },
+        "en": {
+          "summary": "Writes discovered URLs to an output file for downstream filtering or scanning.",
+          "flags": [
+            {
+              "flag": "--o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "gau --o urls.txt example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFX8QPX3Q9EHS8VTXFY",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Keraksiz kengaytmalardagi (rasm, media, shrift) URL larni chiqarib tashlash",
+        "en": "Blacklist unwanted file extensions from URL results"
+      },
+      "command": "gau --blacklist png,jpg,gif,css,woff,woff2 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Statik media va uslub fayllari kengaytmalarini chiqarib tashlab, foydali endpointlarni ajratishga yordam beradi.",
+          "flags": [
+            {
+              "flag": "--blacklist",
+              "desc": "Chiqarib tashlanadigan fayl kengaytmalari ro'yxati."
+            }
+          ],
+          "example": "gau --blacklist png,jpg,gif,css,woff,woff2 example.com"
+        },
+        "en": {
+          "summary": "Filters out static asset extensions to keep results focused on application endpoints.",
+          "flags": [
+            {
+              "flag": "--blacklist",
+              "desc": "Comma-separated extensions to exclude."
+            }
+          ],
+          "example": "gau --blacklist png,jpg,gif,css,woff,woff2 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFY7DJGRY1GEKFS1N57",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat parametrli (query) URL manzillarni ajratib olish",
+        "en": "Filter URLs containing query parameters"
+      },
+      "command": "gau --subs {{DOMAIN}} | grep '=' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlar bilan yig'ilgan URL lar orasidan query parametri ('=') mavjud unikal manzillarni ajratadi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Subdomenlarni ham qamrab oladi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL larni olib tashlaydi."
+            }
+          ],
+          "example": "gau --subs example.com | grep '=' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique URLs containing query parameters from collected domain and subdomain results.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomain URLs."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates filtered URLs."
+            }
+          ],
+          "example": "gau --subs example.com | grep '=' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFY8GPVHTAJ2KHZR9QV",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Natijalarni JSON formatda chiqarish",
+        "en": "Output collected URLs as JSON lines"
+      },
+      "command": "gau --json {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir yozuvni JSON satr ko'rinishida chiqaradi. Avtomatik skriptlar bilan ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON chiqish formatini yoqadi."
+            }
+          ],
+          "example": "gau --json example.com"
+        },
+        "en": {
+          "summary": "Formats output records as JSON lines for structured parsing in scripts or pipelines.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "Enables JSON output format."
+            }
+          ],
+          "example": "gau --json example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2EPFYFP7CFD0G7SSDYRB0",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Statik fayllarsiz tozalangan unikal URL larni faylga saqlash",
+        "en": "Save deduplicated non-static URLs to a file"
+      },
+      "command": "gau --subs --blacklist png,jpg,jpeg,gif,svg,css,woff,woff2 {{DOMAIN}} | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Statik resurslarni chiqarib tashlab, unikal URL manzillarni saralangan holda faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Subdomenlarni ham qo'shadi."
+            },
+            {
+              "flag": "--blacklist",
+              "desc": "Statik fayl kengaytmalarini chiqarib tashlaydi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal qilib saralaydi."
+            }
+          ],
+          "example": "gau --subs --blacklist png,jpg,jpeg,gif,svg,css,woff,woff2 example.com | sort -u > clean_urls.txt"
+        },
+        "en": {
+          "summary": "Filters out static asset extensions, deduplicates URLs, and saves the clean list to a file.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "--blacklist",
+              "desc": "Excludes specified static extensions."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates and sorts URLs."
+            }
+          ],
+          "example": "gau --subs --blacklist png,jpg,jpeg,gif,svg,css,woff,woff2 example.com | sort -u > clean_urls.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2FR7V1GF3JR32VNQTPWMC",
+      "category": "url-collection",
+      "title": {
+        "uz": "Ma'lum sanagacha bo'lgan URL larni cheklab olish",
+        "en": "Fetch URLs up to a specified cutoff date"
+      },
+      "command": "gau --to 202412 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan sanagacha bo'lgan davr uchun URL manzillarni yig'adi.",
+          "flags": [
+            {
+              "flag": "--to",
+              "desc": "Tugash sana chegarasi (YYYYMM)."
+            }
+          ],
+          "example": "gau --to 202412 example.com"
+        },
+        "en": {
+          "summary": "Collects historical URLs recorded up to the given date boundary.",
+          "flags": [
+            {
+              "flag": "--to",
+              "desc": "End date filter (YYYYMM)."
+            }
+          ],
+          "example": "gau --to 202412 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2FR7VN7B7012DR4G0C5GN",
+      "category": "url-collection",
+      "title": {
+        "uz": "Yildan keyingi arxiv URL larni olish",
+        "en": "Fetch archived URLs from a specific year onward"
+      },
+      "command": "gau --from 202301 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan sana/yildan boshlab qayd etilgan URL manzillarni oladi.",
+          "flags": [
+            {
+              "flag": "--from",
+              "desc": "Boshlang'ich sana (YYYYMM)."
+            }
+          ],
+          "example": "gau --from 202301 example.com"
+        },
+        "en": {
+          "summary": "Retrieves archived URLs starting from a specified year or month.",
+          "flags": [
+            {
+              "flag": "--from",
+              "desc": "Start date filter (YYYYMM)."
+            }
+          ],
+          "example": "gau --from 202301 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2FR7WRV15VKCQ83NCFBWS",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "JSON chiqishni faylga yozish",
+        "en": "Write JSON-formatted URL output to a file"
+      },
+      "command": "gau --json --o {{OUTPUT}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL yozuvlarini JSON ko'rinishida belgilangan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON formatni yoqadi."
+            },
+            {
+              "flag": "--o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "gau --json --o gau_urls.json example.com"
+        },
+        "en": {
+          "summary": "Saves structured JSON URL records directly to an output file.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "Enables JSON output."
+            },
+            {
+              "flag": "--o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "gau --json --o gau_urls.json example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2FR7WZQ2FXK7152GQ50GN",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat ma'lum fayl kengaytmalari bo'yicha filtrlash",
+        "en": "Filter URLs by specific file extensions"
+      },
+      "command": "gau --subs --blacklist png,jpg,css {{DOMAIN}} | grep -iE '\\.(php|json|xml|js)(\\?|$)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Statik fayllarni chiqarib tashlab, dasturiy endpoint va skript URL larini ajratadi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Subdomenlarni qo'shadi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal qilib saralaydi."
+            }
+          ],
+          "example": "gau --subs --blacklist png,jpg,css example.com | grep -iE '\\.(php|json|xml|js)(\\?|$)' | sort -u"
+        },
+        "en": {
+          "summary": "Excludes static assets and extracts unique URLs matching selected application extensions.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates matching URLs."
+            }
+          ],
+          "example": "gau --subs --blacklist png,jpg,css example.com | grep -iE '\\.(php|json|xml|js)(\\?|$)' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2FR7X6X3X2H1F227ZRM7J",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Fayldagi domenlar bo'yicha unikal URL larni saqlash",
+        "en": "Collect and save deduplicated URLs from a domain list file"
+      },
+      "command": "cat {{FILE}} | gau --subs --threads 25 | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxatidagi barcha manzillar uchun URL larni yig'ib, takrorlarini o'chirgan holda faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Subdomen URL larini qo'shadi."
+            },
+            {
+              "flag": "--threads",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "cat domains.txt | gau --subs --threads 25 | sort -u > all_urls.txt"
+        },
+        "en": {
+          "summary": "Fetches URLs across multiple domains from stdin, deduplicates entries, and saves to a file.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomains."
+            },
+            {
+              "flag": "--threads",
+              "desc": "Worker thread count."
+            }
+          ],
+          "example": "cat domains.txt | gau --subs --threads 25 | sort -u > all_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y674XVB2MDX1QMAZGYGK4F",
+      "category": "url-collection",
+      "title": {
+        "uz": "Batafsil (verbose) rejimda URL yig'ish",
+        "en": "Run URL collection in verbose mode"
+      },
+      "command": "gau --verbose {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Manbalar bo'yicha so'rov jarayonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--verbose",
+              "desc": "Batafsil log chiqaradi."
+            }
+          ],
+          "example": "gau --verbose example.com"
+        },
+        "en": {
+          "summary": "Shows source query details during collection.",
+          "flags": [
+            {
+              "flag": "--verbose",
+              "desc": "Enables verbose output."
+            }
+          ],
+          "example": "gau --verbose example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y674XW7756R9C8R09WPE0V",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "API va JSON endpoint URL larni ajratish",
+        "en": "Filter URLs pointing to API or JSON paths"
+      },
+      "command": "gau --subs --blacklist png,jpg,css {{DOMAIN}} | grep -iE '/api/|\\.json(\\?|$)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "API yoki JSON yo'nalishidagi unikal URL larni filtrlash.",
+          "flags": [
+            {
+              "flag": "--blacklist",
+              "desc": "Statik kengaytmalarni chiqaradi."
+            }
+          ],
+          "example": "gau --subs --blacklist png,jpg,css example.com | grep -iE '/api/|\\.json(\\?|$)' | sort -u"
+        },
+        "en": {
+          "summary": "Filters unique URLs matching API or JSON paths.",
+          "flags": [
+            {
+              "flag": "--blacklist",
+              "desc": "Excludes static extensions."
+            }
+          ],
+          "example": "gau --subs --blacklist png,jpg,css example.com | grep -iE '/api/|\\.json(\\?|$)' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y674XWDAZ7WTH1BJ980N49",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Topilgan unikal domen va subdomenlarni ajratish",
+        "en": "Extract unique hosts from collected URLs"
+      },
+      "command": "gau --subs {{DOMAIN}} | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "URL lardan unikal host nomlarini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Subdomenlarni qo'shadi."
+            }
+          ],
+          "example": "gau --subs example.com | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts deduplicated hostnames from URLs.",
+          "flags": [
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomains."
+            }
+          ],
+          "example": "gau --subs example.com | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

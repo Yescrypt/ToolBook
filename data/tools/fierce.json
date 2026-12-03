@@ -19,12 +19,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install fierce"
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install fierce -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install fierce"
+        "method": "pipx",
+        "command": "pipx install fierce"
       }
     ],
     "tags": [
@@ -38,6 +38,22 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "subdomain-and-dns-recon",
+      "order": 10,
+      "name": {
+        "uz": "Subdomen va DNS razvedkasi",
+        "en": "Subdomain and DNS Recon"
+      }
+    },
+    {
+      "slug": "ranges-and-output",
+      "order": 20,
+      "name": {
+        "uz": "IP diapazonlari va chiqish",
+        "en": "IP Ranges and Output"
       }
     }
   ],
@@ -68,6 +84,771 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y27QQ872MXWTMT20WZ5280",
+      "category": "subdomain-and-dns-recon",
+      "title": {
+        "uz": "Maxsus wordlist fayli bilan subdomenlarni qidirish",
+        "en": "Enumerate subdomains using a custom wordlist"
+      },
+      "command": "fierce --domain {{DOMAIN}} --subdomain-file {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan subdomenlar lug'ati faylidagi nomlar bo'yicha domen subdomenlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Subdomenlar wordlist fayli yo'li."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt"
+        },
+        "en": {
+          "summary": "Tests candidate subdomain names read from a custom wordlist file against the target domain.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Path to subdomain wordlist file."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQ8QMWKXNFYSWPAGD0J",
+      "category": "subdomain-and-dns-recon",
+      "title": {
+        "uz": "So'rovlar orasida kutish vaqtini belgilash",
+        "en": "Set delay between DNS queries"
+      },
+      "command": "fierce --domain {{DOMAIN}} --delay 1",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlari orasida kutish vaqtini (sekund) qo'shib, tarmoq yuklamasi va bloklanish ehtimolini kamaytiradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kechikish (sekund)."
+            }
+          ],
+          "example": "fierce --domain example.com --delay 1"
+        },
+        "en": {
+          "summary": "Adds a delay in seconds between DNS queries to pace lookups and reduce rate limiting.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Delay in seconds between queries."
+            }
+          ],
+          "example": "fierce --domain example.com --delay 1"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQ9DZDRWTQV53HAM0WW",
+      "category": "subdomain-and-dns-recon",
+      "title": {
+        "uz": "Faqat subdomenlarni sanab, qo'shni IP skanerni o'tkazib yuborish",
+        "en": "Enumerate subdomains without scanning nearby IPs"
+      },
+      "command": "fierce --domain {{DOMAIN}} --subdomain-file {{WORDLIST}} --no-scan",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan IP manzillar atrofidagi qo'shni diapazonlarni skan qilmasdan faqat subdomen tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Subdomenlar wordlist fayli."
+            },
+            {
+              "flag": "--no-scan",
+              "desc": "Qo'shni IP diapazonlarini skanerlashni o'chiradi."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --no-scan"
+        },
+        "en": {
+          "summary": "Focuses on subdomain resolution while skipping scans of adjacent IP blocks.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "--no-scan",
+              "desc": "Disables nearby IP range scanning."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --no-scan"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQAB5D9GWSBDYHEZN07",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "TCP orqali DNS so'rovlarini yuborish",
+        "en": "Send DNS queries over TCP"
+      },
+      "command": "fierce --domain {{DOMAIN}} --tcp",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlarini UDP o'rniga TCP protokoli orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--tcp",
+              "desc": "DNS so'rovlarida TCP protokolini ishlatadi."
+            }
+          ],
+          "example": "fierce --domain example.com --tcp"
+        },
+        "en": {
+          "summary": "Forces DNS lookups to use TCP instead of UDP.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--tcp",
+              "desc": "Uses TCP for DNS queries."
+            }
+          ],
+          "example": "fierce --domain example.com --tcp"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQAG0JFARNEW8HF3SX5",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "IP diapazonlarini avtomatik kengaytirib tekshirish",
+        "en": "Expand IP ranges automatically during scan"
+      },
+      "command": "fierce --domain {{DOMAIN}} --wide",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan IP manzillar uchun kengroq tarmoq diapazonlarini qo'shib tekshiradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Kengroq IP diapazonlarini tekshirish rejimini yoqadi."
+            }
+          ],
+          "example": "fierce --domain example.com --wide"
+        },
+        "en": {
+          "summary": "Expands IP range scanning around discovered addresses to uncover additional hosts.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Scans wider IP blocks around findings."
+            }
+          ],
+          "example": "fierce --domain example.com --wide"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQAG1ZQD641BKP5W09P",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "IP diapazonini ko'rsatib reverse DNS qidiruvini bajarish",
+        "en": "Run reverse DNS lookups across a specified IP range"
+      },
+      "command": "fierce --domain {{DOMAIN}} --range {{IP}}/24",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan CIDR diapazondagi IP manzillar bo'yicha teskari (PTR) DNS yozuvlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Bog'liq domen nomi."
+            },
+            {
+              "flag": "--range",
+              "desc": "Tekshiriladigan IP diapazoni (CIDR)."
+            }
+          ],
+          "example": "fierce --domain example.com --range 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Performs reverse PTR lookups across IP addresses within a given CIDR range.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Associated target domain."
+            },
+            {
+              "flag": "--range",
+              "desc": "IP range in CIDR notation."
+            }
+          ],
+          "example": "fierce --domain example.com --range 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQARC26VA26EW4XTPYM",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "Natijalarni faylga saqlash",
+        "en": "Save scan results to an output file"
+      },
+      "command": "fierce --domain {{DOMAIN}} --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan DNS yozuvlari, subdomenlar va IP ma'lumotlarini belgilangan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "fierce --domain example.com --output fierce_out.txt"
+        },
+        "en": {
+          "summary": "Writes discovered hostnames, IPs, and DNS findings to an output file.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--output",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "fierce --domain example.com --output fierce_out.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y27QQBNSHJ1ZB9KZPYKF4G",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "Natijani faylga yozib, topilgan subdomenlarni ajratish",
+        "en": "Save results to file and extract matching subdomains"
+      },
+      "command": "fierce --domain {{DOMAIN}} --subdomain-file {{WORDLIST}} --output {{OUTPUT}} && grep -oE '[a-zA-Z0-9._-]+\\.{{DOMAIN}}' {{OUTPUT}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Skan natijasini faylga saqlaydi va undan domen bilan bog'liq unikal subdomen nomlarini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "--subdomain-file",
+              "desc": "Subdomenlar wordlist fayli."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan nomlarni olib tashlab saralaydi."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --output fierce.txt && grep -oE '[a-zA-Z0-9._-]+\\.example.com' fierce.txt | sort -u"
+        },
+        "en": {
+          "summary": "Saves fierce output to a file and extracts unique hostnames matching the target domain.",
+          "flags": [
+            {
+              "flag": "--subdomain-file",
+              "desc": "Path to subdomain wordlist file."
+            },
+            {
+              "flag": "--output",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates and sorts extracted domains."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --output fierce.txt && grep -oE '[a-zA-Z0-9._-]+\\.example.com' fierce.txt | sort -u"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2829E7HK37H3RCQJ48P89",
+      "category": "subdomain-and-dns-recon",
+      "title": {
+        "uz": "Wordlist va TCP bilan subdomen razvedkasini bajarish",
+        "en": "Wordlist subdomain enumeration over TCP"
+      },
+      "command": "fierce --domain {{DOMAIN}} --subdomain-file {{WORDLIST}} --tcp",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlistdagi subdomen nomlarini TCP DNS so'rovlari orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Subdomenlar wordlist fayli."
+            },
+            {
+              "flag": "--tcp",
+              "desc": "DNS so'rovlarini TCP orqali yuboradi."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --tcp"
+        },
+        "en": {
+          "summary": "Resolves candidate subdomains from a wordlist using TCP DNS queries.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Path to subdomain wordlist."
+            },
+            {
+              "flag": "--tcp",
+              "desc": "Forces TCP queries."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --tcp"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2829EY3X9QGFZAF3H56QS",
+      "category": "subdomain-and-dns-recon",
+      "title": {
+        "uz": "Faqat subdomenlarni kechikish bilan tezkor tekshirish",
+        "en": "Subdomain-only scan with query delay and no nearby IP scan"
+      },
+      "command": "fierce --domain {{DOMAIN}} --subdomain-file {{WORDLIST}} --no-scan --delay 1",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shni IP diapazonlarini skan qilmasdan, so'rovlar orasida 1 soniya kutish bilan subdomenlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Subdomenlar wordlist fayli."
+            },
+            {
+              "flag": "--no-scan",
+              "desc": "Qo'shni IP diapazonlarini skanerlashni o'chiradi."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kutish vaqti."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --no-scan --delay 1"
+        },
+        "en": {
+          "summary": "Enumerates subdomains from a wordlist with a 1-second delay while skipping adjacent IP block scans.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--subdomain-file",
+              "desc": "Path to subdomain wordlist."
+            },
+            {
+              "flag": "--no-scan",
+              "desc": "Disables nearby IP scanning."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Delay in seconds between lookups."
+            }
+          ],
+          "example": "fierce --domain example.com --subdomain-file subs.txt --no-scan --delay 1"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2829FD5VPC9H6BRMKCBT0",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "CIDR diapazonda reverse DNS qilib natijani faylga yozish",
+        "en": "Run CIDR reverse lookups and save results to a file"
+      },
+      "command": "fierce --domain {{DOMAIN}} --range {{IP}}/24 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan CIDR tarmoq diapazonida PTR yozuvlarini tekshiradi va natijalarni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Bog'liq domen nomi."
+            },
+            {
+              "flag": "--range",
+              "desc": "CIDR tarmoq diapazoni."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "fierce --domain example.com --range 10.0.0.0/24 --output ptr_scan.txt"
+        },
+        "en": {
+          "summary": "Performs reverse PTR lookups across a CIDR range and writes discovered host mappings to an output file.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Associated domain name."
+            },
+            {
+              "flag": "--range",
+              "desc": "Target CIDR block."
+            },
+            {
+              "flag": "--output",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "fierce --domain example.com --range 10.0.0.0/24 --output ptr_scan.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2829GEY1MEJHSKKV9WWA2",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "Kengaytirilgan IP diapazonlar va natijani faylga saqlash",
+        "en": "Wide IP range scan with output saved to file"
+      },
+      "command": "fierce --domain {{DOMAIN}} --wide --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan manzillar atrofidagi kengroq IP bloklarni skan qiladi va natijalarni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Kengroq IP diapazonlarni tekshiradi."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "fierce --domain example.com --wide --output wide_scan.txt"
+        },
+        "en": {
+          "summary": "Expands IP scanning to wider neighboring subnets and exports results to a file.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Scans wider IP ranges."
+            },
+            {
+              "flag": "--output",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "fierce --domain example.com --wide --output wide_scan.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2829GHN8S5J1C6XB07M94",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "Fierce natijasidan faqat IP manzillarni ajratib olish",
+        "en": "Extract unique IP addresses from fierce scan output"
+      },
+      "command": "fierce --domain {{DOMAIN}} --output {{OUTPUT}} && grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' {{OUTPUT}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Fierce skan natijasini faylga saqlaydi va undan unikal IPv4 manzillarni ajratib oladi.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan IP manzillarni olib tashlaydi."
+            }
+          ],
+          "example": "fierce --domain example.com --output fierce.txt && grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' fierce.txt | sort -u"
+        },
+        "en": {
+          "summary": "Saves fierce scan output to a file and extracts unique IPv4 addresses for downstream scanning.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted IP addresses."
+            }
+          ],
+          "example": "fierce --domain example.com --output fierce.txt && grep -oE '([0-9]{1,3}\\.){3}[0-9]{1,3}' fierce.txt | sort -u"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y2829HCW49S75VYS952KKX",
+      "category": "ranges-and-output",
+      "title": {
+        "uz": "Kengaytirilgan diapazon va TCP orqali to'liq tekshiruv",
+        "en": "Wide IP scan over TCP with file output"
+      },
+      "command": "fierce --domain {{DOMAIN}} --wide --tcp --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TCP DNS so'rovlari va kengaytirilgan IP diapazonlar bilan tekshiruv o'tkazib, natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Kengroq IP bloklarni tekshiradi."
+            },
+            {
+              "flag": "--tcp",
+              "desc": "TCP protokolini ishlatadi."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "fierce --domain example.com --wide --tcp --output wide_tcp.txt"
+        },
+        "en": {
+          "summary": "Combines TCP DNS queries with wide IP block enumeration and exports results to a file.",
+          "flags": [
+            {
+              "flag": "--domain",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "--wide",
+              "desc": "Scans wider IP ranges."
+            },
+            {
+              "flag": "--tcp",
+              "desc": "Uses TCP transport."
+            },
+            {
+              "flag": "--output",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "fierce --domain example.com --wide --tcp --output wide_tcp.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

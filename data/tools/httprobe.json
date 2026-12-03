@@ -5,6 +5,10 @@
     "slug": "httprobe",
     "name": "httprobe",
     "section": "recon",
+    "extra_sections": [
+      "web",
+      "bugbounty"
+    ],
     "description": {
       "uz": "Domenlar ro'yxatidan HTTP/HTTPS ishlayotganlarini tez ajratadi.",
       "en": "Quickly picks out which hosts from a list serve HTTP or HTTPS."
@@ -35,6 +39,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "live-http-probing",
+      "order": 10,
+      "name": {
+        "uz": "Faol HTTP/HTTPS tekshiruvi",
+        "en": "Live HTTP/HTTPS Probing"
+      }
+    },
+    {
+      "slug": "ports-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Portlar va natijalarni filtrlash",
+        "en": "Ports and Output Filtering"
+      }
     }
   ],
   "commands": [
@@ -64,6 +84,793 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y8XNCDB012WX6YRAHXM04T",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "Bitta domen uchun faol veb-protokollarni tekshirish",
+        "en": "Probe a single domain for working HTTP/HTTPS endpoints"
+      },
+      "command": "echo {{DOMAIN}} | httprobe",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan bitta domen yoki host uchun HTTP va HTTPS ulanishlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "echo {{DOMAIN}}",
+              "desc": "Domen nomini standart kirishga yuboradi."
+            }
+          ],
+          "example": "echo example.com | httprobe"
+        },
+        "en": {
+          "summary": "Checks a single domain via stdin for reachable HTTP and HTTPS services.",
+          "flags": [
+            {
+              "flag": "echo {{DOMAIN}}",
+              "desc": "Pipes single domain name to stdin."
+            }
+          ],
+          "example": "echo example.com | httprobe"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCEKE8N7K9KY3W5QBZH",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "Faqat HTTPS ishlayotgan manzillarni ajratish",
+        "en": "Filter only live HTTPS URLs from probed output"
+      },
+      "command": "cat {{FILE}} | httprobe | grep '^https://' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshirilgan manzillar orasidan faqat https:// bilan ishlovchi unikal URL'larni ajratib oladi.",
+          "flags": [
+            {
+              "flag": "grep '^https://'",
+              "desc": "Faqat HTTPS protokolli satrlarni qoldiradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni olib tashlaydi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe | grep '^https://' | sort -u"
+        },
+        "en": {
+          "summary": "Filters probed results to keep only unique URLs responding over HTTPS.",
+          "flags": [
+            {
+              "flag": "grep '^https://'",
+              "desc": "Matches HTTPS URLs."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates results."
+            }
+          ],
+          "example": "cat domains.txt | httprobe | grep '^https://' | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCETEZ7E3975N7W3NB8",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "Oqimlar (concurrency) sonini oshirib tezkor tekshirish",
+        "en": "Increase concurrency threads for faster probing"
+      },
+      "command": "cat {{FILE}} | httprobe -c 50",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel tekshiruv oqimlari sonini 50 ga ko'tarib, katta domen ro'yxatlarini tezroq tekshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallel ishlaydigan oqimlar soni."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 50"
+        },
+        "en": {
+          "summary": "Raises worker concurrency to 50 to probe larger domain lists more quickly.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent workers."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCEY7SXMP0YMA2X28RR",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "So'rov kutish vaqtini (timeout) millisekundda sozlash",
+        "en": "Configure probe timeout in milliseconds"
+      },
+      "command": "cat {{FILE}} | httprobe -t 5000",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir HTTP/HTTPS ulanish uchun kutish vaqtini (timeout) 5000 ms (5 soniya) qilib belgilaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Ulanish kutish vaqti (millisekund)."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -t 5000"
+        },
+        "en": {
+          "summary": "Sets the HTTP client timeout in milliseconds for slower or distant servers.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Timeout in milliseconds."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -t 5000"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCFM9S7S10J1TMF1XH8",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Ko'plab muqobil portlar (81, 3000, 8000, 8080, 8443) bilan tekshirish",
+        "en": "Probe a broader set of alternative web ports"
+      },
+      "command": "cat {{FILE}} | httprobe -p http:81 -p http:3000 -p http:8000 -p http:8080 -p https:8443 -c 40",
+      "explanation": {
+        "uz": {
+          "summary": "Dasturiy va admin portlarda ishlayotgan veb-xizmatlarni ko'p oqim yordamida tezkor tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan qo'shimcha portlar."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:81 -p http:3000 -p http:8000 -p http:8080 -p https:8443 -c 40"
+        },
+        "en": {
+          "summary": "Tests several common alternate HTTP and HTTPS ports concurrently across input hosts.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Extra protocol and port targets."
+            },
+            {
+              "flag": "-c",
+              "desc": "Worker concurrency."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:81 -p http:3000 -p http:8000 -p http:8080 -p https:8443 -c 40"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCFSCBRHX5PZCQ1JE93",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Qo'shimcha portlar (8080, 8443) bilan veb-xizmatlarni tekshirish",
+        "en": "Probe additional ports such as 8080 and 8443"
+      },
+      "command": "cat {{FILE}} | httprobe -p http:8080 -p https:8443",
+      "explanation": {
+        "uz": {
+          "summary": "Standart portlardan tashqari 8080 va 8443 portlarda ham HTTP va HTTPS xizmatlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Qo'shimcha tekshiriladigan protokol va port (masalan: http:8080)."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:8080 -p https:8443"
+        },
+        "en": {
+          "summary": "Adds custom protocol/port combinations to probe beyond standard 80 and 443 ports.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Additional protocol and port to probe (format: proto:port)."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:8080 -p https:8443"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCGF0JJFXQSYVRS295H",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faqat HTTP (80) ishlayotgan manzillarni ajratish",
+        "en": "Filter only live HTTP URLs from probed output"
+      },
+      "command": "cat {{FILE}} | httprobe | grep '^http://' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshirilgan natijalardan faqat http:// bilan javob beruvchi unikal manzillarni ajratadi.",
+          "flags": [
+            {
+              "flag": "grep '^http://'",
+              "desc": "Faqat HTTP manzillarni filtrlash."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "cat domains.txt | httprobe | grep '^http://' | sort -u"
+        },
+        "en": {
+          "summary": "Filters probed results to return unique URLs responding over plain HTTP.",
+          "flags": [
+            {
+              "flag": "grep '^http://'",
+              "desc": "Matches HTTP URLs."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "cat domains.txt | httprobe | grep '^http://' | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCGSH7D5P8TS5WYM5GT",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faol URL'larni takrorlanishlarsiz faylga saqlash",
+        "en": "Save deduplicated live URLs to an output file"
+      },
+      "command": "cat {{FILE}} | httprobe -c 30 | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol HTTP/HTTPS URL'larni aniqlab, unikal holda saralaydi va belgilangan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni olib tashlaydi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 30 | sort -u > live_urls.txt"
+        },
+        "en": {
+          "summary": "Probes domains concurrently, deduplicates live URLs, and writes them to an output file.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency count."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 30 | sort -u > live_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8XNCH67A3MC3JASTDCDPJ",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faol URL'lardan unikal domen/host nomlarini ajratib saqlash",
+        "en": "Extract unique hostnames from live probed URLs and save to file"
+      },
+      "command": "cat {{FILE}} | httprobe -c 40 | awk -F/ '{print $3}' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol URL'lardan host va port qismini ajratib, unikal ro'yxat holida faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlanishlarni o'chiradi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | awk -F/ '{print $3}' | sort -u > live_hosts.txt"
+        },
+        "en": {
+          "summary": "Extracts host/authority values from live URLs, deduplicates them, and writes to a file.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency count."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates entries."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | awk -F/ '{print $3}' | sort -u > live_hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8ZPAA58VJSR5PFRSQF90N",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "Yuqori tezlik va qisqa timeout bilan tekshirish",
+        "en": "Fast probe with higher concurrency and shorter timeout"
+      },
+      "command": "cat {{FILE}} | httprobe -c 60 -t 2000",
+      "explanation": {
+        "uz": {
+          "summary": "60 ta parallel oqim va 2000 ms timeout bilan katta domen ro'yxatlarini tez skan qiladi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-t",
+              "desc": "Ulanish kutish vaqti (millisekund)."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 60 -t 2000"
+        },
+        "en": {
+          "summary": "Uses 60 concurrent workers and a 2000ms timeout to quickly scan larger domain lists.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency count."
+            },
+            {
+              "flag": "-t",
+              "desc": "Timeout in milliseconds."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 60 -t 2000"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8ZPAA9P06YEBKJ19PN2E4",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faol HTTPS manzillarni unikal holda faylga saqlash",
+        "en": "Save unique live HTTPS URLs to an output file"
+      },
+      "command": "cat {{FILE}} | httprobe -c 35 | grep '^https://' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol manzillar orasidan faqat https:// URL'larni ajratib, unikal holda faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL'larni olib tashlaydi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 35 | grep '^https://' | sort -u > https_live.txt"
+        },
+        "en": {
+          "summary": "Probes candidate domains, filters live HTTPS URLs, deduplicates them, and writes to a file.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Worker concurrency."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 35 | grep '^https://' | sort -u > https_live.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8ZPAAJ76QJ4PK2GQWNCKR",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "Bitta domen uchun qo'shimcha portlar bilan tekshirish",
+        "en": "Probe a single domain across extra HTTP/HTTPS ports"
+      },
+      "command": "echo {{DOMAIN}} | httprobe -p http:8080 -p https:8443",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun standart portlar bilan birga 8080 va 8443 portlarni ham tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan qo'shimcha protokol va port."
+            }
+          ],
+          "example": "echo example.com | httprobe -p http:8080 -p https:8443"
+        },
+        "en": {
+          "summary": "Checks a single domain on default ports as well as custom 8080 and 8443 endpoints.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Additional protocol and port to probe."
+            }
+          ],
+          "example": "echo example.com | httprobe -p http:8080 -p https:8443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8ZPAB67MAEJYEF90TB5P6",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Nostandart portdagi faol veb-manzillarni filtrlash",
+        "en": "Filter live URLs listening on non-standard ports"
+      },
+      "command": "cat {{FILE}} | httprobe -p http:8080 -p http:8000 -p https:8443 | grep -E ':[0-9]+' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha portlarda javob bergan unikal URL manzillarni ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan qo'shimcha port."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:8080 -p http:8000 -p https:8443 | grep -E ':[0-9]+' | sort -u"
+        },
+        "en": {
+          "summary": "Probes additional ports and extracts unique URLs that include explicit port numbers.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Extra protocol/port target."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p http:8080 -p http:8000 -p https:8443 | grep -E ':[0-9]+' | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y8ZPAB68ZZRV121TBNK69R",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faol URL'lardan faqat toza domen nomlarini portlarsiz ajratish",
+        "en": "Extract clean hostnames without ports from live URLs"
+      },
+      "command": "cat {{FILE}} | httprobe -c 40 | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol HTTP/HTTPS URL'lardan port qismini olib tashlab, unikal host nomlarini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralaydi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u > clean_hosts.txt"
+        },
+        "en": {
+          "summary": "Strips ports from live URLs, deduplicates hostnames, and writes the clean list to a file.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency count."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates hosts."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | awk -F/ '{print $3}' | sed 's/:.*//' | sort -u > clean_hosts.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y91R872A0XD0FHTMFHM2RE",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faol URL'lar sonini hisoblash",
+        "en": "Count unique live URLs discovered"
+      },
+      "command": "cat {{FILE}} | httprobe -c 40 | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan unikal faol manzillar sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Satrlar sonini hisoblaydi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Outputs the count of unique live HTTP/HTTPS URLs found.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency count."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -c 40 | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y91R879D6EY2BDHGRJF8ZT",
+      "category": "ports-and-filtering",
+      "title": {
+        "uz": "Faqat ma'lum portdagi faol URL'larni ajratish",
+        "en": "Filter live URLs on a specific port"
+      },
+      "command": "cat {{FILE}} | httprobe -p https:8443 | grep ':8443' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "8443 portda javob beradigan unikal HTTPS manzillarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Qo'shimcha protokol va port."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p https:8443 | grep ':8443' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts unique URLs responding on port 8443.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Additional protocol and port."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -p https:8443 | grep ':8443' | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y91R879Z29JW43VY8HZ5WT",
+      "category": "live-http-probing",
+      "title": {
+        "uz": "SSL sertifikat tekshiruvini o'tkazib yuborish (prefer-ssl)",
+        "en": "Skip TLS verification during probing"
+      },
+      "command": "cat {{FILE}} | httprobe -s",
+      "explanation": {
+        "uz": {
+          "summary": "TLS sertifikat xatolariga qaramay HTTPS manzillarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TLS tekshiruvini yumshatadi."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -s"
+        },
+        "en": {
+          "summary": "Probes HTTPS endpoints while ignoring invalid TLS certificates.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Skips TLS certificate verification."
+            }
+          ],
+          "example": "cat domains.txt | httprobe -s"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

@@ -5,6 +5,10 @@
     "slug": "gospider",
     "name": "GoSpider",
     "section": "recon",
+    "extra_sections": [
+      "web",
+      "bugbounty"
+    ],
     "description": {
       "uz": "Go'da yozilgan tezkor veb-spider: havola, JS va formalarni topadi.",
       "en": "A fast web spider in Go that finds links, JS files and forms."
@@ -35,6 +39,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "web-crawling",
+      "order": 10,
+      "name": {
+        "uz": "Veb-crawling va havolalar",
+        "en": "Web Crawling and Links"
+      }
+    },
+    {
+      "slug": "js-forms-and-output",
+      "order": 20,
+      "name": {
+        "uz": "JS, formalar va chiqish",
+        "en": "JS, Forms, and Output"
+      }
     }
   ],
   "commands": [
@@ -64,6 +84,946 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y69E007N25J0TW43YTTCGP",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Fayldagi URL ro'yxati bo'yicha ko'p oqimli crawling",
+        "en": "Crawl URLs from a file using concurrent threads"
+      },
+      "command": "gospider -S {{FILE}} -t 20",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda keltirilgan bir nechta URL manzillarni belgilangan oqimlar soni bilan parallel tekshiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "URL manzillar ro'yxati fayli yo'li."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "gospider -S urls.txt -t 20"
+        },
+        "en": {
+          "summary": "Crawls multiple target URLs listed in a file concurrently across worker threads.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Path to file containing target URLs."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent worker threads."
+            }
+          ],
+          "example": "gospider -S urls.txt -t 20"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E00MCMBBZ5JQNGKDK39",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Kirish chuqurligi (depth) va subdomenlarni qo'shib tekshirish",
+        "en": "Crawl with custom depth and include subdomains"
+      },
+      "command": "gospider -s {{URL}} -d 3 --subs",
+      "explanation": {
+        "uz": {
+          "summary": "Havolalarga kirish chuqurligini (depth) 3 darajagacha belgilaydi va subdomen havolalarini ham qamrab oladi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Boshlang'ich URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal crawling chuqurligi."
+            },
+            {
+              "flag": "--subs",
+              "desc": "Subdomenlarni ham skan doirasiga qo'shadi."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 --subs"
+        },
+        "en": {
+          "summary": "Sets crawl recursion depth to 3 and includes URLs found across subdomains.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target starting URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "--subs",
+              "desc": "Includes subdomains in scope."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 --subs"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E00QBMYD0CW634476ET",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Bitta URL manzilni standart spider rejimida tekshirish",
+        "en": "Crawl a single target URL with default settings"
+      },
+      "command": "gospider -s {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL manzildagi sahifalarni aylanib chiqib, topilgan havola, JS va endpointlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Boshlang'ich skan URL manzili."
+            }
+          ],
+          "example": "gospider -s https://example.com"
+        },
+        "en": {
+          "summary": "Crawls reachable pages starting from a target URL and prints discovered links, JS assets, and endpoints.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Starting site URL to crawl."
+            }
+          ],
+          "example": "gospider -s https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E011KMBKJDP4XK06YHF",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Tashqi manbalar (Wayback, CommonCrawl, OTX) bilan birga tekshirish",
+        "en": "Include external sources like Wayback and CommonCrawl"
+      },
+      "command": "gospider -s {{URL}} -a",
+      "explanation": {
+        "uz": {
+          "summary": "Jonli spider jarayoniga qo'shimcha ravishda Wayback Machine, Common Crawl va boshqa tashqi manbalardan URL larni tortadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-a",
+              "desc": "Tashqi manbalar va sitemap/robots ma'lumotlarini qo'shadi."
+            }
+          ],
+          "example": "gospider -s https://example.com -a"
+        },
+        "en": {
+          "summary": "Augments live site crawling with URLs gathered from external archives and sources.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target site URL."
+            },
+            {
+              "flag": "-a",
+              "desc": "Includes external sources and archive URLs."
+            }
+          ],
+          "example": "gospider -s https://example.com -a"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E01K5WSD21MBZ3DXFSJ",
+      "category": "web-crawling",
+      "title": {
+        "uz": "So'rovlar orasida kechikish (delay) bilan ehtiyotkor crawling",
+        "en": "Crawl with delay between requests to reduce rate limiting"
+      },
+      "command": "gospider -s {{URL}} -t 5 -k 2",
+      "explanation": {
+        "uz": {
+          "summary": "Oqimlar sonini cheklab, so'rovlar orasida kechikish qo'llaydi va serverga tushadigan yuklamani kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "-k",
+              "desc": "So'rovlar orasidagi kutish vaqti (sekund)."
+            }
+          ],
+          "example": "gospider -s https://example.com -t 5 -k 2"
+        },
+        "en": {
+          "summary": "Lowers thread concurrency and adds delay between requests to pace crawling and avoid blocks.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target site URL."
+            },
+            {
+              "flag": "-t",
+              "desc": "Worker thread count."
+            },
+            {
+              "flag": "-k",
+              "desc": "Delay in seconds between requests."
+            }
+          ],
+          "example": "gospider -s https://example.com -t 5 -k 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E02R8K8JEQWEX7ZPD0W",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Natijalarni ko'rsatilgan katalogga saqlash",
+        "en": "Save crawl findings to an output directory"
+      },
+      "command": "gospider -s {{URL}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan havolalar, skriptlar va boshqa yozuvlarni belgilangan chiqish katalogiga yozadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi yo'li."
+            }
+          ],
+          "example": "gospider -s https://example.com -o gospider_out"
+        },
+        "en": {
+          "summary": "Writes discovered links, endpoints, and crawl records into the specified output directory.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target site URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory path."
+            }
+          ],
+          "example": "gospider -s https://example.com -o gospider_out"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E02TMV1F45042GRKBT1",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Natijalarni JSON formatda chiqarish",
+        "en": "Output crawl results in JSON format"
+      },
+      "command": "gospider -s {{URL}} --json",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan havola, JS va resurs yozuvlarini JSON ko'rinishida chiqaradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "--json",
+              "desc": "JSON chiqish formatini yoqadi."
+            }
+          ],
+          "example": "gospider -s https://example.com --json"
+        },
+        "en": {
+          "summary": "Formats discovered links and endpoints as JSON lines for automated parsing.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target site URL."
+            },
+            {
+              "flag": "--json",
+              "desc": "Enables JSON output."
+            }
+          ],
+          "example": "gospider -s https://example.com --json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E03BFEHDZDD796T65GV",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Forma (form) va parametrli havolalarni ajratib olish",
+        "en": "Extract form-related and parameterized URLs from crawl output"
+      },
+      "command": "gospider -s {{URL}} -d 2 -q | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -iE '(=|form|login|auth|search)' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Crawling natijasidan parametrli ('=') yoki forma/autentifikatsiya/qidiruv yo'nalishidagi unikal URL larni filtrlash.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawling chuqurligi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Qisqa chiqish rejimi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal natijalarni saralaydi."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 2 -q | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -iE '(=|form|login|auth|search)' | sort -u"
+        },
+        "en": {
+          "summary": "Filters unique crawled URLs that contain query parameters or form/auth/search indicators.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet output mode."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates filtered URLs."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 2 -q | grep -oE 'https?://[^\"'\\''[:space:]]+' | grep -iE '(=|form|login|auth|search)' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E03QVRPN3V2KZXSS11A",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Faqat URL satrlarini qisqa ko'rinishda chiqarish",
+        "en": "Display quiet URL-only output during crawling"
+      },
+      "command": "gospider -s {{URL}} -q",
+      "explanation": {
+        "uz": {
+          "summary": "Ortiqcha log va izohlarni kamaytirib, faqat topilgan URL manzillarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-q",
+              "desc": "Qisqa / quiet chiqish rejimini yoqadi."
+            }
+          ],
+          "example": "gospider -s https://example.com -q"
+        },
+        "en": {
+          "summary": "Reduces verbose log noise so discovered URLs can be read or piped easily.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target site URL."
+            },
+            {
+              "flag": "-q",
+              "desc": "Enables quiet output."
+            }
+          ],
+          "example": "gospider -s https://example.com -q"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y69E03Y00K9A2FMXPYHQP1",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Topilgan JavaScript (.js) fayllarni ajratib olish",
+        "en": "Extract discovered JavaScript file URLs"
+      },
+      "command": "gospider -s {{URL}} -d 3 -q | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Saytni 3 chuqurlikkacha skan qiladi va topilgan .js fayl manzillarini takrorlarsiz ajratib oladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawling chuqurligi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Qisqa chiqish rejimi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal JS manzillarni saralaydi."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 -q | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u"
+        },
+        "en": {
+          "summary": "Crawls up to depth 3 and extracts unique JavaScript file URLs for endpoint and secret review.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet output mode."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted JS URLs."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 -q | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6BE7KAHBY78RH70N9ESEV",
+      "category": "web-crawling",
+      "title": {
+        "uz": "HTTP/SOCKS5 proksi orqali crawling bajarish",
+        "en": "Route crawl traffic through an HTTP or SOCKS5 proxy"
+      },
+      "command": "gospider -s {{URL}} -p http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Spider so'rovlarini ko'rsatilgan proksi server (masalan, Burp yoki ZAP) orqali o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proksi server URL manzili."
+            }
+          ],
+          "example": "gospider -s https://example.com -p http://127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Sends crawl requests through a proxy server for traffic inspection or routing.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target starting URL."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proxy server URL."
+            }
+          ],
+          "example": "gospider -s https://example.com -p http://127.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6BE7KGFEQJP8SE1072RG2",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Maxsus User-Agent sarlavhasi bilan crawling",
+        "en": "Crawl with a custom User-Agent header"
+      },
+      "command": "gospider -s {{URL}} -H \"User-Agent: Mozilla/5.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga maxsus User-Agent sarlavhasini qo'shib, standart bot filtrlarini chetlab o'tish yoki diagnostika qilishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Boshlang'ich URL manzili."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha (header)."
+            }
+          ],
+          "example": "gospider -s https://example.com -H \"User-Agent: Mozilla/5.0\""
+        },
+        "en": {
+          "summary": "Attaches a custom HTTP header such as User-Agent during crawling to test header handling or avoid generic bot blocks.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target starting URL."
+            },
+            {
+              "flag": "-H",
+              "desc": "Custom HTTP header to include."
+            }
+          ],
+          "example": "gospider -s https://example.com -H \"User-Agent: Mozilla/5.0\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6BE7M36126GM2MTBXFF4G",
+      "category": "web-crawling",
+      "title": {
+        "uz": "So'rov kutish vaqti (timeout) va chuqurlikni sozlash",
+        "en": "Set request timeout and recursion depth"
+      },
+      "command": "gospider -s {{URL}} -d 2 -m 10",
+      "explanation": {
+        "uz": {
+          "summary": "Crawling chuqurligi va har bir so'rov uchun kutish vaqtini (sekund) belgilaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL manzili."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maksimal chuqurlik."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov timeout vaqti (sekund)."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 2 -m 10"
+        },
+        "en": {
+          "summary": "Configures crawl depth and per-request timeout in seconds for slower or rate-limited targets.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target starting URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl depth."
+            },
+            {
+              "flag": "-m",
+              "desc": "Request timeout in seconds."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 2 -m 10"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6BE7MCF5GZH6VJHWMNMET",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Fayldagi URL lardan JS fayllarni ajratib saqlash",
+        "en": "Crawl URLs from a file and save unique JS endpoints"
+      },
+      "command": "gospider -S {{FILE}} -t 20 -q | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL ro'yxatini ko'p oqimda tekshiradi va topilgan unikal JavaScript fayl manzillarini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "URL manzillar fayli yo'li."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal JS URL larni saralaydi."
+            }
+          ],
+          "example": "gospider -S urls.txt -t 20 -q | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_files.txt"
+        },
+        "en": {
+          "summary": "Crawls a list of URLs concurrently and saves deduplicated JavaScript file URLs to an output file.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Input file with target URLs."
+            },
+            {
+              "flag": "-t",
+              "desc": "Concurrent worker threads."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted JS URLs."
+            }
+          ],
+          "example": "gospider -S urls.txt -t 20 -q | grep -oE 'https?://[^\"'\\''[:space:]]+\\.js(\\?[^\"'\\''[:space:]]*)?' | sort -u > js_files.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6BE7MMBXJWF119SRC9K7H",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "Barcha topilgan unikal URL larni faylga yozish",
+        "en": "Save all unique crawled URLs to a file"
+      },
+      "command": "gospider -s {{URL}} -d 3 -q | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saytni 3 chuqurlikkacha skan qiladi, barcha unikal URL manzillarni ajratadi va faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawling chuqurligi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Qisqa chiqish rejimi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan URL larni olib tashlaydi."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 -q | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u > crawled_urls.txt"
+        },
+        "en": {
+          "summary": "Crawls up to depth 3, extracts unique URLs, and saves them to a file for further analysis.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-q",
+              "desc": "Quiet output mode."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted URLs."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 -q | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u > crawled_urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6E5H3KHVBSR1268YWN6S6",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Sitemap va robots.txt ma'lumotlarini o'qib crawling",
+        "en": "Crawl while including sitemap and robots.txt entries"
+      },
+      "command": "gospider -s {{URL}} -r",
+      "explanation": {
+        "uz": {
+          "summary": "Sayt havolalari bilan birga robots.txt va sitemap manbalarini ham tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL."
+            },
+            {
+              "flag": "-r",
+              "desc": "robots.txt va sitemap'ni o'qiydi."
+            }
+          ],
+          "example": "gospider -s https://example.com -r"
+        },
+        "en": {
+          "summary": "Includes robots.txt and sitemap references alongside standard page crawling.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-r",
+              "desc": "Parses robots.txt and sitemaps."
+            }
+          ],
+          "example": "gospider -s https://example.com -r"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6E5H4ER9G2AFDRA39QSTN",
+      "category": "web-crawling",
+      "title": {
+        "uz": "Faqat berilgan domen doirasida crawlingni cheklash",
+        "en": "Restrict crawling strictly to the target domain"
+      },
+      "command": "gospider -s {{URL}} -d 3 --length 0",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan chuqurlikda sahifalarni ko'rib chiqadi va havola uzunligi bo'yicha qo'shimcha cheklov qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maqsad URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl chuqurligi."
+            },
+            {
+              "flag": "--length",
+              "desc": "Kontent/javob uzunligi filtri."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 --length 0"
+        },
+        "en": {
+          "summary": "Crawls to depth 3 while applying a length filter parameter.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "--length",
+              "desc": "Response length filter."
+            }
+          ],
+          "example": "gospider -s https://example.com -d 3 --length 0"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y6E5H4QAC79WM2Z7GZDM9X",
+      "category": "js-forms-and-output",
+      "title": {
+        "uz": "JSON chiqishdan faqat unikal URL satrlarini ajratish",
+        "en": "Extract unique URLs from JSON crawl output"
+      },
+      "command": "gospider -s {{URL}} --json | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "JSON formatdagi chiqishdan unikal URL manzillarni ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON chiqish."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unikal saralash."
+            }
+          ],
+          "example": "gospider -s https://example.com --json | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u"
+        },
+        "en": {
+          "summary": "Extracts deduplicated URLs from JSON-formatted crawl output.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON output."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Unique sort."
+            }
+          ],
+          "example": "gospider -s https://example.com --json | grep -oE 'https?://[^\"'\\''[:space:]]+' | sort -u"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
