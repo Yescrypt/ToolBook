@@ -56,7 +56,8 @@ function slugify(name: string): string {
 }
 
 function fieldErrors(err: unknown): Record<string, string> {
-  if (!(err instanceof ApiError) || !err.problem.errors) return {};
+  if (!(err instanceof ApiError)) return { _: String(err) };
+  if (!err.problem.errors) return { _: err.problem.detail ?? err.message };
   const out: Record<string, string> = {};
   for (const e of err.problem.errors) out[e.field] = e.message;
   return out;
@@ -130,7 +131,8 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
       install,
     };
     if (isEdit) {
-      patch.mutate(body, {
+      const { slug: _slug, section: _section, ...editable } = body; // the server rejects both on PATCH
+      patch.mutate(editable, {
         onSuccess: () => router.push(`/tool?slug=${encodeURIComponent(slug)}`),
         onError: (err) => setErrors(fieldErrors(err)),
       });
@@ -190,7 +192,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <h1 className="text-xl font-semibold text-text">{t(isEdit ? 'tool.edit' : 'tool.new')}</h1>
       {!isEdit && <p className="text-sm text-text-muted">{t('tool.new_sub')}</p>}
 
@@ -202,14 +204,16 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
           <Input id="tool-name" value={name} onChange={(e) => handleNameChange(e.target.value)} />
           {errors.name && <p className="mt-1 text-xs text-risk-attack">{errors.name}</p>}
         </div>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-section">
             {t('form.section')} *
           </label>
-          <Select id="tool-section" value={section} onChange={(e) => setSection(e.target.value)}>
+          <Select
+            id="tool-section"
+            value={section}
+            disabled={isEdit}
+            onChange={(e) => setSection(e.target.value)}
+          >
             <option value="">{t('form.select_placeholder')}</option>
             {sections?.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -248,11 +252,9 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
       <p className="-mt-3 text-xs text-text-muted">{t('tool.desc_hint')}</p>
       {errors.description && <p className="text-xs text-risk-attack">{errors.description}</p>}
 
-      <details open={isEdit} className="rounded-md border border-border bg-surface p-4">
-        <summary className="cursor-pointer text-sm font-medium text-primary">
-          {t('tool.more_options')}
-        </summary>
-        <div className="mt-4 space-y-6">
+      <section className="space-y-5 rounded-lg border border-border bg-surface p-5">
+        <h2 className="text-sm font-semibold text-text">{t('tool.more_options')}</h2>
+        <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-sm text-text-muted" htmlFor="tool-slug">
@@ -271,7 +273,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
             </div>
             <div>
               <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid gap-2 sm:grid-cols-2">
                 {sections
                   ?.filter((s) => s.slug !== section)
                   .map((s) => (
@@ -317,59 +319,73 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div>
-            <p className="mb-1 text-sm text-text-muted">{t('form.install')}</p>
-            <div className="space-y-2">
-              {install.map((row, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <Select
-                    value={row.method}
-                    onChange={(e) => updateInstallRow(i, { method: e.target.value })}
-                    className="h-9 w-28 flex-none"
-                  >
-                    {INSTALL_METHODS.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </Select>
-                  <Input
-                    value={row.command}
-                    onChange={(e) => updateInstallRow(i, { command: e.target.value })}
-                    className="h-9 flex-1 font-mono"
-                  />
-                  <IconButton
-                    aria-label={t('form.remove_row')}
-                    size="sm"
-                    onClick={() => removeInstallRow(i)}
-                  >
-                    <Trash2 size={16} />
-                  </IconButton>
-                </div>
+      <section className="space-y-5 rounded-lg border border-border bg-surface p-5">
+        <h2 className="text-sm font-semibold text-text">{t('form.install')}</h2>
+        <div>
+          <div className="space-y-2">
+            <datalist id="install-methods">
+              {INSTALL_METHODS.map((m) => (
+                <option key={m} value={m} />
               ))}
-              <Button type="button" size="sm" variant="secondary" onClick={addInstallRow}>
-                <Plus size={14} aria-hidden="true" />
-                {t('form.add_row')}
-              </Button>
-            </div>
-          </div>
-
-          <div>
-            <p className="mb-1 text-sm text-text-muted">{t('form.icon')}</p>
-            <IconPicker
-              slug={slug}
-              name={name}
-              value={icon}
-              onChange={setIcon}
-              canUpload={isEdit}
-              stagedUrl={iconUrl}
-              onStageUrl={setIconUrl}
-            />
+            </datalist>
+            {install.map((row, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <Input
+                  value={row.method}
+                  list="install-methods"
+                  onChange={(e) => updateInstallRow(i, { method: e.target.value })}
+                  aria-label={t('form.install_method')}
+                  className="h-9 w-28 flex-none"
+                />
+                <Input
+                  value={row.command}
+                  onChange={(e) => updateInstallRow(i, { command: e.target.value })}
+                  aria-label={t('form.install_command')}
+                  placeholder="go install github.com/…@latest"
+                  className="h-9 min-w-0 flex-1 font-mono"
+                />
+                <IconButton
+                  aria-label={t('form.remove_row')}
+                  size="sm"
+                  onClick={() => removeInstallRow(i)}
+                >
+                  <Trash2 size={16} />
+                </IconButton>
+              </div>
+            ))}
+            <Button type="button" size="sm" variant="secondary" onClick={addInstallRow}>
+              <Plus size={14} aria-hidden="true" />
+              {t('form.add_row')}
+            </Button>
           </div>
         </div>
-      </details>
+      </section>
 
+      <section className="space-y-5 rounded-lg border border-border bg-surface p-5">
+        <h2 className="text-sm font-semibold text-text">{t('form.icon')}</h2>
+        <div>
+          <IconPicker
+            slug={slug}
+            name={name}
+            value={icon}
+            onChange={setIcon}
+            canUpload={isEdit}
+            stagedUrl={iconUrl}
+            onStageUrl={setIconUrl}
+          />
+        </div>
+      </section>
+
+      {Object.entries(errors)
+        .filter(([k]) => k === '_' || k.startsWith('install') || k === 'icon')
+        .map(([k, m]) => (
+          <p key={k} role="alert" className="text-sm text-risk-attack">
+            {m}
+          </p>
+        ))}
       <div className="flex items-center justify-between border-t border-border pt-4">
         <Button onClick={handleSubmit} disabled={pending}>
           {t('form.save')}
