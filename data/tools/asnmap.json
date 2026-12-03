@@ -29,11 +29,27 @@
   },
   "categories": [
     {
+      "slug": "asn-discovery",
+      "order": 10,
+      "name": {
+        "uz": "ASN va IP diapazonlarini aniqlash",
+        "en": "ASN and IP Range Discovery"
+      }
+    },
+    {
       "slug": "basics",
       "order": 10,
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "output-and-pipeline",
+      "order": 20,
+      "name": {
+        "uz": "Chiqish formatlari va pipeline",
+        "en": "Output Formats and Pipeline"
       }
     }
   ],
@@ -65,6 +81,703 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y0MHP6NMSGGVQ5HW5APAB4",
+      "category": "asn-discovery",
+      "title": {
+        "uz": "ASN raqami bo'yicha CIDR diapazonlarni topish",
+        "en": "Find CIDR ranges by ASN number"
+      },
+      "command": "asnmap -a AS16625 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan ASN ga tegishli IP diapazonlarini chiqaradi. Tarmoq ko'lamini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "So'raladigan ASN identifikatori."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi."
+            }
+          ],
+          "example": "asnmap -a AS16625 -silent"
+        },
+        "en": {
+          "summary": "Outputs IP ranges belonging to an ASN. Useful for scoping target networks.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target ASN identifier."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "asnmap -a AS16625 -silent"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP70WA0C5PE03PNAJZG",
+      "category": "asn-discovery",
+      "title": {
+        "uz": "Fayldagi ko'plab targetlar bo'yicha diapazonlarni topish",
+        "en": "Query ranges for multiple targets from a file"
+      },
+      "command": "asnmap -f {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domen, IP yoki ASN yozuvlari uchun diapazonlarni aniqlaydi. Ommaviy tekshiruvlarda qulay.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Targetlar ro'yxati fayli."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi."
+            }
+          ],
+          "example": "asnmap -f targets.txt -silent"
+        },
+        "en": {
+          "summary": "Resolves ranges for domains, IPs, or ASNs listed in a file. Helpful for batch lookups.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Input file containing targets."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "asnmap -f targets.txt -silent"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP7DVFW2ZQ00SY4MB0W",
+      "category": "asn-discovery",
+      "title": {
+        "uz": "IP manzilga mos CIDR blokni aniqlash",
+        "en": "Identify CIDR block for an IP address"
+      },
+      "command": "asnmap -i {{IP}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "IP manzil qaysi tarmoq diapazoniga kirishini ko'rsatadi. Host atrofidagi infratuzilmani baholashda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tekshiriladigan IP manzil."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi."
+            }
+          ],
+          "example": "asnmap -i 10.0.0.1 -silent"
+        },
+        "en": {
+          "summary": "Shows the CIDR block containing a target IP. Useful for mapping nearby network space.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Target IP address."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "asnmap -i 10.0.0.1 -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP7KTXGZ6A9KEC9SS0Q",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Natijalarni JSON formatida chiqarish",
+        "en": "Output results in JSON format"
+      },
+      "command": "asnmap -d {{DOMAIN}} -j -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bo'yicha ASN va diapazon ma'lumotlarini JSON ko'rinishida chiqaradi. Skriptlarda qayta ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-j",
+              "desc": "JSON chiqish formatini yoqadi."
+            }
+          ],
+          "example": "asnmap -d example.com -j -silent"
+        },
+        "en": {
+          "summary": "Formats domain ASN and range findings as JSON. Useful for automated parsing.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-j",
+              "desc": "Enables JSON output."
+            }
+          ],
+          "example": "asnmap -d example.com -j -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP7RXTQ0TKDJ3CWK62Q",
+      "category": "asn-discovery",
+      "title": {
+        "uz": "Tashkilot nomi bo'yicha IP diapazonlarni qidirish",
+        "en": "Search IP ranges by organization name"
+      },
+      "command": "asnmap -org example.com -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Tashkilot nomi bilan bog'liq tarmoq diapazonlarini izlaydi. Razvedka bosqichida keng qamrov olishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-org",
+              "desc": "Qidiruv uchun tashkilot nomi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi."
+            }
+          ],
+          "example": "asnmap -org example.com -silent"
+        },
+        "en": {
+          "summary": "Looks up IP ranges linked to an organization name. Useful for broadening reconnaissance scope.",
+          "flags": [
+            {
+              "flag": "-org",
+              "desc": "Organization name to query."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "asnmap -org example.com -silent"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP8ED73BRQ18SSQ3XZ1",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "IPv6 CIDR diapazonlarini ham chiqarish",
+        "en": "Include IPv6 CIDR ranges in output"
+      },
+      "command": "asnmap -d {{DOMAIN}} -v6 -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Domen uchun IPv6 tarmoq diapazonlarini ham ko'rsatadi. Ikki protokolli muhitlarni tekshirishda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-v6",
+              "desc": "IPv6 CIDR yozuvlarini qo'shadi."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi."
+            }
+          ],
+          "example": "asnmap -d example.com -v6 -silent"
+        },
+        "en": {
+          "summary": "Includes IPv6 prefixes alongside results for a domain. Useful for dual-stack visibility.",
+          "flags": [
+            {
+              "flag": "-v6",
+              "desc": "Includes IPv6 CIDR ranges."
+            },
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "asnmap -d example.com -v6 -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP8HCMXFM2TS4Z9JTFE",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Natijalarni CSV formatda chiqarish",
+        "en": "Output results in CSV format"
+      },
+      "command": "asnmap -a AS16625 -c -silent",
+      "explanation": {
+        "uz": {
+          "summary": "ASN natijalarini jadval (CSV) ko'rinishida chiqaradi. Hisobot yoki tahlilga uzatishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "So'raladigan ASN raqami."
+            },
+            {
+              "flag": "-c",
+              "desc": "CSV chiqish formatini tanlaydi."
+            }
+          ],
+          "example": "asnmap -a AS16625 -c -silent"
+        },
+        "en": {
+          "summary": "Prints ASN lookup output in CSV format. Useful for spreadsheet or report workflows.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Target ASN number."
+            },
+            {
+              "flag": "-c",
+              "desc": "Selects CSV output format."
+            }
+          ],
+          "example": "asnmap -a AS16625 -c -silent"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP8RYZ65QFT37WFFY9X",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "STDIN orqali IP manzilni uzatib diapazonni aniqlash",
+        "en": "Pipe an IP via STDIN to resolve its range"
+      },
+      "command": "echo {{IP}} | asnmap -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kirish (STDIN) orqali kelgan IP manzil bo'yicha tarmoq diapazonini qaytaradi. Buyruqlar zanjirida ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Faqat natijalarni chiqaradi."
+            }
+          ],
+          "example": "echo 10.0.0.1 | asnmap -silent"
+        },
+        "en": {
+          "summary": "Reads an IP from standard input and prints its network range. Useful in shell pipelines.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Suppresses extra output."
+            }
+          ],
+          "example": "echo 10.0.0.1 | asnmap -silent"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP8VMK6XGEMKY3C1J9P",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Natijalarni faylga saqlash",
+        "en": "Save discovered ranges to an output file"
+      },
+      "command": "asnmap -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan diapazonlarni matn fayliga yozadi. Keyingi bosqichlarda ro'yxat sifatida ishlatishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "asnmap -d example.com -o ranges.txt"
+        },
+        "en": {
+          "summary": "Writes output ranges to a file for later reuse. Helpful when saving target lists.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "asnmap -d example.com -o ranges.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0MHP9VG4W5HNGFPP406ED",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "asnmap chiqishini boshqa vositaga pipe orqali uzatish",
+        "en": "Pipe asnmap output into another tool"
+      },
+      "command": "echo AS16625 | asnmap -silent | httpx",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan tarmoq diapazonlarini to'g'ridan-to'g'ri keyingi vositaga uzatadi. Avtomatlashtirilgan tekshiruv zanjirlarida qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Keyingi vositaga toza ma'lumot uzatish uchun ortiqcha matnni yashiradi."
+            }
+          ],
+          "example": "echo AS16625 | asnmap -silent | httpx"
+        },
+        "en": {
+          "summary": "Streams resolved ranges directly into a downstream tool. Useful for chaining reconnaissance steps.",
+          "flags": [
+            {
+              "flag": "-silent",
+              "desc": "Keeps pipeline output clean for downstream tools."
+            }
+          ],
+          "example": "echo AS16625 | asnmap -silent | httpx"
+        }
+      },
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0P1K3W38NP37VKGCRKRYV",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Batafsil diagnostika bilan domen ASN ma'lumotini olish",
+        "en": "Lookup domain ASN info with verbose output"
+      },
+      "command": "asnmap -d {{DOMAIN}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bo'yicha ASN va diapazonlarni batafsil log bilan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            }
+          ],
+          "example": "asnmap -d example.com -v"
+        },
+        "en": {
+          "summary": "Outputs domain ASN and range results with verbose details.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "asnmap -d example.com -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0P1K4ZW6N0XZSPKJD4KJS",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Maxsus konfiguratsiya fayli bilan so'rov yuborish",
+        "en": "Run lookup using a custom config file"
+      },
+      "command": "asnmap -config {{FILE}} -d {{DOMAIN}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan konfiguratsiya fayli asosida domen ma'lumotini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Konfiguratsiya fayli."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            }
+          ],
+          "example": "asnmap -config config.yaml -d example.com -silent"
+        },
+        "en": {
+          "summary": "Queries domain ASN data using settings from a config file.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Config file path."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            }
+          ],
+          "example": "asnmap -config config.yaml -d example.com -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0P1K5W3YJGMKY1VE5FQ9B",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Maxsus DNS resolverlar bilan domen diapazonini topish",
+        "en": "Lookup domain ranges with custom DNS resolvers"
+      },
+      "command": "asnmap -d {{DOMAIN}} -r {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi DNS resolverlardan foydalanib diapazonlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Resolverlar fayli."
+            }
+          ],
+          "example": "asnmap -d example.com -r resolvers.txt -silent"
+        },
+        "en": {
+          "summary": "Resolves ranges using DNS resolvers listed in a file.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Resolvers file."
+            }
+          ],
+          "example": "asnmap -d example.com -r resolvers.txt -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0P1K66WTP4K97M0NADXRE",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Yangilanish tekshiruvini o'chirib JSON natija olish",
+        "en": "Disable update check and output JSON"
+      },
+      "command": "asnmap -d {{DOMAIN}} -j -duc -silent",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya yangilanishini tekshirmasdan JSON natija qaytaradi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON format."
+            },
+            {
+              "flag": "-duc",
+              "desc": "Yangilanish tekshiruvini o'chiradi."
+            }
+          ],
+          "example": "asnmap -d example.com -j -duc -silent"
+        },
+        "en": {
+          "summary": "Returns JSON output while skipping automatic update checks.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON output."
+            },
+            {
+              "flag": "-duc",
+              "desc": "Disables update check."
+            }
+          ],
+          "example": "asnmap -d example.com -j -duc -silent"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y0P1K6N3MJFMX1NYJRXV55",
+      "category": "output-and-pipeline",
+      "title": {
+        "uz": "Proxy orqali domen ASN ma'lumotini so'rash",
+        "en": "Query domain ASN information through a proxy"
+      },
+      "command": "asnmap -d {{DOMAIN}} -p {{FILE}} -silent",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni ko'rsatilgan proxy orqali yuborib diapazonlarni oladi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Proxy manzili yoki fayli."
+            }
+          ],
+          "example": "asnmap -d example.com -p proxy.txt -silent"
+        },
+        "en": {
+          "summary": "Sends lookups through a configured proxy endpoint.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Proxy target or file."
+            }
+          ],
+          "example": "asnmap -d example.com -p proxy.txt -silent"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

@@ -5,10 +5,14 @@
     "slug": "dnsenum",
     "name": "dnsenum",
     "section": "recon",
+    "extra_sections": [
+      "basic"
+    ],
     "description": {
       "uz": "DNS yozuvlari, zona uzatish va subdomen brute-force'ni birlashtirgan skript.",
       "en": "A script that combines DNS record lookups, zone transfer and subdomain brute-forcing."
     },
+    "repo": "https://github.com/fwaeylord/dnsenum",
     "icon": {
       "type": "letter"
     },
@@ -18,7 +22,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install dnsenum"
+        "command": "sudo apt update && sudo apt install dnsenum"
       }
     ],
     "tags": [
@@ -32,6 +36,22 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "dns-enumeration",
+      "order": 10,
+      "name": {
+        "uz": "DNS sanash va brute-force",
+        "en": "DNS Enumeration and Brute-Force"
+      }
+    },
+    {
+      "slug": "zone-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Zona uzatish va natijalar",
+        "en": "Zone Transfers and Output"
       }
     }
   ],
@@ -62,6 +82,565 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8Y1NT4A0Z7X5H0BXBR64S5D",
+      "category": "dns-enumeration",
+      "title": {
+        "uz": "Ko'p oqimli (threads) DNS tekshiruvini sozlash",
+        "en": "Configure thread count for DNS enumeration"
+      },
+      "command": "dnsenum --threads 20 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar sonini belgilab skan tezligini boshqaradi.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "dnsenum --threads 20 example.com"
+        },
+        "en": {
+          "summary": "Sets worker thread count to adjust lookup concurrency.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Number of threads."
+            }
+          ],
+          "example": "dnsenum --threads 20 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4AV6P1NFKD3064RR6J",
+      "category": "dns-enumeration",
+      "title": {
+        "uz": "Maxsus wordlist bilan subdomen brute-force",
+        "en": "Brute-force subdomains using a custom wordlist"
+      },
+      "command": "dnsenum -f {{WORDLIST}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan lug'at fayli asosida subdomenlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Wordlist fayli yo'li."
+            }
+          ],
+          "example": "dnsenum -f subs.txt example.com"
+        },
+        "en": {
+          "summary": "Tests candidate subdomains from a custom wordlist.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Path to wordlist file."
+            }
+          ],
+          "example": "dnsenum -f subs.txt example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4B2F8J1F7B58Q9STJB",
+      "category": "dns-enumeration",
+      "title": {
+        "uz": "Teskari (reverse) IP so'rovlarini o'chirish",
+        "en": "Disable reverse IP lookups during enumeration"
+      },
+      "command": "dnsenum -r {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "PTR reverse so'rovlarini o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Reverse lookup'ni o'chiradi."
+            }
+          ],
+          "example": "dnsenum -r example.com"
+        },
+        "en": {
+          "summary": "Skips reverse PTR lookups across discovered ranges.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Disables reverse lookups."
+            }
+          ],
+          "example": "dnsenum -r example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4BRYV9FAMCFYBTTFPQ",
+      "category": "dns-enumeration",
+      "title": {
+        "uz": "WHOIS ma'lumotlarini ham qo'shib tekshirish",
+        "en": "Include WHOIS lookups during domain enumeration"
+      },
+      "command": "dnsenum -w {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS sanash jarayonida WHOIS ma'lumotlarini ham oladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "WHOIS so'rovlarini faollashtiradi."
+            }
+          ],
+          "example": "dnsenum -w example.com"
+        },
+        "en": {
+          "summary": "Adds WHOIS queries alongside DNS enumeration.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Enables WHOIS lookups."
+            }
+          ],
+          "example": "dnsenum -w example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4BVG32PP9RKVY0Y44R",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "Natijalarni XML formatda faylga saqlash",
+        "en": "Save enumeration output to an XML file"
+      },
+      "command": "dnsenum -o {{OUTPUT}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan DNS va subdomen natijalarini XML faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "XML chiqish fayli yo'li."
+            }
+          ],
+          "example": "dnsenum -o results.xml example.com"
+        },
+        "en": {
+          "summary": "Writes DNS and subdomain findings to an XML output file.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output XML file path."
+            }
+          ],
+          "example": "dnsenum -o results.xml example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4C21G97H7CND5FE9NC",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "Qidiruv sahifalari sonini cheklab tekshirish",
+        "en": "Limit search result pages during enumeration"
+      },
+      "command": "dnsenum -p 5 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qidiruv sahifalari limitini belgilab natijalarni yig'adi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Sahifalar soni chegarasi."
+            }
+          ],
+          "example": "dnsenum -p 5 example.com"
+        },
+        "en": {
+          "summary": "Caps the number of search pages processed during lookups.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Maximum page count."
+            }
+          ],
+          "example": "dnsenum -p 5 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4CF60773F0N8SPH8AV",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "Class C tarmoq bloklarini qo'shimcha tekshirish",
+        "en": "Enable additional Class C subnet checks"
+      },
+      "command": "dnsenum -c {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan diapazonlarda qo'shimcha tarmoq tekshiruvlarini yoqadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Class C tekshiruv parametrini faollashtiradi."
+            }
+          ],
+          "example": "dnsenum -c example.com"
+        },
+        "en": {
+          "summary": "Activates extra subnet inspection across resolved ranges.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Enables Class C subnet processing."
+            }
+          ],
+          "example": "dnsenum -c example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4CRJCX71ZGXYNR2463",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "So'rovlar orasida kutish vaqtini belgilash",
+        "en": "Add delay between DNS queries"
+      },
+      "command": "dnsenum --delay 2 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar o'rtasida kutish vaqtini qo'shib yuklamani kamaytiradi.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kechikish (sekund)."
+            }
+          ],
+          "example": "dnsenum --delay 2 example.com"
+        },
+        "en": {
+          "summary": "Introduces a pause between requests to reduce query burst rate.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Delay in seconds between queries."
+            }
+          ],
+          "example": "dnsenum --delay 2 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1NT4CWXD95MW9Z9JXWHFQ",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "Batafsil log bilan DNS tekshiruvini bajarish",
+        "en": "Run DNS enumeration with verbose output"
+      },
+      "command": "dnsenum -v {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bajarilayotgan bosqichlar haqida batafsil ma'lumot chiqaradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil rejimni yoqadi."
+            }
+          ],
+          "example": "dnsenum -v example.com"
+        },
+        "en": {
+          "summary": "Displays additional diagnostic details during execution.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            }
+          ],
+          "example": "dnsenum -v example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1PH6RVKM4119SH4E1606X",
+      "category": "dns-enumeration",
+      "title": {
+        "uz": "Cheklovlarni kamaytirib ehtiyotkor brute-force va WHOIS tekshiruvi",
+        "en": "Throttled brute-force with delay, WHOIS, and XML export"
+      },
+      "command": "dnsenum --delay 2 -f {{WORDLIST}} -w -o {{OUTPUT}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar orasida kutish vaqti (delay) qo'llab, wordlist asosida subdomenlarni tekshiradi, WHOIS oladi va XML faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kutish vaqti (sekund)."
+            },
+            {
+              "flag": "-f",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-w",
+              "desc": "WHOIS so'rovlarini yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "XML natija fayli."
+            }
+          ],
+          "example": "dnsenum --delay 2 -f subs.txt -w -o throttled.xml example.com"
+        },
+        "en": {
+          "summary": "Adds query delay while running wordlist enumeration, WHOIS lookups, and saving results to XML.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Delay in seconds between requests."
+            },
+            {
+              "flag": "-f",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Enables WHOIS queries."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output XML file path."
+            }
+          ],
+          "example": "dnsenum --delay 2 -f subs.txt -w -o throttled.xml example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1PH6SC27ZDT0Q0Z1TPJGA",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "Class C tarmoq bloklari va batafsil log bilan to'liq tahlil",
+        "en": "Comprehensive scan with Class C subnet checks, verbose logs, and XML output"
+      },
+      "command": "dnsenum -c -v --threads 25 -o {{OUTPUT}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan tarmoq bloklarida Class C tekshiruvlarini yoqadi, batafsil log chiqaradi va natijani XML faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Class C tarmoq tekshiruvlarini faollashtiradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil diagnostika logini chiqaradi."
+            },
+            {
+              "flag": "--threads",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-o",
+              "desc": "XML chiqish fayli yo'li."
+            }
+          ],
+          "example": "dnsenum -c -v --threads 25 -o classc_scan.xml example.com"
+        },
+        "en": {
+          "summary": "Enables Class C subnet checks, prints verbose progress output, and exports findings to an XML file.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Enables Class C subnet processing."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            },
+            {
+              "flag": "--threads",
+              "desc": "Number of worker threads."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output XML file path."
+            }
+          ],
+          "example": "dnsenum -c -v --threads 25 -o classc_scan.xml example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8Y1PH6SSBGBVCSZDS6M2MR6",
+      "category": "zone-and-output",
+      "title": {
+        "uz": "dnsenum XML natijasidan topilgan subdomenlarni ajratib olish",
+        "en": "Extract discovered hostnames from dnsenum XML output"
+      },
+      "command": "dnsenum -f {{WORDLIST}} -o {{OUTPUT}} {{DOMAIN}} && grep -oE '[a-zA-Z0-9._-]+\\.{{DOMAIN}}' {{OUTPUT}} | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "dnsenum natijasini XML faylga saqlaydi va undan maqsad domeniga tegishli unikal subdomen nomlarini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-o",
+              "desc": "XML chiqish fayli."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlangan nomlarni olib tashlab saralaydi."
+            }
+          ],
+          "example": "dnsenum -f subs.txt -o out.xml example.com && grep -oE '[a-zA-Z0-9._-]+\\.example.com' out.xml | sort -u"
+        },
+        "en": {
+          "summary": "Saves dnsenum results to XML and parses unique matching subdomains from the output file for downstream recon.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output XML file path."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates and sorts extracted hostnames."
+            }
+          ],
+          "example": "dnsenum -f subs.txt -o out.xml example.com && grep -oE '[a-zA-Z0-9._-]+\\.example.com' out.xml | sort -u"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

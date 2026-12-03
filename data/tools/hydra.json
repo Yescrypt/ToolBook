@@ -6,42 +6,34 @@
     "name": "Hydra",
     "section": "exploitation",
     "description": {
-      "uz": "Ko'plab tarmoq xizmatlari (SSH, FTP, RDP, veb-formalar va boshqalar) uchun login/parol birikmalarini ro'yxat yoki generatsiya asosida sinab, zaif hisob ma'lumotlarini topadigan onlayn autentifikatsiya auditi vositasi.",
-      "en": "An online authentication auditing tool that tries login/password combinations from lists or generated patterns against many network services (SSH, FTP, RDP, web forms and more) to find weak credentials."
+      "uz": "Ko'plab tarmoq protokollariga qarshi parallel brute-force va autentifikatsiyani tekshirish vositasi bo'lib, login/parol juftliklarini aniqlash uchun ishlatiladi.",
+      "en": "A fast, parallelized network logon cracker supporting many protocols to test and guess valid login/password pairs."
     },
     "homepage": "https://github.com/vanhauser-thc/thc-hydra",
-    "repo": "https://github.com/vanhauser-thc/thc-hydra",
     "icon": {
-      "type": "letter",
-      "value": "H"
+      "type": "letter"
     },
     "os": [
       "linux",
-      "macos"
+      "macos",
+      "windows"
     ],
     "install": [
       {
         "method": "apt",
         "command": "sudo apt install -y hydra"
-      },
-      {
-        "method": "brew",
-        "command": "brew install hydra"
-      },
-      {
-        "method": "docker",
-        "command": "docker run --rm -it vanhauser/hydra -h"
-      },
-      {
-        "method": "source",
-        "command": "git clone https://github.com/vanhauser-thc/thc-hydra && cd thc-hydra && ./configure && make && sudo make install"
       }
-    ],
-    "tags": [
-      "real"
     ]
   },
   "categories": [
+    {
+      "slug": "additional-services",
+      "order": 10,
+      "name": {
+        "uz": "Qo'shimcha xizmat va protokollar",
+        "en": "Additional Services and Protocols"
+      }
+    },
     {
       "slug": "basic",
       "order": 10,
@@ -51,11 +43,107 @@
       }
     },
     {
+      "slug": "connection-and-ssl",
+      "order": 10,
+      "name": {
+        "uz": "Ulanish va SSL parametrlari",
+        "en": "Connection and SSL Options"
+      }
+    },
+    {
+      "slug": "general-help",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va modul ma'lumotlari",
+        "en": "Help and Module Info"
+      }
+    },
+    {
+      "slug": "legacy-and-industrial",
+      "order": 10,
+      "name": {
+        "uz": "Eski va maxsus protokollar",
+        "en": "Legacy and Specialized Protocols"
+      }
+    },
+    {
+      "slug": "remaining-services",
+      "order": 10,
+      "name": {
+        "uz": "Boshqa tarmoq xizmatlari",
+        "en": "Other Network Services"
+      }
+    },
+    {
+      "slug": "session-and-output",
+      "order": 10,
+      "name": {
+        "uz": "Sessiya va natija boshqaruvi",
+        "en": "Session and Output Control"
+      }
+    },
+    {
+      "slug": "specialized-protocols",
+      "order": 10,
+      "name": {
+        "uz": "Maxsus protokollar va servislar",
+        "en": "Specialized Protocols and Services"
+      }
+    },
+    {
+      "slug": "web-and-protocols",
+      "order": 10,
+      "name": {
+        "uz": "Web va tarmoq protokollari",
+        "en": "Web and Network Protocols"
+      }
+    },
+    {
+      "slug": "bruteforce-and-tuning",
+      "order": 20,
+      "name": {
+        "uz": "Generatsiya va tezlik sozlamalari",
+        "en": "Generation and Timing Options"
+      }
+    },
+    {
       "slug": "credentials",
       "order": 20,
       "name": {
         "uz": "Login va parol birikmalari",
         "en": "Login & password combinations"
+      }
+    },
+    {
+      "slug": "performance-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Samaradorlik va taqsimlash",
+        "en": "Performance and Distribution"
+      }
+    },
+    {
+      "slug": "service-attacks",
+      "order": 20,
+      "name": {
+        "uz": "Xizmatlarga hujum va autentifikatsiya",
+        "en": "Service Attacks and Auth"
+      }
+    },
+    {
+      "slug": "debugging-and-output",
+      "order": 30,
+      "name": {
+        "uz": "Diagnostika va xabarlar",
+        "en": "Debugging and Output Control"
+      }
+    },
+    {
+      "slug": "multi-target-and-proxy",
+      "order": 30,
+      "name": {
+        "uz": "Ko'p maqsadli hujum va proxy",
+        "en": "Multi-Target Attacks and Proxy"
       }
     },
     {
@@ -100,6 +188,3552 @@
     }
   ],
   "commands": [
+    {
+      "id": "01M8TQFYDS1S4G5AFBJ5Y66BSJ",
+      "category": "service-attacks",
+      "title": {
+        "uz": "Bitta login va parollar ro'yxati bilan FTP brute-force",
+        "en": "Brute-force FTP with single login and password list"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta foydalanuvchi nomi uchun parollar ro'yxatidagi barcha qiymatlarni FTP serverda sinab ko'radi. Muayyan akkaunt parolini tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Tekshiriladigan bitta login (foydalanuvchi nomi)."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxati joylashgan fayl yo'li."
+            }
+          ],
+          "example": "hydra -l admin -P /usr/share/wordlists/rockyou.txt ftp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests a password list against a single login name on an FTP server. Useful when auditing a specific account's password strength.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Single login username to test."
+            },
+            {
+              "flag": "-P",
+              "desc": "Path to file containing candidate passwords."
+            }
+          ],
+          "example": "hydra -l admin -P /usr/share/wordlists/rockyou.txt ftp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDSMJ7QMKCMDGDBFNV2",
+      "category": "general-help",
+      "title": {
+        "uz": "Hydra yordam menyusini ko'rsatish",
+        "en": "Show Hydra help menu"
+      },
+      "command": "hydra -h",
+      "explanation": {
+        "uz": {
+          "summary": "Hydra sintaksisi, bayroqlari va qo'llab-quvvatlanadigan xizmatlar ro'yxatini ko'rsatadi. Mavjud parametrlarni tez ko'zdan kechirish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Buyruq satri variantlari bo'yicha to'liq yordamni ko'rsatadi."
+            }
+          ],
+          "example": "hydra -h"
+        },
+        "en": {
+          "summary": "Displays Hydra syntax, command-line options, and supported service modules. Useful for quickly checking available flags.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows full command-line help and options summary."
+            }
+          ],
+          "example": "hydra -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDT5877E88687PNZNFK",
+      "category": "service-attacks",
+      "title": {
+        "uz": "Loginlar ro'yxati va bitta parol bilan IMAP PLAIN tekshiruvi",
+        "en": "Test IMAP PLAIN authentication with login list and single password"
+      },
+      "command": "hydra -L {{USERLIST}} -p {{PASSLIST}} imap://{{IP}}/PLAIN",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'plab foydalanuvchi nomlari uchun bitta standart parolni IMAP PLAIN autentifikatsiyasi orqali tekshiradi. Standart yoki umumiy parollarni aniqlashda foydali.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxati joylashgan fayl yo'li."
+            },
+            {
+              "flag": "-p",
+              "desc": "Barcha loginlar uchun sinab ko'riladigan bitta parol."
+            }
+          ],
+          "example": "hydra -L users.txt -p Password123 imap://10.0.0.1/PLAIN"
+        },
+        "en": {
+          "summary": "Tests a single password against a list of usernames using IMAP PLAIN authentication. Useful for spotting default or shared credentials.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Path to file containing login usernames."
+            },
+            {
+              "flag": "-p",
+              "desc": "Single password string tested across logins."
+            }
+          ],
+          "example": "hydra -L users.txt -p Password123 imap://10.0.0.1/PLAIN"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDV5NPBZBKZMQBJXNG5",
+      "category": "service-attacks",
+      "title": {
+        "uz": "Subnet bo'ylab bitta login va parol bilan FTP tekshiruvi",
+        "en": "Test single login and password across an FTP subnet"
+      },
+      "command": "hydra -l {{USER}} -p {{PASSLIST}} ftp://[{{CIDR}}]/",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan CIDR tarmoq oralig'idagi hostlarda bitta login va parol juftligini FTP orqali tekshiradi. Tarmoq bo'ylab bir xil hisob ma'lumotlarini qidirishda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Tekshiriladigan login nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Sinab ko'riladigan parol qiymati."
+            }
+          ],
+          "example": "hydra -l admin -p admin ftp://[10.0.0.0/24]/"
+        },
+        "en": {
+          "summary": "Checks a single login and password pair via FTP across hosts in a CIDR subnet. Useful for finding reused credentials across a network range.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Login username to check."
+            },
+            {
+              "flag": "-p",
+              "desc": "Password value to test."
+            }
+          ],
+          "example": "hydra -l admin -p admin ftp://[10.0.0.0/24]/"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDVWRH4N98MQCSYJE5Q",
+      "category": "service-attacks",
+      "title": {
+        "uz": "IPv6 va login:parol fayli bilan POP3S autentifikatsiya tekshiruvi",
+        "en": "Test POP3S authentication over IPv6 using a combo file"
+      },
+      "command": "hydra -C {{FILE}} -6 pop3s://[2001:db8::1]:{{PORT}}/TLS:DIGEST-MD5",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki nuqta bilan ajratilgan login:parol faylidan foydalanib IPv6 manzildagi POP3S xizmatini DIGEST-MD5 va TLS orqali tekshiradi. Tayyor juftliklarni tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Har satrida login:parol juftligi bo'lgan fayl yo'li."
+            },
+            {
+              "flag": "-6",
+              "desc": "IPv6 manzillardan foydalanishni yoqadi."
+            }
+          ],
+          "example": "hydra -C combos.txt -6 pop3s://[2001:db8::1]:995/TLS:DIGEST-MD5"
+        },
+        "en": {
+          "summary": "Tests colon-separated login:password pairs against an IPv6 POP3S endpoint using TLS and DIGEST-MD5. Useful for credential stuffing or combo audits.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Path to file formatted with colon-separated login:password pairs."
+            },
+            {
+              "flag": "-6",
+              "desc": "Enables IPv6 address usage."
+            }
+          ],
+          "example": "hydra -C combos.txt -6 pop3s://[2001:db8::1]:995/TLS:DIGEST-MD5"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDW6H2BQX16G05PYGXZ",
+      "category": "multi-target-and-proxy",
+      "title": {
+        "uz": "Maqsadlar ro'yxati fayli bilan SSH brute-force",
+        "en": "Brute-force SSH across targets from a list file"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda berilgan bir nechta maqsad serverlarga login va parollar ro'yxati yordamida parallel SSH hujumini bajaradi. Ko'p hostli auditlarda vaqtni tejash uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Login nomlari ro'yxati fayli."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parollar ro'yxati fayli."
+            },
+            {
+              "flag": "-M",
+              "desc": "Hujum qilinadigan serverlar ro'yxati (har satrda bitta host) fayli."
+            }
+          ],
+          "example": "hydra -L users.txt -P pass.txt -M targets.txt ssh"
+        },
+        "en": {
+          "summary": "Runs parallel SSH credential attempts across multiple target servers listed in a file using login and password wordlists. Useful for multi-host audits.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Path to file containing usernames."
+            },
+            {
+              "flag": "-P",
+              "desc": "Path to file containing passwords."
+            },
+            {
+              "flag": "-M",
+              "desc": "Path to file listing target servers, one per line."
+            }
+          ],
+          "example": "hydra -L users.txt -P pass.txt -M targets.txt ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDXFDGCEPNFTC8FXNEJ",
+      "category": "multi-target-and-proxy",
+      "title": {
+        "uz": "SOCKS5 proxy uchun HYDRA_PROXY muhit o'zgaruvchisini sozlash",
+        "en": "Set HYDRA_PROXY environment variable for a SOCKS5 proxy"
+      },
+      "command": "export HYDRA_PROXY=socks5://{{USER}}:{{PASSLIST}}@10.0.0.1:9150",
+      "explanation": {
+        "uz": {
+          "summary": "Hydra ulanishlarini autentifikatsiyali SOCKS5 proxy orqali yo'naltirish uchun muhit o'zgaruvchisini o'rnatadi. Trafikni proxy orqali o'tkazish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY",
+              "desc": "SOCKS4, SOCKS5 yoki CONNECT proxy manzili va login/parolini belgilaydi."
+            }
+          ],
+          "example": "export HYDRA_PROXY=socks5://user:secret@10.0.0.1:9150"
+        },
+        "en": {
+          "summary": "Sets the environment variable to route Hydra connections through an authenticated SOCKS5 proxy. Useful when traffic must traverse a proxy endpoint.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY",
+              "desc": "Specifies proxy protocol, credentials, host, and port."
+            }
+          ],
+          "example": "export HYDRA_PROXY=socks5://user:secret@10.0.0.1:9150"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDXQ2WXCNW8VEDZS3TX",
+      "category": "multi-target-and-proxy",
+      "title": {
+        "uz": "Proxy ro'yxati fayli uchun HYDRA_PROXY o'zgaruvchisini o'rnatish",
+        "en": "Set HYDRA_PROXY environment variable to a proxy list file"
+      },
+      "command": "export HYDRA_PROXY={{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'plab CONNECT va SOCKS proxy manzillarini o'z ichiga olgan faylni HYDRA_PROXY o'zgaruvchisiga biriktiradi. Ulanishlarni proxy ro'yxati bo'yicha taqsimlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY",
+              "desc": "64 tagacha proxy yozuvini o'z ichiga olgan fayl yo'lini qabul qiladi."
+            }
+          ],
+          "example": "export HYDRA_PROXY=proxies.txt"
+        },
+        "en": {
+          "summary": "Points HYDRA_PROXY to a file containing up to 64 CONNECT and SOCKS proxy entries. Useful for distributing outbound traffic across multiple proxies.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY",
+              "desc": "File path containing proxy entries (up to 64 entries)."
+            }
+          ],
+          "example": "export HYDRA_PROXY=proxies.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDYVSKJFM7VMHW9C4VZ",
+      "category": "multi-target-and-proxy",
+      "title": {
+        "uz": "HTTP proxy uchun HYDRA_PROXY_HTTP muhit o'zgaruvchisini sozlash",
+        "en": "Set HYDRA_PROXY_HTTP environment variable for an HTTP proxy"
+      },
+      "command": "export HYDRA_PROXY_HTTP=http://{{USER}}:{{PASSLIST}}@proxy.example.com:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Hydra so'rovlarini HTTP proxy orqali yuborish uchun login, parol, proxy manzili va portni ko'rsatadi. HTTP proxy talab qilinadigan tarmoqlarda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY_HTTP",
+              "desc": "HTTP proxy URL manzili va ixtiyoriy autentifikatsiya ma'lumotlarini belgilaydi."
+            }
+          ],
+          "example": "export HYDRA_PROXY_HTTP=http://user:secret@proxy.example.com:8080"
+        },
+        "en": {
+          "summary": "Configures HYDRA_PROXY_HTTP with credentials and endpoint details to send traffic through an HTTP proxy. Useful when outbound HTTP traffic requires a proxy.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY_HTTP",
+              "desc": "HTTP proxy endpoint URL including optional login and password."
+            }
+          ],
+          "example": "export HYDRA_PROXY_HTTP=http://user:secret@proxy.example.com:8080"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQFYDZW4WBH4GSN22089C5",
+      "category": "multi-target-and-proxy",
+      "title": {
+        "uz": "HTTP proxy ro'yxati fayli uchun HYDRA_PROXY_HTTP o'zgaruvchisini sozlash",
+        "en": "Set HYDRA_PROXY_HTTP environment variable to an HTTP proxy list file"
+      },
+      "command": "export HYDRA_PROXY_HTTP={{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP proxy manzillari ro'yxatini o'z ichiga olgan faylni HYDRA_PROXY_HTTP muhit o'zgaruvchisiga bog'laydi. Bir nechta HTTP proxy orqali ishlash kerak bo'lganda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY_HTTP",
+              "desc": "64 tagacha HTTP proxy yozuvini o'z ichiga olgan fayl yo'li."
+            }
+          ],
+          "example": "export HYDRA_PROXY_HTTP=http_proxies.txt"
+        },
+        "en": {
+          "summary": "Assigns a file containing up to 64 HTTP proxy entries to HYDRA_PROXY_HTTP. Useful when routing HTTP requests through a proxy list.",
+          "flags": [
+            {
+              "flag": "HYDRA_PROXY_HTTP",
+              "desc": "Path to file listing HTTP proxies (up to 64 entries)."
+            }
+          ],
+          "example": "export HYDRA_PROXY_HTTP=http_proxies.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQK12C38ZB3GDCRKAPANH4",
+      "category": "bruteforce-and-tuning",
+      "title": {
+        "uz": "Belgilar to'plami bilan parol generatsiya qilish",
+        "en": "Generate candidate passwords from a charset"
+      },
+      "command": "hydra -l {{USER}} -x 1:4:a1 -f ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan uzunlik va belgilar asosida parollar yaratib tekshiradi. Birinchi moslik topilganda to'xtaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "MIN:MAX:CHARSET formatida generatsiya parametrini belgilaydi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Birinchi natija topilganda yakunlaydi."
+            }
+          ],
+          "example": "hydra -l admin -x 1:4:a1 -f ssh://10.0.0.1"
+        },
+        "en": {
+          "summary": "Generates and tests passwords within a length and character set range, stopping on first match.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Sets MIN:MAX:CHARSET generation rule."
+            },
+            {
+              "flag": "-f",
+              "desc": "Exits after finding the first valid pair."
+            }
+          ],
+          "example": "hydra -l admin -x 1:4:a1 -f ssh://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQK12C5TTPMYS2ZDDHRCAG",
+      "category": "session-and-output",
+      "title": {
+        "uz": "Natijalarni JSON faylga yozish",
+        "en": "Write results to a JSON file"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan natijalarni JSON formatida faylga saqlaydi. Hisobotlarni avtomatik qayta ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "-b",
+              "desc": "Chiqish formati (text, json, jsonv1)."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt -o result.json -b json ssh://10.0.0.1"
+        },
+        "en": {
+          "summary": "Saves discovered credential pairs to a file in JSON format. Helpful for structured log processing.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "-b",
+              "desc": "Output format (text, json, jsonv1)."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt -o result.json -b json ssh://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQK12DFR4EYK33VS3EXB89",
+      "category": "bruteforce-and-tuning",
+      "title": {
+        "uz": "Loginlar bo'yicha aylanib tekshirish va kutish vaqti",
+        "en": "Loop across logins with delay per attempt"
+      },
+      "command": "hydra -L {{USERLIST}} -p {{PASSLIST}} -u -c 2 -t 1 ssh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir parolni barcha loginlarda ketma-ket sinab, urinishlar orasida kutish vaqtini qo'llaydi. Akkaunt bloklanish xavfini kamaytirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Paroldan oldin loginlar bo'yicha aylanadi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Urinishlar orasidagi kutish vaqti (sekund)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel vazifalar soni."
+            }
+          ],
+          "example": "hydra -L users.txt -p Pass123 -u -c 2 -t 1 ssh://10.0.0.1"
+        },
+        "en": {
+          "summary": "Cycles passwords across users sequentially while pacing attempts with a delay. Useful when rate limits or lockouts are a concern.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Loops over users before advancing passwords."
+            },
+            {
+              "flag": "-c",
+              "desc": "Wait time in seconds between login attempts."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of parallel tasks."
+            }
+          ],
+          "example": "hydra -L users.txt -p Pass123 -u -c 2 -t 1 ssh://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQK12ERGWEAA7676WCWC6W",
+      "category": "bruteforce-and-tuning",
+      "title": {
+        "uz": "Qo'shimcha tekshiruvlar va maxsus port bilan ulanish",
+        "en": "Run extra credential checks on a custom port"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -e nsr -s {{PORT}} -vV ftp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bo'sh parol, login bilan bir xil parol va teskari loginni sinab, batafsil natija chiqaradi. Nostandart portdagi xizmatlarni tekshirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Qo'shimcha tekshiruvlar: n (bo'sh), s (login=parol), r (teskari login)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Xizmat port raqami."
+            },
+            {
+              "flag": "-vV",
+              "desc": "Batafsil ma'lumot va har bir urinishni ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt -e nsr -s 2121 -vV ftp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests null, same-as-login, and reversed-login passwords with verbose output on a specified port. Useful for non-default service ports.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Extra checks: n (null), s (login as pass), r (reversed login)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Custom target port."
+            },
+            {
+              "flag": "-vV",
+              "desc": "Shows verbose details and each tested login/password pair."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt -e nsr -s 2121 -vV ftp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV419ZY997YR84P2BEF8",
+      "category": "connection-and-ssl",
+      "title": {
+        "uz": "SSL/TLS ulanishi orqali xizmatni tekshirish",
+        "en": "Test service over an SSL/TLS connection"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -S {{IP}} imap",
+      "explanation": {
+        "uz": {
+          "summary": "Shifrlangan SSL/TLS kanali orqali autentifikatsiyani tekshiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "SSL ulanishini yoqadi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -S 10.0.0.1 imap"
+        },
+        "en": {
+          "summary": "Tests authentication over an encrypted SSL/TLS connection.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Enables SSL connection."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -S 10.0.0.1 imap"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV41C820P5Q4TA7FYX32",
+      "category": "connection-and-ssl",
+      "title": {
+        "uz": "IPv4 manzilini majburiy tanlash",
+        "en": "Force IPv4 address resolution"
+      },
+      "command": "hydra -4 -l {{USER}} -P {{PASSLIST}} {{DOMAIN}} ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Domen nomi uchun faqat IPv4 manzilidan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-4",
+              "desc": "IPv4 manzillarini afzal ko'radi."
+            }
+          ],
+          "example": "hydra -4 -l user -P pass.txt example.com ssh"
+        },
+        "en": {
+          "summary": "Restricts target resolution and connections to IPv4.",
+          "flags": [
+            {
+              "flag": "-4",
+              "desc": "Prefers IPv4 addresses."
+            }
+          ],
+          "example": "hydra -4 -l user -P pass.txt example.com ssh"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV41YTVPTGBY4YBRR9C4",
+      "category": "connection-and-ssl",
+      "title": {
+        "uz": "Eski SSL v2 va v3 protokollari bilan ulanish",
+        "en": "Connect using legacy SSL v2 and v3 protocols"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -S -O {{IP}} pop3",
+      "explanation": {
+        "uz": {
+          "summary": "Eskirgan SSL v2/v3 qo'llab-quvvatlaydigan xizmatlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "Eski SSL v2 va v3 versiyalarini ishlatadi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -S -O 10.0.0.1 pop3"
+        },
+        "en": {
+          "summary": "Checks services requiring legacy SSL v2/v3 handshake support.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "Uses legacy SSL v2 and v3."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -S -O 10.0.0.1 pop3"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV429HGEMFXJ8NAA8PRM",
+      "category": "performance-and-filtering",
+      "title": {
+        "uz": "Javob kutish va oqim ichidagi kechikish vaqtini sozlash",
+        "en": "Configure response timeout and per-thread connection delay"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -w 15 -W 2 {{IP}} ftp",
+      "explanation": {
+        "uz": {
+          "summary": "Server javobini kutish chegarasi va ulanishlar orasidagi tanaffusni o'rnatadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Maksimal javob kutish vaqti (sekund)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Har bir oqimning ulanishlari orasidagi kutish vaqti."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -w 15 -W 2 10.0.0.1 ftp"
+        },
+        "en": {
+          "summary": "Sets maximum response timeout and inter-connection delay per worker thread.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Maximum response wait time in seconds."
+            },
+            {
+              "flag": "-W",
+              "desc": "Wait time between connections per thread."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -w 15 -W 2 10.0.0.1 ftp"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV42F58N7DRRYE4SY92J",
+      "category": "performance-and-filtering",
+      "title": {
+        "uz": "Wordlistni bo'laklarga ajratib bir qismini tekshirish",
+        "en": "Divide wordlist into segments and run one slice"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -D 1of4 {{IP}} ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Katta ro'yxatni bir nechta bo'lakka bo'lib, ko'rsatilgan qismini ishlatadi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Ro'yxatni Y bo'lakka bo'lib, X-bo'lakni tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -D 1of4 10.0.0.1 ssh"
+        },
+        "en": {
+          "summary": "Splits a wordlist into equal segments and processes only the specified slice.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Divides wordlist into Y segments and uses segment X."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -D 1of4 10.0.0.1 ssh"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV42P5F0AW5ND0JKTHJD",
+      "category": "performance-and-filtering",
+      "title": {
+        "uz": "Muvaffaqiyatsiz urinishlarni qayta takrorlamaslik",
+        "en": "Skip retrying failed connection attempts"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Xatolik bilan tugagan urinishlarni qayta tekshirmasdan keyingi maqsadga o'tadi.",
+          "flags": [
+            {
+              "flag": "-K",
+              "desc": "Muvaffaqiyatsiz urinishlarni qayta bajarmaydi."
+            }
+          ],
+          "example": "hydra -L users.txt -P pass.txt -M targets.txt -K ssh"
+        },
+        "en": {
+          "summary": "Prevents re-attempting failed connections during multi-host scans.",
+          "flags": [
+            {
+              "flag": "-K",
+              "desc": "Does not redo failed attempts."
+            }
+          ],
+          "example": "hydra -L users.txt -P pass.txt -M targets.txt -K ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV42TW02C0CHAJN4TY90",
+      "category": "performance-and-filtering",
+      "title": {
+        "uz": "Ko'p hostli hujumda umumiy parallel ulanishlarni cheklash",
+        "en": "Limit total parallel connections across multiple targets"
+      },
+      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -T {{THREADS}} -F ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha maqsadlar bo'yicha umumiy oqimlar sonini boshqaradi va birinchi natijada to'xtaydi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Umumiy parallel ulanishlar sonini cheklaydi."
+            },
+            {
+              "flag": "-F",
+              "desc": "Istalgan hostda birinchi natija topilsa to'xtaydi."
+            }
+          ],
+          "example": "hydra -L users.txt -P pass.txt -M targets.txt -T 32 -F ssh"
+        },
+        "en": {
+          "summary": "Caps aggregate concurrent connections across targets and exits on the first global match.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Sets total concurrent connections across all targets."
+            },
+            {
+              "flag": "-F",
+              "desc": "Exits globally upon first valid pair."
+            }
+          ],
+          "example": "hydra -L users.txt -P pass.txt -M targets.txt -T 32 -F ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV433SYGNADVT69TDM0M",
+      "category": "debugging-and-output",
+      "title": {
+        "uz": "Mavjud restore faylini e'tiborsiz qoldirish va xatolarni yashirish",
+        "en": "Ignore restore file and suppress connection error messages"
+      },
+      "command": "hydra -I -q -l {{USER}} -P {{PASSLIST}} {{IP}} ssh",
+      "explanation": {
+        "uz": {
+          "summary": "Oldingi sessiya faylini kutmasdan ishga tushiradi va ulanish xatolarini chop etmaydi.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Mavjud restore faylini e'tiborsiz qoldiradi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Ulanish xatolari haqidagi xabarlarni yashiradi."
+            }
+          ],
+          "example": "hydra -I -q -l user -P pass.txt 10.0.0.1 ssh"
+        },
+        "en": {
+          "summary": "Bypasses existing restore state delays and suppresses connection error logs.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Ignores existing restore file without waiting."
+            },
+            {
+              "flag": "-q",
+              "desc": "Suppresses connection error output."
+            }
+          ],
+          "example": "hydra -I -q -l user -P pass.txt 10.0.0.1 ssh"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV4380XNKEQA73GBYRWS",
+      "category": "bruteforce-and-tuning",
+      "title": {
+        "uz": "Generatsiyada belgilarni o'chirish va tartibli aralashtirish",
+        "en": "Disable symbols and use non-random shuffling in generation"
+      },
+      "command": "hydra -l {{USER}} -x 1:3:a1 -y -r {{IP}} ftp",
+      "explanation": {
+        "uz": {
+          "summary": "Parol generatsiyasida maxsus belgilarni o'chiradi va deterministik tartibdan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-y",
+              "desc": "Generatsiyada belgilardan foydalanishni o'chiradi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Tasodifiy bo'lmagan aralashtirish usulini qo'llaydi."
+            }
+          ],
+          "example": "hydra -l user -x 1:3:a1 -y -r 10.0.0.1 ftp"
+        },
+        "en": {
+          "summary": "Disables special symbols and applies non-random ordering during charset generation.",
+          "flags": [
+            {
+              "flag": "-y",
+              "desc": "Disables symbol characters in -x generation."
+            },
+            {
+              "flag": "-r",
+              "desc": "Uses a non-random shuffling method."
+            }
+          ],
+          "example": "hydra -l user -x 1:3:a1 -y -r 10.0.0.1 ftp"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQKV44YVZ1ZQP2V653QR2Y",
+      "category": "debugging-and-output",
+      "title": {
+        "uz": "Debug rejimida modul parametrlarini tekshirish",
+        "en": "Run with module-specific options in debug mode"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -m <MODULE_OPT> -d {{IP}} http-get",
+      "explanation": {
+        "uz": {
+          "summary": "Xizmat moduliga qo'shimcha parametr uzatadi va batafsil diagnostika ma'lumotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Tanlangan xizmat moduliga xos parametrlarni belgilaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Diagnostika (debug) rejimini yoqadi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -m /admin -d 10.0.0.1 http-get"
+        },
+        "en": {
+          "summary": "Passes module-specific parameters while enabling detailed protocol debugging output.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Specifies options for the selected service module."
+            },
+            {
+              "flag": "-d",
+              "desc": "Enables debug mode."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -m /admin -d 10.0.0.1 http-get"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC81WDRMKTVJ4N0KNHM",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "RDP xizmati autentifikatsiyasini tekshirish",
+        "en": "Test RDP service authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy ish stoli (RDP) xizmatida login va parol juftliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "rdp://",
+              "desc": "RDP protokoli modulini belgilaydi."
+            }
+          ],
+          "example": "hydra -l administrator -P pass.txt rdp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login and password combinations against a Remote Desktop Protocol service.",
+          "flags": [
+            {
+              "flag": "rdp://",
+              "desc": "Selects the RDP service protocol."
+            }
+          ],
+          "example": "hydra -l administrator -P pass.txt rdp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC844TBCBT73N9G489J",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "MySQL ma'lumotlar bazasi autentifikatsiyasini tekshirish",
+        "en": "Test MySQL database authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy MySQL serveriga ulanish uchun hisob ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "mysql://",
+              "desc": "MySQL ma'lumotlar bazasi modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt mysql://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a remote MySQL database instance.",
+          "flags": [
+            {
+              "flag": "mysql://",
+              "desc": "Selects the MySQL database module."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt mysql://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC88XHWHKG61PSXQCYX",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "SMB va SMB2 ulanishlarini tekshirish",
+        "en": "Test SMB and SMB2 authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} smb2://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMB2 protokoli orqali fayl almashish xizmatida autentifikatsiyani sinaydi.",
+          "flags": [
+            {
+              "flag": "smb2://",
+              "desc": "SMB2 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l administrator -P pass.txt smb2://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests authentication credentials against an SMB2 file sharing service.",
+          "flags": [
+            {
+              "flag": "smb2://",
+              "desc": "Selects the SMB2 service protocol."
+            }
+          ],
+          "example": "hydra -l administrator -P pass.txt smb2://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC8EK5F4KQRN10WNJ6G",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "HTTP POST forma autentifikatsiyasini tekshirish",
+        "en": "Test HTTP POST form authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-post-form \"/login:user=^USER^&pass=^PASS^:F=Invalid\"",
+      "explanation": {
+        "uz": {
+          "summary": "Web login formasiga POST so'rovlar yuborib, xato xabari bo'yicha natijani aniqlaydi.",
+          "flags": [
+            {
+              "flag": "http-post-form",
+              "desc": "HTML POST login formasini tekshirish modulini ishlatadi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-post-form \"/login:user=^USER^&pass=^PASS^:F=Invalid\""
+        },
+        "en": {
+          "summary": "Submits POST login form requests and detects failures via response matching.",
+          "flags": [
+            {
+              "flag": "http-post-form",
+              "desc": "Selects the HTML POST form module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-post-form \"/login:user=^USER^&pass=^PASS^:F=Invalid\""
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC8ETK433S2N3DSTJJ5",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "PostgreSQL ma'lumotlar bazasi kirishini tekshirish",
+        "en": "Test PostgreSQL database authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "PostgreSQL serverida foydalanuvchi autentifikatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "postgres://",
+              "desc": "PostgreSQL protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l postgres -P pass.txt postgres://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user authentication against a PostgreSQL database server.",
+          "flags": [
+            {
+              "flag": "postgres://",
+              "desc": "Selects the PostgreSQL protocol module."
+            }
+          ],
+          "example": "hydra -l postgres -P pass.txt postgres://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC8GHKBRCP69KD4XM6M",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "HTTP Basic autentifikatsiyani GET orqali tekshirish",
+        "en": "Test HTTP Basic authentication via GET"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-get -m /",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan web yo'ldagi HTTP Basic autentifikatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "http-get",
+              "desc": "HTTP GET autentifikatsiya modulini tanlaydi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Tekshiriladigan URI yo'lini belgilaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-get -m /"
+        },
+        "en": {
+          "summary": "Tests HTTP Basic authentication on a specified web path.",
+          "flags": [
+            {
+              "flag": "http-get",
+              "desc": "Selects the HTTP GET authentication module."
+            },
+            {
+              "flag": "-m",
+              "desc": "Specifies the target URI path."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-get -m /"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC96A6AWC1CANP7YQ75",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "SMTP foydalanuvchilarini sanash (smtp-enum)",
+        "en": "Enumerate valid SMTP users"
+      },
+      "command": "hydra -L {{USERLIST}} smtp-enum://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP serverda mavjud pochta foydalanuvchilarini VRFY/EXPN/RCPT orqali aniqlaydi.",
+          "flags": [
+            {
+              "flag": "smtp-enum://",
+              "desc": "SMTP foydalanuvchilarni sanash modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -L users.txt smtp-enum://10.0.0.1"
+        },
+        "en": {
+          "summary": "Enumerates valid mail accounts on an SMTP server using enumeration commands.",
+          "flags": [
+            {
+              "flag": "smtp-enum://",
+              "desc": "Selects the SMTP user enumeration module."
+            }
+          ],
+          "example": "hydra -L users.txt smtp-enum://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC9B5308M3BEZ1J5WTY",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "HTTP proxy autentifikatsiyasini tekshirish",
+        "en": "Test HTTP proxy authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} http-proxy://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiya talab qiluvchi HTTP proxy serverida login va parolni sinaydi.",
+          "flags": [
+            {
+              "flag": "http-proxy://",
+              "desc": "HTTP proxy modulini tanlaydi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Proxy xizmati portini ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -s 8080 http-proxy://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against an authenticating HTTP proxy server.",
+          "flags": [
+            {
+              "flag": "http-proxy://",
+              "desc": "Selects the HTTP proxy module."
+            },
+            {
+              "flag": "-s",
+              "desc": "Specifies the proxy port."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -s 8080 http-proxy://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC9J17KMQ5WAQCXXVNH",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "SNMP community string qiymatlarini aniqlash",
+        "en": "Enumerate SNMP community strings"
+      },
+      "command": "hydra -P {{WORDLIST}} snmp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SNMP xizmatida standart yoki zaif community string nomlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "snmp://",
+              "desc": "SNMP protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P communities.txt snmp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests wordlist entries to discover valid SNMP community strings.",
+          "flags": [
+            {
+              "flag": "snmp://",
+              "desc": "Selects the SNMP protocol module."
+            }
+          ],
+          "example": "hydra -P communities.txt snmp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQNFC9WZ0ZGJ51B36S7BQE",
+      "category": "web-and-protocols",
+      "title": {
+        "uz": "VNC server parolini tekshirish",
+        "en": "Test VNC server password"
+      },
+      "command": "hydra -P {{PASSLIST}} vnc://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "VNC masofaviy boshqaruv xizmati uchun parollar ro'yxatini sinab ko'radi.",
+          "flags": [
+            {
+              "flag": "vnc://",
+              "desc": "VNC protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt vnc://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests candidate passwords against a VNC remote display service.",
+          "flags": [
+            {
+              "flag": "vnc://",
+              "desc": "Selects the VNC protocol module."
+            }
+          ],
+          "example": "hydra -P pass.txt vnc://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS2AAK9TZD5SEBMF8HQ",
+      "category": "additional-services",
+      "title": {
+        "uz": "SSH private key parolini (passphrase) tekshirish",
+        "en": "Test SSH private key passphrase"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -m {{FILE}} sshkey://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shifrlangan SSH maxfiy kaliti uchun passphrase qiymatlarini sinab ko'radi.",
+          "flags": [
+            {
+              "flag": "sshkey://",
+              "desc": "SSH kalit autentifikatsiyasi modulini tanlaydi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Tekshiriladigan private key fayli yo'lini ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt -m id_rsa sshkey://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests candidate passphrases for an encrypted SSH private key file.",
+          "flags": [
+            {
+              "flag": "sshkey://",
+              "desc": "Selects the SSH key authentication module."
+            },
+            {
+              "flag": "-m",
+              "desc": "Specifies the path to the private key file."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt -m id_rsa sshkey://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS2N6PAHBXK3H24GH6F",
+      "category": "additional-services",
+      "title": {
+        "uz": "Telnet xizmati autentifikatsiyasini tekshirish",
+        "en": "Test Telnet service authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy Telnet terminal xizmatida foydalanuvchi va parolni sinaydi.",
+          "flags": [
+            {
+              "flag": "telnet://",
+              "desc": "Telnet protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt telnet://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login and password pairs against a Telnet service.",
+          "flags": [
+            {
+              "flag": "telnet://",
+              "desc": "Selects the Telnet protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt telnet://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS39AYCSDYJ0CHP8QY6",
+      "category": "additional-services",
+      "title": {
+        "uz": "MSSQL ma'lumotlar bazasi kirishini tekshirish",
+        "en": "Test Microsoft SQL Server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} mssql://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Microsoft SQL Server xizmatida sa yoki boshqa login parollarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "mssql://",
+              "desc": "MSSQL ma'lumotlar bazasi modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l sa -P pass.txt mssql://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a Microsoft SQL Server instance.",
+          "flags": [
+            {
+              "flag": "mssql://",
+              "desc": "Selects the MSSQL database module."
+            }
+          ],
+          "example": "hydra -l sa -P pass.txt mssql://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS3E8G5ARAXBAKVV583",
+      "category": "additional-services",
+      "title": {
+        "uz": "Redis server parolini tekshirish",
+        "en": "Test Redis server authentication"
+      },
+      "command": "hydra -P {{PASSLIST}} redis://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol bilan himoyalangan Redis xotira bazasiga ulanishni tekshiradi.",
+          "flags": [
+            {
+              "flag": "redis://",
+              "desc": "Redis protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt redis://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests authentication passwords against a protected Redis server.",
+          "flags": [
+            {
+              "flag": "redis://",
+              "desc": "Selects the Redis protocol module."
+            }
+          ],
+          "example": "hydra -P pass.txt redis://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS40SND835SNX0N83E2",
+      "category": "additional-services",
+      "title": {
+        "uz": "LDAP (ldap2) katalog xizmatini tekshirish",
+        "en": "Test LDAP (ldap2) directory authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ldap2://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "LDAP katalog serverida foydalanuvchi autentifikatsiya ma'lumotlarini sinaydi.",
+          "flags": [
+            {
+              "flag": "ldap2://",
+              "desc": "LDAPv2 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap2://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user credentials against an LDAP directory service.",
+          "flags": [
+            {
+              "flag": "ldap2://",
+              "desc": "Selects the LDAPv2 protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap2://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS483KDBWMSTFPT9XAN",
+      "category": "additional-services",
+      "title": {
+        "uz": "MongoDB ma'lumotlar bazasi autentifikatsiyasini tekshirish",
+        "en": "Test MongoDB database authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} mongodb://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "MongoDB serverida foydalanuvchi nomi va parol juftliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "mongodb://",
+              "desc": "MongoDB ma'lumotlar bazasi modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt mongodb://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests username and password combinations against a MongoDB database.",
+          "flags": [
+            {
+              "flag": "mongodb://",
+              "desc": "Selects the MongoDB database module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt mongodb://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS54ESJ3QDFXQ6AYPWG",
+      "category": "additional-services",
+      "title": {
+        "uz": "Cisco enable rejimi parolini tekshirish",
+        "en": "Test Cisco enable mode password"
+      },
+      "command": "hydra -P {{PASSLIST}} cisco-enable://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Cisco qurilmasida imtiyozli enable rejimi parolini sinaydi.",
+          "flags": [
+            {
+              "flag": "cisco-enable://",
+              "desc": "Cisco enable parol modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt cisco-enable://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests privileged enable mode passwords on a Cisco device.",
+          "flags": [
+            {
+              "flag": "cisco-enable://",
+              "desc": "Selects the Cisco enable module."
+            }
+          ],
+          "example": "hydra -P pass.txt cisco-enable://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS5WF8YYMSFNRM8FXR3",
+      "category": "additional-services",
+      "title": {
+        "uz": "Cisco qurilmasi login parolini tekshirish",
+        "en": "Test Cisco device login authentication"
+      },
+      "command": "hydra -P {{PASSLIST}} cisco://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Cisco tarmoq qurilmasiga kirish parollarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "cisco://",
+              "desc": "Cisco kirish modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt cisco://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login passwords against a Cisco network device.",
+          "flags": [
+            {
+              "flag": "cisco://",
+              "desc": "Selects the Cisco login module."
+            }
+          ],
+          "example": "hydra -P pass.txt cisco://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS6CRDR9EXVB8PE30DS",
+      "category": "additional-services",
+      "title": {
+        "uz": "SOCKS5 proxy server autentifikatsiyasini tekshirish",
+        "en": "Test SOCKS5 proxy server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} socks5://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiya yoqilgan SOCKS5 proxy serverida login va parolni sinaydi.",
+          "flags": [
+            {
+              "flag": "socks5://",
+              "desc": "SOCKS5 proxy modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt socks5://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests username and password credentials against a SOCKS5 proxy server.",
+          "flags": [
+            {
+              "flag": "socks5://",
+              "desc": "Selects the SOCKS5 proxy module."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt socks5://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQQNS79G7Y86ZS67DE13S1",
+      "category": "additional-services",
+      "title": {
+        "uz": "RTSP video oqim xizmati autentifikatsiyasini tekshirish",
+        "en": "Test RTSP stream service authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rtsp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP kamera va media serverlarning RTSP oqim autentifikatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "rtsp://",
+              "desc": "RTSP protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt rtsp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against an RTSP streaming service.",
+          "flags": [
+            {
+              "flag": "rtsp://",
+              "desc": "Selects the RTSP protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt rtsp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC1512R5JR41WNQTVM5G",
+      "category": "remaining-services",
+      "title": {
+        "uz": "Oracle SID nomlarini aniqlash",
+        "en": "Enumerate Oracle SID names"
+      },
+      "command": "hydra -L {{WORDLIST}} oracle-sid://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oracle ma'lumotlar bazasi serverida mavjud SID identifikatorlarini qidiradi.",
+          "flags": [
+            {
+              "flag": "oracle-sid://",
+              "desc": "Oracle SID sanash modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -L sids.txt oracle-sid://10.0.0.1"
+        },
+        "en": {
+          "summary": "Enumerates valid database SID identifiers on an Oracle server.",
+          "flags": [
+            {
+              "flag": "oracle-sid://",
+              "desc": "Selects the Oracle SID enumeration module."
+            }
+          ],
+          "example": "hydra -L sids.txt oracle-sid://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC15FYVPY7SDB413M50C",
+      "category": "remaining-services",
+      "title": {
+        "uz": "Oracle listener autentifikatsiyasini tekshirish",
+        "en": "Test Oracle listener authentication"
+      },
+      "command": "hydra -P {{PASSLIST}} oracle-listener://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oracle TNS Listener xizmati parolini tekshiradi.",
+          "flags": [
+            {
+              "flag": "oracle-listener://",
+              "desc": "Oracle listener modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt oracle-listener://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests passwords against an Oracle TNS Listener service.",
+          "flags": [
+            {
+              "flag": "oracle-listener://",
+              "desc": "Selects the Oracle listener module."
+            }
+          ],
+          "example": "hydra -P pass.txt oracle-listener://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC15NXCFSSETMH7NGQ48",
+      "category": "remaining-services",
+      "title": {
+        "uz": "SMTP pochta serveri autentifikatsiyasini tekshirish",
+        "en": "Test SMTP mail server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP pochta serverida foydalanuvchi autentifikatsiya ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "smtp://",
+              "desc": "SMTP protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user@example.com -P pass.txt smtp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user authentication credentials against an SMTP mail server.",
+          "flags": [
+            {
+              "flag": "smtp://",
+              "desc": "Selects the SMTP protocol module."
+            }
+          ],
+          "example": "hydra -l user@example.com -P pass.txt smtp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC16A3HDWC3MA00PK167",
+      "category": "remaining-services",
+      "title": {
+        "uz": "CVS versiya nazorati kirishini tekshirish",
+        "en": "Test CVS repository authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} cvs://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "CVS serverida foydalanuvchi nomi va parolni sinab ko'radi.",
+          "flags": [
+            {
+              "flag": "cvs://",
+              "desc": "CVS protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt cvs://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests username and password pairs against a CVS server.",
+          "flags": [
+            {
+              "flag": "cvs://",
+              "desc": "Selects the CVS protocol module."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt cvs://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC16GRWGX8NQ08PE5R6K",
+      "category": "remaining-services",
+      "title": {
+        "uz": "SVN versiya nazorati autentifikatsiyasini tekshirish",
+        "en": "Test Subversion (SVN) authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} svn://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subversion (SVN) omboriga ulanish uchun hisob ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "svn://",
+              "desc": "SVN protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l dev -P pass.txt svn://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a Subversion repository service.",
+          "flags": [
+            {
+              "flag": "svn://",
+              "desc": "Selects the SVN protocol module."
+            }
+          ],
+          "example": "hydra -l dev -P pass.txt svn://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC171T74R73JWYV6ZNNC",
+      "category": "remaining-services",
+      "title": {
+        "uz": "SIP VoIP autentifikatsiyasini tekshirish",
+        "en": "Test SIP VoIP authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "IP telefoniya (SIP) serverida foydalanuvchi kengaytmalari parolini tekshiradi.",
+          "flags": [
+            {
+              "flag": "sip://",
+              "desc": "SIP protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l 1001 -P pass.txt sip://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests extension passwords against a SIP VoIP server.",
+          "flags": [
+            {
+              "flag": "sip://",
+              "desc": "Selects the SIP protocol module."
+            }
+          ],
+          "example": "hydra -l 1001 -P pass.txt sip://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC176EPSA7WH887XC0R3",
+      "category": "remaining-services",
+      "title": {
+        "uz": "IRC server parolini tekshirish",
+        "en": "Test IRC server password"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} irc://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parol talab qiluvchi IRC serveriga ulanish ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "irc://",
+              "desc": "IRC protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l nick -P pass.txt irc://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests connection passwords against a protected IRC server.",
+          "flags": [
+            {
+              "flag": "irc://",
+              "desc": "Selects the IRC protocol module."
+            }
+          ],
+          "example": "hydra -l nick -P pass.txt irc://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC17AN62ACK76SKW5X2V",
+      "category": "remaining-services",
+      "title": {
+        "uz": "XMPP (Jabber) autentifikatsiyasini tekshirish",
+        "en": "Test XMPP (Jabber) authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} xmpp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "XMPP xabar almashish serverida akkaunt parollarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "xmpp://",
+              "desc": "XMPP protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt xmpp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests account credentials against an XMPP messaging server.",
+          "flags": [
+            {
+              "flag": "xmpp://",
+              "desc": "Selects the XMPP protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt xmpp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC18XD41BZEXXHY3Q6K4",
+      "category": "remaining-services",
+      "title": {
+        "uz": "Rlogin masofaviy kirish xizmatini tekshirish",
+        "en": "Test rlogin remote service authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rlogin://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Unix/Linux tizimlaridagi rlogin xizmati uchun login va parolni sinaydi.",
+          "flags": [
+            {
+              "flag": "rlogin://",
+              "desc": "Rlogin protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt rlogin://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a legacy rlogin remote service.",
+          "flags": [
+            {
+              "flag": "rlogin://",
+              "desc": "Selects the rlogin protocol module."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt rlogin://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQRC18Y3KJ0CSWAC8CQQTJ",
+      "category": "remaining-services",
+      "title": {
+        "uz": "RSH masofaviy buyruq xizmati kirishini tekshirish",
+        "en": "Test RSH remote shell authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rsh://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RSH xizmatida foydalanuvchi autentifikatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "rsh://",
+              "desc": "RSH protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt rsh://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user authentication against a remote shell (RSH) service.",
+          "flags": [
+            {
+              "flag": "rsh://",
+              "desc": "Selects the RSH protocol module."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt rsh://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3B7NZC09VHMP1V7GGS",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "HTTPS POST autentifikatsiyasini tekshirish",
+        "en": "Test HTTPS POST authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} https-post -m /admin",
+      "explanation": {
+        "uz": {
+          "summary": "SSL/TLS bilan himoyalangan endpointda HTTP POST autentifikatsiyasini sinaydi.",
+          "flags": [
+            {
+              "flag": "https-post",
+              "desc": "HTTPS POST autentifikatsiya modulini tanlaydi."
+            },
+            {
+              "flag": "-m",
+              "desc": "So'rov yuboriladigan URI yo'lini ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 https-post -m /admin"
+        },
+        "en": {
+          "summary": "Tests HTTP POST authentication over an encrypted SSL/TLS connection.",
+          "flags": [
+            {
+              "flag": "https-post",
+              "desc": "Selects the HTTPS POST authentication module."
+            },
+            {
+              "flag": "-m",
+              "desc": "Specifies the target URI path."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 https-post -m /admin"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3BQ9SS4N0ECEEEAAV3",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "HTTP GET form autentifikatsiyasini tekshirish",
+        "en": "Test HTTP GET form authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-get-form \"/login:user=^USER^&pass=^PASS^:F=Invalid\"",
+      "explanation": {
+        "uz": {
+          "summary": "Query parametrlari orqali ishlaydigan HTML GET login formasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "http-get-form",
+              "desc": "HTML GET login formasini tekshirish modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-get-form \"/login:user=^USER^&pass=^PASS^:F=Invalid\""
+        },
+        "en": {
+          "summary": "Tests HTML login forms that submit credentials via GET query parameters.",
+          "flags": [
+            {
+              "flag": "http-get-form",
+              "desc": "Selects the HTML GET form module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-get-form \"/login:user=^USER^&pass=^PASS^:F=Invalid\""
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3C0RJ60SX68V6G9NK4",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "Memcached server autentifikatsiyasini tekshirish",
+        "en": "Test Memcached server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} memcached://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SASL autentifikatsiyasi yoqilgan Memcached kesh serverini tekshiradi.",
+          "flags": [
+            {
+              "flag": "memcached://",
+              "desc": "Memcached protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt memcached://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests SASL credentials against a protected Memcached server.",
+          "flags": [
+            {
+              "flag": "memcached://",
+              "desc": "Selects the Memcached protocol module."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt memcached://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3C1EY6R0R1H5K5E3BF",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "HTTP HEAD autentifikatsiyasini tekshirish",
+        "en": "Test HTTP HEAD authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} {{IP}} http-head -m /",
+      "explanation": {
+        "uz": {
+          "summary": "Javob tanasisiz faqat HTTP HEAD so'rovlari orqali autentifikatsiyani tekshiradi.",
+          "flags": [
+            {
+              "flag": "http-head",
+              "desc": "HTTP HEAD autentifikatsiya modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-head -m /"
+        },
+        "en": {
+          "summary": "Tests HTTP authentication using lightweight HEAD requests.",
+          "flags": [
+            {
+              "flag": "http-head",
+              "desc": "Selects the HTTP HEAD authentication module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt 10.0.0.1 http-head -m /"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3CBX5F8EH83SNXQTD1",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "Firebird ma'lumotlar bazasi kirishini tekshirish",
+        "en": "Test Firebird database authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} firebird://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Firebird SQL ma'lumotlar bazasida foydalanuvchi autentifikatsiyasini sinaydi.",
+          "flags": [
+            {
+              "flag": "firebird://",
+              "desc": "Firebird ma'lumotlar bazasi modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l SYSDBA -P pass.txt firebird://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a Firebird SQL database server.",
+          "flags": [
+            {
+              "flag": "firebird://",
+              "desc": "Selects the Firebird database module."
+            }
+          ],
+          "example": "hydra -l SYSDBA -P pass.txt firebird://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3D7BH7M6PESA74P45T",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "TeamSpeak server parolini tekshirish",
+        "en": "Test TeamSpeak server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} teamspeak://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "TeamSpeak ovozli aloqa serveri administratori yoki foydalanuvchi parolini tekshiradi.",
+          "flags": [
+            {
+              "flag": "teamspeak://",
+              "desc": "TeamSpeak protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l serveradmin -P pass.txt teamspeak://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a TeamSpeak server.",
+          "flags": [
+            {
+              "flag": "teamspeak://",
+              "desc": "Selects the TeamSpeak protocol module."
+            }
+          ],
+          "example": "hydra -l serveradmin -P pass.txt teamspeak://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3DFBCGSVXHHEYB9TG0",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "VMware Authentication Daemon (vmauthd) kirishini tekshirish",
+        "en": "Test VMware Authentication Daemon (vmauthd)"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} vmauthd://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "VMware vmauthd xizmatida tizim foydalanuvchilari parolini sinaydi.",
+          "flags": [
+            {
+              "flag": "vmauthd://",
+              "desc": "VMware vmauthd modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt vmauthd://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests credentials against the VMware Authentication Daemon service.",
+          "flags": [
+            {
+              "flag": "vmauthd://",
+              "desc": "Selects the VMware vmauthd protocol module."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt vmauthd://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3DT2M795V9EDWFQCAE",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "Radmin2 masofaviy boshqaruv parolini tekshirish",
+        "en": "Test Radmin2 remote administration password"
+      },
+      "command": "hydra -P {{PASSLIST}} radmin2://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Radmin2 masofaviy boshqaruv xizmati uchun parollarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "radmin2://",
+              "desc": "Radmin2 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt radmin2://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests passwords against a Radmin2 remote control service.",
+          "flags": [
+            {
+              "flag": "radmin2://",
+              "desc": "Selects the Radmin2 protocol module."
+            }
+          ],
+          "example": "hydra -P pass.txt radmin2://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3EC8QMVFABPCHKXEPS",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "Cobalt Strike Team Server parolini tekshirish",
+        "en": "Test Cobalt Strike Team Server password"
+      },
+      "command": "hydra -P {{PASSLIST}} -s {{PORT}} cobaltstrike://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Cobalt Strike Team Server ulanish parolini tekshiradi.",
+          "flags": [
+            {
+              "flag": "cobaltstrike://",
+              "desc": "Cobalt Strike modulini tanlaydi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Team Server port raqamini ko'rsatadi."
+            }
+          ],
+          "example": "hydra -P pass.txt -s 50050 cobaltstrike://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests connection passwords against a Cobalt Strike Team Server.",
+          "flags": [
+            {
+              "flag": "cobaltstrike://",
+              "desc": "Selects the Cobalt Strike protocol module."
+            },
+            {
+              "flag": "-s",
+              "desc": "Specifies the Team Server port."
+            }
+          ],
+          "example": "hydra -P pass.txt -s 50050 cobaltstrike://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQSA3EKYXF6Y5TRYKB9NYZ",
+      "category": "specialized-protocols",
+      "title": {
+        "uz": "NNTP yangiliklar serveri autentifikatsiyasini tekshirish",
+        "en": "Test NNTP news server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} nntp://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "NNTP serverida foydalanuvchi nomi va parol juftliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "nntp://",
+              "desc": "NNTP protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt nntp://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests username and password credentials against an NNTP server.",
+          "flags": [
+            {
+              "flag": "nntp://",
+              "desc": "Selects the NNTP protocol module."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt nntp://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2A92Q7AVJCFEE56K45W",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "LDAPv3 katalog autentifikatsiyasini tekshirish",
+        "en": "Test LDAPv3 directory authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ldap3://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "LDAPv3 protokoli orqali katalog serveri autentifikatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "ldap3://",
+              "desc": "LDAPv3 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap3://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user credentials against an LDAPv3 directory service.",
+          "flags": [
+            {
+              "flag": "ldap3://",
+              "desc": "Selects the LDAPv3 protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap3://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2A9KMG6BEKMY7PCJW65",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "HTTP proxy orqali URL ro'yxatini tekshirish (http-proxy-urlenum)",
+        "en": "Enumerate URLs through an HTTP proxy (http-proxy-urlenum)"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} -m {{URL}} http-proxy-urlenum://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP proxy serveri orqali ko'rsatilgan manzilga kirish autentifikatsiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "http-proxy-urlenum://",
+              "desc": "HTTP proxy URL tekshirish modulini tanlaydi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Proxy orqali so'raladigan maqsad URL manzilini ko'rsatadi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -m http://example.com http-proxy-urlenum://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests authentication for accessing a target URL through an HTTP proxy.",
+          "flags": [
+            {
+              "flag": "http-proxy-urlenum://",
+              "desc": "Selects the HTTP proxy URL enumeration module."
+            },
+            {
+              "flag": "-m",
+              "desc": "Specifies the target URL requested via the proxy."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt -m http://example.com http-proxy-urlenum://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2AA980YTY2ZG4J5XM8S",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "POP3 pochta serveri autentifikatsiyasini tekshirish",
+        "en": "Test POP3 mail server authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "POP3 pochta qabul qilish xizmatida foydalanuvchi va parolni tekshiradi.",
+          "flags": [
+            {
+              "flag": "pop3://",
+              "desc": "POP3 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt pop3://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests username and password credentials against a POP3 mail server.",
+          "flags": [
+            {
+              "flag": "pop3://",
+              "desc": "Selects the POP3 protocol module."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt pop3://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2AADCE9967B1044KDXM",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "Asterisk PBX autentifikatsiyasini tekshirish",
+        "en": "Test Asterisk PBX authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} asterisk://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asterisk VoIP serveri boshqaruv interfeysi hisob ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "asterisk://",
+              "desc": "Asterisk protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt asterisk://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against an Asterisk PBX service.",
+          "flags": [
+            {
+              "flag": "asterisk://",
+              "desc": "Selects the Asterisk protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt asterisk://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2ABBN3F9BY6JVDQNC38",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "Rexec masofaviy buyruq xizmatini tekshirish",
+        "en": "Test rexec remote execution authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rexec://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Unix tizimlaridagi rexec masofaviy bajarish xizmatida autentifikatsiyani tekshiradi.",
+          "flags": [
+            {
+              "flag": "rexec://",
+              "desc": "Rexec protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt rexec://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a legacy rexec remote service.",
+          "flags": [
+            {
+              "flag": "rexec://",
+              "desc": "Selects the rexec protocol module."
+            }
+          ],
+          "example": "hydra -l root -P pass.txt rexec://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2ABYMQRJRKQV2PR20PA",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "rpcap masofaviy paket ushlash xizmatini tekshirish",
+        "en": "Test rpcap remote packet capture authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} rpcap://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy WinPcap/rpcap xizmati autentifikatsiya ma'lumotlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "rpcap://",
+              "desc": "Rpcap protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt rpcap://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against a remote packet capture (rpcap) daemon.",
+          "flags": [
+            {
+              "flag": "rpcap://",
+              "desc": "Selects the rpcap protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt rpcap://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2AC7A9E167P1SYJTT93",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "Advantech ADAM-6500 modul autentifikatsiyasini tekshirish",
+        "en": "Test Advantech ADAM-6500 authentication"
+      },
+      "command": "hydra -P {{PASSLIST}} adam6500://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Advantech ADAM-6500 sanoat tarmoq qurilmasi parolini tekshiradi.",
+          "flags": [
+            {
+              "flag": "adam6500://",
+              "desc": "ADAM-6500 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt adam6500://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests authentication passwords against an Advantech ADAM-6500 device.",
+          "flags": [
+            {
+              "flag": "adam6500://",
+              "desc": "Selects the ADAM-6500 protocol module."
+            }
+          ],
+          "example": "hydra -P pass.txt adam6500://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2ACD60FZQWB4HFCG7CT",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "PCNFS tarmoq fayl tizimi autentifikatsiyasini tekshirish",
+        "en": "Test PCNFS authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} pcnfs://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "PCNFS (PC Network File System) autentifikatsiya xizmatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "pcnfs://",
+              "desc": "PCNFS protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt pcnfs://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user credentials against a PCNFS authentication service.",
+          "flags": [
+            {
+              "flag": "pcnfs://",
+              "desc": "Selects the PCNFS protocol module."
+            }
+          ],
+          "example": "hydra -l user -P pass.txt pcnfs://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2ACN36BGCC37X6XDR5G",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "Siemens S7-300 sanoat kontrolleri parolini tekshirish",
+        "en": "Test Siemens S7-300 PLC authentication"
+      },
+      "command": "hydra -P {{PASSLIST}} s7-300://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Siemens S7-300 sanoat kontrolleri (PLC) himoya parolini tekshiradi.",
+          "flags": [
+            {
+              "flag": "s7-300://",
+              "desc": "S7-300 protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -P pass.txt s7-300://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests protection passwords against a Siemens S7-300 PLC.",
+          "flags": [
+            {
+              "flag": "s7-300://",
+              "desc": "Selects the S7-300 protocol module."
+            }
+          ],
+          "example": "hydra -P pass.txt s7-300://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQV2ACNCJ4A79CZVGJDGG5",
+      "category": "legacy-and-industrial",
+      "title": {
+        "uz": "pcAnywhere masofaviy boshqaruv xizmatini tekshirish",
+        "en": "Test pcAnywhere remote access authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} pcanywhere://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Symantec pcAnywhere masofaviy boshqaruv xizmatida login va parolni sinaydi.",
+          "flags": [
+            {
+              "flag": "pcanywhere://",
+              "desc": "pcAnywhere protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt pcanywhere://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests username and password credentials against a pcAnywhere service.",
+          "flags": [
+            {
+              "flag": "pcanywhere://",
+              "desc": "Selects the pcAnywhere protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt pcanywhere://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3SBDBKDX8H0XY5ST1M",
+      "category": "remaining-services",
+      "title": {
+        "uz": "ICQ messenjer autentifikatsiyasini tekshirish",
+        "en": "Test ICQ messenger authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} icq://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "ICQ serverida foydalanuvchi UIN va parol juftliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "icq://",
+              "desc": "ICQ protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l 12345678 -P pass.txt icq://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests UIN and password credentials against an ICQ server.",
+          "flags": [
+            {
+              "flag": "icq://",
+              "desc": "Selects the ICQ protocol module."
+            }
+          ],
+          "example": "hydra -l 12345678 -P pass.txt icq://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3T1QVDT22BG3C7MAC0",
+      "category": "remaining-services",
+      "title": {
+        "uz": "FTPS (FTP over SSL) autentifikatsiyasini tekshirish",
+        "en": "Test FTPS (FTP over SSL) authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ftps://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSL/TLS bilan himoyalangan FTPS serverida login va parolni tekshiradi.",
+          "flags": [
+            {
+              "flag": "ftps://",
+              "desc": "FTPS protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ftps://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against an SSL/TLS-secured FTPS server.",
+          "flags": [
+            {
+              "flag": "ftps://",
+              "desc": "Selects the FTPS protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ftps://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3TC4260VTKCBQPFS15",
+      "category": "remaining-services",
+      "title": {
+        "uz": "SMTPS (SMTP over SSL) pochta serverini tekshirish",
+        "en": "Test SMTPS (SMTP over SSL) authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} smtps://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSL/TLS orqali ishlaydigan SMTPS pochta serverida autentifikatsiyani tekshiradi.",
+          "flags": [
+            {
+              "flag": "smtps://",
+              "desc": "SMTPS protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user@example.com -P pass.txt smtps://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests authentication credentials against an SSL/TLS-enabled SMTPS server.",
+          "flags": [
+            {
+              "flag": "smtps://",
+              "desc": "Selects the SMTPS protocol module."
+            }
+          ],
+          "example": "hydra -l user@example.com -P pass.txt smtps://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3TD1JBJEM17H07APTJ",
+      "category": "remaining-services",
+      "title": {
+        "uz": "SMB v1 xizmati autentifikatsiyasini tekshirish",
+        "en": "Test SMB v1 service authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMB protokoli orqali fayl va tarmoq resurslari autentifikatsiyasini sinaydi.",
+          "flags": [
+            {
+              "flag": "smb://",
+              "desc": "SMB protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l administrator -P pass.txt smb://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against an SMB file sharing service.",
+          "flags": [
+            {
+              "flag": "smb://",
+              "desc": "Selects the SMB protocol module."
+            }
+          ],
+          "example": "hydra -l administrator -P pass.txt smb://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3TRCX8NNS0PQWWAPXR",
+      "category": "remaining-services",
+      "title": {
+        "uz": "IMAPS (IMAP over SSL) pochta kirishini tekshirish",
+        "en": "Test IMAPS (IMAP over SSL) authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} imaps://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shifrlangan IMAPS pochta serverida foydalanuvchi hisob ma'lumotlarini sinaydi.",
+          "flags": [
+            {
+              "flag": "imaps://",
+              "desc": "IMAPS protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l user@example.com -P pass.txt imaps://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests user credentials against an encrypted IMAPS mail server.",
+          "flags": [
+            {
+              "flag": "imaps://",
+              "desc": "Selects the IMAPS protocol module."
+            }
+          ],
+          "example": "hydra -l user@example.com -P pass.txt imaps://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3V2YHAJFWEJ1QABQ6S",
+      "category": "remaining-services",
+      "title": {
+        "uz": "Telnet over SSL (telnets) autentifikatsiyasini tekshirish",
+        "en": "Test Telnet over SSL (telnets) authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} telnets://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSL bilan himoyalangan Telnet xizmatida login va parolni sinab ko'radi.",
+          "flags": [
+            {
+              "flag": "telnets://",
+              "desc": "Telnets protokoli modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt telnets://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests login credentials against an SSL-wrapped Telnet service.",
+          "flags": [
+            {
+              "flag": "telnets://",
+              "desc": "Selects the telnets protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt telnets://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3VJA8YJC3VXMST902C",
+      "category": "remaining-services",
+      "title": {
+        "uz": "LDAPv3 DIGEST-MD5 autentifikatsiyasini tekshirish",
+        "en": "Test LDAPv3 DIGEST-MD5 authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ldap3-digestmd5://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "DIGEST-MD5 mexanizmi bilan himoyalangan LDAPv3 serverini tekshiradi.",
+          "flags": [
+            {
+              "flag": "ldap3-digestmd5://",
+              "desc": "LDAPv3 DIGEST-MD5 modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap3-digestmd5://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests credentials against an LDAPv3 directory using DIGEST-MD5 authentication.",
+          "flags": [
+            {
+              "flag": "ldap3-digestmd5://",
+              "desc": "Selects the LDAPv3 DIGEST-MD5 protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap3-digestmd5://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8TQVR3VRYATE6FJVTZV934D",
+      "category": "remaining-services",
+      "title": {
+        "uz": "LDAPv3 CRAM-MD5 autentifikatsiyasini tekshirish",
+        "en": "Test LDAPv3 CRAM-MD5 authentication"
+      },
+      "command": "hydra -l {{USER}} -P {{PASSLIST}} ldap3-crammd5://{{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "CRAM-MD5 mexanizmi bilan himoyalangan LDAPv3 katalog xizmatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "ldap3-crammd5://",
+              "desc": "LDAPv3 CRAM-MD5 modulini tanlaydi."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap3-crammd5://10.0.0.1"
+        },
+        "en": {
+          "summary": "Tests credentials against an LDAPv3 directory using CRAM-MD5 authentication.",
+          "flags": [
+            {
+              "flag": "ldap3-crammd5://",
+              "desc": "Selects the LDAPv3 CRAM-MD5 protocol module."
+            }
+          ],
+          "example": "hydra -l admin -P pass.txt ldap3-crammd5://10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-02",
+      "updated": "2026-12-02"
+    },
     {
       "id": "01M8V5J3KHFH6HEGV7D6W19PHF",
       "category": "basic",
@@ -290,103 +3924,6 @@
             }
           ],
           "example": "hydra -l {{USER}} -P {{PASSLIST}} -s {{PORT}} ssh://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3NN8FEG4AN1AJYT9E8C",
-      "category": "basic",
-      "title": {
-        "uz": "FTP: login va parollarni sinash",
-        "en": "FTP: test logins and passwords"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "FTP serverga berilgan login uchun parollar ro'yxatidagi har bir qiymatni sinaydi. Anonim yoki zaif FTP hisoblarini tekshirishda ishlatiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}"
-        },
-        "en": {
-          "summary": "Tries every password from the list against a given login on an FTP server. Useful for checking anonymous or weak FTP accounts.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} ftp://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real",
-        "beginner"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3PB39TB3DBKQWXR6QDD",
-      "category": "basic",
-      "title": {
-        "uz": "Telnet: login va parollarni sinash",
-        "en": "Telnet: test logins and passwords"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Eski yoki IoT qurilmalarda ko'p uchraydigan Telnet xizmatiga login/parol bruteforce qiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}"
-        },
-        "en": {
-          "summary": "Bruteforces login/password pairs against a Telnet service, common on legacy systems and IoT devices.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} telnet://{{IP}}"
         }
       },
       "targets": [
@@ -879,286 +4416,6 @@
       "updated": "2026-12-02"
     },
     {
-      "id": "01M8V5J3VDWHVG7WEA9DF0WPW7",
-      "category": "services",
-      "title": {
-        "uz": "RDP ulanishini sinash",
-        "en": "Test an RDP connection"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Windows Remote Desktop xizmatiga login/parol bruteforce qiladi. Oldindan hisob qulflash siyosatini bilish zarur, aks holda hisoblar bloklanishi mumkin.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}"
-        },
-        "en": {
-          "summary": "Bruteforces login/password pairs against a Windows Remote Desktop service. Know the account lockout policy first, or accounts may get locked.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} rdp://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3W0ZBH95SRS76GP3GH5",
-      "category": "services",
-      "title": {
-        "uz": "SMB ulashilgan resursga kirishni sinash",
-        "en": "Test access to an SMB share"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Windows/Samba fayl ulashish xizmatiga login/parol bruteforce qiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}"
-        },
-        "en": {
-          "summary": "Bruteforces login/password pairs against a Windows/Samba file-sharing service.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} smb://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3WDWR063XR9T6QV2DZS",
-      "category": "services",
-      "title": {
-        "uz": "MySQL ma'lumotlar bazasiga kirishni sinash",
-        "en": "Test access to a MySQL database"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "MySQL serverga foydalanuvchi va parol birikmalarini sinaydi. Ko'pincha standart yoki zaif root parolini qidirishda ishlatiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}"
-        },
-        "en": {
-          "summary": "Tries login/password combinations against a MySQL server. Often used to find a default or weak root password.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} mysql://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3WV2DT7QJYQ6F4QNSP8",
-      "category": "services",
-      "title": {
-        "uz": "PostgreSQL ma'lumotlar bazasiga kirishni sinash",
-        "en": "Test access to a PostgreSQL database"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "PostgreSQL serverga foydalanuvchi va parol birikmalarini sinaydi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}"
-        },
-        "en": {
-          "summary": "Tries login/password combinations against a PostgreSQL server.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} postgres://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3XCGARXZG925TDE9TE8",
-      "category": "services",
-      "title": {
-        "uz": "VNC masofadan boshqarish parolini sinash",
-        "en": "Test a VNC remote-access password"
-      },
-      "command": "hydra -P {{PASSLIST}} vnc://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "VNC odatda alohida login talab qilmaydi, faqat parolni so'raydi, shuning uchun -l/-L shart emas.",
-          "flags": [
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -P {{PASSLIST}} vnc://{{IP}}"
-        },
-        "en": {
-          "summary": "VNC usually has no separate login, only a password prompt, so -l/-L is not needed here.",
-          "flags": [
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -P {{PASSLIST}} vnc://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3XT4WHGY7BDHJ2YJJTB",
-      "category": "services",
-      "title": {
-        "uz": "POP3 pochta xizmatiga kirishni sinash",
-        "en": "Test access to a POP3 mail service"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "POP3 pochta serveriga login/parol bruteforce qiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}"
-        },
-        "en": {
-          "summary": "Bruteforces login/password pairs against a POP3 mail server.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} pop3://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
       "id": "01M8V5J3Y9DCY53E3550KQHRJV",
       "category": "services",
       "title": {
@@ -1207,142 +4464,6 @@
       "updated": "2026-12-02"
     },
     {
-      "id": "01M8V5J3YNRVGKXDBTE9X0MY8K",
-      "category": "services",
-      "title": {
-        "uz": "SMTP autentifikatsiyasini sinash",
-        "en": "Test SMTP authentication"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "SMTP serverning autentifikatsiya mexanizmiga login/parol bruteforce qiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}"
-        },
-        "en": {
-          "summary": "Bruteforces login/password pairs against an SMTP server's authentication mechanism.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} smtp://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3Z3XADT8DM78QRK6HGT",
-      "category": "services",
-      "title": {
-        "uz": "Redis parolini sinash",
-        "en": "Test a Redis password"
-      },
-      "command": "hydra -P {{PASSLIST}} redis://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Redis odatda faqat yagona parolni (AUTH) talab qiladi, login kerak emas. Himoyasiz qoldirilgan Redis instance'larida tez-tez uchraydi.",
-          "flags": [
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -P {{PASSLIST}} redis://{{IP}}"
-        },
-        "en": {
-          "summary": "Redis usually only needs a single password (AUTH), no login. Commonly found exposed without proper protection.",
-          "flags": [
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -P {{PASSLIST}} redis://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J3ZNMJM4KVG7D774PHWK",
-      "category": "services",
-      "title": {
-        "uz": "SIP/VoIP autentifikatsiyasini sinash",
-        "en": "Test SIP/VoIP authentication"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "SIP VoIP xizmatiga login/parol bruteforce qiladi.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}"
-        },
-        "en": {
-          "summary": "Bruteforces login/password pairs against a SIP VoIP service.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} sip://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
       "id": "01M8V5J4044C6ZKXTYXT1D3JF8",
       "category": "services",
       "title": {
@@ -1372,7 +4493,6 @@
           "example": "hydra -U http-post-form"
         }
       },
-      "targets": [],
       "tags": [
         "real",
         "beginner"
@@ -2002,63 +5122,6 @@
       "updated": "2026-12-02"
     },
     {
-      "id": "01M8V5J45R8YNDJSNQ7ME7XRQR",
-      "category": "network",
-      "title": {
-        "uz": "Fayldagi bir nechta nishonga hujum qilish",
-        "en": "Attack several targets listed in a file"
-      },
-      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh",
-      "explanation": {
-        "uz": {
-          "summary": "Fayldagi har bir server (kerak bo'lsa port bilan birga) uchun bir xil login/parol ro'yxatlarini sinaydi. Bir xil xizmatni ishlatuvchi ko'p hostni tekshirishda.",
-          "flags": [
-            {
-              "flag": "-L",
-              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            },
-            {
-              "flag": "-M",
-              "desc": "Nishonlar ro'yxatini o'z ichiga olgan fayl, har qatorda bitta server, port ':' bilan ko'rsatiladi."
-            }
-          ],
-          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh"
-        },
-        "en": {
-          "summary": "Tries the same login/password lists against every server from the file (optionally with a port). Good for checking many hosts running the same service.",
-          "flags": [
-            {
-              "flag": "-L",
-              "desc": "File containing a list of login names."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            },
-            {
-              "flag": "-M",
-              "desc": "File with a list of targets, one server per line, port given with ':'."
-            }
-          ],
-          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} ssh"
-        }
-      },
-      "targets": [
-        "file"
-      ],
-      "tags": [
-        "real",
-        "noisy"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
       "id": "01M8V5J469PJZZMV54Z9YNPH9S",
       "category": "network",
       "title": {
@@ -2224,70 +5287,6 @@
       "tags": [
         "real",
         "beginner"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J47HXGMCJHA4ZS3YQ72K",
-      "category": "output",
-      "title": {
-        "uz": "Natijani JSON formatida saqlash",
-        "en": "Save results in JSON format"
-      },
-      "command": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}",
-      "explanation": {
-        "uz": {
-          "summary": "Topilgan juftliklarni oddiy matn o'rniga JSON formatida yozadi — boshqa vositalar bilan avtomatik qayta ishlash uchun qulay.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Yagona login nomi."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            },
-            {
-              "flag": "-o",
-              "desc": "Topilgan login/parol juftliklarini ekran o'rniga shu faylga yozadi."
-            },
-            {
-              "flag": "-b",
-              "desc": "Chiqish fayli formati: text (standart), json yoki jsonv1."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}"
-        },
-        "en": {
-          "summary": "Writes found pairs in JSON instead of plain text — convenient for automated post-processing by other tools.",
-          "flags": [
-            {
-              "flag": "-l",
-              "desc": "Single login name."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            },
-            {
-              "flag": "-o",
-              "desc": "Writes found login/password pairs to this file instead of the screen."
-            },
-            {
-              "flag": "-b",
-              "desc": "Output file format: text (default), json or jsonv1."
-            }
-          ],
-          "example": "hydra -l {{USER}} -P {{PASSLIST}} -o {{OUTPUT}} -b json ssh://{{IP}}"
-        }
-      },
-      "targets": [
-        "ip"
-      ],
-      "tags": [
-        "real"
       ],
       "risk": "attack",
       "created": "2026-12-02",
@@ -2548,7 +5547,6 @@
           "example": "hydra -R"
         }
       },
-      "targets": [],
       "tags": [
         "real"
       ],
@@ -2664,71 +5662,6 @@
             }
           ],
           "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -F ssh"
-        }
-      },
-      "targets": [
-        "file"
-      ],
-      "tags": [
-        "real",
-        "noisy"
-      ],
-      "risk": "attack",
-      "created": "2026-12-02",
-      "updated": "2026-12-02"
-    },
-    {
-      "id": "01M8V5J4BCWAWYQ5Q1SVBN03NH",
-      "category": "session",
-      "title": {
-        "uz": "Ommaviy skanda muvaffaqiyatsiz urinishlarni qayta sinamaslik",
-        "en": "Skip retrying failed attempts in mass scans"
-      },
-      "command": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh",
-      "explanation": {
-        "uz": {
-          "summary": "Ko'p nishonli skanda bitta nishon vaqtincha javob bermasa, uning muvaffaqiyatsiz urinishlarini qayta sinamaydi — katta ro'yxatlarda vaqtni tejaydi.",
-          "flags": [
-            {
-              "flag": "-L",
-              "desc": "Login nomlari ro'yxatini o'z ichiga olgan fayl."
-            },
-            {
-              "flag": "-P",
-              "desc": "Parollar ro'yxatini o'z ichiga olgan fayl."
-            },
-            {
-              "flag": "-M",
-              "desc": "Nishonlar ro'yxatini o'z ichiga olgan fayl, har qatorda bitta server, port ':' bilan ko'rsatiladi."
-            },
-            {
-              "flag": "-K",
-              "desc": "Muvaffaqiyatsiz urinishlarni qayta sinamaydi (ommaviy skanda foydali)."
-            }
-          ],
-          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh"
-        },
-        "en": {
-          "summary": "In a multi-target scan, if a target briefly fails to respond, its failed attempts are not retried — saves time against large target lists.",
-          "flags": [
-            {
-              "flag": "-L",
-              "desc": "File containing a list of login names."
-            },
-            {
-              "flag": "-P",
-              "desc": "File containing a list of passwords."
-            },
-            {
-              "flag": "-M",
-              "desc": "File with a list of targets, one server per line, port given with ':'."
-            },
-            {
-              "flag": "-K",
-              "desc": "Does not redo failed attempts (good for mass scanning)."
-            }
-          ],
-          "example": "hydra -L {{USERLIST}} -P {{PASSLIST}} -M {{FILE}} -K ssh"
         }
       },
       "targets": [

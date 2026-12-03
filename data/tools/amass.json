@@ -5,6 +5,11 @@
     "slug": "amass",
     "name": "Amass",
     "section": "recon",
+    "extra_sections": [
+      "scanning",
+      "bugbounty",
+      "web"
+    ],
     "description": {
       "uz": "OWASP Amass — domenlarni intel, passiv/faol enumeratsiya va tarmoq grafigini vizual eksport qilish orqali chuqur tahlil qiluvchi recon vositasi.",
       "en": "OWASP Amass is a recon tool for in-depth attack-surface mapping: intel gathering, passive/active subdomain enumeration, and visual export of the network graph."
@@ -12,8 +17,7 @@
     "homepage": "https://github.com/owasp-amass/amass",
     "repo": "https://github.com/owasp-amass/amass",
     "icon": {
-      "type": "letter",
-      "value": "A"
+      "type": "letter"
     },
     "os": [
       "linux",
@@ -21,6 +25,10 @@
       "windows"
     ],
     "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install amass"
+      },
       {
         "method": "go",
         "command": "go install -v github.com/owasp-amass/amass/v4/...@master"
@@ -31,7 +39,7 @@
       },
       {
         "method": "docker",
-        "command": "docker pull caffix/amass:latest"
+        "command": "docker pull owaspamass/amass:latest"
       }
     ],
     "tags": [
@@ -482,7 +490,6 @@
           "example": "amass enum -list"
         }
       },
-      "targets": [],
       "tags": [
         "real",
         "beginner"
@@ -646,7 +653,6 @@
           "example": "amass -version"
         }
       },
-      "targets": [],
       "tags": [
         "real",
         "beginner"
@@ -1304,7 +1310,6 @@
           "example": "amass intel -org \"Example Org\""
         }
       },
-      "targets": [],
       "tags": [
         "real"
       ],
@@ -1343,7 +1348,6 @@
           "example": "amass intel -asn 64512"
         }
       },
-      "targets": [],
       "tags": [
         "real"
       ],
@@ -1793,7 +1797,6 @@
           "example": "amass intel -asn 64512 -ip"
         }
       },
-      "targets": [],
       "tags": [
         "real"
       ],
@@ -2376,6 +2379,2104 @@
       "author": "outis",
       "created": "2026-12-01",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8XXN2MZB60YTVNVV5K5X7ST",
+      "category": "active-enum",
+      "title": {
+        "uz": "Aktiv rejimda to'g'ridan-to'g'ri DNS tekshiruvi bilan sanash",
+        "en": "Enumerate subdomains in active mode with DNS probing"
+      },
+      "command": "amass enum -active -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv manbalarga qo'shimcha ravishda to'g'ridan-to'g'ri DNS so'rovlari va sertifikat tekshiruvlarini bajaradi. Ochiq indekslarda ko'rinmagan subdomenlarni topishda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Aktiv razvedka usullari va to'g'ridan-to'g'ri DNS so'rovlarini yoqadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            }
+          ],
+          "example": "amass enum -active -d example.com"
+        },
+        "en": {
+          "summary": "Enables active reconnaissance methods such as direct DNS resolution and certificate inspection beyond passive feeds. Useful for uncovering unindexed subdomains.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Enables active probing and direct DNS queries."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            }
+          ],
+          "example": "amass enum -active -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2MZH72GQVZ117WB4M5Q",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Subdomenlarni manbalari va IP manzillari bilan sanash",
+        "en": "Enumerate subdomains with data sources and IP addresses"
+      },
+      "command": "amass enum -passive -src -ip -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv usulda topilgan subdomenlar qaysi manbadan olinganini va ularga bog'langan IP manzillarni ko'rsatadi. Natijalarning ishonchliligini baholashda foydali.",
+          "flags": [
+            {
+              "flag": "-passive",
+              "desc": "Passiv qidiruv rejimini faollashtiradi."
+            },
+            {
+              "flag": "-src",
+              "desc": "Har bir natija qaysi ma'lumot manbasidan topilganini ko'rsatadi."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Aniqlangan subdomenlarning IP manzillarini chiqaradi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            }
+          ],
+          "example": "amass enum -passive -src -ip -d example.com"
+        },
+        "en": {
+          "summary": "Shows which data source discovered each subdomain along with associated IP addresses during passive enumeration. Useful for verifying findings and mapping infrastructure.",
+          "flags": [
+            {
+              "flag": "-passive",
+              "desc": "Enables passive enumeration mode."
+            },
+            {
+              "flag": "-src",
+              "desc": "Displays the data source for each discovered name."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Includes resolved IP addresses in the output."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            }
+          ],
+          "example": "amass enum -passive -src -ip -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2N06A4QK1GVPBFMNW3Z",
+      "category": "active-enum",
+      "title": {
+        "uz": "Wordlist yordamida DNS brute-force bilan subdomen qidirish",
+        "en": "Brute-force subdomains using a custom wordlist"
+      },
+      "command": "amass enum -active -brute -w {{WORDLIST}} -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan wordlist so'zlari asosida DNS brute-force orqali subdomenlarni tekshiradi. Lug'atdagi nomlar bilan yashirin subdomenlarni aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Aktiv DNS tekshiruvlarini faollashtiradi."
+            },
+            {
+              "flag": "-brute",
+              "desc": "DNS brute-force subdomen qidiruvini yoqadi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            }
+          ],
+          "example": "amass enum -active -brute -w /usr/share/wordlists/subdomains.txt -d example.com"
+        },
+        "en": {
+          "summary": "Performs DNS brute-force subdomain discovery using entries from a wordlist. Useful for finding hidden subdomains not listed in public sources.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Enables active DNS resolution."
+            },
+            {
+              "flag": "-brute",
+              "desc": "Turns on DNS brute-force enumeration."
+            },
+            {
+              "flag": "-w",
+              "desc": "Path to the wordlist file."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            }
+          ],
+          "example": "amass enum -active -brute -w /usr/share/wordlists/subdomains.txt -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2N08CWG0PGXAP042S9P",
+      "category": "active-enum",
+      "title": {
+        "uz": "Rekursiv brute-force va DNS tezligini nazorat qilib sanash",
+        "en": "Run recursive brute-force with DNS query rate limiting"
+      },
+      "command": "amass enum -active -brute -min-for-recursive 2 -dns-qps 100 -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chuqurroq ichki subdomenlarni rekursiv brute-force qiladi va sekundiga maksimal DNS so'rovlar sonini cheklaydi. DNS serverni haddan tashqari yuklamaslik uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Aktiv DNS so'rovlarini yoqadi."
+            },
+            {
+              "flag": "-brute",
+              "desc": "Brute-force rejimini yoqadi."
+            },
+            {
+              "flag": "-min-for-recursive",
+              "desc": "Rekursiv brute-force boshlanishi uchun minimal topilgan subdomenlar soni."
+            },
+            {
+              "flag": "-dns-qps",
+              "desc": "Sekundiga ruxsat etilgan maksimal DNS so'rovlari soni."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            }
+          ],
+          "example": "amass enum -active -brute -min-for-recursive 2 -dns-qps 100 -d example.com"
+        },
+        "en": {
+          "summary": "Performs recursive brute-force for nested subdomains while capping DNS queries per second. Useful for thorough enumeration without overwhelming resolvers or targets.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Enables active DNS probing."
+            },
+            {
+              "flag": "-brute",
+              "desc": "Enables brute-force subdomain discovery."
+            },
+            {
+              "flag": "-min-for-recursive",
+              "desc": "Minimum discovered subdomains threshold before recursing deeper."
+            },
+            {
+              "flag": "-dns-qps",
+              "desc": "Maximum DNS queries per second."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            }
+          ],
+          "example": "amass enum -active -brute -min-for-recursive 2 -dns-qps 100 -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2N1A4Y0MPXN8H0D1N9R",
+      "category": "viz-output",
+      "title": {
+        "uz": "Natijalarni JSON formatida faylga saqlash",
+        "en": "Save enumeration results to a JSON file"
+      },
+      "command": "amass enum -d {{DOMAIN}} -json {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan subdomenlar, IP manzillar va manbalarni strukturalangan JSON formatida faylga yozadi. Natijalarni skript yoki boshqa vositalarda qayta ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-json",
+              "desc": "JSON natijalar yoziladigan fayl yo'li."
+            }
+          ],
+          "example": "amass enum -d example.com -json results.json"
+        },
+        "en": {
+          "summary": "Writes discovered subdomains, IPs, and metadata in structured JSON format to a file. Useful for automated pipelines and downstream tooling.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            },
+            {
+              "flag": "-json",
+              "desc": "Output file path for JSON records."
+            }
+          ],
+          "example": "amass enum -d example.com -json results.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2N1MBAABK8CV5PVPP49",
+      "category": "intel",
+      "title": {
+        "uz": "ASN raqami bo'yicha domen va IP diapazonlarni aniqlash",
+        "en": "Enumerate domains and IP addresses from an ASN"
+      },
+      "command": "amass intel -active -asn 12345 -ip",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan ASN raqamiga tegishli domenlar, tarmoq diapazonlari va IP manzillarni aniqlaydi. Tashkilotning tarmoq infratuzilmasini xaritalashda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Aktiv tekshiruv va rezolyutsiyani yoqadi."
+            },
+            {
+              "flag": "-asn",
+              "desc": "Tekshiriladigan Autonomous System Number (ASN)."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Topilgan natijalar bilan birga IP manzillarni ko'rsatadi."
+            }
+          ],
+          "example": "amass intel -active -asn 12345 -ip"
+        },
+        "en": {
+          "summary": "Discovers associated domains, IP ranges, and resolved IP addresses belonging to a target Autonomous System Number. Useful for mapping organization-owned IP space.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Enables active probing."
+            },
+            {
+              "flag": "-asn",
+              "desc": "Target Autonomous System Number."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Displays associated IP addresses."
+            }
+          ],
+          "example": "amass intel -active -asn 12345 -ip"
+        }
+      },
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2N1QYR9RC6JPF8VK2WP",
+      "category": "active-enum",
+      "title": {
+        "uz": "Domenlar fayli va portlar bilan aktiv sanash",
+        "en": "Run active enumeration from a domain list with specific ports"
+      },
+      "command": "amass enum -active -df {{FILE}} -p {{PORTS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi bir nechta domenlar bo'yicha aktiv skan o'tkazadi, ko'rsatilgan portlarni tekshiradi va natijalarni faylga yozadi. Katta ko'lamli auditlarda qulay.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Aktiv tekshiruv va port/sertifikat tahlilini yoqadi."
+            },
+            {
+              "flag": "-df",
+              "desc": "Maqsad domenlar ro'yxati joylashgan fayl yo'li."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan portlar ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish natijalari saqlanadigan fayl yo'li."
+            }
+          ],
+          "example": "amass enum -active -df domains.txt -p 80,443,8080 -o amass_out.txt"
+        },
+        "en": {
+          "summary": "Actively enumerates root domains from a file across specified ports and writes findings to an output file. Useful for multi-domain assessments.",
+          "flags": [
+            {
+              "flag": "-active",
+              "desc": "Enables active reconnaissance methods."
+            },
+            {
+              "flag": "-df",
+              "desc": "Path to file containing root domain names."
+            },
+            {
+              "flag": "-p",
+              "desc": "Comma-separated list of ports to check."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path for discovered results."
+            }
+          ],
+          "example": "amass enum -active -df domains.txt -p 80,443,8080 -o amass_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXN2N1WHAE9JNG5Z3JFB3S",
+      "category": "intel",
+      "title": {
+        "uz": "Reverse WHOIS orqali bog'liq domenlarni aniqlash",
+        "en": "Discover related root domains via reverse WHOIS"
+      },
+      "command": "amass intel -whois -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "WHOIS ma'lumotlari asosida bir xil tashkilot yoki kontaktlarga tegishli qo'shimcha domenlarni qidiradi. Hujum yuzasini kengaytirishning boshlang'ich bosqichida ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-whois",
+              "desc": "Reverse WHOIS qidiruvini faollashtiradi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Boshlang'ich maqsad domen nomi."
+            }
+          ],
+          "example": "amass intel -whois -d example.com"
+        },
+        "en": {
+          "summary": "Performs reverse WHOIS lookups to identify additional root domains associated with the same registrant or organization. Useful early in external reconnaissance.",
+          "flags": [
+            {
+              "flag": "-whois",
+              "desc": "Enables reverse WHOIS lookups."
+            },
+            {
+              "flag": "-d",
+              "desc": "Starting target domain name."
+            }
+          ],
+          "example": "amass intel -whois -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRJM0P09GJ9PV97PT5Y",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Faqat tanlangan manbalar bilan passiv qidiruv",
+        "en": "Run passive enumeration using specific sources"
+      },
+      "command": "amass enum -passive -include CRTsh,HackerTarget -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat belgilangan OSINT manbalaridan foydalanadi. Tezkor va maqsadli tekshiruvlarda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-include",
+              "desc": "Faqat ko'rsatilgan manbalarni ishlatadi."
+            }
+          ],
+          "example": "amass enum -passive -include CRTsh,HackerTarget -d example.com"
+        },
+        "en": {
+          "summary": "Queries only selected passive sources. Useful for focused checks.",
+          "flags": [
+            {
+              "flag": "-include",
+              "desc": "Restricts queries to named sources."
+            }
+          ],
+          "example": "amass enum -passive -include CRTsh,HackerTarget -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRK0J3PTGE2XY6S56DD",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Konfiguratsiya va resolver fayli bilan sanash",
+        "en": "Enumerate with custom config and resolver files"
+      },
+      "command": "amass enum -passive -config {{FILE}} -rf {{FILE}} -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "API kalitlari va maxsus DNS resolverlarni fayl orqali ulaydi. Kengaytirilgan muhitlarda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Konfiguratsiya fayli yo'li."
+            },
+            {
+              "flag": "-rf",
+              "desc": "DNS resolverlar ro'yxati fayli."
+            }
+          ],
+          "example": "amass enum -passive -config config.yaml -rf resolvers.txt -d example.com"
+        },
+        "en": {
+          "summary": "Loads API credentials and resolver lists from files. Useful for customized setups.",
+          "flags": [
+            {
+              "flag": "-config",
+              "desc": "Path to configuration file."
+            },
+            {
+              "flag": "-rf",
+              "desc": "Path to resolver list file."
+            }
+          ],
+          "example": "amass enum -passive -config config.yaml -rf resolvers.txt -d example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRKMK8QS3JFH7M3P8MR",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Ayrim manbalarni chiqarib tashlab sanash",
+        "en": "Exclude specific data sources during enumeration"
+      },
+      "command": "amass enum -passive -exclude AlienVault -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin yoki keraksiz manbalarni o'chirib qidiradi. Jarayonni tezlashtirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-exclude",
+              "desc": "Ko'rsatilgan manbalarni o'tkazib yuboradi."
+            }
+          ],
+          "example": "amass enum -passive -exclude AlienVault -d example.com"
+        },
+        "en": {
+          "summary": "Skips designated sources during discovery. Helpful for speed tuning.",
+          "flags": [
+            {
+              "flag": "-exclude",
+              "desc": "Excludes named data sources."
+            }
+          ],
+          "example": "amass enum -passive -exclude AlienVault -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRMCXEYSH1QE9FRDCXW",
+      "category": "active-enum",
+      "title": {
+        "uz": "Wildcard DNS yozuvlarini aniqlab filtrlash",
+        "en": "Detect and filter wildcard DNS responses"
+      },
+      "command": "amass enum -active -d {{DOMAIN}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil (verbose) ma'lumotlar bilan aktiv tekshiruv o'tkazadi. Jarayonni kuzatishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil jarayon xabarlarini chiqaradi."
+            }
+          ],
+          "example": "amass enum -active -d example.com -v"
+        },
+        "en": {
+          "summary": "Runs active enumeration with verbose diagnostic output. Useful for monitoring progress.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            }
+          ],
+          "example": "amass enum -active -d example.com -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRMD5HM3XRMMMT1MH4R",
+      "category": "active-enum",
+      "title": {
+        "uz": "Tashqarida qoladigan subdomenlarni ko'rsatib sanash",
+        "en": "Enumerate and display out-of-scope subdomains"
+      },
+      "command": "amass enum -active -nocolor -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ranglarsiz formatda aktiv sanash natijalarini chiqaradi. Loglarni faylga yo'naltirishda qulay.",
+          "flags": [
+            {
+              "flag": "-nocolor",
+              "desc": "ANSI rang kodlarini o'chiradi."
+            }
+          ],
+          "example": "amass enum -active -nocolor -d example.com"
+        },
+        "en": {
+          "summary": "Outputs active enumeration results without color codes. Helpful for plain text logging.",
+          "flags": [
+            {
+              "flag": "-nocolor",
+              "desc": "Disables terminal color output."
+            }
+          ],
+          "example": "amass enum -active -nocolor -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRNDJT9W5F0SC2DWJN9",
+      "category": "active-enum",
+      "title": {
+        "uz": "IP diapazon bo'yicha aktiv infratuzilmani tekshirish",
+        "en": "Probe infrastructure across a CIDR range"
+      },
+      "command": "amass enum -active -cidr {{CIDR}} -ip",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR tarmoq blokidagi hostlar va IP ma'lumotlarini tekshiradi. Tarmoq segmentini o'rganishda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Tekshiriladigan CIDR tarmoq diapazoni."
+            }
+          ],
+          "example": "amass enum -active -cidr 10.0.0.0/24 -ip"
+        },
+        "en": {
+          "summary": "Enumerates assets and IPs within a CIDR range. Useful for network segment mapping.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR block."
+            }
+          ],
+          "example": "amass enum -active -cidr 10.0.0.0/24 -ip"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRNR70EVC7YKR0CKP74",
+      "category": "intel",
+      "title": {
+        "uz": "CIDR diapazoni bo'yicha razvedka ma'lumotlarini yig'ish",
+        "en": "Gather intelligence across a CIDR range"
+      },
+      "command": "amass intel -cidr {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "CIDR bloki bilan bog'liq tarmoq va domen yozuvlarini aniqlaydi. Tarmoq ko'lamini baholashda foydali.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Razvedka o'tkaziladigan CIDR diapazoni."
+            }
+          ],
+          "example": "amass intel -cidr 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Identifies associated assets within a CIDR block. Useful for scoping IP ranges.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR subnet."
+            }
+          ],
+          "example": "amass intel -cidr 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRNTFZE8AQCD6X6YSVJ",
+      "category": "intel",
+      "title": {
+        "uz": "IP manzil bo'yicha bog'liq resurslarni aniqlash",
+        "en": "Gather intelligence from a target IP address"
+      },
+      "command": "amass intel -addr {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP manzil atrofidagi tarmoq va domen ma'lumotlarini qidiradi. Host infratuzilmasini aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-addr",
+              "desc": "Tekshiriladigan IP manzil."
+            }
+          ],
+          "example": "amass intel -addr 10.0.0.1"
+        },
+        "en": {
+          "summary": "Collects network and domain intelligence tied to an IP address. Useful for host mapping.",
+          "flags": [
+            {
+              "flag": "-addr",
+              "desc": "Target IP address."
+            }
+          ],
+          "example": "amass intel -addr 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXNXRPV1JQYZAJNFAVVNBT",
+      "category": "viz-output",
+      "title": {
+        "uz": "D3 grafik vizualizatsiya faylini yaratish",
+        "en": "Generate a D3 graph visualization file"
+      },
+      "command": "amass viz -d3 -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen va subdomenlar o'rtasidagi bog'lanishlarni interaktiv D3 grafik ko'rinishida saqlaydi. Tahlilni vizual ko'rishda qulay.",
+          "flags": [
+            {
+              "flag": "-d3",
+              "desc": "D3 HTML vizualizatsiya formatini tanlaydi."
+            }
+          ],
+          "example": "amass viz -d3 -d example.com -o graph.html"
+        },
+        "en": {
+          "summary": "Creates an interactive D3 graph of discovered asset relationships. Useful for visual review.",
+          "flags": [
+            {
+              "flag": "-d3",
+              "desc": "Selects D3 visualization output."
+            }
+          ],
+          "example": "amass viz -d3 -d example.com -o graph.html"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW4ADES56BSN6ZD65ZB",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Ma'lumotlar bazasidan domen bo'yicha saqlangan subdomenlarni ko'rish",
+        "en": "Query stored subdomains for a domain from database"
+      },
+      "command": "amass db -show -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldingi skanlar natijasida saqlangan subdomen yozuvlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Saqlangan yozuvlarni ko'rsatadi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            }
+          ],
+          "example": "amass db -show -d example.com"
+        },
+        "en": {
+          "summary": "Displays previously stored subdomain records from the database.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Shows stored enumeration records."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain name."
+            }
+          ],
+          "example": "amass db -show -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW5KCS1DA67WP3QE09H",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Ma'lumotlar bazasidagi barcha domenlar ro'yxatini chiqarish",
+        "en": "List all domains stored in the database"
+      },
+      "command": "amass db -names",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal ma'lumotlar bazasida mavjud domen nomlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-names",
+              "desc": "Saqlangan domenlar ro'yxatini chiqaradi."
+            }
+          ],
+          "example": "amass db -names"
+        },
+        "en": {
+          "summary": "Prints all domain names recorded in the local database.",
+          "flags": [
+            {
+              "flag": "-names",
+              "desc": "Lists stored domain names."
+            }
+          ],
+          "example": "amass db -names"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW5WFXDVBBH0EDKXPD7",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Maxsus ma'lumotlar bazasi katalogi bilan so'rov yuborish",
+        "en": "Query records using a custom database directory"
+      },
+      "command": "amass db -dir {{FILE}} -show -ip -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan katalogdagi bazadan IP ma'lumotlari bilan natijalarni oladi.",
+          "flags": [
+            {
+              "flag": "-dir",
+              "desc": "Ma'lumotlar bazasi katalogi yo'li."
+            },
+            {
+              "flag": "-ip",
+              "desc": "IP manzillarni qo'shadi."
+            }
+          ],
+          "example": "amass db -dir /tmp/amass_db -show -ip -d example.com"
+        },
+        "en": {
+          "summary": "Reads stored results with IPs from a specified database path.",
+          "flags": [
+            {
+              "flag": "-dir",
+              "desc": "Path to database directory."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Includes resolved IPs."
+            }
+          ],
+          "example": "amass db -dir /tmp/amass_db -show -ip -d example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW6GXR7G42MXVEYQQT4",
+      "category": "active-enum",
+      "title": {
+        "uz": "Wildcard subdomenlarni ko'rsatib aktiv tekshirish",
+        "en": "Include wildcard subdomains during active enumeration"
+      },
+      "command": "amass enum -active -wildcards -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard DNS yozuvlari bilan bog'liq nomlarni ham chiqaradi.",
+          "flags": [
+            {
+              "flag": "-wildcards",
+              "desc": "Wildcard subdomenlarni ko'rsatadi."
+            }
+          ],
+          "example": "amass enum -active -wildcards -d example.com"
+        },
+        "en": {
+          "summary": "Displays discovered names associated with wildcard DNS entries.",
+          "flags": [
+            {
+              "flag": "-wildcards",
+              "desc": "Shows wildcard subdomains."
+            }
+          ],
+          "example": "amass enum -active -wildcards -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW6TMPY4ZGE45188KNY",
+      "category": "active-enum",
+      "title": {
+        "uz": "Maksimal skan davomiyligini cheklab aktiv sanash",
+        "en": "Run active enumeration with a maximum duration limit"
+      },
+      "command": "amass enum -active -timeout 30 -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sanash jarayonini belgilangan vaqt (daqiqa) bilan cheklaydi.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "Maksimal ishlash vaqti (daqiqada)."
+            }
+          ],
+          "example": "amass enum -active -timeout 30 -d example.com"
+        },
+        "en": {
+          "summary": "Caps enumeration runtime to a set duration in minutes.",
+          "flags": [
+            {
+              "flag": "-timeout",
+              "desc": "Maximum runtime in minutes."
+            }
+          ],
+          "example": "amass enum -active -timeout 30 -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW7B75VDV7Q4XJPBVXC",
+      "category": "intel",
+      "title": {
+        "uz": "Tashkilot nomi bo'yicha domenlarni qidirish",
+        "en": "Search root domains by organization name"
+      },
+      "command": "amass intel -org example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan tashkilot yoki identifikatorga bog'liq domenlarni izlaydi.",
+          "flags": [
+            {
+              "flag": "-org",
+              "desc": "Qidiruv uchun tashkilot nomi."
+            }
+          ],
+          "example": "amass intel -org example.com"
+        },
+        "en": {
+          "summary": "Looks up domains linked to a given organization identifier.",
+          "flags": [
+            {
+              "flag": "-org",
+              "desc": "Organization name to query."
+            }
+          ],
+          "example": "amass intel -org example.com"
+        }
+      },
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW7MMXFHP82D85K59AF",
+      "category": "active-enum",
+      "title": {
+        "uz": "Ko'p DNS so'rov tezligi bilan tezkor aktiv sanash",
+        "en": "Run fast active enumeration with higher DNS QPS"
+      },
+      "command": "amass enum -active -dns-qps 250 -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlar oqimini oshirib skanni tezlashtiradi.",
+          "flags": [
+            {
+              "flag": "-dns-qps",
+              "desc": "Sekundiga DNS so'rovlar chegarasi."
+            }
+          ],
+          "example": "amass enum -active -dns-qps 250 -d example.com"
+        },
+        "en": {
+          "summary": "Increases DNS query throughput to speed up active resolution.",
+          "flags": [
+            {
+              "flag": "-dns-qps",
+              "desc": "Queries per second cap."
+            }
+          ],
+          "example": "amass enum -active -dns-qps 250 -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW81JJZSTWHM5SBA1DZ",
+      "category": "viz-output",
+      "title": {
+        "uz": "Maltego formatida grafigik ma'lumotlarni eksport qilish",
+        "en": "Export graph data in Maltego format"
+      },
+      "command": "amass viz -maltego -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan obyektlar va aloqalarni Maltego formatida saqlaydi.",
+          "flags": [
+            {
+              "flag": "-maltego",
+              "desc": "Maltego eksport formatini tanlaydi."
+            }
+          ],
+          "example": "amass viz -maltego -d example.com -o maltego.csv"
+        },
+        "en": {
+          "summary": "Exports discovered entities and relationships for Maltego.",
+          "flags": [
+            {
+              "flag": "-maltego",
+              "desc": "Selects Maltego output format."
+            }
+          ],
+          "example": "amass viz -maltego -d example.com -o maltego.csv"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXPFW86BTZRKJERQE37Z3V",
+      "category": "intel",
+      "title": {
+        "uz": "Domenlar faylidan kengaytirilgan razvedka ma'lumotlarini olish",
+        "en": "Gather intelligence from a file of domains"
+      },
+      "command": "amass intel -df {{FILE}} -whois -ip",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domenlar uchun WHOIS va IP ma'lumotlarini yig'adi.",
+          "flags": [
+            {
+              "flag": "-df",
+              "desc": "Domenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-whois",
+              "desc": "WHOIS ma'lumotlarini tekshiradi."
+            }
+          ],
+          "example": "amass intel -df domains.txt -whois -ip"
+        },
+        "en": {
+          "summary": "Collects WHOIS and IP details across root domains listed in a file.",
+          "flags": [
+            {
+              "flag": "-df",
+              "desc": "Domain list file path."
+            },
+            {
+              "flag": "-whois",
+              "desc": "Enables WHOIS lookup."
+            }
+          ],
+          "example": "amass intel -df domains.txt -whois -ip"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73FC1SE0D05RSDC9KKW",
+      "category": "active-enum",
+      "title": {
+        "uz": "Maxsus DNS serverlar bilan aktiv subdomen qidirish",
+        "en": "Enumerate subdomains using custom DNS servers"
+      },
+      "command": "amass enum -active -r 10.0.0.1,10.0.0.2 -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan DNS resolverlar orqali subdomenlarni tekshiradi. Lokal yoki maxsus DNS siyosatlarini sinashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Vergul bilan ajratilgan DNS resolver IP manzillari."
+            }
+          ],
+          "example": "amass enum -active -r 10.0.0.1,10.0.0.2 -d example.com"
+        },
+        "en": {
+          "summary": "Resolves candidate names against specified DNS servers. Useful when testing custom or internal DNS resolvers.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Comma-separated list of DNS resolver IP addresses."
+            }
+          ],
+          "example": "amass enum -active -r 10.0.0.1,10.0.0.2 -d example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73GZ2RM0265VDD7JKHT",
+      "category": "active-enum",
+      "title": {
+        "uz": "Mavjud subdomenlar ro'yxatini qayta tekshirish va boyitish",
+        "en": "Re-verify and enrich known subdomains from a file"
+      },
+      "command": "amass enum -active -nf {{FILE}} -ip -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda berilgan mavjud subdomenlarni qayta tekshiradi va IP ma'lumotlarini yangilaydi.",
+          "flags": [
+            {
+              "flag": "-nf",
+              "desc": "Oldindan topilgan subdomenlar fayli yo'li."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Aniqlangan IP manzillarni chiqaradi."
+            }
+          ],
+          "example": "amass enum -active -nf subs.txt -ip -d example.com"
+        },
+        "en": {
+          "summary": "Re-probes subdomains supplied in a file and updates resolved IP data.",
+          "flags": [
+            {
+              "flag": "-nf",
+              "desc": "Path to file containing known subdomain names."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Includes resolved IP addresses."
+            }
+          ],
+          "example": "amass enum -active -nf subs.txt -ip -d example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73HPCET932KEY8BZS1W",
+      "category": "active-enum",
+      "title": {
+        "uz": "Katta domenlar uchun tezlikni oshirib aktiv sanash",
+        "en": "Run high-throughput active enumeration for large scopes"
+      },
+      "command": "amass enum -active -brute -w {{WORDLIST}} -dns-qps 500 -o {{OUTPUT}} -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yuqori DNS so'rov tezligi va wordlist bilan keng ko'lamli brute-force bajarib natijani faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-dns-qps",
+              "desc": "Sekundiga DNS so'rovlar chegarasi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl yo'li."
+            }
+          ],
+          "example": "amass enum -active -brute -w subs.txt -dns-qps 500 -o out.txt -d example.com"
+        },
+        "en": {
+          "summary": "Runs wordlist brute-force at elevated DNS query rates and saves results to a file.",
+          "flags": [
+            {
+              "flag": "-dns-qps",
+              "desc": "Maximum DNS queries per second."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "amass enum -active -brute -w subs.txt -dns-qps 500 -o out.txt -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73JSHJBEYMVCRSMMN34",
+      "category": "intel",
+      "title": {
+        "uz": "ASN va CIDR ma'lumotlarini birgalikda qidirish",
+        "en": "Combine ASN and CIDR lookups for infrastructure discovery"
+      },
+      "command": "amass intel -active -asn 12345 -cidr {{CIDR}} -ip",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan ASN va CIDR diapazoni bo'yicha aktiv razvedka o'tkazib bog'liq IP va domenlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-asn",
+              "desc": "Tekshiriladigan ASN raqami."
+            },
+            {
+              "flag": "-cidr",
+              "desc": "Tekshiriladigan CIDR blok."
+            }
+          ],
+          "example": "amass intel -active -asn 12345 -cidr 10.0.0.0/24 -ip"
+        },
+        "en": {
+          "summary": "Performs active intelligence gathering across both an ASN and a CIDR block.",
+          "flags": [
+            {
+              "flag": "-asn",
+              "desc": "Target Autonomous System Number."
+            },
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR subnet."
+            }
+          ],
+          "example": "amass intel -active -asn 12345 -cidr 10.0.0.0/24 -ip"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73JXDK9PGVQ2G0JJ3QE",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Faqat passiv manbalardan natijani JSON faylga chiqarish",
+        "en": "Export passive enumeration output to a JSON file"
+      },
+      "command": "amass enum -passive -src -json {{OUTPUT}} -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv usulda topilgan subdomenlarni manbalari bilan birga JSON formatida faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-passive",
+              "desc": "Faqat passiv manbalardan foydalanadi."
+            },
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish fayli yo'li."
+            }
+          ],
+          "example": "amass enum -passive -src -json passive.json -d example.com"
+        },
+        "en": {
+          "summary": "Saves passively discovered subdomains and source metadata as JSON.",
+          "flags": [
+            {
+              "flag": "-passive",
+              "desc": "Uses passive sources only."
+            },
+            {
+              "flag": "-json",
+              "desc": "Output JSON file path."
+            }
+          ],
+          "example": "amass enum -passive -src -json passive.json -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73KMY5X5KDFVG719VR3",
+      "category": "intel",
+      "title": {
+        "uz": "Domenlar fayli bo'yicha passiv razvedka ma'lumotlarini yig'ish",
+        "en": "Collect passive intelligence for domains listed in a file"
+      },
+      "command": "amass intel -df {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domenlar ro'yxati uchun razvedka ma'lumotlarini yig'ib natijani faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-df",
+              "desc": "Domenlar ro'yxati fayli yo'li."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl yo'li."
+            }
+          ],
+          "example": "amass intel -df domains.txt -o intel_out.txt"
+        },
+        "en": {
+          "summary": "Gathers intelligence across root domains from a file and writes output to disk.",
+          "flags": [
+            {
+              "flag": "-df",
+              "desc": "Path to domain list file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "amass intel -df domains.txt -o intel_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73M41GVCCGAP3Z6BRYF",
+      "category": "viz-output",
+      "title": {
+        "uz": "Ma'lumotlar bazasidan natijalarni faylga eksport qilish",
+        "en": "Export stored database results to a file"
+      },
+      "command": "amass db -show -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bazadagi saqlangan subdomenlarni faylga eksport qiladi. Qayta skan qilmasdan tez natija olishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Saqlangan natijalarni chiqaradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "amass db -show -d example.com -o stored.txt"
+        },
+        "en": {
+          "summary": "Exports stored subdomain records from the database into an output file.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Outputs stored records."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "amass db -show -d example.com -o stored.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73M5G2K1JEZSM0R4ZN3",
+      "category": "viz-output",
+      "title": {
+        "uz": "Ma'lumotlar bazasidan batafsil yozuvlarni ko'rsatish",
+        "en": "Show detailed enumeration records from the database"
+      },
+      "command": "amass db -show -src -ip -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bazadagi saqlangan subdomenlarni manbalari va IP manzillari bilan birga chiqaradi.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Bazadagi yozuvlarni ko'rsatadi."
+            },
+            {
+              "flag": "-src",
+              "desc": "Manba nomini qo'shadi."
+            },
+            {
+              "flag": "-ip",
+              "desc": "IP manzillarni qo'shadi."
+            }
+          ],
+          "example": "amass db -show -src -ip -d example.com"
+        },
+        "en": {
+          "summary": "Displays stored database records along with discovery sources and IP addresses.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Displays stored records."
+            },
+            {
+              "flag": "-src",
+              "desc": "Includes data sources."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Includes IP addresses."
+            }
+          ],
+          "example": "amass db -show -src -ip -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQ73N5FXJP57VH0XJT4ZN",
+      "category": "viz-output",
+      "title": {
+        "uz": "Vizualizatsiya uchun ma'lumotlar bazasi katalogini ko'rsatish",
+        "en": "Generate D3 visualization using a custom database path"
+      },
+      "command": "amass viz -d3 -dir {{FILE}} -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan bazadan D3 interaktiv grafik faylini yaratadi.",
+          "flags": [
+            {
+              "flag": "-d3",
+              "desc": "D3 vizualizatsiya formatini tanlaydi."
+            },
+            {
+              "flag": "-dir",
+              "desc": "Ma'lumotlar bazasi katalogi yo'li."
+            }
+          ],
+          "example": "amass viz -d3 -dir /tmp/amass_db -d example.com -o map.html"
+        },
+        "en": {
+          "summary": "Builds an interactive D3 graph from a specified Amass database directory.",
+          "flags": [
+            {
+              "flag": "-d3",
+              "desc": "Selects D3 visualization output."
+            },
+            {
+              "flag": "-dir",
+              "desc": "Path to Amass database directory."
+            }
+          ],
+          "example": "amass viz -d3 -dir /tmp/amass_db -d example.com -o map.html"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMM0S2HDTN0R9XYAN02",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Passiv sanashda faqat IP manzillarni chiqarish",
+        "en": "Show IP addresses during passive enumeration"
+      },
+      "command": "amass enum -passive -ip -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Passiv manbalardan topilgan subdomenlarga mos IP manzillarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-ip",
+              "desc": "IP manzillarni chiqaradi."
+            }
+          ],
+          "example": "amass enum -passive -ip -d example.com"
+        },
+        "en": {
+          "summary": "Displays resolved IP addresses alongside passively discovered names.",
+          "flags": [
+            {
+              "flag": "-ip",
+              "desc": "Includes IP addresses in output."
+            }
+          ],
+          "example": "amass enum -passive -ip -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMM50M1QESYVHNMTSZX",
+      "category": "passive-enum",
+      "title": {
+        "uz": "Passiv sanashda manbalar nomini ko'rsatish",
+        "en": "Display source names in passive enumeration"
+      },
+      "command": "amass enum -passive -src -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir subdomen qaysi ma'lumot manbasidan topilganini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-src",
+              "desc": "Manba nomini chiqaradi."
+            }
+          ],
+          "example": "amass enum -passive -src -d example.com"
+        },
+        "en": {
+          "summary": "Shows the originating data source for each discovered subdomain.",
+          "flags": [
+            {
+              "flag": "-src",
+              "desc": "Displays data sources."
+            }
+          ],
+          "example": "amass enum -passive -src -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMN1GYDBSXNMSQXX2WW",
+      "category": "active-enum",
+      "title": {
+        "uz": "Aktiv sanash natijalarini JSON faylga saqlash",
+        "en": "Save active enumeration results as JSON"
+      },
+      "command": "amass enum -active -d {{DOMAIN}} -json {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aktiv rejimda olingan subdomen va tarmoq ma'lumotlarini JSON faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish fayli yo'li."
+            }
+          ],
+          "example": "amass enum -active -d example.com -json active.json"
+        },
+        "en": {
+          "summary": "Exports active enumeration data in JSON format to a file.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSON output file path."
+            }
+          ],
+          "example": "amass enum -active -d example.com -json active.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMNHXJSVX5MCS5ZDMFA",
+      "category": "active-enum",
+      "title": {
+        "uz": "Aktiv sanashda manbalar va IP ma'lumotlarini chiqarish",
+        "en": "Include sources and IPs during active enumeration"
+      },
+      "command": "amass enum -active -src -ip -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aktiv tekshiruv natijalarini manbalari va IP manzillari bilan birga ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-src",
+              "desc": "Manbalarni ko'rsatadi."
+            },
+            {
+              "flag": "-ip",
+              "desc": "IP manzillarni ko'rsatadi."
+            }
+          ],
+          "example": "amass enum -active -src -ip -d example.com"
+        },
+        "en": {
+          "summary": "Outputs active enumeration findings with sources and IP addresses.",
+          "flags": [
+            {
+              "flag": "-src",
+              "desc": "Shows sources."
+            },
+            {
+              "flag": "-ip",
+              "desc": "Shows IP addresses."
+            }
+          ],
+          "example": "amass enum -active -src -ip -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMPAJ5DR6NWTZ5ZE3YK",
+      "category": "intel",
+      "title": {
+        "uz": "CIDR diapazoni bo'yicha razvedka ma'lumotini faylga saqlash",
+        "en": "Save CIDR intelligence lookup results to a file"
+      },
+      "command": "amass intel -cidr {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR tarmoq bloki bo'yicha razvedka natijalarini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Maqsad CIDR diapazoni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "amass intel -cidr 10.0.0.0/24 -o cidr_intel.txt"
+        },
+        "en": {
+          "summary": "Writes intelligence results for a CIDR block to an output file.",
+          "flags": [
+            {
+              "flag": "-cidr",
+              "desc": "Target CIDR subnet."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "amass intel -cidr 10.0.0.0/24 -o cidr_intel.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMPDD4R121VKS7SYXXY",
+      "category": "intel",
+      "title": {
+        "uz": "IP manzil bo'yicha razvedka natijasini faylga saqlash",
+        "en": "Save IP intelligence lookup results to a file"
+      },
+      "command": "amass intel -addr {{IP}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP manzilga bog'liq razvedka ma'lumotlarini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-addr",
+              "desc": "Maqsad IP manzil."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "amass intel -addr 10.0.0.1 -o ip_intel.txt"
+        },
+        "en": {
+          "summary": "Writes intelligence gathered for a target IP address to a file.",
+          "flags": [
+            {
+              "flag": "-addr",
+              "desc": "Target IP address."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "amass intel -addr 10.0.0.1 -o ip_intel.txt"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMQ5E1VG37JESEYDB6P",
+      "category": "viz-output",
+      "title": {
+        "uz": "Ma'lumotlar bazasidan manbalar bilan subdomenlarni ko'rish",
+        "en": "View stored subdomains with sources from database"
+      },
+      "command": "amass db -show -src -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bazadagi yozuvlarni qaysi manbadan olingani bilan birga chiqaradi.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Saqlangan yozuvlarni ko'rsatadi."
+            },
+            {
+              "flag": "-src",
+              "desc": "Manba nomlarini ko'rsatadi."
+            }
+          ],
+          "example": "amass db -show -src -d example.com"
+        },
+        "en": {
+          "summary": "Displays stored database entries along with their discovery sources.",
+          "flags": [
+            {
+              "flag": "-show",
+              "desc": "Shows stored records."
+            },
+            {
+              "flag": "-src",
+              "desc": "Includes source names."
+            }
+          ],
+          "example": "amass db -show -src -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMQYN9TTJ9K0GHX7B0J",
+      "category": "intel",
+      "title": {
+        "uz": "Reverse WHOIS natijalarini faylga eksport qilish",
+        "en": "Export reverse WHOIS results to a file"
+      },
+      "command": "amass intel -whois -d {{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Reverse WHOIS orqali topilgan domenlarni matn fayliga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-whois",
+              "desc": "Reverse WHOIS qidiruvini yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "amass intel -whois -d example.com -o whois_domains.txt"
+        },
+        "en": {
+          "summary": "Saves root domains discovered via reverse WHOIS to a file.",
+          "flags": [
+            {
+              "flag": "-whois",
+              "desc": "Enables reverse WHOIS lookups."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "amass intel -whois -d example.com -o whois_domains.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8XXQQMR81PRZRF00R7ETFA8",
+      "category": "viz-output",
+      "title": {
+        "uz": "Maxsus bazadan saqlangan domenlar ro'yxatini ko'rish",
+        "en": "List domains stored in a custom database path"
+      },
+      "command": "amass db -dir {{FILE}} -names",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan ma'lumotlar bazasi katalogidagi domen nomlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-dir",
+              "desc": "Ma'lumotlar bazasi katalogi yo'li."
+            },
+            {
+              "flag": "-names",
+              "desc": "Domen nomlarini ro'yxatlaydi."
+            }
+          ],
+          "example": "amass db -dir /tmp/amass_db -names"
+        },
+        "en": {
+          "summary": "Lists domain names stored in a specified Amass database directory.",
+          "flags": [
+            {
+              "flag": "-dir",
+              "desc": "Database directory path."
+            },
+            {
+              "flag": "-names",
+              "desc": "Lists stored domain names."
+            }
+          ],
+          "example": "amass db -dir /tmp/amass_db -names"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
