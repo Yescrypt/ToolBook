@@ -102,7 +102,7 @@ func fetchIcon(ctx context.Context, client *http.Client, u *url.URL) ([]byte, er
 		return nil, err
 	}
 	req.Header.Set("User-Agent", "ToolBook")
-	req.Header.Set("Accept", "image/png,image/webp,image/svg+xml,*/*;q=0.5")
+	req.Header.Set("Accept", "image/png,image/webp,image/svg+xml,image/jpeg,image/gif,*/*;q=0.5")
 	resp, err := client.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("could not download the image: %w", unwrapURLError(err))

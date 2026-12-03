@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CheckCircle2, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2, Plus, Trash2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { osKey } from '@/lib/labels';
 import { ApiError } from '@/lib/api';
@@ -113,6 +113,16 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
     setInstall((prev) => prev.map((row, idx) => (idx === i ? { ...row, ...patchRow } : row)));
   }
 
+  function moveInstallRow(i: number, d: -1 | 1) {
+    setInstall((prev) => {
+      const j = i + d;
+      if (j < 0 || j >= prev.length) return prev;
+      const next = [...prev];
+      [next[i], next[j]] = [next[j]!, next[i]!];
+      return next;
+    });
+  }
+
   function removeInstallRow(i: number) {
     setInstall((prev) => prev.filter((_, idx) => idx !== i));
   }
@@ -133,7 +143,10 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
     if (isEdit) {
       const { slug: _slug, section: _section, ...editable } = body; // the server rejects both on PATCH
       patch.mutate(editable, {
-        onSuccess: () => router.push(`/tool?slug=${encodeURIComponent(slug)}`),
+        onSuccess: () => {
+          show(t('form.saved'));
+          router.push(`/tool?slug=${encodeURIComponent(slug)}`);
+        },
         onError: (err) => setErrors(fieldErrors(err)),
       });
       return;
@@ -324,6 +337,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
 
       <section className="space-y-5 rounded-lg border border-border bg-surface p-5">
         <h2 className="text-sm font-semibold text-text">{t('form.install')}</h2>
+        <p className="-mt-3 text-xs text-text-muted">{t('form.install_hint')}</p>
         <div>
           <div className="space-y-2">
             <datalist id="install-methods">
@@ -332,28 +346,46 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
               ))}
             </datalist>
             {install.map((row, i) => (
-              <div key={i} className="flex items-center gap-2">
+              <div key={i} className="grid grid-cols-[7rem_minmax(0,1fr)_auto] items-center gap-2">
                 <Input
                   value={row.method}
                   list="install-methods"
                   onChange={(e) => updateInstallRow(i, { method: e.target.value })}
                   aria-label={t('form.install_method')}
-                  className="h-9 w-28 flex-none"
+                  className="h-9"
                 />
                 <Input
                   value={row.command}
                   onChange={(e) => updateInstallRow(i, { command: e.target.value })}
                   aria-label={t('form.install_command')}
                   placeholder="go install github.com/…@latest"
-                  className="h-9 min-w-0 flex-1 font-mono"
+                  className="h-9 font-mono"
                 />
-                <IconButton
-                  aria-label={t('form.remove_row')}
-                  size="sm"
-                  onClick={() => removeInstallRow(i)}
-                >
-                  <Trash2 size={16} />
-                </IconButton>
+                <div className="flex gap-1">
+                  <IconButton
+                    aria-label={t('form.move_up')}
+                    size="sm"
+                    disabled={i === 0}
+                    onClick={() => moveInstallRow(i, -1)}
+                  >
+                    <ArrowUp size={16} />
+                  </IconButton>
+                  <IconButton
+                    aria-label={t('form.move_down')}
+                    size="sm"
+                    disabled={i === install.length - 1}
+                    onClick={() => moveInstallRow(i, 1)}
+                  >
+                    <ArrowDown size={16} />
+                  </IconButton>
+                  <IconButton
+                    aria-label={t('form.remove_row')}
+                    size="sm"
+                    onClick={() => removeInstallRow(i)}
+                  >
+                    <Trash2 size={16} />
+                  </IconButton>
+                </div>
               </div>
             ))}
             <Button type="button" size="sm" variant="secondary" onClick={addInstallRow}>
