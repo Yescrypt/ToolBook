@@ -16,7 +16,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 function EditCommand({ id, toolSlug }: { id: string; toolSlug: string }) {
   const { t } = useI18n();
   const { data: command, isLoading, isError } = useCommand(id);
-  if (isLoading) return <Skeleton className="h-64 w-full max-w-2xl" />;
+  if (isLoading) return <Skeleton className="h-64 w-full max-w-4xl" />;
   if (isError || !command) return <EmptyState title={t('error.load_failed')} />;
   return <CommandForm toolSlug={toolSlug} command={command} />;
 }
@@ -24,7 +24,7 @@ function EditCommand({ id, toolSlug }: { id: string; toolSlug: string }) {
 function EditTool({ slug }: { slug: string }) {
   const { t } = useI18n();
   const { data: tool, isLoading, isError } = useTool(slug);
-  if (isLoading) return <Skeleton className="h-64 w-full max-w-2xl" />;
+  if (isLoading) return <Skeleton className="h-64 w-full max-w-4xl" />;
   if (isError || !tool) return <NotFoundState title={t('tool.not_found')} />;
   return <ToolForm tool={tool} />;
 }
