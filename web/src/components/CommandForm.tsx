@@ -38,7 +38,8 @@ function emptyBody(): ExplanationBody {
 }
 
 function fieldErrors(err: unknown): Record<string, string> {
-  if (!(err instanceof ApiError) || !err.problem.errors) return {};
+  if (!(err instanceof ApiError)) return { _: String(err) };
+  if (!err.problem.errors) return { _: err.problem.detail ?? err.message };
   const out: Record<string, string> = {};
   for (const e of err.problem.errors) out[e.field] = e.message;
   return out;
@@ -203,7 +204,7 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
   const activeBody = lang === 'uz' ? bodyUz : bodyEn;
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <h1 className="text-xl font-semibold text-text">
         {t(isEdit ? 'command.edit' : 'command.new')}
       </h1>
@@ -427,6 +428,11 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
         </div>
       </details>
 
+      {errors._ && (
+        <p role="alert" className="text-sm text-risk-attack">
+          {errors._}
+        </p>
+      )}
       <div className="flex items-center justify-between border-t border-border pt-4">
         <Button onClick={handleSubmit} disabled={pending}>
           {t('form.save')}
