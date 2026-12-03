@@ -12,8 +12,7 @@
     "homepage": "https://github.com/epi052/feroxbuster",
     "repo": "https://github.com/epi052/feroxbuster",
     "icon": {
-      "type": "letter",
-      "value": "F"
+      "type": "letter"
     },
     "os": [
       "linux",
@@ -48,11 +47,35 @@
       }
     },
     {
+      "slug": "target-and-composite",
+      "order": 10,
+      "name": {
+        "uz": "Nishon va kompozit sozlamalar",
+        "en": "Targets and Composite Presets"
+      }
+    },
+    {
       "slug": "recursion-filtering",
       "order": 20,
       "name": {
         "uz": "Rekursiya va filtrlash",
         "en": "Recursion & filtering"
+      }
+    },
+    {
+      "slug": "requests-and-proxies",
+      "order": 20,
+      "name": {
+        "uz": "So'rovlar, autentifikatsiya va proksilar",
+        "en": "Requests, Auth, and Proxies"
+      }
+    },
+    {
+      "slug": "filtering-and-recursion",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlash va rekursiya boshqaruvi",
+        "en": "Filtering and Recursion Control"
       }
     },
     {
@@ -64,11 +87,27 @@
       }
     },
     {
+      "slug": "dynamic-and-output",
+      "order": 40,
+      "name": {
+        "uz": "Dinamik yig'ish va chiqish sozlamalari",
+        "en": "Dynamic Collection and Output"
+      }
+    },
+    {
       "slug": "output-reporting",
       "order": 40,
       "name": {
         "uz": "Chiqish va hisobot",
         "en": "Output & reporting"
+      }
+    },
+    {
+      "slug": "feroxbuster-pipelines",
+      "order": 50,
+      "name": {
+        "uz": "feroxbuster bilan zanjirli ish oqimlari",
+        "en": "feroxbuster Pipelines and Chaining"
       }
     }
   ],
@@ -2944,6 +2983,980 @@
       "author": "outis",
       "created": "2026-12-01",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8YRDKWCNGXNFXP7HWBK8CMS",
+      "category": "target-and-composite",
+      "title": {
+        "uz": "Asosiy URLni so'zlik (-w) va kengaytmalar (-x) bilan skanerlash",
+        "en": "Scan a target URL with a wordlist (-w) and extensions (-x)"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{FILE}} -x php,html,js -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL uchun so'zlik va kengaytmalar bo'yicha katalog/fayllarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            },
+            {
+              "flag": "-x",
+              "desc": "Fayl kengaytmalari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w wordlist.txt -x php,html,js -o ferox_out.txt"
+        },
+        "en": {
+          "summary": "Enumerates directories and files on a target URL using a wordlist and extensions.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            },
+            {
+              "flag": "-x",
+              "desc": "File extensions."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w wordlist.txt -x php,html,js -o ferox_out.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWDCK9WC70D67S1DZ9J",
+      "category": "target-and-composite",
+      "title": {
+        "uz": "--smart rejimda avtomatik sozlash va zaxira fayllarni yig'ish",
+        "en": "Use --smart preset for auto-tuning and backup collection"
+      },
+      "command": "feroxbuster -u {{URL}} --smart -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "--auto-tune, --collect-words va --collect-backups parametrlarini birgalikda faollashtiradi.",
+          "flags": [
+            {
+              "flag": "--smart",
+              "desc": "Avtomatik tezlik va zaxira/so'z yig'ishni yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --smart -o smart_scan.txt"
+        },
+        "en": {
+          "summary": "Enables auto-tuning alongside word and backup collection in a single preset.",
+          "flags": [
+            {
+              "flag": "--smart",
+              "desc": "Activates smart tuning and collection."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --smart -o smart_scan.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWEPA2E59W3H17WKPF6",
+      "category": "target-and-composite",
+      "title": {
+        "uz": "Xom HTTP so'rov faylidan (--request-file) nishonni tekshirish",
+        "en": "Scan using a raw HTTP request template (--request-file)"
+      },
+      "command": "feroxbuster --request-file {{FILE}} --protocol https -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan xom HTTP so'rov faylini shablon sifatida ishlatib, so'rovlar yuboradi.",
+          "flags": [
+            {
+              "flag": "--request-file",
+              "desc": "Xom HTTP so'rov fayli."
+            },
+            {
+              "flag": "--protocol",
+              "desc": "Protokol sxemasi (http/https)."
+            }
+          ],
+          "example": "feroxbuster --request-file raw_req.txt --protocol https -o raw_results.txt"
+        },
+        "en": {
+          "summary": "Uses a raw HTTP request file as a template and applies the specified protocol scheme.",
+          "flags": [
+            {
+              "flag": "--request-file",
+              "desc": "Raw request template file."
+            },
+            {
+              "flag": "--protocol",
+              "desc": "Protocol scheme."
+            }
+          ],
+          "example": "feroxbuster --request-file raw_req.txt --protocol https -o raw_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWET0EAQ1B9ZSQX09H9",
+      "category": "target-and-composite",
+      "title": {
+        "uz": "--thorough rejimda kengaytma va katalog ro'yxatlarini chuqur tekshirish",
+        "en": "Run --thorough mode with extension and directory listing collection"
+      },
+      "command": "feroxbuster -u {{URL}} --thorough -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "--smart sozlamalariga qo'shimcha ravishda --collect-extensions va --scan-dir-listings ni yoqadi.",
+          "flags": [
+            {
+              "flag": "--thorough",
+              "desc": "Kengaytirilgan qidiruv va yig'ish rejimi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --thorough -o thorough_scan.txt"
+        },
+        "en": {
+          "summary": "Combines smart settings with automatic extension discovery and directory listing recursion.",
+          "flags": [
+            {
+              "flag": "--thorough",
+              "desc": "Thorough scan preset."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --thorough -o thorough_scan.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWFGN63E7RGW68WYFHR",
+      "category": "target-and-composite",
+      "title": {
+        "uz": "To'xtatilgan skanerlashni state fayldan (--resume-from) davom ettirish",
+        "en": "Resume a saved scan from a state file (--resume-from)"
+      },
+      "command": "feroxbuster --resume-from {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldin saqlangan .state faylidan skanerlashni qolgan joyidan davom ettiradi.",
+          "flags": [
+            {
+              "flag": "--resume-from",
+              "desc": "Saqlangan holat (.state) fayli."
+            }
+          ],
+          "example": "feroxbuster --resume-from ferox-1606586780.state"
+        },
+        "en": {
+          "summary": "Resumes an interrupted scan using a previously generated state file.",
+          "flags": [
+            {
+              "flag": "--resume-from",
+              "desc": "Saved scan state file."
+            }
+          ],
+          "example": "feroxbuster --resume-from ferox-1606586780.state"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWFYH29GRHDYDAES3SB",
+      "category": "requests-and-proxies",
+      "title": {
+        "uz": "Burp Suite proksi (--burp) orqali trafikni yo'naltirish",
+        "en": "Route traffic through Burp Suite with --burp"
+      },
+      "command": "feroxbuster -u {{URL}} --burp -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Proksini 127.0.0.1:8080 ga sozlab, TLS sertifikat tekshiruvini o'chirgan holda ishlaydi.",
+          "flags": [
+            {
+              "flag": "--burp",
+              "desc": "Burp proxy (127.0.0.1:8080) va insecure rejim."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --burp -o burp_scan.txt"
+        },
+        "en": {
+          "summary": "Points traffic to http://127.0.0.1:8080 and disables TLS certificate verification.",
+          "flags": [
+            {
+              "flag": "--burp",
+              "desc": "Sets Burp proxy and insecure mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --burp -o burp_scan.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWFYZQ8Z09XPH6V7GZM",
+      "category": "requests-and-proxies",
+      "title": {
+        "uz": "Tasodifiy User-Agent (-A), slash qo'shish (-f) va redirectlarga ergashish (-r)",
+        "en": "Combine random User-Agent (-A), trailing slash (-f), and redirects (-r)"
+      },
+      "command": "feroxbuster -u {{URL}} -A -f -r -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tasodifiy User-Agent ishlatib, URL oxiriga / qo'shadi va yo'naltirishlarga ergashadi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Tasodifiy User-Agent."
+            },
+            {
+              "flag": "-f",
+              "desc": "URL oxiriga / qo'shadi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Redirectlarga ergashadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -A -f -r -o slash_redir.txt"
+        },
+        "en": {
+          "summary": "Rotates User-Agent strings, appends trailing slashes, and follows HTTP redirects.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Random User-Agent."
+            },
+            {
+              "flag": "-f",
+              "desc": "Appends trailing slash."
+            },
+            {
+              "flag": "-r",
+              "desc": "Follows redirects."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -A -f -r -o slash_redir.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWG8GV2DJYJ9ESCNQZZ",
+      "category": "requests-and-proxies",
+      "title": {
+        "uz": "mTLS sertifikat (--client-cert, --client-key) bilan so'rov yuborish",
+        "en": "Authenticate with mTLS client certificate and private key"
+      },
+      "command": "feroxbuster -u {{URL}} --client-cert {{FILE}} --client-key {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'zaro TLS autentifikatsiyasi (mTLS) uchun mijoz sertifikati va kalitini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "--client-cert",
+              "desc": "PEM mijoz sertifikati fayli."
+            },
+            {
+              "flag": "--client-key",
+              "desc": "PEM shaxsiy kalit fayli."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --client-cert client.pem --client-key client.key -o mtls_out.txt"
+        },
+        "en": {
+          "summary": "Uses a client certificate and private key for mutual TLS authentication.",
+          "flags": [
+            {
+              "flag": "--client-cert",
+              "desc": "Client PEM certificate."
+            },
+            {
+              "flag": "--client-key",
+              "desc": "Client PEM private key."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --client-cert client.pem --client-key client.key -o mtls_out.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWHYFBBBZNYJHNH8Y1P",
+      "category": "filtering-and-recursion",
+      "title": {
+        "uz": "Soft-404 sahifaga o'xshash javoblarni (--filter-similar-to) va --unique rejimni ishlatish",
+        "en": "Filter pages similar to a baseline (--filter-similar-to) with --unique"
+      },
+      "command": "feroxbuster -u {{URL}} --filter-similar-to {{URL}} --unique -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Namuna sahifaga o'xshash javoblarni chiqarib tashlab, faqat noyob javoblarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--filter-similar-to",
+              "desc": "O'xshash sahifani filtrlash."
+            },
+            {
+              "flag": "--unique",
+              "desc": "Faqat noyob javoblar."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --filter-similar-to https://example.com/soft404 --unique -o unique_paths.txt"
+        },
+        "en": {
+          "summary": "Excludes responses similar to a given reference URL and outputs only unique responses.",
+          "flags": [
+            {
+              "flag": "--filter-similar-to",
+              "desc": "Reference page similarity filter."
+            },
+            {
+              "flag": "--unique",
+              "desc": "Unique responses only."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --filter-similar-to https://example.com/soft404 --unique -o unique_paths.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWJTGNC9MW8392PXHSF",
+      "category": "filtering-and-recursion",
+      "title": {
+        "uz": "Oqimlar (-t), rate-limit (--rate-limit), --auto-tune va --auto-bail sozlamalari",
+        "en": "Tune threads (-t), --rate-limit, --auto-tune, and --auto-bail"
+      },
+      "command": "feroxbuster -u {{URL}} -t 100 --rate-limit 50 --auto-tune --auto-bail -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oqimlar va tezlikni sozlab, ko'p xatolik yuz berganda tezlikni pasaytiradi yoki to'xtatadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Sekundiga maksimal so'rovlar."
+            },
+            {
+              "flag": "--auto-tune",
+              "desc": "Xatolarda tezlikni avtomatik kamaytiradi."
+            },
+            {
+              "flag": "--auto-bail",
+              "desc": "Ko'p xatoda skanerlashni to'xtatadi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -t 100 --rate-limit 50 --auto-tune --auto-bail -o tuned_scan.txt"
+        },
+        "en": {
+          "summary": "Balances thread concurrency and rate limits with automatic throttling and error bailout.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Concurrent threads."
+            },
+            {
+              "flag": "--rate-limit",
+              "desc": "Requests per second limit."
+            },
+            {
+              "flag": "--auto-tune",
+              "desc": "Auto-adjusts rate on errors."
+            },
+            {
+              "flag": "--auto-bail",
+              "desc": "Stops on excessive errors."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -t 100 --rate-limit 50 --auto-tune --auto-bail -o tuned_scan.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWK9AXY64HET0CX49MY",
+      "category": "dynamic-and-output",
+      "title": {
+        "uz": "Kengaytma (-E), zaxira (-B) va so'z (-g) yig'ishni faollashtirish",
+        "en": "Enable dynamic extension (-E), backup (-B), and word (-g) collection"
+      },
+      "command": "feroxbuster -u {{URL}} -E -B -g -I css,png,jpg -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javoblardan yangi kengaytma, zaxira fayl va so'zlarni yig'ib, keraksiz kengaytmalarni tashlaydi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Kengaytmalarni avtomatik yig'adi."
+            },
+            {
+              "flag": "-B",
+              "desc": "Zaxira fayllarni tekshiradi."
+            },
+            {
+              "flag": "-g",
+              "desc": "Kalit so'zlarni yig'adi."
+            },
+            {
+              "flag": "-I",
+              "desc": "E'tiborga olinmaydigan kengaytmalar."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -E -B -g -I css,png,jpg -o collected_scan.txt"
+        },
+        "en": {
+          "summary": "Dynamically gathers extensions, backup variants, and words while ignoring specified extensions.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Collects extensions."
+            },
+            {
+              "flag": "-B",
+              "desc": "Checks backup extensions."
+            },
+            {
+              "flag": "-g",
+              "desc": "Collects words from responses."
+            },
+            {
+              "flag": "-I",
+              "desc": "Ignored extensions."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -E -B -g -I css,png,jpg -o collected_scan.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWKXYR1Y9RERQS6801J",
+      "category": "dynamic-and-output",
+      "title": {
+        "uz": "JSON formatda (--json) chiqish, debug log va .state faylsiz ishga tushirish",
+        "en": "Emit --json logs with --debug-log and disable state files (--no-state)"
+      },
+      "command": "feroxbuster -u {{URL}} --json -o {{OUTPUT}} --debug-log {{OUTPUT}} --no-state",
+      "explanation": {
+        "uz": {
+          "summary": "Natija va debug loglarni JSON formatda yozib, .state fayl yaratmaydi.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON formatda chiqaradi."
+            },
+            {
+              "flag": "--debug-log",
+              "desc": "Debug log fayli."
+            },
+            {
+              "flag": "--no-state",
+              "desc": ".state faylni o'chiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --json -o results.json --debug-log debug.json --no-state"
+        },
+        "en": {
+          "summary": "Writes structured JSON output and debug logs while skipping state file generation.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON log format."
+            },
+            {
+              "flag": "--debug-log",
+              "desc": "Debug log file."
+            },
+            {
+              "flag": "--no-state",
+              "desc": "Disables state output."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com --json -o results.json --debug-log debug.json --no-state"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWMR16FRS8WT3PJ27JC",
+      "category": "feroxbuster-pipelines",
+      "title": {
+        "uz": "httpx topgan URLlarni --stdin orqali feroxbuster ga uzatib natijani saqlash",
+        "en": "Pipe live httpx URLs into feroxbuster via --stdin and save output"
+      },
+      "command": "httpx -l {{FILE}} -silent | feroxbuster --stdin --silent -s 200 301 302 -r -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol veb-manzillarni stdin orqali feroxbuster ga uzatib, 200/301/302 URLlarni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "URLlarni stdin'dan o'qiydi."
+            },
+            {
+              "flag": "--silent",
+              "desc": "Faqat URLlarni chiqaradi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Qoldiriladigan status kodlar."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | feroxbuster --stdin --silent -s 200 301 302 -r -o discovered_urls.txt"
+        },
+        "en": {
+          "summary": "Streams active URLs from httpx into feroxbuster and writes matching 200/301/302 endpoints to a file.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Reads URLs from stdin."
+            },
+            {
+              "flag": "--silent",
+              "desc": "Outputs URLs only."
+            },
+            {
+              "flag": "-s",
+              "desc": "Allowed status codes."
+            }
+          ],
+          "example": "httpx -l domains.txt -silent | feroxbuster --stdin --silent -s 200 301 302 -r -o discovered_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRDKWNGW7J7V00041515YE",
+      "category": "feroxbuster-pipelines",
+      "title": {
+        "uz": "feroxbuster topgan JS URLlarni httpx bilan tekshirib faylga yozish",
+        "en": "Pipe discovered JavaScript URLs into httpx for verification"
+      },
+      "command": "cat {{FILE}} | feroxbuster --stdin --silent -x js -s 200 -r | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nishonlar bo'yicha .js fayllarni qidirib, noyob URLlarni httpx bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-x js",
+              "desc": ".js kengaytmasini tekshiradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy URLlarni tozalaydi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Faol endpointlarni tekshiradi."
+            }
+          ],
+          "example": "cat targets.txt | feroxbuster --stdin --silent -x js -s 200 -r | sort -u | httpx -silent -o live_js.txt"
+        },
+        "en": {
+          "summary": "Finds .js endpoints across piped targets, deduplicates URLs, and verifies them with httpx.",
+          "flags": [
+            {
+              "flag": "-x js",
+              "desc": "Searches .js extension."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates URLs."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes live endpoints."
+            }
+          ],
+          "example": "cat targets.txt | feroxbuster --stdin --silent -x js -s 200 -r | sort -u | httpx -silent -o live_js.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRENARV7F5N43MNKBHPT94",
+      "category": "target-and-composite",
+      "title": {
+        "uz": "Bir nechta so'zlik (-w) va kengaytmalarni (-x) birlashtirib tekshirish",
+        "en": "Combine multiple wordlists (-w) and extensions (-x)"
+      },
+      "command": "feroxbuster -u {{URL}} -w {{FILE}} -x php txt json,docx -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta kengaytma va so'zlik manbai bilan yo'llarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            },
+            {
+              "flag": "-x",
+              "desc": "Kengaytmalar."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w words.txt -x php txt json,docx -o multi_ext.txt"
+        },
+        "en": {
+          "summary": "Scans target paths across multiple extensions and wordlists.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist path."
+            },
+            {
+              "flag": "-x",
+              "desc": "File extensions."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -w words.txt -x php txt json,docx -o multi_ext.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRENAS2G86R2E889WHCDXN",
+      "category": "filtering-and-recursion",
+      "title": {
+        "uz": "Rekursiyasiz (-n) va wildcard filtrsiz (-D) tezkor tekshiruv",
+        "en": "Run non-recursive (-n) scan without wildcard filtering (-D)"
+      },
+      "command": "feroxbuster -u {{URL}} -n -D -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiya va avtomatik wildcard filtratsiyasini o'chirib tekshiradi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Rekursiyasiz."
+            },
+            {
+              "flag": "-D",
+              "desc": "Wildcard filtrni o'chiradi."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -n -D -o no_rec.txt"
+        },
+        "en": {
+          "summary": "Disables recursive scans and automatic wildcard response filtering.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "No recursion."
+            },
+            {
+              "flag": "-D",
+              "desc": "Disables wildcard filter."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -n -D -o no_rec.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRENASJY6F22PJHHMXEXGY",
+      "category": "feroxbuster-pipelines",
+      "title": {
+        "uz": "feroxbuster natijasidan noyob URLlarni ajratib faylga saqlash",
+        "en": "Extract unique URLs from feroxbuster output into a file"
+      },
+      "command": "cat {{FILE}} | feroxbuster --stdin --silent -s 200 -r | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "200 kodli natijalardan noyob URLlarni ajratib, faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Stdin'dan o'qiydi."
+            },
+            {
+              "flag": "--silent",
+              "desc": "Faqat URL chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takrorlarini o'chiradi."
+            }
+          ],
+          "example": "cat urls.txt | feroxbuster --stdin --silent -s 200 -r | sort -u > clean_200.txt"
+        },
+        "en": {
+          "summary": "Collects deduplicated 200-status URLs from piped targets into an output file.",
+          "flags": [
+            {
+              "flag": "--stdin",
+              "desc": "Reads stdin."
+            },
+            {
+              "flag": "--silent",
+              "desc": "URLs only."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates lines."
+            }
+          ],
+          "example": "cat urls.txt | feroxbuster --stdin --silent -s 200 -r | sort -u > clean_200.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRENASMF6HNJXJSV6WCRMW",
+      "category": "dynamic-and-output",
+      "title": {
+        "uz": "Quiet rejim (-q) va ko'rsatiladigan barlar sonini (--limit-bars) cheklash",
+        "en": "Use quiet mode (-q) and limit active progress bars (--limit-bars)"
+      },
+      "command": "feroxbuster -u {{URL}} -q --limit-bars 3 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bannerni yashirib, ekranda ko'rsatiladigan katalog satrlarini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet rejim."
+            },
+            {
+              "flag": "--limit-bars",
+              "desc": "Barlar limiti."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -q --limit-bars 3 -o quiet_bars.txt"
+        },
+        "en": {
+          "summary": "Hides banner output and caps concurrent progress bar displays.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet mode."
+            },
+            {
+              "flag": "--limit-bars",
+              "desc": "Max bars shown."
+            }
+          ],
+          "example": "feroxbuster -u https://example.com -q --limit-bars 3 -o quiet_bars.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

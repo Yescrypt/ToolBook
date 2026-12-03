@@ -20,7 +20,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install zmap"
+        "command": "sudo apt update && sudo apt install zmap -y"
       },
       {
         "method": "brew",
@@ -38,6 +38,22 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "rate-and-target-control",
+      "order": 10,
+      "name": {
+        "uz": "Tezlik va nishon sozlamalari",
+        "en": "Rate and Target Control"
+      }
+    },
+    {
+      "slug": "zmap-pipelines",
+      "order": 20,
+      "name": {
+        "uz": "zmap bilan zanjirli ish oqimlari",
+        "en": "zmap Pipelines and Chaining"
       }
     }
   ],
@@ -68,6 +84,750 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YQ20DNJ685QA9EBB7VSTSX",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Paket tezligini (-B) va istisno faylini (-b) belgilab skanerlash",
+        "en": "Set bandwidth rate (-B) and blacklist file (-b) during scan"
+      },
+      "command": "sudo zmap -p {{PORTS}} -B 10M -b {{FILE}} {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'tkazish tezligini cheklab, blacklist fayldagi manzillarni o'tkazib yuborgan holda skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Paket yuborish o'tkazuvchanlik tezligi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Chiqarib tashlanadigan manzillar fayli."
+            }
+          ],
+          "example": "sudo zmap -p 80 -B 10M -b blacklist.txt 10.0.0.0/24 -o zmap_80.txt"
+        },
+        "en": {
+          "summary": "Caps transmit rate and excludes addresses listed in a blacklist file.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Target send bandwidth rate."
+            },
+            {
+              "flag": "-b",
+              "desc": "Blacklist file of excluded IPs."
+            }
+          ],
+          "example": "sudo zmap -p 80 -B 10M -b blacklist.txt 10.0.0.0/24 -o zmap_80.txt"
+        }
+      },
+      "targets": [
+        "cidr",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ20DNTWBTESR6C74DX36P",
+      "category": "zmap-pipelines",
+      "title": {
+        "uz": "zmap topgan manzillarni sort -u bilan tozalab httpx ga uzatish",
+        "en": "Deduplicate zmap output and probe web endpoints with httpx"
+      },
+      "command": "sudo zmap -p {{PORTS}} {{CIDR}} -o - | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "zmap chiqishidagi noyob IP manzillarni ajratib, httpx orqali faol veb-xizmatlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Natijani stdout'ga chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy IP manzillarni o'chiradi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Veb-endpointlarni tekshiradi."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u | httpx -silent -o live_https.txt"
+        },
+        "en": {
+          "summary": "Streams unique IPs from zmap to stdout and pipes them into httpx for endpoint probing.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Writes output to stdout."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Removes duplicate IPs."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes live web endpoints."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u | httpx -silent -o live_https.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381QQ1X0CEQG27XPTKZG",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Paket tezligini (PPS -r) va oqimlar sonini (-T) belgilab skanerlash",
+        "en": "Set packet rate (-r) and sender threads (-T) during scan"
+      },
+      "command": "sudo zmap -p {{PORTS}} -r 10000 -T 4 {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga paket yuborish tezligi va oqimlar sonini sozlab, berilgan tarmoqni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Nishon port raqami."
+            },
+            {
+              "flag": "-r",
+              "desc": "Sekundiga paketlar tezligi (PPS)."
+            },
+            {
+              "flag": "-T",
+              "desc": "Ishlatiladigan oqimlar (threads) soni."
+            }
+          ],
+          "example": "sudo zmap -p 80 -r 10000 -T 4 10.0.0.0/24 -o zmap_pps.txt"
+        },
+        "en": {
+          "summary": "Configures packets-per-second rate and worker threads while scanning a target range.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port number."
+            },
+            {
+              "flag": "-r",
+              "desc": "Send rate in packets per second."
+            },
+            {
+              "flag": "-T",
+              "desc": "Number of threads to use."
+            }
+          ],
+          "example": "sudo zmap -p 80 -r 10000 -T 4 10.0.0.0/24 -o zmap_pps.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381R0ZGNX5BAH6HG4GDT",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Skanerlash vaqtini (--max-runtime) va javoblar limitini (--max-results) cheklash",
+        "en": "Limit scan runtime (--max-runtime) and result count (--max-results)"
+      },
+      "command": "sudo zmap -p {{PORTS}} --max-runtime 60 --max-results 500 {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash davomiyligini 60 sekund va maksimal natijalar sonini 500 ta bilan cheklaydi.",
+          "flags": [
+            {
+              "flag": "--max-runtime",
+              "desc": "Maksimal ishlash vaqti (sekundda)."
+            },
+            {
+              "flag": "--max-results",
+              "desc": "Saqlanadigan maksimal javoblar soni."
+            }
+          ],
+          "example": "sudo zmap -p 80 --max-runtime 60 --max-results 500 10.0.0.0/16 -o zmap_cap.txt"
+        },
+        "en": {
+          "summary": "Stops the scan after a set runtime in seconds or once a maximum number of hits is reached.",
+          "flags": [
+            {
+              "flag": "--max-runtime",
+              "desc": "Maximum runtime in seconds."
+            },
+            {
+              "flag": "--max-results",
+              "desc": "Maximum number of results to collect."
+            }
+          ],
+          "example": "sudo zmap -p 80 --max-runtime 60 --max-results 500 10.0.0.0/16 -o zmap_cap.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381R1R82FEC5JVYP3PAT",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Muayyan tarmoq interfeysi (-i) va manba porti (-s) bilan skanerlash",
+        "en": "Scan via a specific interface (-i) and custom source port (-s)"
+      },
+      "command": "sudo zmap -i eth0 -s 45000 -p {{PORTS}} {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Paket yuborish uchun tarmoq interfeysi va manba UDP/TCP portini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Ishlatiladigan tarmoq interfeysi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Manba port raqami yoki diapazoni."
+            }
+          ],
+          "example": "sudo zmap -i eth0 -s 45000 -p 443 10.0.0.0/24 -o zmap_iface.txt"
+        },
+        "en": {
+          "summary": "Binds outbound scan traffic to a selected interface and source port.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface name."
+            },
+            {
+              "flag": "-s",
+              "desc": "Source port or port range."
+            }
+          ],
+          "example": "sudo zmap -i eth0 -s 45000 -p 443 10.0.0.0/24 -o zmap_iface.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381R1YRZ0W9V0PERNQ12",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Faqat ruxsat etilgan manzillar fayli (-w) bilan skanerlash",
+        "en": "Scan only addresses listed in an allowlist file (-w)"
+      },
+      "command": "sudo zmap -p {{PORTS}} -w {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat whitelist faylda keltirilgan IP yoki CIDR manzillarni belgilangan port bo'yicha tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Nishon port raqami."
+            },
+            {
+              "flag": "-w",
+              "desc": "Ruxsat etilgan nishonlar fayli (whitelist)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija chiqish fayli."
+            }
+          ],
+          "example": "sudo zmap -p 443 -w allowlist.txt -o zmap_allow.txt"
+        },
+        "en": {
+          "summary": "Restricts scanning strictly to targets present in a whitelist file.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port number."
+            },
+            {
+              "flag": "-w",
+              "desc": "Whitelist input file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "sudo zmap -p 443 -w allowlist.txt -o zmap_allow.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381S11Q46W30E8EMDGNA",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Skanerlash jarayonini log fayliga (-l) yozib borish",
+        "en": "Log scan execution details to a file (-l)"
+      },
+      "command": "sudo zmap -p {{PORTS}} -l zmap.log {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash davomidagi log xabarlarini alohida faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Log fayli yo'li."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija chiqish fayli."
+            }
+          ],
+          "example": "sudo zmap -p 443 -l zmap.log 10.0.0.0/24 -o zmap_logged.txt"
+        },
+        "en": {
+          "summary": "Writes ZMap runtime logs to a specified log file while saving results.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Log output file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Result output file."
+            }
+          ],
+          "example": "sudo zmap -p 443 -l zmap.log 10.0.0.0/24 -o zmap_logged.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381SBXF1EHCC48B9EMQ9",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Qayta urinishlar sonini (-n) va shlyuz MAC manzilini (-G) sozlash",
+        "en": "Set probe retries (-n) and gateway MAC address (-G)"
+      },
+      "command": "sudo zmap -p {{PORTS}} -n 2 -G aa:bb:cc:dd:ee:01 {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir nishonga yuboriladigan urinishlar sonini va shlyuz MAC manzilini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Har bir manzilga yuboriladigan probe soni."
+            },
+            {
+              "flag": "-G",
+              "desc": "Shlyuz (gateway) MAC manzili."
+            }
+          ],
+          "example": "sudo zmap -p 80 -n 2 -G aa:bb:cc:dd:ee:01 10.0.0.0/24 -o zmap_gw.txt"
+        },
+        "en": {
+          "summary": "Configures per-target probe count and target gateway MAC address.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Number of probes sent per target."
+            },
+            {
+              "flag": "-G",
+              "desc": "Gateway MAC address."
+            }
+          ],
+          "example": "sudo zmap -p 80 -n 2 -G aa:bb:cc:dd:ee:01 10.0.0.0/24 -o zmap_gw.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381SF6ZVQE49V31MYXMD",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "Soxta manba IP (--source-ip) va MAC (--source-mac) bilan skanerlash",
+        "en": "Set custom source IP (--source-ip) and MAC (--source-mac)"
+      },
+      "command": "sudo zmap -p {{PORTS}} --source-ip {{IP}} --source-mac aa:bb:cc:dd:ee:ff {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yuboriladigan ZMap paketlarida manba IP va MAC manzilni ko'rsatilgan qiymatga o'rnatadi.",
+          "flags": [
+            {
+              "flag": "--source-ip",
+              "desc": "Manba IP manzil."
+            },
+            {
+              "flag": "--source-mac",
+              "desc": "Manba MAC manzil."
+            }
+          ],
+          "example": "sudo zmap -p 80 --source-ip 10.0.0.50 --source-mac aa:bb:cc:dd:ee:ff 10.0.0.0/24 -o zmap_src.txt"
+        },
+        "en": {
+          "summary": "Configures custom source IP and source MAC addresses on outgoing ZMap probes.",
+          "flags": [
+            {
+              "flag": "--source-ip",
+              "desc": "Source IPv4 address."
+            },
+            {
+              "flag": "--source-mac",
+              "desc": "Source MAC address."
+            }
+          ],
+          "example": "sudo zmap -p 80 --source-ip 10.0.0.50 --source-mac aa:bb:cc:dd:ee:ff 10.0.0.0/24 -o zmap_src.txt"
+        }
+      },
+      "targets": [
+        "cidr",
+        "ip"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381SV6450V7W9DASD60F",
+      "category": "rate-and-target-control",
+      "title": {
+        "uz": "CSV formatda (-O csv) manzil va maydonlar bilan natija chiqarish",
+        "en": "Output scan results in CSV format (-O csv) with selected fields"
+      },
+      "command": "sudo zmap -p {{PORTS}} -O csv -f saddr,sport,daddr,dport {{CIDR}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni CSV formatda va tanlangan maydonlar bilan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-O csv",
+              "desc": "Chiqish formatini CSV qilib belgilaydi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Chiqariladigan maydonlar ro'yxati."
+            }
+          ],
+          "example": "sudo zmap -p 443 -O csv -f saddr,sport,daddr,dport 10.0.0.0/24 -o zmap_out.csv"
+        },
+        "en": {
+          "summary": "Writes scan hits in CSV format with custom output fields.",
+          "flags": [
+            {
+              "flag": "-O csv",
+              "desc": "Selects CSV output module."
+            },
+            {
+              "flag": "-f",
+              "desc": "Specifies fields to output."
+            }
+          ],
+          "example": "sudo zmap -p 443 -O csv -f saddr,sport,daddr,dport 10.0.0.0/24 -o zmap_out.csv"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381TGDCNY45FX040A0W4",
+      "category": "zmap-pipelines",
+      "title": {
+        "uz": "zmap topgan manzillarni naabu bilan qo'shimcha portlarga tekshirish",
+        "en": "Feed zmap IP addresses into naabu for additional port scanning"
+      },
+      "command": "sudo zmap -p {{PORTS}} {{CIDR}} -o - | sort -u | naabu -p 80,443,8080,8443 -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "zmap orqali topilgan faol IP manzillarni naabu skaneriga uzatib, boshqa portlarni ham tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Stdout'ga chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy manzillarni o'chiradi."
+            },
+            {
+              "flag": "naabu",
+              "desc": "Tez port skaneri."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u | naabu -p 80,443,8080,8443 -silent -o naabu_ports.txt"
+        },
+        "en": {
+          "summary": "Pipes deduplicated IPs discovered by zmap into naabu to scan additional target ports.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Streams IPs to stdout."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates IP list."
+            },
+            {
+              "flag": "naabu",
+              "desc": "Fast port scanner."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u | naabu -p 80,443,8080,8443 -silent -o naabu_ports.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381TMV26XS7SB94XHEJN",
+      "category": "zmap-pipelines",
+      "title": {
+        "uz": "zmap topgan IP manzillarni nmap -sV bilan xizmat versiyalariga tekshirish",
+        "en": "Pipe zmap output into nmap -sV for service detection"
+      },
+      "command": "sudo zmap -p {{PORTS}} {{CIDR}} -o - | sort -u > {{OUTPUT}} && nmap -sV -p {{PORTS}} -iL {{OUTPUT}} -oN {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "zmap orqali ochiq porti aniqlangan IP manzillarni faylga yozadi va nmap -sV bilan xizmat versiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Natijani stdout'ga chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy IP manzillarni o'chiradi."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Xizmat versiyasini aniqlaydi."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u > zmap_443.txt && nmap -sV -p 443 -iL zmap_443.txt -oN nmap_443.txt"
+        },
+        "en": {
+          "summary": "Collects unique responsive IPs from zmap and runs nmap service version detection on them.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Outputs IPs to stdout."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates IP addresses."
+            },
+            {
+              "flag": "-sV",
+              "desc": "Probes open ports for service versions."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u > zmap_443.txt && nmap -sV -p 443 -iL zmap_443.txt -oN nmap_443.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381TQW3K6P4DZYSNJ9EJ",
+      "category": "zmap-pipelines",
+      "title": {
+        "uz": "zmap topgan manzillarni httpx bilan status kodi va sarlavhasini tekshirish",
+        "en": "Probe zmap IPs with httpx for status codes and titles"
+      },
+      "command": "sudo zmap -p {{PORTS}} {{CIDR}} -o - | sort -u | httpx -silent -status-code -title -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "zmap chiqishidagi noyob IP manzillarni httpx ga uzatib, HTTP holat kodi va sarlavhasini oladi.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Stdout'ga chiqaradi."
+            },
+            {
+              "flag": "-status-code",
+              "desc": "HTTP holat kodini ko'rsatadi."
+            },
+            {
+              "flag": "-title",
+              "desc": "Sahifa sarlavhasini ko'rsatadi."
+            }
+          ],
+          "example": "sudo zmap -p 80 10.0.0.0/24 -o - | sort -u | httpx -silent -status-code -title -o zmap_web_info.txt"
+        },
+        "en": {
+          "summary": "Feeds unique IPs from zmap into httpx to collect status codes and page titles.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Writes output to stdout."
+            },
+            {
+              "flag": "-status-code",
+              "desc": "Shows HTTP status code."
+            },
+            {
+              "flag": "-title",
+              "desc": "Shows page title."
+            }
+          ],
+          "example": "sudo zmap -p 80 10.0.0.0/24 -o - | sort -u | httpx -silent -status-code -title -o zmap_web_info.txt"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YQ381VEFN8EQ0G1Z495EAM",
+      "category": "zmap-pipelines",
+      "title": {
+        "uz": "zmap oqimidagi noyob IP manzillar sonini wc -l bilan sanash",
+        "en": "Count unique IP addresses found by zmap using wc -l"
+      },
+      "command": "sudo zmap -p {{PORTS}} {{CIDR}} -o - | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan port va tarmoqda javob bergan noyob IP manzillar umumiy sonini hisoblaydi.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Stdout'ga chiqaradi."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Noyob manzillarni ajratadi."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Satrlar (IP manzillar) sonini sanaydi."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Counts how many unique responsive IP addresses were discovered on the target port.",
+          "flags": [
+            {
+              "flag": "-o -",
+              "desc": "Streams output to stdout."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates IP addresses."
+            },
+            {
+              "flag": "wc -l",
+              "desc": "Counts total lines."
+            }
+          ],
+          "example": "sudo zmap -p 443 10.0.0.0/24 -o - | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

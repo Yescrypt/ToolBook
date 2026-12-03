@@ -12,8 +12,7 @@
     "homepage": "https://github.com/ffuf/ffuf",
     "repo": "https://github.com/ffuf/ffuf",
     "icon": {
-      "type": "letter",
-      "value": "F"
+      "type": "letter"
     },
     "os": [
       "linux",
@@ -22,16 +21,16 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt install -y ffuf"
+      },
+      {
         "method": "go",
         "command": "go install github.com/ffuf/ffuf/v2@latest"
       },
       {
         "method": "brew",
         "command": "brew install ffuf"
-      },
-      {
-        "method": "apt",
-        "command": "sudo apt install -y ffuf"
       },
       {
         "method": "docker",
@@ -52,6 +51,22 @@
       }
     },
     {
+      "slug": "path-and-vhost-fuzzing",
+      "order": 10,
+      "name": {
+        "uz": "Yo'l va VHost fuzzing",
+        "en": "Path and VHost Fuzzing"
+      }
+    },
+    {
+      "slug": "matchers-and-filters",
+      "order": 20,
+      "name": {
+        "uz": "Moslashtirish va filtrlash (-m / -f)",
+        "en": "Matchers and Filters"
+      }
+    },
+    {
       "slug": "vhost-subdomain",
       "order": 20,
       "name": {
@@ -60,11 +75,27 @@
       }
     },
     {
+      "slug": "encoders-recursion-and-flights",
+      "order": 30,
+      "name": {
+        "uz": "Enkoderlar, rekursiya va preflight/postflight",
+        "en": "Encoders, Recursion, and Flights"
+      }
+    },
+    {
       "slug": "parameter-fuzzing",
       "order": 30,
       "name": {
         "uz": "Parametr va so'rov fuzz",
         "en": "Parameter & request fuzzing"
+      }
+    },
+    {
+      "slug": "ffuf-pipelines",
+      "order": 40,
+      "name": {
+        "uz": "ffuf bilan zanjirli ish oqimlari",
+        "en": "ffuf Pipelines and Chaining"
       }
     },
     {
@@ -2749,6 +2780,440 @@
       "author": "outis",
       "created": "2026-12-01",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8YRJMEK4W273Q880PQWE0Z6",
+      "category": "path-and-vhost-fuzzing",
+      "title": {
+        "uz": "Host sarlavhasi (-H) orqali virtual xostlarni (VHost) qidirish",
+        "en": "Fuzz virtual hosts via the Host header (-H)"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}} -H \"Host: FUZZ\" -mc 200 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Host sarlavhasiga so'zlik qiymatlarini qo'yib, 200 status qaytaruvchi virtual xostlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomen yoki host so'zligi."
+            },
+            {
+              "flag": "-H",
+              "desc": "HTTP Host sarlavhasi."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Mos status kodi."
+            }
+          ],
+          "example": "ffuf -w hosts.txt -u https://example.org/ -H \"Host: FUZZ\" -mc 200 -o vhosts.json"
+        },
+        "en": {
+          "summary": "Substitutes wordlist values into the Host header and matches HTTP 200 responses.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Host wordlist."
+            },
+            {
+              "flag": "-H",
+              "desc": "Custom Host header."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Matched status code."
+            }
+          ],
+          "example": "ffuf -w hosts.txt -u https://example.org/ -H \"Host: FUZZ\" -mc 200 -o vhosts.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRJMEK8YM5390EW477CZWK",
+      "category": "path-and-vhost-fuzzing",
+      "title": {
+        "uz": "Bir nechta kalit so'z (-w ...:KEY) va -mr regex mosligi bilan fuzzing",
+        "en": "Fuzz multiple custom keywords with -mr response regex matching"
+      },
+      "command": "ffuf -w {{FILE}}:PARAM -w {{FILE}}:VAL -u \"{{URL}}/?PARAM=VAL\" -mr \"VAL\" -c -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "PARAM va VAL kalit so'zlarini ikkita so'zlik bilan almashtirib, javobda VAL aks etganlarini ajratadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Fayl va kalit so'z juftligi (fayl:KEYWORD)."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Javobda regex mosligini tekshiradi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Rangli chiqish."
+            }
+          ],
+          "example": "ffuf -w params.txt:PARAM -w values.txt:VAL -u \"https://example.org/?PARAM=VAL\" -mr \"VAL\" -c -o params_out.json"
+        },
+        "en": {
+          "summary": "Fuzzes two custom keywords across URL parameters and matches responses reflecting VAL.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist mapped to a custom keyword."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Matches response regex."
+            },
+            {
+              "flag": "-c",
+              "desc": "Colorizes output."
+            }
+          ],
+          "example": "ffuf -w params.txt:PARAM -w values.txt:VAL -u \"https://example.org/?PARAM=VAL\" -mr \"VAL\" -c -o params_out.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRJMEKB0N1MZ9SE0PA8Q4J",
+      "category": "path-and-vhost-fuzzing",
+      "title": {
+        "uz": "Katalog va fayllarni fuzzing qilish hamda javob hajmini filtrlash (-fs)",
+        "en": "Fuzz paths with -mc all and filter out response size (-fs)"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -mc all -fs 42 -c -v",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlik asosida yo'llarni tekshiradi, barcha javoblarni moslab, 42 bayt hajmdagilarini chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli yo'li."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ kalit so'zi qatnashgan nishon URL."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Moslashtiriladigan HTTP status kodlar."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Chiqarib tashlanadigan javob hajmi."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -mc all -fs 42 -c -v"
+        },
+        "en": {
+          "summary": "Fuzzes paths from a wordlist, matches all status codes, and filters out responses of size 42.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist path."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL containing FUZZ."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Matched HTTP status codes."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filtered response size."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -mc all -fs 42 -c -v"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRJMEM1WJ1QW38FF88MHR6",
+      "category": "encoders-recursion-and-flights",
+      "title": {
+        "uz": "Enkoder (-enc), kengaytmalar (-e) va rekursiv fuzzing (-recursion)",
+        "en": "Use keyword encoders (-enc), extensions (-e), and recursion (-recursion)"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -e .php,.html,.json -enc \"FUZZ:urlencode\" -recursion -recursion-depth 2 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "FUZZ qiymatini URL-encode qilib, fayl kengaytmalari va 2-chuqurlikkacha rekursiv qidiruv bajaradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Kengaytmalar ro'yxati."
+            },
+            {
+              "flag": "-enc",
+              "desc": "Kalit so'z enkoderi."
+            },
+            {
+              "flag": "-recursion",
+              "desc": "Rekursiv skanerlash."
+            },
+            {
+              "flag": "-recursion-depth",
+              "desc": "Maksimal rekursiya chuqurligi."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -e .php,.html,.json -enc \"FUZZ:urlencode\" -recursion -recursion-depth 2 -o rec_enc.json"
+        },
+        "en": {
+          "summary": "URL-encodes FUZZ payloads, checks specified extensions, and recurses up to depth 2.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Comma-separated extensions."
+            },
+            {
+              "flag": "-enc",
+              "desc": "Keyword encoder chain."
+            },
+            {
+              "flag": "-recursion",
+              "desc": "Enables recursive scanning."
+            },
+            {
+              "flag": "-recursion-depth",
+              "desc": "Maximum recursion depth."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -e .php,.html,.json -enc \"FUZZ:urlencode\" -recursion -recursion-depth 2 -o rec_enc.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRJMEM6J6ZRYVD8CHN9SM7",
+      "category": "matchers-and-filters",
+      "title": {
+        "uz": "Avtokalibratsiya (-ac), status kodi (-fc) va so'z/qator filtrlarini qo'llash",
+        "en": "Enable auto-calibration (-ac) with status, line, and word filters"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -ac -fc 404 -fl 0 -fw 10 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wildcard javoblarni -ac orqali avtomatik kalibrlab, keraksiz status, qator va so'z sonlarini filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-ac",
+              "desc": "Avtomatik filtr kalibratsiyasi."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Filtrlash status kodlari."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Filtrlash qatorlar soni."
+            },
+            {
+              "flag": "-fw",
+              "desc": "Filtrlash so'zlar soni."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -ac -fc 404 -fl 0 -fw 10 -o calibrated.json"
+        },
+        "en": {
+          "summary": "Auto-calibrates wildcard responses and filters out unwanted status codes, line counts, and word counts.",
+          "flags": [
+            {
+              "flag": "-ac",
+              "desc": "Auto-calibration."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Filter status codes."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Filter line count."
+            },
+            {
+              "flag": "-fw",
+              "desc": "Filter word count."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -ac -fc 404 -fl 0 -fw 10 -o calibrated.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRJMEM7QSH5S47FG15PKDD",
+      "category": "matchers-and-filters",
+      "title": {
+        "uz": "Birinchi bayt vaqti (-mt / -ft) va mantiqiy operator (-mmode / -fmode) bilan tekshirish",
+        "en": "Match/filter first-byte timing (-mt/-ft) and set matching mode (-mmode)"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -mc 200,301,302 -mt \"<200\" -ft \">5000\" -mmode and -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob vaqti (TTFB) va status kodlari bo'yicha 'and' rejimi yordamida aniq natijalarni oladi.",
+          "flags": [
+            {
+              "flag": "-mt",
+              "desc": "Birinchi bayt vaqti mosligi."
+            },
+            {
+              "flag": "-ft",
+              "desc": "Birinchi bayt vaqti filtri."
+            },
+            {
+              "flag": "-mmode",
+              "desc": "Matcher operatori (and/or)."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -mc 200,301,302 -mt \"<200\" -ft \">5000\" -mmode and -o timing.json"
+        },
+        "en": {
+          "summary": "Combines status code and time-to-first-byte thresholds using AND matcher logic.",
+          "flags": [
+            {
+              "flag": "-mt",
+              "desc": "Match time to first byte."
+            },
+            {
+              "flag": "-ft",
+              "desc": "Filter time to first byte."
+            },
+            {
+              "flag": "-mmode",
+              "desc": "Matcher set operator."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -mc 200,301,302 -mt \"<200\" -ft \">5000\" -mmode and -o timing.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRJMEN0JDYEFPVF01B1CAF",
+      "category": "ffuf-pipelines",
+      "title": {
+        "uz": "ffuf topgan URLlarni ajratib httpx bilan tekshirish va faylga saqlash",
+        "en": "Extract matched URLs from ffuf output and probe them with httpx"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -mc 200,301,302 -s -o - | grep -oE 'https?://[^\" ]+' | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ffuf chiqishidan topilgan URLlarni ajratib, takrorlarini tozalaydi va httpx bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silent rejim."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Takroriy URLlarni o'chiradi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Faol endpointlarni tekshiradi."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -mc 200,301,302 -s -o - | grep -oE 'https?://[^\" ]+' | sort -u | httpx -silent -o verified_urls.txt"
+        },
+        "en": {
+          "summary": "Extracts unique matched URLs from ffuf output and probes them with httpx.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silent output mode."
+            },
+            {
+              "flag": "sort -u",
+              "desc": "Deduplicates extracted URLs."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes active URLs."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.org/FUZZ -mc 200,301,302 -s -o - | grep -oE 'https?://[^\" ]+' | sort -u | httpx -silent -o verified_urls.txt"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

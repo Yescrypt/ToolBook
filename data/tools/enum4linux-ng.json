@@ -18,12 +18,12 @@
     ],
     "install": [
       {
-        "method": "pipx",
-        "command": "pipx install enum4linux-ng"
+        "method": "apt",
+        "command": "sudo apt install enum4linux-ng -y"
       },
       {
-        "method": "apt",
-        "command": "sudo apt install enum4linux-ng"
+        "method": "pipx",
+        "command": "pipx install enum4linux-ng"
       }
     ],
     "tags": [
@@ -37,6 +37,70 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "basics-and-full-enum",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy va to'liq enumeration",
+        "en": "Basics and Full Enumeration"
+      }
+    },
+    {
+      "slug": "targeted-rpc-checks",
+      "order": 10,
+      "name": {
+        "uz": "Alohida RPC tekshiruvlari",
+        "en": "Targeted RPC Checks"
+      }
+    },
+    {
+      "slug": "auth-and-kerberos",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya va Kerberos",
+        "en": "Authentication and Kerberos"
+      }
+    },
+    {
+      "slug": "targeted-rpc-and-ldap",
+      "order": 20,
+      "name": {
+        "uz": "RPC, NetBIOS va LDAP ma'lumotlari",
+        "en": "RPC, NetBIOS, and LDAP Checks"
+      }
+    },
+    {
+      "slug": "auth-and-ranges",
+      "order": 30,
+      "name": {
+        "uz": "Autentifikatsiya va RID/share diapazonlari",
+        "en": "Authentication and RID/Share Ranges"
+      }
+    },
+    {
+      "slug": "rid-and-share-brute",
+      "order": 30,
+      "name": {
+        "uz": "RID cycling va Share skanerlash",
+        "en": "RID Cycling and Share Enumeration"
+      }
+    },
+    {
+      "slug": "export-and-tuning",
+      "order": 40,
+      "name": {
+        "uz": "JSON/YAML eksport va sozlamalar",
+        "en": "JSON/YAML Export and Tuning"
+      }
+    },
+    {
+      "slug": "output-and-debugging",
+      "order": 40,
+      "name": {
+        "uz": "Eksport formatlari va diagnostika",
+        "en": "Export Formats and Diagnostics"
       }
     }
   ],
@@ -67,6 +131,986 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M8YVJXJG0B5048HVAFD206TD",
+      "category": "basics-and-full-enum",
+      "title": {
+        "uz": "enum4linux-ng yordam menyusini ko'rish (-h)",
+        "en": "Show enum4linux-ng help (-h)"
+      },
+      "command": "enum4linux-ng -h",
+      "explanation": {
+        "uz": {
+          "summary": "Buyruq satri argumentlari va parametrlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini ko'rsatadi."
+            }
+          ],
+          "example": "enum4linux-ng -h"
+        },
+        "en": {
+          "summary": "Displays command-line usage and available options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "enum4linux-ng -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJGD67NM7N6WR4X1TVS",
+      "category": "basics-and-full-enum",
+      "title": {
+        "uz": "NetBIOS so'rovisiz qisqa enumeration (-As)",
+        "en": "Run short simple enumeration without NetBIOS (-As)"
+      },
+      "command": "enum4linux-ng -As {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "NetBIOS nomlarini qidirmasdan asosiy tekshiruvlarni bajaradi.",
+          "flags": [
+            {
+              "flag": "-As",
+              "desc": "NetBIOS lookup siz qisqa enumeration."
+            }
+          ],
+          "example": "enum4linux-ng -As 10.0.0.10"
+        },
+        "en": {
+          "summary": "Runs simple enumeration without NetBIOS name lookup.",
+          "flags": [
+            {
+              "flag": "-As",
+              "desc": "Do all simple short enumeration without NetBIOS lookup."
+            }
+          ],
+          "example": "enum4linux-ng -As 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJHRDFJSWRMHSHRBT65",
+      "category": "targeted-rpc-and-ldap",
+      "title": {
+        "uz": "Foydalanuvchilar, guruhlar va guruh a'zolarini olish (-U, -G, -Gm)",
+        "en": "Enumerate users, groups, and group members (-U, -G, -Gm)"
+      },
+      "command": "enum4linux-ng -U -G -Gm {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RPC orqali foydalanuvchilar, guruhlar va a'zolik ma'lumotlarini oladi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "RPC orqali foydalanuvchilar."
+            },
+            {
+              "flag": "-G",
+              "desc": "RPC orqali guruhlar."
+            },
+            {
+              "flag": "-Gm",
+              "desc": "Guruh a'zolari bilan guruhlar."
+            }
+          ],
+          "example": "enum4linux-ng -U -G -Gm 10.0.0.10"
+        },
+        "en": {
+          "summary": "Queries users, groups, and group membership details via RPC.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Get users via RPC."
+            },
+            {
+              "flag": "-G",
+              "desc": "Get groups via RPC."
+            },
+            {
+              "flag": "-Gm",
+              "desc": "Get groups with members via RPC."
+            }
+          ],
+          "example": "enum4linux-ng -U -G -Gm 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJJA3GGKDRPV77KREWS",
+      "category": "targeted-rpc-and-ldap",
+      "title": {
+        "uz": "NetBIOS nomlari va LDAP/LDAPS domen ma'lumotlarini olish (-N, -L)",
+        "en": "Query NetBIOS names and LDAP/LDAPS domain info (-N, -L)"
+      },
+      "command": "enum4linux-ng -N -L {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "NetBIOS nomlarini aniqlaydi va Domain Controller uchun LDAP/LDAPS ma'lumotlarini oladi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "NetBIOS nomlari so'rovi."
+            },
+            {
+              "flag": "-L",
+              "desc": "LDAP/LDAPS domen ma'lumotlari."
+            }
+          ],
+          "example": "enum4linux-ng -N -L 10.0.0.10"
+        },
+        "en": {
+          "summary": "Performs NetBIOS name lookup and retrieves additional LDAP/LDAPS domain details.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "NetBIOS names lookup."
+            },
+            {
+              "flag": "-L",
+              "desc": "Get additional domain info via LDAP/LDAPS."
+            }
+          ],
+          "example": "enum4linux-ng -N -L 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJJMJZ8N11MZ11M2ZMP",
+      "category": "targeted-rpc-and-ldap",
+      "title": {
+        "uz": "Share, xizmat, parol siyosati, OS va printer ma'lumotlari (-S, -C, -P, -O, -I)",
+        "en": "Enumerate shares, services, password policy, OS, and printers"
+      },
+      "command": "enum4linux-ng -S -C -P -O -I {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RPC orqali ulashilgan kataloglar, servislar, parol siyosati, OT va printerlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Share ma'lumotlari."
+            },
+            {
+              "flag": "-C",
+              "desc": "Xizmatlar ro'yxati."
+            },
+            {
+              "flag": "-P",
+              "desc": "Parol siyosati."
+            },
+            {
+              "flag": "-O",
+              "desc": "Operatsion tizim ma'lumoti."
+            },
+            {
+              "flag": "-I",
+              "desc": "Printer ma'lumotlari."
+            }
+          ],
+          "example": "enum4linux-ng -S -C -P -O -I 10.0.0.10"
+        },
+        "en": {
+          "summary": "Collects shares, services, password policy, OS version, and printer info via RPC.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Get shares via RPC."
+            },
+            {
+              "flag": "-C",
+              "desc": "Get services via RPC."
+            },
+            {
+              "flag": "-P",
+              "desc": "Get password policy via RPC."
+            },
+            {
+              "flag": "-O",
+              "desc": "Get OS info via RPC."
+            },
+            {
+              "flag": "-I",
+              "desc": "Get printer info via RPC."
+            }
+          ],
+          "example": "enum4linux-ng -S -C -P -O -I 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJKWF450YER6BEHWPHC",
+      "category": "auth-and-ranges",
+      "title": {
+        "uz": "Foydalanuvchi, parol, domen va batafsil ma'lumotlar bilan tekshirish (-u, -p, -w, -d)",
+        "en": "Scan with credentials, domain, and detailed output (-u, -p, -w, -d)"
+      },
+      "command": "enum4linux-ng -U -G -w {{DOMAIN}} -u {{USER}} -p password -d {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiya va domen ko'rsatib, foydalanuvchi hamda guruhlarning batafsil ma'lumotini oladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Workgroup/domen nomi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol."
+            },
+            {
+              "flag": "-d",
+              "desc": "Batafsil foydalanuvchi/guruh ma'lumoti."
+            }
+          ],
+          "example": "enum4linux-ng -U -G -w CORP -u admin -p pass -d 10.0.0.10"
+        },
+        "en": {
+          "summary": "Authenticates with domain credentials and fetches detailed user and group data.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Specify workgroup or domain."
+            },
+            {
+              "flag": "-u",
+              "desc": "Specify username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Specify password."
+            },
+            {
+              "flag": "-d",
+              "desc": "Detailed user and group information."
+            }
+          ],
+          "example": "enum4linux-ng -U -G -w CORP -u admin -p pass -d 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJM72MNGS1G3CW5RFK5",
+      "category": "auth-and-ranges",
+      "title": {
+        "uz": "RID cycling, foydalanuvchi ro'yxati va share brute force (-R, -r, -k, -s)",
+        "en": "RID cycling, SID lookup users, ranges, and share list (-R, -r, -k, -s)"
+      },
+      "command": "enum4linux-ng -R 100 -r 500-550,1000-1050 -k {{USER}} -s {{FILE}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RID diapazonlari, SID qidiruv foydalanuvchilari va share fayli asosida tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "RID cycling (ixtiyoriy bulk size)."
+            },
+            {
+              "flag": "-r",
+              "desc": "RID diapazonlari."
+            },
+            {
+              "flag": "-k",
+              "desc": "SID aniqlash uchun foydalanuvchilar."
+            },
+            {
+              "flag": "-s",
+              "desc": "Share brute force fayli."
+            }
+          ],
+          "example": "enum4linux-ng -R 100 -r 500-550,1000-1050 -k admin -s shares.txt 10.0.0.10"
+        },
+        "en": {
+          "summary": "Runs RID cycling across ranges with SID lookup users and share enumeration list.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Enumerate users via RID cycling."
+            },
+            {
+              "flag": "-r",
+              "desc": "RID ranges to enumerate."
+            },
+            {
+              "flag": "-k",
+              "desc": "Users for SID lookups."
+            },
+            {
+              "flag": "-s",
+              "desc": "Shares wordlist file."
+            }
+          ],
+          "example": "enum4linux-ng -R 100 -r 500-550,1000-1050 -k admin -s shares.txt 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJM7ST1NPD85MNWTZ0Z",
+      "category": "output-and-debugging",
+      "title": {
+        "uz": "Natijalarni JSON, YAML yoki ikkisida saqlash (-oJ, -oY, -oA)",
+        "en": "Export results to JSON, YAML, or both (-oJ, -oY, -oA)"
+      },
+      "command": "enum4linux-ng -A -oA {{OUTPUT}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Enumeration natijalarini JSON va YAML fayllarga avtomatik kengaytma bilan eksport qiladi.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "YAML va JSON fayllarga yozadi."
+            }
+          ],
+          "example": "enum4linux-ng -A -oA target_enum 10.0.0.10"
+        },
+        "en": {
+          "summary": "Writes enumeration findings to both JSON and YAML output files.",
+          "flags": [
+            {
+              "flag": "-oA",
+              "desc": "Writes output to YAML and JSON files."
+            }
+          ],
+          "example": "enum4linux-ng -A -oA target_enum 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVJXJN1W1VYC9DYCD11A21",
+      "category": "output-and-debugging",
+      "title": {
+        "uz": "Timeout, verbose (-v) va --keep bilan batafsil diagnostika",
+        "en": "Set timeout with verbose (-v) and --keep options"
+      },
+      "command": "enum4linux-ng -A -t 15 -v --keep -oJ {{OUTPUT}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanish timeoutini belgilaydi, ishlatilgan Samba buyruqlarini ko'rsatadi va vaqtinchalik konfiguratsiyani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Ulanish timeout (sekund)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil rejim (Samba buyruqlarini ko'rsatadi)."
+            },
+            {
+              "flag": "--keep",
+              "desc": "Samba konfiguratsiya faylini o'chirmaydi."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "JSON faylga yozadi."
+            }
+          ],
+          "example": "enum4linux-ng -A -t 15 -v --keep -oJ scan_out 10.0.0.10"
+        },
+        "en": {
+          "summary": "Configures connection timeout, prints underlying Samba commands, keeps temp config, and saves JSON.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Connection timeout in seconds."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output showing underlying commands."
+            },
+            {
+              "flag": "--keep",
+              "desc": "Keep generated Samba configuration file."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Write output to JSON file."
+            }
+          ],
+          "example": "enum4linux-ng -A -t 15 -v --keep -oJ scan_out 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73BZ3931CYTS23JGR59",
+      "category": "targeted-rpc-checks",
+      "title": {
+        "uz": "Faqat foydalanuvchilar va guruh a'zolarini tekshirish (-U, -Gm)",
+        "en": "Enumerate only users and group members (-U, -Gm)"
+      },
+      "command": "enum4linux-ng -U -Gm {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RPC orqali faqat foydalanuvchilar ro'yxati va guruh a'zolarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "RPC orqali foydalanuvchilar."
+            },
+            {
+              "flag": "-Gm",
+              "desc": "Guruh a'zolari bilan guruhlar."
+            }
+          ],
+          "example": "enum4linux-ng -U -Gm 10.0.0.10"
+        },
+        "en": {
+          "summary": "Queries RPC strictly for user accounts and group membership lists.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Get users via RPC."
+            },
+            {
+              "flag": "-Gm",
+              "desc": "Get groups with group members via RPC."
+            }
+          ],
+          "example": "enum4linux-ng -U -Gm 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73C7YE33P3MW51RZBHJ",
+      "category": "targeted-rpc-checks",
+      "title": {
+        "uz": "Faqat ulashilgan kataloglar (-S) va xizmatlar (-C) ro'yxatini olish",
+        "en": "Enumerate only shares (-S) and services (-C)"
+      },
+      "command": "enum4linux-ng -S -C {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RPC orqali tarmoq ulashilgan resurslari va tizim xizmatlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "RPC orqali sharelar."
+            },
+            {
+              "flag": "-C",
+              "desc": "RPC orqali xizmatlar."
+            }
+          ],
+          "example": "enum4linux-ng -S -C 10.0.0.10"
+        },
+        "en": {
+          "summary": "Retrieves SMB shares and remote Windows/Samba services via RPC.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Get shares via RPC."
+            },
+            {
+              "flag": "-C",
+              "desc": "Get services via RPC."
+            }
+          ],
+          "example": "enum4linux-ng -S -C 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73CSWAS6NP8RX4QKN91",
+      "category": "targeted-rpc-checks",
+      "title": {
+        "uz": "Parol siyosati (-P), OS ma'lumoti (-O) va printerlarni (-I) olish",
+        "en": "Fetch password policy (-P), OS info (-O), and printers (-I)"
+      },
+      "command": "enum4linux-ng -P -O -I {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Target tizimning parol siyosati, operatsion tizim versiyasi va printer ma'lumotlarini oladi.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Parol siyosati ma'lumoti."
+            },
+            {
+              "flag": "-O",
+              "desc": "OS ma'lumoti."
+            },
+            {
+              "flag": "-I",
+              "desc": "Printer ma'lumoti."
+            }
+          ],
+          "example": "enum4linux-ng -P -O -I 10.0.0.10"
+        },
+        "en": {
+          "summary": "Enumerates password policy, operating system details, and printers via RPC.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Get password policy information via RPC."
+            },
+            {
+              "flag": "-O",
+              "desc": "Get OS information via RPC."
+            },
+            {
+              "flag": "-I",
+              "desc": "Get printer information via RPC."
+            }
+          ],
+          "example": "enum4linux-ng -P -O -I 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73DDWP6T2XKP845QCJ5",
+      "category": "auth-and-kerberos",
+      "title": {
+        "uz": "Foydalanuvchi va parol bilan batafsil foydalanuvchi/guruh tahlili (-u, -p, -d)",
+        "en": "Detailed user and group enumeration with credentials (-u, -p, -d)"
+      },
+      "command": "enum4linux-ng -U -G -Gm -u {{USER}} -p password -d {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Hisob ma'lumotlari bilan kirib, foydalanuvchilar va guruhlar bo'yicha kengaytirilgan tafsilotlarni oladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parol."
+            },
+            {
+              "flag": "-d",
+              "desc": "Batafsil ma'lumot (-U, -G, -R uchun)."
+            }
+          ],
+          "example": "enum4linux-ng -U -G -Gm -u jdoe -p Secret123 10.0.0.10"
+        },
+        "en": {
+          "summary": "Authenticates with username and password to gather detailed user, group, and member info.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Specify username."
+            },
+            {
+              "flag": "-p",
+              "desc": "Specify password."
+            },
+            {
+              "flag": "-d",
+              "desc": "Detailed user and group info."
+            }
+          ],
+          "example": "enum4linux-ng -U -G -Gm -u jdoe -p Secret123 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73DTHVVBNRT4NQBR0F3",
+      "category": "auth-and-kerberos",
+      "title": {
+        "uz": "Kerberos ticket (-K) va domen (-w) bilan autentifikatsiya",
+        "en": "Authenticate with Kerberos ticket (-K) and domain (-w)"
+      },
+      "command": "enum4linux-ng -A -w {{DOMAIN}} -K {{FILE}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Active Directory muhitida Kerberos ticket fayli va domen ko'rsatib tekshiruv bajaradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Workgroup yoki domen nomi."
+            },
+            {
+              "flag": "-K",
+              "desc": "Kerberos ticket fayli."
+            }
+          ],
+          "example": "enum4linux-ng -A -w CORP.LOCAL -K /tmp/krb5cc_1000 10.0.0.10"
+        },
+        "en": {
+          "summary": "Uses a Kerberos ticket file and domain name to authenticate against an AD host.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Specify workgroup/domain manually."
+            },
+            {
+              "flag": "-K",
+              "desc": "Authenticate with Kerberos ticket file."
+            }
+          ],
+          "example": "enum4linux-ng -A -w CORP.LOCAL -K /tmp/krb5cc_1000 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73EMC5KYXSCECVRE853",
+      "category": "rid-and-share-brute",
+      "title": {
+        "uz": "RID cycling (-R) va maxsus RID diapazoni (-r) bilan foydalanuvchilarni aniqlash",
+        "en": "Enumerate users via RID cycling (-R) and custom ranges (-r)"
+      },
+      "command": "enum4linux-ng -R 50 -r 500-550,1000-1100 -d {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "RID siklini 50 talik paket bilan ko'rsatilgan RID diapazonlarida bajaradi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "RID cycling (BULK_SIZE=50)."
+            },
+            {
+              "flag": "-r",
+              "desc": "RID diapazonlari."
+            },
+            {
+              "flag": "-d",
+              "desc": "Batafsil ma'lumot."
+            }
+          ],
+          "example": "enum4linux-ng -R 50 -r 500-550,1000-1100 -d 10.0.0.10"
+        },
+        "en": {
+          "summary": "Cycles RIDs in chunks of 50 across specified ranges and retrieves detailed user info.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Enumerate users via RID cycling."
+            },
+            {
+              "flag": "-r",
+              "desc": "RID ranges to enumerate."
+            },
+            {
+              "flag": "-d",
+              "desc": "Detailed info for users."
+            }
+          ],
+          "example": "enum4linux-ng -R 50 -r 500-550,1000-1100 -d 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73F4NST2ZNYZY306J4Q",
+      "category": "rid-and-share-brute",
+      "title": {
+        "uz": "SID qidiruv foydalanuvchilari (-k) va share fayli (-s) bilan tekshirish",
+        "en": "Lookup SIDs for users (-k) and brute force shares (-s)"
+      },
+      "command": "enum4linux-ng -S -k {{USER}} -s {{FILE}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan foydalanuvchi nomlari uchun SID aniqlaydi va lug'at fayli orqali sharelarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "RPC orqali sharelar."
+            },
+            {
+              "flag": "-k",
+              "desc": "SID qidiruv uchun foydalanuvchi(lar)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Share brute force fayli."
+            }
+          ],
+          "example": "enum4linux-ng -S -k administrator -s /usr/share/wordlists/shares.txt 10.0.0.10"
+        },
+        "en": {
+          "summary": "Performs SID lookups for specified users and guesses SMB shares from a wordlist file.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Get shares via RPC."
+            },
+            {
+              "flag": "-k",
+              "desc": "Users for lookupsids."
+            },
+            {
+              "flag": "-s",
+              "desc": "Brute force guessing file for shares."
+            }
+          ],
+          "example": "enum4linux-ng -S -k administrator -s /usr/share/wordlists/shares.txt 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73GP77HRH4HTMZZRTBX",
+      "category": "export-and-tuning",
+      "title": {
+        "uz": "Natijani YAML formatida saqlash (-oY)",
+        "en": "Save output as YAML (-oY)"
+      },
+      "command": "enum4linux-ng -A -oY {{OUTPUT}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Enumeration natijalarini YAML faylga (avtomatik .yaml kengaytmasi bilan) saqlaydi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Barcha oddiy enumeration."
+            },
+            {
+              "flag": "-oY",
+              "desc": "YAML faylga yozadi."
+            }
+          ],
+          "example": "enum4linux-ng -A -oY target_yaml 10.0.0.10"
+        },
+        "en": {
+          "summary": "Exports enumeration findings to a YAML file with automatic extension.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Do all simple enumeration."
+            },
+            {
+              "flag": "-oY",
+              "desc": "Writes output to YAML file."
+            }
+          ],
+          "example": "enum4linux-ng -A -oY target_yaml 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YVN73GP96H98PGHPX7E1HV",
+      "category": "export-and-tuning",
+      "title": {
+        "uz": "Natijani JSON formatida saqlash (-oJ) va timeout (-t) belgilash",
+        "en": "Save output as JSON (-oJ) with custom timeout (-t)"
+      },
+      "command": "enum4linux-ng -A -t 20 -oJ {{OUTPUT}} {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "20 soniyalik ulanish timeout bilan to'liq tekshiruv o'tkazib, natijani JSON faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Barcha oddiy enumeration."
+            },
+            {
+              "flag": "-t",
+              "desc": "Timeout (sekund)."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "JSON faylga yozadi."
+            }
+          ],
+          "example": "enum4linux-ng -A -t 20 -oJ target_report 10.0.0.10"
+        },
+        "en": {
+          "summary": "Runs all simple enumeration with a 20s timeout and exports results to a JSON file.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Do all simple enumeration."
+            },
+            {
+              "flag": "-t",
+              "desc": "Connection timeout in seconds."
+            },
+            {
+              "flag": "-oJ",
+              "desc": "Writes output to JSON file."
+            }
+          ],
+          "example": "enum4linux-ng -A -t 20 -oJ target_report 10.0.0.10"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }

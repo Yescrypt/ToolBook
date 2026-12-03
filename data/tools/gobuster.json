@@ -12,8 +12,7 @@
     "homepage": "https://github.com/OJ/gobuster",
     "repo": "https://github.com/OJ/gobuster",
     "icon": {
-      "type": "letter",
-      "value": "G"
+      "type": "letter"
     },
     "os": [
       "linux",
@@ -40,6 +39,14 @@
   },
   "categories": [
     {
+      "slug": "dir-and-vhost-modes",
+      "order": 10,
+      "name": {
+        "uz": "Dir va VHOST rejimlari",
+        "en": "Dir and VHOST Modes"
+      }
+    },
+    {
       "slug": "dir-mode",
       "order": 10,
       "name": {
@@ -48,11 +55,27 @@
       }
     },
     {
+      "slug": "dns-fuzz-tftp-buckets",
+      "order": 20,
+      "name": {
+        "uz": "DNS, Fuzz, TFTP va S3/GCS rejimlari",
+        "en": "DNS, Fuzz, TFTP, and S3/GCS Modes"
+      }
+    },
+    {
       "slug": "dns-mode",
       "order": 20,
       "name": {
         "uz": "Subdomain topish (dns)",
         "en": "Subdomain discovery (dns)"
+      }
+    },
+    {
+      "slug": "gobuster-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "gobuster bilan zanjirli ish oqimlari",
+        "en": "gobuster Pipelines and Chaining"
       }
     },
     {
@@ -3454,6 +3477,651 @@
       "author": "outis",
       "created": "2026-12-01",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "01M8YRQQMMT8044E8YY8R58VN7",
+      "category": "dir-and-vhost-modes",
+      "title": {
+        "uz": "Katalog va fayllarni (dir) kengaytmalar bilan skanerlash",
+        "en": "Enumerate directories and files (dir) with extensions"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{FILE}} -x php,html,js -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Nishon URL uchun so'zlik va kengaytmalar bo'yicha yo'llarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "dir",
+              "desc": "Katalog/fayl qidiruv rejimi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            },
+            {
+              "flag": "-x",
+              "desc": "Fayl kengaytmalari."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w wordlist.txt -x php,html,js -o dir_out.txt"
+        },
+        "en": {
+          "summary": "Checks paths on a target URL using a wordlist and specified extensions.",
+          "flags": [
+            {
+              "flag": "dir",
+              "desc": "Directory enumeration mode."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            },
+            {
+              "flag": "-x",
+              "desc": "File extensions."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w wordlist.txt -x php,html,js -o dir_out.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRQQMNWA9T39FQFCRWVYRG",
+      "category": "dir-and-vhost-modes",
+      "title": {
+        "uz": "Virtual xostlarni (vhost) IP manzil bo'yicha tekshirish",
+        "en": "Enumerate virtual hosts (vhost) against a target IP or URL"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{FILE}} --append-domain -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Host sarlavhasi orqali virtual xostlarni tekshirib, domen nomini qo'shadi.",
+          "flags": [
+            {
+              "flag": "vhost",
+              "desc": "VHOST qidiruv rejimi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL yoki IP."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "So'zga asosiy domenni qo'shadi."
+            }
+          ],
+          "example": "gobuster vhost -u http://10.10.10.10 -w subdomains.txt --append-domain -o vhosts.txt"
+        },
+        "en": {
+          "summary": "Tests virtual host names via Host headers and appends the base domain.",
+          "flags": [
+            {
+              "flag": "vhost",
+              "desc": "VHOST enumeration mode."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL or IP."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends base domain."
+            }
+          ],
+          "example": "gobuster vhost -u http://10.10.10.10 -w subdomains.txt --append-domain -o vhosts.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRQQMPVFY0N9RRMT0NMK6F",
+      "category": "dns-fuzz-tftp-buckets",
+      "title": {
+        "uz": "Fuzz rejimida (fuzz) FUZZ kalit so'zi bilan so'rov yuborish",
+        "en": "Run fuzz mode (fuzz) replacing FUZZ in URL or headers"
+      },
+      "command": "gobuster fuzz -u {{URL}}/FUZZ -w {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "FUZZ o'rniga so'zlik qiymatlarini qo'yib, so'rov natijalarini qayd etadi.",
+          "flags": [
+            {
+              "flag": "fuzz",
+              "desc": "Fuzzing rejimi."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ kalitli URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/api/FUZZ -w endpoints.txt -o fuzz_out.txt"
+        },
+        "en": {
+          "summary": "Replaces FUZZ placeholders with wordlist entries and records responses.",
+          "flags": [
+            {
+              "flag": "fuzz",
+              "desc": "Fuzzing mode."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL with FUZZ."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com/api/FUZZ -w endpoints.txt -o fuzz_out.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRQQMPY0HH3MA15YXDEBVM",
+      "category": "dns-fuzz-tftp-buckets",
+      "title": {
+        "uz": "DNS subdomenlarni (dns) tekshirish va IP manzillarni ko'rsatish",
+        "en": "Enumerate DNS subdomains (dns) and display resolved IPs"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{FILE}} --show-ips -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy domen uchun subdomenlarni aniqlab, mos IP manzillarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "dns",
+              "desc": "DNS subdomen rejimi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Nishon domen."
+            },
+            {
+              "flag": "--show-ips",
+              "desc": "IP manzillarni ko'rsatadi."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w dns_words.txt --show-ips -o dns_out.txt"
+        },
+        "en": {
+          "summary": "Resolves candidate subdomains for a domain and outputs associated IP addresses.",
+          "flags": [
+            {
+              "flag": "dns",
+              "desc": "DNS enumeration mode."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "--show-ips",
+              "desc": "Shows resolved IPs."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w dns_words.txt --show-ips -o dns_out.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRQQMQCEJB1RTKT2YDQBXP",
+      "category": "dns-fuzz-tftp-buckets",
+      "title": {
+        "uz": "TFTP server fayllarini (tftp) va S3/GCS bucketlarni (s3 / gcs) tekshirish",
+        "en": "Enumerate TFTP files (tftp) or cloud buckets (s3 / gcs)"
+      },
+      "command": "gobuster s3 -w {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlikdagi nomlar bo'yicha S3 bucket mavjudligini tekshiradi (tftp va gcs rejimlari ham qo'llab-quvvatlanadi).",
+          "flags": [
+            {
+              "flag": "s3",
+              "desc": "AWS S3 bucket qidiruv rejimi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Bucket nomlari so'zligi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "gobuster s3 -w buckets.txt -o s3_out.txt"
+        },
+        "en": {
+          "summary": "Checks candidate bucket names in S3 mode alongside available tftp and gcs modes.",
+          "flags": [
+            {
+              "flag": "s3",
+              "desc": "S3 bucket enumeration mode."
+            },
+            {
+              "flag": "-w",
+              "desc": "Bucket wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "gobuster s3 -w buckets.txt -o s3_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRQQMR2695VBP3ZGJYZ2Y0",
+      "category": "gobuster-pipelines",
+      "title": {
+        "uz": "gobuster dns topgan subdomenlarni httpx bilan tekshirib saqlash",
+        "en": "Pipe gobuster dns subdomains into httpx and save live endpoints"
+      },
+      "command": "gobuster dns -d {{DOMAIN}} -w {{FILE}} --no-error -q | awk '{print $1}' | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni ajratib, takrorlarini o'chiradi va httpx bilan faol veb-manzillarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "dns",
+              "desc": "DNS rejimi."
+            },
+            {
+              "flag": "awk",
+              "desc": "Subdomen nomini ajratadi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Faol URLlarni tekshiradi."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w subs.txt --no-error -q | awk '{print $1}' | sort -u | httpx -silent -o live_subs.txt"
+        },
+        "en": {
+          "summary": "Extracts unique subdomain names from gobuster dns output and probes active hosts with httpx.",
+          "flags": [
+            {
+              "flag": "dns",
+              "desc": "DNS mode."
+            },
+            {
+              "flag": "awk",
+              "desc": "Extracts hostname column."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes live hosts."
+            }
+          ],
+          "example": "gobuster dns -d example.com -w subs.txt --no-error -q | awk '{print $1}' | sort -u | httpx -silent -o live_subs.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRRB84CEST90A4QSF9KF5T",
+      "category": "dir-and-vhost-modes",
+      "title": {
+        "uz": "gobuster vhost rejimida hajm filtri (--exclude-length) va redirectlarsiz tekshirish",
+        "en": "Enumerate VHOSTs with length exclusion and no redirect following"
+      },
+      "command": "gobuster vhost -u {{URL}} -w {{FILE}} --append-domain --exclude-length 0 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Virtual xostlarni tekshirib, 0 uzunlikdagi javoblarni chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "vhost",
+              "desc": "VHOST qidiruv rejimi."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Asosiy domenni qo'shadi."
+            },
+            {
+              "flag": "--exclude-length",
+              "desc": "Chiqarib tashlanadigan javob uzunligi."
+            }
+          ],
+          "example": "gobuster vhost -u http://10.10.10.10 -w vhost_words.txt --append-domain --exclude-length 0 -o vhost_clean.txt"
+        },
+        "en": {
+          "summary": "Tests VHOST candidates with domain appending while excluding responses of length 0.",
+          "flags": [
+            {
+              "flag": "vhost",
+              "desc": "VHOST mode."
+            },
+            {
+              "flag": "--append-domain",
+              "desc": "Appends domain suffix."
+            },
+            {
+              "flag": "--exclude-length",
+              "desc": "Excludes response length."
+            }
+          ],
+          "example": "gobuster vhost -u http://10.10.10.10 -w vhost_words.txt --append-domain --exclude-length 0 -o vhost_clean.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRRB84P8G9VRXBQKE46AJG",
+      "category": "dir-and-vhost-modes",
+      "title": {
+        "uz": "gobuster dir rejimida status kodlarni filtrlash va oqimlarni sozlash",
+        "en": "Filter status codes and tune threads in gobuster dir mode"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{FILE}} -t 50 -s 200,204,301,302 -b 404 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "50 ta oqim bilan kataloglarni tekshirib, kerakli status kodlarni saqlaydi va 404 javoblarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Qabul qilinadigan status kodlar."
+            },
+            {
+              "flag": "-b",
+              "desc": "Rad etiladigan status kodlar."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w wordlist.txt -t 50 -s 200,204,301,302 -b 404 -o filtered_dir.txt"
+        },
+        "en": {
+          "summary": "Scans directories with 50 threads while matching allowed status codes and excluding 404s.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Number of threads."
+            },
+            {
+              "flag": "-s",
+              "desc": "Positive status codes."
+            },
+            {
+              "flag": "-b",
+              "desc": "Negative status codes."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w wordlist.txt -t 50 -s 200,204,301,302 -b 404 -o filtered_dir.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRRB855FCQT84ZRVX6QA3R",
+      "category": "dns-fuzz-tftp-buckets",
+      "title": {
+        "uz": "gobuster tftp va gcs rejimlari bilan fayl yoki bucket nomlarini tekshirish",
+        "en": "Enumerate TFTP files (tftp) or GCS buckets (gcs) from a wordlist"
+      },
+      "command": "gobuster gcs -w {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Google Cloud Storage (GCS) bucket nomlarini tekshiradi (tftp rejimi ham xuddi shu tarzda ishlatiladi).",
+          "flags": [
+            {
+              "flag": "gcs",
+              "desc": "GCS bucket tekshiruv rejimi."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "gobuster gcs -w gcs_names.txt -o gcs_out.txt"
+        },
+        "en": {
+          "summary": "Checks candidate Google Cloud Storage bucket names using a wordlist.",
+          "flags": [
+            {
+              "flag": "gcs",
+              "desc": "GCS bucket mode."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "gobuster gcs -w gcs_names.txt -o gcs_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRRB85NA52EK099NMD17PC",
+      "category": "dns-fuzz-tftp-buckets",
+      "title": {
+        "uz": "gobuster fuzz rejimida sarlavha (Header) ichida FUZZ ni almashtirib tekshirish",
+        "en": "Fuzz a custom HTTP header using FUZZ in gobuster fuzz mode"
+      },
+      "command": "gobuster fuzz -u {{URL}} -w {{FILE}} -H \"X-Custom-Header: FUZZ\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "X-Custom-Header sarlavhasidagi FUZZ o'rniga so'zlik qiymatlarini qo'yib so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "fuzz",
+              "desc": "Fuzzing rejimi."
+            },
+            {
+              "flag": "-H",
+              "desc": "FUZZ kalitli HTTP sarlavha."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com -w headers.txt -H \"X-Custom-Header: FUZZ\" -o header_fuzz.txt"
+        },
+        "en": {
+          "summary": "Replaces FUZZ inside a custom HTTP header with wordlist entries.",
+          "flags": [
+            {
+              "flag": "fuzz",
+              "desc": "Fuzzing mode."
+            },
+            {
+              "flag": "-H",
+              "desc": "HTTP header with FUZZ."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "gobuster fuzz -u https://example.com -w headers.txt -H \"X-Custom-Header: FUZZ\" -o header_fuzz.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "01M8YRRB86FQDNPPZXCAC2EKYG",
+      "category": "gobuster-pipelines",
+      "title": {
+        "uz": "gobuster dir natijasidan topilgan yo'llarni ajratib httpx bilan tekshirish",
+        "en": "Extract discovered paths from gobuster dir and probe with httpx"
+      },
+      "command": "gobuster dir -u {{URL}} -w {{FILE}} -q --no-error | awk '{print $1}' | sort -u | httpx -silent -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan yo'llarni ajratib, takrorlarini o'chiradi va httpx orqali faol URLlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "dir",
+              "desc": "Katalog qidiruv rejimi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Banner chiqarmaydi."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Faol URLlarni tekshiradi."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w dirs.txt -q --no-error | awk '{print $1}' | sort -u | httpx -silent -o live_paths.txt"
+        },
+        "en": {
+          "summary": "Parses unique discovered paths from gobuster dir and verifies live URLs with httpx.",
+          "flags": [
+            {
+              "flag": "dir",
+              "desc": "Directory mode."
+            },
+            {
+              "flag": "-q",
+              "desc": "Suppresses banner."
+            },
+            {
+              "flag": "httpx",
+              "desc": "Probes active URLs."
+            }
+          ],
+          "example": "gobuster dir -u https://example.com -w dirs.txt -q --no-error | awk '{print $1}' | sort -u | httpx -silent -o live_paths.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-03",
+      "updated": "2026-12-03"
     }
   ]
 }
