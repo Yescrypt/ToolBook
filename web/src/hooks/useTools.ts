@@ -1,6 +1,7 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
+import { bumpIconRev } from '@/components/ToolIcon';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, toQuery } from '@/lib/api';
 import type {
@@ -57,6 +58,11 @@ export interface CreateToolInput {
 
 export type PatchToolInput = Partial<Omit<CreateToolInput, 'slug'>> & { icon?: Icon };
 
+function invalidateIcon(qc: ReturnType<typeof useQueryClient>, slug: string) {
+  bumpIconRev();
+  invalidateToolQueries(qc, slug);
+}
+
 function invalidateToolQueries(qc: ReturnType<typeof useQueryClient>, slug?: string) {
   void qc.invalidateQueries({ queryKey: ['tools'] });
   void qc.invalidateQueries({ queryKey: ['sections'] });
@@ -108,7 +114,7 @@ export function useUploadToolIcon(slug: string) {
         form,
       );
     },
-    onSuccess: () => invalidateToolQueries(qc, slug),
+    onSuccess: () => invalidateIcon(qc, slug),
   });
 }
 
@@ -119,7 +125,7 @@ export function useSetToolIconFromUrl(slug: string) {
       apiPost<{ type: string; value: string }>(`/tools/${encodeURIComponent(slug)}/icon/url`, {
         url,
       }),
-    onSuccess: () => invalidateToolQueries(qc, slug),
+    onSuccess: () => invalidateIcon(qc, slug),
   });
 }
 
@@ -128,7 +134,7 @@ export function useSetToolIcon(slug: string) {
   return useMutation({
     mutationFn: (icon: Icon) =>
       apiPatch<ToolDetail>(`/tools/${encodeURIComponent(slug)}`, { icon }),
-    onSuccess: () => invalidateToolQueries(qc, slug),
+    onSuccess: () => invalidateIcon(qc, slug),
   });
 }
 
