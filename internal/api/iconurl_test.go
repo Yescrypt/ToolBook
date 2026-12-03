@@ -6,6 +6,8 @@ package api_test
 import (
 	"bytes"
 	"encoding/base64"
+	"image"
+	"image/jpeg"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -27,6 +29,9 @@ func TestIconFromURL(t *testing.T) {
 	mux.HandleFunc("/big.png", func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = w.Write(append(png, bytes.Repeat([]byte{0}, 300<<10)...))
 	})
+	var jb bytes.Buffer
+	_ = jpeg.Encode(&jb, image.NewRGBA(image.Rect(0, 0, 8, 8)), nil)
+	mux.HandleFunc("/ok.jpg", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(jb.Bytes()) })
 	mux.HandleFunc("/missing", http.NotFound)
 	remote := httptest.NewTLSServer(mux)
 	defer remote.Close()
@@ -50,6 +55,12 @@ func TestIconFromURL(t *testing.T) {
 	saved, err := os.ReadFile(filepath.Join(e.dir, "uploads", "icons", "nmap.png"))
 	if err != nil || !bytes.Equal(saved, png) {
 		t.Fatalf("the image must be stored locally: %v", err)
+	}
+	if code, _ := post(remote.URL + "/ok.jpg"); code != http.StatusOK {
+		t.Fatalf("a JPEG must be accepted: got %d", code)
+	}
+	if saved, _ = os.ReadFile(filepath.Join(e.dir, "uploads", "icons", "nmap.png")); !bytes.HasPrefix(saved, []byte("\x89PNG")) {
+		t.Fatal("a JPEG must be stored as PNG")
 	}
 	for name, u := range map[string]string{
 		"not an image":    remote.URL + "/html",

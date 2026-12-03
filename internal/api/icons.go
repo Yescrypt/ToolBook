@@ -6,6 +6,9 @@ package api
 import (
 	"bytes"
 	"errors"
+	"image"
+	_ "image/gif" // decoders for toPNG
+	_ "image/jpeg"
 	"image/png"
 	"io"
 	"log/slog"
@@ -133,6 +136,24 @@ func (d *Deps) handlePutIcon(w http.ResponseWriter, r *http.Request) {
 func (d *Deps) finishIcon(w http.ResponseWriter, r *http.Request, slug, field string, data []byte) {
 	bad := func(msg string) {
 		ValidationFailed(w, FieldError{Field: field, Code: "invalid", Message: msg})
+	}
+	if bytes.HasPrefix(data, []byte{0xff, 0xd8, 0xff}) || bytes.HasPrefix(data, []byte("GIF8")) {
+		// JPEG/GIF are common on the web: decode and keep a PNG, so only one safe format is ever stored
+		img, _, err := image.Decode(bytes.NewReader(data))
+		if err != nil {
+			bad("invalid image")
+			return
+		}
+		if b := img.Bounds(); b.Dx() > maxIconDim || b.Dy() > maxIconDim {
+			bad("image exceeds 1024x1024")
+			return
+		}
+		var buf bytes.Buffer
+		if err := png.Encode(&buf, img); err != nil {
+			bad("invalid image")
+			return
+		}
+		data = buf.Bytes()
 	}
 	ext := sniffIcon(data)
 	switch ext {
