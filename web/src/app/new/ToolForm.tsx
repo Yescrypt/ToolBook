@@ -138,7 +138,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
       homepage: homepage || undefined,
       repo: repo || undefined,
       os,
-      install,
+      install: install.filter((r) => r.method.trim() !== '' && r.command.trim() !== ''), // empty rows fail validation
     };
     if (isEdit) {
       const { slug: _slug, section: _section, ...editable } = body; // the server rejects both on PATCH

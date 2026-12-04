@@ -20,3 +20,11 @@ func TestFileNamesInPathsAreNotDomains(t *testing.T) {
 		}
 	}
 }
+
+func TestDataFileNamesAreNotDomains(t *testing.T) {
+	for _, f := range []string{"bettercap -pcap test.cap", "go tool pprof cpu.prof", "tinja -r request.raw -o items.jsonl", "wapiti --scenario login.side"} {
+		if got := FindDisallowedDomains(f, nil); len(got) != 0 {
+			t.Errorf("%q: unexpected %v", f, got)
+		}
+	}
+}
