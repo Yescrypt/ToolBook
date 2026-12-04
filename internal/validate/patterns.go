@@ -123,7 +123,13 @@ func IsAllowedDomain(domain string, extra map[string]bool) bool {
 func FindDisallowedDomains(text string, extra map[string]bool) []string {
 	var found []string
 	seen := map[string]bool{}
-	for _, m := range domainCandidate.FindAllString(text, -1) {
+	for _, loc := range domainCandidate.FindAllStringIndex(text, -1) {
+		m := text[loc[0]:loc[1]]
+		// a name right after a single "/" is a path segment (/usr/share/x/list.wl), not a host;
+		// "https://host" and "//host" have two slashes and stay checked
+		if loc[0] >= 1 && text[loc[0]-1] == '/' && (loc[0] < 2 || text[loc[0]-2] != '/') {
+			continue
+		}
 		lower := strings.ToLower(m)
 		_, finalLabel, _ := strings.Cut(lower, ".")
 		if idx := strings.LastIndexByte(lower, '.'); idx >= 0 {
