@@ -97,6 +97,9 @@ func init() {
 		"rb", "php", "c", "cpp", "h", "hpp", "rs", "java", "kt", "swift", "pl", "lua", "vim",
 		"html", "htm", "css", "scss", "less",
 		"bundle", "helper", "gpgsign", "ago", "unstage", "state",
+		// capture, profile, wordlist and tool-specific data files (none of these are TLDs)
+		"cap", "pcap", "pcapng", "prof", "pprof", "raw", "jsonl", "ndjson", "side", "wl", "sig",
+		"lst", "dic", "rule", "rules", "hccapx", "hccap", "pot", "potfile", "hash", "dat", "tmp", "har", "ovpn",
 	} {
 		commonFileExtensions[ext] = true
 	}
