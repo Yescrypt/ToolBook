@@ -29,4 +29,10 @@ var AllowedPlaceholders = map[string]bool{
 	"{{USERLIST}}":  true,
 	"{{PASSLIST}}":  true,
 	"{{THREADS}}":   true,
+	"{{MAC}}":       true,
+	"{{IFACE}}":     true,
+	"{{HOST}}":      true,
+	"{{EMAIL}}":     true,
+	"{{HASH}}":      true,
+	"{{PASSWORD}}":  true,
 }
