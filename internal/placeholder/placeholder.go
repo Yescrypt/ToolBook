@@ -42,6 +42,12 @@ const (
 	USERLIST  Name = "USERLIST"
 	PASSLIST  Name = "PASSLIST"
 	THREADS   Name = "THREADS"
+	MAC       Name = "MAC"
+	IFACE     Name = "IFACE"
+	HOST      Name = "HOST"
+	EMAIL     Name = "EMAIL"
+	HASH      Name = "HASH"
+	PASSWORD  Name = "PASSWORD"
 )
 
 // All is the fixed set of recognized placeholder names (SPEC §7.1).
@@ -49,6 +55,7 @@ var All = map[Name]bool{
 	IP: true, CIDR: true, DOMAIN: true, SUBDOMAIN: true, URL: true, FILE: true,
 	PORT: true, PORTS: true, WORDLIST: true, OUTPUT: true, LHOST: true, LPORT: true,
 	USER: true, USERLIST: true, PASSLIST: true, THREADS: true,
+	MAC: true, IFACE: true, HOST: true, EMAIL: true, HASH: true, PASSWORD: true,
 }
 
 var token = regexp.MustCompile(`\{\{([A-Z_]+)\}\}`)
