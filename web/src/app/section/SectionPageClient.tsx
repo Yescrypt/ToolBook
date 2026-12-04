@@ -37,7 +37,8 @@ export function SectionPageClient() {
   }, []);
 
   const { data: sections } = useSections();
-  const { data, isLoading, isError, refetch } = useTools(slug, q, page, slug !== '');
+  const isAll = slug === 'all';
+  const { data, isLoading, isError, refetch } = useTools(isAll ? '' : slug, q, page, slug !== '');
   const section = sections?.find((s) => s.slug === slug);
 
   function handlePageChange(newPage: number) {
@@ -57,14 +58,15 @@ export function SectionPageClient() {
     }, 300);
   }
 
-  if (!slug || (sections && !section)) return <NotFoundState title={t('section.not_found')} />;
+  if (!slug || (!isAll && sections && !section))
+    return <NotFoundState title={t('section.not_found')} />;
 
   return (
     <div className="space-y-4">
       <header className="tb-rise">
         <p className="tb-eyebrow">{t('sidebar.sections')}</p>
         <h1 className="mt-1 text-3xl font-semibold text-text">
-          {section ? (lang === 'en' ? section.en : section.uz) : slug}
+          {isAll ? t('sidebar.all') : section ? (lang === 'en' ? section.en : section.uz) : slug}
         </h1>
       </header>
       <div className="relative max-w-xs">
