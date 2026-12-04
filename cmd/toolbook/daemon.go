@@ -119,14 +119,14 @@ func runStart(args []string) int {
 			return 1
 		}
 		_ = cmd.Process.Release()
-		for i := 0; i < 50; i++ { // up to ~10 s: first start imports the built-in data
+		for i := 0; i < 150; i++ { // up to ~30 s: the first start after an update imports the built-in data
 			if _, ok := running(*port); ok {
 				break
 			}
 			time.Sleep(200 * time.Millisecond)
 		}
 		if _, ok := running(*port); !ok {
-			fmt.Fprintf(os.Stderr, "\n  ToolBook did not start. See the log: %s\n", logPath(dir))
+			fmt.Fprintf(os.Stderr, "\n  ToolBook did not answer in time (a first start after an update can take a while). Check: toolbook status · log: %s\n", logPath(dir))
 			return 1
 		}
 		fmt.Printf("\n  Started in the background: %s\n", url)
