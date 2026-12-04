@@ -23,7 +23,13 @@ export type PlaceholderName =
   | 'USER'
   | 'USERLIST'
   | 'PASSLIST'
-  | 'THREADS';
+  | 'THREADS'
+  | 'MAC'
+  | 'IFACE'
+  | 'HOST'
+  | 'EMAIL'
+  | 'HASH'
+  | 'PASSWORD';
 
 const TOKEN_RE = /\{\{([A-Z_]+)\}\}/g;
 
