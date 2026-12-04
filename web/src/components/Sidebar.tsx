@@ -17,10 +17,11 @@ import {
   Star,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
 import { useI18n } from '@/lib/i18n';
 import { SIDEBAR_STORAGE_KEY } from '@/lib/theme';
-import { useSections } from '@/hooks/useTools';
+import { useSections, useTools } from '@/hooks/useTools';
 import { SECTION_ICONS, sectionHref } from './sectionIcons';
 
 const LIBRARY_NAV = [
@@ -85,10 +86,18 @@ function NavItem({
 function NavList({ path, section }: { path: string; section: string | null }) {
   const { t, lang } = useI18n();
   const { data: sections } = useSections();
+  const { data: all } = useTools('', '', 1);
 
   return (
     <>
       <p className="tb-sidebar-label tb-eyebrow mt-2 mb-1 px-3">{t('sidebar.sections')}</p>
+      <NavItem
+        href={sectionHref('all')}
+        icon={LayoutGrid}
+        label={t('sidebar.all')}
+        active={path === '/section' && section === 'all'}
+        count={all?.total}
+      />
       {sections?.map((s) => {
         const href = sectionHref(s.slug);
         const active =
@@ -148,7 +157,7 @@ export function SidebarContent() {
   return (
     <nav
       aria-label={t('app.name')}
-      className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden"
+      className="tb-scroll flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden"
     >
       <Brand />
       <Suspense fallback={<NavList path={path} section={null} />}>
