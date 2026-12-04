@@ -4,7 +4,10 @@
 // Package version holds build-time version metadata and the authorship banner.
 package version
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // Set via -ldflags at build time (see Makefile).
 var (
@@ -19,5 +22,5 @@ const Author = "outis / Yescrypt"
 // Banner returns the full version line, e.g.:
 // "ToolBook v0.1.0 (abc1234, 2026-11-30) — built by outis / Yescrypt".
 func Banner() string {
-	return fmt.Sprintf("ToolBook v%s (%s, %s) — built by %s", Version, Commit, Date, Author)
+	return fmt.Sprintf("ToolBook v%s (%s, %s) — built by %s", strings.TrimPrefix(Version, "v"), Commit, Date, Author)
 }
