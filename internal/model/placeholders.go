@@ -35,4 +35,5 @@ var AllowedPlaceholders = map[string]bool{
 	"{{EMAIL}}":     true,
 	"{{HASH}}":      true,
 	"{{PASSWORD}}":  true,
+	"{{TAG}}":       true,
 }
