@@ -35,6 +35,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "bulk-and-pipelines",
+      "order": 10,
+      "name": {
+        "uz": "Ommaviy skan va pipeline",
+        "en": "Bulk Scanning and Pipelines"
+      }
+    },
+    {
+      "slug": "headers-and-stealth",
+      "order": 20,
+      "name": {
+        "uz": "Headerlar, proxy va tezlik",
+        "en": "Headers, Proxy, and Pacing"
+      }
+    },
+    {
+      "slug": "output-and-reporting",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va natijalarni saqlash",
+        "en": "Output and Reporting"
+      }
     }
   ],
   "commands": [
@@ -64,6 +88,544 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M910DAF2EG5VM0S185H0HY8E",
+      "category": "bulk-and-pipelines",
+      "title": {
+        "uz": "Fayldagi URL'lar ro'yxatini ommaviy CORS skanerlash",
+        "en": "Bulk scan a list of URLs from a file for CORS issues"
+      },
+      "command": "python3 corsy.py -i {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha URL manzillarni ketma-ket tekshirib, CORS noto'g'ri sozlamalarini topadi. Recon davomida yig'ilgan ko'plab URL'larni tekshirishda qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Maqsad URL'lar ro'yxati saqlangan fayl yo'li."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt"
+        },
+        "en": {
+          "summary": "Scans multiple target URLs listed in an input file to identify CORS misconfigurations across a broader surface.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file containing target URLs."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910DAF2V746MT73EB6NJT3C",
+      "category": "basics",
+      "title": {
+        "uz": "Corsy yordam menyusini ko'rsatish",
+        "en": "Display Corsy help options"
+      },
+      "command": "python3 corsy.py -h",
+      "explanation": {
+        "uz": {
+          "summary": "corsy.py skriptining barcha mavjud flaglari va foydalanish misollarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "python3 corsy.py -h"
+        },
+        "en": {
+          "summary": "Prints available command-line arguments and usage information for corsy.py.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Displays help output."
+            }
+          ],
+          "example": "python3 corsy.py -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910DAF3AS0FQ0MSKTWD80TR",
+      "category": "headers-and-stealth",
+      "title": {
+        "uz": "Maxsus HTTP headerlar (masalan Cookie yoki Authorization) bilan tekshirish",
+        "en": "Scan with custom HTTP headers such as Cookie or Authorization"
+      },
+      "command": "python3 corsy.py -u {{URL}} -H \"Cookie: session=value\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga maxsus HTTP header qo'shib yuboradi. Autentifikatsiya talab qiladigan yoki sessiyaga bog'liq endpoint'larda CORS'ni sinashda kerak.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzil."
+            },
+            {
+              "flag": "-H",
+              "desc": "So'rovlarga qo'shiladigan maxsus HTTP header."
+            }
+          ],
+          "example": "python3 corsy.py -u https://api.example.com/v1/account -H \"Cookie: session=value\""
+        },
+        "en": {
+          "summary": "Includes custom HTTP headers in probe requests, useful for testing authenticated or session-aware endpoints.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-H",
+              "desc": "Custom HTTP header sent with requests."
+            }
+          ],
+          "example": "python3 corsy.py -u https://api.example.com/v1/account -H \"Cookie: session=value\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910DAF4VFRMESV4W0SS7PQ0",
+      "category": "headers-and-stealth",
+      "title": {
+        "uz": "So'rovlar orasiga kechikish (delay) qo'yib skanerlash",
+        "en": "Add delay between requests during scanning"
+      },
+      "command": "python3 corsy.py -u {{URL}} -d 2",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar orasida kutish vaqtini qo'shadi. Rate limit yoki WAF cheklovlariga duch kelmaslik uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzil."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rovlar orasidagi kechikish vaqti (soniyada)."
+            }
+          ],
+          "example": "python3 corsy.py -u https://example.com -d 2"
+        },
+        "en": {
+          "summary": "Waits between requests to lower scan intensity and reduce the risk of triggering rate limits or WAF blocks.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-d",
+              "desc": "Delay in seconds between requests."
+            }
+          ],
+          "example": "python3 corsy.py -u https://example.com -d 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910DAF4XJEG3RZFJ63KFMV1",
+      "category": "headers-and-stealth",
+      "title": {
+        "uz": "Thread sonini belgilab skanerlashni tezlashtirish",
+        "en": "Set thread count to speed up CORS scanning"
+      },
+      "command": "python3 corsy.py -i {{FILE}} -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel ishlaydigan thread'lar sonini sozlab, katta URL ro'yxatlarini tezroq tekshiradi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "URL'lar ro'yxati fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel ishlaydigan thread'lar soni."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt -t 10"
+        },
+        "en": {
+          "summary": "Adjusts concurrency with a custom thread count to accelerate scans over larger URL lists.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file with target URLs."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt -t 10"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910DAF5486JFH3Q8K0NTN5H",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "Natijalarni faylga saqlab ommaviy CORS skanerlash",
+        "en": "Run bulk CORS scan and save results to a file"
+      },
+      "command": "python3 corsy.py -i {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larni skanerlab, konsol natijalarini chiqish fayliga yo'naltiradi. Keyinchalik tahlil qilish va hisobot yuritishda foydali.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Kiruvchi URL'lar fayli."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Standart chiqishni ko'rsatilgan faylga yozadi."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt > cors_results.txt"
+        },
+        "en": {
+          "summary": "Scans URLs from an input file and redirects the scan output to a file for later review and reporting.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file containing URLs."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Redirects stdout to the specified output file."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt > cors_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910DAF5DY8R4VY1V3VXE8F8",
+      "category": "headers-and-stealth",
+      "title": {
+        "uz": "Proxy orqali trafikni yo'naltirib tekshirish",
+        "en": "Route CORS scan traffic through a proxy"
+      },
+      "command": "python3 corsy.py -u {{URL}} -p http://10.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha CORS tekshiruv so'rovlarini ko'rsatilgan proxy orqali yuboradi. Trafikni kuzatish, loglash yoki proksi orqali ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "HTTP/HTTPS proxy server manzili."
+            }
+          ],
+          "example": "python3 corsy.py -u https://example.com -p http://10.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Routes requests through a specified proxy server for traffic inspection or network routing.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proxy URL to route traffic through."
+            }
+          ],
+          "example": "python3 corsy.py -u https://example.com -p http://10.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910N094C49YDXQBQ9DZBRFM",
+      "category": "headers-and-stealth",
+      "title": {
+        "uz": "Authorization Bearer token bilan CORS zaifliklarini tekshirish",
+        "en": "Scan for CORS issues using an Authorization Bearer token"
+      },
+      "command": "python3 corsy.py -u {{URL}} -H \"Authorization: Bearer token\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga Authorization header qo'shib, token orqali himoyalangan API yoki endpoint'lardagi CORS sozlamalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan maqsad URL manzil."
+            },
+            {
+              "flag": "-H",
+              "desc": "Har bir so'rovga qo'shiladigan HTTP header."
+            }
+          ],
+          "example": "python3 corsy.py -u https://api.example.com/v1/profile -H \"Authorization: Bearer token\""
+        },
+        "en": {
+          "summary": "Sends probe requests with an Authorization header to evaluate CORS policies on token-protected APIs and endpoints.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL to scan."
+            },
+            {
+              "flag": "-H",
+              "desc": "Custom HTTP header attached to requests."
+            }
+          ],
+          "example": "python3 corsy.py -u https://api.example.com/v1/profile -H \"Authorization: Bearer token\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910N095306T5Q2Y497624R1",
+      "category": "headers-and-stealth",
+      "title": {
+        "uz": "Sekin va ehtiyotkor ommaviy CORS skanerlash",
+        "en": "Run a slow and throttled bulk CORS scan"
+      },
+      "command": "python3 corsy.py -i {{FILE}} -t 2 -d 3",
+      "explanation": {
+        "uz": {
+          "summary": "Kam thread va so'rovlar orasidagi kechikish bilan fayldagi URL'larni tekshiradi. Rate limit yoki WAF blokirovkasini kamaytirishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Nishon URL'lar saqlangan fayl."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel ishlaydigan thread'lar soni."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rovlar orasidagi kechikish vaqti (soniyada)."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt -t 2 -d 3"
+        },
+        "en": {
+          "summary": "Scans URLs from a file with low concurrency and a delay between requests to avoid rate limiting or WAF blocks.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file containing target URLs."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-d",
+              "desc": "Delay in seconds between requests."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt -t 2 -d 3"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910N095KSRAVJHSVV7X5E2E",
+      "category": "bulk-and-pipelines",
+      "title": {
+        "uz": "URL ro'yxatini qayta ishlab Corsy bilan ommaviy tekshirish",
+        "en": "Deduplicate and sort a URL list before scanning with Corsy"
+      },
+      "command": "sort -u {{FILE}} -o {{OUTPUT}} && python3 corsy.py -i {{OUTPUT}} -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kiruvchi URL ro'yxatidagi takrorlarni tozalab yangi faylga yozadi va keyin Corsy yordamida ko'p thread bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tozalangan URL'lar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel skanerlash uchun thread'lar soni."
+            }
+          ],
+          "example": "sort -u raw_urls.txt -o clean_urls.txt && python3 corsy.py -i clean_urls.txt -t 8"
+        },
+        "en": {
+          "summary": "Removes duplicate URLs into a clean file and runs a threaded Corsy scan across the deduplicated list.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file of target URLs."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of threads for scanning."
+            }
+          ],
+          "example": "sort -u raw_urls.txt -o clean_urls.txt && python3 corsy.py -i clean_urls.txt -t 8"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910N096NQ2B4F88D36WGGBG",
+      "category": "output-and-reporting",
+      "title": {
+        "uz": "Corsy natijalaridan faqat zaif yoki e'tiborli satrlarni ajratib olish",
+        "en": "Filter Corsy scan output for notable findings"
+      },
+      "command": "python3 corsy.py -i {{FILE}} | grep -iE \"origin|vulnerable|cors\" > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ommaviy CORS skanerlash natijasidan Origin yoki zaiflikka oid satrlarni filtrlash orqali chiqish fayliga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tekshiriladigan URL'lar fayli."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Filtrlangan natijalar yoziladigan chiqish fayli."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt | grep -iE \"origin|vulnerable|cors\" > cors_findings.txt"
+        },
+        "en": {
+          "summary": "Pipes Corsy scan output through grep to extract lines mentioning Origin, CORS, or potential vulnerabilities into a file.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Input file containing URLs."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Output file for filtered results."
+            }
+          ],
+          "example": "python3 corsy.py -i urls.txt | grep -iE \"origin|vulnerable|cors\" > cors_findings.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

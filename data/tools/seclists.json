@@ -39,6 +39,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "basics-and-search",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar va qidiruv",
+        "en": "Basics and Search"
+      }
+    },
+    {
+      "slug": "discovery-and-paths",
+      "order": 20,
+      "name": {
+        "uz": "Yo'llar va kataloglar",
+        "en": "Paths and Directories"
+      }
+    },
+    {
+      "slug": "passwords-and-usernames",
+      "order": 30,
+      "name": {
+        "uz": "Parollar va foydalanuvchilar",
+        "en": "Passwords and Usernames"
+      }
     }
   ],
   "commands": [
@@ -68,6 +92,190 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M917RF1E8RYAGCVAVWE58VB7",
+      "category": "basics-and-search",
+      "title": {
+        "uz": "Ro'yxatdagi satrlar sonini hisoblash",
+        "en": "Count lines in a wordlist"
+      },
+      "command": "wc -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan ro'yxat faylidagi jami satrlar sonini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Satrlar sonini hisoblaydi."
+            }
+          ],
+          "example": "wc -l /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt"
+        },
+        "en": {
+          "summary": "Prints total line count for a list file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "wc -l /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917RF1EZV5DBT3QF31X5JK5",
+      "category": "basics-and-search",
+      "title": {
+        "uz": "SecLists katalogidagi papkalarni ko'rish",
+        "en": "List directories inside SecLists"
+      },
+      "command": "find {{FILE}} -maxdepth 2 -type d | sort",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy to'plam papkalari tuzilmasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-maxdepth",
+              "desc": "Katalog chuqurligini cheklaydi."
+            },
+            {
+              "flag": "-type d",
+              "desc": "Faqat papkalarni tanlaydi."
+            }
+          ],
+          "example": "find /usr/share/seclists -maxdepth 2 -type d | sort"
+        },
+        "en": {
+          "summary": "Shows top-level directory structure of SecLists.",
+          "flags": [
+            {
+              "flag": "-maxdepth",
+              "desc": "Limits folder depth."
+            },
+            {
+              "flag": "-type d",
+              "desc": "Matches directories only."
+            }
+          ],
+          "example": "find /usr/share/seclists -maxdepth 2 -type d | sort"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917RF1F276CZZAGFQE00212",
+      "category": "discovery-and-paths",
+      "title": {
+        "uz": "Yo'llar ro'yxati bilan kataloglarni tekshirish",
+        "en": "Check directory paths with a wordlist"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}/FUZZ\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi yo'llar asosida URL manzildagi kataloglarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ kalit so'zli maqsad URL."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt -u \"https://example.com/FUZZ\""
+        },
+        "en": {
+          "summary": "Tests directory candidates against a URL.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL with FUZZ."
+            }
+          ],
+          "example": "ffuf -w /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt -u \"https://example.com/FUZZ\""
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917RF1F9MAJ495EGXW381QC",
+      "category": "passwords-and-usernames",
+      "title": {
+        "uz": "Ro'yxatni takroriy satrlarsiz tozalash",
+        "en": "Deduplicate entries into an output file"
+      },
+      "command": "sort -u {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Takroriy satrlarni olib tashlab, toza ro'yxat yaratadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Faqat noyob satrlarni chiqaradi."
+            }
+          ],
+          "example": "sort -u users.txt > clean_users.txt"
+        },
+        "en": {
+          "summary": "Sorts and removes duplicate lines into a new file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Outputs unique lines only."
+            }
+          ],
+          "example": "sort -u users.txt > clean_users.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

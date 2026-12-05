@@ -20,7 +20,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install cewl"
+        "command": "sudo apt install cewl -y"
       }
     ],
     "tags": [
@@ -34,6 +34,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "crawling-and-filtering",
+      "order": 10,
+      "name": {
+        "uz": "Spidering va filtrlash",
+        "en": "Crawling and Filtering"
+      }
+    },
+    {
+      "slug": "metadata-and-emails",
+      "order": 20,
+      "name": {
+        "uz": "Metadata va elektron pochta",
+        "en": "Metadata and Emails"
+      }
+    },
+    {
+      "slug": "auth-proxy-and-headers",
+      "order": 30,
+      "name": {
+        "uz": "Autentifikatsiya, proxy va sarlavhalar",
+        "en": "Auth, Proxy, and Headers"
       }
     }
   ],
@@ -64,6 +88,1654 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M916Y62998ZEW5EFN1CQN8WY",
+      "category": "basics",
+      "title": {
+        "uz": "Raqamli so'zlar, kichik harf va takrorlanish soni bilan chiqarish",
+        "en": "Include numbers, lowercase normalization, and word counts"
+      },
+      "command": "cewl --with-numbers --lowercase -c -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Raqamli so'zlarni qo'shadi, kichik harfga keltiradi va chastotasini hisoblaydi.",
+          "flags": [
+            {
+              "flag": "--with-numbers",
+              "desc": "Raqamli so'zlarni qabul qiladi."
+            },
+            {
+              "flag": "--lowercase",
+              "desc": "So'zlarni kichik harfga o'tkazadi."
+            },
+            {
+              "flag": "-c",
+              "desc": "So'zlar sonini ko'rsatadi."
+            }
+          ],
+          "example": "cewl --with-numbers --lowercase -c -w counted.txt https://example.com"
+        },
+        "en": {
+          "summary": "Keeps alphanumeric tokens, normalizes casing, and reports counts.",
+          "flags": [
+            {
+              "flag": "--with-numbers",
+              "desc": "Accepts words with numbers."
+            },
+            {
+              "flag": "--lowercase",
+              "desc": "Lowercases extracted words."
+            },
+            {
+              "flag": "-c",
+              "desc": "Shows word occurrence count."
+            }
+          ],
+          "example": "cewl --with-numbers --lowercase -c -w counted.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y629DKSWG5ZKBHDPG7ST",
+      "category": "basics",
+      "title": {
+        "uz": "So'z guruhlari va umlaut belgilarini konvertatsiya qilish",
+        "en": "Extract word groups and convert umlauts"
+      },
+      "command": "cewl -g 2 --convert-umlauts -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ketma-ket so'z guruhlarini tuzadi va Latin-1 umlaut belgilarini almashtiradi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "So'z guruhlari hajmi."
+            },
+            {
+              "flag": "--convert-umlauts",
+              "desc": "Umlaut belgilarini ASCII muqobiliga o'tkazadi."
+            }
+          ],
+          "example": "cewl -g 2 --convert-umlauts -w groups.txt https://example.com"
+        },
+        "en": {
+          "summary": "Generates multi-word combinations and transliterates Latin-1 umlauts.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Number of words per group."
+            },
+            {
+              "flag": "--convert-umlauts",
+              "desc": "Converts umlauts to standard equivalents."
+            }
+          ],
+          "example": "cewl -g 2 --convert-umlauts -w groups.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y629T9MAMWPKD4STEZXV",
+      "category": "basics",
+      "title": {
+        "uz": "Chuqurlik va so'z uzunligi chegaralari bilan wordlist olish",
+        "en": "Extract words with depth and length limits"
+      },
+      "command": "cewl -d 3 -m 5 -x 12 -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'tish chuqurligi hamda minimal/maksimal so'z uzunligini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Spider chuqurligi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Minimal so'z uzunligi."
+            },
+            {
+              "flag": "-x",
+              "desc": "Maksimal so'z uzunligi."
+            }
+          ],
+          "example": "cewl -d 3 -m 5 -x 12 -w filtered.txt https://example.com"
+        },
+        "en": {
+          "summary": "Sets crawl depth and minimum/maximum word length bounds.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-m",
+              "desc": "Minimum word length."
+            },
+            {
+              "flag": "-x",
+              "desc": "Maximum word length."
+            }
+          ],
+          "example": "cewl -d 3 -m 5 -x 12 -w filtered.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y629ZM02M2QVRAB9EKHY",
+      "category": "basics",
+      "title": {
+        "uz": "Saytdan standart wordlist yaratish",
+        "en": "Generate a basic wordlist from a URL"
+      },
+      "command": "cewl -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifalarni skanerlab, topilgan so'zlarni chiqish fayliga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ],
+          "example": "cewl -w words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Spiders pages and saves extracted words to an output file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Output file for words."
+            }
+          ],
+          "example": "cewl -w words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y62A8C3FN5FPF9761VZT",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Istisno yo'llar va ruxsat etilgan regex naqshi bilan skanerlash",
+        "en": "Spider with excluded paths list and allowed regex filter"
+      },
+      "command": "cewl --exclude {{FILE}} --allowed \"/blog/\" -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan yo'llarni o'tkazib yuboradi va faqat regexga mos yo'llarga o'tadi.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "Istisno yo'llar fayli."
+            },
+            {
+              "flag": "--allowed",
+              "desc": "Ruxsat etilgan yo'l regex ifodasi."
+            }
+          ],
+          "example": "cewl --exclude exclude.txt --allowed \"/blog/\" -w blog_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Skips paths from a list and follows only paths matching a regular expression.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "File listing paths to skip."
+            },
+            {
+              "flag": "--allowed",
+              "desc": "Regex pattern for allowed paths."
+            }
+          ],
+          "example": "cewl --exclude exclude.txt --allowed \"/blog/\" -w blog_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y62AA1NFKT7WQ5GVD00G",
+      "category": "metadata-and-emails",
+      "title": {
+        "uz": "Fayl metadata ma'lumotlarini vaqtinchalik katalog bilan yig'ish",
+        "en": "Collect document metadata with custom temp directory"
+      },
+      "command": "cewl -a --meta_file {{OUTPUT}} --meta-temp-dir /tmp/cewl_meta {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yuklangan fayllardan metadata ma'lumotlarini ajratib, belgilangan katalogda qayta ishlaydi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Metadata ma'lumotlarini kiritadi."
+            },
+            {
+              "flag": "--meta_file",
+              "desc": "Metadata chiqish fayli."
+            },
+            {
+              "flag": "--meta-temp-dir",
+              "desc": "Metadata tahlili uchun vaqtinchalik katalog."
+            }
+          ],
+          "example": "cewl -a --meta_file meta.txt --meta-temp-dir /tmp/cewl_meta https://example.com"
+        },
+        "en": {
+          "summary": "Extracts metadata from downloaded files using a specified temporary directory.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Includes metadata."
+            },
+            {
+              "flag": "--meta_file",
+              "desc": "Output file for metadata."
+            },
+            {
+              "flag": "--meta-temp-dir",
+              "desc": "Temporary directory for metadata parsing."
+            }
+          ],
+          "example": "cewl -a --meta_file meta.txt --meta-temp-dir /tmp/cewl_meta https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y62ANXYP9CPWKB4SPCTB",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Tashqi saytlarga o'tib, yuklangan fayllarni saqlab qolish",
+        "en": "Allow offsite traversal and keep downloaded files"
+      },
+      "command": "cewl -o -k -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tashqi domen havolalariga o'tishga ruxsat beradi va yuklab olingan fayllarni o'chirmaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Boshqa saytlarga o'tishga ruxsat."
+            },
+            {
+              "flag": "-k",
+              "desc": "Yuklangan fayllarni saqlab qoladi."
+            }
+          ],
+          "example": "cewl -o -k -w offsite.txt https://example.com"
+        },
+        "en": {
+          "summary": "Permits visiting external domains and retains fetched files locally.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Allows visiting other sites."
+            },
+            {
+              "flag": "-k",
+              "desc": "Keeps downloaded files."
+            }
+          ],
+          "example": "cewl -o -k -w offsite.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y62AXWN2XZ6VM3JTC9NW",
+      "category": "metadata-and-emails",
+      "title": {
+        "uz": "Elektron pochta manzillarini ajratib olish",
+        "en": "Extract email addresses into a dedicated file"
+      },
+      "command": "cewl -e --email_file {{OUTPUT}} -n {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist yaratmasdan faqat sahifalardan topilgan elektron pochta manzillarini yig'adi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Email manzillarini yig'ishni yoqadi."
+            },
+            {
+              "flag": "--email_file",
+              "desc": "Emaillar yoziladigan fayl."
+            },
+            {
+              "flag": "-n",
+              "desc": "So'zlar ro'yxatini chiqarmaydi."
+            }
+          ],
+          "example": "cewl -e --email_file emails.txt -n https://example.com"
+        },
+        "en": {
+          "summary": "Collects email addresses found during crawling without writing wordlists.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Includes email addresses."
+            },
+            {
+              "flag": "--email_file",
+              "desc": "Output file for emails."
+            },
+            {
+              "flag": "-n",
+              "desc": "Suppresses wordlist output."
+            }
+          ],
+          "example": "cewl -e --email_file emails.txt -n https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y62B5F9E8YEEF1C2QB78",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Autentifikatsiya va maxsus HTTP sarlavhalar bilan skanerlash",
+        "en": "Spider with HTTP authentication and custom headers"
+      },
+      "command": "cewl --auth_type basic --auth_user {{USER}} --auth_pass secret -H \"X-Requested-With: XMLHttpRequest\" -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Basic/Digest autentifikatsiya hamda qo'shimcha HTTP sarlavhalar yuborib saytni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--auth_type",
+              "desc": "Autentifikatsiya turi (digest yoki basic)."
+            },
+            {
+              "flag": "--auth_user",
+              "desc": "Autentifikatsiya foydalanuvchisi."
+            },
+            {
+              "flag": "--auth_pass",
+              "desc": "Autentifikatsiya paroli."
+            },
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha (name:value)."
+            }
+          ],
+          "example": "cewl --auth_type basic --auth_user admin --auth_pass secret -H \"X-Requested-With: XMLHttpRequest\" -w auth_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Crawls protected endpoints using HTTP authentication and custom request headers.",
+          "flags": [
+            {
+              "flag": "--auth_type",
+              "desc": "Authentication type (digest or basic)."
+            },
+            {
+              "flag": "--auth_user",
+              "desc": "Authentication username."
+            },
+            {
+              "flag": "--auth_pass",
+              "desc": "Authentication password."
+            },
+            {
+              "flag": "-H",
+              "desc": "Custom header in name:value format."
+            }
+          ],
+          "example": "cewl --auth_type basic --auth_user admin --auth_pass secret -H \"X-Requested-With: XMLHttpRequest\" -w auth_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M916Y62B5RFMN3JZ4NVDDJJ9",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Proxy va maxsus User-Agent bilan ishga tushirish",
+        "en": "Run with proxy configuration and custom User-Agent"
+      },
+      "command": "cewl --proxy_host {{IP}} --proxy_port 8080 -u \"CustomScanner/1.0\" -v -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni proxy orqali yo'naltiradi, User-Agent belgilaydi va batafsil chiqishni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--proxy_host",
+              "desc": "Proxy xost manzili."
+            },
+            {
+              "flag": "--proxy_port",
+              "desc": "Proxy porti."
+            },
+            {
+              "flag": "-u",
+              "desc": "Yuboriladigan User-Agent."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil ma'lumot chiqaradi."
+            }
+          ],
+          "example": "cewl --proxy_host 127.0.0.1 --proxy_port 8080 -u \"CustomScanner/1.0\" -v -w proxied.txt https://example.com"
+        },
+        "en": {
+          "summary": "Routes traffic through a proxy with a custom User-Agent and verbose logging.",
+          "flags": [
+            {
+              "flag": "--proxy_host",
+              "desc": "Proxy host."
+            },
+            {
+              "flag": "--proxy_port",
+              "desc": "Proxy port."
+            },
+            {
+              "flag": "-u",
+              "desc": "User agent string."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "cewl --proxy_host 127.0.0.1 --proxy_port 8080 -u \"CustomScanner/1.0\" -v -w proxied.txt https://example.com"
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRR297YM3F3YV0PTMKS",
+      "category": "basics",
+      "title": {
+        "uz": "Maksimal so'z uzunligini cheklash (-x)",
+        "en": "Set maximum word length (-x)"
+      },
+      "command": "cewl -x 10 -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan maksimal uzunlikdan uzun so'zlarni qabul qilmaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Maksimal so'z uzunligi."
+            }
+          ],
+          "example": "cewl -x 10 -w max10.txt https://example.com"
+        },
+        "en": {
+          "summary": "Excludes words longer than the specified maximum length.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Maximum word length."
+            }
+          ],
+          "example": "cewl -x 10 -w max10.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRR35HHE8MT6FR1RVC6",
+      "category": "basics",
+      "title": {
+        "uz": "Spider chuqurligini belgilash (-d)",
+        "en": "Set spider depth (-d)"
+      },
+      "command": "cewl -d 1 -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Havolalar bo'ylab qanchalik chuqur o'tishni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Spider chuqurligi."
+            }
+          ],
+          "example": "cewl -d 1 -w depth1.txt https://example.com"
+        },
+        "en": {
+          "summary": "Controls how many link levels deep CeWL spiders.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Depth to spider to."
+            }
+          ],
+          "example": "cewl -d 1 -w depth1.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRRJ9FDE41R93SC319A",
+      "category": "basics",
+      "title": {
+        "uz": "Barcha so'zlarni kichik harfga o'tkazish (--lowercase)",
+        "en": "Lowercase all extracted words (--lowercase)"
+      },
+      "command": "cewl --lowercase -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ajratib olingan barcha so'zlarni kichik harflarga o'tkazadi.",
+          "flags": [
+            {
+              "flag": "--lowercase",
+              "desc": "Barcha so'zlarni kichik harfga o'tkazadi."
+            }
+          ],
+          "example": "cewl --lowercase -w lower.txt https://example.com"
+        },
+        "en": {
+          "summary": "Converts every parsed word to lowercase.",
+          "flags": [
+            {
+              "flag": "--lowercase",
+              "desc": "Lowercase all parsed words."
+            }
+          ],
+          "example": "cewl --lowercase -w lower.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRRPV1TNJ4XE8MTZB3S",
+      "category": "basics",
+      "title": {
+        "uz": "Faqat minimal uzunlikdagi so'zlarni olish (-m)",
+        "en": "Set minimum word length (-m)"
+      },
+      "command": "cewl -m 6 -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan minimal uzunlikdan kalta so'zlarni tashlab, wordlist tuzadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Minimal so'z uzunligi."
+            }
+          ],
+          "example": "cewl -m 6 -w min6.txt https://example.com"
+        },
+        "en": {
+          "summary": "Discards words shorter than the specified minimum length.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Minimum word length."
+            }
+          ],
+          "example": "cewl -m 6 -w min6.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRRZXEQ8MSQDG2XT5AE",
+      "category": "basics",
+      "title": {
+        "uz": "Raqamli so'zlarni qo'shib wordlist yaratish (--with-numbers)",
+        "en": "Include alphanumeric words (--with-numbers)"
+      },
+      "command": "cewl --with-numbers -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat harflardan iborat so'zlardan tashqari raqam qatnashgan so'zlarni ham oladi.",
+          "flags": [
+            {
+              "flag": "--with-numbers",
+              "desc": "Raqamli so'zlarni ham qabul qiladi."
+            }
+          ],
+          "example": "cewl --with-numbers -w alnum.txt https://example.com"
+        },
+        "en": {
+          "summary": "Accepts words containing digits in addition to letters.",
+          "flags": [
+            {
+              "flag": "--with-numbers",
+              "desc": "Accept words with numbers."
+            }
+          ],
+          "example": "cewl --with-numbers -w alnum.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRSGE7Z21QE2DJN536P",
+      "category": "basics",
+      "title": {
+        "uz": "Batafsil (-v) va debug (--debug) rejimi bilan so'z yig'ish",
+        "en": "Extract words with verbose and debug output (-v, --debug)"
+      },
+      "command": "cewl -v --debug -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Spider jarayonidagi batafsil va qo'shimcha debug ma'lumotlarini ekranga chiqaradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil ma'lumot chiqaradi."
+            },
+            {
+              "flag": "--debug",
+              "desc": "Qo'shimcha debug axborotini ko'rsatadi."
+            }
+          ],
+          "example": "cewl -v --debug -w debug_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Shows verbose and extra debug details while spidering a site.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            },
+            {
+              "flag": "--debug",
+              "desc": "Extra debug information."
+            }
+          ],
+          "example": "cewl -v --debug -w debug_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRSGP4D6NQVFCMXHFCC",
+      "category": "basics",
+      "title": {
+        "uz": "3 talik so'z guruhlarini ajratib olish (-g)",
+        "en": "Extract three-word groups (-g)"
+      },
+      "command": "cewl -g 3 -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifadagi so'zlardan 3 talik ketma-ket guruhlar shakllantiradi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "So'z guruhi uzunligi."
+            }
+          ],
+          "example": "cewl -g 3 -w trigrams.txt https://example.com"
+        },
+        "en": {
+          "summary": "Extracts groups of three consecutive words alongside single words.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Return groups of words."
+            }
+          ],
+          "example": "cewl -g 3 -w trigrams.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRSJR52N20VCW15KSFE",
+      "category": "basics",
+      "title": {
+        "uz": "Umlaut belgilarini oddiy harflarga o'tkazish (--convert-umlauts)",
+        "en": "Convert umlaut characters (--convert-umlauts)"
+      },
+      "command": "cewl --convert-umlauts -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Latin-1 umlaut belgilarini (ä, ö, ü, ß) standart ASCII shakliga o'tkazadi.",
+          "flags": [
+            {
+              "flag": "--convert-umlauts",
+              "desc": "Umlaut belgilarini konvertatsiya qiladi."
+            }
+          ],
+          "example": "cewl --convert-umlauts -w umlauts.txt https://example.com"
+        },
+        "en": {
+          "summary": "Translates common ISO-8859-1 umlauts into ASCII equivalents.",
+          "flags": [
+            {
+              "flag": "--convert-umlauts",
+              "desc": "Convert common umlauts."
+            }
+          ],
+          "example": "cewl --convert-umlauts -w umlauts.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRSKZJFN6GXM3VKEX51",
+      "category": "basics",
+      "title": {
+        "uz": "Har bir so'zning uchrash sonini ko'rsatish (-c)",
+        "en": "Show word counts (-c)"
+      },
+      "command": "cewl -c -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir so'z sahifalarda necha marta uchraganini yonida ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har bir so'z uchun sonni ko'rsatadi."
+            }
+          ],
+          "example": "cewl -c -w counts.txt https://example.com"
+        },
+        "en": {
+          "summary": "Displays the occurrence count for each extracted word.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Show the count for each word found."
+            }
+          ],
+          "example": "cewl -c -w counts.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRT0JBYPVV5D57AT3T5",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Yuklab olingan fayllarni diskda saqlab qolish (-k)",
+        "en": "Keep downloaded files (-k)"
+      },
+      "command": "cewl -k -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlil davomida yuklab olingan fayllarni o'chirmasdan saqlab qoladi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Yuklangan fayllarni saqlab qoladi."
+            }
+          ],
+          "example": "cewl -k -w kept_files.txt https://example.com"
+        },
+        "en": {
+          "summary": "Retains files downloaded during crawling instead of discarding them.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Keep the downloaded file."
+            }
+          ],
+          "example": "cewl -k -w kept_files.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRTJRD0T5ETSCFS8EJR",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Boshqa saytlarga ham o'tib spidering qilish (-o)",
+        "en": "Allow spidering offsite links (-o)"
+      },
+      "command": "cewl -o -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy domen tashqarisidagi havolalarga ham o'tib ma'lumot yig'adi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Boshqa saytlarga tashrif buyurishga ruxsat."
+            }
+          ],
+          "example": "cewl -o -w external_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Lets the spider follow links to external websites.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Let the spider visit other sites."
+            }
+          ],
+          "example": "cewl -o -w external_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRTJWRYHPCCTF882F9J",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Faqat regexga mos yo'llarni kuzatish (--allowed)",
+        "en": "Follow only paths matching a regex (--allowed)"
+      },
+      "command": "cewl --allowed \"/docs/\" -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan regex naqshiga mos keluvchi yo'llarga o'tib so'z yig'adi.",
+          "flags": [
+            {
+              "flag": "--allowed",
+              "desc": "Kuzatiladigan yo'llar regex ifodasi."
+            }
+          ],
+          "example": "cewl --allowed \"/docs/\" -w docs_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Restricts crawling to paths that match the given regular expression.",
+          "flags": [
+            {
+              "flag": "--allowed",
+              "desc": "Regex pattern that path must match."
+            }
+          ],
+          "example": "cewl --allowed \"/docs/\" -w docs_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRTK96MJ2DKQ1V3P7Y9",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Fayldagi yo'llarni skanerlashdan chiqarib tashlash (--exclude)",
+        "en": "Exclude paths listed in a file (--exclude)"
+      },
+      "command": "cewl --exclude {{FILE}} -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan faylda keltirilgan yo'llarga kirmasdan saytni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "Istisno yo'llar ro'yxati fayli."
+            }
+          ],
+          "example": "cewl --exclude skip_paths.txt -w clean_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Avoids crawling paths specified in the exclusion file.",
+          "flags": [
+            {
+              "flag": "--exclude",
+              "desc": "File containing paths to exclude."
+            }
+          ],
+          "example": "cewl --exclude skip_paths.txt -w clean_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRTS3H0AY4PAW3R5A0H",
+      "category": "basics",
+      "title": {
+        "uz": "Yordam ma'lumotini ko'rish (-h)",
+        "en": "Display help message (-h)"
+      },
+      "command": "cewl -h",
+      "explanation": {
+        "uz": {
+          "summary": "CeWL buyrug'ining barcha mavjud bayroqlari va foydalanish sintaksisini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "cewl -h"
+        },
+        "en": {
+          "summary": "Prints command-line usage instructions and available options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help."
+            }
+          ],
+          "example": "cewl -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRV11TW6VCXWTGTP2B7",
+      "category": "metadata-and-emails",
+      "title": {
+        "uz": "So'zlar va elektron pochta manzillarini birga yig'ish (-e, --email_file, -w)",
+        "en": "Collect both words and email addresses (-e, --email_file, -w)"
+      },
+      "command": "cewl -e --email_file {{OUTPUT}} -w /tmp/cewl_words.txt {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saytdan so'zlarni ham, elektron pochta manzillarini ham alohida fayllarga yig'adi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Email manzillarini qo'shadi."
+            },
+            {
+              "flag": "--email_file",
+              "desc": "Email manzillari saqlanadigan fayl."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlar saqlanadigan fayl."
+            }
+          ],
+          "example": "cewl -e --email_file emails.txt -w /tmp/cewl_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Extracts both words and email addresses into separate output files.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Include email addresses."
+            },
+            {
+              "flag": "--email_file",
+              "desc": "Output file for email addresses."
+            },
+            {
+              "flag": "-w",
+              "desc": "Write output to file."
+            }
+          ],
+          "example": "cewl -e --email_file emails.txt -w /tmp/cewl_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRVA8KVEG8XAW1DGHBG",
+      "category": "metadata-and-emails",
+      "title": {
+        "uz": "Metadata ma'lumotlarini alohida faylga yozish (-a, --meta_file)",
+        "en": "Write extracted metadata to a file (-a, --meta_file)"
+      },
+      "command": "cewl -a --meta_file {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yuklangan hujjat va fayllardan metadata ma'lumotlarini ajratib faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Metadata ma'lumotlarini kiritadi."
+            },
+            {
+              "flag": "--meta_file",
+              "desc": "Metadata chiqish fayli."
+            }
+          ],
+          "example": "cewl -a --meta_file metadata.txt https://example.com"
+        },
+        "en": {
+          "summary": "Extracts metadata from crawled files and writes it to a specified file.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Include meta data."
+            },
+            {
+              "flag": "--meta_file",
+              "desc": "Output file for meta data."
+            }
+          ],
+          "example": "cewl -a --meta_file metadata.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRVQZMTBGHMRSYYZYVS",
+      "category": "crawling-and-filtering",
+      "title": {
+        "uz": "Wordlist chiqarmasdan faqat sahifalarni aylanib chiqish (-n)",
+        "en": "Spider without outputting wordlists (-n)"
+      },
+      "command": "cewl -n {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlar ro'yxatini chiqarmasdan sahifalarni aylanib chiqadi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Wordlist chiqarmaydi."
+            }
+          ],
+          "example": "cewl -n https://example.com"
+        },
+        "en": {
+          "summary": "Traverses target pages without generating a word list.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Don't output the wordlist."
+            }
+          ],
+          "example": "cewl -n https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRVZ0XQW9KRWNA8P3GS",
+      "category": "metadata-and-emails",
+      "title": {
+        "uz": "Metadata tahlili uchun vaqtinchalik katalog belgilash (-a, --meta-temp-dir)",
+        "en": "Set temporary directory for metadata parsing (-a, --meta-temp-dir)"
+      },
+      "command": "cewl -a --meta-temp-dir /var/tmp/cewl -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Exiftool fayllarni tahlil qilishda foydalanadigan vaqtinchalik katalogni o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Metadata ma'lumotlarini kiritadi."
+            },
+            {
+              "flag": "--meta-temp-dir",
+              "desc": "Exiftool ishlatadigan vaqtinchalik katalog."
+            }
+          ],
+          "example": "cewl -a --meta-temp-dir /var/tmp/cewl -w meta_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Sets the temporary directory used by exiftool when parsing downloaded files.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Include meta data."
+            },
+            {
+              "flag": "--meta-temp-dir",
+              "desc": "Temporary directory used by exiftool."
+            }
+          ],
+          "example": "cewl -a --meta-temp-dir /var/tmp/cewl -w meta_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRWB2PGA42DZKEBWZ92",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Basic autentifikatsiya bilan so'z yig'ish (--auth_type, --auth_user, --auth_pass)",
+        "en": "Spider with Basic authentication (--auth_type, --auth_user, --auth_pass)"
+      },
+      "command": "cewl --auth_type basic --auth_user {{USER}} --auth_pass secret -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP Basic autentifikatsiyasi orqali kirib saytdan so'zlar to'playdi.",
+          "flags": [
+            {
+              "flag": "--auth_type",
+              "desc": "Autentifikatsiya turi (basic)."
+            },
+            {
+              "flag": "--auth_user",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "--auth_pass",
+              "desc": "Parol."
+            }
+          ],
+          "example": "cewl --auth_type basic --auth_user user --auth_pass secret -w basic_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Crawls sites behind HTTP Basic authentication to build a wordlist.",
+          "flags": [
+            {
+              "flag": "--auth_type",
+              "desc": "Authentication type (basic)."
+            },
+            {
+              "flag": "--auth_user",
+              "desc": "Authentication username."
+            },
+            {
+              "flag": "--auth_pass",
+              "desc": "Authentication password."
+            }
+          ],
+          "example": "cewl --auth_type basic --auth_user user --auth_pass secret -w basic_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRWEZSGD4JD4RVVAH36",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Digest autentifikatsiya bilan so'z yig'ish (--auth_type, --auth_user, --auth_pass)",
+        "en": "Spider with Digest authentication (--auth_type, --auth_user, --auth_pass)"
+      },
+      "command": "cewl --auth_type digest --auth_user {{USER}} --auth_pass secret -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP Digest autentifikatsiyasi talab qiluvchi sahifalardan wordlist yaratadi.",
+          "flags": [
+            {
+              "flag": "--auth_type",
+              "desc": "Autentifikatsiya turi (digest)."
+            },
+            {
+              "flag": "--auth_user",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "--auth_pass",
+              "desc": "Parol."
+            }
+          ],
+          "example": "cewl --auth_type digest --auth_user admin --auth_pass secret -w digest_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Extracts words from pages protected by HTTP Digest authentication.",
+          "flags": [
+            {
+              "flag": "--auth_type",
+              "desc": "Authentication type (digest)."
+            },
+            {
+              "flag": "--auth_user",
+              "desc": "Authentication username."
+            },
+            {
+              "flag": "--auth_pass",
+              "desc": "Authentication password."
+            }
+          ],
+          "example": "cewl --auth_type digest --auth_user admin --auth_pass secret -w digest_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRWW38PNSTW6M18MCZX",
+      "category": "metadata-and-emails",
+      "title": {
+        "uz": "Wordlist chiqarmasdan faqat metadata yig'ish (-a, -n)",
+        "en": "Collect metadata without wordlists (-a, -n)"
+      },
+      "command": "cewl -a -n {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlar ro'yxatini chiqarmasdan faqat yuklangan fayllarning metadata ma'lumotlarini oladi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Metadata ma'lumotlarini kiritadi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Wordlist chiqarmaydi."
+            }
+          ],
+          "example": "cewl -a -n https://example.com"
+        },
+        "en": {
+          "summary": "Extracts metadata from files while suppressing wordlist output.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Include meta data."
+            },
+            {
+              "flag": "-n",
+              "desc": "Don't output the wordlist."
+            }
+          ],
+          "example": "cewl -a -n https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRX9R1XDT3T3AKGR0KM",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Bir nechta maxsus HTTP sarlavhalar bilan ishlash (-H, --header)",
+        "en": "Send multiple custom HTTP headers (-H, --header)"
+      },
+      "command": "cewl -H \"X-Api-Key: testkey\" --header \"Accept-Language: en-US\" -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga bir nechta name:value formatidagi HTTP sarlavhalarni qo'shadi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha (name:value)."
+            },
+            {
+              "flag": "--header",
+              "desc": "Qo'shimcha HTTP sarlavha (name:value)."
+            }
+          ],
+          "example": "cewl -H \"X-Api-Key: testkey\" --header \"Accept-Language: en-US\" -w headers_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Passes multiple custom headers in name:value format during crawling.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Header in name:value format."
+            },
+            {
+              "flag": "--header",
+              "desc": "Header in name:value format."
+            }
+          ],
+          "example": "cewl -H \"X-Api-Key: testkey\" --header \"Accept-Language: en-US\" -w headers_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRXX21XBZ514SVBGFYN",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Maxsus User-Agent sarlavhasi bilan skanerlash (-u)",
+        "en": "Set custom User-Agent header (-u)"
+      },
+      "command": "cewl -u \"Mozilla/5.0 (X11; Linux x86_64)\" -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar bilan yuboriladigan User-Agent satrini o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Yuboriladigan User-Agent."
+            }
+          ],
+          "example": "cewl -u \"Mozilla/5.0 (X11; Linux x86_64)\" -w ua_words.txt https://example.com"
+        },
+        "en": {
+          "summary": "Sends a custom User-Agent header with HTTP requests.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User agent to send."
+            }
+          ],
+          "example": "cewl -u \"Mozilla/5.0 (X11; Linux x86_64)\" -w ua_words.txt https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9170CRXXENSCDX2EGX6RF2T",
+      "category": "auth-proxy-and-headers",
+      "title": {
+        "uz": "Proxy autentifikatsiya ma'lumotlari bilan ishlash (--proxy_host, --proxy_port, --proxy_username, --proxy_password)",
+        "en": "Use authenticated proxy settings (--proxy_host, --proxy_port, --proxy_username, --proxy_password)"
+      },
+      "command": "cewl --proxy_host {{IP}} --proxy_port 8080 --proxy_username {{USER}} --proxy_password proxypass -w {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Login va parol talab qiluvchi proxy server orqali so'rovlar yuboradi.",
+          "flags": [
+            {
+              "flag": "--proxy_host",
+              "desc": "Proxy xost manzili."
+            },
+            {
+              "flag": "--proxy_port",
+              "desc": "Proxy porti."
+            },
+            {
+              "flag": "--proxy_username",
+              "desc": "Proxy foydalanuvchi nomi."
+            },
+            {
+              "flag": "--proxy_password",
+              "desc": "Proxy paroli."
+            }
+          ],
+          "example": "cewl --proxy_host 10.0.0.5 --proxy_port 8080 --proxy_username puser --proxy_password proxypass -w proxy_auth.txt https://example.com"
+        },
+        "en": {
+          "summary": "Routes spider requests through a proxy requiring username and password.",
+          "flags": [
+            {
+              "flag": "--proxy_host",
+              "desc": "Proxy host."
+            },
+            {
+              "flag": "--proxy_port",
+              "desc": "Proxy port."
+            },
+            {
+              "flag": "--proxy_username",
+              "desc": "Username for proxy."
+            },
+            {
+              "flag": "--proxy_password",
+              "desc": "Password for proxy."
+            }
+          ],
+          "example": "cewl --proxy_host 10.0.0.5 --proxy_port 8080 --proxy_username puser --proxy_password proxypass -w proxy_auth.txt https://example.com"
+        }
+      },
+      "targets": [
+        "ip",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

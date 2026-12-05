@@ -1,0 +1,1913 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "ghidra",
+    "name": "ghidra",
+    "section": "basic",
+    "description": {
+      "uz": "ghidra — Windows, macOS va Linux platformalaridagi kompilyatsiya qilingan kodlarni tahlil qilish uchun mo'ljallangan dasturiy ta'minotni teskari muhandislik (SRE) freymvorki bo'lib, disassembly, decompilation, grafik tahlil, avtomatlashtirilgan rejim hamda Java/Python skriptlari va kengaytmalar yaratish imkonini beradi.",
+      "en": "ghidra is a software reverse engineering (SRE) framework for analyzing compiled binaries across Windows, macOS, and Linux, providing disassembly, decompilation, graphing, headless automation, and custom Java/Python scripting and extensions."
+    },
+    "homepage": "https://ghidra-sre.org/",
+    "repo": "https://github.com/NationalSecurityAgency/ghidra",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "macos",
+      "linux",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y ghidra"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "gui-and-launch",
+      "order": 10,
+      "name": {
+        "uz": "GUI va ishga tushirish",
+        "en": "GUI and Launch"
+      }
+    },
+    {
+      "slug": "import-loaders-and-processors",
+      "order": 10,
+      "name": {
+        "uz": "Import, loader va protsessorlar",
+        "en": "Import, Loaders, and Processors"
+      }
+    },
+    {
+      "slug": "headless-project-management",
+      "order": 20,
+      "name": {
+        "uz": "Headless loyiha boshqaruvi",
+        "en": "Headless Project Management"
+      }
+    },
+    {
+      "slug": "scripts-and-automation",
+      "order": 20,
+      "name": {
+        "uz": "Skriptlar va avtomatlashtirish",
+        "en": "Scripts and Automation"
+      }
+    },
+    {
+      "slug": "analysis-control-and-logging",
+      "order": 30,
+      "name": {
+        "uz": "Tahlilni boshqarish va loglash",
+        "en": "Analysis Control and Logging"
+      }
+    },
+    {
+      "slug": "automated-analysis-and-scripts",
+      "order": 30,
+      "name": {
+        "uz": "Avtomatik tahlil va skriptlar",
+        "en": "Automated Analysis and Scripts"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M92WNNRY2T3F0N76ZW8NXVH6",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Faylni tahlil qilmasdan faqat import qilish (-noanalysis)",
+        "en": "Import binary without running analyzers (-noanalysis)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -import {{FILE}} -noanalysis",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik tahlilni o'tkazib yuborib, faylni tez import qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Kiruvchi binar fayl."
+            },
+            {
+              "flag": "-noanalysis",
+              "desc": "Avtomatik analizatorlarni o'chiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/app.elf -noanalysis"
+        },
+        "en": {
+          "summary": "Imports a binary into the project while skipping automatic analysis.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Input binary file."
+            },
+            {
+              "flag": "-noanalysis",
+              "desc": "Disables automatic analyzers."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/app.elf -noanalysis"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNRY6FE6GZXHGTM8N49X",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Headless rejimda yangi loyiha yaratish va fayl import qilish",
+        "en": "Create a headless project and import a binary"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -import {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan katalogda loyiha yaratib, binar faylni import qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl yo'li."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/sample.bin"
+        },
+        "en": {
+          "summary": "Creates a project in the target directory and imports a binary file.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Path to binary file to import."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNRYAX8MYR4AZE26J8G0",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Mavjud loyihadagi faylni tahlil qilish (-process)",
+        "en": "Analyze an existing file in a project (-process)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -process target.bin",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha ichidagi mavjud faylni qayta tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Loyihadagi mavjud fayl nomi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin"
+        },
+        "en": {
+          "summary": "Processes an existing file stored inside a Ghidra project.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Name of existing file in project."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNRYH2WFPKD4SK4M7WVV",
+      "category": "gui-and-launch",
+      "title": {
+        "uz": "Ghidra grafik interfeysini ishga tushirish",
+        "en": "Launch Ghidra graphical interface"
+      },
+      "command": "ghidraRun",
+      "explanation": {
+        "uz": {
+          "summary": "Ghidra asosiy grafik muhitini ishga tushiradi.",
+          "example": "ghidraRun"
+        },
+        "en": {
+          "summary": "Starts the main Ghidra GUI environment.",
+          "example": "ghidraRun"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNRZHTH27SPB3RXSV4QQ",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Loyiha ichidagi katalogga import qilish",
+        "en": "Import binary into a project subfolder"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -import {{FILE}} /samples",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni loyihadagi ko'rsatilgan ichki katalogga joylashtiradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/bin1 /samples"
+        },
+        "en": {
+          "summary": "Places the imported binary into a specified folder path inside the project.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file to import."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/bin1 /samples"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNRZPE5Z10HN6C9JG0BF",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Faylni o'qish rejimida ochish (-readOnly)",
+        "en": "Open project items in read-only mode (-readOnly)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -process target.bin -readOnly",
+      "explanation": {
+        "uz": {
+          "summary": "Loyihadagi faylga o'zgartirish kiritmasdan tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Maqsad fayl nomi."
+            },
+            {
+              "flag": "-readOnly",
+              "desc": "Faqat o'qish rejimini faollashtiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -readOnly"
+        },
+        "en": {
+          "summary": "Runs analysis without saving modifications back to the project file.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Target file in project."
+            },
+            {
+              "flag": "-readOnly",
+              "desc": "Prevents writing changes to the project."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -readOnly"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNS040H1MPR95SSJAAGC",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Tahlildan keyin faylni o'chirish (-deleteProject)",
+        "en": "Delete temporary project after run (-deleteProject)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} TempProj -import {{FILE}} -deleteProject",
+      "explanation": {
+        "uz": {
+          "summary": "Bir martalik tahlildan so'ng vaqtinchalik loyihani o'chiradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binar fayl."
+            },
+            {
+              "flag": "-deleteProject",
+              "desc": "Ish tugagach loyihani o'chiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp TempProj -import /tmp/test.bin -deleteProject"
+        },
+        "en": {
+          "summary": "Removes the project upon completion for clean one-off batch runs.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file."
+            },
+            {
+              "flag": "-deleteProject",
+              "desc": "Deletes the project after execution."
+            }
+          ],
+          "example": "analyzeHeadless /tmp TempProj -import /tmp/test.bin -deleteProject"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNS12QQK1YM4P7RT8B9F",
+      "category": "automated-analysis-and-scripts",
+      "title": {
+        "uz": "Skript katalogi va post-skriptni ishga tushirish",
+        "en": "Run a post-analysis script from a script directory"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -process target.bin -scriptPath /opt/scripts -postScript ExportInfo.py",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlil yakunlangach ko'rsatilgan skriptni bajaradi.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Skriptlar joylashgan katalog."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Tahlildan keyin ishga tushadigan skript."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -scriptPath /opt/scripts -postScript ExportInfo.py"
+        },
+        "en": {
+          "summary": "Executes a custom script after binary analysis completes.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Directory containing Ghidra scripts."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Script executed after analysis."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -scriptPath /opt/scripts -postScript ExportInfo.py"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNS1R4V2Y409Y1RT8DEE",
+      "category": "automated-analysis-and-scripts",
+      "title": {
+        "uz": "Binar faylni aniq protsessor bilan import qilish (-processor)",
+        "en": "Import binary with explicit processor specification (-processor)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -import {{FILE}} -processor x86:LE:64:default",
+      "explanation": {
+        "uz": {
+          "summary": "Arxitekturani aniq ko'rsatgan holda faylni import qiladi.",
+          "flags": [
+            {
+              "flag": "-processor",
+              "desc": "Protsessor va arxitektura identifikatori."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/fw.bin -processor x86:LE:64:default"
+        },
+        "en": {
+          "summary": "Specifies the target processor language ID during binary import.",
+          "flags": [
+            {
+              "flag": "-processor",
+              "desc": "Processor language identifier."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -import /tmp/fw.bin -processor x86:LE:64:default"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNS1RZA88Q1XEC6KDSD9",
+      "category": "automated-analysis-and-scripts",
+      "title": {
+        "uz": "Tahlildan oldin pre-skript bajarish (-preScript)",
+        "en": "Run a pre-analysis script (-preScript)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -process target.bin -scriptPath /opt/scripts -preScript SetupSymbols.java",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy tahlil boshlanishidan oldin tayyorlov skriptini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-preScript",
+              "desc": "Tahlildan oldin bajariladigan skript."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -scriptPath /opt/scripts -preScript SetupSymbols.java"
+        },
+        "en": {
+          "summary": "Runs a script prior to standard binary analysis.",
+          "flags": [
+            {
+              "flag": "-preScript",
+              "desc": "Script executed before analysis."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -scriptPath /opt/scripts -preScript SetupSymbols.java"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNS2EAT2WZZW77VMMB53",
+      "category": "automated-analysis-and-scripts",
+      "title": {
+        "uz": "Log va xato fayllarini alohida ko'rsatish (-log, -scriptlog)",
+        "en": "Specify log and script log files (-log, -scriptlog)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -process target.bin -log /tmp/ghidra.log -scriptlog /tmp/script.log",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlil va skript chiqishlarini belgilangan log fayllariga yozadi.",
+          "flags": [
+            {
+              "flag": "-log",
+              "desc": "Asosiy log fayli."
+            },
+            {
+              "flag": "-scriptlog",
+              "desc": "Skript log fayli."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -log /tmp/ghidra.log -scriptlog /tmp/script.log"
+        },
+        "en": {
+          "summary": "Redirects analysis and script output to designated log files.",
+          "flags": [
+            {
+              "flag": "-log",
+              "desc": "Application log file path."
+            },
+            {
+              "flag": "-scriptlog",
+              "desc": "Script log file path."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -log /tmp/ghidra.log -scriptlog /tmp/script.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WNNS2K90CJEJ6XFDWXF66",
+      "category": "automated-analysis-and-scripts",
+      "title": {
+        "uz": "Tahlil vaqtini cheklash (-analysisTimeoutPerFile)",
+        "en": "Limit analysis time per file (-analysisTimeoutPerFile)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} MyProject -process target.bin -analysisTimeoutPerFile 120",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir fayl uchun tahlil davomiyligini sekundlarda cheklaydi.",
+          "flags": [
+            {
+              "flag": "-analysisTimeoutPerFile",
+              "desc": "Fayl tahlili uchun maksimal vaqt (sekund)."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -analysisTimeoutPerFile 120"
+        },
+        "en": {
+          "summary": "Sets a maximum analysis duration in seconds for each processed binary.",
+          "flags": [
+            {
+              "flag": "-analysisTimeoutPerFile",
+              "desc": "Timeout per file in seconds."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj MyProject -process target.bin -analysisTimeoutPerFile 120"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBP8PH088W58HY4K316",
+      "category": "gui-and-launch",
+      "title": {
+        "uz": "Ghidra foreground (fg) rejimida ishga tushirish",
+        "en": "Run Ghidra in foreground mode"
+      },
+      "command": "ghidra -f",
+      "explanation": {
+        "uz": {
+          "summary": "Ghidra ishga tushish xatolari va loglarini terminalda ko'rish uchun foreground rejimida ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Foreground rejimida ishga tushiradi."
+            }
+          ],
+          "example": "ghidra -f"
+        },
+        "en": {
+          "summary": "Launches Ghidra in the foreground to display startup details and errors in the terminal.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Run in foreground mode."
+            }
+          ],
+          "example": "ghidra -f"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBPNY29PE1TBTYQQPSA",
+      "category": "gui-and-launch",
+      "title": {
+        "uz": "analyzeHeadless yordam menyusini ko'rsatish",
+        "en": "Display analyzeHeadless usage and options"
+      },
+      "command": "analyzeHeadless",
+      "explanation": {
+        "uz": {
+          "summary": "Headless tahlil utilitasining to'liq sintaksisi va mavjud parametrlarini chiqaradi.",
+          "example": "analyzeHeadless"
+        },
+        "en": {
+          "summary": "Prints the full usage syntax and options for the headless analyzer.",
+          "example": "analyzeHeadless"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBQ16D3EX54PTNA72X9",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Yangi loyiha yaratish va binar faylni import qilish",
+        "en": "Create a project and import a binary file"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan katalogda loyiha yaratadi, binar faylni import qiladi va avtomatik tahlilni bajaradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl yo'li."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/target.exe"
+        },
+        "en": {
+          "summary": "Creates a project in the specified directory, imports a binary, and runs default analysis.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Path to binary file to import."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/target.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBRHMBAK22D4BWTR46G",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Mavjud loyihadagi faylni tahlil qilish (-process)",
+        "en": "Process an existing file in a project (-process)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha ichida saqlangan mavjud dasturni qayta tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Loyihadagi mavjud fayl nomi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe"
+        },
+        "en": {
+          "summary": "Processes an existing program stored inside an existing Ghidra project.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Name of existing file in project."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBRQ59DZWCY0499DE77",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Faylni tahlil qilmasdan import qilish (-noanalysis)",
+        "en": "Import a binary without automatic analysis (-noanalysis)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -noanalysis",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik analizatorlarni ishga tushirmasdan faylni tez import qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Kiruvchi binar fayl."
+            },
+            {
+              "flag": "-noanalysis",
+              "desc": "Avtomatik tahlilni o'chiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/app.elf -noanalysis"
+        },
+        "en": {
+          "summary": "Imports a binary into the project quickly while skipping automatic analysis.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Input binary file."
+            },
+            {
+              "flag": "-noanalysis",
+              "desc": "Disables automatic analysis."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/app.elf -noanalysis"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBS2QDPQMTRRFK2ZC3B",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Ish yakunida vaqtinchalik loyihani o'chirish (-deleteProject)",
+        "en": "Delete project upon completion (-deleteProject)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} TempAudit -import {{FILE}} -deleteProject",
+      "explanation": {
+        "uz": {
+          "summary": "Bir martalik tahlildan so'ng yaratilgan loyihani avtomatik o'chiradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binar fayl."
+            },
+            {
+              "flag": "-deleteProject",
+              "desc": "Tahlildan keyin loyihani o'chiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp TempAudit -import /tmp/test.bin -deleteProject"
+        },
+        "en": {
+          "summary": "Deletes the project automatically after analysis finishes for temporary runs.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file."
+            },
+            {
+              "flag": "-deleteProject",
+              "desc": "Deletes the project after execution."
+            }
+          ],
+          "example": "analyzeHeadless /tmp TempAudit -import /tmp/test.bin -deleteProject"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBS5AERR4Q8EQJTP3H6",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Loyiha ichidagi ichki katalogga import qilish",
+        "en": "Import a binary into a project subfolder"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} /binaries",
+      "explanation": {
+        "uz": {
+          "summary": "Binar faylni loyihadagi ko'rsatilgan ichki papkaga joylashtiradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/sample.elf /binaries"
+        },
+        "en": {
+          "summary": "Imports the binary into a specified folder path inside the Ghidra project.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file to import."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/sample.elf /binaries"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBSBGG3G38MWA22GY1F",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Faylni o'zgartirmasdan o'qish rejimida tahlil qilish (-readOnly)",
+        "en": "Analyze project file in read-only mode (-readOnly)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -readOnly",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha ma'lumotlariga yozmasdan faqat o'qish rejimida tahlil bajaradi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Loyihadagi fayl nomi."
+            },
+            {
+              "flag": "-readOnly",
+              "desc": "O'zgarishlarni saqlamasdan o'qish rejimida ishlaydi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -readOnly"
+        },
+        "en": {
+          "summary": "Processes a project program in read-only mode so changes are not persisted.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Target file in project."
+            },
+            {
+              "flag": "-readOnly",
+              "desc": "Prevents saving changes to project files."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -readOnly"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBT5NF5142WRPT0GAHD",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Loyihadagi mavjud faylni qayta yozib import qilish (-overwrite)",
+        "en": "Overwrite existing file on import (-overwrite)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -overwrite",
+      "explanation": {
+        "uz": {
+          "summary": "Loyihada shu nomli fayl mavjud bo'lsa, uni qayta yozib import qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl."
+            },
+            {
+              "flag": "-overwrite",
+              "desc": "Mavjud faylni qayta yozadi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/target.exe -overwrite"
+        },
+        "en": {
+          "summary": "Overwrites a file with the same name in the project when importing.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file to import."
+            },
+            {
+              "flag": "-overwrite",
+              "desc": "Overwrites existing project item."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/target.exe -overwrite"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBTKQD2FMSRYGP9BSHH",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Loyiha ichidagi ichki kataloglarni ham qamrab olish (-recursive)",
+        "en": "Include subfolders when processing project items (-recursive)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process -recursive",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha ichidagi barcha ichki kataloglardagi fayllarni rekursiv tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Loyiha fayllarini tahlil qiladi."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Ichki kataloglarni rekursiv tekshiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process -recursive"
+        },
+        "en": {
+          "summary": "Recursively processes programs across subfolders within the project.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Process project items."
+            },
+            {
+              "flag": "-recursive",
+              "desc": "Recurse into project subfolders."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process -recursive"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBTQRSQ9DVKYMW4D3Q8",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Faylni loyihadan o'chirish (-remove)",
+        "en": "Remove a program from a project (-remove)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -remove target.exe",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan dasturni loyiha omboridan o'chiradi.",
+          "flags": [
+            {
+              "flag": "-remove",
+              "desc": "Loyihadan o'chiriladigan fayl nomi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -remove target.exe"
+        },
+        "en": {
+          "summary": "Removes the specified program file from the Ghidra project.",
+          "flags": [
+            {
+              "flag": "-remove",
+              "desc": "Program name to remove from project."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -remove target.exe"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBTXJTG7RPEWDPVG5FX",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Loyihadagi fayllar ro'yxati bo'yicha ishlash (-fileList)",
+        "en": "Process files listed in a text file (-fileList)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process -fileList {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxat faylida ko'rsatilgan bir nechta dasturni ketma-ket tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Loyihadagi fayllarni qayta ishlash rejimi."
+            },
+            {
+              "flag": "-fileList",
+              "desc": "Fayl nomlari keltirilgan matn fayli."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process -fileList /tmp/programs.txt"
+        },
+        "en": {
+          "summary": "Processes multiple project programs specified inside a list file.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Process project items."
+            },
+            {
+              "flag": "-fileList",
+              "desc": "Text file listing target program names."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process -fileList /tmp/programs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBV3RR8M9PTGZFWZ174",
+      "category": "headless-project-management",
+      "title": {
+        "uz": "Masofaviy Ghidra server loyihasiga ulanish (-connect)",
+        "en": "Connect to a remote Ghidra Server repository (-connect)"
+      },
+      "command": "analyzeHeadless ghidra://{{IP}}/SharedRepo TeamProject -connect {{USER}} -process app.exe",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy Ghidra Server repozitoriyasiga ulanib, loyihadagi faylni tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-connect",
+              "desc": "Server autentifikatsiyasi uchun foydalanuvchi nomi."
+            },
+            {
+              "flag": "-process",
+              "desc": "Tekshiriladigan loyiha fayli."
+            }
+          ],
+          "example": "analyzeHeadless ghidra://10.10.10.5/SharedRepo TeamProject -connect analyst -process app.exe"
+        },
+        "en": {
+          "summary": "Connects to a remote Ghidra Server repository to process a shared project file.",
+          "flags": [
+            {
+              "flag": "-connect",
+              "desc": "Username for server connection."
+            },
+            {
+              "flag": "-process",
+              "desc": "Target program in project."
+            }
+          ],
+          "example": "analyzeHeadless ghidra://10.10.10.5/SharedRepo TeamProject -connect analyst -process app.exe"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBVR7KF52A8GSX1HRP6",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "x86 64-bit protsessori bilan import qilish (-processor)",
+        "en": "Import binary with x86 64-bit processor (-processor)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -processor x86:LE:64:default",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni x86 64-bit little-endian protsessor tili bilan import qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binar fayl."
+            },
+            {
+              "flag": "-processor",
+              "desc": "Protsessor identifikatori."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/bin64 -processor x86:LE:64:default"
+        },
+        "en": {
+          "summary": "Imports a binary using the x86 64-bit little-endian processor specification.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file."
+            },
+            {
+              "flag": "-processor",
+              "desc": "Processor language ID."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/bin64 -processor x86:LE:64:default"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBVV1R8AGNZ8QXGQ8A3",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "ARM 32-bit protsessori bilan firmware import qilish",
+        "en": "Import firmware using ARM 32-bit processor"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -processor ARM:LE:32:v7",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni ARMv7 32-bit arxitekturasi bilan import qiladi va tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Firmware yoki binar fayl."
+            },
+            {
+              "flag": "-processor",
+              "desc": "ARM protsessor identifikatori."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/arm_fw.bin -processor ARM:LE:32:v7"
+        },
+        "en": {
+          "summary": "Imports a binary with the ARMv7 32-bit little-endian processor language.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file."
+            },
+            {
+              "flag": "-processor",
+              "desc": "ARM processor language ID."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/arm_fw.bin -processor ARM:LE:32:v7"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBW7J1VGFHF5MZPECP8",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "MIPS arxitekturasi bilan binar faylni import qilish",
+        "en": "Import binary with MIPS processor specification"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -processor MIPS:BE:32:default",
+      "explanation": {
+        "uz": {
+          "summary": "Big-endian 32-bit MIPS arxitekturasi bilan binar faylni import qiladi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binar fayl."
+            },
+            {
+              "flag": "-processor",
+              "desc": "MIPS protsessor identifikatori."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/mips.bin -processor MIPS:BE:32:default"
+        },
+        "en": {
+          "summary": "Imports a binary targeting a 32-bit big-endian MIPS processor.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file."
+            },
+            {
+              "flag": "-processor",
+              "desc": "MIPS processor language ID."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/mips.bin -processor MIPS:BE:32:default"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBWTT5K4GHRSVPEYGPH",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "Compiler va ABI spetsifikatsiyasi bilan import qilish (-cspec)",
+        "en": "Specify compiler specification during import (-cspec)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -processor x86:LE:64:default -cspec gcc",
+      "explanation": {
+        "uz": {
+          "summary": "Protsessor bilan birga kompilyator spetsifikatsiyasini (-cspec) belgilaydi.",
+          "flags": [
+            {
+              "flag": "-processor",
+              "desc": "Protsessor tili."
+            },
+            {
+              "flag": "-cspec",
+              "desc": "Kompilyator spetsifikatsiyasi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/app.elf -processor x86:LE:64:default -cspec gcc"
+        },
+        "en": {
+          "summary": "Sets both the processor language and compiler specification for import.",
+          "flags": [
+            {
+              "flag": "-processor",
+              "desc": "Processor language ID."
+            },
+            {
+              "flag": "-cspec",
+              "desc": "Compiler specification name."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/app.elf -processor x86:LE:64:default -cspec gcc"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBXDTVEEMAEQDPPZWQ5",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "Maxsus loader klassi bilan import qilish (-loader)",
+        "en": "Import binary using a custom loader (-loader)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -loader BinaryLoader",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni import qilishda aniq loader klassini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl."
+            },
+            {
+              "flag": "-loader",
+              "desc": "Loader klassi nomi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/raw.img -loader BinaryLoader"
+        },
+        "en": {
+          "summary": "Selects a specific Ghidra loader class when importing a file.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "File to import."
+            },
+            {
+              "flag": "-loader",
+              "desc": "Loader class name."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/raw.img -loader BinaryLoader"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBYDQYJNNH6137J3SDH",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "Baza manzilini (base address) ko'rsatib import qilish (-loader-baseAddr)",
+        "en": "Set loader base address during import (-loader-baseAddr)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -loader BinaryLoader -loader-baseAddr 0x08048000",
+      "explanation": {
+        "uz": {
+          "summary": "Raw yoki maxsus yuklanadigan fayl uchun xotira baza manzilini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-loader",
+              "desc": "Loader klassi."
+            },
+            {
+              "flag": "-loader-baseAddr",
+              "desc": "Baza manzil (hex)."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/shellcode.bin -loader BinaryLoader -loader-baseAddr 0x08048000"
+        },
+        "en": {
+          "summary": "Specifies the load base address when importing a binary with a loader.",
+          "flags": [
+            {
+              "flag": "-loader",
+              "desc": "Loader class name."
+            },
+            {
+              "flag": "-loader-baseAddr",
+              "desc": "Base load address."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/shellcode.bin -loader BinaryLoader -loader-baseAddr 0x08048000"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBYF8XAH0MXFX79Z1HC",
+      "category": "import-loaders-and-processors",
+      "title": {
+        "uz": "Import qilinayotgan dasturga nom berish (-importProgramName)",
+        "en": "Set custom program name on import (-importProgramName)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -importProgramName firmware_v1",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha ichida saqlanadigan dastur uchun maxsus nom belgilaydi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Kiruvchi fayl."
+            },
+            {
+              "flag": "-importProgramName",
+              "desc": "Loyihadagi dastur nomi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/fw.bin -importProgramName firmware_v1"
+        },
+        "en": {
+          "summary": "Assigns a custom program name inside the project during import.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Input file."
+            },
+            {
+              "flag": "-importProgramName",
+              "desc": "Custom name for imported program."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/fw.bin -importProgramName firmware_v1"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBZSB1Z6TKKMT2GP43A",
+      "category": "scripts-and-automation",
+      "title": {
+        "uz": "Tahlildan keyin Python skriptni ishga tushirish (-postScript)",
+        "en": "Run a Python post-analysis script (-postScript)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript DecompileAll.py",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy tahlil tugagach ko'rsatilgan Python skriptni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Skriptlar katalogi."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Tahlildan keyingi skript."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript DecompileAll.py"
+        },
+        "en": {
+          "summary": "Runs a Python script after standard analysis finishes on the target program.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Directory containing scripts."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Post-analysis script name."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript DecompileAll.py"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNBZYH6V5J95WNKPGW1F",
+      "category": "scripts-and-automation",
+      "title": {
+        "uz": "Tahlildan oldin skript bajarish (-preScript)",
+        "en": "Run a pre-analysis script (-preScript)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -preScript AddSymbols.py",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik tahlil boshlanishidan oldin tayyorlov skriptini bajaradi.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Skriptlar katalogi."
+            },
+            {
+              "flag": "-preScript",
+              "desc": "Tahlildan oldingi skript."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -preScript AddSymbols.py"
+        },
+        "en": {
+          "summary": "Executes a script before automatic analysis starts on the program.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Directory containing scripts."
+            },
+            {
+              "flag": "-preScript",
+              "desc": "Pre-analysis script name."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -preScript AddSymbols.py"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC0N6W3F28N0XPSFYAB",
+      "category": "scripts-and-automation",
+      "title": {
+        "uz": "Skriptga argumentlar uzatib ishga tushirish",
+        "en": "Pass arguments to a headless post-script"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript ExportFunctions.py {{OUTPUT}}/funcs.json",
+      "explanation": {
+        "uz": {
+          "summary": "Post-skriptga chiqish fayli yo'li kabi qo'shimcha argumentlarni uzatadi.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Skriptlar katalogi."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Skript va uning argumentlari."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript ExportFunctions.py /tmp/funcs.json"
+        },
+        "en": {
+          "summary": "Passes command-line arguments such as an output path to a post-analysis script.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Directory containing scripts."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Script name followed by script arguments."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript ExportFunctions.py /tmp/funcs.json"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC1AQW34Y45ZSCBSYXQ",
+      "category": "scripts-and-automation",
+      "title": {
+        "uz": "Bir nechta post-skriptni ketma-ket bajarish",
+        "en": "Run multiple post-analysis scripts in sequence"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript FindStrings.py -postScript DumpCalls.java",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlildan so'ng bir nechta Python va Java skriptlarni ketma-ket ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Skriptlar joylashgan katalog."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Ketma-ket bajariladigan skriptlar."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript FindStrings.py -postScript DumpCalls.java"
+        },
+        "en": {
+          "summary": "Executes multiple post-analysis scripts sequentially after program analysis.",
+          "flags": [
+            {
+              "flag": "-scriptPath",
+              "desc": "Directory containing scripts."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Post-analysis scripts to run in order."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -scriptPath /opt/ghidra_scripts -postScript FindStrings.py -postScript DumpCalls.java"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC1ZB5Q5G001E1ZFSQD",
+      "category": "scripts-and-automation",
+      "title": {
+        "uz": "Import paytida skriptni bajarish (-importScript)",
+        "en": "Run a script during import (-importScript)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -import {{FILE}} -scriptPath /opt/ghidra_scripts -importScript TagBinary.py",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl import qilingan zahoti ko'rsatilgan skriptni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Import qilinadigan fayl."
+            },
+            {
+              "flag": "-importScript",
+              "desc": "Import jarayonida bajariladigan skript."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/sample.exe -scriptPath /opt/ghidra_scripts -importScript TagBinary.py"
+        },
+        "en": {
+          "summary": "Executes a script immediately after importing a binary into the project.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file to import."
+            },
+            {
+              "flag": "-importScript",
+              "desc": "Script executed during import."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -import /tmp/sample.exe -scriptPath /opt/ghidra_scripts -importScript TagBinary.py"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC226TYHRVTH33DEXYW",
+      "category": "scripts-and-automation",
+      "title": {
+        "uz": "Fayl import qilmasdan faqat skriptni ishga tushirish",
+        "en": "Run a script on an existing project program without re-analyzing"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -noanalysis -scriptPath /opt/ghidra_scripts -postScript InspectXrefs.py",
+      "explanation": {
+        "uz": {
+          "summary": "Qayta avtomatik tahlil qilmasdan mavjud dastur ustida faqat skriptni bajaradi.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Loyihadagi mavjud fayl."
+            },
+            {
+              "flag": "-noanalysis",
+              "desc": "Avtomatik tahlilni o'tkazib yuboradi."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Bajariladigan skript."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -noanalysis -scriptPath /opt/ghidra_scripts -postScript InspectXrefs.py"
+        },
+        "en": {
+          "summary": "Runs a script against an existing program without re-running automatic analysis.",
+          "flags": [
+            {
+              "flag": "-process",
+              "desc": "Existing program name."
+            },
+            {
+              "flag": "-noanalysis",
+              "desc": "Skips automatic analysis."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Script to execute."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -noanalysis -scriptPath /opt/ghidra_scripts -postScript InspectXrefs.py"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC2RWX97Y1YTGYAH39G",
+      "category": "analysis-control-and-logging",
+      "title": {
+        "uz": "Har bir fayl tahlili vaqtini cheklash (-analysisTimeoutPerFile)",
+        "en": "Set per-file analysis timeout (-analysisTimeoutPerFile)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -analysisTimeoutPerFile 180",
+      "explanation": {
+        "uz": {
+          "summary": "Katta binar fayllarda tahlil jarayoni uzoq cho'zilmasligi uchun maksimal vaqtni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-analysisTimeoutPerFile",
+              "desc": "Bitta fayl tahlili uchun maksimal vaqt (sekund)."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -analysisTimeoutPerFile 180"
+        },
+        "en": {
+          "summary": "Caps analysis duration per program in seconds to prevent hangs on large binaries.",
+          "flags": [
+            {
+              "flag": "-analysisTimeoutPerFile",
+              "desc": "Maximum seconds allowed per file."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -analysisTimeoutPerFile 180"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC39NZVXPPNCJS35ZM1",
+      "category": "analysis-control-and-logging",
+      "title": {
+        "uz": "Asosiy log va skript log fayllarini belgilash (-log, -scriptlog)",
+        "en": "Write application and script logs to files (-log, -scriptlog)"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} AuditProject -process target.exe -log {{OUTPUT}}/ghidra.log -scriptlog {{OUTPUT}}/scripts.log",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlil jarayoni va skriptlar chiqishini alohida log fayllariga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-log",
+              "desc": "Asosiy log fayli yo'li."
+            },
+            {
+              "flag": "-scriptlog",
+              "desc": "Skript log fayli yo'li."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -log /tmp/ghidra.log -scriptlog /tmp/scripts.log"
+        },
+        "en": {
+          "summary": "Saves Ghidra execution logs and script output to separate log files.",
+          "flags": [
+            {
+              "flag": "-log",
+              "desc": "Path to application log file."
+            },
+            {
+              "flag": "-scriptlog",
+              "desc": "Path to script log file."
+            }
+          ],
+          "example": "analyzeHeadless /tmp/ghidra_proj AuditProject -process target.exe -log /tmp/ghidra.log -scriptlog /tmp/scripts.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WPNC3XESX8BCCE6B87AAG",
+      "category": "analysis-control-and-logging",
+      "title": {
+        "uz": "Vaqtinchalik loyiha bilan tez skript bajarish va tozalash",
+        "en": "Run a script with a temporary project and clean up"
+      },
+      "command": "analyzeHeadless {{OUTPUT}} TempRun -import {{FILE}} -scriptPath /opt/ghidra_scripts -postScript QuickCheck.py -deleteProject",
+      "explanation": {
+        "uz": {
+          "summary": "Binar faylni vaqtinchalik loyihaga import qilib, skriptni bajaradi va loyihani o'chiradi.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binar fayl."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Bajariladigan skript."
+            },
+            {
+              "flag": "-deleteProject",
+              "desc": "Ish tugagach loyihani o'chiradi."
+            }
+          ],
+          "example": "analyzeHeadless /tmp TempRun -import /tmp/sample.bin -scriptPath /opt/ghidra_scripts -postScript QuickCheck.py -deleteProject"
+        },
+        "en": {
+          "summary": "Imports a binary into a temporary project, runs a post-script, and deletes the project afterward.",
+          "flags": [
+            {
+              "flag": "-import",
+              "desc": "Binary file."
+            },
+            {
+              "flag": "-postScript",
+              "desc": "Post-analysis script."
+            },
+            {
+              "flag": "-deleteProject",
+              "desc": "Deletes the project after completion."
+            }
+          ],
+          "example": "analyzeHeadless /tmp TempRun -import /tmp/sample.bin -scriptPath /opt/ghidra_scripts -postScript QuickCheck.py -deleteProject"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    }
+  ]
+}
