@@ -40,6 +40,38 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "sync-and-backup",
+      "order": 10,
+      "name": {
+        "uz": "Sinxronlash va zaxiralash (-a, --delete, --dry-run)",
+        "en": "Synchronization and Backup (-a, --delete, --dry-run)"
+      }
+    },
+    {
+      "slug": "ssh-and-remote-transfer",
+      "order": 20,
+      "name": {
+        "uz": "SSH va masofaviy uzatish (-e ssh, --bwlimit, --partial)",
+        "en": "SSH and Remote Transfer (-e ssh, --bwlimit, --partial)"
+      }
+    },
+    {
+      "slug": "filtering-and-exclusions",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlash va istisnolar (--exclude, --include)",
+        "en": "Filtering and Exclusions (--exclude, --include)"
+      }
+    },
+    {
+      "slug": "pipelines",
+      "order": 40,
+      "name": {
+        "uz": "Pipeline va integratsiya",
+        "en": "Pipelines and Integration"
+      }
     }
   ],
   "commands": [
@@ -69,6 +101,336 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M9154HYDY187SBF48BPF77TK",
+      "category": "sync-and-backup",
+      "title": {
+        "uz": "O'zgarishlarni o'chirmasdan sinov rejimida sinxronlash (--dry-run)",
+        "en": "Preview synchronization changes in dry-run mode (--dry-run)"
+      },
+      "command": "rsync -avz --dry-run {{FILE}} {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Haqiqiy fayl o'zgartirishlarisiz qaysi fayllar nusxalanishi yoki yangilanishini oldindan ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Archive rejimi (rekursiv, ruxsatlar, vaqt belgilari, symlinklar)."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil jarayon chiqishi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Uzatish davomida ma'lumotlarni siqadi."
+            },
+            {
+              "flag": "--dry-run",
+              "desc": "O'zgarishlarni amalga oshirmasdan faqat simulyatsiya qiladi."
+            }
+          ],
+          "example": "rsync -avz --dry-run /var/www/html/ /tmp/backup_test/"
+        },
+        "en": {
+          "summary": "Simulates a sync operation and lists files that would be transferred without modifying the destination.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Archive mode preserving permissions, timestamps, symlinks, and recursion."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            },
+            {
+              "flag": "-z",
+              "desc": "Compresses file data during transfer."
+            },
+            {
+              "flag": "--dry-run",
+              "desc": "Performs a trial run with no changes made."
+            }
+          ],
+          "example": "rsync -avz --dry-run /var/www/html/ /tmp/backup_test/"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9154HYEX1KQZFVCH9Z6VXDT",
+      "category": "sync-and-backup",
+      "title": {
+        "uz": "Maqsad katalogdagi ortiqcha fayllarni o'chirib to'liq sinxronlash (--delete)",
+        "en": "Mirror directory and remove extraneous destination files (--delete)"
+      },
+      "command": "rsync -av --delete {{FILE}} {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Manba katalogda mavjud bo'lmagan fayllarni maqsad katalogdan o'chirib (--delete), ikkisini bir xil holatga keltiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Archive rejimida nusxalaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil ma'lumot chiqaradi."
+            },
+            {
+              "flag": "--delete",
+              "desc": "Manbada yo'q fayllarni maqsad katalogdan o'chiradi."
+            }
+          ],
+          "example": "rsync -av --delete /tmp/src_dir/ /tmp/dst_dir/"
+        },
+        "en": {
+          "summary": "Synchronizes directories and deletes files from the destination that no longer exist in the source.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Archive mode."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            },
+            {
+              "flag": "--delete",
+              "desc": "Deletes extraneous files from destination directories."
+            }
+          ],
+          "example": "rsync -av --delete /tmp/src_dir/ /tmp/dst_dir/"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9154HYG2SMZ6D8K8TW9MM6N",
+      "category": "pipelines",
+      "title": {
+        "uz": "Ro'yxatdagi fayllarni rsync orqali ko'chirib, natijani anew bilan saqlash",
+        "en": "Transfer files listed in a file via rsync and record unique transferred paths with anew"
+      },
+      "command": "cat {{FILE}} | xargs -n 1 -P 4 -I {} sh -c 'rsync -az \"{}\" {{OUTPUT}}/ && echo \"{}\"' | anew {{OUTPUT}}_transferred.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir yo'lni rsync bilan maqsad katalogga nusxalaydi va yangi muvaffaqiyatli yozuvlarni faylga qo'shadi.",
+          "flags": [
+            {
+              "flag": "rsync -az",
+              "desc": "Atributlarni saqlab, siqilgan holda nusxalaydi."
+            },
+            {
+              "flag": "anew",
+              "desc": "Yangi qatorlarni chiqish fayliga takrorsiz qo'shadi."
+            }
+          ],
+          "example": "cat targets_files.txt | xargs -n 1 -P 4 -I {} sh -c 'rsync -az \"{}\" /tmp/collected/ && echo \"{}\"' | anew /tmp/collected_transferred.txt"
+        },
+        "en": {
+          "summary": "Copies file paths listed in an input file into a destination directory using rsync and appends unique paths with anew.",
+          "flags": [
+            {
+              "flag": "rsync -az",
+              "desc": "Archive transfer with compression."
+            },
+            {
+              "flag": "anew",
+              "desc": "Appends new unique lines to the output file."
+            }
+          ],
+          "example": "cat targets_files.txt | xargs -n 1 -P 4 -I {} sh -c 'rsync -az \"{}\" /tmp/collected/ && echo \"{}\"' | anew /tmp/collected_transferred.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9155WHTE9TDG2QQ4RKETXPM",
+      "category": "filtering-and-exclusions",
+      "title": {
+        "uz": "Fayldagi yo'llar ro'yxati asosida fayllarni sinxronlash (--files-from)",
+        "en": "Sync only file paths listed in a file (--files-from)"
+      },
+      "command": "rsync -avz --files-from={{FILE}} / {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan ro'yxat faylidagi har bir yo'lni manba ildizidan maqsad katalogga sinxronlaydi.",
+          "flags": [
+            {
+              "flag": "--files-from",
+              "desc": "Nusxalanadigan fayl yo'llari ro'yxatini o'qish fayli."
+            },
+            {
+              "flag": "-a",
+              "desc": "Archive rejimida nusxalaydi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Uzatish davomida siqadi."
+            }
+          ],
+          "example": "rsync -avz --files-from=targets.txt / /tmp/collected_files"
+        },
+        "en": {
+          "summary": "Transfers only the file paths listed in a manifest file into a destination directory.",
+          "flags": [
+            {
+              "flag": "--files-from",
+              "desc": "Reads list of source file paths from the specified file."
+            },
+            {
+              "flag": "-a",
+              "desc": "Archive mode."
+            },
+            {
+              "flag": "-z",
+              "desc": "Compresses transferred data."
+            }
+          ],
+          "example": "rsync -avz --files-from=targets.txt / /tmp/collected_files"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9155WHV03M0QSW0W4J42S1S",
+      "category": "sync-and-backup",
+      "title": {
+        "uz": "Muvaffaqiyatli ko'chirilgach manba fayllarni o'chirish (--remove-source-files)",
+        "en": "Remove source files after successful transfer (--remove-source-files)"
+      },
+      "command": "rsync -av --remove-source-files {{FILE}} {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayllarni maqsad katalogga nusxalaydi va muvaffaqiyatli uzatilgan manba fayllarni o'chiradi.",
+          "flags": [
+            {
+              "flag": "--remove-source-files",
+              "desc": "Sinxronlangan manba fayllarni (kataloglarni emas) o'chiradi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Archive rejimida nusxalaydi."
+            }
+          ],
+          "example": "rsync -av --remove-source-files /tmp/staging/ /tmp/archive/"
+        },
+        "en": {
+          "summary": "Copies files to a destination and deletes source files once safely transferred.",
+          "flags": [
+            {
+              "flag": "--remove-source-files",
+              "desc": "Removes synchronized non-directory source files."
+            },
+            {
+              "flag": "-a",
+              "desc": "Archive mode."
+            }
+          ],
+          "example": "rsync -av --remove-source-files /tmp/staging/ /tmp/archive/"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9155WHV5D2BEEQ40DSX4TGZ",
+      "category": "ssh-and-remote-transfer",
+      "title": {
+        "uz": "Masofaviy serverdan fayllarni lokal katalogga yuklab olish (pull)",
+        "en": "Pull files from a remote host over SSH to a local directory"
+      },
+      "command": "rsync -avz --timeout=30 {{USER}}@{{IP}}:{{FILE}} {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy xostdagi fayl yoki katalogni 30 soniyalik timeout bilan lokal katalogga ko'chiradi.",
+          "flags": [
+            {
+              "flag": "-avz",
+              "desc": "Archive, verbose va siqish rejimlari."
+            },
+            {
+              "flag": "--timeout=30",
+              "desc": "I/O kutish vaqtini 30 soniya bilan cheklaydi."
+            }
+          ],
+          "example": "rsync -avz --timeout=30 root@10.10.10.15:/var/log/auth.log /tmp/logs/"
+        },
+        "en": {
+          "summary": "Downloads files or directories from a remote SSH host into a local destination with a 30-second I/O timeout.",
+          "flags": [
+            {
+              "flag": "-avz",
+              "desc": "Archive mode, verbose output, and compression."
+            },
+            {
+              "flag": "--timeout=30",
+              "desc": "Sets I/O timeout in seconds."
+            }
+          ],
+          "example": "rsync -avz --timeout=30 root@10.10.10.15:/var/log/auth.log /tmp/logs/"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

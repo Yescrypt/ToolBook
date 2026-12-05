@@ -1,0 +1,1903 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "sstimap",
+    "name": "sstimap",
+    "section": "web",
+    "extra_sections": [
+      "scanning",
+      "exploitation"
+    ],
+    "description": {
+      "uz": "Veb-saytlardagi Code Injection va Server-Side Template Injection (SSTI) zaifliklarini aniqlash hamda tahlil qilish uchun interaktiv interfeysga ega avtomatlashtirilgan vosita.",
+      "en": "Automated penetration testing tool with an interactive interface for detecting and assessing Code Injection and Server-Side Template Injection (SSTI) vulnerabilities."
+    },
+    "repo": "https://github.com/vladko312/SSTImap",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y sstimap"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "info-and-config",
+      "order": 10,
+      "name": {
+        "uz": "Ma'lumot va sozlamalar",
+        "en": "Info and Configuration"
+      }
+    },
+    {
+      "slug": "targets-and-persistence",
+      "order": 20,
+      "name": {
+        "uz": "Nishonlar va saqlash",
+        "en": "Targets and Persistence"
+      }
+    },
+    {
+      "slug": "request-and-transport",
+      "order": 30,
+      "name": {
+        "uz": "So'rov va ulanish",
+        "en": "Request and Transport"
+      }
+    },
+    {
+      "slug": "crawling-and-forms",
+      "order": 40,
+      "name": {
+        "uz": "Crawl va formalar",
+        "en": "Crawling and Forms"
+      }
+    },
+    {
+      "slug": "detection-tuning",
+      "order": 50,
+      "name": {
+        "uz": "Aniqlash parametrlari",
+        "en": "Detection Tuning"
+      }
+    },
+    {
+      "slug": "assessment-and-transfers",
+      "order": 60,
+      "name": {
+        "uz": "Tahlil va fayl amallari",
+        "en": "Assessment and Transfers"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M91FCFD11C6BQAZ965X3MJDJ",
+      "category": "info-and-config",
+      "title": {
+        "uz": "Barcha modullar ro'yxatini ko'rish",
+        "en": "List available modules"
+      },
+      "command": "sstimap --module list",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud modullar ro'yxatini chiqaradi. Qo'llab-quvvatlanadigan modullarni ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "--module",
+              "desc": "Modul ma'lumotini ko'rsatadi ('list' barcha modullarni chiqaradi)."
+            }
+          ],
+          "example": "sstimap --module list"
+        },
+        "en": {
+          "summary": "Lists available modules. Useful for inspecting supported modules.",
+          "flags": [
+            {
+              "flag": "--module",
+              "desc": "Module information ('list' shows all modules)."
+            }
+          ],
+          "example": "sstimap --module list"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD187FDN2KT9823CFN2",
+      "category": "info-and-config",
+      "title": {
+        "uz": "Versiya raqamini ko'rsatish",
+        "en": "Show program version"
+      },
+      "command": "sstimap -V",
+      "explanation": {
+        "uz": {
+          "summary": "Dastur versiyasini chiqaradi. Muhitni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Versiya raqamini ko'rsatadi."
+            }
+          ],
+          "example": "sstimap -V"
+        },
+        "en": {
+          "summary": "Prints version information. Useful for checking installed build.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Shows version number."
+            }
+          ],
+          "example": "sstimap -V"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD1RS55045PSCXBH0M1",
+      "category": "info-and-config",
+      "title": {
+        "uz": "Yordam menyusini ko'rsatish",
+        "en": "Show help menu"
+      },
+      "command": "sstimap -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy buyruqlar va flaglarni ko'rsatadi. Ishga tushirishdan oldin kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "sstimap -h"
+        },
+        "en": {
+          "summary": "Displays available options and usage. Helpful before running scans.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "sstimap -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD1W49YVG6KYK9S72NT",
+      "category": "info-and-config",
+      "title": {
+        "uz": "Maxsus konfiguratsiya yo'li bilan ishga tushirish",
+        "en": "Use custom configuration file or directory"
+      },
+      "command": "sstimap --config {{FILE}} -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus konfiguratsiya fayli yoki katalogidan foydalanadi. Alohida sozlamalar bilan ishlashda kerak.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "Maxsus konfiguratsiya fayli yoki katalogi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap --config /tmp/sstimap.conf -u http://example.com/?name=test"
+        },
+        "en": {
+          "summary": "Loads custom configuration path. Useful when using tailored settings.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "Custom config file or directory."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap --config /tmp/sstimap.conf -u http://example.com/?name=test"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD22KFAE6TW7DM4JCWS",
+      "category": "info-and-config",
+      "title": {
+        "uz": "Rangli chiqishni o'chirib tekshirish",
+        "en": "Disable colored terminal output"
+      },
+      "command": "sstimap --no-color -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Terminal chiqishidagi ranglarni o'chiradi. Loglarni toza saqlashda qulay.",
+          "flags": [
+            {
+              "flag": "--no-color",
+              "desc": "Chiqishda ranglarni o'chiradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap --no-color -u http://example.com/?name=test"
+        },
+        "en": {
+          "summary": "Disables ANSI colors in output. Helpful for plain log capture.",
+          "flags": [
+            {
+              "flag": "--no-color",
+              "desc": "Disable color in output."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap --no-color -u http://example.com/?name=test"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD2SWBDE212NRDYE2JP",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Bitta URL nishonni tekshirish",
+        "en": "Scan a single target URL"
+      },
+      "command": "sstimap -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL parametrlarini template injection bo'yicha tekshiradi. Tezkor tahlilda kerak.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL manzili."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test"
+        },
+        "en": {
+          "summary": "Tests target URL parameters for template injection. Needed for focused checks.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD36CFSC9R1PHMF3R28",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Interaktiv rejimda ishga tushirish",
+        "en": "Start in interactive mode"
+      },
+      "command": "sstimap -i -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv menyu rejimini ishga tushiradi. Bosqichma-bosqich tahlil uchun qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interaktiv rejimda ishga tushiradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap -i -u http://example.com/?name=test"
+        },
+        "en": {
+          "summary": "Launches interactive mode. Useful for guided workflows.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Run SSTImap in interactive mode."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap -i -u http://example.com/?name=test"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD3CHTA9G6M9HCQQWSA",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Fayldan URL ro'yxatini yuklab tekshirish",
+        "en": "Load target URLs from a file"
+      },
+      "command": "sstimap --load-urls {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL manzillarni yuklab tekshiradi. Ko'p nishonli tekshiruvda kerak.",
+          "flags": [
+            {
+              "flag": "--load-urls",
+              "desc": "URL'larni yuklash uchun fayl yoki katalog."
+            }
+          ],
+          "example": "sstimap --load-urls /tmp/urls.txt"
+        },
+        "en": {
+          "summary": "Loads URLs from a file for batch assessment. Helpful across multiple endpoints.",
+          "flags": [
+            {
+              "flag": "--load-urls",
+              "desc": "File or directory to load URLs from."
+            }
+          ],
+          "example": "sstimap --load-urls /tmp/urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD4879B4P28VC4FE8TJ",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Saqlangan formalar faylidan yuklab tekshirish",
+        "en": "Load forms from a saved file"
+      },
+      "command": "sstimap --load-forms {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avval saqlangan formalar faylini yuklab tekshiradi. Crawl natijasini qayta ishlatishda kerak.",
+          "flags": [
+            {
+              "flag": "--load-forms",
+              "desc": "Formalarni yuklash uchun fayl yoki katalog."
+            }
+          ],
+          "example": "sstimap --load-forms /tmp/forms.json"
+        },
+        "en": {
+          "summary": "Loads previously saved forms for testing. Useful when reusing crawl results.",
+          "flags": [
+            {
+              "flag": "--load-forms",
+              "desc": "File or directory to load forms from."
+            }
+          ],
+          "example": "sstimap --load-forms /tmp/forms.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD4JPDXP5XRNSTWK2VR",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Aniqlangan zaiflikni faylga saqlash",
+        "en": "Save detected vulnerability to file or directory"
+      },
+      "command": "sstimap -u {{URL}} --save-vuln {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan zaiflik ma'lumotlarini saqlaydi. Keyingi tahlil yoki qayta yuklashda kerak.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            },
+            {
+              "flag": "--save-vuln",
+              "desc": "Aniqlangan zaiflikni saqlash manzili."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test --save-vuln /tmp/vuln.json"
+        },
+        "en": {
+          "summary": "Saves detected finding details for later reuse. Useful for persisting session results.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "--save-vuln",
+              "desc": "File or directory to save detected vulnerability to."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test --save-vuln /tmp/vuln.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD5TJR780TYJRD7FT84",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Saqlangan zaiflik faylidan davom ettirish",
+        "en": "Load vulnerability state from file"
+      },
+      "command": "sstimap --load-vuln {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldindan saqlangan zaiflik holatini yuklaydi. Tekshiruvni davom ettirishda kerak.",
+          "flags": [
+            {
+              "flag": "--load-vuln",
+              "desc": "Zaiflik ma'lumotini yuklash fayli yoki katalogi."
+            }
+          ],
+          "example": "sstimap --load-vuln /tmp/vuln.json"
+        },
+        "en": {
+          "summary": "Loads saved vulnerability data to continue work. Helpful when resuming assessment.",
+          "flags": [
+            {
+              "flag": "--load-vuln",
+              "desc": "File or directory to load vulnerability from."
+            }
+          ],
+          "example": "sstimap --load-vuln /tmp/vuln.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD690WRY4ME09VGY1NM",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "Body turi va modul parametrlarini ko'rsatish",
+        "en": "Set body data type and module parameters"
+      },
+      "command": "sstimap -u {{URL}} -m POST -d '{\"name\":\"test\"}' --data-type json --data-params mode=default",
+      "explanation": {
+        "uz": {
+          "summary": "Body ma'lumot turini va qo'shimcha modul parametrlarini belgilaydi. JSON yoki maxsus formatli so'rovlarda kerak.",
+          "flags": [
+            {
+              "flag": "--data-type",
+              "desc": "So'rov body ma'lumot turi."
+            },
+            {
+              "flag": "--data-params",
+              "desc": "Modul parametrlari (KEY=VALUE)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/api -m POST -d '{\"name\":\"test\"}' --data-type json --data-params mode=default"
+        },
+        "en": {
+          "summary": "Specifies body encoding type and module parameters. Useful for structured payloads.",
+          "flags": [
+            {
+              "flag": "--data-type",
+              "desc": "Request body data type."
+            },
+            {
+              "flag": "--data-params",
+              "desc": "Module params (KEY=VALUE)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/api -m POST -d '{\"name\":\"test\"}' --data-type json --data-params mode=default"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD6PJ5HF8RWV0JS3Y5D",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "POST so'rov va body ma'lumotlari bilan tekshirish",
+        "en": "Test POST request with body data (-m, -d)"
+      },
+      "command": "sstimap -u {{URL}} -m POST -d \"name=test\"",
+      "explanation": {
+        "uz": {
+          "summary": "POST metod va body parametrlarini yuborib tekshiradi. Forma yoki API parametrlarini sinashda kerak.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rov body parametri."
+            }
+          ],
+          "example": "sstimap -u http://example.com/submit -m POST -d \"name=test\""
+        },
+        "en": {
+          "summary": "Sends POST body data for evaluation. Needed for non-GET endpoints.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method to use."
+            },
+            {
+              "flag": "-d",
+              "desc": "Request body data param."
+            }
+          ],
+          "example": "sstimap -u http://example.com/submit -m POST -d \"name=test\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD6WR9HT4F1E0HY2HW6",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "Maxsus marker va injection nuqtalarini belgilash",
+        "en": "Specify custom marker and injection points (-M, -P)"
+      },
+      "command": "sstimap -u {{URL}} -M INJECT -P QB",
+      "explanation": {
+        "uz": {
+          "summary": "Inyeksiya markerini va tekshiriladigan nuqtalarni (query, body) belgilaydi. Aniq nuqtalarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Inyeksiya markeri satri."
+            },
+            {
+              "flag": "-P",
+              "desc": "Tekshiriladigan nuqtalar (Q, B, H, C)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=INJECT -M INJECT -P QB"
+        },
+        "en": {
+          "summary": "Sets injection marker and target injection points. Useful for scoping tested vectors.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "String used as injection marker."
+            },
+            {
+              "flag": "-P",
+              "desc": "Injection points: Q(uery), B(ody), H(eaders), C(ookies)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=INJECT -M INJECT -P QB"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD7XJQJ0E1M5D3PN5R5",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "Header va cookie qiymatlari bilan tekshirish",
+        "en": "Include custom header and cookie (-H, -C)"
+      },
+      "command": "sstimap -u {{URL}} -H \"X-Test: val\" -C \"session=val\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga maxsus header va cookie qo'shadi. Sessiya yoki maxsus sarlavha talab qilinadigan joylarda kerak.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Yuboriladigan HTTP header."
+            },
+            {
+              "flag": "-C",
+              "desc": "Yuboriladigan cookie."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -H \"X-Test: val\" -C \"session=val\""
+        },
+        "en": {
+          "summary": "Appends custom headers and cookies to requests. Useful for authenticated or header-driven endpoints.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Header to send."
+            },
+            {
+              "flag": "-C",
+              "desc": "Cookie to send."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -H \"X-Test: val\" -C \"session=val\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD7Z5T9RD35FHCE0B7D",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "Tasodifiy User-Agent va so'rov kechikishi bilan tekshirish",
+        "en": "Use random User-Agent and request delay (-A, --delay)"
+      },
+      "command": "sstimap -u {{URL}} -A --delay 1",
+      "explanation": {
+        "uz": {
+          "summary": "Har so'rovda tasodifiy User-Agent qo'llaydi va so'rovlar orasida kutish vaqtini belgilaydi. So'rov tezligini yumshatishda kerak.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Har so'rovda tasodifiy User-Agent ishlatadi."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar orasidagi kechikish (soniya)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -A --delay 1"
+        },
+        "en": {
+          "summary": "Rotates User-Agent headers and spaces out requests. Helpful for rate-controlled testing.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Random User-Agent on every request."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Delay between requests."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -A --delay 1"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD8MY8Y741WQSH0AJYE",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "Maxsus User-Agent, proksi, SSL tekshiruvi va response loglash",
+        "en": "Set User-Agent, proxy, SSL verification, and response logging"
+      },
+      "command": "sstimap -u {{URL}} -a \"Mozilla/5.0\" -p http://{{IP}}:{{PORT}} --verify-ssl --log-response",
+      "explanation": {
+        "uz": {
+          "summary": "User-Agent va proksi sozlaydi, SSL sertifikatni tekshiradi hamda HTTP javoblarni logga yozadi. Trafikni kuzatish va auditda kerak.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "User-Agent qiymati."
+            },
+            {
+              "flag": "-p",
+              "desc": "Ulanish uchun proksi."
+            },
+            {
+              "flag": "--verify-ssl",
+              "desc": "SSL sertifikatlarni tekshiradi."
+            },
+            {
+              "flag": "--log-response",
+              "desc": "HTTP javoblarni log faylga yozadi."
+            }
+          ],
+          "example": "sstimap -u https://example.com/?name=test -a \"Mozilla/5.0\" -p http://10.0.0.1:8080 --verify-ssl --log-response"
+        },
+        "en": {
+          "summary": "Configures User-Agent and proxy, verifies SSL certificates, and logs responses. Useful for debugging and traffic inspection.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "User-Agent header value."
+            },
+            {
+              "flag": "-p",
+              "desc": "Proxy to connect through."
+            },
+            {
+              "flag": "--verify-ssl",
+              "desc": "Verify SSL certificates."
+            },
+            {
+              "flag": "--log-response",
+              "desc": "Include HTTP responses into log."
+            }
+          ],
+          "example": "sstimap -u https://example.com/?name=test -a \"Mozilla/5.0\" -p http://10.0.0.1:8080 --verify-ssl --log-response"
+        }
+      },
+      "targets": [
+        "url",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD8ZKXWZ23Z8WZG3VQK",
+      "category": "crawling-and-forms",
+      "title": {
+        "uz": "Saytni crawl qilib formalarni aniqlash",
+        "en": "Crawl site and scan for forms (-c, -f)"
+      },
+      "command": "sstimap -u {{URL}} -c 2 -f",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan chuqurlikda saytni crawl qiladi va formalarni qidiradi. Yashirin yoki qo'shimcha formalarni topishda kerak.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Crawl chuqurligi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Sahifalardan formalarni qidiradi."
+            }
+          ],
+          "example": "sstimap -u http://example.com/ -c 2 -f"
+        },
+        "en": {
+          "summary": "Crawls target pages to a specified depth and inspects forms. Useful for discovering entry points.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Depth to crawl."
+            },
+            {
+              "flag": "-f",
+              "desc": "Scan page(s) for forms."
+            }
+          ],
+          "example": "sstimap -u http://example.com/ -c 2 -f"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD97J614T0SGCBJ501G",
+      "category": "detection-tuning",
+      "title": {
+        "uz": "Majburiy LEVEL va CLEVEL qiymatlari bilan tekshirish",
+        "en": "Force specific LEVEL and CLEVEL values (-L)"
+      },
+      "command": "sstimap -u {{URL}} -L 2 2",
+      "explanation": {
+        "uz": {
+          "summary": "LEVEL va CLEVEL qiymatlarini majburiy qo'llaydi. Muayyan escaping kombinatsiyasini sinashda kerak.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Majburiy LEVEL va CLEVEL qiymatlari."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -L 2 2"
+        },
+        "en": {
+          "summary": "Forces exact LEVEL and CLEVEL parameters. Useful for testing specific escaping combinations.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Force a LEVEL and CLEVEL to test."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -L 2 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD9P1YNDG1C2VH0NQNJ",
+      "category": "crawling-and-forms",
+      "title": {
+        "uz": "Crawl domenlari, istisnolar va URL/formalarni saqlash",
+        "en": "Configure crawl scope and save URLs or forms"
+      },
+      "command": "sstimap -u {{URL}} -c 2 -f --empty-forms --crawl-exclude \"logout\" --crawl-domains S --save-urls /tmp/urls.txt --save-forms /tmp/forms.json",
+      "explanation": {
+        "uz": {
+          "summary": "Crawl domen qoidasi, istisno regex va bo'sh formalarni sozlab, topilgan URL hamda formalarni saqlaydi. Katta saytlarda ma'lumotlarni saqlab ishlashda kerak.",
+          "flags": [
+            {
+              "flag": "--empty-forms",
+              "desc": "Parametrsiz sahifalarni GET forma sifatida ko'radi."
+            },
+            {
+              "flag": "--crawl-exclude",
+              "desc": "Crawl qilinmaydigan URL'lar regex'i."
+            },
+            {
+              "flag": "--crawl-domains",
+              "desc": "Boshqa domenlarni crawl qilish (Y/S/N)."
+            },
+            {
+              "flag": "--save-urls",
+              "desc": "Crawl qilingan URL'larni saqlash manzili."
+            },
+            {
+              "flag": "--save-forms",
+              "desc": "Crawl qilingan formalarni saqlash manzili."
+            }
+          ],
+          "example": "sstimap -u http://example.com/ -c 2 -f --empty-forms --crawl-exclude \"logout\" --crawl-domains S --save-urls /tmp/urls.txt --save-forms /tmp/forms.json"
+        },
+        "en": {
+          "summary": "Controls domain crawling, exclusion patterns, and empty forms while saving discovered URLs and forms. Useful for structured reconnaissance.",
+          "flags": [
+            {
+              "flag": "--empty-forms",
+              "desc": "Treat pages without params as GET forms."
+            },
+            {
+              "flag": "--crawl-exclude",
+              "desc": "RegEx in URLs to not crawl."
+            },
+            {
+              "flag": "--crawl-domains",
+              "desc": "Crawl other domains: Y(es) / S(ubdomains) / N(o)."
+            },
+            {
+              "flag": "--save-urls",
+              "desc": "File or directory to save crawled URLs to."
+            },
+            {
+              "flag": "--save-forms",
+              "desc": "File or directory to save crawled forms to."
+            }
+          ],
+          "example": "sstimap -u http://example.com/ -c 2 -f --empty-forms --crawl-exclude \"logout\" --crawl-domains S --save-urls /tmp/urls.txt --save-forms /tmp/forms.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFD9P3H28KRFWW63X98J",
+      "category": "detection-tuning",
+      "title": {
+        "uz": "Escaping darajasi, engine va texnikani tanlab tekshirish",
+        "en": "Select escaping level, engine, and detection techniques (-l, -e, -r)"
+      },
+      "command": "sstimap -u {{URL}} -l 3 -e Jinja2 -r REBT",
+      "explanation": {
+        "uz": {
+          "summary": "Escaping darajasi, shablon engine'i va aniqlash texnikalarini belgilaydi. Ma'lum engine yoki chuqurroq sinovda kerak.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Escaping darajasi (1-5)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Tekshiriladigan template engine'lar ro'yxati."
+            },
+            {
+              "flag": "-r",
+              "desc": "Aniqlash texnikalari (R, E, B, T)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -l 3 -e Jinja2 -r REBT"
+        },
+        "en": {
+          "summary": "Sets escaping level, target engines, and detection techniques. Useful for targeted engine verification.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Level of escaping (1-5)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Comma-separated list of template engines to test."
+            },
+            {
+              "flag": "-r",
+              "desc": "Techniques: R(endered) E(rror-based) B(oolean) T(ime-based)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -l 3 -e Jinja2 -r REBT"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDA1S2Q9SCE9FKC6VWW",
+      "category": "detection-tuning",
+      "title": {
+        "uz": "Legacy va generic payloadlarni yoqib tekshirish",
+        "en": "Include legacy and generic payloads (--legacy, --generic)"
+      },
+      "command": "sstimap -u {{URL}} --legacy --generic",
+      "explanation": {
+        "uz": {
+          "summary": "Eski versiyalar uchun payloadlar va umumiy engine payloadlarini qo'shadi. Kengroq qamrov bilan tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "--legacy",
+              "desc": "Eski versiyalarda ishlovchi payloadlarni qo'shadi."
+            },
+            {
+              "flag": "--generic",
+              "desc": "Umumiy engine'lar uchun payloadlarni sinaydi."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test --legacy --generic"
+        },
+        "en": {
+          "summary": "Adds legacy engine payloads and generic detection probes. Useful for broader coverage.",
+          "flags": [
+            {
+              "flag": "--legacy",
+              "desc": "Include old payloads for older engine versions."
+            },
+            {
+              "flag": "--generic",
+              "desc": "Try dedicated payloads for generic engines."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test --legacy --generic"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDAAPK7DPPBPJ4H6TJG",
+      "category": "detection-tuning",
+      "title": {
+        "uz": "Interaktiv rejimda boshlang'ich aniqlashni ishga tushirish",
+        "en": "Run detection automatically in interactive mode (--run)"
+      },
+      "command": "sstimap -i --run -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv rejim ochilishi bilan aniqlashni avtomatik boshlaydi. Tez boshlash va keyin qo'lda davom ettirishda qulay.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interaktiv rejim."
+            },
+            {
+              "flag": "--run",
+              "desc": "Interaktiv rejim boshida aniqlashni ishga tushiradi."
+            }
+          ],
+          "example": "sstimap -i --run -u http://example.com/?name=test"
+        },
+        "en": {
+          "summary": "Starts detection right away when entering interactive mode. Helpful before interactive steps.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Run in interactive mode."
+            },
+            {
+              "flag": "--run",
+              "desc": "Run detection at the start of interactive mode."
+            }
+          ],
+          "example": "sstimap -i --run -u http://example.com/?name=test"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDACYZ5SVT707EEXPEK",
+      "category": "detection-tuning",
+      "title": {
+        "uz": "Boolean blind moslashuv va kechikish parametrlarini sozlash",
+        "en": "Tune boolean blind matching and time-based delays"
+      },
+      "command": "sstimap -u {{URL}} --bool-match-min 7 --bool-fuzzy 0.05 0.1 --bool-samples 10 1 7 --blind-delay 4 --verify-blind-delay 30",
+      "explanation": {
+        "uz": {
+          "summary": "Boolean blind solishtirish chegaralari va time-based kechikish vaqtlarini sozlaydi. Dinamik yoki sekin javob beruvchi sahifalarda kerak.",
+          "flags": [
+            {
+              "flag": "--bool-match-min",
+              "desc": "Moslik uchun minimal parametr soni."
+            },
+            {
+              "flag": "--bool-fuzzy",
+              "desc": "Moslik parametrlaridagi ruxsat etilgan og'ish."
+            },
+            {
+              "flag": "--bool-samples",
+              "desc": "Profil testlari soni hamda min/max qiymatlar."
+            },
+            {
+              "flag": "--blind-delay",
+              "desc": "Time-based blind aniqlash kechikishi (soniya)."
+            },
+            {
+              "flag": "--verify-blind-delay",
+              "desc": "Time-based blind tasdiqlash kechikishi (soniya)."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test --bool-match-min 7 --bool-fuzzy 0.05 0.1 --bool-samples 10 1 7 --blind-delay 4 --verify-blind-delay 30"
+        },
+        "en": {
+          "summary": "Adjusts boolean matching thresholds and time-based blind delays. Helpful on dynamic or slow responses.",
+          "flags": [
+            {
+              "flag": "--bool-match-min",
+              "desc": "Minimum amount of usable params for matching."
+            },
+            {
+              "flag": "--bool-fuzzy",
+              "desc": "Allow small deviations in matching parameters."
+            },
+            {
+              "flag": "--bool-samples",
+              "desc": "Amount of tests to profile page and payload sizes."
+            },
+            {
+              "flag": "--blind-delay",
+              "desc": "Delay to detect time-based blind injection."
+            },
+            {
+              "flag": "--verify-blind-delay",
+              "desc": "Delay to verify time-based blind injection."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test --bool-match-min 7 --bool-fuzzy 0.05 0.1 --bool-samples 10 1 7 --blind-delay 4 --verify-blind-delay 30"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDB7Y84ATJ734J1WXEJ",
+      "category": "assessment-and-transfers",
+      "title": {
+        "uz": "Shablon kodini kiritib tekshirish (-T)",
+        "en": "Inject template code snippet (-T)"
+      },
+      "command": "sstimap -u {{URL}} -T \"{{7*7}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Shablon engine ichida ko'rsatilgan ifodani yuboradi. Tasdiqlangan zaiflikni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Shablon engine'ga kod yuboradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -T \"{{7*7}}\""
+        },
+        "en": {
+          "summary": "Sends template expression for evaluation. Useful when verifying behavior on confirmed targets.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Inject code in the template engine."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -T \"{{7*7}}\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDBC12ZMFFE8D4BJ5PN",
+      "category": "assessment-and-transfers",
+      "title": {
+        "uz": "Asosiy tilda ifodani baholash (-X)",
+        "en": "Evaluate expression in base language (-X)"
+      },
+      "command": "sstimap -u {{URL}} -X \"1+1\"",
+      "explanation": {
+        "uz": {
+          "summary": "Shablon engine asosiy tilida ifodani baholaydi. Til kontekstini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Asosiy tilda kodni baholaydi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -X \"1+1\""
+        },
+        "en": {
+          "summary": "Evaluates expression in the engine's base language. Helpful for checking language context.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Evaluate code in base language."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -X \"1+1\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDBQ28P1AQ5BAPZS190",
+      "category": "assessment-and-transfers",
+      "title": {
+        "uz": "Operatsion tizim buyrug'ini bajarish (-S)",
+        "en": "Execute OS command (-S)"
+      },
+      "command": "sstimap -u {{URL}} -S \"id\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tasdiqlangan muhitda operatsion tizim buyrug'ini ishga tushiradi. Faqat ruxsat etilgan testlarda qo'llanadi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Operatsion tizim buyrug'ini bajaradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -S \"id\""
+        },
+        "en": {
+          "summary": "Runs an OS command on an authorized target. Use strictly within authorized testing scope.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Execute an operating system command."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -S \"id\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDC8SRD2Y6QZ67S9F5X",
+      "category": "assessment-and-transfers",
+      "title": {
+        "uz": "Lokal faylni yuklash (-U) va majburiy almashtirish (-F)",
+        "en": "Upload local file with overwrite option (-U, -F)"
+      },
+      "command": "sstimap -u {{URL}} -U {{FILE}} {{OUTPUT}} -F",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal faylni ko'rsatilgan manzilga yuklaydi va kerak bo'lsa ustidan yozadi. Ruxsat etilgan fayl tekshiruvlarida kerak.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Lokal faylni ko'rsatilgan yo'lga yuklaydi."
+            },
+            {
+              "flag": "-F",
+              "desc": "Yuklashda faylni majburiy almashtiradi."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -U /tmp/sample.txt /tmp/remote.txt -F"
+        },
+        "en": {
+          "summary": "Uploads a local file and optionally overwrites existing files. Use only in authorized test environments.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Upload LOCAL to REMOTE files."
+            },
+            {
+              "flag": "-F",
+              "desc": "Force file overwrite when uploading."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -U /tmp/sample.txt /tmp/remote.txt -F"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FCFDCC9K3SHK5SQK0JYMP",
+      "category": "assessment-and-transfers",
+      "title": {
+        "uz": "Faylni lokal katalogga yuklab olish (-D)",
+        "en": "Download file to local path (-D)"
+      },
+      "command": "sstimap -u {{URL}} -D {{FILE}} {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan faylni lokal yo'lga yuklab oladi. Ruxsat etilgan audit jarayonida kerak.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Faylni lokal manzilga yuklab oladi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Nishon URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -D /tmp/remote.txt /tmp/downloaded.txt"
+        },
+        "en": {
+          "summary": "Downloads a file to a local destination. Use strictly within authorized testing scope.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Download REMOTE to LOCAL files."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -D /tmp/remote.txt /tmp/downloaded.txt"
+        }
+      },
+      "targets": [
+        "url",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FD3WG21Q1ZX93RD35B8ZB",
+      "category": "targets-and-persistence",
+      "title": {
+        "uz": "Fayldan URL yuklab tekshirish va topilmani saqlash",
+        "en": "Load URLs from file and save findings"
+      },
+      "command": "sstimap --load-urls {{FILE}} --save-vuln {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL faylini yuklab topilgan natijalarni saqlaydi. Ommaviy tekshiruvda kerak.",
+          "flags": [
+            {
+              "flag": "--load-urls",
+              "desc": "URL faylini yuklaydi."
+            },
+            {
+              "flag": "--save-vuln",
+              "desc": "Natijani saqlaydi."
+            }
+          ],
+          "example": "sstimap --load-urls /tmp/urls.txt --save-vuln /tmp/findings.json"
+        },
+        "en": {
+          "summary": "Loads URLs from a file and saves findings. Useful for batch runs.",
+          "flags": [
+            {
+              "flag": "--load-urls",
+              "desc": "Loads URLs from file."
+            },
+            {
+              "flag": "--save-vuln",
+              "desc": "Saves findings."
+            }
+          ],
+          "example": "sstimap --load-urls /tmp/urls.txt --save-vuln /tmp/findings.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FD3WGGBV13WAW62ES8TVQ",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "Proksi, SSL tekshiruvi va kechikish bilan tekshirish",
+        "en": "Scan through proxy with SSL check and delay"
+      },
+      "command": "sstimap -u {{URL}} -p http://{{IP}}:{{PORT}} --verify-ssl --delay 2 --log-response",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi orqali so'rov yuborib, SSL tekshiradi va kechikish qo'llaydi. Nazorat ostidagi trafik tahlilida kerak.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Proksi manzili."
+            },
+            {
+              "flag": "--verify-ssl",
+              "desc": "SSL sertifikatni tekshiradi."
+            },
+            {
+              "flag": "--delay",
+              "desc": "So'rovlar oralig'i."
+            },
+            {
+              "flag": "--log-response",
+              "desc": "Javoblarni loglaydi."
+            }
+          ],
+          "example": "sstimap -u https://example.com/?name=test -p http://10.0.0.1:8080 --verify-ssl --delay 2 --log-response"
+        },
+        "en": {
+          "summary": "Routes traffic through a proxy with SSL verification and delay. Useful for monitored assessment.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Proxy address."
+            },
+            {
+              "flag": "--verify-ssl",
+              "desc": "Verifies SSL certificates."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Delay between requests."
+            },
+            {
+              "flag": "--log-response",
+              "desc": "Logs HTTP responses."
+            }
+          ],
+          "example": "sstimap -u https://example.com/?name=test -p http://10.0.0.1:8080 --verify-ssl --delay 2 --log-response"
+        }
+      },
+      "targets": [
+        "url",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FD3WGHV9K8TDY894KZTBE",
+      "category": "request-and-transport",
+      "title": {
+        "uz": "JSON body, marker va header bilan tekshirish",
+        "en": "Test JSON body with marker and header"
+      },
+      "command": "sstimap -u {{URL}} -m POST -d '{\"input\":\"INJECT\"}' --data-type json -M INJECT -P B -H \"Content-Type: application/json\"",
+      "explanation": {
+        "uz": {
+          "summary": "JSON body va marker yordamida body parametrini tekshiradi. Strukturalangan API so'rovlarida kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Body ma'lumoti."
+            },
+            {
+              "flag": "--data-type",
+              "desc": "Body formati."
+            },
+            {
+              "flag": "-M",
+              "desc": "Inyeksiya markeri."
+            },
+            {
+              "flag": "-P",
+              "desc": "Tekshiriladigan nuqta."
+            }
+          ],
+          "example": "sstimap -u http://example.com/api -m POST -d '{\"input\":\"INJECT\"}' --data-type json -M INJECT -P B -H \"Content-Type: application/json\""
+        },
+        "en": {
+          "summary": "Tests JSON body using an injection marker. Helpful for structured API endpoints.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Request body data."
+            },
+            {
+              "flag": "--data-type",
+              "desc": "Body encoding type."
+            },
+            {
+              "flag": "-M",
+              "desc": "Injection marker."
+            },
+            {
+              "flag": "-P",
+              "desc": "Target injection point."
+            }
+          ],
+          "example": "sstimap -u http://example.com/api -m POST -d '{\"input\":\"INJECT\"}' --data-type json -M INJECT -P B -H \"Content-Type: application/json\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FD3WH5V0WAT21ERSWNAMF",
+      "category": "assessment-and-transfers",
+      "title": {
+        "uz": "Saqlangan zaiflikni yuklab xavfsiz buyruq bilan tekshirish",
+        "en": "Load saved vulnerability and run diagnostic command"
+      },
+      "command": "sstimap --load-vuln {{FILE}} -S \"whoami\"",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan natija asosida ruxsat etilgan test muhitida diagnostik buyruq bajaradi. Faqat vakolatli sinovlarda qo'llanadi.",
+          "flags": [
+            {
+              "flag": "--load-vuln",
+              "desc": "Saqlangan zaiflikni yuklaydi."
+            },
+            {
+              "flag": "-S",
+              "desc": "Buyruqni bajaradi."
+            }
+          ],
+          "example": "sstimap --load-vuln /tmp/findings.json -S \"whoami\""
+        },
+        "en": {
+          "summary": "Loads a saved finding to run a diagnostic command in authorized testing. Keep strictly within scope.",
+          "flags": [
+            {
+              "flag": "--load-vuln",
+              "desc": "Loads saved vulnerability."
+            },
+            {
+              "flag": "-S",
+              "desc": "Executes command."
+            }
+          ],
+          "example": "sstimap --load-vuln /tmp/findings.json -S \"whoami\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FD3WHNWBVBX3H5B2F4HAR",
+      "category": "detection-tuning",
+      "title": {
+        "uz": "Regex va kechikish sozlamalari bilan blind tahlil",
+        "en": "Blind analysis with regex and delay parameters"
+      },
+      "command": "sstimap -u {{URL}} -r BT --bool-ok \"ok\" --bool-err \"error\" --blind-delay 5 --verify-blind-delay 20",
+      "explanation": {
+        "uz": {
+          "summary": "Boolean va time-based texnikalarni regex hamda kechikish qiymatlari bilan sozlaydi. Murakkab javoblarda kerak.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Aniqlash texnikalari."
+            },
+            {
+              "flag": "--bool-ok",
+              "desc": "Muvaffaqiyat regex'i."
+            },
+            {
+              "flag": "--bool-err",
+              "desc": "Xato regex'i."
+            },
+            {
+              "flag": "--blind-delay",
+              "desc": "Kechikish vaqti."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -r BT --bool-ok \"ok\" --bool-err \"error\" --blind-delay 5 --verify-blind-delay 20"
+        },
+        "en": {
+          "summary": "Configures blind techniques with regex matchers and timing delays. Helpful for non-rendered responses.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Detection techniques."
+            },
+            {
+              "flag": "--bool-ok",
+              "desc": "Success regex."
+            },
+            {
+              "flag": "--bool-err",
+              "desc": "Error regex."
+            },
+            {
+              "flag": "--blind-delay",
+              "desc": "Blind delay."
+            }
+          ],
+          "example": "sstimap -u http://example.com/?name=test -r BT --bool-ok \"ok\" --bool-err \"error\" --blind-delay 5 --verify-blind-delay 20"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91FD3WHZH9Z5SC205K12AH6",
+      "category": "crawling-and-forms",
+      "title": {
+        "uz": "Formani topib URL va formalarni fayllarga saqlash",
+        "en": "Discover forms and save crawled URLs and forms"
+      },
+      "command": "sstimap -u {{URL}} -c 3 -f --crawl-domains S --save-urls {{OUTPUT}} --save-forms /tmp/forms.json",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni crawl qilib topilgan URL va formalarni saqlaydi. Kirish nuqtalarini yig'ishda kerak.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Crawl chuqurligi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Formalarni qidiradi."
+            },
+            {
+              "flag": "--crawl-domains",
+              "desc": "Domen qamrovi."
+            },
+            {
+              "flag": "--save-urls",
+              "desc": "URL'larni saqlaydi."
+            },
+            {
+              "flag": "--save-forms",
+              "desc": "Formalarni saqlaydi."
+            }
+          ],
+          "example": "sstimap -u http://example.com/ -c 3 -f --crawl-domains S --save-urls /tmp/urls.txt --save-forms /tmp/forms.json"
+        },
+        "en": {
+          "summary": "Crawls subdomains and saves discovered URLs and forms. Useful for mapping application inputs.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Crawl depth."
+            },
+            {
+              "flag": "-f",
+              "desc": "Scans for forms."
+            },
+            {
+              "flag": "--crawl-domains",
+              "desc": "Domain crawl policy."
+            },
+            {
+              "flag": "--save-urls",
+              "desc": "Saves URLs."
+            },
+            {
+              "flag": "--save-forms",
+              "desc": "Saves forms."
+            }
+          ],
+          "example": "sstimap -u http://example.com/ -c 3 -f --crawl-domains S --save-urls /tmp/urls.txt --save-forms /tmp/forms.json"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    }
+  ]
+}

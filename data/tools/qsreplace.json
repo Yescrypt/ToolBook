@@ -35,6 +35,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "parameter-replacement",
+      "order": 10,
+      "name": {
+        "uz": "Parametr qiymatlarini almashtirish",
+        "en": "Parameter Value Replacement"
+      }
+    },
+    {
+      "slug": "appending-and-cleaning",
+      "order": 20,
+      "name": {
+        "uz": "Qo'shish va tozalash",
+        "en": "Appending and Cleaning"
+      }
+    },
+    {
+      "slug": "pipelines",
+      "order": 30,
+      "name": {
+        "uz": "Pipeline va integratsiya",
+        "en": "Pipelines and Integration"
+      }
     }
   ],
   "commands": [
@@ -65,6 +89,267 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M912FT3JCEVX0D1E5C0SP2TF",
+      "category": "basics",
+      "title": {
+        "uz": "qsreplace yordam menyusini ko'rsatish",
+        "en": "Display qsreplace help options"
+      },
+      "command": "qsreplace -h",
+      "explanation": {
+        "uz": {
+          "summary": "qsreplace buyrug'ining mavjud bayroqlari va foydalanish sintaksisini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini ko'rsatadi."
+            }
+          ],
+          "example": "qsreplace -h"
+        },
+        "en": {
+          "summary": "Prints available flags and usage syntax for qsreplace.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Displays help information."
+            }
+          ],
+          "example": "qsreplace -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912FT3JQ8TPPFHANM2BKAZQ",
+      "category": "parameter-replacement",
+      "title": {
+        "uz": "Fayldagi URL parametrlarini standart qiymat bilan almashtirish",
+        "en": "Replace query parameter values with the default string"
+      },
+      "command": "cat {{FILE}} | qsreplace",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larning query parametr qiymatlarini standart qiymat (FUZZ) bilan almashtiradi.",
+          "flags": [
+            {
+              "flag": "cat {{FILE}}",
+              "desc": "URL ro'yxatini standart kiritishga uzatadi."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace"
+        },
+        "en": {
+          "summary": "Replaces query parameter values in piped URLs using the default replacement string.",
+          "flags": [
+            {
+              "flag": "cat {{FILE}}",
+              "desc": "Streams URLs from a file over stdin."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912FT3K4ABJD0JBKHNF4RW6",
+      "category": "appending-and-cleaning",
+      "title": {
+        "uz": "Parametr qiymatlarini tozalab, faqat parametr nomlarini qoldirish (-rm)",
+        "en": "Remove parameter values while keeping parameter keys (-rm)"
+      },
+      "command": "cat {{FILE}} | qsreplace -rm",
+      "explanation": {
+        "uz": {
+          "summary": "URL'lardagi query parametr qiymatlarini olib tashlab, kalit nomlarini saqlab qoladi.",
+          "flags": [
+            {
+              "flag": "-rm",
+              "desc": "Parametr qiymatlarini o'chiradi."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace -rm"
+        },
+        "en": {
+          "summary": "Strips values from query parameters while preserving the parameter names.",
+          "flags": [
+            {
+              "flag": "-rm",
+              "desc": "Removes parameter values."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace -rm"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912FT3MVM8C70DXGYEA5GRE",
+      "category": "pipelines",
+      "title": {
+        "uz": "Parametrli URL'larni o'zgartirib, takrorlanmaydigan qilib faylga yozish",
+        "en": "Modify query parameters, deduplicate URLs, and save to a file"
+      },
+      "command": "cat {{FILE}} | qsreplace \"FUZZ\" | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL parametrlarini FUZZ bilan almashtiradi va faqat yangi, takrorlanmaydigan satrlarni chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "\"FUZZ\"",
+              "desc": "Parametr qiymatlari o'rnidagi placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi satrlarni chiqish fayliga takrorsiz qo'shadi."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace \"FUZZ\" | anew fuzzed_urls.txt"
+        },
+        "en": {
+          "summary": "Replaces query parameter values with FUZZ and appends unique results to an output file using anew.",
+          "flags": [
+            {
+              "flag": "\"FUZZ\"",
+              "desc": "Placeholder string for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends new unique lines to the output file."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace \"FUZZ\" | anew fuzzed_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912GMN8GK6SNQ86GFW85EMR",
+      "category": "parameter-replacement",
+      "title": {
+        "uz": "URL parametr qiymatlarini OOB domen bilan almashtirish",
+        "en": "Replace query parameter values with an OOB domain"
+      },
+      "command": "cat {{FILE}} | qsreplace \"http://{{DOMAIN}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Query parametr qiymatlarini SSRF yoki blind callback tekshiruvi uchun domen manzili bilan almashtiradi.",
+          "flags": [
+            {
+              "flag": "\"http://{{DOMAIN}}\"",
+              "desc": "Parametr qiymati o'rniga qo'yiladigan callback URL."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace \"http://oob.example.com\""
+        },
+        "en": {
+          "summary": "Substitutes query parameter values with a target URL for SSRF or out-of-band callback testing.",
+          "flags": [
+            {
+              "flag": "\"http://{{DOMAIN}}\"",
+              "desc": "Replacement callback URL inserted for parameter values."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace \"http://oob.example.com\""
+        }
+      },
+      "targets": [
+        "file",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912GMN9QCQD33W19DSD2QCE",
+      "category": "appending-and-cleaning",
+      "title": {
+        "uz": "Parametr qiymatlarini o'chirib, takrorlanmaydigan shablonlarni ajratish (-rm)",
+        "en": "Strip parameter values and deduplicate parameter templates (-rm)"
+      },
+      "command": "cat {{FILE}} | qsreplace -rm | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parametr qiymatlarini olib tashlab, noyob parametr tuzilmalarini chiqish fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-rm",
+              "desc": "Parametr qiymatlarini tozalaydi."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi qatorlarni takrorsiz faylga qo'shadi."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace -rm | anew param_templates.txt"
+        },
+        "en": {
+          "summary": "Removes parameter values and appends unique parameter structure templates to an output file.",
+          "flags": [
+            {
+              "flag": "-rm",
+              "desc": "Removes parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends new unique lines to the output file."
+            }
+          ],
+          "example": "cat urls.txt | qsreplace -rm | anew param_templates.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

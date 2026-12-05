@@ -35,6 +35,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "filtering-and-diff",
+      "order": 10,
+      "name": {
+        "uz": "Filtrlash va farqni ko'rish",
+        "en": "Filtering and Diff"
+      }
+    },
+    {
+      "slug": "pipelines",
+      "order": 20,
+      "name": {
+        "uz": "Pipeline va integratsiya",
+        "en": "Pipelines and Integration"
+      }
     }
   ],
   "commands": [
@@ -65,6 +81,370 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M90ZHNGHE5Z6VD43WMRGXZHW",
+      "category": "basics",
+      "title": {
+        "uz": "Fayldagi noyob qatorlarni chiqish fayliga qo'shish",
+        "en": "Append unique lines from a file to an output file"
+      },
+      "command": "cat {{FILE}} | anew out",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan fayl mazmunini o'qib, faqat 'out' faylida hali mavjud bo'lmagan yangi qatorlarni unga qo'shadi. Subdomenlar yoki natijalar ro'yxatini uzluksiz yangilab borishda qulay.",
+          "flags": [
+            {
+              "flag": "cat {{FILE}}",
+              "desc": "Manba fayl qatorlarini o'qib, pipe orqali anew buyrug'iga uzatadi."
+            },
+            {
+              "flag": "out",
+              "desc": "Yangi va takrorlanmaydigan qatorlar yoziladigan maqsad fayl nomi."
+            }
+          ],
+          "example": "cat subdomains.txt | anew out"
+        },
+        "en": {
+          "summary": "Reads lines from a file and appends only entries not already found in 'out'. Useful for deduplicating and updating ongoing recon or output lists.",
+          "flags": [
+            {
+              "flag": "cat {{FILE}}",
+              "desc": "Outputs the source file lines over a pipe into anew."
+            },
+            {
+              "flag": "out",
+              "desc": "Target output file that receives only previously unseen lines."
+            }
+          ],
+          "example": "cat subdomains.txt | anew out"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCTMBP6QENGG1HFBH5H",
+      "category": "filtering-and-diff",
+      "title": {
+        "uz": "Faylga yozmasdan faqat yangi qatorlarni chiqarish",
+        "en": "Print only new lines without writing to a file"
+      },
+      "command": "cat {{FILE}} | anew -d",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni o'zgartirmasdan yoki yangi faylga yozmasdan, faqat yangi qatorlarni standart chiqishga chiqaradi. Tezkor tekshiruv va filtrlash uchun qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Faylga yozish o'rniga faqat yangi qatorlarni chiqarish rejimini faollashtiradi."
+            }
+          ],
+          "example": "cat new_hosts.txt | anew -d"
+        },
+        "en": {
+          "summary": "Outputs only newly seen lines to stdout without writing to a file. Useful for quick filtering and inspection.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Enables dry/print-only mode without appending to a target file."
+            }
+          ],
+          "example": "cat new_hosts.txt | anew -d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCTN3FGJ6MYNC7V56NK",
+      "category": "pipelines",
+      "title": {
+        "uz": "Domen bo'yicha topilgan yangi natijalarni faylga qo'shish",
+        "en": "Append new domain findings to an output file"
+      },
+      "command": "echo {{DOMAIN}} | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kiritilgan domen satrini {{OUTPUT}} fayli bilan solishtirib, yangi bo'lsa faylga yozadi. Skript yoki avtomatlashtirilgan oqimlarda alohida domenlarni saqlash uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "{{DOMAIN}}",
+              "desc": "Tekshirilayotgan maqsad domen satri."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "Yangi domen yoziladigan fayl."
+            }
+          ],
+          "example": "echo example.com | anew domains.txt"
+        },
+        "en": {
+          "summary": "Checks the given domain line against {{OUTPUT}} and appends it if not already present. Helpful in scripts for recording newly found domains.",
+          "flags": [
+            {
+              "flag": "{{DOMAIN}}",
+              "desc": "Target domain string passed via standard input."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "Output file receiving the new domain."
+            }
+          ],
+          "example": "echo example.com | anew domains.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCTNSSPMFX4XPEMW4HD",
+      "category": "pipelines",
+      "title": {
+        "uz": "Subdomen satrini mavjud ro'yxatga qo'shish",
+        "en": "Append a subdomain line to an existing list"
+      },
+      "command": "echo {{SUBDOMAIN}} | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomen satri {{OUTPUT}} faylida oldin uchramagan bo'lsa, uni faylga qo'shadi va chiqaradi. Subdomen enumeratsiyasi natijalarini takrorsiz saqlashda qulay.",
+          "flags": [
+            {
+              "flag": "{{SUBDOMAIN}}",
+              "desc": "Tekshiriladigan subdomen satri."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "Subdomenlar jamlanadigan fayl."
+            }
+          ],
+          "example": "echo api.example.com | anew subs.txt"
+        },
+        "en": {
+          "summary": "Appends and prints {{SUBDOMAIN}} if it is not already in {{OUTPUT}}. Useful during subdomain enumeration to keep results unique.",
+          "flags": [
+            {
+              "flag": "{{SUBDOMAIN}}",
+              "desc": "Subdomain line sent to standard input."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "File storing unique subdomains."
+            }
+          ],
+          "example": "echo api.example.com | anew subs.txt"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCV2H7ZBQQN4JQ2AQYH",
+      "category": "basics",
+      "title": {
+        "uz": "anew versiyasini tekshirish",
+        "en": "Check anew version"
+      },
+      "command": "anew -v",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan anew utilitasining versiya ma'lumotini ko'rsatadi. Muhitni tekshirish yoki muammolarni aniqlashda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiya raqamini chiqaradi."
+            }
+          ],
+          "example": "anew -v"
+        },
+        "en": {
+          "summary": "Displays the installed anew version. Helpful when verifying environment setup or troubleshooting.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Prints version information."
+            }
+          ],
+          "example": "anew -v"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCVCSF4P1BTWGEPYKYQ",
+      "category": "pipelines",
+      "title": {
+        "uz": "IP manzilni yangi natijalar fayliga qo'shish",
+        "en": "Append an IP address to a results file"
+      },
+      "command": "echo {{IP}} | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP manzil {{OUTPUT}} faylida yo'q bo'lsa, unga qo'shadi. Skanerlar yoki loglardan olingan noyob IP manzillarni yig'ishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "{{IP}}",
+              "desc": "Tekshirilayotgan IPv4 manzil."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "Noyob IP manzillar saqlanadigan fayl."
+            }
+          ],
+          "example": "echo 10.0.0.1 | anew ips.txt"
+        },
+        "en": {
+          "summary": "Appends {{IP}} to {{OUTPUT}} if it has not been seen yet. Useful for collecting unique IP addresses from scans or logs.",
+          "flags": [
+            {
+              "flag": "{{IP}}",
+              "desc": "Target IP address passed into anew."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "Output file where unique IPs are stored."
+            }
+          ],
+          "example": "echo 10.0.0.1 | anew ips.txt"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCVMMEH1BPE8QAC4B7D",
+      "category": "basics",
+      "title": {
+        "uz": "anew yordam ma'lumotini ko'rish",
+        "en": "Show anew help usage"
+      },
+      "command": "anew -h",
+      "explanation": {
+        "uz": {
+          "summary": "anew buyrug'ining mavjud flaglari va qisqa foydalanish yo'riqnomasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini ko'rsatadi."
+            }
+          ],
+          "example": "anew -h"
+        },
+        "en": {
+          "summary": "Prints anew command-line flags and basic usage instructions.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Displays help output."
+            }
+          ],
+          "example": "anew -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M90ZMGCVV156QHCK32XJ0S1K",
+      "category": "pipelines",
+      "title": {
+        "uz": "URL manzilni noyob URL'lar fayliga qo'shish",
+        "en": "Append a URL to a unique URLs file"
+      },
+      "command": "echo {{URL}} | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan URL {{OUTPUT}} faylida mavjud bo'lmasa, faylga qo'shib chiqaradi. Krauling yoki endpoint yig'ish jarayonida takroriy URL'larni elakdan o'tkazishda kerak.",
+          "flags": [
+            {
+              "flag": "{{URL}}",
+              "desc": "Tekshirilayotgan manzil URL."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "Noyob URL'lar yoziladigan fayl."
+            }
+          ],
+          "example": "echo https://example.com | anew urls.txt"
+        },
+        "en": {
+          "summary": "Appends and prints {{URL}} when not already present in {{OUTPUT}}. Useful for filtering duplicate URLs during crawling or endpoint collection.",
+          "flags": [
+            {
+              "flag": "{{URL}}",
+              "desc": "Target URL line provided on stdin."
+            },
+            {
+              "flag": "{{OUTPUT}}",
+              "desc": "File collecting unique URLs."
+            }
+          ],
+          "example": "echo https://example.com | anew urls.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

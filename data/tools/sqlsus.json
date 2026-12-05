@@ -1,0 +1,3024 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "sqlsus",
+    "name": "sqlsus",
+    "section": "basic",
+    "extra_sections": [
+      "scanning",
+      "exploitation",
+      "web"
+    ],
+    "description": {
+      "uz": "sqlsus — Perl tilida yozilgan ochiq kodli MySQL injection zaifliklarini tahlil qilish va ma'lumotlar bazasi xavfsizligini baholash vositasi.",
+      "en": "sqlsus is an open-source Perl-based tool for analyzing MySQL injection exposure and assessing database security posture."
+    },
+    "homepage": "https://sqlsus.sourceforge.net/",
+    "repo": "https://github.com/bkaraszi/sqlsus",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y sqlsus"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "sqlsus-advanced-chains-and-pipes",
+      "order": 10,
+      "name": {
+        "uz": "Kengaytirilgan buyruq zanjirlari va quvurlar",
+        "en": "Extended Command Chains and Pipes"
+      }
+    },
+    {
+      "slug": "sqlsus-file-and-session-workflows",
+      "order": 10,
+      "name": {
+        "uz": "Fayl, o'zgaruvchi va sessiya ssenariylari",
+        "en": "File, Variable, and Session Workflows"
+      }
+    },
+    {
+      "slug": "sqlsus-help-and-config",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va konfiguratsiya",
+        "en": "Help and Configuration"
+      }
+    },
+    {
+      "slug": "sqlsus-execution-and-enumeration",
+      "order": 20,
+      "name": {
+        "uz": "Ishga tushirish va ma'lumotlarni sanash",
+        "en": "Execution and Enumeration"
+      }
+    },
+    {
+      "slug": "sqlsus-pipe-filtering",
+      "order": 30,
+      "name": {
+        "uz": "Chiqishni quvur (|) orqali filtrlash",
+        "en": "Piping (|) Output Filtering"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M92Z7XKR907N980P1FV1XR52",
+      "category": "sqlsus-help-and-config",
+      "title": {
+        "uz": "sqlsus yordam menyusini ko'rish (-h)",
+        "en": "Display sqlsus help menu (-h)"
+      },
+      "command": "sqlsus -h",
+      "explanation": {
+        "uz": {
+          "summary": "CLI parametrlar ro'yxatini ko'rsatadi. Mavjud bayroqlarni ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "sqlsus -h"
+        },
+        "en": {
+          "summary": "Shows command-line options. Useful before configuring a run.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "sqlsus -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKRZRCFBD0NP1YM53F2",
+      "category": "sqlsus-help-and-config",
+      "title": {
+        "uz": "sqlsus versiyasini tekshirish (-v)",
+        "en": "Check sqlsus version (-v)"
+      },
+      "command": "sqlsus -v",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan versiya raqamini chiqaradi. Muhitni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiya raqami."
+            }
+          ],
+          "example": "sqlsus -v"
+        },
+        "en": {
+          "summary": "Prints the installed version. Useful for environment checks.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Version number."
+            }
+          ],
+          "example": "sqlsus -v"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKS1MVXWGF6H9366DYY",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Buyruqlarni ketma-ket bajarish (-e)",
+        "en": "Execute semicolon-separated commands (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases; get tables\"",
+      "explanation": {
+        "uz": {
+          "summary": "Konsolga kirmasdan buyruqlar ketma-ketligini bajaradi. Tekshiruvni avtomatlashtirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Bajariladigan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases; get tables\""
+        },
+        "en": {
+          "summary": "Runs commands non-interactively. Useful for repeatable auditing workflows.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Commands to execute."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases; get tables\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKS4J3N0VFX23R99ZH5",
+      "category": "sqlsus-help-and-config",
+      "title": {
+        "uz": "Standart konfiguratsiya faylini yaratish (-g)",
+        "en": "Generate default configuration file (-g)"
+      },
+      "command": "sqlsus -g {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yangi konfiguratsiya shablonini yaratadi. Maqsadli sozlamalarni tayyorlashda kerak.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Konfiguratsiya fayli yaratish."
+            }
+          ],
+          "example": "sqlsus -g target.conf"
+        },
+        "en": {
+          "summary": "Generates a default config file. Useful when preparing a target profile.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Generate config file."
+            }
+          ],
+          "example": "sqlsus -g target.conf"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKSG03EH94YBH31NGGQ",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Konfiguratsiya fayli bilan konsolni ishga tushirish",
+        "en": "Launch interactive console with config file"
+      },
+      "command": "sqlsus {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan konfiguratsiya fayli bilan interaktiv muhitni ochadi. Sessiya boshlashda kerak.",
+          "example": "sqlsus target.conf"
+        },
+        "en": {
+          "summary": "Opens the interactive console using a config file. Useful to start an audit session.",
+          "example": "sqlsus target.conf"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKSW0QARATB1MP8CW5W",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Baza tuzilmasi va jadvallarni sanash (-e)",
+        "en": "Enumerate databases, tables, and columns (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases; get tables; get columns\"",
+      "explanation": {
+        "uz": {
+          "summary": "Baza, jadval va ustunlar ro'yxatini oladi. Ma'lumotlar bazasi sxemasini baholashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Bajariladigan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases; get tables; get columns\""
+        },
+        "en": {
+          "summary": "Retrieves database, table, and column metadata. Useful for schema auditing.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Commands to execute."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases; get tables; get columns\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKT2MC4AF8NYXX842RG",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidagi satrlar sonini sanash (wc -l)",
+        "en": "Count lines in help output (wc -l)"
+      },
+      "command": "sqlsus -h | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam chiqishidagi satrlar sonini hisoblaydi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "sqlsus -h | wc -l"
+        },
+        "en": {
+          "summary": "Counts lines in sqlsus help output.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "sqlsus -h | wc -l"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKT661WVRC5TJT92468",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Avtomatik sozlash va sessiyani saqlash (-e)",
+        "en": "Run autoconf and save session config (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"autoconf; genconf {{OUTPUT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Parametrlarni avtomatik aniqlaydi va joriy sozlamalarni yangi faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Bajariladigan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; genconf session.conf\""
+        },
+        "en": {
+          "summary": "Detects injection parameters and saves runtime variables to a new config file.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Commands to execute."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; genconf session.conf\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKT889AF5VY94XJ64FJ",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Jadvallarni lokal SQLite bazasiga nusxalash (-e)",
+        "en": "Clone tables into local SQLite (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; clone\"",
+      "explanation": {
+        "uz": {
+          "summary": "Jadval ma'lumotlarini lokal tahlil uchun SQLite bazasiga ko'chiradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Bajariladigan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; clone\""
+        },
+        "en": {
+          "summary": "Replicates table data locally into SQLite for offline review.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Commands to execute."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; clone\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKTGY4R7BMXYC00HHAT",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Bajarish natijasidan kalit so'zlarni filtrlash (grep)",
+        "en": "Filter execution output with grep"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\" | grep -i \"database\"",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdan ma'lumotlar bazasiga oid satrlarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlar."
+            },
+            {
+              "flag": "-i",
+              "desc": "Registrsiz."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | grep -i \"database\""
+        },
+        "en": {
+          "summary": "Filters command output for database-related lines.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Commands."
+            },
+            {
+              "flag": "-i",
+              "desc": "Case-insensitive."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | grep -i \"database\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKTT7YC3S64C7ETJWWH",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishini faylga saqlab ekranda ko'rish (tee)",
+        "en": "Save help output to file with tee"
+      },
+      "command": "sqlsus -h | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnini ekranda ko'rsatadi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "sqlsus -h | tee sqlsus_help.txt"
+        },
+        "en": {
+          "summary": "Writes help output to a file while displaying it.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "sqlsus -h | tee sqlsus_help.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z7XKVRH1SYNGW66B4Z2ZZ",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Bajarish natijasini log fayliga saqlash (tee)",
+        "en": "Save execution output to log file (tee)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\" | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani ekranda ko'rsatadi va log fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | tee tables.log"
+        },
+        "en": {
+          "summary": "Streams command output to terminal and a log file.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | tee tables.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y93C4JZSJEYG7ANDBF1",
+      "category": "sqlsus-help-and-config",
+      "title": {
+        "uz": "sqlsus yordam menyusini ko'rish (--help)",
+        "en": "Display sqlsus help menu (--help)"
+      },
+      "command": "sqlsus --help",
+      "explanation": {
+        "uz": {
+          "summary": "CLI parametrlar ro'yxatini ko'rsatadi. Mavjud bayroqlarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "sqlsus --help"
+        },
+        "en": {
+          "summary": "Displays command-line options. Useful before configuring a target run.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Shows help message and exits."
+            }
+          ],
+          "example": "sqlsus --help"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y94AV30WBTF6H16PT18",
+      "category": "sqlsus-help-and-config",
+      "title": {
+        "uz": "Standart konfiguratsiya faylini yaratish (--genconf)",
+        "en": "Generate default configuration file (--genconf)"
+      },
+      "command": "sqlsus --genconf {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart sozlamalar va izohlarga ega konfiguratsiya faylini yaratadi. Yangi sessiya faylini tayyorlashda kerak.",
+          "flags": [
+            {
+              "flag": "--genconf",
+              "desc": "Konfiguratsiya faylini yaratadi."
+            }
+          ],
+          "example": "sqlsus --genconf target.conf"
+        },
+        "en": {
+          "summary": "Generates a configuration file with sqlsus defaults and inline comments. Useful when setting up a new target.",
+          "flags": [
+            {
+              "flag": "--genconf",
+              "desc": "Generate a default configuration file."
+            }
+          ],
+          "example": "sqlsus --genconf target.conf"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y94YB1GS63AECT58AFV",
+      "category": "sqlsus-help-and-config",
+      "title": {
+        "uz": "sqlsus versiyasini ko'rish (--version)",
+        "en": "Show installed sqlsus version (--version)"
+      },
+      "command": "sqlsus --version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan sqlsus versiya raqamini chiqaradi. Muhitni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Versiya raqamini ko'rsatadi."
+            }
+          ],
+          "example": "sqlsus --version"
+        },
+        "en": {
+          "summary": "Prints the installed version number. Useful for verifying the local environment.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Show installed version number."
+            }
+          ],
+          "example": "sqlsus --version"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y952X1FC7CY2QF7QT8A",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Joriy baza jadvallari va ustunlarini olish (-e)",
+        "en": "Fetch tables and columns non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables; get columns\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruvni boshlab, jadvallar va ustunlar nomlarini oladi. Baza sxemasini tahlil qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlar ketma-ketligini bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables; get columns\""
+        },
+        "en": {
+          "summary": "Starts the session and retrieves table and column names. Useful for mapping database structure.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables; get columns\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y955EJVE26RFBS0YA2N",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Konfiguratsiya fayli bilan start va get databases bajarish",
+        "en": "Run start and get databases with config file"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruvni boshlaydi va mavjud ma'lumotlar bazalarini sanaydi. Baza ro'yxatini aniqlashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\""
+        },
+        "en": {
+          "summary": "Initializes testing and enumerates accessible databases. Useful for discovering target databases.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y95A43DWDVCFW3KCTAT",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Avtomatik sozlash (autoconf) ni ishga tushirish (-e)",
+        "en": "Run autoconf to optimize injection parameters (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; autoconf\"",
+      "explanation": {
+        "uz": {
+          "summary": "Optimal in'yeksiya parametrlarini avtomatik aniqlaydi. So'rov samaradorligini sozlashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni ketma-ket bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; autoconf\""
+        },
+        "en": {
+          "summary": "Automatically detects optimal injection settings. Useful for maximizing data per request.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; autoconf\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y95CYXRGCNDB6ZKD9PE",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "To'liq skanerlash va SQLite bazasiga klonlash (-e)",
+        "en": "Run enumeration and clone tables to SQLite (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables; get columns; clone\"",
+      "explanation": {
+        "uz": {
+          "summary": "Jadvallar va ustunlarni oladi hamda ma'lumotlarni lokal SQLite bazasiga klonlaydi. Offlayn tahlil uchun kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlar ketma-ketligini bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables; get columns; clone\""
+        },
+        "en": {
+          "summary": "Retrieves structure and clones database tables into local SQLite. Useful for offline inspection.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables; get columns; clone\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y963DH7VZ47TQW4HH9J",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishini satr raqamlari bilan ko'rish (cat -n)",
+        "en": "Number lines of sqlsus help output (cat -n)"
+      },
+      "command": "sqlsus -h | cat -n",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam chiqishidagi har bir satrni raqamlab ko'rsatadi. Satrlar bo'yicha yo'naltirishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Satr raqamlarini chiqaradi."
+            }
+          ],
+          "example": "sqlsus -h | cat -n"
+        },
+        "en": {
+          "summary": "Prints help output with line numbers. Useful when referencing specific help lines.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-n",
+              "desc": "Number all output lines."
+            }
+          ],
+          "example": "sqlsus -h | cat -n"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y96G8AH705BR8Q19MZ7",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Kataloglarni ko'rish va yozish mumkin bo'lgan papkalarni tekshirish (-e)",
+        "en": "Crawl directories and check writable paths (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get dirs\"",
+      "explanation": {
+        "uz": {
+          "summary": "Web-server kataloglarini ko'rib chiqadi va tekshiradi. Katalog tuzilmasini baholashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get dirs\""
+        },
+        "en": {
+          "summary": "Enumerates candidate directories on the target web server. Useful for directory structure checks.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get dirs\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y96SABH70VNPPHFA998",
+      "category": "sqlsus-execution-and-enumeration",
+      "title": {
+        "uz": "Maqsad ma'lumotlarini ko'rsatish (show target) (-e)",
+        "en": "Show target database details (show target) (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; show target\"",
+      "explanation": {
+        "uz": {
+          "summary": "Aniqlangan baza, foydalanuvchi va versiya ma'lumotlarini ko'rsatadi. Muhitni qisqa ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; show target\""
+        },
+        "en": {
+          "summary": "Displays detected database, user, and version information. Useful for a quick target overview.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; show target\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y975D14WWATDPHTWGT7",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidagi so'zlar sonini sanash (wc -w)",
+        "en": "Count words in sqlsus help output (wc -w)"
+      },
+      "command": "sqlsus -h | wc -w",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnidagi so'zlar sonini hisoblaydi. Chiqish hajmini tez baholashda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'zlar sonini hisoblaydi."
+            }
+          ],
+          "example": "sqlsus -h | wc -w"
+        },
+        "en": {
+          "summary": "Counts words in help output. Useful for quick text size checks.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-w",
+              "desc": "Print the word counts."
+            }
+          ],
+          "example": "sqlsus -h | wc -w"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y97AEJ22ENKEB2S5E7A",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidan kalit so'zni filtrlash (grep -i)",
+        "en": "Filter help output for keyword with grep -i"
+      },
+      "command": "sqlsus -h | grep -i \"conf\"",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam chiqishidan konfiguratsiyaga oid satrlarni ajratadi. Kerakli bayroqni tez topishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-i",
+              "desc": "Katta-kichik harf farqlanmaydi."
+            }
+          ],
+          "example": "sqlsus -h | grep -i \"conf\""
+        },
+        "en": {
+          "summary": "Filters help output for configuration-related lines. Useful for locating config flags quickly.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-i",
+              "desc": "Ignore case distinctions."
+            }
+          ],
+          "example": "sqlsus -h | grep -i \"conf\""
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y985WXMF0TVAA0QABYD",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishining oxirgi 15 satrini ko'rish (tail -n)",
+        "en": "Show last 15 lines of help output (tail -n)"
+      },
+      "command": "sqlsus -h | tail -n 15",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnining oxirgi 15 satrini ko'rsatadi. Yakuniy ma'lumotlarni ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Chiqariladigan satrlar soni."
+            }
+          ],
+          "example": "sqlsus -h | tail -n 15"
+        },
+        "en": {
+          "summary": "Prints the last 15 lines of help output. Useful for checking trailing help notes.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-n",
+              "desc": "Output the last num lines."
+            }
+          ],
+          "example": "sqlsus -h | tail -n 15"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y98SYR7J6KZPQ1F4D2Z",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Bajarish natijasidagi bo'sh satrlarni olib tashlash (grep -v)",
+        "en": "Remove empty lines from command output (grep -v)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\" | grep -v \"^$\"",
+      "explanation": {
+        "uz": {
+          "summary": "Bo'sh satrlarsiz natija chiqaradi. Chiqishni ixcham o'qishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Mos kelmaydigan satrlarni chiqaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | grep -v \"^$\""
+        },
+        "en": {
+          "summary": "Filters out blank lines from command output. Useful for cleaner terminal reading.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-v",
+              "desc": "Select non-matching lines."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | grep -v \"^$\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y98ZJK44A66QJVZ3WGD",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishining dastlabki 15 satrini ko'rish (head -n)",
+        "en": "Show first 15 lines of help output (head -n)"
+      },
+      "command": "sqlsus -h | head -n 15",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnining boshlang'ich 15 satrini chiqaradi. Kirish qismini tez ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Chiqariladigan satrlar soni."
+            }
+          ],
+          "example": "sqlsus -h | head -n 15"
+        },
+        "en": {
+          "summary": "Prints the first 15 lines of help output. Useful for previewing top options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-n",
+              "desc": "Print the first num lines."
+            }
+          ],
+          "example": "sqlsus -h | head -n 15"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y998W8EX6G32NNDS5JC",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natija satrlarini takrorlanish soni bilan hisoblash (uniq -c)",
+        "en": "Count line occurrences with sort and uniq -c"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\" | sort | uniq -c",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir satr necha marta uchrashishini hisoblaydi. Natijalarni umumlashtirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Takrorlanish sonini chiqaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | sort | uniq -c"
+        },
+        "en": {
+          "summary": "Counts how many times each line occurs in output. Useful for summarizing output lines.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-c",
+              "desc": "Prefix lines by the number of occurrences."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | sort | uniq -c"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y99G6J5EZPZC61HSMXS",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natija satrlarini noyob holda saralash (sort -u)",
+        "en": "Sort and deduplicate command output (sort -u)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\" | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Takroriy satrlarni olib tashlab tartiblangan holda chiqaradi. Natijalarni tartiblashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Noyob satrlarni chiqaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | sort -u"
+        },
+        "en": {
+          "summary": "Sorts and removes duplicate lines from output. Useful for organizing retrieved items.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-u",
+              "desc": "Output only unique lines."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y99MM3AV20B5FDSQ4P8",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijani awk bilan satr raqami ko'rinishida chiqarish",
+        "en": "Format non-empty output lines with awk"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\" | awk 'NF {print NR, $0}'",
+      "explanation": {
+        "uz": {
+          "summary": "Bo'sh bo'lmagan satrlarni tartib raqami bilan chiqaradi. Natijalarni tahlil qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | awk 'NF {print NR, $0}'"
+        },
+        "en": {
+          "summary": "Prints non-empty lines prefixed with line numbers via awk. Useful for structured inspection.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | awk 'NF {print NR, $0}'"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y9A6VE4N3JHMFVTVYK4",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishini sahifalab ko'rish (less)",
+        "en": "Page through help output with less"
+      },
+      "command": "sqlsus -h | less",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam menyusini sahifalab o'qish imkonini beradi. Uzun chiqishni qulay ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "sqlsus -h | less"
+        },
+        "en": {
+          "summary": "Displays help output interactively page by page. Useful for reading help text comfortably.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "sqlsus -h | less"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y9AEN427HKKFRZHYPTR",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidagi baytlar sonini hisoblash (wc -c)",
+        "en": "Count bytes in help output (wc -c)"
+      },
+      "command": "sqlsus -h | wc -c",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnining bayt hajmini hisoblaydi. Chiqish uzunligini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Baytlar sonini hisoblaydi."
+            }
+          ],
+          "example": "sqlsus -h | wc -c"
+        },
+        "en": {
+          "summary": "Counts bytes in help output. Useful for measuring output byte size.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-c",
+              "desc": "Print the byte counts."
+            }
+          ],
+          "example": "sqlsus -h | wc -c"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y9BETXVXX5XPTSFD9RR",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidagi bo'sh bo'lmagan satrlarni sanash",
+        "en": "Count non-empty lines in sqlsus help output"
+      },
+      "command": "sqlsus -h | grep -v \"^$\" | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Bo'sh satrlarsiz yordam matni satrlarini sanaydi. Aniq satrlar sonini bilishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Mos kelmaydigan satrlar."
+            },
+            {
+              "flag": "-l",
+              "desc": "Satrlar soni."
+            }
+          ],
+          "example": "sqlsus -h | grep -v \"^$\" | wc -l"
+        },
+        "en": {
+          "summary": "Counts non-blank lines in help output. Useful for measuring active line count.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-v",
+              "desc": "Select non-matching lines."
+            },
+            {
+              "flag": "-l",
+              "desc": "Print the newline counts."
+            }
+          ],
+          "example": "sqlsus -h | grep -v \"^$\" | wc -l"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y9BYABJ7XDZFJ2J3GQT",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijadagi satrlar sonini hisoblash (wc -l)",
+        "en": "Count lines in execution output (wc -l)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\" | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Buyruq bajarilishi natijasidagi satrlar sonini hisoblaydi. Natija hajmini tez ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Satrlar sonini hisoblaydi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | wc -l"
+        },
+        "en": {
+          "summary": "Counts lines returned by command execution. Useful for quick result volume checks.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-l",
+              "desc": "Print the newline counts."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z8Y9CNJA0T7T0E0A66F2F",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijani faylga yozib ekranda ko'rish (tee)",
+        "en": "Write execution output to file with tee"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases; get tables\" | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Baza va jadval natijalarini ekranda ko'rsatadi hamda faylga saqlaydi. Hisobot tayyorlashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases; get tables\" | tee schema.log"
+        },
+        "en": {
+          "summary": "Displays database and table results while saving to a file. Useful for keeping audit logs.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases; get tables\" | tee schema.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT086W93NWKQ4FSXBR2",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "start va get tables buyruqlarini ketma-ket bajarish (-e)",
+        "en": "Run start and get tables non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiyani ishga tushiradi va jadvallar nomlarini oladi. Jadval tuzilmasini aniqlashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\""
+        },
+        "en": {
+          "summary": "Starts the session and retrieves table names. Useful for mapping available tables.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT0D6D4NVDMND31FMEM",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "start va get columns buyruqlarini ketma-ket bajarish (-e)",
+        "en": "Run start and get columns non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get columns\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruvni boshlaydi va maqsadli jadvallar ustunlarini oladi. Ustunlar ro'yxatini tez tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns\""
+        },
+        "en": {
+          "summary": "Initializes testing and retrieves column names for target tables. Useful when inspecting table fields.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT1PQHFRT799N6Y5W0B",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "set o'zgaruvchisini yangilab start bajarish (-e)",
+        "en": "Override variable with set and run start (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"set cookie example_cookie; start\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ish vaqtida konfiguratsiya o'zgaruvchisini almashtirib tekshiruvni boshlaydi. Sessiya parametrini tezkor o'zgartirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set cookie example_cookie; start\""
+        },
+        "en": {
+          "summary": "Overrides a runtime variable with set before starting testing. Useful for adjusting session parameters on the fly.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set cookie example_cookie; start\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT1Y045311DQZJ1XBE5",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "set bilan proxy o'rnatib get databases bajarish (-e)",
+        "en": "Set proxy variable and enumerate databases (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"set proxy http://10.0.0.1:8080; start; get databases\"",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi o'zgaruvchisini sozlab bazalar ro'yxatini oladi. So'rovlarni proksi orqali yo'naltirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set proxy http://10.0.0.1:8080; start; get databases\""
+        },
+        "en": {
+          "summary": "Sets the proxy variable and enumerates databases. Useful when routing traffic through a proxy.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set proxy http://10.0.0.1:8080; start; get databases\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT1ZCJHH1GQVDP0ZNP6",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "autoconf, start va genconf ketma-ketligini bajarish (-e)",
+        "en": "Run autoconf, start, and genconf (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"autoconf; start; genconf {{OUTPUT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Parametrlarni avtomatik aniqlaydi, sessiyani ishga tushiradi va konfiguratsiyani saqlaydi. Sozlamalarni mustahkamlashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; start; genconf tuned.conf\""
+        },
+        "en": {
+          "summary": "Detects optimal parameters, starts the session, and saves runtime settings. Useful for persisting tuned configurations.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; start; genconf tuned.conf\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT211F0FHC20RM9KTYT",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Faqat start buyrug'ini bajarib ulanishni tekshirish (-e)",
+        "en": "Run only start to initialize and verify session (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruvni boshlaydi va asosiy baza ma'lumotlarini oladi. Konfiguratsiyani birinchi marta sinashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start\""
+        },
+        "en": {
+          "summary": "Initializes testing and gathers basic database info. Useful for validating a new config file.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT2554SAK3XRPCBE2KP",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Masofaviy faylni yuklab olish (download) rejimini sinash (-e)",
+        "en": "Test remote file download command (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; download /etc/passwd\"",
+      "explanation": {
+        "uz": {
+          "summary": "O'qish mumkin bo'lgan faylni yuklab olish buyrug'ini bajaradi. Fayl o'qish ruxsatlarini baholashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; download /etc/passwd\""
+        },
+        "en": {
+          "summary": "Executes download for a readable remote file path. Useful when checking file read exposure.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; download /etc/passwd\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT2TNXJVQZJ9PDR5K26",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Lokal faylni yuklash (upload) buyrug'ini tekshirish (-e)",
+        "en": "Test local file upload command (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; upload {{WORDLIST}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan lokal faylni yuklash buyrug'ini sinaydi. Yozish mumkin bo'lgan kataloglar xavfsizligini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; upload payload.txt\""
+        },
+        "en": {
+          "summary": "Runs upload with a local file path. Useful when auditing writable directory exposure.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; upload payload.txt\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT3JY6TACR8WC0X8WNK",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Faqat get tables buyrug'ini bajarish (-e)",
+        "en": "Run get tables non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"get tables\"",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy yoki ko'rsatilgan bazadagi jadvallarni oladi. Jadval nomlarini aniqlashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"get tables\""
+        },
+        "en": {
+          "summary": "Retrieves table names from the active or target database. Useful for listing tables.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"get tables\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT3NX63ZJ0TTBV6CMY2",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Faqat get databases buyrug'ini bajarish (-e)",
+        "en": "Run get databases non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"get databases\"",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud ma'lumotlar bazalari ro'yxatini oladi. Baza nomlarini sanashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"get databases\""
+        },
+        "en": {
+          "summary": "Enumerates accessible databases on the server. Useful for listing database names.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"get databases\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT45SQSJF5NV1QCC5HV",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Faqat get columns buyrug'ini bajarish (-e)",
+        "en": "Run get columns non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"get columns\"",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsadli jadvallar uchun ustun nomlarini oladi. Ustun tuzilmasini ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"get columns\""
+        },
+        "en": {
+          "summary": "Fetches column names for target tables. Useful for inspecting table schemas.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"get columns\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT499A6ZWFQNP66E8XW",
+      "category": "sqlsus-file-and-session-workflows",
+      "title": {
+        "uz": "Faqat clone buyrug'ini bajarib lokal nusxa yaratish (-e)",
+        "en": "Run clone non-interactively (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"clone\"",
+      "explanation": {
+        "uz": {
+          "summary": "Jadval yozuvlarini lokal SQLite bazasiga nusxalaydi. Ma'lumotlarni lokal tahlil qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"clone\""
+        },
+        "en": {
+          "summary": "Dumps and replicates database tables locally into SQLite. Useful for offline analysis.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"clone\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT57BHAHW9ES36KZX5Q",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidan -e va -g parametrlarini ajratish",
+        "en": "Filter help output for -e and -g flags"
+      },
+      "command": "sqlsus -h | grep -E \"-e|-g\"",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam menyusidan -e va -g bayroqlariga oid satrlarni chiqaradi. Parametr izohini tez ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-E",
+              "desc": "Kengaytirilgan regex."
+            }
+          ],
+          "example": "sqlsus -h | grep -E \"-e|-g\""
+        },
+        "en": {
+          "summary": "Filters help output for lines mentioning -e and -g. Useful for checking execution and config flags.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-E",
+              "desc": "Extended regex."
+            }
+          ],
+          "example": "sqlsus -h | grep -E \"-e|-g\""
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT5D093V057P254880D",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishidan -h va -v parametrlarini ajratish",
+        "en": "Filter help output for -h and -v flags"
+      },
+      "command": "sqlsus -h | grep -E \"-h|-v\"",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam chiqishidan -h va -v bayroqlari ta'rifini ko'rsatadi. Asosiy bayroqlarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-E",
+              "desc": "Kengaytirilgan regex."
+            }
+          ],
+          "example": "sqlsus -h | grep -E \"-h|-v\""
+        },
+        "en": {
+          "summary": "Extracts help lines matching -h and -v. Useful for verifying help and version flags.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-E",
+              "desc": "Extended regex."
+            }
+          ],
+          "example": "sqlsus -h | grep -E \"-h|-v\""
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT62A7SZGXQ7M8AY13J",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Versiya chiqishini faylga saqlab ekranda ko'rish (tee)",
+        "en": "Save version output to file with tee"
+      },
+      "command": "sqlsus -v | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya ma'lumotini ekranda chiqaradi va faylga yozadi. Muhit ma'lumotini saqlashda kerak.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiya raqami."
+            }
+          ],
+          "example": "sqlsus -v | tee sqlsus_version.txt"
+        },
+        "en": {
+          "summary": "Displays version output while saving to a file. Useful for logging tool version details.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Show installed version number."
+            }
+          ],
+          "example": "sqlsus -v | tee sqlsus_version.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT6S7XPHKV7V6ZBNPCF",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijadan jadvalga oid satrlarni filtrlash (grep -i)",
+        "en": "Filter command output for table lines (grep -i)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\" | grep -i \"table\"",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdan table so'zi uchragan satrlarni ajratadi. Jadval natijalarini tez ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-i",
+              "desc": "Katta-kichik harf farqlanmaydi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | grep -i \"table\""
+        },
+        "en": {
+          "summary": "Filters command output for lines containing table. Useful for focusing on table results.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-i",
+              "desc": "Ignore case distinctions."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | grep -i \"table\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT7R5A02RECFYCM2EAZ",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijadan ustunlarga oid satrlarni filtrlash (grep -i)",
+        "en": "Filter command output for column lines (grep -i)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get columns\" | grep -i \"column\"",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishdan column so'zi uchragan satrlarni ajratadi. Ustun natijalarini tez ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-i",
+              "desc": "Katta-kichik harf farqlanmaydi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns\" | grep -i \"column\""
+        },
+        "en": {
+          "summary": "Filters command output for lines matching column. Useful for inspecting column results quickly.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-i",
+              "desc": "Ignore case distinctions."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns\" | grep -i \"column\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT7V9KZ8CW2XGPJ67AT",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijaning dastlabki 20 satrini ko'rish (head -n)",
+        "en": "Show first 20 lines of command output (head -n)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\" | head -n 20",
+      "explanation": {
+        "uz": {
+          "summary": "Bajarish natijasining birinchi 20 satrini chiqaradi. Boshlang'ich chiqishni ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Chiqariladigan satrlar soni."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | head -n 20"
+        },
+        "en": {
+          "summary": "Prints the first 20 lines of output. Useful for previewing initial results.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-n",
+              "desc": "Print the first num lines."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | head -n 20"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT8MYRZZMTKSSG6EWVS",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Natijaning oxirgi 20 satrini ko'rish (tail -n)",
+        "en": "Show last 20 lines of command output (tail -n)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\" | tail -n 20",
+      "explanation": {
+        "uz": {
+          "summary": "Bajarish natijasining so'nggi 20 satrini chiqaradi. Yakuniy natijalarni ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Chiqariladigan satrlar soni."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | tail -n 20"
+        },
+        "en": {
+          "summary": "Prints the last 20 lines of output. Useful for inspecting trailing results.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-n",
+              "desc": "Output the last num lines."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | tail -n 20"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT8VBKXJNZ5WWK2HHR5",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Bo'sh bo'lmagan natija satrlarini sanash (grep -v | wc -l)",
+        "en": "Count non-empty lines in command output"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get tables\" | grep -v \"^$\" | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Bo'sh satrlarsiz natija satrlari sonini hisoblaydi. Aniq satrlar sonini bilishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Mos kelmaydigan satrlar."
+            },
+            {
+              "flag": "-l",
+              "desc": "Satrlar soni."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | grep -v \"^$\" | wc -l"
+        },
+        "en": {
+          "summary": "Counts non-blank lines from execution output. Useful for measuring exact line count.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-v",
+              "desc": "Select non-matching lines."
+            },
+            {
+              "flag": "-l",
+              "desc": "Print the newline counts."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get tables\" | grep -v \"^$\" | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT927BNFV4J8WZCARA3",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishini awk bilan raqamlab ko'rish",
+        "en": "Print non-empty help lines with awk"
+      },
+      "command": "sqlsus -h | awk 'NF {print NR, $0}'",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnidagi bo'sh bo'lmagan satrlarni raqamlab chiqaradi. Satrlarni belgilashda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            }
+          ],
+          "example": "sqlsus -h | awk 'NF {print NR, $0}'"
+        },
+        "en": {
+          "summary": "Prints non-empty lines from help output with line numbers via awk. Useful for structured viewing.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            }
+          ],
+          "example": "sqlsus -h | awk 'NF {print NR, $0}'"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT9H4NXB9J9V3GKR99K",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishini uniq -c bilan chastotalash",
+        "en": "Count line occurrences in help output (uniq -c)"
+      },
+      "command": "sqlsus -h | sort | uniq -c",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matnidagi har bir satr necha marta uchrashishini sanaydi. Chiqishni tahlil qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Takrorlanish soni."
+            }
+          ],
+          "example": "sqlsus -h | sort | uniq -c"
+        },
+        "en": {
+          "summary": "Counts occurrences of each line in help output. Useful for quick line frequency checks.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-c",
+              "desc": "Prefix lines by the number of occurrences."
+            }
+          ],
+          "example": "sqlsus -h | sort | uniq -c"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XT9Q11CZ4WDXR895XCH",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Yordam chiqishini sort -u bilan saralash",
+        "en": "Sort and deduplicate help output lines (sort -u)"
+      },
+      "command": "sqlsus -h | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matni satrlarini noyob holda saralab chiqaradi. Satrlarni tartiblashda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Noyob satrlar."
+            }
+          ],
+          "example": "sqlsus -h | sort -u"
+        },
+        "en": {
+          "summary": "Sorts and deduplicates lines from help output. Useful for ordering help lines.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-u",
+              "desc": "Output only unique lines."
+            }
+          ],
+          "example": "sqlsus -h | sort -u"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92Z9XTA90CS4N50ATFYXDQQ",
+      "category": "sqlsus-pipe-filtering",
+      "title": {
+        "uz": "Clone natijasini log fayliga yozib ekranda ko'rish (tee)",
+        "en": "Save clone output to file with tee"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; clone\" | tee {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Klonlash jarayoni natijasini ekranda ko'rsatadi va faylga saqlaydi. Jarayonni qayd etishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; clone\" | tee clone.log"
+        },
+        "en": {
+          "summary": "Displays clone output while writing to a file. Useful for keeping session logs.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; clone\" | tee clone.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP81SCKF21DXN0J9J0D",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "autoconf va get tables buyruqlarini birga bajarish (-e)",
+        "en": "Run autoconf followed by get tables (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"autoconf; get tables\"",
+      "explanation": {
+        "uz": {
+          "summary": "In'yeksiya parametrlarini sozlab, jadvallar nomlarini oladi. Jadval nomlarini tez olishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; get tables\""
+        },
+        "en": {
+          "summary": "Tunes injection settings and retrieves table names. Useful for quick table enumeration.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; get tables\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP8JWSQ3HQY97ZJKQ3K",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "start, get columns va clone buyruqlarini bajarish (-e)",
+        "en": "Run start, get columns, and clone (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get columns; clone\"",
+      "explanation": {
+        "uz": {
+          "summary": "Ustun nomlarini oladi va jadval ma'lumotlarini lokal SQLite bazasiga klonlaydi. Offlayn tahlil uchun kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns; clone\""
+        },
+        "en": {
+          "summary": "Fetches column names and clones table data into local SQLite. Useful for offline inspection.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns; clone\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP8QBQ3PB3A9YYC6M4B",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "autoconf va get databases buyruqlarini birga bajarish (-e)",
+        "en": "Run autoconf followed by get databases (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"autoconf; get databases\"",
+      "explanation": {
+        "uz": {
+          "summary": "Optimal parametrlarni aniqlaydi va bazalar ro'yxatini oladi. So'rovni sozlab baza nomlarini olishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; get databases\""
+        },
+        "en": {
+          "summary": "Detects optimal injection settings and enumerates databases. Useful after tuning injection parameters.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"autoconf; get databases\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP93Y9NQB3S4RKAYFNZ",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "set o'zgaruvchisi bilan get tables buyrug'ini bajarish (-e)",
+        "en": "Override variable with set and get tables (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"set cookie example_cookie; start; get tables\"",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie o'zgaruvchisini o'rnatib, sessiyani boshlaydi va jadvallarni oladi. Autentifikatsiyalangan sessiyani tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set cookie example_cookie; start; get tables\""
+        },
+        "en": {
+          "summary": "Sets a cookie variable, starts the session, and retrieves table names. Useful when testing session-bound pages.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set cookie example_cookie; start; get tables\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP9T791AS0SVPGE2EWR",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "Yordam chiqishini faylga saqlash va satr raqami bilan ko'rish",
+        "en": "Pipe help output to tee and number lines"
+      },
+      "command": "sqlsus -h | tee {{OUTPUT}} | cat -n",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam chiqishini faylga yozadi va ekranda satr raqamlari bilan chiqaradi. Hujjatlashtirish paytida kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Satr raqamlarini ko'rsatadi."
+            }
+          ],
+          "example": "sqlsus -h | tee sqlsus_help.txt | cat -n"
+        },
+        "en": {
+          "summary": "Saves help output to a file while displaying numbered lines. Useful when recording CLI options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help menu."
+            },
+            {
+              "flag": "-n",
+              "desc": "Number output lines."
+            }
+          ],
+          "example": "sqlsus -h | tee sqlsus_help.txt | cat -n"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP9WXXRWZNQFTPVM8GV",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "set o'zgaruvchisi bilan get columns buyrug'ini bajarish (-e)",
+        "en": "Override variable with set and get columns (-e)"
+      },
+      "command": "sqlsus {{FILE}} -e \"set cookie example_cookie; start; get columns\"",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie parametrini yangilab ustunlar ro'yxatini oladi. Sessiya o'zgaruvchisini o'zgartirib sxemani tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Nuqta-vergul bilan ajratilgan buyruqlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set cookie example_cookie; start; get columns\""
+        },
+        "en": {
+          "summary": "Updates a runtime variable and retrieves target table columns. Useful for inspecting schemas under a set variable.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands non-interactively."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"set cookie example_cookie; start; get columns\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXP9Z5CHQM5M59BQVQSX",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "Natijadagi noyob satrlar sonini hisoblash (sort -u | wc -l)",
+        "en": "Count unique lines in execution output (sort -u | wc -l)"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get databases\" | sort -u | wc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Takrorlanmaydigan natija satrlarining aniq sonini hisoblaydi. Noyob yozuvlar hajmini baholashda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Noyob satrlar."
+            },
+            {
+              "flag": "-l",
+              "desc": "Satrlar soni."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | sort -u | wc -l"
+        },
+        "en": {
+          "summary": "Counts deduplicated lines from execution output. Useful for measuring unique result volume.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-u",
+              "desc": "Unique lines."
+            },
+            {
+              "flag": "-l",
+              "desc": "Line count."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get databases\" | sort -u | wc -l"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92ZAXPAXK5HC6ET2GJZW0KS",
+      "category": "sqlsus-advanced-chains-and-pipes",
+      "title": {
+        "uz": "Natijani faylga yozib bo'sh satrlarsiz ko'rish (tee | grep -v)",
+        "en": "Save output with tee and strip empty lines"
+      },
+      "command": "sqlsus {{FILE}} -e \"start; get columns\" | tee {{OUTPUT}} | grep -v \"^$\"",
+      "explanation": {
+        "uz": {
+          "summary": "To'liq natijani faylga saqlaydi va ekranda bo'sh satrlarsiz ko'rsatadi. Log saqlash va o'qishni birlashtirishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Buyruqlarni bajaradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Mos kelmaydigan satrlar."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns\" | tee columns.log | grep -v \"^$\""
+        },
+        "en": {
+          "summary": "Writes full output to a file while displaying non-empty lines. Useful for logging and clean terminal viewing.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Run semicolon-separated commands."
+            },
+            {
+              "flag": "-v",
+              "desc": "Invert match."
+            }
+          ],
+          "example": "sqlsus target.conf -e \"start; get columns\" | tee columns.log | grep -v \"^$\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    }
+  ]
+}
