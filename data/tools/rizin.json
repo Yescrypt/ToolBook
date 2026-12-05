@@ -1,0 +1,1678 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "rizin",
+    "name": "rizin",
+    "section": "basic",
+    "description": {
+      "uz": "rizin — binar fayllarni tahlil qilish, kodni disassemblerlash, dasturlarni debug qilish, forensika va skriptlanadigan buyruq satri hex-muharriri sifatida ishlash uchun mo'ljallangan teskari muhandislik freymvorki va buyruq satri vositalari to'plami.",
+      "en": "rizin is a portable reverse engineering framework and command-line toolset for binary analysis, disassembly, debugging, forensics, and scriptable hexadecimal editing."
+    },
+    "homepage": "https://rizin.re/",
+    "repo": "https://github.com/rizinorg/rizin",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y rizin"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "binary-metadata-and-sections",
+      "order": 10,
+      "name": {
+        "uz": "Binar ma'lumotlari va bo'limlar",
+        "en": "Binary Info and Sections"
+      }
+    },
+    {
+      "slug": "help-and-environment",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va muhit",
+        "en": "Help and Environment"
+      }
+    },
+    {
+      "slug": "architecture-and-binary-loading",
+      "order": 20,
+      "name": {
+        "uz": "Arxitektura va binar yuklash",
+        "en": "Architecture and Binary Loading"
+      }
+    },
+    {
+      "slug": "disassembly-and-functions",
+      "order": 20,
+      "name": {
+        "uz": "Disassemblerlash va funksiyalar",
+        "en": "Disassembly and Functions"
+      }
+    },
+    {
+      "slug": "analysis-and-navigation",
+      "order": 30,
+      "name": {
+        "uz": "Tahlil va navigatsiya",
+        "en": "Analysis and Navigation"
+      }
+    },
+    {
+      "slug": "strings-symbols-and-imports",
+      "order": 30,
+      "name": {
+        "uz": "Satrlar, simvollar va importlar",
+        "en": "Strings, Symbols, and Imports"
+      }
+    },
+    {
+      "slug": "hex-patch-and-memory-ops",
+      "order": 40,
+      "name": {
+        "uz": "Hex-tahlil, patch va xotira",
+        "en": "Hex, Patch, and Memory Ops"
+      }
+    },
+    {
+      "slug": "scripts-projects-and-debugging",
+      "order": 40,
+      "name": {
+        "uz": "Skriptlar, loyihalar va debug",
+        "en": "Scripts, Projects, and Debugging"
+      }
+    },
+    {
+      "slug": "debugger-and-runtime-control",
+      "order": 50,
+      "name": {
+        "uz": "Debugger va ishga tushirish",
+        "en": "Debugger and Runtime Control"
+      }
+    },
+    {
+      "slug": "io-streams-and-output",
+      "order": 50,
+      "name": {
+        "uz": "I/O oqimlari va chiqish",
+        "en": "I/O Streams and Output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M92WXJ5D97Y8YE7312744VN1",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "Rizin qisqa yordam menyusini ko'rish (-h)",
+        "en": "Show short Rizin help (-h)"
+      },
+      "command": "rizin -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy bayroqlar va sintaksisni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Qisqa yordam."
+            }
+          ],
+          "example": "rizin -h"
+        },
+        "en": {
+          "summary": "Displays basic CLI options and syntax.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Short help."
+            }
+          ],
+          "example": "rizin -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5E0HAGS74JH6NZYNK1",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "Rizin to'liq yordam menyusini ko'rish (-hh)",
+        "en": "Show long Rizin help (-hh)"
+      },
+      "command": "rizin -hh",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil parametrlar yordamini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-hh",
+              "desc": "Kengaytirilgan yordam."
+            }
+          ],
+          "example": "rizin -hh"
+        },
+        "en": {
+          "summary": "Prints extended command-line help.",
+          "flags": [
+            {
+              "flag": "-hh",
+              "desc": "Long help."
+            }
+          ],
+          "example": "rizin -hh"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5GDJA828YWGNH9MRZ0",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "Rizin versiyasini ko'rish (-v)",
+        "en": "Display Rizin version (-v)"
+      },
+      "command": "rizin -v",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan Rizin versiyasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiya."
+            }
+          ],
+          "example": "rizin -v"
+        },
+        "en": {
+          "summary": "Shows the installed Rizin version.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Version."
+            }
+          ],
+          "example": "rizin -v"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5H8VCBGC8G3M2C3NKB",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "O'zgaruvchilarni ko'rish (-H)",
+        "en": "Display variables (-H)"
+      },
+      "command": "rizin -H",
+      "explanation": {
+        "uz": {
+          "summary": "Muhit va konfiguratsiya o'zgaruvchilarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "O'zgaruvchilar."
+            }
+          ],
+          "example": "rizin -H"
+        },
+        "en": {
+          "summary": "Shows available variables.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Display variable."
+            }
+          ],
+          "example": "rizin -H"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5HHE8GMS6NFR93ZK7S",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "Kutubxonalar versiyalarini ko'rish (-V)",
+        "en": "Show library versions (-V)"
+      },
+      "command": "rizin -V",
+      "explanation": {
+        "uz": {
+          "summary": "Bog'liq kutubxonalar versiyalarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Kutubxona versiyalari."
+            }
+          ],
+          "example": "rizin -V"
+        },
+        "en": {
+          "summary": "Displays versions of underlying libraries.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Library versions."
+            }
+          ],
+          "example": "rizin -V"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5J1X8DKNCFX03YGFP1",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "I/O plaginlari ro'yxatini chiqarish (-L)",
+        "en": "List supported I/O plugins (-L)"
+      },
+      "command": "rizin -L",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'llab-quvvatlanadigan I/O plaginlarini ro'yxatlaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "I/O plaginlari."
+            }
+          ],
+          "example": "rizin -L"
+        },
+        "en": {
+          "summary": "Lists supported I/O plugins.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "List I/O plugins."
+            }
+          ],
+          "example": "rizin -L"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5K98YAN1WTWQTY66SF",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "Foydalanuvchi sozlamalari va skriptlarisiz ishga tushirish (-N)",
+        "en": "Start without user settings and scripts (-N)"
+      },
+      "command": "rizin -N {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchi sozlamalari va skriptlarini yuklamaydi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Sozlamalarsiz yuklash."
+            }
+          ],
+          "example": "rizin -N sample.bin"
+        },
+        "en": {
+          "summary": "Skips loading user settings and scripts.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "No user settings/scripts."
+            }
+          ],
+          "example": "rizin -N sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5MRKFE0HBEFQBK3EDX",
+      "category": "help-and-environment",
+      "title": {
+        "uz": "Hech qanday skript va plaginsiz ochish (-NN)",
+        "en": "Open without any script or plugin (-NN)"
+      },
+      "command": "rizin -NN {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha skript va plaginlarni o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-NN",
+              "desc": "Skript/plaginsiz."
+            }
+          ],
+          "example": "rizin -NN sample.bin"
+        },
+        "en": {
+          "summary": "Avoids loading any scripts or plugins.",
+          "flags": [
+            {
+              "flag": "-NN",
+              "desc": "No script/plugin."
+            }
+          ],
+          "example": "rizin -NN sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5N487SRBWZ5347FJA1",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Bayt tartibini (endianness) belgilash (-E)",
+        "en": "Set endianness (-E)"
+      },
+      "command": "rizin -E big {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Big yoki little endian rejimini o'rnatadi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Endianness."
+            }
+          ],
+          "example": "rizin -E big mips.bin"
+        },
+        "en": {
+          "summary": "Configures big or little endian byte ordering.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Endianness."
+            }
+          ],
+          "example": "rizin -E big mips.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5NH7804EX2HF3RXAST",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "PIE binar uchun baza manzilini belgilash (-B)",
+        "en": "Set base address for PIE binary (-B)"
+      },
+      "command": "rizin -B 0x400000 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Baza manzilni ko'rsatib faylni ochadi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Baza manzil."
+            }
+          ],
+          "example": "rizin -B 0x400000 pie.bin"
+        },
+        "en": {
+          "summary": "Loads a PIE binary at the specified base address.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Base address."
+            }
+          ],
+          "example": "rizin -B 0x400000 pie.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5P73BFFBSP0D7Q3E6T",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Majburiy RzBin plaginini tanlash (-F)",
+        "en": "Force a specific RzBin plugin (-F)"
+      },
+      "command": "rizin -F elf {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan rbin plaginidan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "rbin plagini."
+            }
+          ],
+          "example": "rizin -F elf sample.bin"
+        },
+        "en": {
+          "summary": "Forces use of a specified binary parser plugin.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Force rbin plugin."
+            }
+          ],
+          "example": "rizin -F elf sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5QWGTJ567AG4CMV93K",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Faylni ma'lum manzilga map qilish (-m)",
+        "en": "Map file at load address (-m)"
+      },
+      "command": "rizin -m 0x8000000 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni ko'rsatilgan yuklash manziliga joylashtiradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Yuklash manzili."
+            }
+          ],
+          "example": "rizin -m 0x8000000 dump.bin"
+        },
+        "en": {
+          "summary": "Maps the input file at the given load address.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Load address."
+            }
+          ],
+          "example": "rizin -m 0x8000000 dump.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5R1W8GFGF2CRG84SCG",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Simvollarni demangle qilmaslik (-M)",
+        "en": "Do not demangle symbols (-M)"
+      },
+      "command": "rizin -M {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Simvol nomlarini asl holida qoldiradi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Demangle o'chiq."
+            }
+          ],
+          "example": "rizin -M libtest.so"
+        },
+        "en": {
+          "summary": "Keeps mangled symbol names as-is.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "No demangling."
+            }
+          ],
+          "example": "rizin -M libtest.so"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5S6PXJZX4M6DKAZDB4",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Faqat bin tuzilmalarini yuklash (-nn)",
+        "en": "Load only binary structures (-nn)"
+      },
+      "command": "rizin -nn {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat asosiy binar tuzilmalarini yuklaydi.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Faqat bin tuzilmalari."
+            }
+          ],
+          "example": "rizin -nn sample.exe"
+        },
+        "en": {
+          "summary": "Loads minimal binary structure information.",
+          "flags": [
+            {
+              "flag": "-nn",
+              "desc": "Only bin structures."
+            }
+          ],
+          "example": "rizin -nn sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5SPAS8MCAEJNEFGK9S",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "RzBin ma'lumotlarisiz ochish (-n)",
+        "en": "Open without loading RzBin info (-n)"
+      },
+      "command": "rizin -n {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "RzBin tahlil ma'lumotlarini yuklamaydi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "RzBin ma'lumotisiz."
+            }
+          ],
+          "example": "rizin -n raw.bin"
+        },
+        "en": {
+          "summary": "Opens the file without RzBin metadata.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Skip RzBin info."
+            }
+          ],
+          "example": "rizin -n raw.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5TPNWFC4ZS8R0VX7JH",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Yozish rejimida ochish (-w)",
+        "en": "Open file in write mode (-w)"
+      },
+      "command": "rizin -w {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylni o'zgartirish imkoniyati bilan ochadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Yozish rejimi."
+            }
+          ],
+          "example": "rizin -w patch.bin"
+        },
+        "en": {
+          "summary": "Opens the target file with write permissions.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Write mode."
+            }
+          ],
+          "example": "rizin -w patch.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5VDGFMK1J95R9CQ9SM",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Satrlarni yuklamaslik (-z)",
+        "en": "Skip loading strings (-z)"
+      },
+      "command": "rizin -z {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Binar fayldan satrlarni ajratib olmaydi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Satrlarsiz."
+            }
+          ],
+          "example": "rizin -z large.bin"
+        },
+        "en": {
+          "summary": "Avoids extracting strings on load.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "No strings."
+            }
+          ],
+          "example": "rizin -z large.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5WCJMFJC4RSZ2V8VPS",
+      "category": "architecture-and-binary-loading",
+      "title": {
+        "uz": "Raw satrlarni ham yuklash (-zz)",
+        "en": "Load strings including raw sections (-zz)"
+      },
+      "command": "rizin -zz {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Butun fayl bo'ylab raw satrlarni ham o'qiydi.",
+          "flags": [
+            {
+              "flag": "-zz",
+              "desc": "Raw satrlar."
+            }
+          ],
+          "example": "rizin -zz firmware.bin"
+        },
+        "en": {
+          "summary": "Extracts strings across raw file data as well.",
+          "flags": [
+            {
+              "flag": "-zz",
+              "desc": "Raw strings."
+            }
+          ],
+          "example": "rizin -zz firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5WVAB5C6VNA7164EXF",
+      "category": "analysis-and-navigation",
+      "title": {
+        "uz": "Blok o'lchamini fayl o'lchamiga tenglash (-f)",
+        "en": "Set block size to file size (-f)"
+      },
+      "command": "rizin -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy blok o'lchamini fayl hajmiga moslaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Blok = fayl hajmi."
+            }
+          ],
+          "example": "rizin -f small.bin"
+        },
+        "en": {
+          "summary": "Matches block size to the full file size.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Block size = file size."
+            }
+          ],
+          "example": "rizin -f small.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5XJ9QMFWG1DCWKW85F",
+      "category": "analysis-and-navigation",
+      "title": {
+        "uz": "Boshlang'ich manzilga o'tish (-s)",
+        "en": "Seek to initial address (-s)"
+      },
+      "command": "rizin -s 0x1000 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan manzildan boshlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Boshlang'ich manzil."
+            }
+          ],
+          "example": "rizin -s 0x1000 sample.bin"
+        },
+        "en": {
+          "summary": "Sets the initial cursor offset on startup.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Initial seek."
+            }
+          ],
+          "example": "rizin -s 0x1000 sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5Y88N66W583PBWHPP1",
+      "category": "scripts-projects-and-debugging",
+      "title": {
+        "uz": "Plagin kutubxonasini yuklash (-l)",
+        "en": "Load plugin library (-l)"
+      },
+      "command": "rizin -l {{FILE}} target.bin",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha plagin faylini yuklaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Plagin fayli."
+            }
+          ],
+          "example": "rizin -l custom_plug.so target.bin"
+        },
+        "en": {
+          "summary": "Loads a plugin library file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Plugin library."
+            }
+          ],
+          "example": "rizin -l custom_plug.so target.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ5ZG5H0VSWZGV86C160",
+      "category": "scripts-projects-and-debugging",
+      "title": {
+        "uz": "Executable faylni debug rejimida ochish (-d)",
+        "en": "Debug executable in debug mode (-d)"
+      },
+      "command": "rizin -d {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Dasturni debugger rejimida ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "rizin -d app.bin"
+        },
+        "en": {
+          "summary": "Launches the executable under the debugger.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "rizin -d app.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ609BHCDFKA8S6TQZK9",
+      "category": "scripts-projects-and-debugging",
+      "title": {
+        "uz": "Maxsus rz-run direktivasini ko'rsatish (-R)",
+        "en": "Specify custom rz-run directive (-R)"
+      },
+      "command": "rizin -d -R \"arg1=test\" app.bin",
+      "explanation": {
+        "uz": {
+          "summary": "Ishga tushirish uchun rz-run qoidasini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "rz-run qoidasi."
+            }
+          ],
+          "example": "rizin -d -R \"arg1=test\" app.bin"
+        },
+        "en": {
+          "summary": "Sets an inline rz-run directive.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "rz-run rule."
+            }
+          ],
+          "example": "rizin -d -R \"arg1=test\" app.bin"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ60EDRC2D9E0BZXGDVY",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "Fayl ochmasdan bo'sh sessiya boshlash (--)",
+        "en": "Run without opening a file (--)"
+      },
+      "command": "rizin --",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl biriktirmasdan Rizin muhitini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "--",
+              "desc": "Faylsiz ishga tushirish."
+            }
+          ],
+          "example": "rizin --"
+        },
+        "en": {
+          "summary": "Starts Rizin without opening a target file.",
+          "flags": [
+            {
+              "flag": "--",
+              "desc": "No file."
+            }
+          ],
+          "example": "rizin --"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ61FB7XYSGHHHKY9ECA",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "Ma'lumotni stdin dan o'qish (-)",
+        "en": "Read input from stdin (-)"
+      },
+      "command": "rizin -",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kirish (stdin) oqimidagi baytlarni tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-",
+              "desc": "stdin dan o'qish."
+            }
+          ],
+          "example": "rizin -"
+        },
+        "en": {
+          "summary": "Reads data stream from standard input.",
+          "flags": [
+            {
+              "flag": "-",
+              "desc": "Read from stdin."
+            }
+          ],
+          "example": "rizin -"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ61NY60Q191ZZS78192",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "512 baytlik malloc bufer bilan ochish (=)",
+        "en": "Open 512-byte malloc buffer (=)"
+      },
+      "command": "rizin =",
+      "explanation": {
+        "uz": {
+          "summary": "malloc://512 xotira buferini ochadi.",
+          "flags": [
+            {
+              "flag": "=",
+              "desc": "malloc://512."
+            }
+          ],
+          "example": "rizin ="
+        },
+        "en": {
+          "summary": "Opens a 512-byte in-memory buffer.",
+          "flags": [
+            {
+              "flag": "=",
+              "desc": "malloc://512."
+            }
+          ],
+          "example": "rizin ="
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ626GS8RGPKN0THRTE4",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "Masofaviy buyruq ijrosi rejimi (-=)",
+        "en": "Remote execution mode (-=)"
+      },
+      "command": "rizin -=",
+      "explanation": {
+        "uz": {
+          "summary": "Buyruqlarni masofaviy bajarish rejimini faollashtiradi.",
+          "flags": [
+            {
+              "flag": "-=",
+              "desc": "Masofaviy ijro."
+            }
+          ],
+          "example": "rizin -="
+        },
+        "en": {
+          "summary": "Enables remote command execution behavior.",
+          "flags": [
+            {
+              "flag": "-=",
+              "desc": "Remote mode."
+            }
+          ],
+          "example": "rizin -="
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ628B0RTTK7YX37MFN3",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "stderr ni stdout ga yo'naltirish (-1)",
+        "en": "Redirect stderr to stdout (-1)"
+      },
+      "command": "rizin -1 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xato oqimini standart chiqishga birlashtiradi.",
+          "flags": [
+            {
+              "flag": "-1",
+              "desc": "stderr -> stdout."
+            }
+          ],
+          "example": "rizin -1 sample.bin"
+        },
+        "en": {
+          "summary": "Redirects standard error to standard output.",
+          "flags": [
+            {
+              "flag": "-1",
+              "desc": "Redirect stderr."
+            }
+          ],
+          "example": "rizin -1 sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ633C6SKW8T69EY9DXS",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "Tarmoq manzili (host:port) orqali ulanish (-C)",
+        "en": "Connect to host:port target (-C)"
+      },
+      "command": "rizin -C {{IP}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy host:port manziliga ulanadi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "host:port ulanishi."
+            }
+          ],
+          "example": "rizin -C 127.0.0.1:9090"
+        },
+        "en": {
+          "summary": "Treats target as host:port for remote command interface.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "host:port mode."
+            }
+          ],
+          "example": "rizin -C 127.0.0.1:9090"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92WXJ6375WZVMB43VZJQB9T",
+      "category": "io-streams-and-output",
+      "title": {
+        "uz": "Ogohlantirishlar uchun stderr ni yopish (-2)",
+        "en": "Close stderr descriptor (-2)"
+      },
+      "command": "rizin -2 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ogohlantirish xabarlarini yashirish uchun stderr ni yopadi.",
+          "flags": [
+            {
+              "flag": "-2",
+              "desc": "stderr ni yopish."
+            }
+          ],
+          "example": "rizin -2 sample.bin"
+        },
+        "en": {
+          "summary": "Suppresses warning messages by closing stderr.",
+          "flags": [
+            {
+              "flag": "-2",
+              "desc": "Close stderr."
+            }
+          ],
+          "example": "rizin -2 sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJSK00E9E4Z109B1NS1",
+      "category": "strings-symbols-and-imports",
+      "title": {
+        "uz": "Eksport qilingan simvollarni ko'rish (iE)",
+        "en": "List exported symbols (iE)"
+      },
+      "command": "rizin -q -c \"iE\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Binar fayl eksport qiladigan simvollar ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Jim rejim va chiqish."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -q -c \"iE\" libsample.so"
+        },
+        "en": {
+          "summary": "Prints exported symbols of the binary.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet and quit."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -q -c \"iE\" libsample.so"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJTVE93XWKTXNNC7XCJ",
+      "category": "hex-patch-and-memory-ops",
+      "title": {
+        "uz": "Bayt yoki satrni izlash (/x)",
+        "en": "Search hex bytes in binary (/x)"
+      },
+      "command": "rizin -q -c \"/x 7f454c46\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan hex ketma-ketligini fayl ichidan izlaydi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Jim rejim va chiqish."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -q -c \"/x 7f454c46\" sample.bin"
+        },
+        "en": {
+          "summary": "Searches for a hexadecimal byte sequence across the file.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet and quit."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -q -c \"/x 7f454c46\" sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJTWW5QQ0DVW64VYWKB",
+      "category": "hex-patch-and-memory-ops",
+      "title": {
+        "uz": "Hex dump formatida baytlarni ko'rish (px 64)",
+        "en": "Print 64-byte hex dump (px 64)"
+      },
+      "command": "rizin -q -s 0x0 -c \"px 64\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Boshidan 64 baytlik hex va ASCII ko'rinishini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Boshlang'ich manzil."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -q -s 0x0 -c \"px 64\" sample.bin"
+        },
+        "en": {
+          "summary": "Displays a 64-byte hexadecimal and ASCII dump.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Initial seek."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -q -s 0x0 -c \"px 64\" sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJV7KHFER3HYH7EMDNS",
+      "category": "hex-patch-and-memory-ops",
+      "title": {
+        "uz": "Matn satrini qidirish (/)",
+        "en": "Search ASCII string pattern (/)"
+      },
+      "command": "rizin -q -c \"/ password\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl ichidan ko'rsatilgan matn namunasini topadi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Jim rejim va chiqish."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -q -c \"/ password\" sample.bin"
+        },
+        "en": {
+          "summary": "Searches binary content for a matching text string.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet and quit."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -q -c \"/ password\" sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJVSFG1C0PTAQW3X52H",
+      "category": "hex-patch-and-memory-ops",
+      "title": {
+        "uz": "Yozish rejimida hex bayt yozish (wx)",
+        "en": "Write hex bytes in write mode (wx)"
+      },
+      "command": "rizin -w -q -s 0x100 -c \"wx 9090\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "0x100 manziliga 9090 hex baytlarini yozadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Yozish rejimi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Manzil."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -w -q -s 0x100 -c \"wx 9090\" patch.bin"
+        },
+        "en": {
+          "summary": "Writes hex bytes at offset 0x100 when opened in write mode.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Write mode."
+            },
+            {
+              "flag": "-s",
+              "desc": "Seek address."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -w -q -s 0x100 -c \"wx 9090\" patch.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJW6P78GAA0HNTWFZ8N",
+      "category": "hex-patch-and-memory-ops",
+      "title": {
+        "uz": "Baytlar diapazonini faylga eksport qilish (wtf)",
+        "en": "Write bytes to file using wtf"
+      },
+      "command": "rizin -q -s 0x0 -c \"wtf {{OUTPUT}} 256\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy manzildan 256 baytni tashqi faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Boshlang'ich manzil."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -q -s 0x0 -c \"wtf /tmp/header.bin 256\" sample.bin"
+        },
+        "en": {
+          "summary": "Dumps 256 bytes from the current offset into an external file.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Initial seek."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -q -s 0x0 -c \"wtf /tmp/header.bin 256\" sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M92X0YJWDHV4CRA1XX0NQQDN",
+      "category": "hex-patch-and-memory-ops",
+      "title": {
+        "uz": "Assembler buyrug'ini yozish (wa)",
+        "en": "Assemble and write instruction (wa)"
+      },
+      "command": "rizin -w -q -s 0x100 -c \"wa nop\" {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "0x100 manzilidagi instruksiyani nop buyrug'iga o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Yozish rejimi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Manzil."
+            },
+            {
+              "flag": "-c",
+              "desc": "Buyruq."
+            }
+          ],
+          "example": "rizin -w -q -s 0x100 -c \"wa nop\" patch.bin"
+        },
+        "en": {
+          "summary": "Assembles a mnemonic instruction and patches it at the target offset.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Write mode."
+            },
+            {
+              "flag": "-s",
+              "desc": "Seek address."
+            },
+            {
+              "flag": "-c",
+              "desc": "Run command."
+            }
+          ],
+          "example": "rizin -w -q -s 0x100 -c \"wa nop\" patch.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    }
+  ]
+}

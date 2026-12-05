@@ -19,6 +19,10 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt install crlfuzz -y"
+      },
+      {
         "method": "go",
         "command": "go install github.com/dwisiswant0/crlfuzz/cmd/crlfuzz@latest"
       }
@@ -34,6 +38,54 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "bulk-and-requests",
+      "order": 10,
+      "name": {
+        "uz": "Ommaviy skan va so'rovlar",
+        "en": "Bulk Scanning and Requests"
+      }
+    },
+    {
+      "slug": "path-and-vhost-fuzzing",
+      "order": 10,
+      "name": {
+        "uz": "Yo'l va VHost fuzzing",
+        "en": "Path and VHost Fuzzing"
+      }
+    },
+    {
+      "slug": "matchers-and-filters",
+      "order": 20,
+      "name": {
+        "uz": "Moslashtirish va filtrlash (-m / -f)",
+        "en": "Matchers and Filters"
+      }
+    },
+    {
+      "slug": "tuning-and-proxy",
+      "order": 20,
+      "name": {
+        "uz": "Sozlash va proxy",
+        "en": "Tuning and Proxy"
+      }
+    },
+    {
+      "slug": "encoders-recursion-and-flights",
+      "order": 30,
+      "name": {
+        "uz": "Enkoderlar, rekursiya va preflight/postflight",
+        "en": "Encoders, Recursion, and Flights"
+      }
+    },
+    {
+      "slug": "integrations",
+      "order": 30,
+      "name": {
+        "uz": "Integratsiya",
+        "en": "Integrations"
       }
     }
   ],
@@ -64,6 +116,1124 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M910RRMCTK09G5JQ5JEYQWQE",
+      "category": "basics",
+      "title": {
+        "uz": "Yordam menyusini ko'rsatish",
+        "en": "Show help menu"
+      },
+      "command": "crlfuzz -h",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud bayroqlar va foydalanish sintaksisini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "crlfuzz -h"
+        },
+        "en": {
+          "summary": "Displays available flags and usage syntax.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help output."
+            }
+          ],
+          "example": "crlfuzz -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMDEFZKDM3AJJ210SRP",
+      "category": "bulk-and-requests",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini skanerlash va natijani saqlash",
+        "en": "Scan a list of URLs from a file and save output"
+      },
+      "command": "crlfuzz -l {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larni tekshirib, topilgan natijalarni chiqish fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Nishon URL'lar fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar saqlanadigan fayl."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -o crlf_results.txt"
+        },
+        "en": {
+          "summary": "Scans URLs from an input file and writes findings to an output file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File containing target URLs."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file for results."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -o crlf_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMDHXTF05HE6CETHAKQ",
+      "category": "basics",
+      "title": {
+        "uz": "crlfuzz versiyasini tekshirish",
+        "en": "Check crlfuzz version"
+      },
+      "command": "crlfuzz -V",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan versiya ma'lumotini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Joriy versiyani chiqaradi."
+            }
+          ],
+          "example": "crlfuzz -V"
+        },
+        "en": {
+          "summary": "Prints the installed version information.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Displays current version."
+            }
+          ],
+          "example": "crlfuzz -V"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMEWDK97E20PRMKHP0K",
+      "category": "bulk-and-requests",
+      "title": {
+        "uz": "Maxsus HTTP header bilan tekshirish",
+        "en": "Scan with a custom HTTP header"
+      },
+      "command": "crlfuzz -u {{URL}} -H \"X-Custom-Header: value\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga qo'shimcha HTTP header qo'shib tekshiradi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "So'rovga qo'shiladigan header."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -H \"X-Custom-Header: value\""
+        },
+        "en": {
+          "summary": "Attaches a custom header to outgoing probe requests.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Passes custom header to target."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -H \"X-Custom-Header: value\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMEX9Y9ZQEYV8DPA3R3",
+      "category": "bulk-and-requests",
+      "title": {
+        "uz": "POST metod va ma'lumot bilan tekshirish",
+        "en": "Scan using POST method and request data"
+      },
+      "command": "crlfuzz -u {{URL}} -X POST -d \"name=test\"",
+      "explanation": {
+        "uz": {
+          "summary": "POST metod va so'rov ma'lumotlari bilan CRLF tekshiruvini o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP metodni belgilaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rov tanasi ma'lumotlari."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com/submit -X POST -d \"name=test\""
+        },
+        "en": {
+          "summary": "Runs CRLF checks with a specified HTTP method and body data.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Specifies HTTP request method."
+            },
+            {
+              "flag": "-d",
+              "desc": "Defines request body data."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com/submit -X POST -d \"name=test\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMF01ZK8Z1CY0H9T2VD",
+      "category": "tuning-and-proxy",
+      "title": {
+        "uz": "Proxy, concurrency va silent rejim bilan skanerlash",
+        "en": "Scan with proxy, custom concurrency, and silent mode"
+      },
+      "command": "crlfuzz -l {{FILE}} -x http://10.0.0.1:8080 -c {{THREADS}} -s",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikni proxy orqali yo'naltiradi, parallel darajani sozlaydi va ortiqcha chiqishni kamaytiradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy server URL manzili."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel ishlaydigan oqimlar soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Silent rejimni yoqadi."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -x http://10.0.0.1:8080 -c 30 -s"
+        },
+        "en": {
+          "summary": "Routes traffic via a proxy with custom concurrency and minimal console output.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy URL to use."
+            },
+            {
+              "flag": "-c",
+              "desc": "Sets concurrency level."
+            },
+            {
+              "flag": "-s",
+              "desc": "Enables silent mode."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -x http://10.0.0.1:8080 -c 30 -s"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMGRASJFNQCG4EP6A5X",
+      "category": "integrations",
+      "title": {
+        "uz": "Fayldagi URL'larni pipe orqali crlfuzz'ga uzatib tekshirish",
+        "en": "Pipe URLs from a file into crlfuzz"
+      },
+      "command": "cat {{FILE}} | crlfuzz -s -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kiritish (pipe) orqali kelgan URL'larni skanerlab, natijani faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silent rejimni yoqadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar yoziladigan fayl."
+            }
+          ],
+          "example": "cat urls.txt | crlfuzz -s -o crlf_out.txt"
+        },
+        "en": {
+          "summary": "Reads URLs from standard input over a pipe and saves scan results to a file.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Enables silent mode."
+            },
+            {
+              "flag": "-o",
+              "desc": "File to save results."
+            }
+          ],
+          "example": "cat urls.txt | crlfuzz -s -o crlf_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910RRMGWHXHN52YV5WSRPCM",
+      "category": "tuning-and-proxy",
+      "title": {
+        "uz": "Batafsil (verbose) rejimda tekshirish",
+        "en": "Scan in verbose mode"
+      },
+      "command": "crlfuzz -u {{URL}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash jarayoni haqida batafsil ma'lumot chiqaradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose rejimni yoqadi."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -v"
+        },
+        "en": {
+          "summary": "Outputs detailed diagnostic information during scanning.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Enables verbose mode."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -v"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60N198GAA46WZRWT1CJ",
+      "category": "basics",
+      "title": {
+        "uz": "Domen URL'ini silent rejimda tekshirish",
+        "en": "Scan a domain URL in silent mode"
+      },
+      "command": "crlfuzz -u https://{{DOMAIN}} -s",
+      "explanation": {
+        "uz": {
+          "summary": "Ortiqcha banner va loglarsiz domen URL'ini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL."
+            },
+            {
+              "flag": "-s",
+              "desc": "Silent rejim."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -s"
+        },
+        "en": {
+          "summary": "Scans a domain URL with minimal console output.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            },
+            {
+              "flag": "-s",
+              "desc": "Enables silent mode."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -s"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60N28G57SH8S1GGG02R",
+      "category": "basics",
+      "title": {
+        "uz": "Subdomen bo'yicha CRLF zaiflikni tekshirish",
+        "en": "Scan a subdomain for CRLF issues"
+      },
+      "command": "crlfuzz -u https://{{SUBDOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan subdomen manzilida CRLF tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan maqsad URL."
+            }
+          ],
+          "example": "crlfuzz -u https://api.example.com"
+        },
+        "en": {
+          "summary": "Runs CRLF checks against the target subdomain URL.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL to scan."
+            }
+          ],
+          "example": "crlfuzz -u https://api.example.com"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60P03V2CTP1MZG4XNMJ",
+      "category": "bulk-and-requests",
+      "title": {
+        "uz": "Fayldagi URL'larni POST so'rovlar bilan ommaviy tekshirish",
+        "en": "Bulk scan URLs from a file using POST requests"
+      },
+      "command": "crlfuzz -l {{FILE}} -X POST -d \"q=test\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdagi URL'larni POST ma'lumotlari bilan tekshirib, natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-X",
+              "desc": "HTTP metod."
+            },
+            {
+              "flag": "-d",
+              "desc": "So'rov ma'lumotlari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -X POST -d \"q=test\" -o out.txt"
+        },
+        "en": {
+          "summary": "Tests URLs from a file using POST data and saves results.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input URL list file."
+            },
+            {
+              "flag": "-X",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-d",
+              "desc": "Request body data."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -X POST -d \"q=test\" -o out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60P56HBSS8RPJ24M9EX",
+      "category": "tuning-and-proxy",
+      "title": {
+        "uz": "Proxy va verbose rejim bilan URL'ni tekshirish",
+        "en": "Scan URL through a proxy in verbose mode"
+      },
+      "command": "crlfuzz -u {{URL}} -x http://10.0.0.1:8080 -v",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikni proxy orqali o'tkazib, batafsil ma'lumot chiqaradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy manzili."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose rejim."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -x http://10.0.0.1:8080 -v"
+        },
+        "en": {
+          "summary": "Routes traffic via a proxy while printing verbose scan details.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Proxy URL."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -x http://10.0.0.1:8080 -v"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60P6Z1V0D1AQ3P72HS1",
+      "category": "bulk-and-requests",
+      "title": {
+        "uz": "Maxsus header va natija fayli bilan tekshirish",
+        "en": "Scan with custom header and save output"
+      },
+      "command": "crlfuzz -u {{URL}} -H \"User-Agent: CustomAgent\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus header yuborib, tekshiruv natijasini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP header."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -H \"User-Agent: CustomAgent\" -o res.txt"
+        },
+        "en": {
+          "summary": "Sends a custom header during scanning and writes output to a file.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Custom HTTP header."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "crlfuzz -u https://example.com -H \"User-Agent: CustomAgent\" -o res.txt"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60Q7MHFH39FV8AN7HAA",
+      "category": "integrations",
+      "title": {
+        "uz": "Pipe orqali skanerlab natijani faylga yozish",
+        "en": "Pipe URLs into crlfuzz and save results"
+      },
+      "command": "cat {{FILE}} | crlfuzz -c {{THREADS}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kiritishdan kelgan URL'larni belgilangan oqim bilan tekshirib, faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency darajasi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat urls.txt | crlfuzz -c 25 -o crlf.txt"
+        },
+        "en": {
+          "summary": "Scans piped URLs with custom concurrency and saves output to a file.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency level."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "cat urls.txt | crlfuzz -c 25 -o crlf.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60QH7Y2PS7CQ43V555F",
+      "category": "integrations",
+      "title": {
+        "uz": "Fayldan o'qilgan URL'larni pipe orqali skanerlash",
+        "en": "Pipe URLs from a file into crlfuzz"
+      },
+      "command": "cat {{FILE}} | crlfuzz -s",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larni standart kiritish orqali uzatib, silent rejimda tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Silent rejimni yoqadi."
+            }
+          ],
+          "example": "cat urls.txt | crlfuzz -s"
+        },
+        "en": {
+          "summary": "Feeds URLs from a file over standard input into crlfuzz in silent mode.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Enables silent mode."
+            }
+          ],
+          "example": "cat urls.txt | crlfuzz -s"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910W60QPTYJNY8417GZNAM3",
+      "category": "tuning-and-proxy",
+      "title": {
+        "uz": "Concurrency darajasini sozlab ommaviy tekshirish",
+        "en": "Bulk scan with custom concurrency level"
+      },
+      "command": "crlfuzz -l {{FILE}} -c {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar sonini belgilab fayldagi URL'larni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "URL'lar fayli."
+            },
+            {
+              "flag": "-c",
+              "desc": "Concurrency darajasi."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -c 50"
+        },
+        "en": {
+          "summary": "Scans target URLs from a file using a custom concurrency level.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file with URLs."
+            },
+            {
+              "flag": "-c",
+              "desc": "Number of concurrent workers."
+            }
+          ],
+          "example": "crlfuzz -l urls.txt -c 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910XN4J4HE6R7DB4970B10M",
+      "category": "matchers-and-filters",
+      "title": {
+        "uz": "Status kodi va javob hajmi bo'yicha filtrlash",
+        "en": "Match status codes and filter response size"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -mc 200,204,301,302 -fs 0 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan status kodlarni moslab, bo'sh javoblarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Mos status kodlar."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filtrlash hajmi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -mc 200,204,301,302 -fs 0 -o filtered.json"
+        },
+        "en": {
+          "summary": "Matches specified status codes and filters out zero-size responses.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Matched status codes."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filtered response size."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -mc 200,204,301,302 -fs 0 -o filtered.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910XN4JJ63VPJE1EHQYPBXS",
+      "category": "path-and-vhost-fuzzing",
+      "title": {
+        "uz": "So'zlik asosida yo'llarni tekshirish",
+        "en": "Fuzz paths using a wordlist"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlikdagi qiymatlar bilan URL yo'llarini tekshiradi va natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "So'zlik fayli."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ kalitli nishon URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -o paths.json"
+        },
+        "en": {
+          "summary": "Tests URL paths from a wordlist and writes output to a file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL with FUZZ."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -o paths.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910XN4JRNA361P4H5RYA9VH",
+      "category": "path-and-vhost-fuzzing",
+      "title": {
+        "uz": "Domen subdomenlarini FUZZ bilan tekshirish",
+        "en": "Fuzz subdomains for a target domain"
+      },
+      "command": "ffuf -w {{FILE}} -u https://FUZZ.{{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomen so'zligi asosida maqsad domen ostidagi xostlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomen so'zligi."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ qatnashgan domen URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "ffuf -w subs.txt -u https://FUZZ.example.com -o subs.json"
+        },
+        "en": {
+          "summary": "Tests hostnames under a target domain using a subdomain wordlist.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomain wordlist."
+            },
+            {
+              "flag": "-u",
+              "desc": "Domain URL with FUZZ."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "ffuf -w subs.txt -u https://FUZZ.example.com -o subs.json"
+        }
+      },
+      "targets": [
+        "file",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910XN4KSGYY4M7M8Y629697",
+      "category": "encoders-recursion-and-flights",
+      "title": {
+        "uz": "Xom so'rov fayli (-request) va protokol (-request-proto) bilan ishlash",
+        "en": "Fuzz from a raw request file (-request) and protocol (-request-proto)"
+      },
+      "command": "ffuf -w {{FILE}} -request {{FILE}} -request-proto https -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan HTTP so'rov shabloni asosida HTTPS protokoli orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "-request",
+              "desc": "Xom HTTP so'rov fayli."
+            },
+            {
+              "flag": "-request-proto",
+              "desc": "So'rov protokoli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -request req.txt -request-proto https -o raw_out.json"
+        },
+        "en": {
+          "summary": "Uses a saved raw HTTP request template over HTTPS during fuzzing.",
+          "flags": [
+            {
+              "flag": "-request",
+              "desc": "Raw HTTP request file."
+            },
+            {
+              "flag": "-request-proto",
+              "desc": "Protocol for raw request."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -request req.txt -request-proto https -o raw_out.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910XN4KWGK632NX0D06G9X2",
+      "category": "encoders-recursion-and-flights",
+      "title": {
+        "uz": "Izohli qatorlarni tashlab (-ic) kengaytmalar bilan skanerlash",
+        "en": "Ignore comments (-ic) and scan with extensions (-e)"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -e .php,.txt -ic -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'zlikdagi izoh satrlarini o'tkazib yuborib, kengaytmalar bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-ic",
+              "desc": "Izoh qatorlarini e'tiborsiz qoldiradi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Fayl kengaytmalari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -e .php,.txt -ic -o ext_out.json"
+        },
+        "en": {
+          "summary": "Skips comment lines in the wordlist and tests candidate extensions.",
+          "flags": [
+            {
+              "flag": "-ic",
+              "desc": "Ignore wordlist comments."
+            },
+            {
+              "flag": "-e",
+              "desc": "Extensions list."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -e .php,.txt -ic -o ext_out.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M910XN4KWZSZVMHJSBXPJ6B2",
+      "category": "matchers-and-filters",
+      "title": {
+        "uz": "Qator va so'z soni bo'yicha javoblarni filtrlash",
+        "en": "Filter responses by line and word counts"
+      },
+      "command": "ffuf -w {{FILE}} -u {{URL}}/FUZZ -fl 1 -fw 1 -fmode and -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qator va so'z soni filtrlari bilan 'and' rejimida natijalarni saralaydi.",
+          "flags": [
+            {
+              "flag": "-fl",
+              "desc": "Qatorlar soni filtri."
+            },
+            {
+              "flag": "-fw",
+              "desc": "So'zlar soni filtri."
+            },
+            {
+              "flag": "-fmode",
+              "desc": "Filtr operatori (and/or)."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -fl 1 -fw 1 -fmode and -o counts.json"
+        },
+        "en": {
+          "summary": "Filters responses using line and word count conditions in AND mode.",
+          "flags": [
+            {
+              "flag": "-fl",
+              "desc": "Line count filter."
+            },
+            {
+              "flag": "-fw",
+              "desc": "Word count filter."
+            },
+            {
+              "flag": "-fmode",
+              "desc": "Filter set operator."
+            }
+          ],
+          "example": "ffuf -w wordlist.txt -u https://example.com/FUZZ -fl 1 -fw 1 -fmode and -o counts.json"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

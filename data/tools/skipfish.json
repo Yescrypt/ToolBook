@@ -1,0 +1,2928 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "skipfish",
+    "name": "skipfish",
+    "section": "web",
+    "extra_sections": [
+      "recon",
+      "scanning"
+    ],
+    "description": {
+      "uz": "Rekursiv crawl, lug'at asosidagi so'rovlar va faol xavfsizlik tekshiruvlari orqali veb-sayt uchun interaktiv sayt xaritasini (sitemap) va hisobot shakllantiruvchi avtomatlashtirilgan veb-razvedka vositasi.",
+      "en": "Automated active web application security reconnaissance tool that builds an interactive sitemap via recursive crawling and dictionary probes, annotated with active security checks."
+    },
+    "homepage": "https://code.google.com/archive/p/skipfish/",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y skipfish"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "info-and-basic-scans",
+      "order": 10,
+      "name": {
+        "uz": "Ma'lumot va asosiy skanlar",
+        "en": "Info and Basic Scans"
+      }
+    },
+    {
+      "slug": "authentication-and-access",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya va kirish",
+        "en": "Authentication and Access"
+      }
+    },
+    {
+      "slug": "crawl-scope-and-filtering",
+      "order": 30,
+      "name": {
+        "uz": "Crawl doirasi va filtrlash",
+        "en": "Crawl Scope and Filtering"
+      }
+    },
+    {
+      "slug": "dictionary-and-signatures",
+      "order": 40,
+      "name": {
+        "uz": "Lug'atlar va signaturalar",
+        "en": "Dictionary and Signatures"
+      }
+    },
+    {
+      "slug": "reporting-and-logging",
+      "order": 50,
+      "name": {
+        "uz": "Hisobot va loglar",
+        "en": "Reporting and Logging"
+      }
+    },
+    {
+      "slug": "performance-and-timing",
+      "order": 60,
+      "name": {
+        "uz": "Unumdorlik va vaqt cheklovlari",
+        "en": "Performance and Timing"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M91F3C6NGQZCQ3XV2A54HS0C",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Yordam menyusini ko'rsatish",
+        "en": "Show help menu"
+      },
+      "command": "skipfish -h",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya va barcha mavjud flaglarni ko'rsatadi. Ishga tushirishdan oldin kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "skipfish -h"
+        },
+        "en": {
+          "summary": "Displays version and available flags. Useful before starting scans.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "skipfish -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6PVN49HK94FHPB54Q3",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Asosiy veb-skanerlashni boshlash",
+        "en": "Run basic web application scan"
+      },
+      "command": "skipfish -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at va chiqish katalogi bilan sayt xaritasini yig'adi. Standart veb-tahlil uchun kerak.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_out https://example.com"
+        },
+        "en": {
+          "summary": "Crawls target URL using a wordlist and writes results to output directory. Needed for standard web mapping.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_out https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6Q1HC5S5MG0ZSX5BFC",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Konfiguratsiya fayli bilan skanerlash",
+        "en": "Run scan using configuration file"
+      },
+      "command": "skipfish --config {{FILE}} -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sozlamalarni konfiguratsiya faylidan yuklaydi. Takrorlanuvchi profil sozlamalarida qulay.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "Konfiguratsiya faylini yuklaydi."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish --config /etc/skipfish/skipfish.conf -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cfg https://example.com"
+        },
+        "en": {
+          "summary": "Loads settings from a configuration file. Helpful for repeatable scan profiles.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "Load configuration file."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish --config /etc/skipfish/skipfish.conf -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cfg https://example.com"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6Q9P10M7178A32XJBC",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "HTTP autentifikatsiya bilan skanerlash",
+        "en": "Scan with HTTP authentication"
+      },
+      "command": "skipfish -A {{USER}}:pass -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP autentifikatsiya ma'lumotlarini yuboradi. Himoyalangan sahifalarga kirishda kerak.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "HTTP autentifikatsiya uchun user:pass."
+            }
+          ],
+          "example": "skipfish -A admin:pass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_auth https://example.com"
+        },
+        "en": {
+          "summary": "Sends HTTP authentication credentials. Needed for protected endpoints.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "HTTP authentication credentials (user:pass)."
+            }
+          ],
+          "example": "skipfish -A admin:pass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_auth https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6QVY8XH58CN5JPCWDZ",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Bir nechta boshlang'ich URL bilan skanerlash",
+        "en": "Scan multiple start URLs"
+      },
+      "command": "skipfish -W {{WORDLIST}} -o {{OUTPUT}} {{URL}} https://{{DOMAIN}}/admin",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta boshlang'ich manzildan skan boshlaydi. Asosiy va qo'shimcha bo'limlarni birga tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_multi https://example.com https://example.com/admin"
+        },
+        "en": {
+          "summary": "Scans multiple starting URLs in one run. Useful when covering root and secondary paths together.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_multi https://example.com https://example.com/admin"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6RCAA5S6DD7NKR96C7",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Forma autentifikatsiyasi bilan skanerlash",
+        "en": "Scan with form authentication"
+      },
+      "command": "skipfish --auth-form {{URL}} --auth-user {{USER}} --auth-pass pass -W {{WORDLIST}} -o {{OUTPUT}} https://{{DOMAIN}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Forma orqali kirish parametrlarini sozlaydi. Login ortidagi sahifalarni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "--auth-form",
+              "desc": "Forma autentifikatsiyasi URL."
+            },
+            {
+              "flag": "--auth-user",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "--auth-pass",
+              "desc": "Parol."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user admin --auth-pass pass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_form https://example.com/"
+        },
+        "en": {
+          "summary": "Configures form login details for authenticated crawling. Useful behind login forms.",
+          "flags": [
+            {
+              "flag": "--auth-form",
+              "desc": "Form authentication URL."
+            },
+            {
+              "flag": "--auth-user",
+              "desc": "Form authentication user."
+            },
+            {
+              "flag": "--auth-pass",
+              "desc": "Form authentication password."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user admin --auth-pass pass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_form https://example.com/"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6ST9KR8R6V1NFNMFZ1",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Sessiya tekshiruv URL bilan forma autentifikatsiyasi",
+        "en": "Form auth with session verify URL"
+      },
+      "command": "skipfish --auth-form {{URL}} --auth-user {{USER}} --auth-pass pass --auth-verify-url https://{{DOMAIN}}/profile -W {{WORDLIST}} -o {{OUTPUT}} https://{{DOMAIN}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya faolligini tekshirish URL'ini qo'shadi. Sessiya uzilib qolishini aniqlashda kerak.",
+          "flags": [
+            {
+              "flag": "--auth-verify-url",
+              "desc": "Sessiya ichidagi holatni aniqlash URL."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user admin --auth-pass pass --auth-verify-url https://example.com/profile -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_sess https://example.com/"
+        },
+        "en": {
+          "summary": "Adds a verification URL for in-session detection. Useful for tracking session validity.",
+          "flags": [
+            {
+              "flag": "--auth-verify-url",
+              "desc": "URL for in-session detection."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user admin --auth-pass pass --auth-verify-url https://example.com/profile -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_sess https://example.com/"
+        }
+      },
+      "targets": [
+        "url",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6TB3MKT1WRM8PRS559",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Host nomini IP manzilga bog'lab skanerlash",
+        "en": "Map host to IP address (-F)"
+      },
+      "command": "skipfish -F {{DOMAIN}}={{IP}} -W {{WORDLIST}} -o {{OUTPUT}} http://{{DOMAIN}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Domen qaysi IP'ga yo'naltirilishini belgilaydi. DNS o'zgartirilmasdan test muhitiga ulanishda kerak.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Host 'IP' ga rezolyutsiya qilinishini belgilaydi."
+            }
+          ],
+          "example": "skipfish -F example.com=10.0.0.1 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_host http://example.com/"
+        },
+        "en": {
+          "summary": "Forces host resolution to a specified IP. Useful when testing without DNS changes.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Pretend host resolves to IP."
+            }
+          ],
+          "example": "skipfish -F example.com=10.0.0.1 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_host http://example.com/"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6TXWFTEXJDZJ509SFP",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Maxsus cookie bilan skanerlash",
+        "en": "Append custom cookie (-C)"
+      },
+      "command": "skipfish -C session=val -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarga cookie qo'shadi. Tayyor sessiya bilan tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Barcha so'rovlarga cookie qo'shadi."
+            }
+          ],
+          "example": "skipfish -C session=val -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cookie https://example.com"
+        },
+        "en": {
+          "summary": "Appends a custom cookie to requests. Useful for scanning with an existing session.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Append custom cookie to requests."
+            }
+          ],
+          "example": "skipfish -C session=val -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cookie https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6V287V8KHZ6YAYM1NB",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Firefox sarlavhalari bilan skanerlash",
+        "en": "Use Firefox browser headers (-b f)"
+      },
+      "command": "skipfish -b f -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Firefox brauzeriga mos sarlavhalarni ishlatadi. Brauzer profilini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "MSIE (i), Firefox (f) yoki iPhone (p) sarlavhalari."
+            }
+          ],
+          "example": "skipfish -b f -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ff https://example.com"
+        },
+        "en": {
+          "summary": "Uses headers consistent with Firefox. Useful for browser-specific behavior checks.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Use MSIE (i), Firefox (f), or iPhone (p) headers."
+            }
+          ],
+          "example": "skipfish -b f -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ff https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6VZMNCF1575DNE8C0T",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Maxsus HTTP sarlavha bilan skanerlash",
+        "en": "Append custom HTTP header (-H)"
+      },
+      "command": "skipfish -H X-Header:val -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarga HTTP header qo'shadi. Maxsus sarlavha talab qilinadigan API yoki saytlarda kerak.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Barcha so'rovlarga HTTP header qo'shadi."
+            }
+          ],
+          "example": "skipfish -H X-Header:val -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_hdr https://example.com"
+        },
+        "en": {
+          "summary": "Adds a custom HTTP header to requests. Needed when endpoints require specific headers.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Append custom HTTP header."
+            }
+          ],
+          "example": "skipfish -H X-Header:val -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_hdr https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6W8SPA3626YPSNGFZE",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Yangi cookie'larni qabul qilmasdan skanerlash",
+        "en": "Ignore new cookies (-N)"
+      },
+      "command": "skipfish -N -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javoblardagi yangi cookie'larni qabul qilmaydi. Sessiya o'zgarishini cheklashda kerak.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Yangi cookie'larni qabul qilmaydi."
+            }
+          ],
+          "example": "skipfish -N -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nocookie https://example.com"
+        },
+        "en": {
+          "summary": "Does not accept new cookies from responses. Helpful when keeping cookies fixed.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Do not accept any new cookies."
+            }
+          ],
+          "example": "skipfish -N -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nocookie https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6X05E5KZM2051WHRDQ",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Faqat mos URL'larni kuzatish va muayyan parametrni fuzz qilmaslik",
+        "en": "Include matching URLs and skip parameter fuzzing (-I, -K)"
+      },
+      "command": "skipfish -I /api/ -K token -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan URL'larni kuzatadi va belgilangan parametrni fuzz qilmaydi. API yo'llariga fokuslanganda kerak.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Faqat mos URL'larni kuzatadi."
+            },
+            {
+              "flag": "-K",
+              "desc": "Ko'rsatilgan parametrni fuzz qilmaydi."
+            }
+          ],
+          "example": "skipfish -I /api/ -K token -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ik https://example.com"
+        },
+        "en": {
+          "summary": "Follows only matching URLs and skips fuzzing a named parameter. Useful when focusing on specific paths.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Follow only URLs matching string."
+            },
+            {
+              "flag": "-K",
+              "desc": "Do not fuzz named parameter."
+            }
+          ],
+          "example": "skipfish -I /api/ -K token -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ik https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6XCR3Y2DZPV727QK1J",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "So'rov limiti, ehtimollik va seed bilan crawl",
+        "en": "Set request cap, probability, and seed (-r, -p, -q)"
+      },
+      "command": "skipfish -r 50000 -p 50 -q 1a2b3c4d -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov soni, crawl ehtimolligi va seed'ni sozlaydi. Tanlab skan qilish va natijani takrorlashda kerak.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Maksimal so'rovlar soni."
+            },
+            {
+              "flag": "-p",
+              "desc": "Crawl ehtimolligi foizi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Seed qiymati (hex)."
+            }
+          ],
+          "example": "skipfish -r 50000 -p 50 -q 1a2b3c4d -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rpq https://example.com"
+        },
+        "en": {
+          "summary": "Controls max requests, crawl probability, and seed. Useful for sampled repeatable scans.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Max total requests."
+            },
+            {
+              "flag": "-p",
+              "desc": "Crawl probability percentage."
+            },
+            {
+              "flag": "-q",
+              "desc": "Repeat scan with hex seed."
+            }
+          ],
+          "example": "skipfish -r 50000 -p 50 -q 1a2b3c4d -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rpq https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6XTTXFNEQB05Z5P9VX",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Crawl chuqurligi va tugun limitlarini belgilash",
+        "en": "Limit crawl depth and node counts (-d, -c, -x)"
+      },
+      "command": "skipfish -d 4 -c 100 -x 1000 -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Crawl chuqurligi hamda child/descendant limitlarini cheklaydi. Katta saytlarda vaqtni tejashda kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maksimal crawl chuqurligi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Har tugunda maksimal child soni."
+            },
+            {
+              "flag": "-x",
+              "desc": "Har tarmoqda maksimal descendant soni."
+            }
+          ],
+          "example": "skipfish -d 4 -c 100 -x 1000 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_dcx https://example.com"
+        },
+        "en": {
+          "summary": "Caps crawl depth and indexed child/descendant counts. Useful for controlling runtime on large sites.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl tree depth."
+            },
+            {
+              "flag": "-c",
+              "desc": "Maximum children per node."
+            },
+            {
+              "flag": "-x",
+              "desc": "Maximum descendants per branch."
+            }
+          ],
+          "example": "skipfish -d 4 -c 100 -x 1000 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_dcx https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6YADDQZAKH15WXP32J",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Keraksiz URL'larni chiqarib tashlash va 5xx/formalarni cheklash",
+        "en": "Exclude URLs and skip 5xx or form submits (-X, -Z, -O)"
+      },
+      "command": "skipfish -X /logout -Z -O -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan yo'llarni chiqaradi, 5xx'ga kirmaydi va formalarni yubormaydi. Xavfsizroq va tezroq crawl uchun kerak.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Mos URL'larni istisno qiladi."
+            },
+            {
+              "flag": "-Z",
+              "desc": "5xx joylashuvlarga chuqurlashmaydi."
+            },
+            {
+              "flag": "-O",
+              "desc": "Formalarni yubormaydi."
+            }
+          ],
+          "example": "skipfish -X /logout -Z -O -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_xzo https://example.com"
+        },
+        "en": {
+          "summary": "Excludes paths, avoids 5xx descent, and skips form submission. Helpful for controlled crawling.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Exclude matching URLs."
+            },
+            {
+              "flag": "-Z",
+              "desc": "Do not descend into 5xx locations."
+            },
+            {
+              "flag": "-O",
+              "desc": "Do not submit forms."
+            }
+          ],
+          "example": "skipfish -X /logout -Z -O -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_xzo https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6YZGGMFWE6MQ29B2X9",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Boshqa domen havolalarini crawl qilish va ishonchli domen belgilash",
+        "en": "Crawl cross-domain links and mark trusted domain (-D, -B)"
+      },
+      "command": "skipfish -D api.example.com -B {{DOMAIN}} -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa domenga havolalarni crawl qiladi va ishonchli domenni belgilaydi. Bog'liq domenlarni tahlil qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Boshqa domenga havolalarni crawl qiladi."
+            },
+            {
+              "flag": "-B",
+              "desc": "Domenga ishonadi, lekin crawl qilmaydi."
+            }
+          ],
+          "example": "skipfish -D api.example.com -B example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_db https://example.com"
+        },
+        "en": {
+          "summary": "Crawls links to another domain and marks a domain as trusted without crawling it. Useful across related hosts.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Crawl cross-site links to domain."
+            },
+            {
+              "flag": "-B",
+              "desc": "Trust domain without crawling."
+            }
+          ],
+          "example": "skipfish -D api.example.com -B example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_db https://example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C6ZBAC6TJ096DMNBZQW",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "HTML tahlil qilmasdan skanerlash",
+        "en": "Scan without parsing HTML for new links (-P)"
+      },
+      "command": "skipfish -P -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTML va hujjatlardan yangi havola izlamaydi. Faqat lug'at asosidagi tekshiruvda kerak.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Yangi havolalar uchun HTML'ni parse qilmaydi."
+            }
+          ],
+          "example": "skipfish -P -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_noparse https://example.com"
+        },
+        "en": {
+          "summary": "Skips parsing HTML for new links. Useful for dictionary-focused probing.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Do not parse HTML to find new links."
+            }
+          ],
+          "example": "skipfish -P -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_noparse https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C705D9CMXRRB7Q7C4T1",
+      "category": "dictionary-and-signatures",
+      "title": {
+        "uz": "Qo'shimcha lug'at, avto-o'rganish va kengaytmalarni boshqarish",
+        "en": "Use extra wordlist and control learning/extensions (-S, -L, -Y)"
+      },
+      "command": "skipfish -W {{WORDLIST}} -S /usr/share/skipfish/dictionaries/minimal.wl -L -Y -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha lug'at yuklaydi, avto-o'rganish va kengaytma fuzzing'ni o'chiradi. Aniq lug'at bilan ishlashda kerak.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Qo'shimcha read-only wordlist yuklaydi."
+            },
+            {
+              "flag": "-L",
+              "desc": "Yangi kalit so'zlarni avto-o'rganmaydi."
+            },
+            {
+              "flag": "-Y",
+              "desc": "Katalog brute-force'da kengaytmalarni fuzz qilmaydi."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -S /usr/share/skipfish/dictionaries/minimal.wl -L -Y -o /tmp/sf_sly https://example.com"
+        },
+        "en": {
+          "summary": "Loads a supplemental wordlist while disabling auto-learning and extension fuzzing. Useful for fixed wordlists.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Load supplemental read-only wordlist."
+            },
+            {
+              "flag": "-L",
+              "desc": "Do not auto-learn keywords."
+            },
+            {
+              "flag": "-Y",
+              "desc": "Do not fuzz extensions in directory brute-force."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -S /usr/share/skipfish/dictionaries/minimal.wl -L -Y -o /tmp/sf_sly https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C71C6VRKNANMNXK1XG6",
+      "category": "reporting-and-logging",
+      "title": {
+        "uz": "Mixed content, kesh farqlari va tashqi havolalarni loglash",
+        "en": "Log mixed content, cache mismatches, and external links (-M, -E, -U)"
+      },
+      "command": "skipfish -M -E -U -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mixed content, kesh mos kelmasligi va tashqi URL/email'larni loglaydi. Batafsil xavfsizlik hisobotida kerak.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Mixed content / SSL bo'lmagan parol ogohlantirishlari."
+            },
+            {
+              "flag": "-E",
+              "desc": "HTTP kesh mos kelmasliklarini loglaydi."
+            },
+            {
+              "flag": "-U",
+              "desc": "Tashqi URL va email'larni loglaydi."
+            }
+          ],
+          "example": "skipfish -M -E -U -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_meu https://example.com"
+        },
+        "en": {
+          "summary": "Logs mixed content, cache mismatches, and external URLs/emails. Helpful for thorough reporting.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Log mixed content / non-SSL password warnings."
+            },
+            {
+              "flag": "-E",
+              "desc": "Log HTTP caching intent mismatches."
+            },
+            {
+              "flag": "-U",
+              "desc": "Log external URLs and e-mails seen."
+            }
+          ],
+          "example": "skipfish -M -E -U -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_meu https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C71WAGCBWYVBTM53EC9",
+      "category": "dictionary-and-signatures",
+      "title": {
+        "uz": "Eski so'zlar, taxmin limiti, avto-to'ldirish va signaturalar",
+        "en": "Configure age purge, guesses, form fill, and signatures (-R, -G, -T, -z)"
+      },
+      "command": "skipfish -R 3 -G 128 -T field=val -z /etc/skipfish/skipfish.sig -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at so'zlari yoshi, taxmin soni, forma qiymati va signatura faylini sozlaydi. Maxsus skan qoidalarida kerak.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Eski so'zlarni tozalash yoshi."
+            },
+            {
+              "flag": "-G",
+              "desc": "Saqlanadigan maksimal taxminlar soni."
+            },
+            {
+              "flag": "-T",
+              "desc": "Forma avto-to'ldirish qoidasi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Signatura faylini yuklaydi."
+            }
+          ],
+          "example": "skipfish -R 3 -G 128 -T field=val -z /etc/skipfish/skipfish.sig -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rgtz https://example.com"
+        },
+        "en": {
+          "summary": "Tunes word aging, guess cap, form auto-fill, and signature file. Useful for customized dictionary scans.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Purge words hit more than age scans ago."
+            },
+            {
+              "flag": "-G",
+              "desc": "Max keyword guesses to keep."
+            },
+            {
+              "flag": "-T",
+              "desc": "Form auto-fill rule."
+            },
+            {
+              "flag": "-z",
+              "desc": "Load signatures from file."
+            }
+          ],
+          "example": "skipfish -R 3 -G 128 -T field=val -z /etc/skipfish/skipfish.sig -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rgtz https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C72D0V0D8DVPHGV7KZ5",
+      "category": "reporting-and-logging",
+      "title": {
+        "uz": "Takroriy tugunlarni yashirish, sokin rejim va runtime log",
+        "en": "Suppress duplicates, quiet stats, and enable runtime log (-Q, -u, -v)"
+      },
+      "command": "skipfish -Q -u -v -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Takroriy tugunlarni bostiradi, real vaqt statistikasini o'chiradi va stderr logini yoqadi. Toza hisobot va log olishda kerak.",
+          "flags": [
+            {
+              "flag": "-Q",
+              "desc": "Hisobotda takroriy tugunlarni bostiradi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Real vaqt statistikasini o'chiradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Runtime loglashni yoqadi."
+            }
+          ],
+          "example": "skipfish -Q -u -v -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_quv https://example.com"
+        },
+        "en": {
+          "summary": "Suppresses duplicate nodes, disables live stats, and logs to stderr. Useful for clean reports and diagnostics.",
+          "flags": [
+            {
+              "flag": "-Q",
+              "desc": "Suppress duplicate report nodes."
+            },
+            {
+              "flag": "-u",
+              "desc": "Disable realtime progress stats."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enable runtime logging to stderr."
+            }
+          ],
+          "example": "skipfish -Q -u -v -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_quv https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C73S650RBVZK2MY9AHF",
+      "category": "performance-and-timing",
+      "title": {
+        "uz": "Ulanishlar soni va timeout parametrlarini sozlash",
+        "en": "Tune connections and timeouts (-g, -m, -t, -w, -i)"
+      },
+      "command": "skipfish -g 20 -m 5 -t 15 -w 8 -i 8 -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Global va host ulanishlari hamda so'rov/I/O/idle timeout'larni belgilaydi. Tarmoq yuklamasini nazorat qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Global maksimal TCP ulanishlar."
+            },
+            {
+              "flag": "-m",
+              "desc": "Har target IP uchun maksimal ulanishlar."
+            },
+            {
+              "flag": "-t",
+              "desc": "So'rov-javob timeout (soniya)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Tarmoq I/O timeout (soniya)."
+            },
+            {
+              "flag": "-i",
+              "desc": "Bo'sh ulanish timeout (soniya)."
+            }
+          ],
+          "example": "skipfish -g 20 -m 5 -t 15 -w 8 -i 8 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_perf https://example.com"
+        },
+        "en": {
+          "summary": "Configures connection limits and request, I/O, and idle timeouts. Useful for managing network load.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Global max TCP connections."
+            },
+            {
+              "flag": "-m",
+              "desc": "Max connections per target IP."
+            },
+            {
+              "flag": "-t",
+              "desc": "Request response timeout."
+            },
+            {
+              "flag": "-w",
+              "desc": "Network I/O timeout."
+            },
+            {
+              "flag": "-i",
+              "desc": "Idle connection timeout."
+            }
+          ],
+          "example": "skipfish -g 20 -m 5 -t 15 -w 8 -i 8 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_perf https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3C73Z2WYYG04SC9KBK3M",
+      "category": "performance-and-timing",
+      "title": {
+        "uz": "Xato limiti, javob hajmi, binar javob, tezlik va davomiylik",
+        "en": "Set error cap, size limit, skip binary, rate, and duration (-f, -s, -e, -l, -k)"
+      },
+      "command": "skipfish -f 50 -s 200000 -e -l 10 -k 00:30:00 -W {{WORDLIST}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xatolar limiti, javob hajmi, sekunddagi so'rovlar va davomiylikni cheklaydi. Cheklangan vaqt va tezlikda skan qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Ketma-ket HTTP xatolar limiti."
+            },
+            {
+              "flag": "-s",
+              "desc": "Javob hajmi chegarasi (bayt)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Binar javoblarni hisobotda saqlamaydi."
+            },
+            {
+              "flag": "-l",
+              "desc": "Sekundiga maksimal so'rovlar."
+            },
+            {
+              "flag": "-k",
+              "desc": "Skan davomiyligi (h:m:s)."
+            }
+          ],
+          "example": "skipfish -f 50 -s 200000 -e -l 10 -k 00:30:00 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_fse https://example.com"
+        },
+        "en": {
+          "summary": "Caps errors, response size, request rate, and scan duration while omitting binary bodies. Helpful for time-boxed scans.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Max consecutive HTTP errors."
+            },
+            {
+              "flag": "-s",
+              "desc": "Response size limit."
+            },
+            {
+              "flag": "-e",
+              "desc": "Do not keep binary responses."
+            },
+            {
+              "flag": "-l",
+              "desc": "Max requests per second."
+            },
+            {
+              "flag": "-k",
+              "desc": "Stop after duration h:m:s."
+            }
+          ],
+          "example": "skipfish -f 50 -s 200000 -e -l 10 -k 00:30:00 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_fse https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QNXK0Z7M3JRN7ZWCFGW",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Asosiy veb-skanerlashni boshlash",
+        "en": "Run basic web application scan"
+      },
+      "command": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_out https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan wordlist va chiqish katalogi bilan URL saytni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist fayli (majburiy)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi (majburiy)."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_out https://example.com"
+        },
+        "en": {
+          "summary": "Scans a target URL using a wordlist and writes output to a directory.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist (required)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory (required)."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_out https://example.com"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QNY5MMP4YMVYHF3P0TW",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Konfiguratsiya fayli orqali ishga tushirish",
+        "en": "Run scan using a configuration file"
+      },
+      "command": "skipfish --config /etc/skipfish/skipfish.conf -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cfg https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Sozlamalarni ko'rsatilgan konfiguratsiya faylidan yuklab skanerlaydi.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "Konfiguratsiya faylini yuklaydi."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish --config /etc/skipfish/skipfish.conf -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cfg https://example.com"
+        },
+        "en": {
+          "summary": "Loads scan options from a specified configuration file.",
+          "flags": [
+            {
+              "flag": "--config",
+              "desc": "Load the specified configuration file."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish --config /etc/skipfish/skipfish.conf -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cfg https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QNYV776ETDX9DCS9X2H",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Bir nechta boshlang'ich URL bilan skanerlash",
+        "en": "Scan multiple start URLs"
+      },
+      "command": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_multi https://example.com https://example.com/admin",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta boshlang'ich URL manzilini bitta skan jarayonida tekshiradi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_multi https://example.com https://example.com/admin"
+        },
+        "en": {
+          "summary": "Scans multiple starting URLs in a single run.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_multi https://example.com https://example.com/admin"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QNYYGF4C7T3BXC19DQJ",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "HTTP autentifikatsiya ma'lumotlari bilan skanerlash",
+        "en": "Scan using HTTP authentication credentials"
+      },
+      "command": "skipfish -A admin:password -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_auth https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP autentifikatsiya login va parolini yuborib saytni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "HTTP autentifikatsiya uchun user:pass."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -A admin:password -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_auth https://example.com"
+        },
+        "en": {
+          "summary": "Sends HTTP authentication credentials during scanning.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Use specified HTTP authentication credentials (user:pass)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -A admin:password -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_auth https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QNZYJGMC7YVPYB0YMBZ",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Forma autentifikatsiyasi bilan skanerlash",
+        "en": "Scan with form authentication parameters"
+      },
+      "command": "skipfish --auth-form https://example.com/login --auth-user testuser --auth-pass testpass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_form https://example.com/",
+      "explanation": {
+        "uz": {
+          "summary": "Forma orqali kirish URL, login va parolini belgilab skanerlashni bajaradi.",
+          "flags": [
+            {
+              "flag": "--auth-form",
+              "desc": "Forma autentifikatsiyasi URL manzili."
+            },
+            {
+              "flag": "--auth-user",
+              "desc": "Forma autentifikatsiyasi foydalanuvchisi."
+            },
+            {
+              "flag": "--auth-pass",
+              "desc": "Forma autentifikatsiyasi paroli."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user testuser --auth-pass testpass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_form https://example.com/"
+        },
+        "en": {
+          "summary": "Configures form authentication URL, username, and password for authenticated crawling.",
+          "flags": [
+            {
+              "flag": "--auth-form",
+              "desc": "Form authentication URL."
+            },
+            {
+              "flag": "--auth-user",
+              "desc": "Form authentication user."
+            },
+            {
+              "flag": "--auth-pass",
+              "desc": "Form authentication password."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user testuser --auth-pass testpass -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_form https://example.com/"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QNZZ1Q0M2HZDD5E28M3",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Sessiya holatini tekshiruvchi URL bilan autentifikatsiya",
+        "en": "Use auth verify URL for session detection"
+      },
+      "command": "skipfish --auth-form https://example.com/login --auth-user testuser --auth-pass testpass --auth-verify-url https://example.com/profile -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_sess https://example.com/",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya faolligini aniqlash uchun verify URL bilan forma autentifikatsiyasini ishlatadi.",
+          "flags": [
+            {
+              "flag": "--auth-form",
+              "desc": "Forma autentifikatsiyasi URL."
+            },
+            {
+              "flag": "--auth-user",
+              "desc": "Foydalanuvchi nomi."
+            },
+            {
+              "flag": "--auth-pass",
+              "desc": "Parol."
+            },
+            {
+              "flag": "--auth-verify-url",
+              "desc": "Sessiya ichidagi holatni aniqlash URL manzili."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user testuser --auth-pass testpass --auth-verify-url https://example.com/profile -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_sess https://example.com/"
+        },
+        "en": {
+          "summary": "Uses a verification URL to detect active session state alongside form login.",
+          "flags": [
+            {
+              "flag": "--auth-form",
+              "desc": "Form authentication URL."
+            },
+            {
+              "flag": "--auth-user",
+              "desc": "Form authentication user."
+            },
+            {
+              "flag": "--auth-pass",
+              "desc": "Form authentication password."
+            },
+            {
+              "flag": "--auth-verify-url",
+              "desc": "URL for in-session detection."
+            }
+          ],
+          "example": "skipfish --auth-form https://example.com/login --auth-user testuser --auth-pass testpass --auth-verify-url https://example.com/profile -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_sess https://example.com/"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP0A6C5CGWBFQP9N53Z",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Maxsus cookie qo'shib skanerlash (-C)",
+        "en": "Append custom cookie to all requests (-C)"
+      },
+      "command": "skipfish -C session_id=abc123 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cookie https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarga ko'rsatilgan cookie qiymatini qo'shib yuboradi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Barcha so'rovlarga cookie qo'shadi (name=val)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -C session_id=abc123 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cookie https://example.com"
+        },
+        "en": {
+          "summary": "Appends a custom cookie to every outgoing request.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Append a custom cookie to all requests."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -C session_id=abc123 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cookie https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP0FXWRSJRF79BJ2XPB",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Host nomini ma'lum IP ga yo'naltirib skanerlash (-F)",
+        "en": "Resolve host to a specific IP (-F)"
+      },
+      "command": "skipfish -F example.com=192.0.2.10 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_host http://example.com/",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan host nomi berilgan IP manzilga rezolyutsiya qilinishini simulyatsiya qiladi.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Host 'IP' ga rezolyutsiya qilinishini belgilaydi (host=IP)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -F example.com=192.0.2.10 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_host http://example.com/"
+        },
+        "en": {
+          "summary": "Pretends that a target hostname resolves to a specified IP address.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Pretend that 'host' resolves to 'IP'."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -F example.com=192.0.2.10 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_host http://example.com/"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP11V06HMVX7TN8QFNJ",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Firefox sarlavhalari profili bilan skanerlash (-b f)",
+        "en": "Use Firefox browser headers (-b f)"
+      },
+      "command": "skipfish -b f -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ff https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Firefox brauzeriga mos sarlavhalar bilan so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "MSIE (i), Firefox (f) yoki iPhone (p) sarlavhalarini ishlatadi."
+            }
+          ],
+          "example": "skipfish -b f -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ff https://example.com"
+        },
+        "en": {
+          "summary": "Sends requests with headers consistent with Firefox.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Use headers consistent with MSIE / Firefox / iPhone."
+            }
+          ],
+          "example": "skipfish -b f -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ff https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP12DZ3CP6TA6HVFYWR",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "iPhone sarlavhalari profili bilan skanerlash (-b p)",
+        "en": "Use iPhone browser headers (-b p)"
+      },
+      "command": "skipfish -b p -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ip https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "iPhone qurilmasiga mos HTTP sarlavhalar bilan skanerlashni amalga oshiradi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "MSIE (i), Firefox (f) yoki iPhone (p) sarlavhalarini ishlatadi."
+            }
+          ],
+          "example": "skipfish -b p -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ip https://example.com"
+        },
+        "en": {
+          "summary": "Scans using headers consistent with iPhone.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Use headers consistent with MSIE / Firefox / iPhone."
+            }
+          ],
+          "example": "skipfish -b p -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ip https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP1J4B9N29ADPNK6X0T",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Maxsus HTTP sarlavha qo'shib skanerlash (-H)",
+        "en": "Append custom HTTP header (-H)"
+      },
+      "command": "skipfish -H X-Custom-Auth:token123 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_hdr https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha HTTP so'rovlarga maxsus sarlavha (header) qo'shadi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Barcha so'rovlarga maxsus HTTP sarlavha qo'shadi (name=val)."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "skipfish -H X-Custom-Auth:token123 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_hdr https://example.com"
+        },
+        "en": {
+          "summary": "Adds a custom HTTP header to all requests sent during the scan.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Append a custom HTTP header to all requests."
+            },
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "skipfish -H X-Custom-Auth:token123 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_hdr https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP1MW7AH4TDZJKJ2HMC",
+      "category": "authentication-and-access",
+      "title": {
+        "uz": "Yangi cookie larni qabul qilmasdan skanerlash (-N)",
+        "en": "Do not accept new cookies (-N)"
+      },
+      "command": "skipfish -N -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nocookie https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Server yuborgan yangi cookie larni saqlamasdan va qabul qilmasdan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Yangi cookie larni qabul qilmaydi."
+            }
+          ],
+          "example": "skipfish -N -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nocookie https://example.com"
+        },
+        "en": {
+          "summary": "Runs scan without accepting any new cookies from responses.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Do not accept any new cookies."
+            }
+          ],
+          "example": "skipfish -N -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nocookie https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP2MCED92QEG4CABPN0",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Maksimal so'rovlar sonini va ehtimollik ulushini belgilash",
+        "en": "Set max total requests and crawl probability (-r, -p)"
+      },
+      "command": "skipfish -r 50000 -p 50 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rp https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Yuboriladigan maksimal so'rovlar soni va crawl ehtimolligi foizini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Yuboriladigan maksimal umumiy so'rovlar soni."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tugun va havolalarni crawl qilish ehtimolligi foizi."
+            }
+          ],
+          "example": "skipfish -r 50000 -p 50 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rp https://example.com"
+        },
+        "en": {
+          "summary": "Limits total requests sent and sets node/link crawl probability percentage.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Max total number of requests to send (100000000)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Node and link crawl probability (100%)."
+            }
+          ],
+          "example": "skipfish -r 50000 -p 50 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rp https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP2RZ5J25WV42S8B8WD",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Maksimal crawl chuqurligini cheklash (-d)",
+        "en": "Limit maximum crawl depth (-d)"
+      },
+      "command": "skipfish -d 4 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_d4 https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Crawl daraxtining maksimal chuqurligini ko'rsatilgan qiymat bilan cheklaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl daraxtining maksimal chuqurligi (standart 16)."
+            }
+          ],
+          "example": "skipfish -d 4 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_d4 https://example.com"
+        },
+        "en": {
+          "summary": "Restricts how deep recursive crawling descends into paths.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maximum crawl tree depth (16)."
+            }
+          ],
+          "example": "skipfish -d 4 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_d4 https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP2SC9XDCKXPNQ7GACG",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Har tugundagi maksimal child va descendant sonini cheklash",
+        "en": "Limit max children and descendants per branch (-c, -x)"
+      },
+      "command": "skipfish -c 100 -x 1000 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cx https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Har tugunda indekslanadigan child va har tarmoqda descendant sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Har tugunda indekslanadigan maksimal child (standart 512)."
+            },
+            {
+              "flag": "-x",
+              "desc": "Har tarmoqda indekslanadigan maksimal descendant (standart 8192)."
+            }
+          ],
+          "example": "skipfish -c 100 -x 1000 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cx https://example.com"
+        },
+        "en": {
+          "summary": "Caps indexed children per node and descendants per branch during crawling.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Maximum children to index per node (512)."
+            },
+            {
+              "flag": "-x",
+              "desc": "Maximum descendants to index per branch (8192)."
+            }
+          ],
+          "example": "skipfish -c 100 -x 1000 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_cx https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP31WQ78YJ58XW5Q6EQ",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Faqat mos keluvchi URL larni kuzatish (-I)",
+        "en": "Follow only URLs matching a string (-I)"
+      },
+      "command": "skipfish -I /api/ -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_inc https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan satrga mos keluvchi URL manzillar bo'ylab harakatlanadi.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Faqat ko'rsatilgan satrga mos URL larni kuzatadi."
+            }
+          ],
+          "example": "skipfish -I /api/ -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_inc https://example.com"
+        },
+        "en": {
+          "summary": "Restricts crawling to URLs matching the specified string.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Only follow URLs matching 'string'."
+            }
+          ],
+          "example": "skipfish -I /api/ -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_inc https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP32MRJH7J8Y76VN3HS",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Muayyan satrga mos URL larni istisno qilish (-X)",
+        "en": "Exclude URLs matching a string (-X)"
+      },
+      "command": "skipfish -X /logout -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_exc https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan satr uchragan URL manzillarni crawl va skan doirasidan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Ko'rsatilgan satrga mos URL larni istisno qiladi."
+            }
+          ],
+          "example": "skipfish -X /logout -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_exc https://example.com"
+        },
+        "en": {
+          "summary": "Excludes URLs containing the given string from crawling.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Exclude URLs matching 'string'."
+            }
+          ],
+          "example": "skipfish -X /logout -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_exc https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP39E2BHBKM04CY1QEM",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Ko'rsatilgan parametrni fuzz qilmaslik (-K)",
+        "en": "Do not fuzz parameters with a given name (-K)"
+      },
+      "command": "skipfish -K csrf_token -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nok https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan nomdagi parametrlarni fuzz testlashdan o'tkazmaydi.",
+          "flags": [
+            {
+              "flag": "-K",
+              "desc": "Ko'rsatilgan nomdagi parametrlarni fuzz qilmaydi."
+            }
+          ],
+          "example": "skipfish -K csrf_token -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nok https://example.com"
+        },
+        "en": {
+          "summary": "Skips fuzzing parameters matching the specified name.",
+          "flags": [
+            {
+              "flag": "-K",
+              "desc": "Do not fuzz parameters named 'string'."
+            }
+          ],
+          "example": "skipfish -K csrf_token -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_nok https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP3PF2AC2EPFGA8EBJ5",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Seed qiymati bilan ehtimoliy skanni takrorlash (-q)",
+        "en": "Repeat probabilistic scan with a given seed (-q)"
+      },
+      "command": "skipfish -p 50 -q 1a2b3c4d -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_seed https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan hex seed qiymati yordamida ehtimoliy crawl natijasini takrorlanuvchi qiladi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Crawl ehtimolligi foizi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Ehtimoliy skanni berilgan seed bilan takrorlash (hex)."
+            }
+          ],
+          "example": "skipfish -p 50 -q 1a2b3c4d -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_seed https://example.com"
+        },
+        "en": {
+          "summary": "Repeats a probabilistic scan deterministically using a hex seed.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Node and link crawl probability (100%)."
+            },
+            {
+              "flag": "-q",
+              "desc": "Repeat probabilistic scan with given seed (hex)."
+            }
+          ],
+          "example": "skipfish -p 50 -q 1a2b3c4d -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_seed https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP409KRZN982SH505TK",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Boshqa domen bilan ishonchli rejimda ishlash (-B)",
+        "en": "Trust another domain without crawling it (-B)"
+      },
+      "command": "skipfish -B cdn.example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_b https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan domenni ishonchli deb hisoblaydi, lekin uni crawl qilmaydi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Boshqa domenga ishonadi, lekin crawl qilmaydi."
+            }
+          ],
+          "example": "skipfish -B cdn.example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_b https://example.com"
+        },
+        "en": {
+          "summary": "Treats another domain as trusted without following crawl links into it.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Trust, but do not crawl, another domain."
+            }
+          ],
+          "example": "skipfish -B cdn.example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_b https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP44P98BS0A690EC3H5",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "5xx joylashuvlarga tushmaslik va formalarni yubormaslik",
+        "en": "Skip 5xx locations and do not submit forms (-Z, -O)"
+      },
+      "command": "skipfish -Z -O -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_zo https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "5xx javob beruvchi yo'llarga chuqurlashmaydi va formalarni avtomatik yubormaydi.",
+          "flags": [
+            {
+              "flag": "-Z",
+              "desc": "5xx joylashuvlarga chuqurlashmaydi."
+            },
+            {
+              "flag": "-O",
+              "desc": "Hech qanday formani yubormaydi."
+            }
+          ],
+          "example": "skipfish -Z -O -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_zo https://example.com"
+        },
+        "en": {
+          "summary": "Avoids descending into 5xx paths and disables automatic form submission.",
+          "flags": [
+            {
+              "flag": "-Z",
+              "desc": "Do not descend into 5xx locations."
+            },
+            {
+              "flag": "-O",
+              "desc": "Do not submit any forms."
+            }
+          ],
+          "example": "skipfish -Z -O -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_zo https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP4PJYN1VY5GXHACYNT",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "Boshqa domendagi havolalarni ham crawl qilish (-D)",
+        "en": "Crawl cross-site links to another domain (-D)"
+      },
+      "command": "skipfish -D sub.example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_d https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan boshqa domenga o'tuvchi havolalarni ham crawl jarayoniga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Boshqa domenga o'tuvchi havolalarni crawl qiladi."
+            }
+          ],
+          "example": "skipfish -D sub.example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_d https://example.com"
+        },
+        "en": {
+          "summary": "Includes cross-site links pointing to the specified domain during crawling.",
+          "flags": [
+            {
+              "flag": "-D",
+              "desc": "Crawl cross-site links to another domain."
+            }
+          ],
+          "example": "skipfish -D sub.example.com -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_d https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP4SGWMZ7XVZCYXGQ2N",
+      "category": "crawl-scope-and-filtering",
+      "title": {
+        "uz": "HTML va boshqa hujjatlardan yangi havola izlamaslik (-P)",
+        "en": "Do not parse HTML to discover new links (-P)"
+      },
+      "command": "skipfish -P -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_noparse https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "HTML va boshqa kontentni tahlil qilib yangi havolalar topishni o'chiradi.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Yangi havolalarni topish uchun HTML va boshqalarni parse qilmaydi."
+            }
+          ],
+          "example": "skipfish -P -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_noparse https://example.com"
+        },
+        "en": {
+          "summary": "Disables parsing HTML and similar content to extract new links.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Do not parse HTML, etc, to find new links."
+            }
+          ],
+          "example": "skipfish -P -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_noparse https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP516DWXBXCSEDDTJYK",
+      "category": "dictionary-and-signatures",
+      "title": {
+        "uz": "Qo'shimcha read-only lug'at bilan skanerlash (-S)",
+        "en": "Load supplemental read-only wordlist (-S)"
+      },
+      "command": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -S /usr/share/skipfish/dictionaries/minimal.wl -o /tmp/sf_supp https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy read-write lug'at bilan birga qo'shimcha read-only wordlist yuklaydi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist fayli."
+            },
+            {
+              "flag": "-S",
+              "desc": "Qo'shimcha read-only wordlist yuklaydi."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -S /usr/share/skipfish/dictionaries/minimal.wl -o /tmp/sf_supp https://example.com"
+        },
+        "en": {
+          "summary": "Uses a supplemental read-only dictionary alongside the main read-write wordlist.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Use a specified read-write wordlist (required)."
+            },
+            {
+              "flag": "-S",
+              "desc": "Load a supplemental read-only wordlist."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -S /usr/share/skipfish/dictionaries/minimal.wl -o /tmp/sf_supp https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP5DW70WQQ6ZP08BEBN",
+      "category": "dictionary-and-signatures",
+      "title": {
+        "uz": "Yangi kalit so'zlarni avto-o'rganmaslik va kengaytmalarni fuzz qilmaslik",
+        "en": "Disable auto-learning and extension brute-force (-L, -Y)"
+      },
+      "command": "skipfish -L -Y -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ly https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Sayt uchun yangi kalit so'zlarni avtomatik o'rganish va katalog brute-force da kengaytmalarni fuzz qilishni o'chiradi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Sayt uchun yangi kalit so'zlarni avto-o'rganmaydi."
+            },
+            {
+              "flag": "-Y",
+              "desc": "Katalog brute-force da kengaytmalarni fuzz qilmaydi."
+            }
+          ],
+          "example": "skipfish -L -Y -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ly https://example.com"
+        },
+        "en": {
+          "summary": "Disables automatic keyword learning and extension fuzzing during directory brute-force.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Do not auto-learn new keywords for the site."
+            },
+            {
+              "flag": "-Y",
+              "desc": "Do not fuzz extensions in directory brute-force."
+            }
+          ],
+          "example": "skipfish -L -Y -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_ly https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP6CBGA2A79QW9D2N2V",
+      "category": "dictionary-and-signatures",
+      "title": {
+        "uz": "Eski so'zlarni tozalash va kalit taxminlar limitini sozlash",
+        "en": "Purge aged words and limit keyword guesses (-R, -G)"
+      },
+      "command": "skipfish -R 3 -G 128 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rg https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan skan yoshidan oshgan so'zlarni tozalaydi va saqlanadigan taxminlar sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Ko'rsatilgan skan oldin urilgan so'zlarni tozalaydi."
+            },
+            {
+              "flag": "-G",
+              "desc": "Saqlanadigan maksimal kalit so'z taxminlari soni."
+            }
+          ],
+          "example": "skipfish -R 3 -G 128 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rg https://example.com"
+        },
+        "en": {
+          "summary": "Purges words older than the given scan age and caps kept keyword guesses.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Purge words hit more than 'age' scans ago."
+            },
+            {
+              "flag": "-G",
+              "desc": "Maximum number of keyword guesses to keep (256)."
+            }
+          ],
+          "example": "skipfish -R 3 -G 128 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_rg https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP73FDMAMAWF34PS2Q2",
+      "category": "dictionary-and-signatures",
+      "title": {
+        "uz": "Forma avto-to'ldirish qoidasi va signatura fayli bilan skanerlash",
+        "en": "Add form auto-fill rule and load signatures (-T, -z)"
+      },
+      "command": "skipfish -T email=test@example.com -z /etc/skipfish/skipfish.sig -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_tz https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Forma maydonlari uchun avto-to'ldirish qoidasini qo'shadi va maxsus signatura faylini yuklaydi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Yangi forma avto-to'ldirish qoidasini qo'shadi (name=val)."
+            },
+            {
+              "flag": "-z",
+              "desc": "Ko'rsatilgan fayldan signaturalarni yuklaydi."
+            }
+          ],
+          "example": "skipfish -T email=test@example.com -z /etc/skipfish/skipfish.sig -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_tz https://example.com"
+        },
+        "en": {
+          "summary": "Adds a form auto-fill rule and loads detection signatures from a file.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Add new form auto-fill rule."
+            },
+            {
+              "flag": "-z",
+              "desc": "Load signatures from this file."
+            }
+          ],
+          "example": "skipfish -T email=test@example.com -z /etc/skipfish/skipfish.sig -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_tz https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP824YXASR0WM92NB2F",
+      "category": "reporting-and-logging",
+      "title": {
+        "uz": "Mixed content, kesh farqlari va tashqi havolalarni loglash",
+        "en": "Log mixed content, cache mismatches, and external URLs (-M, -E, -U)"
+      },
+      "command": "skipfish -M -E -U -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_meu https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Mixed content ogohlantirishlari, HTTP kesh mos kelmasliklari va topilgan tashqi URL/email larni loglaydi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Mixed content / SSL bo'lmagan parollar haqida ogohlantirishlarni loglaydi."
+            },
+            {
+              "flag": "-E",
+              "desc": "HTTP/1.0 / HTTP/1.1 kesh mos kelmasliklarini loglaydi."
+            },
+            {
+              "flag": "-U",
+              "desc": "Ko'rilgan barcha tashqi URL va email larni loglaydi."
+            }
+          ],
+          "example": "skipfish -M -E -U -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_meu https://example.com"
+        },
+        "en": {
+          "summary": "Logs mixed content warnings, HTTP cache intent mismatches, and external URLs/emails.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Log warnings about mixed content / non-SSL passwords."
+            },
+            {
+              "flag": "-E",
+              "desc": "Log all HTTP/1.0 / HTTP/1.1 caching intent mismatches."
+            },
+            {
+              "flag": "-U",
+              "desc": "Log all external URLs and e-mails seen."
+            }
+          ],
+          "example": "skipfish -M -E -U -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_meu https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP83TGT0JG1HWP5V86Y",
+      "category": "reporting-and-logging",
+      "title": {
+        "uz": "Takroriy tugunlarni yashirib batafsil runtime log bilan skanerlash",
+        "en": "Suppress duplicate nodes with verbose runtime logging (-Q, -v)"
+      },
+      "command": "skipfish -Q -v -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_qv https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Hisobotda takroriy tugunlarni olib tashlaydi va stderr ga ish jarayoni loglarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-Q",
+              "desc": "Hisobotlarda takroriy tugunlarni butunlay bostiradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Runtime loglashni yoqadi (stderr ga)."
+            }
+          ],
+          "example": "skipfish -Q -v -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_qv https://example.com"
+        },
+        "en": {
+          "summary": "Suppresses duplicate report nodes while enabling verbose runtime logging to stderr.",
+          "flags": [
+            {
+              "flag": "-Q",
+              "desc": "Completely suppress duplicate nodes in reports."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enable runtime logging (to stderr)."
+            }
+          ],
+          "example": "skipfish -Q -v -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_qv https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QP939K5CNGRAKBSFTS0",
+      "category": "reporting-and-logging",
+      "title": {
+        "uz": "Real vaqt statistikasini o'chirib sokin rejimda ishlash (-u)",
+        "en": "Run quietly without realtime progress stats (-u)"
+      },
+      "command": "skipfish -u -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_quiet https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Real vaqt statistika chiqishini o'chirib skanerlashni sokin rejimda bajaradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Real vaqt progress statistikasini o'chiradi."
+            }
+          ],
+          "example": "skipfish -u -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_quiet https://example.com"
+        },
+        "en": {
+          "summary": "Disables realtime progress stats for cleaner non-interactive output.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Be quiet, disable realtime progress stats."
+            }
+          ],
+          "example": "skipfish -u -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_quiet https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QPACF0NEZD6FAFGPCBX",
+      "category": "performance-and-timing",
+      "title": {
+        "uz": "Ulanishlar va timeout parametrlarini sozlash",
+        "en": "Tune simultaneous connections and timeouts (-g, -m, -t, -w, -i)"
+      },
+      "command": "skipfish -g 20 -m 5 -t 15 -w 8 -i 8 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_perf https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Global va host ulanish limitlari hamda so'rov/I/O/idle timeout qiymatlarini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Global maksimal parallel TCP ulanishlar soni (standart 40)."
+            },
+            {
+              "flag": "-m",
+              "desc": "Har target IP uchun maksimal parallel ulanishlar (standart 10)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Umumiy so'rov-javob timeout (soniya)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Alohida tarmoq I/O timeout (soniya)."
+            },
+            {
+              "flag": "-i",
+              "desc": "Bo'sh turgan HTTP ulanishlar timeout (soniya)."
+            }
+          ],
+          "example": "skipfish -g 20 -m 5 -t 15 -w 8 -i 8 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_perf https://example.com"
+        },
+        "en": {
+          "summary": "Configures global/per-host connection limits and request, I/O, and idle timeouts.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Max simultaneous TCP connections, global (40)."
+            },
+            {
+              "flag": "-m",
+              "desc": "Max simultaneous connections, per target IP (10)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Total request response timeout (20 s)."
+            },
+            {
+              "flag": "-w",
+              "desc": "Individual network I/O timeout (10 s)."
+            },
+            {
+              "flag": "-i",
+              "desc": "Timeout on idle HTTP connections (10 s)."
+            }
+          ],
+          "example": "skipfish -g 20 -m 5 -t 15 -w 8 -i 8 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_perf https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QPAG6JZ3QSAXE22YFJJ",
+      "category": "performance-and-timing",
+      "title": {
+        "uz": "Ketma-ket xato limiti, javob hajmi va binar javoblarni saqlamaslik",
+        "en": "Set max failures, response size limit, and skip binary bodies (-f, -s, -e)"
+      },
+      "command": "skipfish -f 50 -s 200000 -e -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_fse https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ketma-ket HTTP xatolar chegarasi, maksimal javob hajmini belgilaydi va binar javoblarni hisobotda saqlamaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Ketma-ket HTTP xatolar maksimal soni (standart 100)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Javob hajmi chegarasi (baytlarda, standart 400000)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Hisobot uchun binar javoblarni saqlamaydi."
+            }
+          ],
+          "example": "skipfish -f 50 -s 200000 -e -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_fse https://example.com"
+        },
+        "en": {
+          "summary": "Sets consecutive HTTP error limit and response size cap while omitting binary responses from reports.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Max number of consecutive HTTP errors (100)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Response size limit (400000 B)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Do not keep binary responses for reporting."
+            }
+          ],
+          "example": "skipfish -f 50 -s 200000 -e -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_fse https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F3QPBSC4YDQB29FS4KCTT",
+      "category": "performance-and-timing",
+      "title": {
+        "uz": "Sekundiga maksimal so'rovlar va davomiylik bilan skanerlash (-l, -k)",
+        "en": "Throttle request rate and stop after duration (-l, -k)"
+      },
+      "command": "skipfish -l 10 -k 00:30:00 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_lk https://example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Sekundiga maksimal so'rovlar tezligini cheklaydi va ko'rsatilgan davomiylikdan (h:m:s) keyin to'xtaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Sekundiga maksimal so'rovlar soni."
+            },
+            {
+              "flag": "-k",
+              "desc": "Ko'rsatilgan davomiylikdan keyin skanerlashni to'xtatadi (h:m:s)."
+            }
+          ],
+          "example": "skipfish -l 10 -k 00:30:00 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_lk https://example.com"
+        },
+        "en": {
+          "summary": "Caps requests per second and stops scanning after the specified h:m:s duration.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Max requests per second (0.000000)."
+            },
+            {
+              "flag": "-k",
+              "desc": "Stop scanning after the given duration h:m:s."
+            }
+          ],
+          "example": "skipfish -l 10 -k 00:30:00 -W /usr/share/skipfish/dictionaries/complete.wl -o /tmp/sf_lk https://example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91F4NY2897QYFR7C8QRE5AQ",
+      "category": "info-and-basic-scans",
+      "title": {
+        "uz": "Asosiy veb-skanerlashni boshlash",
+        "en": "Run basic web application scan"
+      },
+      "command": "skipfish -W {{FILE}} -o {{OUTPUT}} {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan wordlist va chiqish katalogi bilan URL saytni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist fayli (majburiy)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish katalogi (majburiy)."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o ./sf_out https://example.com"
+        },
+        "en": {
+          "summary": "Scans a target URL using a wordlist and writes output to a directory.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Read-write wordlist (required)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory (required)."
+            }
+          ],
+          "example": "skipfish -W /usr/share/skipfish/dictionaries/complete.wl -o ./sf_out https://example.com"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    }
+  ]
+}
