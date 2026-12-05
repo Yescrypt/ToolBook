@@ -1,0 +1,1022 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "email2phonenumber",
+    "name": "email2phonenumber",
+    "section": "recon",
+    "description": {
+      "uz": "Elektron pochta manzili orqali nishonning telefon raqamini OSINT usullari (scrape, generate, bruteforce) bilan aniqlash vositasi.",
+      "en": "OSINT tool to discover a target's phone number using their email address via scraping, numbering-plan generation, and bruteforce techniques."
+    },
+    "homepage": "https://www.kali.org/tools/email2phonenumber/#email2phonenumber-1",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "udo apt install email2phonenumber -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "general-and-help",
+      "order": 10,
+      "name": {
+        "uz": "Umumiy va yordam",
+        "en": "General and Help"
+      }
+    },
+    {
+      "slug": "general-and-plugins",
+      "order": 10,
+      "name": {
+        "uz": "Umumiy va plaginlar",
+        "en": "General and Plugins"
+      }
+    },
+    {
+      "slug": "email-harvesting",
+      "order": 20,
+      "name": {
+        "uz": "Email yig'ish",
+        "en": "Email Harvesting"
+      }
+    },
+    {
+      "slug": "scrape-workflows",
+      "order": 20,
+      "name": {
+        "uz": "Scrape buyruqlari",
+        "en": "Scrape Workflows"
+      }
+    },
+    {
+      "slug": "generate-workflows",
+      "order": 30,
+      "name": {
+        "uz": "Generate buyruqlari",
+        "en": "Generate Workflows"
+      }
+    },
+    {
+      "slug": "output-and-saving",
+      "order": 30,
+      "name": {
+        "uz": "Natijani saqlash va chiqish",
+        "en": "Output and Saving"
+      }
+    },
+    {
+      "slug": "bruteforce-workflows",
+      "order": 40,
+      "name": {
+        "uz": "Bruteforce buyruqlari",
+        "en": "Bruteforce Workflows"
+      }
+    },
+    {
+      "slug": "network-and-evasion",
+      "order": 40,
+      "name": {
+        "uz": "Proksi va so'rov sozlamalari",
+        "en": "Proxy and Request Options"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M91BPFPQQQW2MVK2VJT3ZAWF",
+      "category": "general-and-plugins",
+      "title": {
+        "uz": "Yordam menyusini ko'rish",
+        "en": "Show help menu"
+      },
+      "command": "emailharvester -h",
+      "explanation": {
+        "uz": {
+          "summary": "Buyruq opsiyalari ro'yxatini ko'rsatadi. Birinchi marta ishlatishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini chiqaradi."
+            }
+          ],
+          "example": "emailharvester -h"
+        },
+        "en": {
+          "summary": "Displays available CLI options. Useful when getting started.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "emailharvester -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPQX20W7K6EBW03ACPK",
+      "category": "general-and-plugins",
+      "title": {
+        "uz": "Mavjud plaginlarni ro'yxatlash",
+        "en": "List available plugins"
+      },
+      "command": "emailharvester -p",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud qidiruv va platforma plaginlarini ko'rsatadi. -e yoki -r flaglarini tanlashda kerak.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Mavjud plaginlar ro'yxatini chiqaradi."
+            }
+          ],
+          "example": "emailharvester -p"
+        },
+        "en": {
+          "summary": "Lists all available search and platform plugins. Helpful before choosing -e or -r options.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Lists available plugins."
+            }
+          ],
+          "example": "emailharvester -p"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPR67MMFRDERRE618K1",
+      "category": "email-harvesting",
+      "title": {
+        "uz": "Tanlangan plagin (engine) bilan email qidirish",
+        "en": "Search emails using a specific engine plugin"
+      },
+      "command": "emailharvester -d {{DOMAIN}} -e google",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan plagin orqali qidiruv bajaradi. Muayyan manbaga yo'naltirilgan tekshiruvda kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            },
+            {
+              "flag": "-e",
+              "desc": "Qidiruv plagini nomi."
+            }
+          ],
+          "example": "emailharvester -d example.com -e google"
+        },
+        "en": {
+          "summary": "Runs collection using a specified search plugin. Useful for targeted source checks.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engine plugin to use."
+            }
+          ],
+          "example": "emailharvester -d example.com -e google"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPRFFBX6FR9Q99NR06C",
+      "category": "email-harvesting",
+      "title": {
+        "uz": "Domen bo'yicha standart email qidirish",
+        "en": "Default email search for a domain"
+      },
+      "command": "emailharvester -d {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun ochiq manbalardan elektron pochta manzillarini yig'adi. Dastlabki razvedkada kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            }
+          ],
+          "example": "emailharvester -d example.com"
+        },
+        "en": {
+          "summary": "Collects email addresses associated with a target domain. Useful during initial reconnaissance.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            }
+          ],
+          "example": "emailharvester -d example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPS62VEAVQZBFK1WN4X",
+      "category": "email-harvesting",
+      "title": {
+        "uz": "Ayrim plaginlarni chiqarib tashlab qidirish",
+        "en": "Exclude specific plugins during search"
+      },
+      "command": "emailharvester -d {{DOMAIN}} -e all -r google,twitter",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha manbalar ichidan ko'rsatilgan plaginlarni o'chirib qidiradi. Cheklangan yoki sekin manbalarni chetlab o'tishda kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            },
+            {
+              "flag": "-e",
+              "desc": "Plagin rejimi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Chiqarib tashlanadigan plaginlar."
+            }
+          ],
+          "example": "emailharvester -d example.com -e all -r google,twitter"
+        },
+        "en": {
+          "summary": "Excludes listed plugins while running across sources. Useful when skipping noisy or restricted engines.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            },
+            {
+              "flag": "-e",
+              "desc": "Search engine plugin selection."
+            },
+            {
+              "flag": "-r",
+              "desc": "Plugins to exclude."
+            }
+          ],
+          "example": "emailharvester -d example.com -e all -r google,twitter"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPSERFE67J7AA3M2DVH",
+      "category": "email-harvesting",
+      "title": {
+        "uz": "Natijalar sonini cheklab qidirish",
+        "en": "Limit the number of search results"
+      },
+      "command": "emailharvester -d {{DOMAIN}} -l 50",
+      "explanation": {
+        "uz": {
+          "summary": "Qidiruv natijalari sonini belgilangan limit bilan cheklaydi. Tezroq tekshiruv o'tkazishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            },
+            {
+              "flag": "-l",
+              "desc": "Natijalar maksimal chegarasi."
+            }
+          ],
+          "example": "emailharvester -d example.com -l 50"
+        },
+        "en": {
+          "summary": "Caps result volume to a specified limit. Helpful for quicker lookups.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            },
+            {
+              "flag": "-l",
+              "desc": "Limit number of results."
+            }
+          ],
+          "example": "emailharvester -d example.com -l 50"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPTA9P64J2DA8T0X1DA",
+      "category": "output-and-saving",
+      "title": {
+        "uz": "Natijalarni TXT va XML fayllarga saqlash",
+        "en": "Save results to TXT and XML files"
+      },
+      "command": "emailharvester -d {{DOMAIN}} -s {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan manzillarni TXT va XML formatlarida faylga saqlaydi. Hisobot va keyingi tahlil uchun kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            },
+            {
+              "flag": "-s",
+              "desc": "Saqlash fayli nomi/yo'li."
+            }
+          ],
+          "example": "emailharvester -d example.com -s emails_out"
+        },
+        "en": {
+          "summary": "Exports harvested results to both TXT and XML files. Useful for reporting and downstream processing.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            },
+            {
+              "flag": "-s",
+              "desc": "Output file base path for TXT and XML."
+            }
+          ],
+          "example": "emailharvester -d example.com -s emails_out"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPTX4XT20DA47N4GR71",
+      "category": "output-and-saving",
+      "title": {
+        "uz": "Terminalga chiqarmasdan faylga saqlash",
+        "en": "Save results without printing to terminal"
+      },
+      "command": "emailharvester -d {{DOMAIN}} -s {{OUTPUT}} --noprint",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni ekranga chiqarmasdan faylga yozadi. Katta natijalarda terminalni toza saqlashda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            },
+            {
+              "flag": "-s",
+              "desc": "Chiqish fayli."
+            },
+            {
+              "flag": "--noprint",
+              "desc": "Terminalga chop etishni o'chiradi."
+            }
+          ],
+          "example": "emailharvester -d example.com -s emails_out --noprint"
+        },
+        "en": {
+          "summary": "Writes output to files without printing entries to stdout. Helpful for cleaner automated runs.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            },
+            {
+              "flag": "-s",
+              "desc": "Output file base path."
+            },
+            {
+              "flag": "--noprint",
+              "desc": "Suppresses terminal output."
+            }
+          ],
+          "example": "emailharvester -d example.com -s emails_out --noprint"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BPFPVT4CB2PWEWMHSHNVY",
+      "category": "network-and-evasion",
+      "title": {
+        "uz": "Proksi server va maxsus User-Agent bilan qidirish",
+        "en": "Search using a proxy server and custom User-Agent"
+      },
+      "command": "emailharvester -d {{DOMAIN}} -x http://10.0.0.1:8080 -u \"Mozilla/5.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni proksi orqali yuboradi va User-Agent sarlavhasini o'zgartiradi. Tarmoq sozlamalari talab qilganda kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Qidiriladigan domen."
+            },
+            {
+              "flag": "-x",
+              "desc": "Proksi server manzili."
+            },
+            {
+              "flag": "-u",
+              "desc": "User-Agent satri."
+            }
+          ],
+          "example": "emailharvester -d example.com -x http://10.0.0.1:8080 -u \"Mozilla/5.0\""
+        },
+        "en": {
+          "summary": "Routes requests through a proxy and sets a custom User-Agent header. Useful when adapting network egress settings.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Domain to search."
+            },
+            {
+              "flag": "-x",
+              "desc": "Proxy server URL."
+            },
+            {
+              "flag": "-u",
+              "desc": "Custom User-Agent string."
+            }
+          ],
+          "example": "emailharvester -d example.com -x http://10.0.0.1:8080 -u \"Mozilla/5.0\""
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QJ5JZ3Y63WD3P7K1CD",
+      "category": "scrape-workflows",
+      "title": {
+        "uz": "Scrape subkomandasi yordamini ko'rish",
+        "en": "Show scrape subcommand help"
+      },
+      "command": "email2phonenumber scrape -h",
+      "explanation": {
+        "uz": {
+          "summary": "Scrape rejimining parametrlarini ko'rsatadi. Kerakli argumentlarni aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "scrape",
+              "desc": "Scrape rejimini tanlaydi."
+            },
+            {
+              "flag": "-h",
+              "desc": "Subkomanda yordamini chiqaradi."
+            }
+          ],
+          "example": "email2phonenumber scrape -h"
+        },
+        "en": {
+          "summary": "Displays options for the scrape mode. Helpful when checking required arguments.",
+          "flags": [
+            {
+              "flag": "scrape",
+              "desc": "Selects scrape subcommand."
+            },
+            {
+              "flag": "-h",
+              "desc": "Shows subcommand help."
+            }
+          ],
+          "example": "email2phonenumber scrape -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QJC8WSRN8WA4BMB0M4",
+      "category": "general-and-help",
+      "title": {
+        "uz": "Asosiy yordam menyusini ko'rsatish",
+        "en": "Show main help menu"
+      },
+      "command": "email2phonenumber -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy buyruqlar va opsiyalar ro'yxatini chiqaradi. Vosita tuzilmasini ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "email2phonenumber -h"
+        },
+        "en": {
+          "summary": "Displays top-level subcommands and options. Useful when inspecting CLI usage.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "email2phonenumber -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QJHG7VFCDNCEE5W92H",
+      "category": "scrape-workflows",
+      "title": {
+        "uz": "Bitta email bo'yicha scrape ishga tushirish",
+        "en": "Run scrape for a single email"
+      },
+      "command": "email2phonenumber scrape -e {{USER}}@example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan email manzili uchun scrape rejimini ishga tushiradi. Ochiq raqam belgilarini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "scrape",
+              "desc": "Scrape rejimini ishga tushiradi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Tekshiriladigan email manzili."
+            }
+          ],
+          "example": "email2phonenumber scrape -e user@example.com"
+        },
+        "en": {
+          "summary": "Executes scrape mode for a target email address. Useful for checking exposed digit hints.",
+          "flags": [
+            {
+              "flag": "scrape",
+              "desc": "Runs scrape workflow."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email address."
+            }
+          ],
+          "example": "email2phonenumber scrape -e user@example.com"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QK70KGKQ8A1PNS6D1S",
+      "category": "generate-workflows",
+      "title": {
+        "uz": "Generatsiya qilingan raqamlarni faylga saqlash",
+        "en": "Save generated numbers to an output file"
+      },
+      "command": "email2phonenumber generate -c 1 -a 212 > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yaratilgan telefon raqamlari ro'yxatini faylga yozadi. Keyingi bosqichlarda qayta ishlatish uchun qulay.",
+          "flags": [
+            {
+              "flag": "generate",
+              "desc": "Raqam generatsiyasini bajaradi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Mamlakat kodi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Hudud kodi."
+            }
+          ],
+          "example": "email2phonenumber generate -c 1 -a 212 > numbers.txt"
+        },
+        "en": {
+          "summary": "Writes generated phone numbers to a file. Helpful for storing candidate lists.",
+          "flags": [
+            {
+              "flag": "generate",
+              "desc": "Generates candidate numbers."
+            },
+            {
+              "flag": "-c",
+              "desc": "Country code."
+            },
+            {
+              "flag": "-a",
+              "desc": "Area code."
+            }
+          ],
+          "example": "email2phonenumber generate -c 1 -a 212 > numbers.txt"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QKM3T0ES1YGK72G438",
+      "category": "scrape-workflows",
+      "title": {
+        "uz": "Scrape natijasini faylga yo'naltirish",
+        "en": "Redirect scrape output to a file"
+      },
+      "command": "email2phonenumber scrape -e {{USER}}@example.com > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Scrape natijasini faylga saqlaydi. Keyinchalik tahlil qilish uchun qulay.",
+          "flags": [
+            {
+              "flag": "scrape",
+              "desc": "Scrape rejimini tanlaydi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email manzili."
+            }
+          ],
+          "example": "email2phonenumber scrape -e user@example.com > scrape_result.txt"
+        },
+        "en": {
+          "summary": "Saves scrape output to a file. Helpful for later review and correlation.",
+          "flags": [
+            {
+              "flag": "scrape",
+              "desc": "Selects scrape mode."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email address."
+            }
+          ],
+          "example": "email2phonenumber scrape -e user@example.com > scrape_result.txt"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QKSMS698GJKAJ1M86Y",
+      "category": "generate-workflows",
+      "title": {
+        "uz": "Generate subkomandasi yordamini ko'rish",
+        "en": "Show generate subcommand help"
+      },
+      "command": "email2phonenumber generate -h",
+      "explanation": {
+        "uz": {
+          "summary": "Raqam generatsiyasi parametrlarini ko'rsatadi. Kod va format sozlamalarini ko'rishda kerak.",
+          "flags": [
+            {
+              "flag": "generate",
+              "desc": "Generate rejimini tanlaydi."
+            },
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "email2phonenumber generate -h"
+        },
+        "en": {
+          "summary": "Displays options for number generation mode. Useful when checking numbering-plan inputs.",
+          "flags": [
+            {
+              "flag": "generate",
+              "desc": "Selects generate subcommand."
+            },
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "email2phonenumber generate -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QKTYWHQGSMDG7H7KE8",
+      "category": "generate-workflows",
+      "title": {
+        "uz": "Area kodi bo'yicha raqamlar ro'yxatini yaratish",
+        "en": "Generate phone numbers for an area code"
+      },
+      "command": "email2phonenumber generate -c 1 -a 212",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan davlat va hudud kodi asosida raqamlar ro'yxatini tuzadi. Ro'yxat tayyorlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "generate",
+              "desc": "Raqam generatsiyasini ishga tushiradi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Mamlakat kodi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Hudud (area) kodi."
+            }
+          ],
+          "example": "email2phonenumber generate -c 1 -a 212"
+        },
+        "en": {
+          "summary": "Builds candidate numbers from country and area codes. Useful for preparing structured number lists.",
+          "flags": [
+            {
+              "flag": "generate",
+              "desc": "Runs number generation."
+            },
+            {
+              "flag": "-c",
+              "desc": "Country code."
+            },
+            {
+              "flag": "-a",
+              "desc": "Area code."
+            }
+          ],
+          "example": "email2phonenumber generate -c 1 -a 212"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QM0PPQV6DKMGQZGS09",
+      "category": "bruteforce-workflows",
+      "title": {
+        "uz": "Raqamlar ro'yxati bilan bruteforce tekshiruvi",
+        "en": "Run bruteforce check against a phone list"
+      },
+      "command": "email2phonenumber bruteforce -e {{USER}}@example.com -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan email va telefon raqamlari fayli asosida tekshiruv o'tkazadi. Moslikni aniqlashda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Bruteforce rejimini ishga tushiradi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email manzili."
+            },
+            {
+              "flag": "-f",
+              "desc": "Telefon raqamlari ro'yxati fayli."
+            }
+          ],
+          "example": "email2phonenumber bruteforce -e user@example.com -f numbers.txt"
+        },
+        "en": {
+          "summary": "Checks a number list against a target email address. Useful for correlating candidate entries.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Runs bruteforce workflow."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email address."
+            },
+            {
+              "flag": "-f",
+              "desc": "Input file containing phone numbers."
+            }
+          ],
+          "example": "email2phonenumber bruteforce -e user@example.com -f numbers.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QM5KTVBY01GXA5V77Z",
+      "category": "bruteforce-workflows",
+      "title": {
+        "uz": "Bruteforce subkomandasi yordamini ko'rish",
+        "en": "Show bruteforce subcommand help"
+      },
+      "command": "email2phonenumber bruteforce -h",
+      "explanation": {
+        "uz": {
+          "summary": "Bruteforce rejimi parametrlarini ko'rsatadi. Ro'yxat va email argumentlarini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Bruteforce rejimini tanlaydi."
+            },
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "email2phonenumber bruteforce -h"
+        },
+        "en": {
+          "summary": "Displays options for bruteforce mode. Useful when reviewing input flags.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Selects bruteforce subcommand."
+            },
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "email2phonenumber bruteforce -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91BT7QMVJZKBHJKDX7EVEKN",
+      "category": "bruteforce-workflows",
+      "title": {
+        "uz": "Bruteforce natijasini faylga saqlash",
+        "en": "Save bruteforce output to a file"
+      },
+      "command": "email2phonenumber bruteforce -e {{USER}}@example.com -f {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bruteforce tekshiruvi natijalarini faylga yozadi. Hisobot yoki keyingi tahlil uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Bruteforce rejimini tanlaydi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email manzili."
+            },
+            {
+              "flag": "-f",
+              "desc": "Telefon raqamlari fayli."
+            }
+          ],
+          "example": "email2phonenumber bruteforce -e user@example.com -f numbers.txt > brute_out.txt"
+        },
+        "en": {
+          "summary": "Writes bruteforce findings to an output file. Useful for logging and later analysis.",
+          "flags": [
+            {
+              "flag": "bruteforce",
+              "desc": "Selects bruteforce mode."
+            },
+            {
+              "flag": "-e",
+              "desc": "Target email address."
+            },
+            {
+              "flag": "-f",
+              "desc": "Phone numbers input file."
+            }
+          ],
+          "example": "email2phonenumber bruteforce -e user@example.com -f numbers.txt > brute_out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    }
+  ]
+}
