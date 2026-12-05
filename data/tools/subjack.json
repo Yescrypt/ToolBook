@@ -19,6 +19,10 @@
     ],
     "install": [
       {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install subjack -y"
+      },
+      {
         "method": "go",
         "command": "go install github.com/haccer/subjack@latest"
       }
@@ -34,6 +38,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "domain-and-list-scans",
+      "order": 10,
+      "name": {
+        "uz": "Domen va ro'yxat skanerlari",
+        "en": "Domain and List Scans"
+      }
+    },
+    {
+      "slug": "tuning-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Sozlash va chiqish",
+        "en": "Tuning and Output"
+      }
+    },
+    {
+      "slug": "pipelines",
+      "order": 30,
+      "name": {
+        "uz": "Pipeline va integratsiya",
+        "en": "Pipelines and Integration"
       }
     }
   ],
@@ -64,6 +92,860 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M912PYK6Q5QFE3TQZFB188HZ",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Bitta domen bo'yicha subdomain takeover tekshiruvi",
+        "en": "Check a single domain for subdomain takeover"
+      },
+      "command": "subjack -d {{DOMAIN}} -ssl -v",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan domen uchun HTTPS orqali tekshiruv o'tkazib, batafsil natija chiqaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishlarini majburlaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Har bir so'rov bo'yicha batafsil ma'lumot chiqaradi."
+            }
+          ],
+          "example": "subjack -d sub.example.com -ssl -v"
+        },
+        "en": {
+          "summary": "Tests a target domain using HTTPS and prints detailed request status.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-v",
+              "desc": "Displays detailed information per request."
+            }
+          ],
+          "example": "subjack -d sub.example.com -ssl -v"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912PYK6YNWH21MZZRZJ660B",
+      "category": "basics",
+      "title": {
+        "uz": "subjack yordam menyusini ko'rsatish",
+        "en": "Display subjack help options"
+      },
+      "command": "subjack -h",
+      "explanation": {
+        "uz": {
+          "summary": "subjack buyrug'ining mavjud bayroqlari va sintaksisini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini ko'rsatadi."
+            }
+          ],
+          "example": "subjack -h"
+        },
+        "en": {
+          "summary": "Prints available subjack flags and usage syntax.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help output."
+            }
+          ],
+          "example": "subjack -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912PYK7BQSQH6DKJPJZW4T7",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Subdomenlar ro'yxatini SSL va o'lik CNAME bayrog'i bilan tekshirish",
+        "en": "Scan a subdomain list with SSL and dead CNAME flag"
+      },
+      "command": "subjack -w {{FILE}} -t 20 -ssl -m -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi subdomenlarni 20 oqimda tekshiradi, o'lik CNAME yozuvlarini belgilaydi va natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishlarini ishlatadi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Yaroqli, ammo o'lik CNAME yozuvlarini belgilaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan chiqish fayli."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 20 -ssl -m -o takeover.txt"
+        },
+        "en": {
+          "summary": "Scans subdomains from a file with 20 threads over HTTPS, flags dead CNAME records, and saves output.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-m",
+              "desc": "Flags dead records with valid CNAME entries."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 20 -ssl -m -o takeover.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912PYK7SNQ8A0PFSAG77H32",
+      "category": "pipelines",
+      "title": {
+        "uz": "Takroriy subdomenlarni tozalab subjack bilan tekshirish va natijani saqlash",
+        "en": "Deduplicate subdomains and scan with subjack into a file"
+      },
+      "command": "sort -u {{FILE}} -o {{FILE}} && subjack -w {{FILE}} -t 25 -ssl -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kiruvchi fayldagi takroriy subdomenlarni olib tashlaydi va subjack yordamida tekshirib natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Tozalangan subdomenlar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishlarini ishlatadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "sort -u subs.txt -o subs.txt && subjack -w subs.txt -t 25 -ssl -o found.txt"
+        },
+        "en": {
+          "summary": "Deduplicates subdomains in place and runs subjack over HTTPS, saving results to an output file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output results to file."
+            }
+          ],
+          "example": "sort -u subs.txt -o subs.txt && subjack -w subs.txt -t 25 -ssl -o found.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912PYK7Z91TR90N1HPTAS1J",
+      "category": "tuning-and-output",
+      "title": {
+        "uz": "Maxsus fingerprint fayli va barcha URL'larga so'rov bilan tekshirish",
+        "en": "Scan with custom fingerprints and request all URLs"
+      },
+      "command": "subjack -w {{FILE}} -c {{FILE}} -a -timeout 15 -o {{OUTPUT}}.json",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus fingerprint fayli va barcha URL'larga so'rov yuborish rejimi bilan tekshirib, JSON natija yaratadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar fayli."
+            },
+            {
+              "flag": "-c",
+              "desc": "Fingerprint konfiguratsiya fayli yo'li."
+            },
+            {
+              "flag": "-a",
+              "desc": "Faqat CNAME emas, barcha URL'larga so'rov yuboradi."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Ulanish kutish vaqti (soniyada)."
+            },
+            {
+              "flag": "-o",
+              "desc": "JSON formatida natija yoziladigan fayl."
+            }
+          ],
+          "example": "subjack -w subs.txt -c fingerprints.json -a -timeout 15 -o results.json"
+        },
+        "en": {
+          "summary": "Scans using a custom fingerprint file, sends requests to all URLs rather than CNAME-only targets, and writes JSON output.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to subdomain wordlist."
+            },
+            {
+              "flag": "-c",
+              "desc": "Path to configuration file."
+            },
+            {
+              "flag": "-a",
+              "desc": "Sends requests to every URL."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Connection timeout in seconds."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path (.json writes JSON)."
+            }
+          ],
+          "example": "subjack -w subs.txt -c fingerprints.json -a -timeout 15 -o results.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912QDAEWSNF46MX0N90BS6F",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Subdomenlar faylini yuqori oqim va kutish vaqti bilan tekshirish",
+        "en": "Scan a subdomain list with higher concurrency and timeout"
+      },
+      "command": "subjack -w {{FILE}} -t 30 -timeout 15 -ssl -v",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlar ro'yxatini 30 oqim va 15 soniyalik timeout bilan HTTPS orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Ulanish kutish vaqti (soniyada)."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishlarini majburlaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil ma'lumot chiqaradi."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 30 -timeout 15 -ssl -v"
+        },
+        "en": {
+          "summary": "Scans a subdomain file over HTTPS using 30 threads and a 15-second timeout with verbose output.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Seconds to wait before timeout."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-v",
+              "desc": "Displays more information per request."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 30 -timeout 15 -ssl -v"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912QDAF8TV6GRMNQEJ6BH4X",
+      "category": "tuning-and-output",
+      "title": {
+        "uz": "Maxsus konfiguratsiya fayli bilan barcha URL'larni tekshirish",
+        "en": "Scan all URLs with a custom configuration file"
+      },
+      "command": "subjack -w {{FILE}} -c {{FILE}} -a -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus fingerprint konfiguratsiyasidan foydalanib, CNAME cheklovisiz barcha URL'larga so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-c",
+              "desc": "Konfiguratsiya fayli yo'li."
+            },
+            {
+              "flag": "-a",
+              "desc": "Barcha URL'larga so'rov yuboradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "subjack -w subs.txt -c custom_fp.json -a -o all_urls.txt"
+        },
+        "en": {
+          "summary": "Uses a custom configuration file and sends requests to every URL rather than only those with CNAMEs.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-c",
+              "desc": "Path to configuration file."
+            },
+            {
+              "flag": "-a",
+              "desc": "Sends requests to every URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "subjack -w subs.txt -c custom_fp.json -a -o all_urls.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912QDAFE2TZS86XY2QH5M25",
+      "category": "tuning-and-output",
+      "title": {
+        "uz": "O'lik CNAME yozuvlarini JSON faylga saqlash",
+        "en": "Save dead CNAME scan results to a JSON file"
+      },
+      "command": "subjack -w {{FILE}} -m -ssl -o {{OUTPUT}}.json",
+      "explanation": {
+        "uz": {
+          "summary": "Yaroqli, ammo o'lik CNAME yozuvlarini belgilab, natijalarni JSON formatida faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar fayli."
+            },
+            {
+              "flag": "-m",
+              "desc": "O'lik, ammo yaroqli CNAME yozuvini belgilaydi."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishini qo'llaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "JSON chiqish fayli."
+            }
+          ],
+          "example": "subjack -w subs.txt -m -ssl -o cname_check.json"
+        },
+        "en": {
+          "summary": "Flags valid but dead CNAME records and writes findings to a JSON output file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-m",
+              "desc": "Flags dead record with valid CNAME."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "subjack -w subs.txt -m -ssl -o cname_check.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912QDAFR93HWNSAKZ55SJ02",
+      "category": "pipelines",
+      "title": {
+        "uz": "subjack natijalarini yangi topilmalar fayliga qo'shish",
+        "en": "Append subjack findings into an output file with anew"
+      },
+      "command": "subjack -w {{FILE}} -t 20 -ssl -m | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni tekshirib, faqat yangi va takrorlanmaydigan natijalarni chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishini ishlatadi."
+            },
+            {
+              "flag": "-m",
+              "desc": "O'lik CNAME yozuvlarini belgilaydi."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 20 -ssl -m | anew takeover_unique.txt"
+        },
+        "en": {
+          "summary": "Scans subdomains and appends new unique results to an output file via anew.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-m",
+              "desc": "Flags dead CNAME entries."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 20 -ssl -m | anew takeover_unique.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912R31YDZ9Y259VQEB5KZ0N",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Bitta subdomenni tekshirib, tafsilotlarni chiqarish",
+        "en": "Check a single subdomain with verbose output"
+      },
+      "command": "subjack -d {{SUBDOMAIN}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan subdomen uchun takeover holatini tekshiradi va so'rov tafsilotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan domen yoki subdomen."
+            },
+            {
+              "flag": "-v",
+              "desc": "Har bir so'rov bo'yicha qo'shimcha ma'lumot chiqaradi."
+            }
+          ],
+          "example": "subjack -d dev.example.com -v"
+        },
+        "en": {
+          "summary": "Checks a specific subdomain for takeover indicators and prints verbose request details.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain or subdomain."
+            },
+            {
+              "flag": "-v",
+              "desc": "Displays more information per each request."
+            }
+          ],
+          "example": "subjack -d dev.example.com -v"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912R31Z6GZDK0ASV22N4H62",
+      "category": "tuning-and-output",
+      "title": {
+        "uz": "Kam oqimli va sekin ulanishlar uchun uzoq timeout bilan tekshirish",
+        "en": "Scan with low thread count and longer timeout for slow hosts"
+      },
+      "command": "subjack -w {{FILE}} -t 5 -timeout 20 -ssl",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq yoki maqsad serverga ortiqcha yuk tushirmaslik uchun 5 oqim va 20 soniyalik kutish vaqti bilan HTTPS tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Ulanish kutish vaqti (soniyada)."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishlarini majburlaydi."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 5 -timeout 20 -ssl"
+        },
+        "en": {
+          "summary": "Scans subdomains over HTTPS with 5 concurrent threads and a 20-second connection timeout to reduce load.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-timeout",
+              "desc": "Seconds to wait before connection timeout."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 5 -timeout 20 -ssl"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912R320KMJ7V0F3SKRRXC90",
+      "category": "tuning-and-output",
+      "title": {
+        "uz": "Maxsus fingerprint fayli va o'lik CNAME bayrog'i bilan tekshirish",
+        "en": "Scan with custom fingerprints and flag dead CNAMEs"
+      },
+      "command": "subjack -w {{FILE}} -c {{FILE}} -m -ssl -v -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus fingerprint konfiguratsiyasidan foydalanib, o'lik CNAME yozuvlarini belgilaydi va batafsil natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar fayli."
+            },
+            {
+              "flag": "-c",
+              "desc": "Konfiguratsiya fayli yo'li."
+            },
+            {
+              "flag": "-m",
+              "desc": "O'lik, ammo yaroqli CNAME yozuvlarini belgilaydi."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishlarini majburlaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "subjack -w subs.txt -c fingerprints.json -m -ssl -v -o dead_cname.txt"
+        },
+        "en": {
+          "summary": "Uses a custom fingerprint file over HTTPS, flags dead CNAME entries, prints verbose output, and writes to a file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-c",
+              "desc": "Path to configuration file."
+            },
+            {
+              "flag": "-m",
+              "desc": "Flags dead record with valid CNAME."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-v",
+              "desc": "Displays more information per request."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output results to file."
+            }
+          ],
+          "example": "subjack -w subs.txt -c fingerprints.json -m -ssl -v -o dead_cname.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M912R321XKQ6EX3Y7VDBCZMY",
+      "category": "pipelines",
+      "title": {
+        "uz": "subjack natijalarini tekshirib, faqat potensial takeover satrlarini ajratish",
+        "en": "Run subjack on a list and extract potential takeover lines"
+      },
+      "command": "subjack -w {{FILE}} -t 20 -ssl -m -v | grep -iE \"takeover|cname|nxdomain\" | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomenlarni tekshiradi, takeover yoki CNAME bilan bog'liq satrlarni filtrlaydi va takrorlanmaydigan qilib chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Subdomenlar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "HTTPS ulanishini ishlatadi."
+            },
+            {
+              "flag": "-m",
+              "desc": "O'lik CNAME yozuvlarini belgilaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil natijalarni chiqaradi."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 20 -ssl -m -v | grep -iE \"takeover|cname|nxdomain\" | anew candidates.txt"
+        },
+        "en": {
+          "summary": "Scans a subdomain list with verbose output, filters lines matching takeover or CNAME keywords, and appends unique lines to a file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent threads."
+            },
+            {
+              "flag": "-ssl",
+              "desc": "Forces HTTPS connections."
+            },
+            {
+              "flag": "-m",
+              "desc": "Flags dead CNAME entries."
+            },
+            {
+              "flag": "-v",
+              "desc": "Displays more information per request."
+            }
+          ],
+          "example": "subjack -w subs.txt -t 20 -ssl -m -v | grep -iE \"takeover|cname|nxdomain\" | anew candidates.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

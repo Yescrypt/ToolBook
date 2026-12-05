@@ -20,7 +20,7 @@
     "install": [
       {
         "method": "apt",
-        "command": "sudo apt install binwalk"
+        "command": "sudo apt install binwalk -y"
       },
       {
         "method": "pipx",
@@ -38,6 +38,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "signature-and-disasm",
+      "order": 10,
+      "name": {
+        "uz": "Signatura va disassemblerlash",
+        "en": "Signature and Disassembly Scans"
+      }
+    },
+    {
+      "slug": "extraction-and-entropy",
+      "order": 20,
+      "name": {
+        "uz": "Ajratish va entropiya tahlili",
+        "en": "Extraction and Entropy Analysis"
+      }
+    },
+    {
+      "slug": "diffing-and-pipelines",
+      "order": 30,
+      "name": {
+        "uz": "Taqqoslash va pipeline",
+        "en": "Diffing and Pipelines"
       }
     }
   ],
@@ -69,6 +93,1276 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M914CAD5DWJR59NX94Q7PDZN",
+      "category": "basics",
+      "title": {
+        "uz": "binwalk yordam menyusini ko'rsatish",
+        "en": "Display binwalk help options"
+      },
+      "command": "binwalk -h",
+      "explanation": {
+        "uz": {
+          "summary": "binwalk buyrug'ining mavjud bayroqlari va tahlil rejimlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam chiqishini ko'rsatadi."
+            }
+          ],
+          "example": "binwalk -h"
+        },
+        "en": {
+          "summary": "Prints available binwalk options and analysis modes.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help output."
+            }
+          ],
+          "example": "binwalk -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914CAD5VCRG7N4TB06EVC6P",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Binar faylni keng tarqalgan fayl signaturalari bo'yicha skanerlash",
+        "en": "Scan a binary file for common signatures"
+      },
+      "command": "binwalk -B {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl ichidagi ma'lum fayl signaturalari va sarlavhalarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Umumiy fayl signaturalarini skanerlaydi."
+            }
+          ],
+          "example": "binwalk -B firmware.bin"
+        },
+        "en": {
+          "summary": "Scans target files for recognizable file signatures.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Scans for common signatures."
+            }
+          ],
+          "example": "binwalk -B firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914CAD6HHTD0HTCHMSZ7TQG",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "CPU arxitekturasini aniqlash va barcha mosliklarni ko'rsatish",
+        "en": "Identify CPU architecture without stopping at first match"
+      },
+      "command": "binwalk -Y -k {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Disassembler orqali arxitekturani aniqlaydi va birinchi moslikda to'xtamaydi.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "CPU arxitekturasini aniqlaydi."
+            },
+            {
+              "flag": "-k",
+              "desc": "Birinchi moslikda to'xtamaydi."
+            }
+          ],
+          "example": "binwalk -Y -k firmware.bin"
+        },
+        "en": {
+          "summary": "Detects CPU architecture and continues scanning past the first match.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "Identifies CPU architecture."
+            },
+            {
+              "flag": "-k",
+              "desc": "Does not stop at first match."
+            }
+          ],
+          "example": "binwalk -Y -k firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914CAD75T8M1EYVY0HCB3QH",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Fayl entropiyasini hisoblash va grafikni PNG saqlash",
+        "en": "Calculate entropy and save plot as PNG"
+      },
+      "command": "binwalk -E -J {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Binar fayl entropiyasini tahlil qiladi va grafik tasvirni PNG faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Fayl entropiyasini hisoblaydi."
+            },
+            {
+              "flag": "-J",
+              "desc": "Grafikni PNG formatida saqlaydi."
+            }
+          ],
+          "example": "binwalk -E -J firmware.bin"
+        },
+        "en": {
+          "summary": "Computes file entropy and saves the generated plot as a PNG image.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Calculates file entropy."
+            },
+            {
+              "flag": "-J",
+              "desc": "Saves plot as a PNG."
+            }
+          ],
+          "example": "binwalk -E -J firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914CAD77GQB4B1YDZ5SPEH2",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Fayllarni avtomatik ajratib olish va rekursiv tekshirish",
+        "en": "Extract embedded files and scan recursively"
+      },
+      "command": "binwalk -e -M -C {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki fayllarni ajratadi, ularni rekursiv skanerlaydi va ko'rsatilgan katalogga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Ma'lum fayl turlarini avtomatik ajratadi."
+            },
+            {
+              "flag": "-M",
+              "desc": "Ajratilgan fayllarni rekursiv skanerlaydi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Chiqish katalogini belgilaydi."
+            }
+          ],
+          "example": "binwalk -e -M -C extracted_dir firmware.bin"
+        },
+        "en": {
+          "summary": "Extracts recognized files into a target directory and scans extracted contents recursively.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Automatically extracts known file types."
+            },
+            {
+              "flag": "-M",
+              "desc": "Recursively scans extracted files."
+            },
+            {
+              "flag": "-C",
+              "desc": "Sets extraction directory."
+            }
+          ],
+          "example": "binwalk -e -M -C extracted_dir firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914CAD8NCBHQ5BE6F0EJC15",
+      "category": "diffing-and-pipelines",
+      "title": {
+        "uz": "Signatura skanini CSV faylga yozib saqlash",
+        "en": "Log signature scan results to a CSV file"
+      },
+      "command": "binwalk -B -c -f {{OUTPUT}}.csv {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Signatura tekshiruvi natijalarini CSV formatida faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Signaturalarni skanerlaydi."
+            },
+            {
+              "flag": "-c",
+              "desc": "CSV formatda log yozadi."
+            },
+            {
+              "flag": "-f",
+              "desc": "Log fayli yo'li."
+            }
+          ],
+          "example": "binwalk -B -c -f report.csv firmware.bin"
+        },
+        "en": {
+          "summary": "Runs signature analysis and saves results to a CSV log file.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Scans for signatures."
+            },
+            {
+              "flag": "-c",
+              "desc": "Logs results in CSV format."
+            },
+            {
+              "flag": "-f",
+              "desc": "Sets log file path."
+            }
+          ],
+          "example": "binwalk -B -c -f report.csv firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GBBPPEQHHWETK7WD5E",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Raw deflate (-X) va LZMA (-Z) oqimlarini skanerlash",
+        "en": "Scan for raw deflate (-X) and LZMA (-Z) streams"
+      },
+      "command": "binwalk -X -Z {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl ichidagi raw deflate va LZMA siqilgan oqimlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Raw deflate oqimlarini skanerlaydi."
+            },
+            {
+              "flag": "-Z",
+              "desc": "Raw LZMA oqimlarini skanerlaydi."
+            }
+          ],
+          "example": "binwalk -X -Z firmware.bin"
+        },
+        "en": {
+          "summary": "Scans a binary file for raw deflate and LZMA compression streams.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Scan for raw deflate compression streams."
+            },
+            {
+              "flag": "-Z",
+              "desc": "Scan for raw LZMA compression streams."
+            }
+          ],
+          "example": "binwalk -X -Z firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GBRNF4BSJGDWQ7ZBS6",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Bajariladigan opcode signaturalarini (-A) skanerlash",
+        "en": "Scan for executable opcode signatures (-A)"
+      },
+      "command": "binwalk -A -v {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bajariladigan kod opcode signaturalarini batafsil chiqish bilan aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Opcode signaturalarini skanerlaydi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqishni yoqadi."
+            }
+          ],
+          "example": "binwalk -A -v firmware.bin"
+        },
+        "en": {
+          "summary": "Detects common executable opcode signatures with verbose output.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Scans for executable opcode signatures."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enables verbose output."
+            }
+          ],
+          "example": "binwalk -A -v firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GC5PM7TN68W6TK37YT",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Ajratilgan fayllarni (-e) o'chirib (-r) va katalogga (-C) chiqarish",
+        "en": "Extract files (-e), remove carved artifacts (-r), and set output directory (-C)"
+      },
+      "command": "binwalk -e -r -C {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayllarni ajratadi, vaqtinchalik carved fayllarni o'chiradi va natijani ko'rsatilgan katalogga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Fayllarni avtomatik ajratadi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Carved fayllarni ajratilgach o'chiradi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Chiqish katalogini belgilaydi."
+            }
+          ],
+          "example": "binwalk -e -r -C out_dir firmware.bin"
+        },
+        "en": {
+          "summary": "Extracts embedded files to a target directory and cleans up carved files after extraction.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Automatically extract known file types."
+            },
+            {
+              "flag": "-r",
+              "desc": "Delete carved files after extraction."
+            },
+            {
+              "flag": "-C",
+              "desc": "Extract files to a custom directory."
+            }
+          ],
+          "example": "binwalk -e -r -C out_dir firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GCBT656K83FR4PM146",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Chuqurlik (-d) va hajm (-j) cheklovi bilan rekursiv ajratish",
+        "en": "Recursively extract with recursion depth (-d) and size limit (-j)"
+      },
+      "command": "binwalk -e -M -d 4 -j 10485760 -C {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiv chuqurlikni 4 daraja va har bir fayl hajmini 10 MB bilan cheklab ajratadi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Fayllarni ajratadi."
+            },
+            {
+              "flag": "-M",
+              "desc": "Rekursiv skanerlaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Matryoshka rekursiya chuqurligi."
+            },
+            {
+              "flag": "-j",
+              "desc": "Har bir ajratilgan faylning maksimal hajmi (bayt)."
+            },
+            {
+              "flag": "-C",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "binwalk -e -M -d 4 -j 10485760 -C out_dir firmware.bin"
+        },
+        "en": {
+          "summary": "Extracts recursively up to depth 4 while capping extracted file sizes at 10MB.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Automatically extract known file types."
+            },
+            {
+              "flag": "-M",
+              "desc": "Recursively scan extracted files."
+            },
+            {
+              "flag": "-d",
+              "desc": "Limit matryoshka recursion depth."
+            },
+            {
+              "flag": "-j",
+              "desc": "Limit size of each extracted file."
+            },
+            {
+              "flag": "-C",
+              "desc": "Extract files to custom directory."
+            }
+          ],
+          "example": "binwalk -e -M -d 4 -j 10485760 -C out_dir firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GCBYVBXXEE7CPV0C53",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Offset kataloglariga (-V) va son cheklovi (-n) bilan ajratish",
+        "en": "Extract into offset subdirectories (-V) with count limit (-n)"
+      },
+      "command": "binwalk -e -V -n 10 -C {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eng ko'pi bilan 10 ta faylni offset nomli ichki kataloglarga ajratadi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Fayllarni ajratadi."
+            },
+            {
+              "flag": "-V",
+              "desc": "Offset nomli kataloglarga ajratadi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Ajratiladigan fayllar sonini cheklaydi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "binwalk -e -V -n 10 -C out_dir firmware.bin"
+        },
+        "en": {
+          "summary": "Extracts up to 10 items into subdirectories named by offset.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Automatically extract known file types."
+            },
+            {
+              "flag": "-V",
+              "desc": "Extract into sub-directories named by offset."
+            },
+            {
+              "flag": "-n",
+              "desc": "Limit number of extracted files."
+            },
+            {
+              "flag": "-C",
+              "desc": "Extract files to custom directory."
+            }
+          ],
+          "example": "binwalk -e -V -n 10 -C out_dir firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GDCK7CTTCPC8D8XXK4",
+      "category": "diffing-and-pipelines",
+      "title": {
+        "uz": "Offset (-o) va uzunlik (-l) bilan qisman signatura skanini loglash (-f)",
+        "en": "Scan partial byte range with offset (-o) and length (-l) and log to file (-f)"
+      },
+      "command": "binwalk -B -o 4096 -l 65536 -f {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "4096-bayt offsetdan boshlab 65536 baytni tekshiradi va natijani log fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Signaturalarni skanerlaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Boshlang'ich offset (bayt)."
+            },
+            {
+              "flag": "-l",
+              "desc": "Tekshiriladigan baytlar soni."
+            },
+            {
+              "flag": "-f",
+              "desc": "Natija yoziladigan log fayli."
+            }
+          ],
+          "example": "binwalk -B -o 4096 -l 65536 -f scan.log firmware.bin"
+        },
+        "en": {
+          "summary": "Scans 65,536 bytes starting at offset 4096 and saves results to a log file.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Scan for common file signatures."
+            },
+            {
+              "flag": "-o",
+              "desc": "Start scan at file offset."
+            },
+            {
+              "flag": "-l",
+              "desc": "Number of bytes to scan."
+            },
+            {
+              "flag": "-f",
+              "desc": "Log results to file."
+            }
+          ],
+          "example": "binwalk -B -o 4096 -l 65536 -f scan.log firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GDTCCQRBGDYG6DG14E",
+      "category": "diffing-and-pipelines",
+      "title": {
+        "uz": "Ikki binar faylni hexdump/diff (-W) orqali taqqoslash",
+        "en": "Perform hexdump diff across binary files (-W)"
+      },
+      "command": "binwalk -W {{FILE}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki yoki undan ortiq binar faylni baytma-bayt taqqoslab, hexdump farqlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Fayllar bo'yicha hexdump yoki diff bajaradi."
+            }
+          ],
+          "example": "binwalk -W v1.bin v2.bin"
+        },
+        "en": {
+          "summary": "Performs a side-by-side hexdump comparison across target binary files.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Perform a hexdump / diff of files."
+            }
+          ],
+          "example": "binwalk -W v1.bin v2.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914D5GDX8N758FNARK2FJV8",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Tezkor entropiya (-F) va grafik chizmasdan (-N) tahlil",
+        "en": "Run fast entropy scan (-F) without plot (-N)"
+      },
+      "command": "binwalk -E -F -N {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Grafik yaratmasdan tezkor entropiya hisob-kitobini bajaradi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Entropiyani hisoblaydi."
+            },
+            {
+              "flag": "-F",
+              "desc": "Tezkor entropiya tahlili."
+            },
+            {
+              "flag": "-N",
+              "desc": "Entropiya grafigini yaratmaydi."
+            }
+          ],
+          "example": "binwalk -E -F -N firmware.bin"
+        },
+        "en": {
+          "summary": "Performs a faster entropy scan without generating a plot graph.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Calculate file entropy."
+            },
+            {
+              "flag": "-F",
+              "desc": "Use faster entropy analysis."
+            },
+            {
+              "flag": "-N",
+              "desc": "Do not generate entropy plot graph."
+            }
+          ],
+          "example": "binwalk -E -F -N firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN83X8NZJKJSEWSW9C8Z",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Minimal ko'rsatmalar soni (-T) bilan CPU arxitekturasini aniqlash",
+        "en": "Identify CPU architecture with minimum instruction threshold (-T)"
+      },
+      "command": "binwalk -Y -T 250 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kamida 250 ta ketma-ket ko'rsatma bilan arxitekturani tekshiradi.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "CPU arxitekturasini aniqlaydi."
+            },
+            {
+              "flag": "-T",
+              "desc": "Minimal ketma-ket ko'rsatmalar soni."
+            }
+          ],
+          "example": "binwalk -Y -T 250 firmware.bin"
+        },
+        "en": {
+          "summary": "Identifies CPU architecture using a 250-instruction minimum threshold.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "Identify CPU architecture."
+            },
+            {
+              "flag": "-T",
+              "desc": "Minimum consecutive instructions."
+            }
+          ],
+          "example": "binwalk -Y -T 250 firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN842PEVDNJYXB3VC54G",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Yaroqsiz natijalarni (-I) ham ko'rsatib signatura skanerlash",
+        "en": "Include invalid results (-I) during signature scan"
+      },
+      "command": "binwalk -B -I {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yaroqsiz deb belgilangan signatura natijalarini ham chiqaradi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Signaturalarni skanerlaydi."
+            },
+            {
+              "flag": "-I",
+              "desc": "Yaroqsiz natijalarni ko'rsatadi."
+            }
+          ],
+          "example": "binwalk -B -I firmware.bin"
+        },
+        "en": {
+          "summary": "Displays signature scan matches marked as invalid.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Scan common signatures."
+            },
+            {
+              "flag": "-I",
+              "desc": "Show invalid results."
+            }
+          ],
+          "example": "binwalk -B -I firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN845R09NR5ZKM1KH01M",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Ajratish utilitalarini ishlatmasdan ma'lumotlarni kesib olish (-z)",
+        "en": "Carve matched data without running extractors (-z)"
+      },
+      "command": "binwalk -e -z -C {{OUTPUT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tashqi ochish utilitalarini ishga tushirmasdan mos baytlarni kesib oladi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Ajratish rejimini yoqadi."
+            },
+            {
+              "flag": "-z",
+              "desc": "Faqat kesib oladi, utilita ishlatmaydi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "binwalk -e -z -C carved_out firmware.bin"
+        },
+        "en": {
+          "summary": "Carves matched segments without executing external extraction utilities.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Enable extraction."
+            },
+            {
+              "flag": "-z",
+              "desc": "Carve only without extraction tools."
+            },
+            {
+              "flag": "-C",
+              "desc": "Custom output directory."
+            }
+          ],
+          "example": "binwalk -e -z -C carved_out firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN846EW5V2WTK68D8ZTQ",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Birinchi raw siqish oqimida to'xtash (-S) bilan skanerlash",
+        "en": "Stop at first raw LZMA match (-S)"
+      },
+      "command": "binwalk -Z -S {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi raw LZMA oqimi topilgach skanerlashni to'xtatadi.",
+          "flags": [
+            {
+              "flag": "-Z",
+              "desc": "Raw LZMA oqimlarini skanerlaydi."
+            },
+            {
+              "flag": "-S",
+              "desc": "Birinchi natijada to'xtaydi."
+            }
+          ],
+          "example": "binwalk -Z -S firmware.bin"
+        },
+        "en": {
+          "summary": "Scans for raw LZMA streams and stops after the first match.",
+          "flags": [
+            {
+              "flag": "-Z",
+              "desc": "Scan raw LZMA streams."
+            },
+            {
+              "flag": "-S",
+              "desc": "Stop after first result."
+            }
+          ],
+          "example": "binwalk -Z -S firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN84NMMXZHAW91SX9KWQ",
+      "category": "signature-and-disasm",
+      "title": {
+        "uz": "Smart kalit so'zlarsiz (-b) tez signatura tahlili",
+        "en": "Disable smart signature keywords (-b) during scan"
+      },
+      "command": "binwalk -B -b {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Smart signatura kalit so'zlarini o'chirib, signaturalarni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Signaturalarni skanerlaydi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Smart kalit so'zlarni o'chiradi."
+            }
+          ],
+          "example": "binwalk -B -b firmware.bin"
+        },
+        "en": {
+          "summary": "Scans file signatures with smart signature keywords disabled.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Scan common signatures."
+            },
+            {
+              "flag": "-b",
+              "desc": "Disable smart keywords."
+            }
+          ],
+          "example": "binwalk -B -b firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN851D8YG9CW2TNM5TRG",
+      "category": "diffing-and-pipelines",
+      "title": {
+        "uz": "Bir xil baytli qatorlarni (-G) binar taqqoslashda ko'rsatish",
+        "en": "Show lines with matching bytes across files (-G)"
+      },
+      "command": "binwalk -W -G {{FILE}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha fayllarda bir xil baytlar uchraydigan qatorlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Hexdump yoki diff bajaradi."
+            },
+            {
+              "flag": "-G",
+              "desc": "Bir xil baytli qatorlarni ko'rsatadi."
+            }
+          ],
+          "example": "binwalk -W -G a.bin b.bin"
+        },
+        "en": {
+          "summary": "Displays diff lines where bytes match across all compared files.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Perform hexdump or diff."
+            },
+            {
+              "flag": "-G",
+              "desc": "Show lines with identical bytes across all files."
+            }
+          ],
+          "example": "binwalk -W -G a.bin b.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN851K0P5Z9Q9J5A0BKT",
+      "category": "diffing-and-pipelines",
+      "title": {
+        "uz": "Farqli baytli qatorlarni (-i) binar taqqoslashda ko'rsatish",
+        "en": "Show lines with differing bytes across files (-i)"
+      },
+      "command": "binwalk -W -i {{FILE}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayllar orasida farq qiluvchi baytlarga ega qatorlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Hexdump yoki diff bajaradi."
+            },
+            {
+              "flag": "-i",
+              "desc": "Farqli baytli qatorlarni ko'rsatadi."
+            }
+          ],
+          "example": "binwalk -W -i a.bin b.bin"
+        },
+        "en": {
+          "summary": "Highlights diff lines where bytes differ across compared files.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Perform hexdump or diff."
+            },
+            {
+              "flag": "-i",
+              "desc": "Show lines with differing bytes."
+            }
+          ],
+          "example": "binwalk -W -i a.bin b.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN85N8EQSE9N06FNKQCR",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Afsonasiz (-Q) entropiya grafigini PNG (-J) saqlash",
+        "en": "Save entropy plot (-J) without legend (-Q)"
+      },
+      "command": "binwalk -E -J -Q {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Legend elementisiz entropiya grafigini PNG faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Entropiyani hisoblaydi."
+            },
+            {
+              "flag": "-J",
+              "desc": "PNG sifatida saqlaydi."
+            },
+            {
+              "flag": "-Q",
+              "desc": "Legendni olib tashlaydi."
+            }
+          ],
+          "example": "binwalk -E -J -Q firmware.bin"
+        },
+        "en": {
+          "summary": "Saves an entropy plot as PNG while omitting the graph legend.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Calculate file entropy."
+            },
+            {
+              "flag": "-J",
+              "desc": "Save plot as PNG."
+            },
+            {
+              "flag": "-Q",
+              "desc": "Omit graph legend."
+            }
+          ],
+          "example": "binwalk -E -J -Q firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN85YMQRZJN5YG5D3MGH",
+      "category": "extraction-and-entropy",
+      "title": {
+        "uz": "Yuqori va quyi entropiya chegaralari (-H, -L) bilan tahlil",
+        "en": "Analyze entropy with custom high (-H) and low (-L) thresholds"
+      },
+      "command": "binwalk -E -H 0.90 -L 0.75 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'tarilish va pasayish entropiya chegaralarini sozlab tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Entropiyani hisoblaydi."
+            },
+            {
+              "flag": "-H",
+              "desc": "Yuqori entropiya chegarasi."
+            },
+            {
+              "flag": "-L",
+              "desc": "Quyi entropiya chegarasi."
+            }
+          ],
+          "example": "binwalk -E -H 0.90 -L 0.75 firmware.bin"
+        },
+        "en": {
+          "summary": "Calculates entropy using custom rising and falling trigger thresholds.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Calculate file entropy."
+            },
+            {
+              "flag": "-H",
+              "desc": "Rising edge entropy threshold."
+            },
+            {
+              "flag": "-L",
+              "desc": "Falling edge entropy threshold."
+            }
+          ],
+          "example": "binwalk -E -H 0.90 -L 0.75 firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M914DN86N70D957M3A0D8C4G",
+      "category": "diffing-and-pipelines",
+      "title": {
+        "uz": "Base manzil (-O) va bayt almashtirish (-g) bilan signatura skanerlash",
+        "en": "Scan with base address (-O) and byte swap (-g)"
+      },
+      "command": "binwalk -B -O 2147483648 -g 4 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har 4 baytni teskari aylantirib, natijalarga base manzil qo'shib signaturalarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Signaturalarni skanerlaydi."
+            },
+            {
+              "flag": "-O",
+              "desc": "Chop etiladigan offsetlarga base manzil qo'shadi."
+            },
+            {
+              "flag": "-g",
+              "desc": "Har n baytni teskari aylantiradi."
+            }
+          ],
+          "example": "binwalk -B -O 2147483648 -g 4 firmware.bin"
+        },
+        "en": {
+          "summary": "Swaps every 4 bytes prior to scanning and offsets reported addresses by the base value.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Scan common signatures."
+            },
+            {
+              "flag": "-O",
+              "desc": "Add base address to printed offsets."
+            },
+            {
+              "flag": "-g",
+              "desc": "Reverse every n bytes before scanning."
+            }
+          ],
+          "example": "binwalk -B -O 2147483648 -g 4 firmware.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

@@ -21,6 +21,10 @@
       {
         "method": "pipx",
         "command": "pipx install paramspider"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/devanshbatham/paramspider.git && python3 -m venv venv; source venv/bin/activate"
       }
     ],
     "tags": [
@@ -34,6 +38,30 @@
       "name": {
         "uz": "Asoslar",
         "en": "Basics"
+      }
+    },
+    {
+      "slug": "domain-and-list-scans",
+      "order": 10,
+      "name": {
+        "uz": "Domen va ro'yxat bo'yicha qidiruv",
+        "en": "Domain and List Mining"
+      }
+    },
+    {
+      "slug": "placeholders-and-filtering",
+      "order": 20,
+      "name": {
+        "uz": "Placeholder va filtrlash",
+        "en": "Placeholders and Filtering"
+      }
+    },
+    {
+      "slug": "pipelines",
+      "order": 30,
+      "name": {
+        "uz": "Pipeline va integratsiya",
+        "en": "Pipelines and Integration"
       }
     }
   ],
@@ -65,6 +93,992 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M9125MKH0M17ZKR2VHC2WRMB",
+      "category": "basics",
+      "title": {
+        "uz": "ParamSpider yordam menyusini ko'rsatish",
+        "en": "Display ParamSpider help options"
+      },
+      "command": "paramspider -h",
+      "explanation": {
+        "uz": {
+          "summary": "paramspider buyrug'ining mavjud bayroqlari va foydalanish sintaksisini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "paramspider -h"
+        },
+        "en": {
+          "summary": "Prints available command-line flags and usage instructions for paramspider.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Displays help output."
+            }
+          ],
+          "example": "paramspider -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9125MKJ95TGD460Y1219JXB",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Fayldagi domenlar ro'yxati bo'yicha parametrli URL'larni yig'ish",
+        "en": "Collect parameterized URLs for domains listed in a file"
+      },
+      "command": "paramspider -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Matn faylida keltirilgan bir nechta domen uchun ketma-ket parametrli URL'larni yig'adi. Keng ko'lamli bug bounty razvedkasida vaqtni tejaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Maqsad domenlar ro'yxati saqlangan fayl yo'li."
+            }
+          ],
+          "example": "paramspider -l domains.txt"
+        },
+        "en": {
+          "summary": "Mines parameterized URLs across multiple target domains read from an input file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file containing target domains."
+            }
+          ],
+          "example": "paramspider -l domains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9125MKJYJ0PRWW0Q2KRG6DZ",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Subdomen bo'yicha parametrli URL'larni qidirish",
+        "en": "Mine parameterized URLs for a subdomain"
+      },
+      "command": "paramspider -d {{SUBDOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Muayyan subdomen uchun arxivdagi parametrli URL'larni ajratadi. Alohida ilova yoki API subdomenini chuqurroq o'rganishda qulay.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan maqsad subdomen."
+            }
+          ],
+          "example": "paramspider -d api.example.com"
+        },
+        "en": {
+          "summary": "Extracts archived parameterized URLs specifically for a target subdomain.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target subdomain to query."
+            }
+          ],
+          "example": "paramspider -d api.example.com"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9125MKKN0W5J1TRW8RR0F5D",
+      "category": "placeholders-and-filtering",
+      "title": {
+        "uz": "Parametr qiymatlari o'rniga maxsus placeholder qo'yib chiqarish",
+        "en": "Replace parameter values with a custom placeholder string"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan URL'lardagi parametr qiymatlarini ko'rsatilgan placeholder bilan almashtiradi. Keyingi bosqichda fuzzer yoki skaner vositalariga tayyorlashda foydali.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari o'rniga qo'yiladigan placeholder satr."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ"
+        },
+        "en": {
+          "summary": "Substitutes parameter values in collected URLs with a custom placeholder string for downstream fuzzing or testing.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder string used in place of parameter values."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9125MKKXNYYF70BYVK4A1HH",
+      "category": "placeholders-and-filtering",
+      "title": {
+        "uz": "Keraksiz kengaytmalarni tashlab parametrli URL'larni yig'ish",
+        "en": "Exclude unwanted file extensions while mining URLs"
+      },
+      "command": "paramspider -d {{DOMAIN}} -s",
+      "explanation": {
+        "uz": {
+          "summary": "Statik yoki keraksiz fayl kengaytmalarini o'tkazib yuborib, faqat foydali parametrli URL'larni ajratishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Keraksiz kengaytmalarni o'tkazib yuborish rejimini faollashtiradi."
+            }
+          ],
+          "example": "paramspider -d example.com -s"
+        },
+        "en": {
+          "summary": "Skips unwanted static file extensions during URL mining to keep results focused on actionable endpoints.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-s",
+              "desc": "Skips unwanted extensions in output URLs."
+            }
+          ],
+          "example": "paramspider -d example.com -s"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9125MKMHJGJKV476SW6J7G5",
+      "category": "pipelines",
+      "title": {
+        "uz": "Natijalarni chiqish fayliga saqlab, takrorlarni tozalash",
+        "en": "Save mined URLs to an output file and deduplicate"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ > {{OUTPUT}} && sort -u {{OUTPUT}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bo'yicha parametrli URL'larni FUZZ placeholder bilan faylga yozadi va takroriy qatorlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymati o'rnidagi placeholder."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Natijalar yoziladigan chiqish fayli."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ > params.txt && sort -u params.txt -o params.txt"
+        },
+        "en": {
+          "summary": "Writes mined parameterized URLs with a FUZZ placeholder to a file and deduplicates entries in place.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder for parameter values."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Destination output file."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ > params.txt && sort -u params.txt -o params.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9125MKNZW909QAGRYWD6D70",
+      "category": "pipelines",
+      "title": {
+        "uz": "Yig'ilgan URL'lardan gf pattern orqali potensial zaif endpoint'larni ajratish",
+        "en": "Filter ParamSpider output with gf patterns into a file"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ | gf xss | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "ParamSpider yig'gan URL'larni gf xss shabloni bilan filtrlab, faqat yangi va takrorlanmaydigan natijalarni chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari uchun placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi satrlarni chiqish fayliga takrorsiz qo'shadi."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf xss | anew xss_candidates.txt"
+        },
+        "en": {
+          "summary": "Filters ParamSpider URLs with a gf pattern and appends unique matches to an output file using anew.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends only new unique lines to the output file."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf xss | anew xss_candidates.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZR9BP3GHDKSQBEDKS93",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Domen uchun parametrli URL'larni proksi bilan yig'ish",
+        "en": "Mine parameterized URLs for a domain using a proxy"
+      },
+      "command": "paramspider -d {{DOMAIN}} --proxy http://10.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Arxiv so'rovlarini ko'rsatilgan proksi orqali yuborib, maqsad domen bo'yicha parametrli URL'larni yig'adi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan maqsad domen."
+            },
+            {
+              "flag": "--proxy",
+              "desc": "So'rovlar yo'naltiriladigan proksi server manzili."
+            }
+          ],
+          "example": "paramspider -d example.com --proxy http://10.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Routes archive lookups through a specified proxy while gathering parameterized URLs for a target domain.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain to scan."
+            },
+            {
+              "flag": "--proxy",
+              "desc": "Proxy URL used for requests."
+            }
+          ],
+          "example": "paramspider -d example.com --proxy http://10.0.0.1:8080"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZRAWFFKR1YSFYTKH4WX",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Fayldagi domenlar bo'yicha placeholder bilan URL yig'ish",
+        "en": "Mine URLs from a domain list with a custom placeholder"
+      },
+      "command": "paramspider -l {{FILE}} -p FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir domen uchun parametrli URL'larni yig'ib, parametr qiymatlari o'rniga FUZZ belgisini qo'yadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Domenlar ro'yxati saqlangan fayl."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari o'rnidagi placeholder satr."
+            }
+          ],
+          "example": "paramspider -l targets.txt -p FUZZ"
+        },
+        "en": {
+          "summary": "Collects parameterized URLs for domains in a file and replaces parameter values with FUZZ.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file containing domains."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder string for parameter values."
+            }
+          ],
+          "example": "paramspider -l targets.txt -p FUZZ"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZRB4VQTP81BDRAQF2Y2",
+      "category": "placeholders-and-filtering",
+      "title": {
+        "uz": "Subdomen bo'yicha keraksiz kengaytmalarsiz URL yig'ish",
+        "en": "Mine subdomain URLs while skipping unwanted extensions"
+      },
+      "command": "paramspider -d {{SUBDOMAIN}} -s",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomen bo'yicha topilgan URL'lardan keraksiz kengaytmali fayllarni chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad subdomen."
+            },
+            {
+              "flag": "-s",
+              "desc": "Keraksiz kengaytmalarni o'tkazib yuboradi."
+            }
+          ],
+          "example": "paramspider -d app.example.com -s"
+        },
+        "en": {
+          "summary": "Collects parameterized URLs for a subdomain while excluding unwanted static extensions.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target subdomain."
+            },
+            {
+              "flag": "-s",
+              "desc": "Skips unwanted extensions."
+            }
+          ],
+          "example": "paramspider -d app.example.com -s"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZRBWFJ0HN2SNXT92X6C",
+      "category": "placeholders-and-filtering",
+      "title": {
+        "uz": "Parametr qiymatlarini maxsus test satriga almashtirish",
+        "en": "Replace parameter values with a custom probe string"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p \"INJECT_HERE\"",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan URL'lardagi query parametr qiymatlarini ko'rsatilgan matn bilan almashtirib chiqaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari o'rniga qo'yiladigan satr."
+            }
+          ],
+          "example": "paramspider -d example.com -p \"INJECT_HERE\""
+        },
+        "en": {
+          "summary": "Substitutes discovered query parameter values with a custom string for downstream inspection.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Replacement string for parameter values."
+            }
+          ],
+          "example": "paramspider -d example.com -p \"INJECT_HERE\""
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZRC65AKGF4142S00PJ8",
+      "category": "pipelines",
+      "title": {
+        "uz": "ParamSpider chiqishidan redirect pattern bo'yicha URL ajratish",
+        "en": "Filter ParamSpider results with the redirect gf pattern"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ | gf redirect | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yig'ilgan parametrli URL'larni redirect pattern orqali tekshirib, takrorlanmaydigan natijalarni chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymati uchun placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi qatorlarni chiqish fayliga takrorsiz qo'shadi."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf redirect | anew open_redirects.txt"
+        },
+        "en": {
+          "summary": "Pipes ParamSpider output through gf redirect and appends unique matches to an output file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder string for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends new unique lines to the output file."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf redirect | anew open_redirects.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZRD53J5XWJZ7CBREX5A",
+      "category": "pipelines",
+      "title": {
+        "uz": "Fayldagi domenlardan parametrli URL yig'ib, takrorlarni saralash",
+        "en": "Collect parameterized URLs from a domain file and sort uniquely"
+      },
+      "command": "paramspider -l {{FILE}} -s | sort -u > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxati bo'yicha keraksiz kengaytmalarsiz URL'larni yig'adi, takrorlarni olib tashlaydi va chiqish fayliga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Domenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-s",
+              "desc": "Keraksiz kengaytmalarni o'tkazib yuboradi."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Yakuniy natijalar fayli."
+            }
+          ],
+          "example": "paramspider -l domains.txt -s | sort -u > unique_params.txt"
+        },
+        "en": {
+          "summary": "Mines parameterized URLs for a list of domains, skips unwanted extensions, deduplicates output, and saves to a file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File containing target domains."
+            },
+            {
+              "flag": "-s",
+              "desc": "Skips unwanted extensions."
+            },
+            {
+              "flag": "> {{OUTPUT}}",
+              "desc": "Destination output file."
+            }
+          ],
+          "example": "paramspider -l domains.txt -s | sort -u > unique_params.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZRDNQDK3B3D455F79DE",
+      "category": "pipelines",
+      "title": {
+        "uz": "ParamSpider natijalaridan sqli pattern bo'yicha endpoint tanlash",
+        "en": "Extract SQLi candidate URLs from ParamSpider output"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ | gf sqli | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parametrli URL'lar ichidan sqli shabloniga mos keladiganlarni ajratib, chiqish fayliga takrorsiz yozadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari uchun placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi qatorlarni chiqish fayliga qo'shadi."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf sqli | anew sqli_urls.txt"
+        },
+        "en": {
+          "summary": "Filters collected parameterized URLs using gf sqli and appends unique entries to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends unique lines to the output file."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf sqli | anew sqli_urls.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9127ZREDRRSX5MV5XPQ9VDQ",
+      "category": "pipelines",
+      "title": {
+        "uz": "ParamSpider chiqishidan ssrf pattern bo'yicha URL ajratish",
+        "en": "Filter ParamSpider URLs with the ssrf gf pattern"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ | gf ssrf | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen bo'yicha topilgan parametrli URL'lardan SSRF ehtimoli borlarini ajratib, chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari uchun placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi qatorlarni chiqish fayliga takrorsiz qo'shadi."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf ssrf | anew ssrf_candidates.txt"
+        },
+        "en": {
+          "summary": "Extracts SSRF candidate URLs from ParamSpider output using gf ssrf and appends unique matches to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder string for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends unique lines to the output file."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf ssrf | anew ssrf_candidates.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9128AAX2MVAPP3HW9FNTJ36",
+      "category": "domain-and-list-scans",
+      "title": {
+        "uz": "Subdomen bo'yicha FUZZ placeholder bilan parametrli URL yig'ish",
+        "en": "Mine parameterized URLs for a subdomain with FUZZ placeholder"
+      },
+      "command": "paramspider -d {{SUBDOMAIN}} -p FUZZ",
+      "explanation": {
+        "uz": {
+          "summary": "Muayyan subdomen uchun parametrli URL'larni yig'ib, parametr qiymatlari o'rniga FUZZ belgisini qo'yadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Tekshiriladigan maqsad subdomen."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymati o'rnidagi placeholder satr."
+            }
+          ],
+          "example": "paramspider -d admin.example.com -p FUZZ"
+        },
+        "en": {
+          "summary": "Gathers parameterized URLs for a specific subdomain and replaces parameter values with FUZZ.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target subdomain to query."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder string for parameter values."
+            }
+          ],
+          "example": "paramspider -d admin.example.com -p FUZZ"
+        }
+      },
+      "targets": [
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9128AAY88SPF3T3WXCRQ0SG",
+      "category": "placeholders-and-filtering",
+      "title": {
+        "uz": "Fayldagi domenlardan keraksiz kengaytmalarsiz URL yig'ish",
+        "en": "Collect URLs from a domain file while skipping unwanted extensions"
+      },
+      "command": "paramspider -l {{FILE}} -s",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxatidagi har bir domen uchun statik kengaytmali URL'larni o'tkazib yuborib, parametrli URL'larni yig'adi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Domenlar ro'yxati saqlangan fayl."
+            },
+            {
+              "flag": "-s",
+              "desc": "Keraksiz kengaytmalarni o'tkazib yuboradi."
+            }
+          ],
+          "example": "paramspider -l domains.txt -s"
+        },
+        "en": {
+          "summary": "Mines parameterized URLs for domains listed in a file while skipping unwanted static extensions.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Input file containing target domains."
+            },
+            {
+              "flag": "-s",
+              "desc": "Skips unwanted extensions."
+            }
+          ],
+          "example": "paramspider -l domains.txt -s"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9128AAYPSZZVJXGN0ZA33C1",
+      "category": "pipelines",
+      "title": {
+        "uz": "ParamSpider chiqishidan lfi pattern bo'yicha URL ajratish",
+        "en": "Filter ParamSpider output with the lfi gf pattern"
+      },
+      "command": "paramspider -d {{DOMAIN}} -p FUZZ | gf lfi | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yig'ilgan parametrli URL'larni lfi pattern orqali tekshirib, faqat yangi va takrorlanmaydigan natijalarni chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maqsad domen."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymati uchun placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi satrlarni chiqish fayliga takrorsiz qo'shadi."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf lfi | anew lfi_candidates.txt"
+        },
+        "en": {
+          "summary": "Pipes ParamSpider output through gf lfi and appends unique matches to an output file using anew.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder string for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends new unique lines to the output file."
+            }
+          ],
+          "example": "paramspider -d example.com -p FUZZ | gf lfi | anew lfi_candidates.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M9128AB05TA6PXSMAGPEHA09",
+      "category": "pipelines",
+      "title": {
+        "uz": "Fayldagi domenlardan yig'ilgan URL'larni gf xss bilan filtrlash",
+        "en": "Filter mined URLs from a domain list using gf xss"
+      },
+      "command": "paramspider -l {{FILE}} -p FUZZ | gf xss | anew {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domenlar ro'yxati bo'yicha yig'ilgan parametrli URL'larni gf xss shabloni bilan filtrlab, natijalarni chiqish fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Domenlar ro'yxati fayli."
+            },
+            {
+              "flag": "-p",
+              "desc": "Parametr qiymatlari uchun placeholder."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Yangi qatorlarni chiqish fayliga qo'shadi."
+            }
+          ],
+          "example": "paramspider -l domains.txt -p FUZZ | gf xss | anew xss_all.txt"
+        },
+        "en": {
+          "summary": "Filters parameterized URLs gathered from a domain list using gf xss and appends unique matches to a file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "File containing target domains."
+            },
+            {
+              "flag": "-p",
+              "desc": "Placeholder for parameter values."
+            },
+            {
+              "flag": "anew {{OUTPUT}}",
+              "desc": "Appends unique lines to the output file."
+            }
+          ],
+          "example": "paramspider -l domains.txt -p FUZZ | gf xss | anew xss_all.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }

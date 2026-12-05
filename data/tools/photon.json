@@ -1,0 +1,1577 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "photon",
+    "name": "photon",
+    "section": "recon",
+    "extra_sections": [
+      "bugbounty",
+      "basic"
+    ],
+    "description": {
+      "uz": "photon — ochiq manbalardan razvedka (OSINT) ma'lumotlarini tezkor yig'ish uchun mo'ljallangan veb-crawler bo'lib, URL manzillar, parametrli havolalar, fayllar, subdomenlar, JavaScript endpoint'lari va kalit/token namunalarni ajratib olish hamda natijalarni JSON formatda saqlash imkonini beradi.",
+      "en": "photon is a fast web crawler designed for open-source intelligence (OSINT) collection, capable of extracting URLs, parameterized links, files, subdomains, JavaScript endpoints, and secret patterns with organized or JSON output."
+    },
+    "repo": "https://github.com/s0md3v/Photon",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y photon"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "help-and-basics",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va asosiy ishga tushirish",
+        "en": "Help and Basic Crawling"
+      }
+    },
+    {
+      "slug": "output-and-help",
+      "order": 10,
+      "name": {
+        "uz": "Chiqish formati va yordam",
+        "en": "Output and Help"
+      }
+    },
+    {
+      "slug": "crawl-depth-seeds-and-scope",
+      "order": 20,
+      "name": {
+        "uz": "Chuqurlik, seed manbalar va qamrov",
+        "en": "Depth, Seeds, and Scope Control"
+      }
+    },
+    {
+      "slug": "crawling-and-scope",
+      "order": 20,
+      "name": {
+        "uz": "Skanerlash va qamrov",
+        "en": "Crawling and Scope"
+      }
+    },
+    {
+      "slug": "extraction-and-osint",
+      "order": 30,
+      "name": {
+        "uz": "Ma'lumot ajratish va OSINT",
+        "en": "Extraction and OSINT"
+      }
+    },
+    {
+      "slug": "osint-extraction-and-regex",
+      "order": 30,
+      "name": {
+        "uz": "OSINT ma'lumotlar va regex qidiruv",
+        "en": "OSINT Extraction and Regex"
+      }
+    },
+    {
+      "slug": "headers-auth-and-performance",
+      "order": 40,
+      "name": {
+        "uz": "Sarlavhalar, sessiya va tezlik",
+        "en": "Headers, Session, and Performance"
+      }
+    },
+    {
+      "slug": "headers-auth-and-tuning",
+      "order": 40,
+      "name": {
+        "uz": "Sarlavhalar, cookie va tezlik sozlamalari",
+        "en": "Headers, Cookies, and Performance Tuning"
+      }
+    },
+    {
+      "slug": "export-and-output",
+      "order": 50,
+      "name": {
+        "uz": "Eksport va chiqish boshqaruvi",
+        "en": "Export and Output Management"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M91K08T0S6YY3N2HD9J8QXSE",
+      "category": "output-and-help",
+      "title": {
+        "uz": "photon yordam menyusini ko'rish",
+        "en": "Display photon help options"
+      },
+      "command": "photon -h",
+      "explanation": {
+        "uz": {
+          "summary": "photon buyrug'ining barcha parametrlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h, --help",
+              "desc": "Yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "photon -h"
+        },
+        "en": {
+          "summary": "Shows available options for photon.",
+          "flags": [
+            {
+              "flag": "-h, --help",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "photon -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T1DJF2987DZVB82MF5",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Chuqurlik darajasi bilan crawling",
+        "en": "Crawl up to a specified depth level"
+      },
+      "command": "photon -u {{URL}} -l 3",
+      "explanation": {
+        "uz": {
+          "summary": "Havolalar bo'yicha o'tish chuqurligi darajasini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-l, --level",
+              "desc": "Crawling darajalari soni."
+            }
+          ],
+          "example": "photon -u https://example.com -l 3"
+        },
+        "en": {
+          "summary": "Sets how many link levels deep to crawl.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-l, --level",
+              "desc": "Levels to crawl."
+            }
+          ],
+          "example": "photon -u https://example.com -l 3"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T1NP20JSFXFWAVQWAG",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Qo'shimcha seed URL lar bilan boshlash",
+        "en": "Start crawling with additional seed URLs"
+      },
+      "command": "photon -u {{URL}} -s https://api.example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy URL bilan birga qo'shimcha seed manzillarni ham qo'shadi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-s, --seeds",
+              "desc": "Qo'shimcha seed URL lar."
+            }
+          ],
+          "example": "photon -u https://example.com -s https://api.example.com"
+        },
+        "en": {
+          "summary": "Includes extra seed URLs alongside the root target.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-s, --seeds",
+              "desc": "Additional seed URLs."
+            }
+          ],
+          "example": "photon -u https://example.com -s https://api.example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T1TGB8QHECYP04XK48",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Maqsad URL bo'yicha asosiy crawling",
+        "en": "Crawl a target root URL"
+      },
+      "command": "photon -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan boshlang'ich URL manzildan ma'lumot yig'adi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Boshlang'ich root URL."
+            }
+          ],
+          "example": "photon -u https://example.com"
+        },
+        "en": {
+          "summary": "Crawls starting from the specified root URL.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            }
+          ],
+          "example": "photon -u https://example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T2CXKA83CF0EP20Z0A",
+      "category": "extraction-and-osint",
+      "title": {
+        "uz": "Subdomenlar va DNS ma'lumotlarini aniqlash",
+        "en": "Enumerate subdomains and DNS data"
+      },
+      "command": "photon -u {{URL}} --dns",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan manbalardan subdomen va DNS yozuvlarini yig'adi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--dns",
+              "desc": "Subdomen va DNS ma'lumotlarini sanab o'tadi."
+            }
+          ],
+          "example": "photon -u https://example.com --dns"
+        },
+        "en": {
+          "summary": "Collects subdomains and DNS-related records during crawling.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--dns",
+              "desc": "Enumerate subdomains and DNS data."
+            }
+          ],
+          "example": "photon -u https://example.com --dns"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T2EERBANZVBRTAX5PK",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Regex namunasiga mos URL larni chiqarib tashlash",
+        "en": "Exclude URLs matching a regex pattern"
+      },
+      "command": "photon -u {{URL}} --exclude logout",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan regex andozasiga mos URL larni tekshiruvdan chiqaradi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--exclude",
+              "desc": "Chiqarib tashlash uchun regex."
+            }
+          ],
+          "example": "photon -u https://example.com --exclude logout"
+        },
+        "en": {
+          "summary": "Skips URLs that match the given regular expression.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--exclude",
+              "desc": "Exclude URLs matching this regex."
+            }
+          ],
+          "example": "photon -u https://example.com --exclude logout"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T2P3VTSCMDKD0R6HYG",
+      "category": "crawling-and-scope",
+      "title": {
+        "uz": "Saytni lokal nusxalash (--clone)",
+        "en": "Clone the target website locally"
+      },
+      "command": "photon -u {{URL}} --clone",
+      "explanation": {
+        "uz": {
+          "summary": "Sayt fayllarini mahalliy katalogga nusxalaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--clone",
+              "desc": "Saytni lokal nusxalaydi."
+            }
+          ],
+          "example": "photon -u https://example.com --clone"
+        },
+        "en": {
+          "summary": "Downloads and mirrors site content locally.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--clone",
+              "desc": "Clone the website locally."
+            }
+          ],
+          "example": "photon -u https://example.com --clone"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T2ZCBNJZE738QDZZJG",
+      "category": "extraction-and-osint",
+      "title": {
+        "uz": "Maxsus regex namunasi bo'yicha satrlarni izlash",
+        "en": "Extract strings matching a custom regex pattern"
+      },
+      "command": "photon -u {{URL}} -r \"[a-z0-9._%+-]+@example\\.com\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifalardan berilgan regex andozasiga mos satrlarni ajratadi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-r, --regex",
+              "desc": "Qidiruv regex namunasi."
+            }
+          ],
+          "example": "photon -u https://example.com -r \"[a-z0-9._%+-]+@example\\.com\""
+        },
+        "en": {
+          "summary": "Searches crawled content for strings matching a custom regex.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-r, --regex",
+              "desc": "Regex pattern."
+            }
+          ],
+          "example": "photon -u https://example.com -r \"[a-z0-9._%+-]+@example\\.com\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T3A4VRWV6FAVKDQ7SZ",
+      "category": "extraction-and-osint",
+      "title": {
+        "uz": "Faqat URL manzillarni ajratib olish (--only-urls)",
+        "en": "Extract only URLs from crawled pages"
+      },
+      "command": "photon -u {{URL}} --only-urls",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqa ma'lumotlarsiz faqat URL ro'yxatini ajratadi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--only-urls",
+              "desc": "Faqat URL larni ajratadi."
+            }
+          ],
+          "example": "photon -u https://example.com --only-urls"
+        },
+        "en": {
+          "summary": "Focuses output extraction strictly on discovered URLs.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--only-urls",
+              "desc": "Only extract URLs."
+            }
+          ],
+          "example": "photon -u https://example.com --only-urls"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T3CSP14WC0W99E3TC4",
+      "category": "extraction-and-osint",
+      "title": {
+        "uz": "Kalit va hash namunalarini aniqlash (--keys)",
+        "en": "Search for secret keys and hashes"
+      },
+      "command": "photon -u {{URL}} --keys",
+      "explanation": {
+        "uz": {
+          "summary": "Kontent ichida kalit yoki token ko'rinishidagi satrlarni izlaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--keys",
+              "desc": "Kalitlarni qidirishni yoqadi."
+            }
+          ],
+          "example": "photon -u https://example.com --keys"
+        },
+        "en": {
+          "summary": "Scans crawled pages for potential keys or secret strings.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--keys",
+              "desc": "Find secret keys."
+            }
+          ],
+          "example": "photon -u https://example.com --keys"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T3MYYNTXDED0W24AHH",
+      "category": "headers-auth-and-performance",
+      "title": {
+        "uz": "Maxsus HTTP sarlavhalar bilan ishlash (--headers)",
+        "en": "Include custom HTTP headers"
+      },
+      "command": "photon -u {{URL}} --headers",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarga qo'shimcha HTTP sarlavhalarni qo'shadi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Qo'shimcha sarlavhalar qo'shadi."
+            }
+          ],
+          "example": "photon -u https://example.com --headers"
+        },
+        "en": {
+          "summary": "Adds custom header configurations to outgoing HTTP requests.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--headers",
+              "desc": "Add headers."
+            }
+          ],
+          "example": "photon -u https://example.com --headers"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T3WRRFH16WTCVV5NRM",
+      "category": "headers-auth-and-performance",
+      "title": {
+        "uz": "Cookie qiymati bilan so'rov yuborish",
+        "en": "Crawl using a custom cookie string"
+      },
+      "command": "photon -u {{URL}} -c \"session=value\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya cookie ma'lumoti bilan sahifalarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-c, --cookie",
+              "desc": "HTTP cookie satri."
+            }
+          ],
+          "example": "photon -u https://example.com -c \"session=value\""
+        },
+        "en": {
+          "summary": "Includes a session cookie header during crawling.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-c, --cookie",
+              "desc": "Cookie value."
+            }
+          ],
+          "example": "photon -u https://example.com -c \"session=value\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T477WSTWQREY771EH5",
+      "category": "output-and-help",
+      "title": {
+        "uz": "Natijalarni CSV formatida eksport qilish",
+        "en": "Export results in CSV format"
+      },
+      "command": "photon -u {{URL}} -e csv -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan natijalarni CSV formatida chiqish katalogiga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-e, --export",
+              "desc": "Eksport formati (csv, json)."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "photon -u https://example.com -e csv -o photon_csv"
+        },
+        "en": {
+          "summary": "Writes collected crawl output as CSV files in the output directory.",
+          "flags": [
+            {
+              "flag": "-e, --export",
+              "desc": "Export format (csv, json)."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "photon -u https://example.com -e csv -o photon_csv"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T4ERNS6VD68JSHY8NJ",
+      "category": "headers-auth-and-performance",
+      "title": {
+        "uz": "Thread soni, kechikish va timeout sozlamalari",
+        "en": "Configure threads, delay, and request timeout"
+      },
+      "command": "photon -u {{URL}} -t {{THREADS}} -d 1 --timeout 10",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar soni, so'rovlar orasidagi kechikish va kutish vaqtini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-t, --threads",
+              "desc": "Threadlar soni."
+            },
+            {
+              "flag": "-d, --delay",
+              "desc": "So'rovlar orasidagi kechikish."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "HTTP so'rov kutish vaqti."
+            }
+          ],
+          "example": "photon -u https://example.com -t 10 -d 1 --timeout 10"
+        },
+        "en": {
+          "summary": "Controls concurrency threads, inter-request delay, and HTTP timeout.",
+          "flags": [
+            {
+              "flag": "-t, --threads",
+              "desc": "Number of threads."
+            },
+            {
+              "flag": "-d, --delay",
+              "desc": "Delay between requests."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "HTTP request timeout."
+            }
+          ],
+          "example": "photon -u https://example.com -t 10 -d 1 --timeout 10"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T4NZ5EWZ4X33FG4W4W",
+      "category": "output-and-help",
+      "title": {
+        "uz": "Natijalarni JSON formatda katalogga saqlash",
+        "en": "Export results as JSON to an output directory"
+      },
+      "command": "photon -u {{URL}} -e json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yig'ilgan ma'lumotlarni JSON formatida belgilangan katalogga yozadi.",
+          "flags": [
+            {
+              "flag": "-e, --export",
+              "desc": "Eksport formati (csv, json)."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "photon -u https://example.com -e json -o photon_out"
+        },
+        "en": {
+          "summary": "Saves extracted OSINT data in JSON format into a target folder.",
+          "flags": [
+            {
+              "flag": "-e, --export",
+              "desc": "Export format (csv, json)."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "photon -u https://example.com -e json -o photon_out"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T4PR90W0HBEHCJ8YSP",
+      "category": "headers-auth-and-performance",
+      "title": {
+        "uz": "Maxsus User-Agent ko'rsatib skanerlash",
+        "en": "Crawl with a custom User-Agent"
+      },
+      "command": "photon -u {{URL}} --user-agent \"Mozilla/5.0\"",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP so'rovlar uchun User-Agent qiymatini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--user-agent",
+              "desc": "User-Agent satri."
+            }
+          ],
+          "example": "photon -u https://example.com --user-agent \"Mozilla/5.0\""
+        },
+        "en": {
+          "summary": "Sets a custom User-Agent string for web requests.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--user-agent",
+              "desc": "Custom user agent(s)."
+            }
+          ],
+          "example": "photon -u https://example.com --user-agent \"Mozilla/5.0\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K08T51GH7K2SWFFSVS3HN",
+      "category": "output-and-help",
+      "title": {
+        "uz": "O'zgaruvchilarni stdout ga chiqarish va verbose rejimi",
+        "en": "Send variables to stdout with verbose logging"
+      },
+      "command": "photon -u {{URL}} --stdout urls -v",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan o'zgaruvchilarni standart chiqishga yuboradi va batafsil xabarlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--stdout",
+              "desc": "O'zgaruvchilarni stdout ga yuboradi."
+            },
+            {
+              "flag": "-v, --verbose",
+              "desc": "Batafsil chiqish rejimi."
+            }
+          ],
+          "example": "photon -u https://example.com --stdout urls -v"
+        },
+        "en": {
+          "summary": "Streams selected variables to stdout while printing verbose output.",
+          "flags": [
+            {
+              "flag": "--stdout",
+              "desc": "Send variables to stdout."
+            },
+            {
+              "flag": "-v, --verbose",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "photon -u https://example.com --stdout urls -v"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E1YHER0KVG3APPRQX3",
+      "category": "help-and-basics",
+      "title": {
+        "uz": "Batafsil chiqish rejimi bilan root URL ni tekshirish",
+        "en": "Crawl root URL with verbose output enabled"
+      },
+      "command": "photon -u {{URL}} -v",
+      "explanation": {
+        "uz": {
+          "summary": "Crawling jarayoni haqidagi batafsil ma'lumotlarni ekranga chiqaradi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-v, --verbose",
+              "desc": "Batafsil chiqish ma'lumotlarini ko'rsatadi."
+            }
+          ],
+          "example": "photon -u https://example.com -v"
+        },
+        "en": {
+          "summary": "Runs a root URL crawl while printing verbose operational output.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-v, --verbose",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "photon -u https://example.com -v"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E2CQBGK32CMFJM4HBB",
+      "category": "crawl-depth-seeds-and-scope",
+      "title": {
+        "uz": "Statik fayl kengaytmalarini --exclude bilan filtrlash",
+        "en": "Exclude static asset paths using regex"
+      },
+      "command": "photon -u {{URL}} --exclude \"\\.(png|jpg|css)$\"",
+      "explanation": {
+        "uz": {
+          "summary": "Rasm va stil fayllariga olib boruvchi URL larni crawling dan chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--exclude",
+              "desc": "Chiqarib tashlash uchun regex andozasi."
+            }
+          ],
+          "example": "photon -u https://example.com --exclude \"\\.(png|jpg|css)$\""
+        },
+        "en": {
+          "summary": "Filters out image and stylesheet URLs matching the provided regular expression.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--exclude",
+              "desc": "Exclude URLs matching this regex."
+            }
+          ],
+          "example": "photon -u https://example.com --exclude \"\\.(png|jpg|css)$\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E2DRVD4M692XQ6NZNJ",
+      "category": "crawl-depth-seeds-and-scope",
+      "title": {
+        "uz": "Crawling chuqurlik darajasini 2 qilib belgilash",
+        "en": "Set crawl depth to 2 levels"
+      },
+      "command": "photon -u {{URL}} -l 2",
+      "explanation": {
+        "uz": {
+          "summary": "Havolalar bo'yicha o'tish chuqurligini 2 daraja bilan cheklaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-l, --level",
+              "desc": "Crawling qilinadigan darajalar soni."
+            }
+          ],
+          "example": "photon -u https://example.com -l 2"
+        },
+        "en": {
+          "summary": "Limits link traversal depth to two levels from the root URL.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-l, --level",
+              "desc": "Levels to crawl."
+            }
+          ],
+          "example": "photon -u https://example.com -l 2"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E2M91Y6AV30ECYX2CZ",
+      "category": "crawl-depth-seeds-and-scope",
+      "title": {
+        "uz": "Bir nechta qo'shimcha seed URL bilan skanerlash",
+        "en": "Crawl with multiple additional seed URLs"
+      },
+      "command": "photon -u {{URL}} -s https://api.example.com https://cdn.example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta qo'shimcha seed URL manzilni ko'rsatib crawling jarayonini kengaytiradi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-s, --seeds",
+              "desc": "Qo'shimcha seed URL lar ro'yxati."
+            }
+          ],
+          "example": "photon -u https://example.com -s https://api.example.com https://cdn.example.com"
+        },
+        "en": {
+          "summary": "Seeds the crawler with multiple extra URLs in addition to the root URL.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-s, --seeds",
+              "desc": "Additional seed URLs."
+            }
+          ],
+          "example": "photon -u https://example.com -s https://api.example.com https://cdn.example.com"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E2W5ATHV7KZBBZEZ6Y",
+      "category": "crawl-depth-seeds-and-scope",
+      "title": {
+        "uz": "Chuqurlik darajasini 4 qilib kengaytirilgan crawling",
+        "en": "Run deeper crawl up to level 4"
+      },
+      "command": "photon -u {{URL}} -l 4",
+      "explanation": {
+        "uz": {
+          "summary": "Sayt ichidagi chuqurroq sahifalarni qamrab olish uchun darajani 4 ga o'rnatadi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-l, --level",
+              "desc": "Crawling darajalari soni."
+            }
+          ],
+          "example": "photon -u https://example.com -l 4"
+        },
+        "en": {
+          "summary": "Increases crawl depth to four levels for broader internal link discovery.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-l, --level",
+              "desc": "Levels to crawl."
+            }
+          ],
+          "example": "photon -u https://example.com -l 4"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E31GB1KC1D6MA2XB60",
+      "category": "headers-auth-and-tuning",
+      "title": {
+        "uz": "Cookie qiymati bilan autentifikatsiyalangan crawling",
+        "en": "Crawl with a custom cookie value"
+      },
+      "command": "photon -u {{URL}} -c \"session=token123\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya cookie qiymatini yuborgan holda sahifalarni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-c, --cookie",
+              "desc": "So'rovga qo'shiladigan cookie satri."
+            }
+          ],
+          "example": "photon -u https://example.com -c \"session=token123\""
+        },
+        "en": {
+          "summary": "Sends a custom cookie value during web crawling.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-c, --cookie",
+              "desc": "Cookie value."
+            }
+          ],
+          "example": "photon -u https://example.com -c \"session=token123\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E31ME2Z37NN4C7MCAD",
+      "category": "headers-auth-and-tuning",
+      "title": {
+        "uz": "Threadlar sonini sozlab tezkor crawling",
+        "en": "Tune concurrency with custom thread count"
+      },
+      "command": "photon -u {{URL}} -t {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel ishlovchi threadlar sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-t, --threads",
+              "desc": "Threadlar soni."
+            }
+          ],
+          "example": "photon -u https://example.com -t 20"
+        },
+        "en": {
+          "summary": "Sets the number of concurrent threads used during crawling.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-t, --threads",
+              "desc": "Number of threads."
+            }
+          ],
+          "example": "photon -u https://example.com -t 20"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E3EH1AN5RM061EY310",
+      "category": "osint-extraction-and-regex",
+      "title": {
+        "uz": "JavaScript fayl yo'llarini regex orqali qidirish",
+        "en": "Search for JavaScript file references using regex"
+      },
+      "command": "photon -u {{URL}} -r \"[a-zA-Z0-9_./-]+\\.js\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifalardagi JavaScript fayl havolalarini maxsus regex orqali ajratadi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-r, --regex",
+              "desc": "JavaScript havolalari uchun regex andozasi."
+            }
+          ],
+          "example": "photon -u https://example.com -r \"[a-zA-Z0-9_./-]+\\.js\""
+        },
+        "en": {
+          "summary": "Uses a regex pattern to extract JavaScript file paths from crawled pages.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-r, --regex",
+              "desc": "Regex pattern."
+            }
+          ],
+          "example": "photon -u https://example.com -r \"[a-zA-Z0-9_./-]+\\.js\""
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E43E2P7CF5G3MF78WX",
+      "category": "export-and-output",
+      "title": {
+        "uz": "Kengaytirilgan OSINT skanerlash va JSON eksport",
+        "en": "Run comprehensive OSINT crawl and export JSON"
+      },
+      "command": "photon -u {{URL}} -l 3 -t {{THREADS}} --dns --keys -e json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chuqurlik, threadlar, DNS va kalit qidiruvini birlashtirib natijani JSON formatda saqlaydi.",
+          "flags": [
+            {
+              "flag": "-l, --level",
+              "desc": "Crawling darajalari soni."
+            },
+            {
+              "flag": "-t, --threads",
+              "desc": "Threadlar soni."
+            },
+            {
+              "flag": "--dns",
+              "desc": "Subdomen va DNS ma'lumotlarini sanab o'tadi."
+            },
+            {
+              "flag": "--keys",
+              "desc": "Maxfiy kalitlarni izlaydi."
+            },
+            {
+              "flag": "-e, --export",
+              "desc": "Eksport formati (csv, json)."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "photon -u https://example.com -l 3 -t 10 --dns --keys -e json -o osint_out"
+        },
+        "en": {
+          "summary": "Performs a multi-threaded OSINT crawl with DNS and secret key checks and exports JSON.",
+          "flags": [
+            {
+              "flag": "-l, --level",
+              "desc": "Levels to crawl."
+            },
+            {
+              "flag": "-t, --threads",
+              "desc": "Number of threads."
+            },
+            {
+              "flag": "--dns",
+              "desc": "Enumerate subdomains and DNS data."
+            },
+            {
+              "flag": "--keys",
+              "desc": "Find secret keys."
+            },
+            {
+              "flag": "-e, --export",
+              "desc": "Export format (csv, json)."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "photon -u https://example.com -l 3 -t 10 --dns --keys -e json -o osint_out"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E4CG07QB9KRHWMMV11",
+      "category": "export-and-output",
+      "title": {
+        "uz": "O'zgaruvchilarni stdout ga yuborish (--stdout)",
+        "en": "Stream extracted variables to stdout"
+      },
+      "command": "photon -u {{URL}} --stdout urls",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan o'zgaruvchi qiymatlarini standart chiqishga (stdout) chiqaradi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--stdout",
+              "desc": "O'zgaruvchilarni stdout ga yuboradi."
+            }
+          ],
+          "example": "photon -u https://example.com --stdout urls"
+        },
+        "en": {
+          "summary": "Sends selected variable values directly to standard output.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "--stdout",
+              "desc": "Send variables to stdout."
+            }
+          ],
+          "example": "photon -u https://example.com --stdout urls"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E4HJF27TJB1W3XP2VF",
+      "category": "export-and-output",
+      "title": {
+        "uz": "Chiqish katalogini ko'rsatib ma'lumot yig'ish (-o)",
+        "en": "Save crawl output to a custom directory"
+      },
+      "command": "photon -u {{URL}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yig'ilgan fayllar va natijalarni ko'rsatilgan katalogga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Chiqish katalogi."
+            }
+          ],
+          "example": "photon -u https://example.com -o results_dir"
+        },
+        "en": {
+          "summary": "Writes organized output files into the specified output directory.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-o, --output",
+              "desc": "Output directory."
+            }
+          ],
+          "example": "photon -u https://example.com -o results_dir"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M91K25E4V91NZQXMCGXN4Z23",
+      "category": "headers-auth-and-tuning",
+      "title": {
+        "uz": "So'rovlar orasidagi kechikish va timeout ni sozlash",
+        "en": "Set delay between requests and HTTP timeout"
+      },
+      "command": "photon -u {{URL}} -d 2 --timeout 15",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar oralig'idagi kutish vaqtini va HTTP timeout qiymatini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-d, --delay",
+              "desc": "So'rovlar orasidagi kechikish (sekund)."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "HTTP so'rov kutish muddati."
+            }
+          ],
+          "example": "photon -u https://example.com -d 2 --timeout 15"
+        },
+        "en": {
+          "summary": "Controls pacing by setting inter-request delay and HTTP request timeout.",
+          "flags": [
+            {
+              "flag": "-u, --url",
+              "desc": "Root URL."
+            },
+            {
+              "flag": "-d, --delay",
+              "desc": "Delay between requests."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "HTTP request timeout."
+            }
+          ],
+          "example": "photon -u https://example.com -d 2 --timeout 15"
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    }
+  ]
+}

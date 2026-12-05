@@ -35,6 +35,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "discovery-and-paths",
+      "order": 10,
+      "name": {
+        "uz": "Yo'llar va kataloglarni tekshirish",
+        "en": "Path and Directory Discovery"
+      }
+    },
+    {
+      "slug": "input-and-validation",
+      "order": 20,
+      "name": {
+        "uz": "Kirish qiymatlari va validatsiya",
+        "en": "Input and Validation Testing"
+      }
     }
   ],
   "commands": [
@@ -64,6 +80,709 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M917FNA5BK93T61AV7XDKBNG",
+      "category": "basics",
+      "title": {
+        "uz": "Mavjud wordlist fayllarini qidirish",
+        "en": "Search available wordlist files in FuzzDB"
+      },
+      "command": "find {{FILE}} -type f -name \"*.txt\" | head -n 30",
+      "explanation": {
+        "uz": {
+          "summary": "Klonlangan katalog ichidagi matnli wordlist fayllari ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-type f",
+              "desc": "Faqat oddiy fayllarni izlaydi."
+            },
+            {
+              "flag": "-name",
+              "desc": "Fayl nomi shablonini belgilaydi."
+            }
+          ],
+          "example": "find fuzzdb -type f -name \"*.txt\" | head -n 30"
+        },
+        "en": {
+          "summary": "Lists text wordlists within the FuzzDB directory.",
+          "flags": [
+            {
+              "flag": "-type f",
+              "desc": "Matches regular files only."
+            },
+            {
+              "flag": "-name",
+              "desc": "Filters by filename pattern."
+            }
+          ],
+          "example": "find fuzzdb -type f -name \"*.txt\" | head -n 30"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917FNA5D6H7NH11E0PFQ198",
+      "category": "basics",
+      "title": {
+        "uz": "FuzzDB repozitoriyasini sayoz klonlash",
+        "en": "Shallow clone FuzzDB repository"
+      },
+      "command": "git clone https://github.com/fuzzdb-project/fuzzdb.git --depth 1",
+      "explanation": {
+        "uz": {
+          "summary": "So'nggi commit tarixi bilan FuzzDB to'plamini lokal katalogga yuklaydi.",
+          "flags": [
+            {
+              "flag": "--depth 1",
+              "desc": "Faqat eng so'nggi commitni yuklab, hajmni kamaytiradi."
+            }
+          ],
+          "example": "git clone https://github.com/fuzzdb-project/fuzzdb.git --depth 1"
+        },
+        "en": {
+          "summary": "Clones the latest snapshot of FuzzDB locally.",
+          "flags": [
+            {
+              "flag": "--depth 1",
+              "desc": "Limits history to the latest commit."
+            }
+          ],
+          "example": "git clone https://github.com/fuzzdb-project/fuzzdb.git --depth 1"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917FNA6CEFFMJRJBFPT7509",
+      "category": "discovery-and-paths",
+      "title": {
+        "uz": "Katalog va fayl yo'llarini ffuf bilan tekshirish",
+        "en": "Discover directories and files with ffuf"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}/FUZZ\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan yo'llar ro'yxati asosida URL manzildagi katalog va sahifalarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist fayli yo'li."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ kalit so'zli maqsad URL manzili."
+            }
+          ],
+          "example": "ffuf -w fuzzdb/discovery/predictable-filepaths/filename-extensions/common.txt -u \"https://example.com/FUZZ\""
+        },
+        "en": {
+          "summary": "Checks candidate paths against a target URL using a wordlist.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Path to wordlist file."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL with FUZZ keyword."
+            }
+          ],
+          "example": "ffuf -w fuzzdb/discovery/predictable-filepaths/filename-extensions/common.txt -u \"https://example.com/FUZZ\""
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917FNA6X6AZGNPGRMHT4JMF",
+      "category": "input-and-validation",
+      "title": {
+        "uz": "Parametr kirish qiymatlarini wordlist bilan tekshirish",
+        "en": "Test query parameter inputs with a wordlist"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}?q=FUZZ\"",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov parametriga wordlist qiymatlarini yuborib, ilovaning javobini tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Kirish namunalari fayli."
+            },
+            {
+              "flag": "-u",
+              "desc": "Parametrda FUZZ o'rnini bosuvchi URL."
+            }
+          ],
+          "example": "ffuf -w fuzzdb/attack/xss/xss-rsnake.txt -u \"https://example.com?q=FUZZ\""
+        },
+        "en": {
+          "summary": "Sends entries from a list into a query parameter to observe application behavior.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Input list file."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL containing FUZZ in parameter."
+            }
+          ],
+          "example": "ffuf -w fuzzdb/attack/xss/xss-rsnake.txt -u \"https://example.com?q=FUZZ\""
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT3GQGYZ0QBQ4B0BQZ7",
+      "category": "basics",
+      "title": {
+        "uz": "Kalit so'z bo'yicha wordlist fayllarini topish",
+        "en": "Find wordlist files matching a keyword"
+      },
+      "command": "find {{FILE}} -type f -iname \"*path*\"",
+      "explanation": {
+        "uz": {
+          "summary": "Nomi berilgan kalit so'zga mos keluvchi ro'yxat fayllarini izlaydi.",
+          "flags": [
+            {
+              "flag": "-type f",
+              "desc": "Faqat fayllarni qidiradi."
+            },
+            {
+              "flag": "-iname",
+              "desc": "Katta-kichik harfni farqlamay nom bo'yicha qidiradi."
+            }
+          ],
+          "example": "find fuzzdb -type f -iname \"*path*\""
+        },
+        "en": {
+          "summary": "Locates files whose names match a search pattern.",
+          "flags": [
+            {
+              "flag": "-type f",
+              "desc": "Searches files only."
+            },
+            {
+              "flag": "-iname",
+              "desc": "Case-insensitive filename match."
+            }
+          ],
+          "example": "find fuzzdb -type f -iname \"*path*\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT3KB5CYKJ50A0CJ5VQ",
+      "category": "basics",
+      "title": {
+        "uz": "FuzzDB katalogidagi papkalarni ro'yxatlash",
+        "en": "List directories inside FuzzDB"
+      },
+      "command": "find {{FILE}} -maxdepth 2 -type d",
+      "explanation": {
+        "uz": {
+          "summary": "To'plamning asosiy bo'limlari va papkalari tuzilmasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-maxdepth",
+              "desc": "Katalog qidiruv chuqurligini cheklaydi."
+            },
+            {
+              "flag": "-type d",
+              "desc": "Faqat kataloglarni tanlaydi."
+            }
+          ],
+          "example": "find fuzzdb -maxdepth 2 -type d"
+        },
+        "en": {
+          "summary": "Displays top-level folder structure of the dataset.",
+          "flags": [
+            {
+              "flag": "-maxdepth",
+              "desc": "Limits directory traversal depth."
+            },
+            {
+              "flag": "-type d",
+              "desc": "Matches directories only."
+            }
+          ],
+          "example": "find fuzzdb -maxdepth 2 -type d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT42RCX96VGD519H0DP",
+      "category": "basics",
+      "title": {
+        "uz": "Wordlist satrlar sonini hisoblash",
+        "en": "Count entries in a wordlist file"
+      },
+      "command": "wc -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan ro'yxat faylidagi jami satrlar sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Satrlar sonini hisoblaydi."
+            }
+          ],
+          "example": "wc -l fuzzdb/discovery/predictable-filepaths/filename-extensions/common.txt"
+        },
+        "en": {
+          "summary": "Reports total line count for a given wordlist.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Counts lines."
+            }
+          ],
+          "example": "wc -l fuzzdb/discovery/predictable-filepaths/filename-extensions/common.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT4P9C7ZNVPJF62G3AA",
+      "category": "basics",
+      "title": {
+        "uz": "Wordlistni takroriy satrlarsiz tartiblash",
+        "en": "Sort and deduplicate a wordlist"
+      },
+      "command": "sort -u {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatni alifbo tartibida saralaydi va dublikatlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Takroriy satrlarni o'tkazib yuboradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijani chiqish fayliga yozadi."
+            }
+          ],
+          "example": "sort -u list.txt -o clean_list.txt"
+        },
+        "en": {
+          "summary": "Sorts entries and removes duplicate lines into an output file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Outputs unique lines only."
+            },
+            {
+              "flag": "-o",
+              "desc": "Writes result to output file."
+            }
+          ],
+          "example": "sort -u list.txt -o clean_list.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT5F8BJY8V0Y3NJ3H75",
+      "category": "discovery-and-paths",
+      "title": {
+        "uz": "Kengaytmalar ro'yxati bilan fayl yo'llarini sinash",
+        "en": "Test file paths using an extensions wordlist"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}/indexFUZZ\"",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy fayl nomiga ro'yxatdagi kengaytmalarni qo'shib mavjudligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Kengaytmalar ro'yxati fayli."
+            },
+            {
+              "flag": "-u",
+              "desc": "Kengaytma o'rnida FUZZ ishlatiladigan URL."
+            }
+          ],
+          "example": "ffuf -w extensions.txt -u \"https://example.com/indexFUZZ\""
+        },
+        "en": {
+          "summary": "Appends wordlist entries as suffixes to probe resource variants.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Extensions wordlist file."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL with FUZZ suffix placeholder."
+            }
+          ],
+          "example": "ffuf -w extensions.txt -u \"https://example.com/indexFUZZ\""
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT5JHHN8PMJP79C62GZ",
+      "category": "discovery-and-paths",
+      "title": {
+        "uz": "Katalog yo'llarini status kod filtri bilan tekshirish",
+        "en": "Check directory paths with status code filter"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}/FUZZ\" -mc 200,204,301,302,403",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad URL yo'llarini tekshirib, faqat belgilangan HTTP status kodlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Yo'llar ro'yxati fayli."
+            },
+            {
+              "flag": "-u",
+              "desc": "FUZZ kalit so'zli URL manzili."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Mos keluvchi HTTP javob kodlarini belgilaydi."
+            }
+          ],
+          "example": "ffuf -w common.txt -u \"https://example.com/FUZZ\" -mc 200,204,301,302,403"
+        },
+        "en": {
+          "summary": "Tests candidate paths and filters responses by matched HTTP status codes.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wordlist file."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL containing FUZZ."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Matches specified HTTP status codes."
+            }
+          ],
+          "example": "ffuf -w common.txt -u \"https://example.com/FUZZ\" -mc 200,204,301,302,403"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT6JX72WEEQMPNR2Q32",
+      "category": "discovery-and-paths",
+      "title": {
+        "uz": "Subdomen yoki virtual host nomlarini tekshirish",
+        "en": "Check host header variations with a wordlist"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}\" -H \"Host: FUZZ.example.com\" -fs 0",
+      "explanation": {
+        "uz": {
+          "summary": "Host sarlavhasiga ro'yxat qiymatlarini qo'yib virtual xost javoblarini solishtiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Nomlar ro'yxati fayli."
+            },
+            {
+              "flag": "-H",
+              "desc": "FUZZ qiymatli Host sarlavhasi."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Ko'rsatilgan hajmdagi javoblarni filtrlaydi."
+            }
+          ],
+          "example": "ffuf -w subdomains.txt -u \"https://example.com\" -H \"Host: FUZZ.example.com\" -fs 0"
+        },
+        "en": {
+          "summary": "Substitutes wordlist entries into the Host header and filters response sizes.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Input wordlist."
+            },
+            {
+              "flag": "-H",
+              "desc": "Custom Host header with FUZZ."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filters responses by exact byte size."
+            }
+          ],
+          "example": "ffuf -w subdomains.txt -u \"https://example.com\" -H \"Host: FUZZ.example.com\" -fs 0"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT6K4HAZJGDK8VB6DK0",
+      "category": "input-and-validation",
+      "title": {
+        "uz": "Kirish qiymatlari ro'yxati bilan GET parametrni tekshirish",
+        "en": "Test GET parameter with input values list"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}?input=FUZZ\" -fl 0",
+      "explanation": {
+        "uz": {
+          "summary": "GET parametriga ro'yxatdagi qiymatlarni yuborib, bo'sh bo'lmagan javoblarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Kirish qiymatlari fayli."
+            },
+            {
+              "flag": "-u",
+              "desc": "Parametrda FUZZ o'rnini bosuvchi URL."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Ko'rsatilgan satrlar soniga teng javoblarni yashiradi."
+            }
+          ],
+          "example": "ffuf -w inputs.txt -u \"https://example.com?input=FUZZ\" -fl 0"
+        },
+        "en": {
+          "summary": "Sends list entries via GET parameter and filters out empty responses.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Input values list."
+            },
+            {
+              "flag": "-u",
+              "desc": "URL containing FUZZ query value."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Filters responses by line count."
+            }
+          ],
+          "example": "ffuf -w inputs.txt -u \"https://example.com?input=FUZZ\" -fl 0"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT7A0FA8QKH71R5FD8H",
+      "category": "input-and-validation",
+      "title": {
+        "uz": "POST so'rov tanasidagi maydonlarni ro'yxat bilan sinash",
+        "en": "Test POST body field with a wordlist"
+      },
+      "command": "ffuf -w {{FILE}} -u \"{{URL}}\" -X POST -d \"field=FUZZ\" -H \"Content-Type: application/x-www-form-urlencoded\"",
+      "explanation": {
+        "uz": {
+          "summary": "POST so'rovidagi forma maydoniga wordlist qiymatlarini yuborib ilova reaksiyasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "HTTP metodini belgilaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "POST so'rov tanasi ma'lumoti."
+            },
+            {
+              "flag": "-H",
+              "desc": "So'rov sarlavhasini qo'shadi."
+            }
+          ],
+          "example": "ffuf -w inputs.txt -u \"https://example.com/submit\" -X POST -d \"field=FUZZ\" -H \"Content-Type: application/x-www-form-urlencoded\""
+        },
+        "en": {
+          "summary": "Submits wordlist values in a POST form body to observe validation behavior.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Specifies HTTP request method."
+            },
+            {
+              "flag": "-d",
+              "desc": "POST request body data."
+            },
+            {
+              "flag": "-H",
+              "desc": "Adds HTTP request header."
+            }
+          ],
+          "example": "ffuf -w inputs.txt -u \"https://example.com/submit\" -X POST -d \"field=FUZZ\" -H \"Content-Type: application/x-www-form-urlencoded\""
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M917HFT7KVAYJ86ER1JBGHP7",
+      "category": "input-and-validation",
+      "title": {
+        "uz": "Ro'yxatdan ma'lum naqshga mos satrlarni ajratish",
+        "en": "Extract lines matching a pattern from a wordlist"
+      },
+      "command": "grep -E \"^/\" {{FILE}} | head -n 50",
+      "explanation": {
+        "uz": {
+          "summary": "Wordlist ichidan belgilangan regex naqshiga mos keladigan yozuvlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Kengaytirilgan muntazam ifoda (regex) rejimini yoqadi."
+            }
+          ],
+          "example": "grep -E \"^/\" paths.txt | head -n 50"
+        },
+        "en": {
+          "summary": "Filters wordlist entries using an extended regular expression.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Enables extended regular expressions."
+            }
+          ],
+          "example": "grep -E \"^/\" paths.txt | head -n 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }
