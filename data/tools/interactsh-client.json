@@ -35,6 +35,30 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "server-and-polling",
+      "order": 10,
+      "name": {
+        "uz": "Server va so'rov sozlamalari",
+        "en": "Server and Polling Options"
+      }
+    },
+    {
+      "slug": "filtering-and-output",
+      "order": 20,
+      "name": {
+        "uz": "Filtrlash va chiqish",
+        "en": "Filtering and Output"
+      }
+    },
+    {
+      "slug": "pipelines",
+      "order": 30,
+      "name": {
+        "uz": "Pipeline va integratsiya",
+        "en": "Pipelines and Integration"
+      }
     }
   ],
   "commands": [
@@ -62,6 +86,518 @@
       "author": "outis",
       "created": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "01M911HTJV60AQBHEJJNV140C7",
+      "category": "server-and-polling",
+      "title": {
+        "uz": "Maxsus interactsh server va polling intervali bilan ishga tushirish",
+        "en": "Use a custom interactsh server and polling interval"
+      },
+      "command": "interactsh-client -s {{DOMAIN}} -pi 5",
+      "explanation": {
+        "uz": {
+          "summary": "O'zingizning interactsh serveringizga ulanadi va yangi o'zaro ta'sirlarni har 5 soniyada tekshiradi. Shaxsiy yoki ichki OOB infratuzilma bilan ishlashda qulay.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Ulaniladigan interactsh server domeni."
+            },
+            {
+              "flag": "-pi",
+              "desc": "Serverdan javoblarni tekshirish (poll) intervali (soniyada)."
+            }
+          ],
+          "example": "interactsh-client -s oob.example.com -pi 5"
+        },
+        "en": {
+          "summary": "Connects to a self-hosted interactsh server and polls for interactions every 5 seconds.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Target interactsh server domain."
+            },
+            {
+              "flag": "-pi",
+              "desc": "Poll interval in seconds for checking interactions."
+            }
+          ],
+          "example": "interactsh-client -s oob.example.com -pi 5"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911HTJVFTK51KEM0XVGK2E9",
+      "category": "basics",
+      "title": {
+        "uz": "interactsh-client yordam menyusini ko'rsatish",
+        "en": "Display interactsh-client help menu"
+      },
+      "command": "interactsh-client -h",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud bayroqlar va foydalanish sintaksisini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini ko'rsatadi."
+            }
+          ],
+          "example": "interactsh-client -h"
+        },
+        "en": {
+          "summary": "Prints available command-line flags and usage options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Displays help information and exits."
+            }
+          ],
+          "example": "interactsh-client -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911HTJWHKMG0KFMBEFBKGDF",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat DNS so'rovlarni ko'rsatib, ma'lum IP manzildan kelganlarni filtrlash",
+        "en": "Show only DNS interactions and filter by source IP"
+      },
+      "command": "interactsh-client -dns-only -filter-ip {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat DNS o'zaro ta'sirlarini ko'rsatadi va ularni ko'rsatilgan manba IP manzil bo'yicha filtrlaydi. Muayan serverdan kelgan DNS callback'larni ajratishda foydali.",
+          "flags": [
+            {
+              "flag": "-dns-only",
+              "desc": "Faqat DNS so'rovlarini ko'rsatadi."
+            },
+            {
+              "flag": "-filter-ip",
+              "desc": "Ko'rsatilgan IP manzil bo'yicha o'zaro ta'sirlarni filtrlaydi."
+            }
+          ],
+          "example": "interactsh-client -dns-only -filter-ip 10.0.0.1"
+        },
+        "en": {
+          "summary": "Displays only DNS interactions and filters events originating from a specified IP address.",
+          "flags": [
+            {
+              "flag": "-dns-only",
+              "desc": "Displays DNS interactions only."
+            },
+            {
+              "flag": "-filter-ip",
+              "desc": "Filters interactions matching the specified IP."
+            }
+          ],
+          "example": "interactsh-client -dns-only -filter-ip 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911HTJWNP9ND9MCGB50HHV8",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Natijalarni faylga saqlab, JSON va rangsiz rejimda ishlash",
+        "en": "Save interactions to a file in JSON format without colors"
+      },
+      "command": "interactsh-client -o {{OUTPUT}} -json -nc",
+      "explanation": {
+        "uz": {
+          "summary": "Keluvchi o'zaro ta'sir yozuvlarini JSON formatida faylga saqlaydi va konsol ranglarini o'chiradi. Avtomatik tahlil va loglash uchun qulay.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Natijalar saqlanadigan chiqish fayli."
+            },
+            {
+              "flag": "-json",
+              "desc": "Chiqish yozuvlarini JSON formatida saqlaydi."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Konsol chiqishidagi ranglarni o'chiradi."
+            }
+          ],
+          "example": "interactsh-client -o interactions.json -json -nc"
+        },
+        "en": {
+          "summary": "Writes captured interaction events to a file in JSON format and disables color output.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file path for saving interactions."
+            },
+            {
+              "flag": "-json",
+              "desc": "Formats output as JSON."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Disables ANSI color codes in output."
+            }
+          ],
+          "example": "interactsh-client -o interactions.json -json -nc"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911HTJX6RVWD8YP3ZVJFAQ9",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat HTTP o'zaro ta'sirlarini ko'rsatish va HTTP javobni moslashtirish",
+        "en": "Show only HTTP interactions and match response content"
+      },
+      "command": "interactsh-client -http-only -match-http-response \"token\"",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat HTTP so'rovlarni ko'rsatadi va javob tarkibida berilgan matn uchragan holatlarni ajratib ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-http-only",
+              "desc": "Faqat HTTP o'zaro ta'sirlarini chiqaradi."
+            },
+            {
+              "flag": "-match-http-response",
+              "desc": "HTTP javob tarkibini belgilangan kalit so'z bilan moslashtiradi."
+            }
+          ],
+          "example": "interactsh-client -http-only -match-http-response \"token\""
+        },
+        "en": {
+          "summary": "Displays HTTP interactions only and highlights matches containing a specific string in the HTTP response.",
+          "flags": [
+            {
+              "flag": "-http-only",
+              "desc": "Displays HTTP interactions only."
+            },
+            {
+              "flag": "-match-http-response",
+              "desc": "Matches HTTP responses containing the specified text."
+            }
+          ],
+          "example": "interactsh-client -http-only -match-http-response \"token\""
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911HTJXSEGBD3TF5R4YRYNW",
+      "category": "pipelines",
+      "title": {
+        "uz": "O'zaro ta'sir natijalarini faylga saqlab, IP manzillarni ajratish",
+        "en": "Save interactions to a file and extract source IP addresses"
+      },
+      "command": "interactsh-client -nc -o {{OUTPUT}} | grep -oE \"([0-9]{1,3}\\.){3}[0-9]{1,3}\" | anew ips.txt",
+      "explanation": {
+        "uz": {
+          "summary": "O'zaro ta'sirlarni faylga yozib, chiqishdan IP manzillarni ajratadi va takrorlanmaydigan qilib ips.txt fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Rang kodlarini o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "interactsh-client -nc -o oob.log | grep -oE \"([0-9]{1,3}\\.){3}[0-9]{1,3}\" | anew ips.txt"
+        },
+        "en": {
+          "summary": "Saves interaction output to a file, extracts IP addresses from the stream, and appends unique IPs to ips.txt.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Disables color codes in output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "interactsh-client -nc -o oob.log | grep -oE \"([0-9]{1,3}\\.){3}[0-9]{1,3}\" | anew ips.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911K97H19QDWFGHZ6D277DV",
+      "category": "server-and-polling",
+      "title": {
+        "uz": "Faqat bitta OOB domen yaratib ishga tushirish",
+        "en": "Generate a single correlation domain"
+      },
+      "command": "interactsh-client -n 1",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta unikal OOB domen yaratib, keluvchi so'rovlarni kuzatadi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Yaratiladigan o'zaro ta'sir domenlari soni."
+            }
+          ],
+          "example": "interactsh-client -n 1"
+        },
+        "en": {
+          "summary": "Registers a single interaction domain and listens for callbacks.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Number of interaction domains to generate."
+            }
+          ],
+          "example": "interactsh-client -n 1"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911K97HQ7H0NR7T98D5GXJJ",
+      "category": "server-and-polling",
+      "title": {
+        "uz": "Autentifikatsiya tokeni va maxsus server bilan ishlash",
+        "en": "Connect with auth token and custom interactsh server"
+      },
+      "command": "interactsh-client -s {{DOMAIN}} -token \"auth_token\"",
+      "explanation": {
+        "uz": {
+          "summary": "Himoyalangan interactsh serverga autentifikatsiya tokeni yordamida ulanadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Interactsh server domeni."
+            },
+            {
+              "flag": "-token",
+              "desc": "Server autentifikatsiya tokeni."
+            }
+          ],
+          "example": "interactsh-client -s oob.example.com -token \"auth_token\""
+        },
+        "en": {
+          "summary": "Authenticates against a protected interactsh server using a token.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Interactsh server domain."
+            },
+            {
+              "flag": "-token",
+              "desc": "Authentication token for the server."
+            }
+          ],
+          "example": "interactsh-client -s oob.example.com -token \"auth_token\""
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911K97JH6XY0NW5SKFGGNMD",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "Faqat SMTP o'zaro ta'sirlarini ko'rsatish",
+        "en": "Display only SMTP interactions"
+      },
+      "command": "interactsh-client -smtp-only -nc",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat SMTP protokoliga oid o'zaro ta'sirlarni rangsiz rejimda ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-smtp-only",
+              "desc": "Faqat SMTP so'rovlarini chiqaradi."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Rang kodlarini o'chiradi."
+            }
+          ],
+          "example": "interactsh-client -smtp-only -nc"
+        },
+        "en": {
+          "summary": "Shows only SMTP interaction events without color formatting.",
+          "flags": [
+            {
+              "flag": "-smtp-only",
+              "desc": "Displays SMTP interactions only."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Disables ANSI colors."
+            }
+          ],
+          "example": "interactsh-client -smtp-only -nc"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911K97JV8D8HNF4CFSJDMAE",
+      "category": "filtering-and-output",
+      "title": {
+        "uz": "HTTP so'rov tarkibi bo'yicha filtrlash va natijani saqlash",
+        "en": "Filter by HTTP request content and save output"
+      },
+      "command": "interactsh-client -match-http-request \"callback\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP so'rov tarkibida berilgan matn qatnashgan holatlarni ajratib, faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-match-http-request",
+              "desc": "HTTP so'rov tarkibini kalit so'z bilan moslashtiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natijalar saqlanadigan fayl."
+            }
+          ],
+          "example": "interactsh-client -match-http-request \"callback\" -o http_matches.txt"
+        },
+        "en": {
+          "summary": "Filters incoming HTTP requests containing a match string and saves them to a file.",
+          "flags": [
+            {
+              "flag": "-match-http-request",
+              "desc": "Matches HTTP requests containing the specified text."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "interactsh-client -match-http-request \"callback\" -o http_matches.txt"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "01M911K97KFM7P8NW7GPPPVQEF",
+      "category": "pipelines",
+      "title": {
+        "uz": "O'zaro ta'sir oqimidan subdomenlarni ajratib faylga qo'shish",
+        "en": "Extract subdomains from interaction output and append to a file"
+      },
+      "command": "interactsh-client -nc -o {{OUTPUT}} | grep -oE \"[a-zA-Z0-9.-]+\\.{{DOMAIN}}\" | anew subs.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Keluvchi o'zaro ta'sir chiqishini faylga saqlaydi, domen ostidagi yozuvlarni ajratadi va takrorlanmaydigan qilib subs.txt fayliga qo'shadi.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Rang kodlarini o'chiradi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "interactsh-client -nc -o oob.log | grep -oE \"[a-zA-Z0-9.-]+\\.example.com\" | anew subs.txt"
+        },
+        "en": {
+          "summary": "Logs interaction output, extracts matching domain names from the stream, and appends unique entries to subs.txt.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Disables color codes."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "interactsh-client -nc -o oob.log | grep -oE \"[a-zA-Z0-9.-]+\\.example.com\" | anew subs.txt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-04",
+      "updated": "2026-12-04"
     }
   ]
 }
