@@ -29,7 +29,8 @@ export type PlaceholderName =
   | 'HOST'
   | 'EMAIL'
   | 'HASH'
-  | 'PASSWORD';
+  | 'PASSWORD'
+  | 'TAG';
 
 const TOKEN_RE = /\{\{([A-Z_]+)\}\}/g;
 

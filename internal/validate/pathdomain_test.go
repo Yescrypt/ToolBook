@@ -28,3 +28,11 @@ func TestDataFileNamesAreNotDomains(t *testing.T) {
 		}
 	}
 }
+
+func TestMobileFileNamesAreNotDomains(t *testing.T) {
+	for _, s := range []string{"framework-res.apk", "classes.dex", "release.keystore", "app.ipa", "my.jks", "target.apk"} {
+		if got := FindDisallowedDomains("apktool d "+s, nil); len(got) != 0 {
+			t.Errorf("%s flagged: %v", s, got)
+		}
+	}
+}
