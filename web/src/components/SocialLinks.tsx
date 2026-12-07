@@ -6,7 +6,7 @@
 import { useI18n } from '@/lib/i18n';
 
 // Brand glyphs (Simple Icons, CC0) inlined so nothing is fetched from a CDN.
-const LINKS = [
+export const SOCIAL_LINKS = [
   {
     key: 'GitHub',
     href: 'https://github.com/yescrypt',
@@ -29,7 +29,7 @@ export function SocialLinks() {
   const { t } = useI18n();
   return (
     <div className="tb-social flex items-center gap-1 px-2 pt-2" aria-label={t('social.label')}>
-      {LINKS.map((l) => (
+      {SOCIAL_LINKS.map((l) => (
         <a
           key={l.key}
           href={l.href}
