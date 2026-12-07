@@ -4,13 +4,26 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
 ### Added
+- 113 new tools (Kali and OSINT/wireless/AD sets) and ~1900 new commands; ~90 existing tools updated.
+- New placeholders: `{{MAC}}`, `{{IFACE}}`, `{{HOST}}`, `{{EMAIL}}`, `{{HASH}}`, `{{PASSWORD}}`, `{{TAG}}`.
+- "All tools" item in the sidebar and a redesigned tool page header (bigger icon, stats, clearer buttons).
 - 8 new sections: OSINT, Active Directory & Windows, Passwords, Wireless, Sniffing/MITM/tunnels, Phishing & social engineering, Forensics & reverse engineering, AI tools.
 - `tbook`: short alias for `toolbook` (installers and the .deb create it).
 - `toolbook` replaces a still-running background server of a different version, so you never see stale data after an update.
 - `toolbook` now starts in the background, opens the browser and frees the terminal; `toolbook status` / `toolbook stop` manage it (`toolbook serve` still runs in the foreground; on Windows plain `toolbook` stays in the foreground, use `toolbook start`).
 - `get-toolbook.sh`: one-line installer for Linux and macOS (latest release, SHA-256 verified, installs to `~/.local/bin`).
 - `install.ps1`: one-line Windows installer (downloads the latest release, verifies its SHA-256, installs, adds PATH and a Start Menu shortcut, starts ToolBook).
+
+### Changed
+- Tools are regrouped into 16 sections; `extra_sections` lists were cleaned up so tools show where they belong.
+
+### Fixed
+- Tool edit form: save works again, install commands can be typed freely and reordered, JPEG/GIF icons are accepted, saving shows a confirmation.
+- File names such as `list.wl`, `framework-res.apk` or `x.keystore` are no longer reported as real domains during import and sync.
+- Empty install rows are dropped on save; the background start waits up to 30 s and the version banner no longer shows `vv0.1.0`.
 
 ## [0.1.0] - 2026-12-02
 
