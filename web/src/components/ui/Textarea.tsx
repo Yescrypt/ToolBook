@@ -15,7 +15,7 @@ export const Textarea = forwardRef<
     <textarea
       ref={ref}
       className={clsx(
-        'w-full rounded-md border border-border bg-surface px-3 py-2 text-text placeholder:text-text-muted',
+        'w-full rounded-lg border border-border bg-surface px-3.5 py-2.5 text-text transition-colors duration-150 placeholder:text-text-muted hover:border-primary/40 focus:border-primary/70',
         className,
       )}
       {...props}

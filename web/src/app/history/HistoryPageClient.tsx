@@ -3,12 +3,14 @@
 
 'use client';
 
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { History as HistoryIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useClearHistory, useFavoriteIds, useHistory } from '@/hooks/useFavorites';
 import { CommandRow } from '@/components/CommandRow';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
@@ -33,15 +35,20 @@ export function HistoryPageClient() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-text">{t('dashboard.history')}</h1>
-        {data && data.items.length > 0 && (
-          <Button size="sm" variant="secondary" onClick={handleClear}>
-            {t('history.clear')}
-          </Button>
-        )}
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t('sidebar.library')}
+        title={t('nav.history')}
+        description={t('history.sub')}
+        actions={
+          data &&
+          data.items.length > 0 && (
+            <Button variant="secondary" onClick={handleClear}>
+              {t('history.clear')}
+            </Button>
+          )
+        }
+      />
 
       {isLoading && (
         <div className="space-y-3">
@@ -59,7 +66,19 @@ export function HistoryPageClient() {
       )}
 
       {data && data.items.length === 0 && (
-        <EmptyState icon={<HistoryIcon size={32} />} title={t('dashboard.no_history')} />
+        <EmptyState
+          icon={<HistoryIcon size={32} />}
+          title={t('dashboard.no_history')}
+          description={t('history.empty_hint')}
+          action={
+            <Link
+              href="/section?id=all"
+              className="mt-2 text-sm font-medium text-primary hover:underline"
+            >
+              {t('empty.browse_tools')} →
+            </Link>
+          }
+        />
       )}
 
       {data && data.items.length > 0 && (

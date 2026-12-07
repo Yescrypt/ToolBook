@@ -3,12 +3,14 @@
 
 'use client';
 
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Star } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useFavorites } from '@/hooks/useFavorites';
 import { CommandRow } from '@/components/CommandRow';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
@@ -27,8 +29,12 @@ export function FavoritesPageClient() {
   }
 
   return (
-    <div className="space-y-4">
-      <h1 className="text-xl font-semibold text-text">{t('dashboard.favorites')}</h1>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t('sidebar.library')}
+        title={t('nav.favorites')}
+        description={t('favorites.sub')}
+      />
 
       {isLoading && (
         <div className="space-y-3">
@@ -46,7 +52,19 @@ export function FavoritesPageClient() {
       )}
 
       {data && data.items.length === 0 && (
-        <EmptyState icon={<Star size={32} />} title={t('dashboard.no_favorites')} />
+        <EmptyState
+          icon={<Star size={32} />}
+          title={t('dashboard.no_favorites')}
+          description={t('favorites.empty_hint')}
+          action={
+            <Link
+              href="/section?id=all"
+              className="mt-2 text-sm font-medium text-primary hover:underline"
+            >
+              {t('empty.browse_tools')} →
+            </Link>
+          }
+        />
       )}
 
       {data && data.items.length > 0 && (
