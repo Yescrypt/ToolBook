@@ -14,6 +14,7 @@ import { Sidebar, SidebarContent } from './Sidebar';
 import { Topbar } from './Topbar';
 import { Footer } from './Footer';
 import { UpdateBanner } from './UpdateBanner';
+import { WhatsNew } from './WhatsNew';
 import { BackupReminder } from './BackupReminder';
 import { LangToggle } from './LangToggle';
 import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
@@ -28,6 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex min-h-screen">
+      <WhatsNew />
       <div className="tb-glow print:hidden" aria-hidden="true" />
       <div className="contents print:hidden">
         <Sidebar />

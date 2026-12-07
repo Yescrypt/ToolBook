@@ -131,10 +131,11 @@ function StepBar({ step }: { step: 1 | 2 | 3 }) {
 
 function AiPromptPanel({ tool }: { tool: string }) {
   const { t, lang } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const [open, setOpen] = useState(false);
   const [pLang, setPLang] = useState<'uz' | 'en'>(lang === 'en' ? 'en' : 'uz');
-  const { data } = useAiPrompt(tool, pLang, open);
+  // fetched right away so the one-click copy button below always works
+  const { data } = useAiPrompt(tool, pLang, true);
 
   async function copy() {
     if (!data) return;
@@ -142,12 +143,12 @@ function AiPromptPanel({ tool }: { tool: string }) {
       await navigator.clipboard.writeText(data.prompt);
       show(t('import.ai_copied'));
     } catch {
-      show(t('code.copy_fallback'));
+      error(t('code.copy_fallback'));
     }
   }
 
   return (
-    <section className="tb-card rounded-lg border border-border bg-surface p-5">
+    <section className="tb-card tb-rise rounded-lg border border-primary/40 bg-gradient-to-r from-primary/10 to-transparent p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
           <h2 className="flex items-center gap-2 font-medium text-text">
@@ -156,14 +157,20 @@ function AiPromptPanel({ tool }: { tool: string }) {
           </h2>
           <p className="mt-1 text-sm text-text-muted">{t('import.ai_sub')}</p>
         </div>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-        >
-          {open ? t('import.ai_hide') : t('import.ai_show')}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" onClick={() => void copy()} disabled={!data}>
+            <Copy size={14} aria-hidden="true" />
+            {t('import.ai_copy')}
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+          >
+            {open ? t('import.ai_hide') : t('import.ai_show')}
+          </Button>
+        </div>
       </div>
       {open && (
         <div className="mt-4 space-y-3">
@@ -179,10 +186,6 @@ function AiPromptPanel({ tool }: { tool: string }) {
                 <option value="en">EN</option>
               </Select>
             </label>
-            <Button size="sm" onClick={() => void copy()} disabled={!data}>
-              <Copy size={14} aria-hidden="true" />
-              {t('import.ai_copy')}
-            </Button>
           </div>
           <pre className="max-h-72 overflow-auto rounded-md border border-border bg-surface-2 p-3 font-mono text-xs whitespace-pre-wrap text-text">
             {data?.prompt ?? '…'}
@@ -195,7 +198,7 @@ function AiPromptPanel({ tool }: { tool: string }) {
 
 export function ImportPageClient() {
   const { t, lang } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const searchParams = useSearchParams();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -239,7 +242,7 @@ export function ImportPageClient() {
 
   function handleProblem(err: unknown): void {
     if (!(err instanceof ApiError)) {
-      show(t('error.load_failed'));
+      error(t('error.load_failed'));
       return;
     }
     // The server's context block marks the failing line with a "^" row; the
@@ -329,10 +332,23 @@ export function ImportPageClient() {
         on_duplicate: onDuplicate,
       },
       {
-        onSuccess: (res) => setResult(res),
+        onSuccess: (res) => {
+          setResult(res);
+          show(
+            `${res.added} ${t('import.result_added')}${res.skipped ? ` · ${res.skipped} ${t('import.result_skipped')}` : ''}`,
+            {
+              title: t('toast.import_done'),
+              variant: res.errors.length ? 'info' : 'success',
+              action: {
+                label: t('toast.open_tool'),
+                href: `/tool?slug=${encodeURIComponent(res.tool)}`,
+              },
+            },
+          );
+        },
         onError: (err) => {
-          if (err instanceof ApiError) show(err.message);
-          else show(t('error.load_failed'));
+          if (err instanceof ApiError) error(err.message);
+          else error(t('error.load_failed'));
         },
       },
     );
@@ -426,6 +442,7 @@ export function ImportPageClient() {
         </section>
       ) : (
         <>
+          {!parsed && <AiPromptPanel tool={effectiveTool} />}
           <section
             className="tb-card tb-rise rounded-lg border border-border bg-surface p-5"
             style={{ animationDelay: '80ms' }}
@@ -546,7 +563,7 @@ export function ImportPageClient() {
               value={text}
               onChange={changeText}
               errorLine={parseError?.line}
-              onError={(m) => show(m)}
+              onError={(m) => error(m)}
             />
             {parseError && (
               <div
@@ -762,8 +779,6 @@ export function ImportPageClient() {
           )}
         </section>
       )}
-
-      <AiPromptPanel tool={effectiveTool} />
     </div>
   );
 }

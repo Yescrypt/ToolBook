@@ -90,7 +90,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
   const remove = useDeleteTool();
   const setToolIcon = useSetToolIcon(slug);
   const iconFromUrl = useSetToolIconFromUrl(slug);
-  const { show } = useToast();
+  const { success, error } = useToast();
   const [iconUrl, setIconUrl] = useState('');
 
   function handleNameChange(next: string) {
@@ -145,7 +145,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
       const { slug: _slug, section: _section, ...editable } = body; // the server rejects both on PATCH
       patch.mutate(editable, {
         onSuccess: () => {
-          show(t('form.saved'));
+          success(t('form.saved'));
           router.push(`/tool?slug=${encodeURIComponent(slug)}`);
         },
         onError: (err) => setErrors(fieldErrors(err)),
@@ -156,10 +156,17 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
       onSuccess: (created) => {
         if (iconUrl.trim() !== '') {
           iconFromUrl.mutate(iconUrl.trim(), {
-            onError: () => show(t('icon.url_failed_after_create')),
+            onError: () => error(t('icon.url_failed_after_create')),
           });
         } else if (icon.type !== 'letter') setToolIcon.mutate(icon);
         setCreatedSlug(created.slug);
+        success(name.trim() || created.slug, {
+          title: t('toast.added_tool'),
+          action: {
+            label: t('toast.open_tool'),
+            href: `/tool?slug=${encodeURIComponent(created.slug)}`,
+          },
+        });
       },
       onError: (err) => setErrors(fieldErrors(err)),
     });
