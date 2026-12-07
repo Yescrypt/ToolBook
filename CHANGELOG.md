@@ -4,11 +4,20 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-07
+
 ### Added
 - Map (`/map`): the whole library as an interactive, zoomable tree (sections → tools → categories → commands) filling the window; click a command to copy it, Info shows what it does, search jumps to a tool.
 - Sidebar sections are grouped into 6 collapsible groups (accordion, colored icons, tree lines); Add tool / Import pick sections from the same groups.
 - App-like launch: `toolbook start --app` opens a standalone window (Chrome/Chromium/Edge); the .deb adds ToolBook to the Linux application menu with an icon, `toolbook desktop` does the same for user installs, and the Windows Start Menu shortcut opens the app window.
 - Sidebar: Linux and Windows download links above the author links.
+- One-click update now restarts ToolBook on the new version and reloads the page.
+- Import preview shows error rows expanded, so the reason is visible.
+
+### Fixed
+- Edited built-in tools keep following the built-in section after an update (text edits stay).
+- API/import validation matches the sync validator: https-only links, no empty install rows; `http://` links are upgraded to `https://` on import.
+- AI import prompts list every placeholder.
 
 ## [0.1.1] - 2026-12-07
 
