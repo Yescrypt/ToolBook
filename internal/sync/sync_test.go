@@ -98,6 +98,9 @@ func fakeGithub(t *testing.T, owner, repo string) (*httptest.Server, *bool) {
 }
 
 func TestRunFullSync(t *testing.T) {
+	if testing.Short() {
+		t.Skip("walks the whole data/ tree; too slow under -race, run without -short")
+	}
 	repoPath, bareDir := setupFakeRemote(t)
 	st := setupStoreWithDirtyTool(t)
 	ctx := context.Background()
