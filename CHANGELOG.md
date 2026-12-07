@@ -4,8 +4,17 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-07
+
 ### Added
-- Linux commands (`/linux`): a separate learning section where every core command (ls, cd, cp, rm, cat, grep, find, chmod …) has its own page with explained options and copyable examples, grouped by topic with a quick filter. First 15 commands, 116 examples.
+- Linux commands (`/linux`): a separate learning section where every core command has its own page with explained options and copyable examples, grouped by topic (files, text, search, permissions, processes, disk, archives, network, users, system) with a quick filter. 63 commands, 309 examples.
+
+### Changed
+- Tool form: the install method is a real dropdown; buttons show clear hover and press states.
+- README: new banner, demo GIF and screenshots.
+
+### Fixed
+- Map (`/map`): commands now show the active target filled in, like everywhere else.
 
 ## [0.1.4] - 2026-12-07
 
