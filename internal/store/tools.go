@@ -93,7 +93,8 @@ func scanTool(r scanner, extra ...any) (model.Tool, error) {
 // ListTools returns one page of non-deleted tools ordered by slug, filtered
 // by exact section and case-insensitive name substring (both optional).
 func (s *Store) ListTools(ctx context.Context, section, q string, limit, offset int) ([]ToolListItem, int, error) {
-	where := `deleted=0 AND (?='' OR section=?) AND (?='' OR instr(lower(name), lower(?))>0)`
+	// The linux section is a separate reference (/linux), so "all tools" leaves it out.
+	where := `deleted=0 AND ((?='' AND section<>'linux') OR section=?) AND (?='' OR instr(lower(name), lower(?))>0)`
 	args := []any{section, section, q, q}
 	var total int
 	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM tools WHERE `+where, args...).Scan(&total); err != nil {

@@ -32,6 +32,7 @@ var Sections = []Section{
 	{Slug: "workflows", UZ: "Workflow'lar", EN: "Workflows", Order: 14},
 	{Slug: "basic", UZ: "Asosiy toollar", EN: "Basic tools", Order: 15},
 	{Slug: "wordlists", UZ: "Wordlist va payloadlar", EN: "Wordlists & payloads", Order: 16},
+	{Slug: "linux", UZ: "Linux buyruqlari", EN: "Linux commands", Order: 17},
 }
 
 // ValidSection reports whether slug is one of the fixed Sections.
