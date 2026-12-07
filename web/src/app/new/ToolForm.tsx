@@ -31,7 +31,7 @@ import { useToast } from '@/components/ui/Toast';
 import type { Icon, OS, ToolDetail } from '@/lib/types';
 
 const ALL_OS: OS[] = ['linux', 'macos', 'windows'];
-const INSTALL_METHODS = [
+const INSTALL_METHODS: readonly string[] = [
   'apt',
   'brew',
   'go',
@@ -45,7 +45,7 @@ const INSTALL_METHODS = [
   'winget',
   'binary',
   'source',
-] as const;
+];
 
 function slugify(name: string): string {
   return name
@@ -352,26 +352,28 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
         <p className="-mt-3 text-xs text-text-muted">{t('form.install_hint')}</p>
         <div>
           <div className="space-y-2">
-            <datalist id="install-methods">
-              {INSTALL_METHODS.map((m) => (
-                <option key={m} value={m} />
-              ))}
-            </datalist>
             {install.map((row, i) => (
-              <div key={i} className="grid grid-cols-[7rem_minmax(0,1fr)_auto] items-center gap-2">
-                <Input
+              <div key={i} className="grid grid-cols-[9rem_minmax(0,1fr)_auto] items-center gap-2">
+                <Select
                   value={row.method}
-                  list="install-methods"
                   onChange={(e) => updateInstallRow(i, { method: e.target.value })}
                   aria-label={t('form.install_method')}
-                  className="h-9"
-                />
+                >
+                  {(INSTALL_METHODS.includes(row.method)
+                    ? INSTALL_METHODS
+                    : [row.method, ...INSTALL_METHODS]
+                  ).map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </Select>
                 <Input
                   value={row.command}
                   onChange={(e) => updateInstallRow(i, { command: e.target.value })}
                   aria-label={t('form.install_command')}
                   placeholder="go install github.com/…@latest"
-                  className="h-9 font-mono"
+                  className="font-mono"
                 />
                 <div className="flex gap-1">
                   <IconButton
