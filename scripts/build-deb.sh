@@ -12,6 +12,19 @@ root="$(mktemp -d)"; trap 'rm -rf "$root"' EXIT
 install -D -m 0755 "$BIN" "$root/usr/bin/toolbook"
 ln -s toolbook "$root/usr/bin/tbook"   # short alias
 install -D -m 0644 LICENSE "$root/usr/share/doc/toolbook/copyright"
+install -D -m 0644 internal/app/icon.svg "$root/usr/share/icons/hicolor/scalable/apps/toolbook.svg"
+install -D -m 0644 /dev/stdin "$root/usr/share/applications/toolbook.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=ToolBook
+GenericName=Command reference
+Comment=Local, copy-only pentest command reference
+Exec=toolbook start --app
+Icon=toolbook
+Terminal=false
+Categories=System;Security;Utility;
+Keywords=pentest;security;cheatsheet;nmap;
+DESKTOP
 mkdir -p "$root/DEBIAN" "$OUT"
 cat > "$root/DEBIAN/control" <<CTRL
 Package: toolbook
