@@ -31,7 +31,7 @@ since that's most people's path in.
 
 Each tool file has three parts:
 
-- **`tool`** — slug, name, section (one of `recon`, `scanning`, `web`, `exploitation`,
+- **`tool`** — slug, name, section (one of `recon`, `osint`, `scanning`, `web`, `exploitation`, `ad`, `passwords`, `wireless`, `network`, `social`, `forensics`, `ai`,
   `bugbounty`, `basic`, `wordlists`), description, homepage/repo, OS list, install commands.
 - **`categories`** — named groupings of commands within the tool (e.g. "Port scanning").
 - **`commands`** — each with a ULID `id` (`toolbook new-id` generates one), a category, a title,

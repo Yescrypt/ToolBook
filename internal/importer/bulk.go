@@ -585,6 +585,7 @@ var sectionHints = []struct {
 	section string
 	words   []string
 }{
+	{"wireless", []string{"wifi", "wlan", "bluetooth", "aircrack"}},
 	{"recon", []string{"subdomain", "dns", "whois", "osint", "recon", "enum", "wayback", "harvest"}},
 	{"scanning", []string{"nmap", "masscan", "port", "scan", "syn"}},
 	{"web", []string{"http", "web", "ffuf", "gobuster", "dirb", "sqlmap", "xss", "curl", "nikto"}},

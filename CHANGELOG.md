@@ -5,6 +5,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Added
+- 8 new sections: OSINT, Active Directory & Windows, Passwords, Wireless, Sniffing/MITM/tunnels, Phishing & social engineering, Forensics & reverse engineering, AI tools.
 - `tbook`: short alias for `toolbook` (installers and the .deb create it).
 - `toolbook` replaces a still-running background server of a different version, so you never see stale data after an update.
 - `toolbook` now starts in the background, opens the browser and frees the terminal; `toolbook status` / `toolbook stop` manage it (`toolbook serve` still runs in the foreground; on Windows plain `toolbook` stays in the foreground, use `toolbook start`).
