@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "oss-fuzz",
+    "name": "OSS-Fuzz",
+    "section": "web",
+    "description": {
+      "uz": "Ochiq manbali loyihalarni doimiy ravishda fuzz-testdan o'tkazuvchi Google infratuzilmasi; barcha ishlar `infra/helper.py` skripti orqali, Docker talab qiladi.",
+      "en": "Google's continuous fuzzing infrastructure for open-source projects; all usage goes through the `infra/helper.py` script and requires Docker."
+    },
+    "repo": "https://github.com/google/oss-fuzz",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "source",
+        "command": "git clone https://github.com/google/oss-fuzz && cd oss-fuzz"
+      }
+    ],
+    "tags": []
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9973KDG3GY1X0XN5XW68CX7",
+      "category": "basics",
+      "title": {
+        "uz": "Loyiha uchun Docker image'ini qurish",
+        "en": "Build the project's Docker image"
+      },
+      "command": "python3 infra/helper.py build_image libpng",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan loyihaning fuzz-test uchun Docker image'ini quradi."
+        },
+        "en": {
+          "summary": "Builds the Docker image used for fuzzing the given project."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973KEPEJNZHCS2R8ND5FFK",
+      "category": "basics",
+      "title": {
+        "uz": "Fuzz target'larni qurish",
+        "en": "Build the fuzz targets"
+      },
+      "command": "python3 infra/helper.py build_fuzzers libpng",
+      "explanation": {
+        "uz": {
+          "summary": "Qurilgan image ichida loyihaning fuzz target'larini kompilyatsiya qiladi."
+        },
+        "en": {
+          "summary": "Compiles the project's fuzz targets inside the built image."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973KFV4XPCG7S6CERJRA4C",
+      "category": "basics",
+      "title": {
+        "uz": "Sanitizer bilan qurish",
+        "en": "Build with a specific sanitizer"
+      },
+      "command": "python3 infra/helper.py build_fuzzers --sanitizer address libpng",
+      "explanation": {
+        "uz": {
+          "summary": "Fuzz target'larni AddressSanitizer bilan quradi — xotira xatolarini aniqlash uchun."
+        },
+        "en": {
+          "summary": "Builds the fuzz targets with AddressSanitizer — for catching memory errors."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973KGR6E9W1RXXE55W3W9T",
+      "category": "basics",
+      "title": {
+        "uz": "Qurilgan fuzzer'larni tekshirish",
+        "en": "Sanity-check the built fuzzers"
+      },
+      "command": "python3 infra/helper.py check_build libpng",
+      "explanation": {
+        "uz": {
+          "summary": "Qurilgan fuzz target'larning to'g'ri ishlashini tasdiqlaydi."
+        },
+        "en": {
+          "summary": "Confirms the built fuzz targets actually run correctly."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973KHQJJXA7R6XGQ399M5R",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta fuzz target'ni mahalliy ishga tushirish",
+        "en": "Run one fuzz target locally"
+      },
+      "command": "python3 infra/helper.py run_fuzzer libpng libpng_read_fuzzer",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan fuzz target'ni mahalliy muhitda ishga tushirib, xatolarni qidiradi."
+        },
+        "en": {
+          "summary": "Runs the given fuzz target locally, hunting for crashes."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973KJWR07C1RCZ1XSRV18M",
+      "category": "basics",
+      "title": {
+        "uz": "Qamrov (coverage) hisobotini olish",
+        "en": "Generate a coverage report"
+      },
+      "command": "python3 infra/helper.py coverage libpng",
+      "explanation": {
+        "uz": {
+          "summary": "Coverage sanitizer bilan qurib ishga tushirib, fuzzer qaysi kod qismlarini qamrab olganini hisobot qiladi."
+        },
+        "en": {
+          "summary": "Builds and runs with the coverage sanitizer, reporting which code paths the fuzzer reached."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}

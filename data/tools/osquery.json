@@ -1,0 +1,194 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "osquery",
+    "name": "osquery",
+    "section": "forensics",
+    "description": {
+      "uz": "Operatsion tizim holatini SQL so'rovlari orqali tekshirish va monitoring qilish imkonini beruvchi vosita.",
+      "en": "SQL-powered OS instrumentation, monitoring and analytics framework."
+    },
+    "repo": "https://github.com/osquery/osquery",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "binary",
+        "command": "download the package for your OS from https://osquery.io/downloads (apt/yum/brew/choco repos also documented there)"
+      }
+    ],
+    "tags": [],
+    "extra_sections": [
+      "linux"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Interaktiv qobiq",
+        "en": "Interactive shell"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9973JMW3CVX5X95BC51QSYX",
+      "category": "basics",
+      "title": {
+        "uz": "Interaktiv SQL qobig'ini ochish",
+        "en": "Open the interactive SQL shell"
+      },
+      "command": "osqueryi",
+      "explanation": {
+        "uz": {
+          "summary": "Operatsion tizim holatini SQL so'rovlari bilan so'rash uchun interaktiv konsolni ochadi."
+        },
+        "en": {
+          "summary": "Opens an interactive console for querying OS state with SQL."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973JNX5FPJ721W544K0WBX",
+      "category": "basics",
+      "title": {
+        "uz": "Tizim foydalanuvchilarini ro'yxatlash",
+        "en": "List OS users"
+      },
+      "command": "SELECT * FROM users;",
+      "explanation": {
+        "uz": {
+          "summary": "osqueryi ichida tizimdagi barcha foydalanuvchilarni chiqaradi."
+        },
+        "en": {
+          "summary": "Inside osqueryi, lists every user on the system."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973JPNNVPZETEZTKNWKY53",
+      "category": "basics",
+      "title": {
+        "uz": "Diskdan o'chirilgan jarayonlarni topish",
+        "en": "Find processes deleted from disk"
+      },
+      "command": "SELECT * FROM processes WHERE on_disk = 0;",
+      "explanation": {
+        "uz": {
+          "summary": "Bajariladigan fayli diskdan o'chirilgan, lekin hali xotirada ishlayotgan shubhali jarayonlarni topadi."
+        },
+        "en": {
+          "summary": "Finds suspicious processes still running in memory whose executable has been deleted from disk."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973JQME8W78QZ2TQGNK1H3",
+      "category": "basics",
+      "title": {
+        "uz": "Barcha interfeysda tinglayotgan jarayonlarni topish",
+        "en": "Find processes listening on all interfaces"
+      },
+      "command": "SELECT DISTINCT name, port, pid FROM listening_ports JOIN processes USING (pid) WHERE address = '0.0.0.0';",
+      "explanation": {
+        "uz": {
+          "summary": "0.0.0.0 manzilida (ya'ni barcha tarmoq interfeysida) tinglayotgan jarayonlarni ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows processes listening on 0.0.0.0 (i.e. every network interface)."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973JRGT44CYQK9WAJQA497",
+      "category": "basics",
+      "title": {
+        "uz": "macOS'dagi doimiy LaunchDaemon'larni ko'rish",
+        "en": "List persistent LaunchDaemons on macOS"
+      },
+      "command": "SELECT name, program || program_arguments AS executable FROM launchd WHERE (run_at_load = 1 AND keep_alive = 1) AND (program != '' OR program_arguments != '');",
+      "explanation": {
+        "uz": {
+          "summary": "Tizim qayta ishga tushganda avtomatik ishga tushadigan va doimiy ishlaydigan macOS xizmatlarini chiqaradi — zararli dastur mustahkamlanishini tekshirish uchun foydali."
+        },
+        "en": {
+          "summary": "Lists macOS services that auto-start on boot and stay alive — useful for spotting malware persistence."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973JSDWKMYN1QCQ5EBVJFH",
+      "category": "basics",
+      "title": {
+        "uz": "ARP keshidagi anomaliyalarni aniqlash",
+        "en": "Detect ARP cache anomalies"
+      },
+      "command": "SELECT address, mac, COUNT(mac) AS mac_count FROM arp_cache GROUP BY mac HAVING count(mac) > 1;",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta MAC manziliga bir nechta IP mos kelayotgan holatlarni topadi — ARP spoofing belgisi bo'lishi mumkin."
+        },
+        "en": {
+          "summary": "Finds cases where one MAC address maps to multiple IPs — a possible sign of ARP spoofing."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}

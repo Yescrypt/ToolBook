@@ -1,0 +1,234 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "fscan",
+    "name": "fscan",
+    "section": "network",
+    "description": {
+      "uz": "Ichki tarmoqni avtomatik tekshirish uchun Go'da yozilgan skaner: xostlarni aniqlash, port/xizmatlarni tekshirish, zaif parollarni brute-force qilish va ma'lum CVE'larni tekshiradi.",
+      "en": "Go-based intranet scanner for automated host discovery, port/service detection, weak-password brute forcing and known-CVE checks."
+    },
+    "repo": "https://github.com/shadow1ng/fscan",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "source",
+        "command": "go build -ldflags=\"-s -w\" -trimpath -o fscan ."
+      }
+    ],
+    "tags": [],
+    "extra_sections": [
+      "scanning"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9973GKR8CHZJ3YZFJDAWMW6",
+      "category": "basics",
+      "title": {
+        "uz": "Butun /24 tarmoqni skanerlash",
+        "en": "Scan an entire /24 network"
+      },
+      "command": "./fscan -h {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan CIDR diapazonidagi xostlar va portlarni skanerlaydi."
+        },
+        "en": {
+          "summary": "Scans hosts and ports across the given CIDR range."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GMFZTYQDSWVKGMP01F6",
+      "category": "basics",
+      "title": {
+        "uz": "Belgilangan portlarni skanerlash",
+        "en": "Scan specific ports"
+      },
+      "command": "./fscan -h {{IP}} -p 22,80,443,3389",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP'da faqat ko'rsatilgan portlarni tekshiradi."
+        },
+        "en": {
+          "summary": "Checks only the specified ports on the given IP."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GN7TX1K2P9EET13FXWG",
+      "category": "basics",
+      "title": {
+        "uz": "Faqat xostlarni aniqlash (port skanerisiz)",
+        "en": "Host discovery only (no port scan)"
+      },
+      "command": "./fscan -h {{CIDR}} -ao",
+      "explanation": {
+        "uz": {
+          "summary": "Port skanerisiz, faqat qaysi xostlar faolligini aniqlaydi."
+        },
+        "en": {
+          "summary": "Detects which hosts are alive without scanning ports."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GNZ4P7B1DXM6ZDBDYE4",
+      "category": "basics",
+      "title": {
+        "uz": "Brute-force'siz skanerlash",
+        "en": "Scan without brute force"
+      },
+      "command": "./fscan -h {{CIDR}} -nobr",
+      "explanation": {
+        "uz": {
+          "summary": "Zaif parol tekshiruvini o'chirib, faqat tarmoq/xizmat razvedkasini bajaradi — kamroq shovqinli."
+        },
+        "en": {
+          "summary": "Disables weak-password checks, running only network/service recon — less noisy."
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GPNR7G9RWD7TB7A9NW3",
+      "category": "basics",
+      "title": {
+        "uz": "URL uchun veb fingerprint skaneri",
+        "en": "Web fingerprint scan of a URL"
+      },
+      "command": "./fscan -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL'ning veb texnologiyalarini aniqlaydi."
+        },
+        "en": {
+          "summary": "Fingerprints the web technologies behind the given URL."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GQDDSAE5WEV72QVAJQ2",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta xizmat uchun login/parolni brute-force qilish",
+        "en": "Brute-force a specific service credential"
+      },
+      "command": "./fscan -h {{IP}} -m ssh -user {{USER}} -pwd {{PASSWORD}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan xizmat (masalan SSH) uchun foydalanuvchi/parolni sinab ko'radi."
+        },
+        "en": {
+          "summary": "Tries the given username/password against the specified service (e.g. SSH)."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GR24W9EZ8FK1AT6AB5Q",
+      "category": "basics",
+      "title": {
+        "uz": "HTTP proksi orqali skanerlash",
+        "en": "Scan through an HTTP proxy"
+      },
+      "command": "./fscan -h {{IP}} -p80 -proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlashni mahalliy HTTP proksi orqali yo'naltiradi."
+        },
+        "en": {
+          "summary": "Routes the scan through a local HTTP proxy."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}
