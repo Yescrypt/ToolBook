@@ -5,6 +5,8 @@
 
 <img width="1672" height="941" alt="ToolBook by Yescrypt: oflayn buyruqlar kitobi pentest, bug bounty va CLI uchun" src="https://github.com/user-attachments/assets/7ab7540d-b3c4-4273-9be4-89e8c81fff17" />
 
+<p align="center"><img src="assets/logo.svg" alt="ToolBook logo" width="96"></p>
+
 <h1 align="center">ToolBook: oflayn pentest va bug bounty buyruqlar shpargalkasi</h1>
 
 <p align="center"><a href="README.md">English</a> · <b>O'zbekcha</b></p>
@@ -45,7 +47,7 @@
 **ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 270 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **6900 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Demo: target kiriting va buyruqlar to'ldiriladi; Info'ni oching, Copy'ni bosing, hamma tool'lar bo'ylab qidiring" width="860">
+  <img src="assets/demo.gif" alt="Demo: targetni bir marta kiriting, tool'ni oching, Info'ni o'qing va buyruqni nusxalang, hamma tool'lar bo'ylab qidiring, xarita va yig'ilgan menyuni ko'ring" width="860">
 </p>
 
 > [!WARNING]
@@ -84,8 +86,10 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 - **Ma'lumotlar sizniki.** Hammasi lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy GitHub sync.
 
 <p>
-  <img src="assets/screenshots/home-dark.png" alt="ToolBook bosh sahifasi: tool bo'limlari" width="49%">
-  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf sahifasi, yorug' mavzu" width="49%">
+  <img src="assets/screenshots/home-dark.png" alt="ToolBook bosh sahifasi: bo'limlar bo'yicha tool'lar va faol target" width="49%">
+  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf sahifasi, yorug' mavzu, target to'ldirilgan" width="49%">
+  <img src="assets/screenshots/map-dark.png" alt="ToolBook xaritasi: butun kutubxona interaktiv daraxt" width="49%">
+  <img src="assets/screenshots/about-dark.png" alt="ToolBook: Loyiha haqida sahifasi" width="49%">
 </p>
 
 ## Tarkibida nima bor

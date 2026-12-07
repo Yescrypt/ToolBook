@@ -4,6 +4,7 @@
 -->
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/7ab7540d-b3c4-4273-9be4-89e8c81fff17" />
 
+<p align="center"><img src="assets/logo.svg" alt="ToolBook logo" width="96"></p>
 
 <h1 align="center">ToolBook: offline pentest &amp; bug bounty command cheat sheet</h1>
 
@@ -45,7 +46,7 @@
 **ToolBook** is a self-hosted, offline web app with **6,900+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 270+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Demo: enter a target and the commands fill in; open Info, click Copy, search across all tools" width="860">
+  <img src="assets/demo.gif" alt="Demo: enter a target once, open a tool, read Info and copy a command, search every tool, explore the map and the collapsed sidebar" width="860">
 </p>
 
 > [!WARNING]
@@ -84,8 +85,10 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 - **Your data stays yours.** Everything lives in a local SQLite database, with backup/restore, automatic daily copies and optional GitHub sync.
 
 <p>
-  <img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard with tool sections" width="49%">
-  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf page in the light theme" width="49%">
+  <img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard: tools by section and the active target" width="49%">
+  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf page in the light theme, target filled in" width="49%">
+  <img src="assets/screenshots/map-dark.png" alt="ToolBook map: the whole library as an interactive tree" width="49%">
+  <img src="assets/screenshots/about-dark.png" alt="ToolBook About page" width="49%">
 </p>
 
 ## What is included
