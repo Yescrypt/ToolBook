@@ -7,6 +7,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ### Changed
 - Author name is now Omadbek Xusanboyev (Yescrypt) everywhere: source headers, LICENSE, the app footer and About page, installers, the .deb maintainer field and the built-in commands.
 - README: a one-line hook at the top, and the numbers and contents table now include the Linux section (389 tools, 7,700+ commands, 16 sections).
+- The intro is now a ~6-second motion piece with no buttons, played each time ToolBook opens (once per tab session): a counting loader, the pentest phases in giant type over streaming commands, the logo and name with the authorized-use line, then a curtain split into the app. Click or any key skips it; reduced motion turns it off. The language is chosen in the header toggle.
 
 ### Fixed
 - Tool pages no longer show empty "(0)" category tabs.

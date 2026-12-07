@@ -117,7 +117,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 
 ## Foydalanish
 
-1. `toolbook` ni ishga tushiring. Birinchi ochilishda "faqat ruxsat etilgan foydalanish" ogohlantirishini qabul qilib, tilni tanlang.
+1. `toolbook` ni ishga tushiring. Qisqa intro o'ynaydi (bosish yoki istalgan tugma bilan o'tkazib yuboriladi), keyin ilova ochiladi; tilni yuqoridagi `UZ / EN` bilan almashtirasiz.
 2. Tepada **target** kiriting: IP, CIDR, domen, subdomen, URL yoki har qatorda bitta domen bo'lgan fayl.
 3. Yon paneldan tool tanlang (yoki `/` bilan qidiring), **Info** ni o'qing, **Copy** ni bosib terminalga qo'ying.
 
