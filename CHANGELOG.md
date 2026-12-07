@@ -10,11 +10,14 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 - New toasts: icon, title, action button, countdown bar (pauses on hover); error, info and "new" variants.
 - "What's new" toast after an update: shows the new version and how many new tools arrived.
 - Adding a tool or importing JSON now confirms with a toast that links to the tool.
+- ToolBook brand mark (an open book with a shell prompt) with a short intro animation in the sidebar; new favicon and app icon (Linux menu, .deb).
 
 ### Changed
 - JSON import: the AI prompt is at the top with a one-click copy button.
 - Add page: aligned cards and a "Fastest" label on JSON import.
 - Settings: side navigation with icons, wider layout; Help commands are grouped (start, update, data) in a two-column grid.
+- Collapsed sidebar is now a floating glass rail: one icon per group, the group's sections open in a flyout, tooltips on hover.
+- About page redesigned: hero with the animated logo, stats, principles, how it works, author and terms cards.
 
 ## [0.1.3] - 2026-12-07
 
