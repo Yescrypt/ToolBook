@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { IconButton } from '@/components/ui/IconButton';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import type { PlaceholderDefaults, Target, TargetKind } from '@/lib/types';
@@ -53,12 +54,11 @@ const DEFAULT_FIELDS: { key: keyof PlaceholderDefaults; labelKey: string }[] = [
 function KindSelect({ value, onChange }: { value: KindChoice; onChange: (v: KindChoice) => void }) {
   const { t } = useI18n();
   return (
-    <div className="w-36 flex-none">
+    <div className="w-40 flex-none">
       <Select
         value={value}
         onChange={(e) => onChange(e.target.value as KindChoice)}
         aria-label={t('target.kind_label')}
-        className="h-10"
       >
         <option value="auto">{t('target.kind_auto')}</option>
         {ADDABLE_KINDS.map((k) => (
@@ -211,30 +211,30 @@ function PlaceholderDefaultsForm() {
   }
 
   return (
-    <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
+    <div className="space-y-4 rounded-xl border border-border bg-surface p-5">
       <div>
         <h2 className="font-medium text-text">{t('targets.defaults_title')}</h2>
         <p className="text-sm text-text-muted">{t('targets.defaults_hint')}</p>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {DEFAULT_FIELDS.map(({ key, labelKey }) => (
           <div key={key}>
-            <label className="mb-1 block text-xs text-text-muted" htmlFor={`default-${key}`}>
+            <label
+              className="mb-1.5 block font-mono text-xs text-text-muted"
+              htmlFor={`default-${key}`}
+            >
               {t(labelKey)}
             </label>
             <Input
               id={`default-${key}`}
               value={values[key] ?? ''}
               onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
-              className="h-9"
             />
             {errors[key] && <p className="mt-1 text-xs text-risk-attack">{errors[key]}</p>}
           </div>
         ))}
       </div>
-      <Button size="sm" onClick={handleSave}>
-        {t('targets.save')}
-      </Button>
+      <Button onClick={handleSave}>{t('targets.save')}</Button>
     </div>
   );
 }
@@ -245,16 +245,20 @@ export function TargetsPageClient() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold text-text">{t('targets.title')}</h1>
+      <PageHeader
+        eyebrow={t('sidebar.library')}
+        title={t('targets.title')}
+        description={t('targets.sub')}
+      />
 
-      <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
+      <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
         <AddTargetForm />
         <UploadDomainsFile />
       </div>
 
       {isLoading && <Skeleton className="h-32 w-full" />}
       {!isLoading && (!targets || targets.length === 0) && (
-        <EmptyState title={t('targets.empty')} />
+        <EmptyState title={t('targets.empty')} description={t('targets.empty_hint')} />
       )}
       {targets && targets.length > 0 && (
         <ul className="space-y-2">
