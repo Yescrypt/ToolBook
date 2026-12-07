@@ -58,7 +58,7 @@ export function MapPageClient() {
   const sections = useSections();
   const activeTarget = useActiveTarget();
   const defaults = usePlaceholderDefaults();
-  const values = valuesFor(activeTarget, defaults);
+  const values = useMemo(() => valuesFor(activeTarget, defaults), [activeTarget, defaults]);
 
   const [open, setOpen] = useState<Set<string>>(() => new Set());
   const [toolsBySection, setToolsBySection] = useState<Record<string, ToolListItem[]>>({});
@@ -152,7 +152,8 @@ export function MapPageClient() {
               id: `m:${cm.id}`,
               kind: 'cmd',
               label: langText(cm.title, lang),
-              sub: cm.command,
+              // show what Copy will put on the clipboard: the active target filled in
+              sub: fillCommand(cm.command, values).filled,
               cmd: cm,
               slug: tl.slug,
               hue,
@@ -176,7 +177,7 @@ export function MapPageClient() {
       return sec;
     });
     return r;
-  }, [sections.data, open, toolsBySection, details, cmds, lang]);
+  }, [sections.data, open, toolsBySection, details, cmds, lang, values]);
 
   const lay = useMemo(() => layout(root), [root]);
 
@@ -464,7 +465,7 @@ export function MapPageClient() {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">{langText(info.title, lang) || info.id}</p>
                 <code className="mt-1 block break-all font-mono text-xs text-text-muted">
-                  {info.command}
+                  {fillCommand(info.command, values).filled}
                 </code>
               </div>
               <button
