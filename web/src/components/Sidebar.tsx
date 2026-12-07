@@ -8,29 +8,34 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import clsx from 'clsx';
 import {
+  ChevronDown,
   Crosshair,
   History,
   Info,
+  LayoutGrid,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
   Star,
+  Waypoints,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { LayoutGrid } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
 import { useI18n } from '@/lib/i18n';
 import { SIDEBAR_STORAGE_KEY } from '@/lib/theme';
 import { useSections, useTools } from '@/hooks/useTools';
-import { SECTION_ICONS, sectionHref } from './sectionIcons';
+import { SECTION_ICONS, groupSections, sectionHref } from './sectionIcons';
 
 const LIBRARY_NAV = [
-  { href: '/favorites', icon: Star, key: 'nav.favorites' },
-  { href: '/history', icon: History, key: 'nav.history' },
-  { href: '/targets', icon: Crosshair, key: 'targets.title' },
-  { href: '/settings', icon: Settings, key: 'nav.settings' },
-  { href: '/about', icon: Info, key: 'nav.about' },
+  { href: '/map', icon: Waypoints, key: 'nav.map', hue: 38 },
+  { href: '/favorites', icon: Star, key: 'nav.favorites', hue: 48 },
+  { href: '/history', icon: History, key: 'nav.history', hue: 205 },
+  { href: '/targets', icon: Crosshair, key: 'targets.title', hue: 5 },
+  { href: '/settings', icon: Settings, key: 'nav.settings', hue: 220 },
+  { href: '/about', icon: Info, key: 'nav.about', hue: 175 },
 ] as const;
+
+const tint = (hue: number) => `hsl(${hue} 72% 64%)`;
 
 function stripSlash(p: string): string {
   return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
@@ -42,44 +47,130 @@ function NavItem({
   label,
   active,
   count,
+  hue,
+  branch,
 }: {
   href: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   label: string;
   active: boolean;
   count?: number;
+  hue?: number;
+  /** child of a group: draws the tree branch and a colored dot instead of an icon */
+  branch?: boolean;
 }) {
+  const color = hue !== undefined ? tint(hue) : undefined;
   return (
-    <Link
-      href={href}
-      title={label}
-      aria-current={active ? 'page' : undefined}
-      className={clsx(
-        'tb-sidebar-item group relative flex items-center gap-3 rounded-full px-3 py-2 text-sm transition-colors duration-150',
-        active
-          ? 'border border-border bg-surface-2 text-text shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-text)_6%,transparent)]'
-          : 'border border-transparent text-text-muted hover:bg-surface-2/70 hover:text-text',
+    <div className={clsx('relative', branch && 'tb-branch')}>
+      {branch && (
+        <span
+          aria-hidden="true"
+          className="tb-branch-line pointer-events-none absolute -left-3 -top-1 h-[calc(50%+0.25rem)] w-3 rounded-bl-lg border-b border-l border-border"
+        />
       )}
-    >
-      <span
-        aria-hidden="true"
+      <Link
+        href={href}
+        title={label}
+        aria-current={active ? 'page' : undefined}
         className={clsx(
-          'absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-full bg-primary transition-opacity duration-150',
-          active ? 'opacity-100' : 'opacity-0',
+          'tb-sidebar-item group relative flex items-center gap-3 rounded-full border text-sm transition-colors duration-200',
+          branch ? 'px-3 py-1.5' : 'px-3 py-2',
+          active
+            ? 'border-border bg-surface-2/90 text-text shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent),0_0_18px_-6px_var(--item-glow,transparent)]'
+            : 'border-transparent text-text-muted hover:bg-surface-2/60 hover:text-text',
         )}
-      />
-      <Icon
-        size={18}
-        aria-hidden="true"
-        className={clsx('shrink-0', active ? 'text-primary' : 'group-hover:text-primary')}
-      />
-      <span className="tb-sidebar-label min-w-0 flex-1 truncate">{label}</span>
-      {count !== undefined && count > 0 && (
+        style={{ ['--item-glow' as string]: color }}
+      >
+        {branch ? (
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-125"
+            style={{ background: color, boxShadow: active ? `0 0 8px ${color}` : undefined }}
+          />
+        ) : (
+          Icon && (
+            <Icon
+              size={18}
+              aria-hidden="true"
+              className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+              style={{ color }}
+            />
+          )
+        )}
+        <span className="tb-sidebar-label min-w-0 flex-1 truncate">{label}</span>
+        {count !== undefined && count > 0 && (
+          <span className="tb-sidebar-label rounded-sm bg-surface-2 px-1.5 font-mono text-[0.7rem] text-text-muted">
+            {count}
+          </span>
+        )}
+      </Link>
+    </div>
+  );
+}
+
+function SidebarGroup({
+  group,
+  label,
+  count,
+  open,
+  onToggle,
+  children,
+}: {
+  group: { key: string; icon: LucideIcon; hue: number };
+  label: string;
+  count: number;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  const Icon = group.icon;
+  return (
+    <div className="tb-group">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        title={label}
+        className={clsx(
+          'tb-group-head group flex w-full items-center gap-3 rounded-full border px-3 py-2 text-sm transition-colors duration-200',
+          open
+            ? 'border-border bg-surface-2/50 text-text'
+            : 'border-transparent text-text-muted hover:bg-surface-2/60 hover:text-text',
+        )}
+      >
+        <Icon
+          size={18}
+          aria-hidden="true"
+          className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+          style={{ color: tint(group.hue) }}
+        />
+        <span className="tb-sidebar-label min-w-0 flex-1 truncate text-left">{label}</span>
         <span className="tb-sidebar-label rounded-sm bg-surface-2 px-1.5 font-mono text-[0.7rem] text-text-muted">
           {count}
         </span>
-      )}
-    </Link>
+        <ChevronDown
+          size={14}
+          aria-hidden="true"
+          className={clsx(
+            'tb-sidebar-label shrink-0 transition-transform duration-500 ease-in-out',
+            open && 'rotate-180',
+          )}
+        />
+      </button>
+      {/* grid-rows 0fr -> 1fr animates the height without measuring it */}
+      <div
+        className={clsx(
+          'tb-group-wrap grid transition-[grid-template-rows,opacity] duration-500 ease-in-out',
+          open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+        )}
+      >
+        <div className="overflow-hidden" inert={!open}>
+          <div className="tb-group-children ml-[1.6rem] flex flex-col pt-1 pb-1 pl-3">
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -87,6 +178,16 @@ function NavList({ path, section }: { path: string; section: string | null }) {
   const { t, lang } = useI18n();
   const { data: sections } = useSections();
   const { data: all } = useTools('', '', 1);
+  const groups = groupSections(sections ?? []);
+  const isActive = (slug: string) =>
+    slug === 'workflows' ? path.startsWith('/workflow') : path === '/section' && section === slug;
+  const activeGroup = groups.find((g) => g.items.some((s) => isActive(s.slug)))?.group.key ?? null;
+  // accordion: opening one group closes the others; following a link opens its group
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (activeGroup) setOpenGroup(activeGroup);
+  }, [activeGroup]);
 
   return (
     <>
@@ -97,27 +198,40 @@ function NavList({ path, section }: { path: string; section: string | null }) {
         label={t('sidebar.all')}
         active={path === '/section' && section === 'all'}
         count={all?.total}
+        hue={38}
       />
-      {sections?.map((s) => {
-        const href = sectionHref(s.slug);
-        const active =
-          s.slug === 'workflows'
-            ? path.startsWith('/workflow')
-            : path === '/section' && section === s.slug;
-        return (
-          <NavItem
-            key={s.slug}
-            href={href}
-            icon={SECTION_ICONS[s.slug] ?? Info}
-            label={lang === 'en' ? s.en : s.uz}
-            active={active}
-            count={s.slug === 'workflows' ? undefined : s.tool_count}
-          />
-        );
-      })}
+      {groups.map(({ group, items }) => (
+        <SidebarGroup
+          key={group.key}
+          group={group}
+          label={lang === 'en' ? group.en : group.uz}
+          count={items.reduce((n, s) => n + (s.slug === 'workflows' ? 0 : s.tool_count), 0)}
+          open={openGroup === group.key}
+          onToggle={() => setOpenGroup((g) => (g === group.key ? null : group.key))}
+        >
+          {items.map((s, i) => (
+            <NavItem
+              key={s.slug}
+              href={sectionHref(s.slug)}
+              label={lang === 'en' ? s.en : s.uz}
+              active={isActive(s.slug)}
+              count={s.slug === 'workflows' ? undefined : s.tool_count}
+              hue={group.hue + i * 14}
+              branch
+            />
+          ))}
+        </SidebarGroup>
+      ))}
       <p className="tb-sidebar-label tb-eyebrow mt-5 mb-1 px-3">{t('sidebar.library')}</p>
-      {LIBRARY_NAV.map(({ href, icon, key }) => (
-        <NavItem key={href} href={href} icon={icon} label={t(key)} active={path === href} />
+      {LIBRARY_NAV.map(({ href, icon, key, hue }) => (
+        <NavItem
+          key={href}
+          href={href}
+          icon={icon}
+          label={t(key)}
+          active={path === href}
+          hue={hue}
+        />
       ))}
     </>
   );

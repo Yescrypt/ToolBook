@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- Map (`/map`): the whole library as an interactive, zoomable tree (sections → tools → categories → commands) filling the window; click a command to copy it, Info shows what it does, search jumps to a tool.
+- Sidebar sections are grouped into 6 collapsible groups (accordion, colored icons, tree lines); Add tool / Import pick sections from the same groups.
+
 ## [0.1.1] - 2026-12-07
 
 ### Added
