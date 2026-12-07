@@ -30,6 +30,7 @@ import {
 } from '@/hooks/useImport';
 import type { ImportCommitResult, ImportItem, ImportParsed, ImportStatus } from '@/hooks/useImport';
 import { useSections, useTool } from '@/hooks/useTools';
+import { groupSections } from '@/components/sectionIcons';
 import { JsonEditor } from '@/components/JsonEditor';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -634,10 +635,14 @@ export function ImportPageClient() {
                         className="mt-1"
                       >
                         <option value="">—</option>
-                        {sections?.map((s) => (
-                          <option key={s.slug} value={s.slug}>
-                            {lang === 'en' ? s.en : s.uz}
-                          </option>
+                        {groupSections(sections ?? []).map(({ group, items }) => (
+                          <optgroup key={group.key} label={lang === 'en' ? group.en : group.uz}>
+                            {items.map((s) => (
+                              <option key={s.slug} value={s.slug}>
+                                {lang === 'en' ? s.en : s.uz}
+                              </option>
+                            ))}
+                          </optgroup>
                         ))}
                       </Select>
                     </label>
