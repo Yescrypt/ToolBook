@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-08
+
 ### Changed
 - Install command field grows as you type (Enter adds a line), so a multi-step sequence (clone, cd, venv, install) can be typed line by line; it still joins into one `&&`-chained command on blur or paste.
 
