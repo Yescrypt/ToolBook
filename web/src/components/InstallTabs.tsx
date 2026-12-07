@@ -19,7 +19,11 @@ export function InstallTabs({ install }: { install: Install[] }) {
         activeId={active || current.method}
         onChange={setActive}
       />
-      <CodeBlock code={current.command} className="mt-2" />
+      <CodeBlock
+        code={current.command.split(' && ').join(' &&\n')}
+        copyText={current.command}
+        className="mt-2"
+      />
     </div>
   );
 }

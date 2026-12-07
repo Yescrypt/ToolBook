@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Fixed
+- A multi-step install command (clone, cd, venv, install) now shows one step per line everywhere — on the tool page and in the edit form — instead of collapsing back into one scrolling line after you click away; the copy button still copies the exact stored `&&`-chained command.
+
 ### Changed
 - "All tools" moved back to the top of the sidebar section list (above Essentials).
 
