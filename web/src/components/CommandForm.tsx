@@ -21,8 +21,9 @@ import type { CommandInput } from '@/hooks/useCommands';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
-import { Checkbox } from '@/components/ui/Checkbox';
-import { Radio } from '@/components/ui/Radio';
+import { CheckboxChip } from '@/components/ui/CheckboxChip';
+import { RiskPicker } from '@/components/ui/RiskPicker';
+import { Disclosure } from '@/components/ui/Disclosure';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { Tabs } from '@/components/ui/Tabs';
@@ -209,81 +210,82 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
         {t(isEdit ? 'command.edit' : 'command.new')}
       </h1>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-category">
-            {t('form.category')} *
-          </label>
-          <div className="flex gap-2">
-            <Select
-              id="cmd-category"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="flex-1"
-            >
-              <option value="">{t('form.select_placeholder')}</option>
-              {tool?.categories.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {(uiLang === 'en' ? c.name.en : c.name.uz) || c.name.uz || c.name.en || c.slug}
-                </option>
-              ))}
-            </Select>
+      <section className="space-y-5 rounded-lg border border-border bg-surface p-5">
+        <h2 className="text-sm font-semibold text-text">{t('command.section_basics')}</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-category">
+              {t('form.category')} *
+            </label>
+            <div className="space-y-2 rounded-lg border border-border bg-surface-2/40 p-2.5">
+              <Select
+                id="cmd-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">{t('form.select_placeholder')}</option>
+                {tool?.categories.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {(uiLang === 'en' ? c.name.en : c.name.uz) || c.name.uz || c.name.en || c.slug}
+                  </option>
+                ))}
+              </Select>
+              <div className="flex items-center gap-2 px-0.5 text-[11px] text-text-muted">
+                <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                {t('form.or_new_category')}
+                <span className="h-px flex-1 bg-border" aria-hidden="true" />
+              </div>
+              <div className="flex gap-2">
+                <Input
+                  value={newCategoryName}
+                  onChange={(e) => setNewCategoryName(e.target.value)}
+                  placeholder={t('form.new_category_placeholder')}
+                  className="h-9 text-sm"
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={() =>
+                    void handleCreateCategory().catch((err) => setErrors(fieldErrors(err)))
+                  }
+                >
+                  {t('form.add')}
+                </Button>
+              </div>
+            </div>
+            {errors.category && <p className="mt-1 text-xs text-risk-attack">{errors.category}</p>}
           </div>
-          <div className="mt-1 flex gap-2">
-            <Input
-              value={newCategoryName}
-              onChange={(e) => setNewCategoryName(e.target.value)}
-              placeholder={t('form.new_category_placeholder')}
-              className="h-8 text-sm"
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('form.risk')}</p>
+            <RiskPicker
+              value={risk}
+              onChange={setRisk}
+              options={ALL_RISKS.map((r) => ({ value: r, label: t(riskKey(r)) }))}
             />
-            <Button
-              type="button"
-              size="sm"
-              variant="secondary"
-              onClick={() =>
-                void handleCreateCategory().catch((err) => setErrors(fieldErrors(err)))
-              }
-            >
-              {t('form.add')}
-            </Button>
+            {errors.risk && <p className="mt-1 text-xs text-risk-attack">{errors.risk}</p>}
           </div>
-          {errors.category && <p className="mt-1 text-xs text-risk-attack">{errors.category}</p>}
         </div>
-        <div>
-          <p className="mb-1 text-sm text-text-muted">{t('form.risk')}</p>
-          <div className="flex flex-wrap gap-3">
-            {ALL_RISKS.map((r) => (
-              <Radio
-                key={r}
-                name="risk"
-                label={t(riskKey(r))}
-                checked={risk === r}
-                onChange={() => setRisk(r)}
-              />
-            ))}
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-title-uz">
+              {t('form.title')} (UZ)
+            </label>
+            <Input id="cmd-title-uz" value={titleUz} onChange={(e) => setTitleUz(e.target.value)} />
           </div>
-          {errors.risk && <p className="mt-1 text-xs text-risk-attack">{errors.risk}</p>}
+          <div>
+            <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-title-en">
+              {t('form.title')} (EN)
+            </label>
+            <Input id="cmd-title-en" value={titleEn} onChange={(e) => setTitleEn(e.target.value)} />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-title-uz">
-            {t('form.title')} (UZ)
-          </label>
-          <Input id="cmd-title-uz" value={titleUz} onChange={(e) => setTitleUz(e.target.value)} />
-        </div>
-        <div>
-          <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-title-en">
-            {t('form.title')} (EN)
-          </label>
-          <Input id="cmd-title-en" value={titleEn} onChange={(e) => setTitleEn(e.target.value)} />
-        </div>
-      </div>
-
-      <div>
-        <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-command">
-          {t('form.command')}
+      <section className="space-y-2 rounded-lg border border-primary/25 bg-surface p-5">
+        <label className="block text-sm font-semibold text-text" htmlFor="cmd-command">
+          {t('form.command')} *
         </label>
         <Textarea
           id="cmd-command"
@@ -292,12 +294,13 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           onChange={(e) => handleCommandTextChange(e.target.value)}
           className="font-mono"
         />
-        <p className="mt-1 text-xs text-text-muted">{t('form.placeholder_hint')}</p>
-        {dupWarning && <p className="mt-1 text-xs text-risk-noisy">{dupWarning}</p>}
-        {errors.command && <p className="mt-1 text-xs text-risk-attack">{errors.command}</p>}
-      </div>
+        <p className="text-xs text-text-muted">{t('form.placeholder_hint')}</p>
+        {dupWarning && <p className="text-xs text-risk-noisy">{dupWarning}</p>}
+        {errors.command && <p className="text-xs text-risk-attack">{errors.command}</p>}
+      </section>
 
-      <div>
+      <section className="space-y-4 rounded-lg border border-border bg-surface p-5">
+        <h2 className="text-sm font-semibold text-text">{t('command.section_explanation')}</h2>
         <Tabs
           items={[
             { id: 'uz', label: 'UZ' },
@@ -306,114 +309,104 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           activeId={lang}
           onChange={(id) => setLang(id as Lang)}
         />
-        <div className="mt-2 space-y-3">
+        <div className="space-y-3">
           <Textarea
             rows={2}
             value={activeBody.summary}
             onChange={(e) => updateBody(lang, { summary: e.target.value })}
             placeholder={t('form.summary_placeholder')}
           />
-          <details
-            open={isEdit || !!(activeBody.flags?.length || activeBody.example || activeBody.notes)}
-            className="rounded-md border border-border p-3"
+          <Disclosure
+            summary={t('command.more_detail')}
+            defaultOpen={isEdit || !!(activeBody.flags?.length || activeBody.example || activeBody.notes)}
           >
-            <summary className="cursor-pointer text-sm text-primary">
-              {t('command.more_detail')}
-            </summary>
-            <div className="mt-3 space-y-3">
-              <div className="space-y-1.5">
-                <p className="text-sm text-text-muted">{t('command.flags')}</p>
-                {(activeBody.flags ?? []).map((f, i) => (
-                  <div key={i} className="flex gap-2">
-                    <Input
-                      value={f.flag}
-                      onChange={(e) => updateFlag(lang, i, { flag: e.target.value })}
-                      placeholder="-sV"
-                      className="h-8 w-28 font-mono text-sm"
-                    />
-                    <Input
-                      value={f.desc}
-                      onChange={(e) => updateFlag(lang, i, { desc: e.target.value })}
-                      className="h-8 flex-1 text-sm"
-                    />
-                    <IconButton
-                      aria-label={t('form.remove_row')}
-                      size="sm"
-                      onClick={() => removeFlag(lang, i)}
-                    >
-                      <Trash2 size={16} />
-                    </IconButton>
-                  </div>
-                ))}
-                <Button type="button" size="sm" variant="secondary" onClick={() => addFlag(lang)}>
-                  <Plus size={14} aria-hidden="true" />
-                  {t('form.add_row')}
-                </Button>
-              </div>
-              <Input
-                value={activeBody.example ?? ''}
-                onChange={(e) => updateBody(lang, { example: e.target.value })}
-                placeholder={t('command.example')}
-                className="font-mono"
-              />
-              <Textarea
-                rows={2}
-                value={activeBody.notes ?? ''}
-                onChange={(e) => updateBody(lang, { notes: e.target.value })}
-                placeholder={t('command.notes')}
-              />
+            <div className="space-y-1.5">
+              <p className="text-sm text-text-muted">{t('command.flags')}</p>
+              {(activeBody.flags ?? []).map((f, i) => (
+                <div key={i} className="flex gap-2">
+                  <Input
+                    value={f.flag}
+                    onChange={(e) => updateFlag(lang, i, { flag: e.target.value })}
+                    placeholder="-sV"
+                    className="h-8 w-28 font-mono text-sm"
+                  />
+                  <Input
+                    value={f.desc}
+                    onChange={(e) => updateFlag(lang, i, { desc: e.target.value })}
+                    className="h-8 flex-1 text-sm"
+                  />
+                  <IconButton
+                    aria-label={t('form.remove_row')}
+                    size="sm"
+                    onClick={() => removeFlag(lang, i)}
+                  >
+                    <Trash2 size={16} />
+                  </IconButton>
+                </div>
+              ))}
+              <Button type="button" size="sm" variant="secondary" onClick={() => addFlag(lang)}>
+                <Plus size={14} aria-hidden="true" />
+                {t('form.add_row')}
+              </Button>
             </div>
-          </details>
+            <Input
+              value={activeBody.example ?? ''}
+              onChange={(e) => updateBody(lang, { example: e.target.value })}
+              placeholder={t('command.example')}
+              className="font-mono"
+            />
+            <Textarea
+              rows={2}
+              value={activeBody.notes ?? ''}
+              onChange={(e) => updateBody(lang, { notes: e.target.value })}
+              placeholder={t('command.notes')}
+            />
+          </Disclosure>
         </div>
-      </div>
+      </section>
 
-      <details open={isEdit} className="rounded-md border border-border bg-surface p-4">
-        <summary className="cursor-pointer text-sm font-medium text-primary">
-          {t('command.more_options')}
-        </summary>
-        <div className="mt-4 space-y-6">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div>
-              <p className="mb-1 text-sm text-text-muted">{t('command.targets')}</p>
-              <div className="flex flex-wrap gap-3">
-                {ALL_TARGETS.map((tk) => (
-                  <Checkbox
-                    key={tk}
-                    label={t(targetKey(tk))}
-                    checked={targets.includes(tk)}
-                    onChange={() => toggle(targets, tk, setTargets)}
-                  />
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="mb-1 text-sm text-text-muted">{t('filter.tags')}</p>
-              <div className="flex flex-wrap gap-3">
-                {ALL_TAGS.map((tag) => (
-                  <Checkbox
-                    key={tag}
-                    label={t(tagKey(tag))}
-                    checked={tags.includes(tag)}
-                    onChange={() => toggle(tags, tag, setTags)}
-                  />
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="mb-1 text-sm text-text-muted">{t('command.os')}</p>
-              <div className="flex flex-wrap gap-3">
-                {ALL_OS.map((o) => (
-                  <Checkbox
-                    key={o}
-                    label={t(osKey(o))}
-                    checked={os.includes(o)}
-                    onChange={() => toggle(os, o, setOs)}
-                  />
-                ))}
-              </div>
+      <section className="space-y-5 rounded-lg border border-border bg-surface p-5">
+        <h2 className="text-sm font-semibold text-text">{t('command.more_options')}</h2>
+        <div className="space-y-4">
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('command.targets')}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {ALL_TARGETS.map((tk) => (
+                <CheckboxChip
+                  key={tk}
+                  label={t(targetKey(tk))}
+                  checked={targets.includes(tk)}
+                  onChange={() => toggle(targets, tk, setTargets)}
+                />
+              ))}
             </div>
           </div>
-
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('filter.tags')}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {ALL_TAGS.map((tag) => (
+                <CheckboxChip
+                  key={tag}
+                  label={t(tagKey(tag))}
+                  checked={tags.includes(tag)}
+                  onChange={() => toggle(tags, tag, setTags)}
+                />
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('command.os')}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {ALL_OS.map((o) => (
+                <CheckboxChip
+                  key={o}
+                  label={t(osKey(o))}
+                  checked={os.includes(o)}
+                  onChange={() => toggle(os, o, setOs)}
+                />
+              ))}
+            </div>
+          </div>
           <div>
             <label className="mb-1 block text-sm text-text-muted" htmlFor="cmd-author">
               {t('command.author')}
@@ -426,7 +419,7 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
             />
           </div>
         </div>
-      </details>
+      </section>
 
       {errors._ && (
         <p role="alert" className="text-sm text-risk-attack">
