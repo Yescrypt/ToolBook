@@ -16,10 +16,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  primary: 'bg-primary text-primary-fg hover:opacity-90',
-  secondary: 'bg-surface-2 text-text border border-border hover:bg-surface',
-  ghost: 'bg-transparent text-text hover:bg-surface-2',
-  danger: 'bg-risk-attack text-primary-fg hover:opacity-90',
+  primary:
+    'bg-primary text-primary-fg shadow-[0_0_0_0_var(--color-glow)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_20px_-6px_var(--color-glow)]',
+  secondary:
+    'bg-surface-2 text-text border border-border hover:border-primary/60 hover:bg-surface hover:text-primary',
+  ghost: 'bg-transparent text-text hover:bg-surface-2 hover:text-primary',
+  danger: 'bg-risk-attack text-primary-fg hover:-translate-y-px hover:brightness-110',
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
@@ -35,7 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-opacity duration-150 disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-medium transition-[transform,background-color,border-color,color,box-shadow,filter] duration-150 active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         className,
