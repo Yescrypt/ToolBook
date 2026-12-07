@@ -773,7 +773,8 @@ function ItemRow({
   onToggle: () => void;
 }) {
   const { t, lang } = useI18n();
-  const [open, setOpen] = useState(false);
+  // rejected rows explain themselves right away; no click needed
+  const [open, setOpen] = useState(item.status === 'error');
   const Icon = STATUS_ICON[item.status];
   const title =
     (lang === 'en' ? item.command.title.en : item.command.title.uz) ||
