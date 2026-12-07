@@ -94,6 +94,7 @@ cp "$TMP/$ASSET" "$DIR/.toolbook.new" && chmod 0755 "$DIR/.toolbook.new" && mv -
 [ "$OS" = darwin ] && xattr -d com.apple.quarantine "$DIR/toolbook" 2>/dev/null || true
 ln -sf toolbook "$DIR/tbook" 2>/dev/null || true   # short alias
 ok "installed $DIR/toolbook (alias: tbook)"
+if [ "$(uname -s)" = Linux ]; then "$DIR/toolbook" desktop >/dev/null 2>&1 && ok "added ToolBook to the application menu" || true; fi
 
 LINE="${D}────────────────────────────────────────────────────────────${R}"
 printf '\n%s\n  %s✔ ToolBook is ready.%s\n\n' "$LINE" "$GRN" "$R"
