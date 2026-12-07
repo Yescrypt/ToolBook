@@ -5,7 +5,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Added
-- 7 new tools: cariddi (web crawler for secrets/endpoints), Findsploit (exploit-db/Metasploit search), Osmedeus (recon workflow engine), Retire.js (vulnerable JS library scanner), Jaeles (signature-based web scanner, archived), Arachni (web app scanner, archived), AiSOC (self-hosted AI SOC platform).
+- 11 new tools: cariddi (web crawler for secrets/endpoints), Findsploit (exploit-db/Metasploit search), Osmedeus (recon workflow engine), Retire.js (vulnerable JS library scanner), Jaeles (signature-based web scanner, archived), Arachni (web app scanner, archived), AiSOC (self-hosted AI SOC platform), infoooze (multi-purpose OSINT CLI), TorCrawl.py (Tor/.onion crawler), Flowsint (OSINT graph-investigation platform), SploitScan (CVE/EPSS/KEV/exploit lookup).
 - Curated, corrected one-liner recon/vuln-hunting chains added to gau, httpx, subfinder, dalfox, sqlmap and nuclei (subdomain filtering via crt.sh/dnsx, open-redirect and reflected-parameter probing, LFI/SQLi/Gxss chains, Tor-routed sqlmap, nuclei headless screenshots).
 
 ### Changed
