@@ -1,6 +1,7 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
 
+import { useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiGet, apiPut } from '@/lib/api';
 import { defaultSettings } from '@/lib/placeholders';
@@ -19,7 +20,8 @@ export function useSettings() {
 /** The active placeholder defaults: server settings merged over the built-in defaults. */
 export function usePlaceholderDefaults(): PlaceholderDefaults {
   const { data } = useSettings();
-  return { ...defaultSettings(), ...data };
+  // stable identity so callers can memoize on it
+  return useMemo(() => ({ ...defaultSettings(), ...data }), [data]);
 }
 
 export function useUpdateSettings() {
