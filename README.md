@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 -->
 <img src="assets/banner.png" alt="ToolBook: offline command reference for pentest, bug bounty and CLI" width="100%">
 
@@ -9,8 +9,9 @@
 <p align="center"><b>English</b> · <a href="README.uz.md">O'zbekcha</a></p>
 
 <p align="center">
-  <b>Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.</b><br>
-  6,900+ commands · readable explanations · one-click copy · everything on your own machine.
+  <b>Stop googling the same nmap flags.</b> Type your target once, and 7,700+ commands fill themselves in. Copy, paste, done.<br><br>
+  Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.<br>
+  7,700+ commands · readable explanations · one-click copy · everything on your own machine.
 </p>
 
 <p align="center">
@@ -41,7 +42,7 @@
 
 ---
 
-**ToolBook** is a self-hosted, offline web app with **6,900+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 270+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
+**ToolBook** is a self-hosted, offline web app with **7,700+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 380+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo: enter a target once, open a tool, read Info and copy a command, search every tool, explore the map and the collapsed sidebar" width="860">
@@ -91,7 +92,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 
 ## What is included
 
-280 tools and 6,900+ commands in 15 sections. 47 tools are covered in depth (50+ commands each); the rest are starter entries with an install command and a first useful command, ready to extend.
+389 tools and 7,700+ commands in 16 sections. 48 tools are covered in depth (50+ commands each); the rest are starter entries with an install command and a first useful command, ready to extend.
 
 | Section | Tools |
 |---|---|
@@ -109,6 +110,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 | AI tools (4) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike |
 | Bug bounty (14) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
 | Basic tools (17) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Linux commands (109) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … every one with an options reference, grouped by topic on `/linux` |
 | Wordlists (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
 | Workflows (6) | Subdomains to live hosts, fast port scan then Nmap, content discovery, passive OSINT, wayback endpoints, service triage |
 

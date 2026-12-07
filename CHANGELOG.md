@@ -4,6 +4,14 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- Author name is now Omadbek Xusanboyev (Yescrypt) everywhere: source headers, LICENSE, the app footer and About page, installers, the .deb maintainer field and the built-in commands.
+- README: a one-line hook at the top, and the numbers and contents table now include the Linux section (389 tools, 7,700+ commands, 16 sections).
+
+### Fixed
+- Tool pages no longer show empty "(0)" category tabs.
+- Auto-Apt-Update had no commands; it now has install, run-now, follow-the-log and show-the-cron-job commands.
+
 ## [0.1.7] - 2026-12-07
 
 ### Added
