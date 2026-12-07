@@ -48,7 +48,7 @@ FORMAT:
   "tool": "<TOOL>",
   "tool_info": {
     "name": "<Tool nomi>",
-    "section": "recon | scanning | web | exploitation | bugbounty | workflows | basic | wordlists",
+    "section": "recon | osint | scanning | web | exploitation | ad | passwords | wireless | network | social | forensics | ai | bugbounty | workflows | basic | wordlists",
     "default_kind": "bash | powershell | cmd | filter | msfconsole | sql | payload | regex | config | gui",
     "description": { "uz": "...", "en": "..." },
     "homepage": "https://...",
@@ -109,7 +109,7 @@ FORMAT:
   "tool": "<TOOL>",
   "tool_info": {
     "name": "<Tool name>",
-    "section": "recon | scanning | web | exploitation | bugbounty | workflows | basic | wordlists",
+    "section": "recon | osint | scanning | web | exploitation | ad | passwords | wireless | network | social | forensics | ai | bugbounty | workflows | basic | wordlists",
     "default_kind": "bash | powershell | cmd | filter | msfconsole | sql | payload | regex | config | gui",
     "description": { "uz": "...", "en": "..." },
     "homepage": "https://...",
