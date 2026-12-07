@@ -1,0 +1,272 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "strix",
+    "name": "Strix",
+    "section": "ai",
+    "description": {
+      "uz": "Zaifliklarni avtomatik topib, PoC bilan tasdiqlaydigan ochiq manbali AI pentesting agenti (multi-agent arxitektura). Docker ishga tushirilgan bo'lishi va LLM API kaliti (yoki ChatGPT obunasi orqali autentifikatsiya) kerak.",
+      "en": "Open-source AI pentesting agent — a multi-agent system that autonomously finds and validates vulnerabilities with PoCs. Requires Docker running plus an LLM API key (or ChatGPT-subscription auth)."
+    },
+    "repo": "https://github.com/usestrix/strix",
+    "extra_sections": [
+      "exploitation",
+      "workflows"
+    ],
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "binary",
+        "command": "curl -sSL https://strix.ai/install | bash"
+      },
+      {
+        "method": "pipx",
+        "command": "pipx install strix-agent"
+      }
+    ],
+    "tags": []
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "advanced",
+      "order": 20,
+      "name": {
+        "uz": "Qo'shimcha rejimlar",
+        "en": "Advanced modes"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M99897Z31EWR6YBJ0ZTY6GR2",
+      "category": "basics",
+      "title": {
+        "uz": "Mahalliy ilova katalogini skanerlash",
+        "en": "Scan a local app directory"
+      },
+      "command": "strix --target ./app-directory",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan mahalliy loyiha katalogini AI agentlar yordamida tahlil qilib, zaifliklarni topishga harakat qiladi.",
+          "notes": "Docker ishga tushirilgan va STRIX_LLM/LLM_API_KEY muhit o'zgaruvchilari (yoki `strix auth login chatgpt`) sozlangan bo'lishi shart."
+        },
+        "en": {
+          "summary": "Analyzes the given local project directory with AI agents, attempting to find vulnerabilities.",
+          "notes": "Requires Docker running and STRIX_LLM/LLM_API_KEY env vars set (or `strix auth login chatgpt`)."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M99897ZMTVJK591TXQ4FBV7G",
+      "category": "basics",
+      "title": {
+        "uz": "Jonli URL'ni skanerlash",
+        "en": "Scan a live URL"
+      },
+      "command": "strix --target {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan jonli veb-ilovaga qarshi avtonom pentest seansini boshlaydi."
+        },
+        "en": {
+          "summary": "Starts an autonomous pentest session against the given live web application."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9989807YCYYCCS30AKSQWFD",
+      "category": "advanced",
+      "title": {
+        "uz": "OpenAPI spetsifikatsiyasi + jonli endpoint orqali API testi",
+        "en": "Test an API via an OpenAPI spec + live endpoint"
+      },
+      "command": "strix --target ./openapi.yaml --target {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "OpenAPI spetsifikatsiya faylini va API'ning jonli manzilini birga berib, API'ga qaratilgan testlashni boshlaydi."
+        },
+        "en": {
+          "summary": "Gives both the OpenAPI spec file and the live API endpoint together to run API-focused testing."
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M998980SJMB1WF017KA0WCB8",
+      "category": "advanced",
+      "title": {
+        "uz": "Autentifikatsiyalangan maqsadli tekshiruv",
+        "en": "Guided, authenticated testing"
+      },
+      "command": "strix --target {{URL}} --instruction \"Perform authenticated testing using credentials: {{USER}}:{{PASSWORD}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Login ma'lumotlari va tabiiy tildagi ko'rsatma bilan birga autentifikatsiyadan o'tgan sahifalarni ham tekshirishni buyuradi."
+        },
+        "en": {
+          "summary": "Instructs the agent, via a natural-language instruction plus credentials, to also test pages behind login."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M998981HTD8S6DZZT706WBG6",
+      "category": "advanced",
+      "title": {
+        "uz": "Fayldagi bir nechta maqsadni skanerlash",
+        "en": "Scan multiple targets from a file"
+      },
+      "command": "strix --target-list targets.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha maqsadlarni ketma-ket skanerlaydi."
+        },
+        "en": {
+          "summary": "Scans every target listed in the file."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9989824Y6TE4R3Y6JCM0439",
+      "category": "advanced",
+      "title": {
+        "uz": "Headless (CI) rejimda ishlatish",
+        "en": "Run in headless (CI) mode"
+      },
+      "command": "strix -n --target {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv so'rovlarsiz ishlaydi va zaiflik topilsa nolga teng bo'lmagan chiqish kodi bilan tugaydi — CI/CD quvuriga integratsiya uchun qulay."
+        },
+        "en": {
+          "summary": "Runs without interactive prompts and exits non-zero if vulnerabilities are found — convenient for CI/CD pipelines."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M998982NJ1GN1BPWQ71JZ9VJ",
+      "category": "advanced",
+      "title": {
+        "uz": "Natijalarni veb ko'rinishda ko'rish",
+        "en": "View results in the web viewer"
+      },
+      "command": "strix view",
+      "explanation": {
+        "uz": {
+          "summary": "Oxirgi skanerlash natijalarini mahalliy veb interfeysda ochib ko'rsatadi."
+        },
+        "en": {
+          "summary": "Opens the latest scan's results in a local web viewer."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9989838K0XRACCRYW06RFBK",
+      "category": "advanced",
+      "title": {
+        "uz": "Strix Cloud orqali ishga tushirish (Docker/LLM kalitisiz)",
+        "en": "Run via Strix Cloud (no Docker/LLM key needed)"
+      },
+      "command": "strix cloud scans start --source . --yes --wait",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlashni mahalliy Docker va LLM API kaliti o'rniga Strix'ning bulutli xizmati orqali bajaradi."
+        },
+        "en": {
+          "summary": "Runs the scan through Strix's cloud service instead of local Docker and an LLM API key."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}
