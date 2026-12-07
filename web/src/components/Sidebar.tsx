@@ -238,7 +238,10 @@ function NavList({ path, section }: { path: string; section: string | null }) {
           key={group.key}
           group={group}
           label={lang === 'en' ? group.en : group.uz}
-          count={items.reduce((n, s) => n + (s.slug === 'workflows' ? 0 : s.tool_count), 0)}
+          count={items.reduce(
+            (n, s) => n + (s.slug === 'workflows' || s.slug === 'linux' ? 0 : s.tool_count),
+            0,
+          )}
           open={openGroup === group.key}
           active={group.key === activeGroup}
           onToggle={() => setOpenGroup((g) => (g === group.key ? null : group.key))}
