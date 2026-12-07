@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- "All tools" moved back to the top of the sidebar section list (above Essentials).
+
 ## [0.1.9] - 2026-12-08
 
 ### Changed
