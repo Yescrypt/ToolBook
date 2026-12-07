@@ -19,6 +19,7 @@ import {
   useSetToolIconFromUrl,
 } from '@/hooks/useTools';
 import type { CreateToolInput } from '@/hooks/useTools';
+import { groupSections } from '@/components/sectionIcons';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
@@ -228,10 +229,14 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
             onChange={(e) => setSection(e.target.value)}
           >
             <option value="">{t('form.select_placeholder')}</option>
-            {sections?.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {lang === 'en' ? s.en : s.uz}
-              </option>
+            {groupSections(sections ?? []).map(({ group, items }) => (
+              <optgroup key={group.key} label={lang === 'en' ? group.en : group.uz}>
+                {items.map((s) => (
+                  <option key={s.slug} value={s.slug}>
+                    {lang === 'en' ? s.en : s.uz}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </Select>
           {errors.section && <p className="mt-1 text-xs text-risk-attack">{errors.section}</p>}
