@@ -11,7 +11,7 @@
 
 <p align="center">
   <b>Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.</b><br>
-  2,000+ commands · readable explanations · one-click copy · everything on your own machine.
+  6,900+ commands · readable explanations · one-click copy · everything on your own machine.
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 
 ---
 
-**ToolBook** is a self-hosted, offline web app with **2,000+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 120+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
+**ToolBook** is a self-hosted, offline web app with **6,900+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 270+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo: enter a target and the commands fill in; open Info, click Copy, search across all tools" width="860">
@@ -76,6 +76,9 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 - **Explained commands.** What it does, what each flag means, an example, in English and Uzbek (`UZ / EN` switch).
 - **Risk labels.** Each command is `passive`, `noisy` or `attack`, so you know how loud it is before you run it.
 - **Workflows.** Ready-made chains such as subdomains, then live hosts, then ports.
+- **Map.** `/map` shows the whole library as an interactive tree (section → tool → category → command); click a command to copy it, **Info** explains it.
+- **App window.** `toolbook start --app` opens a standalone window without browser tabs; the .deb adds ToolBook to the Linux application menu (`toolbook desktop` does it for user installs).
+- **One-click updates.** When a new version is out, update from inside the app and it restarts itself (with apt it shows the command).
 - **Full-text search** across all tools, plus keyboard shortcuts (press `?`).
 - **Your own commands.** Add them with a form, or paste/upload JSON, which an AI assistant can prepare for you.
 - **Your data stays yours.** Everything lives in a local SQLite database, with backup/restore, automatic daily copies and optional GitHub sync.
@@ -87,17 +90,25 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 
 ## What is included
 
-124 tools and 2,000+ commands. 31 tools are covered in depth (50+ commands each); the rest are starter entries with an install command and a first useful command, ready to extend.
+280 tools and 6,900+ commands in 15 sections. 47 tools are covered in depth (50+ commands each); the rest are starter entries with an install command and a first useful command, ready to extend.
 
 | Section | Tools |
 |---|---|
-| Recon (27) | Amass, Subfinder, Assetfinder, dnsx, theHarvester, Katana, gau, waybackurls, DNSRecon, puredns, shuffleDNS, recon-ng, Shodan CLI, asnmap, tlsx … |
-| Scanning (12) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, tcpdump, tshark, arp-scan, hping3 … |
-| Web (21) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, testssl.sh, jwt_tool … |
-| Exploitation (27) | Metasploit, Hydra, John the Ripper, hashcat, Impacket, NetExec, Responder, BloodHound.py, kerbrute, Evil-WinRM, Chisel, socat, LinPEAS … |
-| Bug bounty (14) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack, ParamSpider … |
-| Basic tools (14) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, binwalk, ExifTool, Volatility 3 … |
-| Wordlists (9) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
+| Recon (25) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
+| OSINT (13) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
+| Scanning (33) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
+| Web (49) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
+| Exploitation (16) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
+| Active Directory (20) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
+| Passwords (15) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
+| Wireless (14) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
+| Network / MITM / tunnels (26) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
+| Social engineering (4) | GoPhish, SET, Evilginx2, Wifiphisher |
+| Forensics & reverse (17) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
+| AI tools (4) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike |
+| Bug bounty (14) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
+| Basic tools (17) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Wordlists (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
 | Workflows (6) | Subdomains to live hosts, fast port scan then Nmap, content discovery, passive OSINT, wayback endpoints, service triage |
 
 ## Usage
