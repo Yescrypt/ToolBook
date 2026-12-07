@@ -1,0 +1,246 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "galleta",
+    "name": "galleta",
+    "section": "forensics",
+    "description": {
+      "uz": "galleta — bu Microsoft Internet Explorer (MSIE) cookie fayllarini o'qib, ulardagi ma'lumotlarni ajratuvchi raqamli forensika vositasi. U cookie fayllarini tahlil qilib, jadval (spreadsheet) dasturlariga yuklash mumkin bo'lgan ajratuvchi belgi (-d, standart holda TAB) asosidagi ko'rinishda chiqaradi. Raqamli tergov va artefaktlarni o'rganishda foydalaniladi.",
+      "en": "galleta is a digital forensics utility that parses Microsoft Internet Explorer (MSIE) cookie files and outputs field-delimited records suitable for loading into spreadsheet tools. It supports custom field delimiters (-d, defaulting to TAB) for structured artifact inspection during forensic investigations."
+    },
+    "homepage": "https://sourceforge.net/projects/galleta/",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install galleta -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "cookie-parsing",
+      "order": 10,
+      "name": {
+        "uz": "Cookie fayllarini tahlil qilish",
+        "en": "Cookie File Parsing"
+      }
+    },
+    {
+      "slug": "custom-delimiters",
+      "order": 10,
+      "name": {
+        "uz": "Maxsus ajratuvchilar va eksport",
+        "en": "Custom Delimiters and Export"
+      }
+    },
+    {
+      "slug": "batch-and-audit",
+      "order": 20,
+      "name": {
+        "uz": "Katalog bo'yicha tahlil va tekshiruv",
+        "en": "Directory Processing and Verification"
+      }
+    },
+    {
+      "slug": "delimited-export",
+      "order": 20,
+      "name": {
+        "uz": "Ajratuvchi bilan eksport qilish",
+        "en": "Delimited Output Export"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96DESGMB5AG7F2W6QH9M45F",
+      "category": "cookie-parsing",
+      "title": {
+        "uz": "Cookie faylini standart TAB ajratuvchi bilan o'qish",
+        "en": "Parse cookie file using default TAB delimiter"
+      },
+      "command": "galleta {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "MSIE cookie faylini o'qib, maydonlarni standart TAB belgisi bilan chiqaradi.",
+          "example": "galleta cookie.txt"
+        },
+        "en": {
+          "summary": "Parses an MSIE cookie file and prints fields separated by default TAB.",
+          "example": "galleta cookie.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DESGMVBET5MYC1E2VRGHF",
+      "category": "delimited-export",
+      "title": {
+        "uz": "Nuqta-vergul (;) ajratuvchi (-d) bilan faylga eksport qilish",
+        "en": "Export with semicolon delimiter (-d) to output file"
+      },
+      "command": "galleta -d\";\" {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Cookie maydonlarini ';' belgisi bilan ajratib, natijani chiqish fayliga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maydon ajratuvchi belgisi."
+            }
+          ],
+          "example": "galleta -d\";\" file.txt > cookies.csv"
+        },
+        "en": {
+          "summary": "Formats cookie fields with ';' delimiter and writes output to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Field delimiter."
+            }
+          ],
+          "example": "galleta -d\";\" file.txt > cookies.csv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DESGNECGTASBGKF3KRPCW",
+      "category": "delimited-export",
+      "title": {
+        "uz": "Vergul (,) ajratuvchi (-d) bilan jadvalga mos chiqarish",
+        "en": "Output with comma delimiter (-d) for spreadsheet import"
+      },
+      "command": "galleta -d\",\" {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maydonlarni vergul bilan ajratib, jadval dasturlariga yuklashga tayyorlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maydon ajratuvchi belgisi."
+            }
+          ],
+          "example": "galleta -d\",\" file.txt > cookies.csv"
+        },
+        "en": {
+          "summary": "Uses a comma delimiter for convenient spreadsheet ingestion.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Field delimiter."
+            }
+          ],
+          "example": "galleta -d\",\" file.txt > cookies.csv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DF32856ENG8YHKDSWHGBC",
+      "category": "batch-and-audit",
+      "title": {
+        "uz": "Katalogdagi barcha cookie fayllarni tahlil qilib faylga yozish",
+        "en": "Parse all cookie files in a directory into an output file"
+      },
+      "command": "find {{FILE}} -type f -exec galleta -d\";\" {} + > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan katalogdagi fayllarni topib, ';' ajratuvchi bilan bitta hisobotga jamlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Maydon ajratuvchi belgisi."
+            }
+          ],
+          "example": "find /tmp/cookies -type f -exec galleta -d\";\" {} + > all_cookies.csv"
+        },
+        "en": {
+          "summary": "Finds files under a path and aggregates delimited output into one file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Field delimiter."
+            }
+          ],
+          "example": "find /tmp/cookies -type f -exec galleta -d\";\" {} + > all_cookies.csv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DF328WPEPF3GV3115T4M2",
+      "category": "batch-and-audit",
+      "title": {
+        "uz": "Yaratilgan chiqish faylidagi yozuvlar sonini tekshirish",
+        "en": "Verify record count in generated delimited output"
+      },
+      "command": "wc -l {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlil natijasida hosil bo'lgan qatorlar sonini hisoblab, tekshiruv fayliga yozadi.",
+          "example": "wc -l cookies.csv > line_count.txt"
+        },
+        "en": {
+          "summary": "Counts lines in the parsed output file and writes the total to a report.",
+          "example": "wc -l cookies.csv > line_count.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

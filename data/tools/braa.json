@@ -1,0 +1,352 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "braa",
+    "name": "braa",
+    "section": "scanning",
+    "description": {
+      "uz": "Ko'plab tarmoq tugunlari va OID so'rovlarini bitta jarayonda tezkor tekshirishga mo'ljallangan ommaviy SNMP skaneri. U raqamli OID'lar bilan GET, WALK va SET so'rovlarini qo'llab-quvvatlab, tarmoq auditida tezkor inventarizatsiya o'tkazishga yordam beradi.",
+      "en": "Mass SNMP scanner designed to query multiple hosts and numeric OIDs rapidly in a single process for authorized network audits. It supports GET, WALK, and SET query formats with timing and retry controls."
+    },
+    "homepage": "https://www.kali.org/tools/braa/",
+    "repo": "https://github.com/mteg/braa",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y braa"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "help-and-walk-queries",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va WALK so'rovlari",
+        "en": "Help and WALK Queries"
+      }
+    },
+    {
+      "slug": "query-formats-and-ranges",
+      "order": 10,
+      "name": {
+        "uz": "So'rov formatlari va diapazonlar",
+        "en": "Query Formats and Ranges"
+      }
+    },
+    {
+      "slug": "get-bulk-and-summary-options",
+      "order": 20,
+      "name": {
+        "uz": "GET, BULK va xulosa bayroqlari",
+        "en": "GET, BULK, and Summary Options"
+      }
+    },
+    {
+      "slug": "timing-and-throttling-profiles",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt va tezlik sozlamalari",
+        "en": "Timing and Throttling Profiles"
+      }
+    },
+    {
+      "slug": "output-filtering-and-logging",
+      "order": 30,
+      "name": {
+        "uz": "Chiqishni filtrlash va loglash",
+        "en": "Output Filtering and Logging"
+      }
+    },
+    {
+      "slug": "timing-retries-and-file-input",
+      "order": 30,
+      "name": {
+        "uz": "Vaqt, urinishlar va fayldan o'qish",
+        "en": "Timing, Retries, and File Input"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96315ZJNZQ4R05V1H4ZTWEQ",
+      "category": "help-and-walk-queries",
+      "title": {
+        "uz": "braa yordam ma'lumotini ko'rish (-h)",
+        "en": "Display braa help output (-h)"
+      },
+      "command": "braa -h",
+      "explanation": {
+        "uz": {
+          "summary": "Bayroqlar va so'rov sintaksisini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordamni ko'rsatadi."
+            }
+          ],
+          "example": "braa -h"
+        },
+        "en": {
+          "summary": "Prints options and query syntax.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show this help."
+            }
+          ],
+          "example": "braa -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96315ZKJD1AR2KHPMCJZV3M",
+      "category": "help-and-walk-queries",
+      "title": {
+        "uz": "Public community bilan OID daraxtini yurib chiqish (WALK)",
+        "en": "Walk SNMP OID subtree with public community"
+      },
+      "command": "braa public@{{IP}}:.1.3.6.*",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan OID ostidagi barcha tugunlarni so'raydi.",
+          "example": "braa public@192.168.1.215:.1.3.6.*"
+        },
+        "en": {
+          "summary": "Queries OIDs under the specified root using WALK syntax.",
+          "example": "braa public@192.168.1.215:.1.3.6.*"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96315ZKN7377VTS7V264MWY",
+      "category": "timing-retries-and-file-input",
+      "title": {
+        "uz": "Kutish vaqti, qayta urinish va umumiy vaqt cheklovi (-t, -r, -a)",
+        "en": "Set timeout, retries, and max runtime (-t, -r, -a)"
+      },
+      "command": "braa -t 3 -r 2 -a 30 public@{{IP}}:.1.3.6.*",
+      "explanation": {
+        "uz": {
+          "summary": "Javob kutish vaqti, urinishlar soni va umumiy ishlash vaqtini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Javobni kutish vaqti (soniyalarda)."
+            },
+            {
+              "flag": "-r",
+              "desc": "Qayta urinishlar soni (standart: 3)."
+            },
+            {
+              "flag": "-a",
+              "desc": "Belgilangan soniyadan so'ng yakunlaydi."
+            }
+          ],
+          "example": "braa -t 3 -r 2 -a 30 public@192.168.1.215:.1.3.6.*"
+        },
+        "en": {
+          "summary": "Bounds per-response wait, retry count, and overall execution duration.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Wait seconds for responses."
+            },
+            {
+              "flag": "-r",
+              "desc": "Retry count (default: 3)."
+            },
+            {
+              "flag": "-a",
+              "desc": "Quit after time seconds."
+            }
+          ],
+          "example": "braa -t 3 -r 2 -a 30 public@192.168.1.215:.1.3.6.*"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96315ZM12D2XGMMGQTYXQPM",
+      "category": "timing-retries-and-file-input",
+      "title": {
+        "uz": "Fayldan so'rovlarni yuklab pauzalar bilan bajarish (-f, -d, -w, -p)",
+        "en": "Load queries from file with packet pacing (-f, -d, -w, -p)"
+      },
+      "command": "braa -f {{FILE}} -d 100 -w 500 -p 50",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi so'rovlarni paketlar va o'tishlar orasidagi kechikishlar bilan yuboradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Har satrda bitta so'rov bo'lgan fayldan yuklaydi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Har paketdan keyin kutish (mikrosoniya)."
+            },
+            {
+              "flag": "-w",
+              "desc": "So'rov guruhidan keyin kutish (mikrosoniya)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Keyingi o'tishlar orasida kutish (millisoniya)."
+            }
+          ],
+          "example": "braa -f queries.txt -d 100 -w 500 -p 50"
+        },
+        "en": {
+          "summary": "Reads queries line-by-line from a file and paces packet, group, and pass intervals.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Load queries from file (one by line)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Wait microseconds after sending each packet."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wait microseconds after sending a group of query packets."
+            },
+            {
+              "flag": "-p",
+              "desc": "Wait milliseconds between subsequent passes."
+            }
+          ],
+          "example": "braa -f queries.txt -d 100 -w 500 -p 50"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96325YJ134CFRCD3AG839F8",
+      "category": "timing-and-throttling-profiles",
+      "title": {
+        "uz": "Paketlar orasidagi mikrosoniyali kutish bilan WALK (-d)",
+        "en": "Pace per-packet delay in microseconds (-d)"
+      },
+      "command": "braa -d 250 public@{{IP}}:.1.3.6.*",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir paketdan so'ng 250 mikrosoniya kutadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Har paketdan keyin kutish (mikrosoniya)."
+            }
+          ],
+          "example": "braa -d 250 public@192.168.1.215:.1.3.6.*"
+        },
+        "en": {
+          "summary": "Waits 250 microseconds after sending each packet.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Wait microseconds after each packet."
+            }
+          ],
+          "example": "braa -d 250 public@192.168.1.215:.1.3.6.*"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96325YKYD2KS15Z19M02N28",
+      "category": "output-filtering-and-logging",
+      "title": {
+        "uz": "SNMP javoblarini faylga saqlash va satrlar sonini ko'rish",
+        "en": "Save SNMP responses to file and count lines"
+      },
+      "command": "braa -v public@{{IP}}:.1.3.6.* > {{OUTPUT}}.txt && wc -l {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni faylga yozadi va olingan satrlar sonini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Qisqa xulosa chiqaradi."
+            }
+          ],
+          "example": "braa -v public@192.168.1.215:.1.3.6.* > braa.txt && wc -l braa.txt"
+        },
+        "en": {
+          "summary": "Writes responses to a file and counts output lines.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Show short summary."
+            }
+          ],
+          "example": "braa -v public@192.168.1.215:.1.3.6.* > braa.txt && wc -l braa.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

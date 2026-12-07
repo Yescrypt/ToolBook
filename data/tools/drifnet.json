@@ -1,0 +1,283 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "drifnet",
+    "name": "drifnet",
+    "section": "network",
+    "description": {
+      "uz": "Tarmoq trafigidagi TCP oqimlardan rasm va ixtiyoriy ravishda audio ma'lumotlarni ajratib olib ko'rsatuvchi yoki saqlovchi tarmoq tahlil vositasi. Interfeysdan jonli tinglash, pcap fayllarni tahlil qilish, adjunct rejim va HTTP interfeys orqali kuzatuvni qo'llab-quvvatlaydi.",
+      "en": "Network traffic inspection utility that extracts images and optional audio streams from observed TCP traffic for display, HTTP viewing, or adjunct saving. Supports live interface capture, pcap dump analysis, and tcpdump-style filters."
+    },
+    "repo": "https://github.com/deiv/driftnet",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y driftnet"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "capture-modes-and-promiscuity",
+      "order": 10,
+      "name": {
+        "uz": "Ushlash rejimlari va promiskuitet",
+        "en": "Capture Modes and Promiscuity"
+      }
+    },
+    {
+      "slug": "interface-and-pcap-inspection",
+      "order": 10,
+      "name": {
+        "uz": "Interfeys va PCAP tahlili",
+        "en": "Interface and PCAP Inspection"
+      }
+    },
+    {
+      "slug": "adjunct-and-http-viewing",
+      "order": 20,
+      "name": {
+        "uz": "Adjunct va HTTP ko'rinishi",
+        "en": "Adjunct and HTTP Viewing"
+      }
+    },
+    {
+      "slug": "storage-and-display-options",
+      "order": 20,
+      "name": {
+        "uz": "Saqlash va ko'rsatish sozlamalari",
+        "en": "Storage and Display Options"
+      }
+    },
+    {
+      "slug": "audio-and-privilege-options",
+      "order": 30,
+      "name": {
+        "uz": "Audio va huquq parametrlari",
+        "en": "Audio and Privilege Options"
+      }
+    },
+    {
+      "slug": "media-and-playback-controls",
+      "order": 30,
+      "name": {
+        "uz": "Media va ijro boshqaruvi",
+        "en": "Media and Playback Controls"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9643EGM07PCN3P1TM6HYWC8",
+      "category": "interface-and-pcap-inspection",
+      "title": {
+        "uz": "PCAP fayl va tcpdump filtri bilan tahlil qilish (-f, filter)",
+        "en": "Analyze a pcap file with a tcpdump filter (-f, filter)"
+      },
+      "command": "driftnet -f {{FILE}} -v port 80",
+      "explanation": {
+        "uz": {
+          "summary": "PCAP faylini 80-port filtri bilan o'qib tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "PCAP fayl yoki named pipe."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil rejim."
+            }
+          ],
+          "example": "driftnet -f capture.pcap -v port 80"
+        },
+        "en": {
+          "summary": "Reads a pcap capture file while applying a port 80 filter.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Read packets from pcap dump file."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose operation."
+            }
+          ],
+          "example": "driftnet -f capture.pcap -v port 80"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9644A8SBX0PBD033JV4KPG9",
+      "category": "capture-modes-and-promiscuity",
+      "title": {
+        "uz": "Xost filtri bilan PCAP faylni tekshirish (-f, host)",
+        "en": "Inspect pcap file filtered by host (-f, host)"
+      },
+      "command": "driftnet -f {{FILE}} host {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "PCAP fayldagi ma'lum IP manzilga oid TCP oqimlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "PCAP fayl."
+            }
+          ],
+          "example": "driftnet -f capture.pcap host 192.168.1.10"
+        },
+        "en": {
+          "summary": "Filters a pcap capture to TCP traffic involving a specific IP host.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "PCAP dump file."
+            }
+          ],
+          "example": "driftnet -f capture.pcap host 192.168.1.10"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9644A8SC71HJ9DPXYZJG6X3",
+      "category": "storage-and-display-options",
+      "title": {
+        "uz": "HTTP serverni maxsus port va PCAP manbai bilan ishga tushirish (-w, -W, -f)",
+        "en": "Serve captured pcap items over a custom HTTP port (-w, -W, -f)"
+      },
+      "command": "driftnet -w -W 8080 -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "PCAP fayldagi natijalarni 8080-HTTP port orqali ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "HTTP serverni yoqadi."
+            },
+            {
+              "flag": "-W",
+              "desc": "HTTP server porti."
+            },
+            {
+              "flag": "-f",
+              "desc": "PCAP fayl."
+            }
+          ],
+          "example": "driftnet -w -W 8080 -f capture.pcap"
+        },
+        "en": {
+          "summary": "Exposes items parsed from a pcap file via an HTTP server on port 8080.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Enable HTTP server."
+            },
+            {
+              "flag": "-W",
+              "desc": "HTTP server port."
+            },
+            {
+              "flag": "-f",
+              "desc": "PCAP dump file."
+            }
+          ],
+          "example": "driftnet -w -W 8080 -f capture.pcap"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9644A8TK67S70Z4SKBR6PA1",
+      "category": "media-and-playback-controls",
+      "title": {
+        "uz": "MPEG audio oqimini maxsus buyruq bilan qayta ishlash (-s, -M)",
+        "en": "Process extracted MPEG audio with a custom command (-s, -M)"
+      },
+      "command": "driftnet -s -M \"cat > {{OUTPUT}}.mp3\" -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "PCAP fayldagi MPEG oqimini ko'rsatilgan buyruqqa yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Audio oqimni ajratadi."
+            },
+            {
+              "flag": "-M",
+              "desc": "MPEG kadrlarni qayta ishlovchi buyruq."
+            },
+            {
+              "flag": "-f",
+              "desc": "PCAP fayl."
+            }
+          ],
+          "example": "driftnet -s -M \"cat > audio.mp3\" -f capture.pcap"
+        },
+        "en": {
+          "summary": "Pipes extracted MPEG frames from a pcap file into a specified command.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Extract streamed audio."
+            },
+            {
+              "flag": "-M",
+              "desc": "Command to process MPEG frames."
+            },
+            {
+              "flag": "-f",
+              "desc": "PCAP dump file."
+            }
+          ],
+          "example": "driftnet -s -M \"cat > audio.mp3\" -f capture.pcap"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

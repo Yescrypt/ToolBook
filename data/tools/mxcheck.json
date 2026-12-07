@@ -1,0 +1,559 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "mxcheck",
+    "name": "mxcheck",
+    "section": "scanning",
+    "description": {
+      "uz": "Elektron pochta serverlari konfiguratsiyasi va xavfsizligini tekshirish vositasi. A, MX, PTR, SPF, MTA-STS, DKIM va DMARC yozuvlarini, AS ma'lumotlarini, StartTLS/sertifikatni, 25/465/587 portlarni, qora ro'yxatlarni, VRFY/banner ma'lumotlarini, open relay va SMTP smuggling holatlarini tekshiradi.",
+      "en": "Mail server configuration and security assessment tool checking DNS records (A, MX, PTR, SPF, MTA-STS, DKIM, DMARC), AS info, StartTLS and certificates, ports 25/465/587, blacklists, banner/VRFY disclosure, open relay, and SMTP smuggling."
+    },
+    "repo": "https://github.com/zer0h/mxcheck",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y mxcheck"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "dns-and-records",
+      "order": 10,
+      "name": {
+        "uz": "DNS va pochta yozuvlari",
+        "en": "DNS and Mail Records"
+      }
+    },
+    {
+      "slug": "target-and-dns-checks",
+      "order": 10,
+      "name": {
+        "uz": "Manzil va DNS tekshiruvlari",
+        "en": "Target and DNS Checks"
+      }
+    },
+    {
+      "slug": "smtp-and-security-probes",
+      "order": 20,
+      "name": {
+        "uz": "SMTP va xavfsizlik tekshiruvlari",
+        "en": "SMTP and Security Probes"
+      }
+    },
+    {
+      "slug": "smtp-and-tls-checks",
+      "order": 20,
+      "name": {
+        "uz": "SMTP va TLS tekshiruvlari",
+        "en": "SMTP and TLS Checks"
+      }
+    },
+    {
+      "slug": "reporting-and-cli-options",
+      "order": 30,
+      "name": {
+        "uz": "Hisobot va CLI parametrlari",
+        "en": "Reporting and CLI Options"
+      }
+    },
+    {
+      "slug": "reports-and-output",
+      "order": 30,
+      "name": {
+        "uz": "Hisobot va chiqish sozlamalari",
+        "en": "Reports and Output Options"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M965ZZXE8WYJYKDVEJAR9VD0",
+      "category": "smtp-and-security-probes",
+      "title": {
+        "uz": "SMTP port skanerlashni o'chirib tekshirish (-s, -p)",
+        "en": "Disable SMTP port scan during check (-s, -p)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -p",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP port tekshiruvini o'chirgan holda ishlaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Xost nomi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port skanerni o'chirish."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -p"
+        },
+        "en": {
+          "summary": "Skips SMTP port probing while running other checks.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Service host."
+            },
+            {
+              "flag": "-p",
+              "desc": "Disable port scan."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -p"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXEBN88Y416PM6EK4S1",
+      "category": "target-and-dns-checks",
+      "title": {
+        "uz": "Qora ro'yxatlar (blacklist) bo'yicha tekshirish (-s, -b)",
+        "en": "Include DNS blacklist checks (-s, -b)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -b",
+      "explanation": {
+        "uz": {
+          "summary": "Xostning qora ro'yxatlarda bor-yo'qligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Xost nomi."
+            },
+            {
+              "flag": "-b",
+              "desc": "Qora ro'yxat tekshiruvi."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -b"
+        },
+        "en": {
+          "summary": "Checks whether the mail service appears on blacklists.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Service host."
+            },
+            {
+              "flag": "-b",
+              "desc": "Blacklist check."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -b"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXES0Y055R9BCT1QD8R",
+      "category": "smtp-and-security-probes",
+      "title": {
+        "uz": "MAIL FROM va RCPT TO manzillari bilan tekshirish (-f, -t)",
+        "en": "Set custom mailFrom and mailTo addresses (-f, -t)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -f sender@example.test -t rcpt@example.test",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP tekshiruvlari uchun jo'natuvchi va qabul qiluvchi manzillarni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "MAIL FROM manzili."
+            },
+            {
+              "flag": "-t",
+              "desc": "RCPT TO manzili."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -f sender@example.test -t rcpt@example.test"
+        },
+        "en": {
+          "summary": "Configures custom sender and recipient addresses for SMTP checks.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "MailFrom address."
+            },
+            {
+              "flag": "-t",
+              "desc": "MailTo address."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -f sender@example.test -t rcpt@example.test"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXEW434F02E0WEHB2DZ",
+      "category": "target-and-dns-checks",
+      "title": {
+        "uz": "Pochta xostini asosiy tekshirish (-s)",
+        "en": "Basic scan of a mail service host (-s)"
+      },
+      "command": "mxcheck -s {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan pochta xosti bo'yicha DNS, port va SMTP tekshiruvlarini bajaradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Tekshiriladigan xost."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test"
+        },
+        "en": {
+          "summary": "Runs DNS, port, and SMTP checks against the target host.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Service host to check."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXEY61KP5DQPN96NKJV",
+      "category": "target-and-dns-checks",
+      "title": {
+        "uz": "DKIM selektori bilan tekshirish (-s, -S)",
+        "en": "Check DKIM record with a selector (-s, -S)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -S default",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan DKIM selektori asosida DKIM yozuvini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Xost nomi."
+            },
+            {
+              "flag": "-S",
+              "desc": "DKIM selektori."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -S default"
+        },
+        "en": {
+          "summary": "Evaluates DKIM for the target using the given selector.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Service host."
+            },
+            {
+              "flag": "-S",
+              "desc": "DKIM selector."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -S default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXF474ZR3056D7J0K60",
+      "category": "reporting-and-cli-options",
+      "title": {
+        "uz": "So'rovlarsiz avtomatik rejimda tekshirish (-n)",
+        "en": "Answer prompts automatically (-n)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -n",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv savollarga avtomatik javob berib tekshiradi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Barcha savollarga ha."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -n"
+        },
+        "en": {
+          "summary": "Runs non-interactively by answering prompts with yes.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "No prompt."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -n"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXF5T2X61M51DQ2DJSY",
+      "category": "reporting-and-cli-options",
+      "title": {
+        "uz": "Vaqt belgilari va TSV hisobot bilan tekshirish (-V, -w)",
+        "en": "Run with timestamps and write TSV report (-V, -w)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -b -V -w",
+      "explanation": {
+        "uz": {
+          "summary": "Vaqt belgilarini ko'rsatib, natijani TSV faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Vaqt belgilarini ko'rsatish."
+            },
+            {
+              "flag": "-w",
+              "desc": "TSV hisobot yozish."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -b -V -w"
+        },
+        "en": {
+          "summary": "Shows timestamps in output and writes a TSV report file.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Show timestamps."
+            },
+            {
+              "flag": "-w",
+              "desc": "Write TSV report."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -b -V -w"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXFBXN0BPS83NY39QTC",
+      "category": "smtp-and-security-probes",
+      "title": {
+        "uz": "SMTP smuggling holatini tekshirish (-s, -g)",
+        "en": "Test for SMTP smuggling behavior (-s, -g)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -g",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP smuggling zaifligi bo'yicha tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Xost nomi."
+            },
+            {
+              "flag": "-g",
+              "desc": "SMTPSmuggling tekshiruvi."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -g"
+        },
+        "en": {
+          "summary": "Checks the target mail service for SMTP smuggling conditions.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Service host."
+            },
+            {
+              "flag": "-g",
+              "desc": "Smuggling test."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -g"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M965ZZXFY7D8H1VZY7W6PQKE",
+      "category": "reporting-and-cli-options",
+      "title": {
+        "uz": "Versiya va yangilanishlarni tekshirish (-v, -u, -h)",
+        "en": "Check version, updates, and help (-v, -u, -h)"
+      },
+      "command": "mxcheck -v && mxcheck -u && mxcheck -h",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya, yangilanish holati va yordam ma'lumotini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiya va litsenziya."
+            },
+            {
+              "flag": "-u",
+              "desc": "Yangilanish tekshiruvi."
+            },
+            {
+              "flag": "-h",
+              "desc": "Yordam."
+            }
+          ],
+          "example": "mxcheck -v && mxcheck -u && mxcheck -h"
+        },
+        "en": {
+          "summary": "Displays version details, update check status, and CLI help.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Version and license."
+            },
+            {
+              "flag": "-u",
+              "desc": "Update check."
+            },
+            {
+              "flag": "-h",
+              "desc": "Help."
+            }
+          ],
+          "example": "mxcheck -v && mxcheck -u && mxcheck -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9662YH9SFKD0QH5RD21PFJW",
+      "category": "reports-and-output",
+      "title": {
+        "uz": "TSV hisobot yozish va vaqt belgilarini ko'rsatish (-V, -w)",
+        "en": "Show timestamps and write TSV report (-V, -w)"
+      },
+      "command": "mxcheck -s {{DOMAIN}} -V -w",
+      "explanation": {
+        "uz": {
+          "summary": "Vaqt belgilari bilan TSV hisobot yaratadi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Vaqt belgilari."
+            },
+            {
+              "flag": "-w",
+              "desc": "TSV hisobot."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -V -w"
+        },
+        "en": {
+          "summary": "Displays timestamps and writes output to a TSV file.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Show timestamps."
+            },
+            {
+              "flag": "-w",
+              "desc": "Write TSV report."
+            }
+          ],
+          "example": "mxcheck -s mail.example.test -V -w"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

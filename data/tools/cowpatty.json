@@ -1,0 +1,496 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "cowpatty",
+    "name": "cowpatty",
+    "section": "wireless",
+    "extra_sections": [
+      "passwords"
+    ],
+    "description": {
+      "uz": "WPA-PSK va WPA2-PSK tarmoqlarida 4-way handshake yozuvlari asosida kalit siyosati va parol bardoshliligini audit qilish uchun buyruq satri vositasi.",
+      "en": "Command-line utility for auditing WPA-PSK and WPA2-PSK passphrase strength and key derivation using 4-way handshake packet captures."
+    },
+    "homepage": "https://www.kali.org/tools/cowpatty/",
+    "repo": "https://github.com/joswr1ght/cowpatty",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y cowpatty"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "capture-and-policy-checks",
+      "order": 10,
+      "name": {
+        "uz": "Yozuv va siyosat tekshiruvlari",
+        "en": "Capture and Policy Checks"
+      }
+    },
+    {
+      "slug": "handshake-verification",
+      "order": 10,
+      "name": {
+        "uz": "Handshake tekshiruvi",
+        "en": "Handshake Verification"
+      }
+    },
+    {
+      "slug": "file-and-environment-checks",
+      "order": 20,
+      "name": {
+        "uz": "Fayl va muhit tekshiruvlari",
+        "en": "File and Environment Checks"
+      }
+    },
+    {
+      "slug": "policy-audit-and-pmk",
+      "order": 20,
+      "name": {
+        "uz": "Siyosat auditi va PMK",
+        "en": "Policy Audit and PMK"
+      }
+    },
+    {
+      "slug": "help-and-diagnostics",
+      "order": 30,
+      "name": {
+        "uz": "Yordam va diagnostika",
+        "en": "Help and Diagnostics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M941BWDWYESEK09VMNB22QQ2",
+      "category": "handshake-verification",
+      "title": {
+        "uz": "Yozuv faylida 4-way handshake kadrlarini tekshirish (-c)",
+        "en": "Verify 4-way handshake frames in capture (-c)"
+      },
+      "command": "cowpatty -c -r {{OUTPUT}}.cap -s example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Kalit siyosatini sinashdan oldin paket yozuvida yaroqli handshake kadrlar borligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Faqat yaroqli 4-way kadrlarni tekshiradi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Paket yozuv fayli."
+            },
+            {
+              "flag": "-s",
+              "desc": "Tarmoq SSID nomi."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s example.com"
+        },
+        "en": {
+          "summary": "Checks capture files for valid 4-way handshake frames prior to key policy auditing.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Checks for valid 4-way frames only."
+            },
+            {
+              "flag": "-r",
+              "desc": "Packet capture file."
+            },
+            {
+              "flag": "-s",
+              "desc": "Network SSID."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s example.com"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941BWDX1QVMT79YMHAHHZW7",
+      "category": "policy-audit-and-pmk",
+      "title": {
+        "uz": "Lug'at fayli asosida WPA parol siyosatini tekshirish (-f, -r, -s)",
+        "en": "Audit WPA passphrase policy with dictionary (-f, -r, -s)"
+      },
+      "command": "cowpatty -f {{WORDLIST}} -r {{OUTPUT}}.cap -s example.com",
+      "explanation": {
+        "uz": {
+          "summary": "Ruxsat etilgan auditda kuchsiz parol siyosatini aniqlash uchun handshake va lug'at faylini solishtiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Parollar lug'at fayli."
+            },
+            {
+              "flag": "-r",
+              "desc": "Paket yozuv fayli."
+            },
+            {
+              "flag": "-s",
+              "desc": "Tarmoq SSID nomi."
+            }
+          ],
+          "example": "cowpatty -f /usr/share/wordlists/rockyou.txt -r capture.cap -s example.com"
+        },
+        "en": {
+          "summary": "Evaluates passphrase resilience using a dictionary file against captured handshake frames.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Dictionary file."
+            },
+            {
+              "flag": "-r",
+              "desc": "Packet capture file."
+            },
+            {
+              "flag": "-s",
+              "desc": "Network SSID."
+            }
+          ],
+          "example": "cowpatty -f /usr/share/wordlists/rockyou.txt -r capture.cap -s example.com"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941BWDXR3GYQYQHRCYN1GRM",
+      "category": "help-and-diagnostics",
+      "title": {
+        "uz": "Batafsil diagnostika chiqishi bilan tekshirish (-v, -vv)",
+        "en": "Run with verbose diagnostic output (-v, -vv)"
+      },
+      "command": "cowpatty -c -r {{OUTPUT}}.cap -s example.com -vv",
+      "explanation": {
+        "uz": {
+          "summary": "Handshake tahlili jarayonidagi qo'shimcha diagnostika xabarlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-vv",
+              "desc": "Yuqori darajadagi batafsil ma'lumot."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s example.com -vv"
+        },
+        "en": {
+          "summary": "Displays additional diagnostic details while inspecting handshake frames.",
+          "flags": [
+            {
+              "flag": "-vv",
+              "desc": "Increased verbose output."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s example.com -vv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941BWDY3PP1Y2HS6QTMXG60",
+      "category": "help-and-diagnostics",
+      "title": {
+        "uz": "cowpatty yordam va versiya ma'lumotini ko'rish (-h, -V)",
+        "en": "Display cowpatty help and version (-h, -V)"
+      },
+      "command": "cowpatty -h && cowpatty -V",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanish parametrlarini va o'rnatilgan versiyani ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            },
+            {
+              "flag": "-V",
+              "desc": "Versiya ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "cowpatty -h && cowpatty -V"
+        },
+        "en": {
+          "summary": "Shows usage options and installed version information.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Prints help information."
+            },
+            {
+              "flag": "-V",
+              "desc": "Prints version information."
+            }
+          ],
+          "example": "cowpatty -h && cowpatty -V"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941CWGQZ524DNZQQ1Q21MVW",
+      "category": "capture-and-policy-checks",
+      "title": {
+        "uz": "Kadr va kriptografik parametrlarni tekshirish (-c -v)",
+        "en": "Verify frames and parameters with verbose output (-c -v)"
+      },
+      "command": "cowpatty -c -r {{OUTPUT}}.cap -s example.com -v",
+      "explanation": {
+        "uz": {
+          "summary": "Handshake kadrlarini batafsil diagnostika bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "4-way kadrlarni tekshiradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s example.com -v"
+        },
+        "en": {
+          "summary": "Inspects handshake frames with verbose diagnostics.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Checks 4-way frames."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s example.com -v"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941CWGR7A15PBRRHAJ3N9XJ",
+      "category": "capture-and-policy-checks",
+      "title": {
+        "uz": "Lug'at fayli bilan kalit siyosatini tekshirish (-f -v)",
+        "en": "Audit passphrase policy with wordlist and verbosity (-f -v)"
+      },
+      "command": "cowpatty -f {{WORDLIST}} -r {{OUTPUT}}.cap -s example.com -v",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at asosida parol bardoshliligini baholaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Lug'at fayli."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            }
+          ],
+          "example": "cowpatty -f /usr/share/wordlists/rockyou.txt -r capture.cap -s example.com -v"
+        },
+        "en": {
+          "summary": "Evaluates passphrase strength against a wordlist.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Dictionary file."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "cowpatty -f /usr/share/wordlists/rockyou.txt -r capture.cap -s example.com -v"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941CWGRGBNHXY1TTTJ5391S",
+      "category": "capture-and-policy-checks",
+      "title": {
+        "uz": "Qo'shtirnoq ichidagi SSID bilan handshake tekshiruvi (-s)",
+        "en": "Check handshake frames with quoted SSID (-s)"
+      },
+      "command": "cowpatty -c -r {{OUTPUT}}.cap -s \"example.com\"",
+      "explanation": {
+        "uz": {
+          "summary": "Probel qatnashishi mumkin bo'lgan SSID bilan kadrlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Tarmoq SSID nomi."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s \"example.com\""
+        },
+        "en": {
+          "summary": "Checks capture frames using a quoted SSID string.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Network SSID."
+            }
+          ],
+          "example": "cowpatty -c -r capture.cap -s \"example.com\""
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941CWGRQG8GW8RM50TX2VE9",
+      "category": "file-and-environment-checks",
+      "title": {
+        "uz": "Yozuv fayli mavjudligi va hajmini tekshirish",
+        "en": "Check capture file existence and size"
+      },
+      "command": "ls -lh {{OUTPUT}}.cap",
+      "explanation": {
+        "uz": {
+          "summary": "Audit uchun ishlatiladigan paket fayli hajmini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-lh",
+              "desc": "O'qishga qulay o'lcham va ma'lumotlar."
+            }
+          ],
+          "example": "ls -lh capture.cap"
+        },
+        "en": {
+          "summary": "Displays file size and details for the capture input.",
+          "flags": [
+            {
+              "flag": "-lh",
+              "desc": "Human-readable sizes and metadata."
+            }
+          ],
+          "example": "ls -lh capture.cap"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M941CWGRXT9E35KFD2DT2FTC",
+      "category": "file-and-environment-checks",
+      "title": {
+        "uz": "Lug'at faylidagi satrlar sonini hisoblash",
+        "en": "Count lines in wordlist file"
+      },
+      "command": "wc -l {{WORDLIST}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv lug'ati hajmini satrlar soni bo'yicha baholaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Satrlar sonini chiqaradi."
+            }
+          ],
+          "example": "wc -l /usr/share/wordlists/rockyou.txt"
+        },
+        "en": {
+          "summary": "Counts entries in the candidate wordlist file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Prints line count."
+            }
+          ],
+          "example": "wc -l /usr/share/wordlists/rockyou.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    }
+  ]
+}
