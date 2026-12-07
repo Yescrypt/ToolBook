@@ -4,6 +4,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { ClipboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowDown, ArrowUp, CheckCircle2, Plus, Trash2 } from 'lucide-react';
@@ -23,7 +24,7 @@ import { groupSections } from '@/components/sectionIcons';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
-import { Checkbox } from '@/components/ui/Checkbox';
+import { CheckboxChip } from '@/components/ui/CheckboxChip';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { IconPicker } from '@/components/IconPicker';
@@ -126,6 +127,23 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
 
   function removeInstallRow(i: number) {
     setInstall((prev) => prev.filter((_, idx) => idx !== i));
+  }
+
+  // Pasting a multi-line install sequence (clone, cd, venv, pip install …) joins it into
+  // one `&&`-chained line instead of leaving stray newlines in a single-line field.
+  function handleInstallPaste(i: number, e: ClipboardEvent<HTMLInputElement>) {
+    const text = e.clipboardData.getData('text');
+    if (!text.includes('\n')) return;
+    e.preventDefault();
+    const joined = text
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .join(' && ');
+    const el = e.currentTarget;
+    const before = el.value.slice(0, el.selectionStart ?? el.value.length);
+    const after = el.value.slice(el.selectionEnd ?? el.value.length);
+    updateInstallRow(i, { command: before + joined + after });
   }
 
   function handleSubmit() {
@@ -296,20 +314,20 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
               />
               {errors.slug && <p className="mt-1 text-xs text-risk-attack">{errors.slug}</p>}
             </div>
-            <div>
-              <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {sections
-                  ?.filter((s) => s.slug !== section)
-                  .map((s) => (
-                    <Checkbox
-                      key={s.slug}
-                      label={lang === 'en' ? s.en : s.uz}
-                      checked={extraSections.includes(s.slug)}
-                      onChange={() => toggleExtraSection(s.slug)}
-                    />
-                  ))}
-              </div>
+          </div>
+          <div>
+            <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {sections
+                ?.filter((s) => s.slug !== section)
+                .map((s) => (
+                  <CheckboxChip
+                    key={s.slug}
+                    label={lang === 'en' ? s.en : s.uz}
+                    checked={extraSections.includes(s.slug)}
+                    onChange={() => toggleExtraSection(s.slug)}
+                  />
+                ))}
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -333,9 +351,9 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
 
           <div>
             <p className="mb-1 text-sm text-text-muted">{t('form.os')}</p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-1.5">
               {ALL_OS.map((o) => (
-                <Checkbox
+                <CheckboxChip
                   key={o}
                   label={t(osKey(o))}
                   checked={os.includes(o)}
@@ -371,6 +389,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
                 <Input
                   value={row.command}
                   onChange={(e) => updateInstallRow(i, { command: e.target.value })}
+                  onPaste={(e) => handleInstallPaste(i, e)}
                   aria-label={t('form.install_command')}
                   placeholder="go install github.com/…@latest"
                   className="font-mono"
