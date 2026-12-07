@@ -107,6 +107,12 @@ WHERE tools.source='core'`,
 		return fmt.Errorf("store: upsert tool %s: %w", t.Slug, err)
 	}
 
+	// A user's edit pins the tool's text fields, but the section is not editable
+	// by the user, so it must keep following the built-in data across updates.
+	if _, err := tx.ExecContext(ctx, `UPDATE tools SET section=? WHERE slug=? AND source='override'`, t.Section, t.Slug); err != nil {
+		return fmt.Errorf("store: move tool %s: %w", t.Slug, err)
+	}
+
 	for _, c := range f.Categories {
 		if _, err := tx.ExecContext(ctx, `
 INSERT INTO categories (tool_slug,slug,name_uz,name_en,ord) VALUES (?,?,?,?,?)

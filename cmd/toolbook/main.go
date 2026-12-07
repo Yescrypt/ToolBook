@@ -156,6 +156,7 @@ func runServe(args []string) int {
 		DataDir:      dir,
 		Sync:         syncSvc,
 		Update:       updater,
+		OnUpdated:    func() { restartOnNewBinary(*port) },
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
 
