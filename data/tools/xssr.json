@@ -1,0 +1,791 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "xssr",
+    "name": "XSSR",
+    "section": "web",
+    "description": {
+      "uz": "XSSR (XSSRush) — bu Playwright brauzer avtomatizatsiyasiga tayangan Python CLI XSS skaneri (`xssr.py`). GET, POST, DOM, URL yo'li (`path`), hash fragment (`fragment`) va HTTP sarlavhalar (`header`) vektorlarida parametrlarni qidirish (`-m`), canary token va maxsus belgilar matritsasini tahlil qilish, haqiqiy brauzerda (`firefox`, `chromium`, `webkit`) dialog hodisalarini ushlash, crawler (`--crawl`), AI yordamchi (`--ai`) hamda JSON hisobot (`-o`) imkoniyatlarini taqdim etadi.",
+      "en": "XSSR (XSSRush) — bu Playwright brauzer avtomatizatsiyasiga tayangan Python CLI XSS skaneri (`xssr.py`). GET, POST, DOM, URL yo'li (`path`), hash fragment (`fragment`) va HTTP sarlavhalar (`header`) vektorlarida parametrlarni qidirish (`-m`), canary token va maxsus belgilar matritsasini tahlil qilish, haqiqiy brauzerda (`firefox`, `chromium`, `webkit`) dialog hodisalarini ushlash, crawler (`--crawl`), AI yordamchi (`--ai`) hamda JSON hisobot (`-o`) imkoniyatlarini taqdim etadi."
+    },
+    "homepage": "https://xssr.n45ht.or.id/",
+    "repo": "https://github.com/N45HT/XSSRush",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y git python3 python3-pip && git clone https://github.com/N45HT/XSSRush.git && cd XSSRush && pip install -r requirements.txt && playwright install firefox"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "target-and-vector-scans",
+      "order": 10,
+      "name": {
+        "uz": "Maqsadli va ko'p vektorli XSS skanerlari",
+        "en": "Target and Multi-Vector XSS Scans"
+      }
+    },
+    {
+      "slug": "mining-auth-and-crawler",
+      "order": 20,
+      "name": {
+        "uz": "Parameter mining, autentifikatsiya va crawler",
+        "en": "Parameter Mining, Auth, and Crawler"
+      }
+    },
+    {
+      "slug": "browser-timing-and-ai",
+      "order": 30,
+      "name": {
+        "uz": "Brauzer, kechikishlar va AI tahlil",
+        "en": "Browser, Delays, and AI Fallback"
+      }
+    },
+    {
+      "slug": "reports-knowledge-and-cli",
+      "order": 40,
+      "name": {
+        "uz": "Hisobotlar, ichki bazalar va CLI ma'lumotlari",
+        "en": "Reports, Knowledge Bases, and CLI Info"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96K1JS8W4CF79HH1VF24T7H",
+      "category": "target-and-vector-scans",
+      "title": {
+        "uz": "Bitta URL manzilini standart (GET va POST) tekshirish",
+        "en": "Scan single target URL with default GET and POST modules (-u)"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/search?q=test\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL manzildagi GET va POST vektorlarini tekshirib JSON hisobot saqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan maqsadli URL manzili."
+            },
+            {
+              "flag": "-o",
+              "desc": "JSON hisobot fayli nomi yoki yo'li."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/search?q=test\" -o /tmp/xssr_basic.json"
+        },
+        "en": {
+          "summary": "Scans target URL using default GET and POST vectors and saves JSON report.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL to scan."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/search?q=test\" -o /tmp/xssr_basic.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JS9DTMT1R1DDB90XRJY",
+      "category": "target-and-vector-scans",
+      "title": {
+        "uz": "Maxsus POST maydonlari (-d) bilan POST XSS tekshiruvi",
+        "en": "Test custom POST form fields with --scan post and -d"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/login\" --scan post -d \"username=admin&search=keyword\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan POST parametrlarini yuborib form-XSS zaifliklarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "Faqat post modulini ishga tushirish."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maxsus POST ma'lumot maydonlari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON hisobot fayli."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/login\" --scan post -d \"username=admin&search=keyword\" -o /tmp/xssr_post.json"
+        },
+        "en": {
+          "summary": "Tests specified POST data fields for form-based XSS.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "Run post scan module."
+            },
+            {
+              "flag": "-d",
+              "desc": "Custom POST data fields."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/login\" --scan post -d \"username=admin&search=keyword\" -o /tmp/xssr_post.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JS9VDN60B2X0SN71FD3",
+      "category": "target-and-vector-scans",
+      "title": {
+        "uz": "IP va portdagi veb-xizmatni XSS bo'yicha tekshirish",
+        "en": "Scan web target on IP and port for XSS (-u)"
+      },
+      "command": "python3 xssr.py -u \"http://{{IP}}:{{PORT}}/search?q=test\" --scan get,post,dom -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP va portdagi manzilni GET, POST va DOM vektorlari bo'yicha tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli IP va port URL manzili."
+            },
+            {
+              "flag": "--scan",
+              "desc": "Tekshiriladigan modullar ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON hisobot fayli."
+            }
+          ],
+          "example": "python3 xssr.py -u \"http://192.168.1.10:8080/search?q=test\" --scan get,post,dom -o /tmp/xssr_ip.json"
+        },
+        "en": {
+          "summary": "Tests an IP and port target across GET, POST, and DOM vectors.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target IP and port URL."
+            },
+            {
+              "flag": "--scan",
+              "desc": "Modules to test."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -u \"http://192.168.1.10:8080/search?q=test\" --scan get,post,dom -o /tmp/xssr_ip.json"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JS9VK3SY68GX1HB4Z40",
+      "category": "target-and-vector-scans",
+      "title": {
+        "uz": "Barcha vektorlar (get, post, path, fragment, header) bo'yicha to'liq audit",
+        "en": "Run full multi-vector audit across all modules (--scan all)"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/app\" --scan all -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "GET, POST, path, fragment va header vektorlarining barchasini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli URL manzili."
+            },
+            {
+              "flag": "--scan",
+              "desc": "Tekshiriladigan modullar: get, post, path, fragment, header yoki all."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON hisobot fayli."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/app\" --scan all -o /tmp/xssr_all.json"
+        },
+        "en": {
+          "summary": "Audits GET, POST, path, fragment, and header vectors and exports JSON.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target URL to scan."
+            },
+            {
+              "flag": "--scan",
+              "desc": "Modules to test: get, post, path, fragment, header, or all."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/app\" --scan all -o /tmp/xssr_all.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSA3JQREF2V07N80G8Z",
+      "category": "mining-auth-and-crawler",
+      "title": {
+        "uz": "Faqat parameter mining va aks etish (reflection) tahlili (-m)",
+        "en": "Run parameter mining and reflection probing only (-m)"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/view\" -w {{FILE}} -m -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yashirin parametrlarni qidiradi, canary token va belgi matritsasini tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Maxsus parametrlar wordlist fayli."
+            },
+            {
+              "flag": "-m",
+              "desc": "Faqat parameter mining va reflection tahlilini bajarish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON hisobot fayli."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/view\" -w /tmp/params.txt -m -o /tmp/xssr_mining.json"
+        },
+        "en": {
+          "summary": "Discovers parameters and analyzes reflection context without sending XSS exploits.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Custom parameter wordlist file to probe."
+            },
+            {
+              "flag": "-m",
+              "desc": "Perform parameter mining and reflection analysis only."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/view\" -w /tmp/params.txt -m -o /tmp/xssr_mining.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSAMHMXDH1FM4H7K0HX",
+      "category": "target-and-vector-scans",
+      "title": {
+        "uz": "HTTP sarlavhalar (--scan header) va qo'shimcha header'larni tekshirish",
+        "en": "Test HTTP headers with --include-header and --exclude-header"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}\" --scan header --include-header \"X-Client-IP,X-Custom-Auth\" --exclude-header \"Referer\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan HTTP sarlavhalarga payload yuborib Header XSS ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "header modulini tanlash."
+            },
+            {
+              "flag": "--include-header",
+              "desc": "Header tekshiruviga qo'shiladigan sarlavhalar."
+            },
+            {
+              "flag": "--exclude-header",
+              "desc": "Header tekshiruvidan chiqariladigan sarlavhalar."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com\" --scan header --include-header \"X-Client-IP,X-Custom-Auth\" --exclude-header \"Referer\" -o /tmp/xssr_headers.json"
+        },
+        "en": {
+          "summary": "Injects payloads into target HTTP headers while including and excluding specified headers.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "Select header module."
+            },
+            {
+              "flag": "--include-header",
+              "desc": "Custom HTTP headers to add to header scan."
+            },
+            {
+              "flag": "--exclude-header",
+              "desc": "HTTP headers to skip during header scan."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com\" --scan header --include-header \"X-Client-IP,X-Custom-Auth\" --exclude-header \"Referer\" -o /tmp/xssr_headers.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSAP88HX92GX9V9SF53",
+      "category": "target-and-vector-scans",
+      "title": {
+        "uz": "URL yo'li (path) va hash fragment vektorlarini tekshirish",
+        "en": "Audit URL path and fragment vectors (--scan path,fragment)"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/app/home\" --scan path,fragment -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL path segmentlari va #fragment qismlari orqali XSS vektorlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "path va fragment modullarini tanlash."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON hisobot fayli."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/app/home\" --scan path,fragment -o /tmp/xssr_path_frag.json"
+        },
+        "en": {
+          "summary": "Tests URL path segments and hash fragments for XSS.",
+          "flags": [
+            {
+              "flag": "--scan",
+              "desc": "Select path and fragment modules."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/app/home\" --scan path,fragment -o /tmp/xssr_path_frag.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSBQE8YVZ6DW4E0BJ2D",
+      "category": "mining-auth-and-crawler",
+      "title": {
+        "uz": "Ichki crawler (--crawl), chuqurlik (--depth) va URL limiti (--max-urls)",
+        "en": "Crawl internal endpoints with --crawl, --depth, and --max-urls"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}\" --crawl --depth 2 --max-urls 50 -t 3 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saytdagi ichki havola va formalarni topib bir nechta brauzer tabida parallel tekshiradi.",
+          "flags": [
+            {
+              "flag": "--crawl",
+              "desc": "Ichki spider/crawler ni yoqish."
+            },
+            {
+              "flag": "--depth",
+              "desc": "Ichki havolalar uchun maksimal chuqurlik (1-5)."
+            },
+            {
+              "flag": "--max-urls",
+              "desc": "Crawler yig'adigan maksimal URL soni (1-200)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Parallel brauzer tablari/worker'lar soni (1-5)."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com\" --crawl --depth 2 --max-urls 50 -t 3 -o /tmp/xssr_crawl.json"
+        },
+        "en": {
+          "summary": "Crawls internal endpoints and tests discovered targets concurrently.",
+          "flags": [
+            {
+              "flag": "--crawl",
+              "desc": "Enable internal spider/crawler to discover endpoints automatically."
+            },
+            {
+              "flag": "--depth",
+              "desc": "Maximum crawl depth for internal links (1-5)."
+            },
+            {
+              "flag": "--max-urls",
+              "desc": "Maximum total URLs to collect during crawling (1-200)."
+            },
+            {
+              "flag": "-t",
+              "desc": "Number of concurrent browser tabs/workers (1-5)."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com\" --crawl --depth 2 --max-urls 50 -t 3 -o /tmp/xssr_crawl.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSBVWN0FVQS3RJQADKQ",
+      "category": "mining-auth-and-crawler",
+      "title": {
+        "uz": "Muayyan parametrlarni tanlash (-p), chiqarib tashlash (-e) va kontekst (--context)",
+        "en": "Target specific parameters (-p), exclude (-e), and set --context"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/search\" -p \"q:html,p:js\" -e \"debug,token\" --context html -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan parametrlarni belgilangan kontekstda tekshirib, ba'zilarini o'tkazib yuboradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tekshiriladigan parametrlar ro'yxati."
+            },
+            {
+              "flag": "-e",
+              "desc": "O'tkazib yuboriladigan parametrlar."
+            },
+            {
+              "flag": "--context",
+              "desc": "Standart injeksiya konteksti (js, html, attr, url, dom)."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/search\" -p \"q:html,p:js\" -e \"debug,token\" --context html -o /tmp/xssr_params.json"
+        },
+        "en": {
+          "summary": "Tests selected parameters, skips excluded ones, and sets default injection context.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Parameters to test."
+            },
+            {
+              "flag": "-e",
+              "desc": "Parameters to skip during testing."
+            },
+            {
+              "flag": "--context",
+              "desc": "Default injection context (js, html, attr, url, dom)."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/search\" -p \"q:html,p:js\" -e \"debug,token\" --context html -o /tmp/xssr_params.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSCCWKXJ7PGM5V54YJJ",
+      "category": "reports-knowledge-and-cli",
+      "title": {
+        "uz": "Fayldagi nishonlarni (-f) silent (-s) va verbose (-v) rejimlarda tekshirish",
+        "en": "Scan targets from file (-f) with silent (-s) or verbose (-v) flags"
+      },
+      "command": "python3 xssr.py -f {{FILE}} -s -v -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL'larni tekshirib natijalarni JSON hisobotga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Har satrda bitta URL bo'lgan fayl."
+            },
+            {
+              "flag": "-s",
+              "desc": "Silent rejimi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil debug chiqishini yoqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON hisobot fayli."
+            }
+          ],
+          "example": "python3 xssr.py -f /tmp/targets.txt -s -v -o /tmp/xssr_batch.json"
+        },
+        "en": {
+          "summary": "Scans target URLs from a file with verbose/silent controls and saves JSON report.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Load targets from file (one URL per line)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Silent mode."
+            },
+            {
+              "flag": "-v",
+              "desc": "Enable verbose debugging output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Save report JSON file."
+            }
+          ],
+          "example": "python3 xssr.py -f /tmp/targets.txt -s -v -o /tmp/xssr_batch.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSCYBSP1ZGDSQARV55G",
+      "category": "browser-timing-and-ai",
+      "title": {
+        "uz": "Brauzer dvigateli (-b), headless rejimi (--headless) va kechikishlar",
+        "en": "Configure browser engine (-b), --headless, timeout, and delays"
+      },
+      "command": "python3 xssr.py -u \"https://{{DOMAIN}}/search?q=test\" -b chromium --headless true --timeout 15000 --delay-min 1500 --delay-max 3000 -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chromium dvigateli, timeout va so'rovlar orasidagi minimal/maksimal kutish vaqtini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Brauzer dvigateli: firefox, chromium yoki webkit."
+            },
+            {
+              "flag": "--headless",
+              "desc": "Headless rejimi (true yoki false)."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Sahifa navigatsiyasi kutish vaqti (millisekund)."
+            },
+            {
+              "flag": "--delay-min",
+              "desc": "Minimal so'rov kechikishi (ms)."
+            },
+            {
+              "flag": "--delay-max",
+              "desc": "Maksimal so'rov kechikishi (ms)."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/search?q=test\" -b chromium --headless true --timeout 15000 --delay-min 1500 --delay-max 3000 -o /tmp/xssr_browser.json"
+        },
+        "en": {
+          "summary": "Sets browser engine, headless setting, navigation timeout, and request delay window.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Browser engine to use (firefox, chromium, webkit)."
+            },
+            {
+              "flag": "--headless",
+              "desc": "Run browser in headless mode (true, false)."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Page navigation timeout in milliseconds."
+            },
+            {
+              "flag": "--delay-min",
+              "desc": "Minimum request delay in ms."
+            },
+            {
+              "flag": "--delay-max",
+              "desc": "Maximum request delay in ms."
+            }
+          ],
+          "example": "python3 xssr.py -u \"https://example.com/search?q=test\" -b chromium --headless true --timeout 15000 --delay-min 1500 --delay-max 3000 -o /tmp/xssr_browser.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96K1JSDDKSZCRZ350KS58HZ",
+      "category": "reports-knowledge-and-cli",
+      "title": {
+        "uz": "Ichki payloadlar, parametrlar, header'lar va yordam/versiyani saqlash",
+        "en": "Export built-in payloads, params, headers, help, and version"
+      },
+      "command": "python3 xssr.py --show-payloads > {{OUTPUT}} && python3 xssr.py --show-params >> {{OUTPUT}} && python3 xssr.py --show-headers >> {{OUTPUT}} && python3 xssr.py --version >> {{OUTPUT}} && python3 xssr.py --help >> {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan payloadlar, parametrlar, sarlavhalar, versiya va yordamni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--show-payloads",
+              "desc": "Ichki XSS payloadlarni ko'rsatish."
+            },
+            {
+              "flag": "--show-params",
+              "desc": "Ichki parametrlar ro'yxatini ko'rsatish."
+            },
+            {
+              "flag": "--show-headers",
+              "desc": "Ichki maqsadli HTTP sarlavhalarni ko'rsatish."
+            },
+            {
+              "flag": "--version",
+              "desc": "Dastur versiyasini ko'rsatish."
+            },
+            {
+              "flag": "--help",
+              "desc": "Yordam ma'lumotini ko'rsatish."
+            }
+          ],
+          "example": "python3 xssr.py --show-payloads > /tmp/xssr_info.txt && python3 xssr.py --version >> /tmp/xssr_info.txt"
+        },
+        "en": {
+          "summary": "Writes built-in payloads, parameters, headers, version, and help text to file.",
+          "flags": [
+            {
+              "flag": "--show-payloads",
+              "desc": "Show all built-in XSS payloads and exit."
+            },
+            {
+              "flag": "--show-params",
+              "desc": "Show all built-in known parameters and exit."
+            },
+            {
+              "flag": "--show-headers",
+              "desc": "Show all built-in target HTTP headers and exit."
+            },
+            {
+              "flag": "--version",
+              "desc": "Show program's version number and exit."
+            },
+            {
+              "flag": "--help",
+              "desc": "Show help message and exit."
+            }
+          ],
+          "example": "python3 xssr.py --show-payloads > /tmp/xssr_info.txt && python3 xssr.py --version >> /tmp/xssr_info.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

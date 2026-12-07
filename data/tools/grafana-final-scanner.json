@@ -1,0 +1,401 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "grafana-final-scanner",
+    "name": "Grafana-Final-Scanner",
+    "section": "web",
+    "description": {
+      "uz": "Grafana-Final-Scanner (`scanner.py`) — bu Grafana instansiyalari versiyasini aniqlash, 2018–2025 yillardagi CVE tekshiruvlari va konfiguratsiya auditlarini bajarish, natijalarni lokal JSON bazaga (`--db`) saqlash va veb-dashboard (`--serve`) orqali ko'rish uchun Python skaneri. `--auto-search`, `--auth-token`, `--auth-user`/`--auth-pass`, `--threads`, `--timeout`, `--no-ssl-verify` va `-o` bayroqlarini qo'llab-quvvatlaydi.",
+      "en": "Grafana-Final-Scanner (`scanner.py`) is a Python vulnerability scanner for Grafana instances that fingerprints versions, runs CVE checks (2018–2025) and configuration audits, stores findings in a JSON database (`--db`), and provides a web dashboard (`--serve`). It supports `--auto-search`, `--auth-token`, `--auth-user`/`--auth-pass`, `--threads`, `--timeout`, `--no-ssl-verify`, and `-o` reporting."
+    },
+    "repo": "https://github.com/Zierax/Grafana-Final-Scanner",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y git python3 python3-pip && git clone https://github.com/Zierax/Grafana-Final-Scanner.git && cd Grafana-Final-Scanner && pip install -r requirements.txt"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "target-and-discovery-scans",
+      "order": 10,
+      "name": {
+        "uz": "Maqsadli va avtomatik qidiruv skanerlari",
+        "en": "Target and Auto-Search Scans"
+      }
+    },
+    {
+      "slug": "auth-tls-and-tuning",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya, TLS va oqim sozlamalari",
+        "en": "Authentication, TLS, and Performance Tuning"
+      }
+    },
+    {
+      "slug": "reports-and-vuln-db",
+      "order": 30,
+      "name": {
+        "uz": "Hisobotlar va zaifliklar bazasi (--db)",
+        "en": "Reports and Vulnerability Database (--db)"
+      }
+    },
+    {
+      "slug": "dashboard-and-cli-info",
+      "order": 40,
+      "name": {
+        "uz": "Veb-dashboard (--serve) va CLI ma'lumotlari",
+        "en": "Web Dashboard (--serve) and CLI Info"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96JV217HPZ5Q0GFAEWX6DP7",
+      "category": "target-and-discovery-scans",
+      "title": {
+        "uz": "Bitta Grafana URL manzilini skanerlash",
+        "en": "Scan a single Grafana target URL (-u)"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta Grafana manzilini tekshirib natijalarni fayllarga yozadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan yagona maqsadli URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "JSON/HTML/CSV hisobot fayllari asosiy nomi."
+            }
+          ],
+          "example": "python3 scanner.py -u https://grafana.example.com -o /tmp/grafana_single"
+        },
+        "en": {
+          "summary": "Scans a single Grafana URL and writes report files.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Scan a single target URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Base name for JSON/HTML/CSV report files."
+            }
+          ],
+          "example": "python3 scanner.py -u https://grafana.example.com -o /tmp/grafana_single"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96JV217XHHF93CDCGN8VRY0",
+      "category": "target-and-discovery-scans",
+      "title": {
+        "uz": "Fayldagi URL ro'yxatini (-f) skanerlash",
+        "en": "Scan target URLs listed in a file (-f)"
+      },
+      "command": "python3 scanner.py -f {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faylda har bir satrda berilgan URL'larni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Har satrda bitta URL bo'lgan fayl."
+            },
+            {
+              "flag": "-o",
+              "desc": "Hisobot fayllari asosiy nomi."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/targets.txt -o /tmp/grafana_list"
+        },
+        "en": {
+          "summary": "Scans target URLs listed one per line in a file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Scan targets listed one per line in a file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Base name for JSON/HTML/CSV report files."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/targets.txt -o /tmp/grafana_list"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96JV217XJ8WQC624FZFQZ9A",
+      "category": "target-and-discovery-scans",
+      "title": {
+        "uz": "IP va port bo'yicha Grafana instansiyasini tekshirish",
+        "en": "Scan Grafana service by IP and port (-u)"
+      },
+      "command": "python3 scanner.py -u http://{{IP}}:{{PORT}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP va portdagi Grafana xizmatini skanerlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli IP va port URL manzili."
+            },
+            {
+              "flag": "-o",
+              "desc": "Hisobot fayllari asosiy nomi."
+            }
+          ],
+          "example": "python3 scanner.py -u http://192.168.1.15:3000 -o /tmp/grafana_ip"
+        },
+        "en": {
+          "summary": "Scans a Grafana instance on the given IP and port.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target IP and port URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Base name for JSON/HTML/CSV report files."
+            }
+          ],
+          "example": "python3 scanner.py -u http://192.168.1.15:3000 -o /tmp/grafana_ip"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96JV2183F4CV5X35RW3V2JA",
+      "category": "target-and-discovery-scans",
+      "title": {
+        "uz": "Aralash URL ro'yxatidan Grafana aniqlab skanerlash (--auto-search)",
+        "en": "Detect Grafana in URL list and scan matches (--auto-search)"
+      },
+      "command": "python3 scanner.py --auto-search {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "URL ro'yxatidan Grafana instansiyalarini topadi va darhol skanerlaydi.",
+          "flags": [
+            {
+              "flag": "--auto-search",
+              "desc": "URL ro'yxatida Grafana aniqlash va skanerlash."
+            },
+            {
+              "flag": "-o",
+              "desc": "Hisobot fayllari asosiy nomi."
+            }
+          ],
+          "example": "python3 scanner.py --auto-search /tmp/urls.txt -o /tmp/grafana_discovery"
+        },
+        "en": {
+          "summary": "Detects Grafana instances in a URL list and scans found hosts.",
+          "flags": [
+            {
+              "flag": "--auto-search",
+              "desc": "Detect Grafana in a URL list, then scan detected instances."
+            },
+            {
+              "flag": "-o",
+              "desc": "Base name for JSON/HTML/CSV report files."
+            }
+          ],
+          "example": "python3 scanner.py --auto-search /tmp/urls.txt -o /tmp/grafana_discovery"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96JV218F2PR74F2WRTHX9ZE",
+      "category": "reports-and-vuln-db",
+      "title": {
+        "uz": "Topilmalarni JSON zaifliklar bazasiga (--db) saqlash",
+        "en": "Persist scan findings to JSON database (--db)"
+      },
+      "command": "python3 scanner.py -f {{FILE}} --db {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash natijalarini belgilangan JSON bazasiga yozadi.",
+          "flags": [
+            {
+              "flag": "--db",
+              "desc": "JSON zaifliklar bazasi fayl yo'li."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/targets.txt --db /tmp/vulndb.json"
+        },
+        "en": {
+          "summary": "Stores scan findings into a JSON vulnerability database file.",
+          "flags": [
+            {
+              "flag": "--db",
+              "desc": "Enable the JSON vulnerability database at the given path."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/targets.txt --db /tmp/vulndb.json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96JV218G12Q4NQENY588TJ0",
+      "category": "auth-tls-and-tuning",
+      "title": {
+        "uz": "Oqimlar (--threads), timeout (--timeout) va --no-ssl-verify sozlash",
+        "en": "Configure threads, timeout, and --no-ssl-verify"
+      },
+      "command": "python3 scanner.py -f {{FILE}} --threads 10 --timeout 15 --no-ssl-verify -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel oqimlar soni, kutish vaqti va o'z-o'zidan imzolangan sertifikat rejimini sozlaydi.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Bir vaqtdagi skanerlash oqimlari soni."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Har bir so'rov uchun kutish vaqti (sekund)."
+            },
+            {
+              "flag": "--no-ssl-verify",
+              "desc": "TLS sertifikatini tekshirmaslik."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/targets.txt --threads 10 --timeout 15 --no-ssl-verify -o /tmp/grafana_tuned"
+        },
+        "en": {
+          "summary": "Sets thread count, request timeout, and disables TLS verification.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Concurrent scan threads."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Per-request timeout in seconds."
+            },
+            {
+              "flag": "--no-ssl-verify",
+              "desc": "Disable TLS certificate verification."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/targets.txt --threads 10 --timeout 15 --no-ssl-verify -o /tmp/grafana_tuned"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96JV219Q4SHVDMTFFSEBK0H",
+      "category": "dashboard-and-cli-info",
+      "title": {
+        "uz": "Banner siz (--no-banner) yordam ma'lumotini saqlash",
+        "en": "Save help output without startup banner (--no-banner)"
+      },
+      "command": "python3 scanner.py --no-banner --help > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Boshlang'ich bannersiz CLI yordam ma'lumotini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--no-banner",
+              "desc": "Boshlang'ich sarlavha/bannerni chiqarmaslik."
+            }
+          ],
+          "example": "python3 scanner.py --no-banner --help > /tmp/grafana_scanner_help.txt"
+        },
+        "en": {
+          "summary": "Writes CLI help text without the startup banner to a file.",
+          "flags": [
+            {
+              "flag": "--no-banner",
+              "desc": "Suppress the startup header."
+            }
+          ],
+          "example": "python3 scanner.py --no-banner --help > /tmp/grafana_scanner_help.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

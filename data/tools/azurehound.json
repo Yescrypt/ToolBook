@@ -1,0 +1,811 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "azurehound",
+    "name": "AzureHound",
+    "section": "ad",
+    "description": {
+      "uz": "AzureHound — bu Microsoft Azure va Entra ID (Azure AD) infratuzilmasidan ma'lumotlarni yig'ish uchun mo'ljallangan rasmiy vosita bo'lib, u BloodHound hamda BloodHound Enterprise tizimlari bilan birgalikda ishlaydi. Vosita Azure muhitidagi foydalanuvchilar, guruhlar, rollar, ruxsatlar va turli bulutli ob'ektlar o'rtasidagi murakkab bog'liqliklarni avtomatik tarzda skanerlab, tahlil qilish uchun yig'adi. Pentesterlar va xavfsizlik mutaxassislari ushbu ma'lumotlarni BloodHound'ga yuklash orqali hujum yo'llarini (attack paths), noto'g'ri sozlangan ruxsatlarni hamda tizimda imtiyozlarni oshirish (privilege escalation) imkoniyatlarini vizual tarzda aniqlashlari mumkin.",
+      "en": "AzureHound is the official data collector for Microsoft Azure and Entra ID (Azure AD) environments, built to work seamlessly with BloodHound and BloodHound Enterprise. It enumerates Azure objects, users, groups, roles, permissions, and relationships across cloud tenants. Security professionals and penetration testers use the collected data to visualize complex attack paths, uncover misconfigurations, and identify privilege escalation vectors within Azure infrastructure."
+    },
+    "homepage": "https://bloodhound.specterops.io/collect-data/ce-collection/azurehound",
+    "repo": "https://github.com/SpecterOps/AzureHound",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "windows",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install azurehound"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "help-and-configuration",
+      "order": 10,
+      "name": {
+        "uz": "Yordam, konfiguratsiya va xizmat",
+        "en": "Help, Configuration, and Service"
+      }
+    },
+    {
+      "slug": "help-and-version",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va versiya",
+        "en": "Help and Version"
+      }
+    },
+    {
+      "slug": "authentication",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya usullari",
+        "en": "Authentication Methods"
+      }
+    },
+    {
+      "slug": "full-and-scoped-collection",
+      "order": 30,
+      "name": {
+        "uz": "To'liq va filtrlangan yig'ish",
+        "en": "Full and Scoped Collection"
+      }
+    },
+    {
+      "slug": "entra-id-objects",
+      "order": 40,
+      "name": {
+        "uz": "Entra ID (Azure AD) ob'ektlari",
+        "en": "Entra ID (Azure AD) Objects"
+      }
+    },
+    {
+      "slug": "azure-rm-infrastructure",
+      "order": 50,
+      "name": {
+        "uz": "Azure infratuzilma va resurslari",
+        "en": "Azure Infrastructure and Resources"
+      }
+    },
+    {
+      "slug": "azure-cloud-services",
+      "order": 60,
+      "name": {
+        "uz": "Bulut xizmatlari va saqlash",
+        "en": "Cloud Services and Storage"
+      }
+    },
+    {
+      "slug": "logging-and-evasion",
+      "order": 70,
+      "name": {
+        "uz": "Loglash, proksi va User-Agent",
+        "en": "Logging, Proxy, and User-Agent"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M967DNWRY4VEC4TTDG8V5AWF",
+      "category": "help-and-version",
+      "title": {
+        "uz": "Yordam menyusini ko'rsatish (AzureHound)",
+        "en": "Display help menu (AzureHound)"
+      },
+      "command": "AzureHound -h",
+      "explanation": {
+        "uz": {
+          "summary": "AzureHound buyruqlari, global flaglari va foydalanish sintaksisi haqida yordam ma'lumotini chiqaradi. Vosita buyruqlari va parametrlarini tez ko'rib chiqish kerak bo'lganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Buyruq va flaglar ro'yxati bilan yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "AzureHound -h"
+        },
+        "en": {
+          "summary": "Displays help information covering available commands, global flags, and usage syntax for AzureHound. Useful when checking command structure and options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help output with available commands and flags."
+            }
+          ],
+          "example": "AzureHound -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967DNWSYK6T9G6XTFW93Q4X",
+      "category": "help-and-version",
+      "title": {
+        "uz": "Yordam menyusini ko'rsatish (azurehound)",
+        "en": "Display help menu (azurehound)"
+      },
+      "command": "azurehound -h",
+      "explanation": {
+        "uz": {
+          "summary": "Kichik harfli azurehound buyrug'i uchun mavjud subkomandalar va flaglar haqida yordam ma'lumotini ko'rsatadi. Ish jarayonida autentifikatsiya, loglash va boshqa flaglarni eslab olish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Buyruq va flaglar bo'yicha yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "azurehound -h"
+        },
+        "en": {
+          "summary": "Displays help output listing available subcommands and flags for the lowercase azurehound binary. Useful for looking up authentication, logging, and runtime flags.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Prints help information for commands and flags."
+            }
+          ],
+          "example": "azurehound -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZBYAHXXJVA3MSFM444A",
+      "category": "help-and-configuration",
+      "title": {
+        "uz": "List subkomandasi yordamini ko'rsatish",
+        "en": "Display list subcommand help"
+      },
+      "command": "azurehound list --help",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lumot yig'ish uchun barcha mavjud list subkomandalari va autentifikatsiya flaglarini ko'rsatadi. Qaysi Azure ob'ektlarini yig'ish mumkinligini bilish uchun kerak.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "list buyrug'i uchun yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "azurehound list --help"
+        },
+        "en": {
+          "summary": "Shows all available list subcommands and authentication flags for enumeration. Useful for checking which Azure objects can be collected.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Displays help information for the list command."
+            }
+          ],
+          "example": "azurehound list --help"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZBYEYQRCFW5NQK3NVAB",
+      "category": "help-and-configuration",
+      "title": {
+        "uz": "AzureHound versiyasini tekshirish",
+        "en": "Check AzureHound version"
+      },
+      "command": "azurehound --version",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan AzureHound versiyasini ekranga chiqaradi. BloodHound versiyasi bilan moslikni tekshirishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Dastur versiyasini chiqaradi va yakunlaydi."
+            }
+          ],
+          "example": "azurehound --version"
+        },
+        "en": {
+          "summary": "Prints the installed AzureHound version and exits. Useful for verifying compatibility with BloodHound.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Outputs version string and exits."
+            }
+          ],
+          "example": "azurehound --version"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZBZDX3X0B5ZBZ3Y57YT",
+      "category": "help-and-configuration",
+      "title": {
+        "uz": "BloodHound Enterprise ma'lumot yig'ish xizmatini boshlash",
+        "en": "Start BloodHound Enterprise collection service"
+      },
+      "command": "azurehound start",
+      "explanation": {
+        "uz": {
+          "summary": "Konfiguratsiya fayli asosida ma'lumotlarni avtomatik yig'ib BloodHound Enterprise serveriga yuboruvchi xizmatni ishga tushiradi. Enterprise muhitida doimiy monitoring uchun kerak.",
+          "example": "azurehound start"
+        },
+        "en": {
+          "summary": "Starts the background collection service that streams Azure data to BloodHound Enterprise based on the config file. Used for continuous enterprise monitoring.",
+          "example": "azurehound start"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZBZXQW699RHFZB6CZKJ",
+      "category": "help-and-configuration",
+      "title": {
+        "uz": "Interaktiv konfiguratsiya faylini yaratish",
+        "en": "Create interactive configuration file"
+      },
+      "command": "azurehound configure",
+      "explanation": {
+        "uz": {
+          "summary": "BloodHound Enterprise va Azure ulanish sozlamalari uchun config.json faylini interaktiv tarzda yaratadi. Doimiy xizmat sifatida ishga tushirishdan oldin bajariladi.",
+          "example": "azurehound configure"
+        },
+        "en": {
+          "summary": "Interactively generates a config.json file for BloodHound Enterprise and Azure connection settings. Run prior to starting AzureHound as a service.",
+          "example": "azurehound configure"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC05JW9ADMY47EA9XVG",
+      "category": "help-and-configuration",
+      "title": {
+        "uz": "Maxsus konfiguratsiya fayli bilan xizmatni ishga tushirish",
+        "en": "Start service with custom configuration file"
+      },
+      "command": "azurehound -c {{FILE}} start",
+      "explanation": {
+        "uz": {
+          "summary": "Standart o'rniga ko'rsatilgan maxsus konfiguratsiya faylidan foydalanib AzureHound xizmatini ishga tushiradi. Bir nechta tenant yoki muhit bilan ishlaganda foydali.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Maxsus config.json fayl yo'lini ko'rsatadi."
+            }
+          ],
+          "example": "azurehound -c /etc/azurehound/prod-config.json start"
+        },
+        "en": {
+          "summary": "Starts the AzureHound service using a custom configuration file path instead of the default location. Useful when managing multiple tenants or environments.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Specifies path to custom config.json file."
+            }
+          ],
+          "example": "azurehound -c /etc/azurehound/prod-config.json start"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC0NQYP7P2JH2CCDYF5",
+      "category": "help-and-configuration",
+      "title": {
+        "uz": "Bash shell autocompletion skriptini yaratish",
+        "en": "Generate bash shell autocompletion script"
+      },
+      "command": "azurehound completion bash",
+      "explanation": {
+        "uz": {
+          "summary": "Bash terminali uchun buyruq va flaglarni avtomatik to'ldirish skriptini chiqaradi. CLI bilan tezroq ishlash uchun muhitga qo'shiladi.",
+          "example": "azurehound completion bash"
+        },
+        "en": {
+          "summary": "Outputs the autocompletion script for the bash shell. Useful for speeding up CLI usage with tab completion.",
+          "example": "azurehound completion bash"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC1BRS4WZXPPPMPCRSD",
+      "category": "authentication",
+      "title": {
+        "uz": "Login va parol orqali autentifikatsiya qilib barcha ma'lumotlarni yig'ish",
+        "en": "Collect all data using username and password authentication"
+      },
+      "command": "azurehound -u {{USER}} -p '{{PASSLIST}}' --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Entra ID foydalanuvchi nomi va paroli bilan tizimga kirib, barcha tenant ma'lumotlarini JSON faylga yozadi. MFA yoqilmagan akkauntlar orqali razvedka qilishda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Entra ID foydalanuvchi UPN manzili."
+            },
+            {
+              "flag": "-p",
+              "desc": "Foydalanuvchi paroli."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Maqsadli Azure tenant domeni yoki GUID."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija saqlanadigan JSON fayl nomi."
+            }
+          ],
+          "example": "azurehound -u admin@example.com -p 'Password123!' --tenant example.com list -o azurehound.json"
+        },
+        "en": {
+          "summary": "Authenticates using Entra ID user credentials and exports all tenant data to a JSON file. Used during reconnaissance with non-MFA accounts.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Entra ID user principal name (UPN)."
+            },
+            {
+              "flag": "-p",
+              "desc": "User password."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Target Azure tenant domain or GUID."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output JSON filename."
+            }
+          ],
+          "example": "azurehound -u admin@example.com -p 'Password123!' --tenant example.com list -o azurehound.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC1TAV33H9RNXG16ZBZ",
+      "category": "authentication",
+      "title": {
+        "uz": "Parolni interaktiv kiritish orqali yig'ish",
+        "en": "Collect data with interactive password prompt"
+      },
+      "command": "azurehound -u {{USER}} --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Parolni buyruq qatorida ko'rsatmasdan interaktiv kiritish orqali autentifikatsiya qiladi. Bash tarixida parol saqlanib qolmasligi uchun xavfsizroq usul.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Foydalanuvchi UPN manzili."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Tenant domeni yoki ID raqami."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON fayli."
+            }
+          ],
+          "example": "azurehound -u analyst@example.com --tenant example.com list -o output.json"
+        },
+        "en": {
+          "summary": "Prompts interactively for the password instead of passing it on the command line. Safer approach to keep credentials out of shell history.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User UPN address."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Tenant domain or ID."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output JSON file."
+            }
+          ],
+          "example": "azurehound -u analyst@example.com --tenant example.com list -o output.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC2HJGVMRY4KDX5VPMT",
+      "category": "authentication",
+      "title": {
+        "uz": "JWT token orqali autentifikatsiya qilish",
+        "en": "Authenticate using an acquired JWT token"
+      },
+      "command": "azurehound -j '{{PASSLIST}}' --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldindan qo'lga kiritilgan JSON Web Token (JWT) yordamida parolsiz va MFA'ni chetlab o'tib ma'lumotlarni yig'adi. Sessiya tokeni olingan holatlarda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Autentifikatsiya uchun tayyor JWT access token."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Maqsadli Azure tenant domeni."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija saqlanadigan fayl."
+            }
+          ],
+          "example": "azurehound -j 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9...' --tenant example.com list -o jwt_out.json"
+        },
+        "en": {
+          "summary": "Authenticates using a previously acquired JSON Web Token (JWT) without needing a password or MFA prompt. Useful when an access token is extracted.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Acquired JWT access token."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Target Azure tenant domain."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output JSON file."
+            }
+          ],
+          "example": "azurehound -j 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9...' --tenant example.com list -o jwt_out.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC2KVAMGBJE3BG8NZSR",
+      "category": "authentication",
+      "title": {
+        "uz": "Service Principal sertifikati va kaliti orqali yig'ish",
+        "en": "Collect data using Service Principal certificate and private key"
+      },
+      "command": "azurehound -a {{USER}} --cert {{FILE}} --key {{FILE}} --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Client Secret o'rniga PEM formatidagi sertifikat va maxfiy kalit fayllari bilan Service Principal orqali tizimga kiradi. Yuqori xavfsizlik talab qilinadigan auditlarda qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Application (Client) ID."
+            },
+            {
+              "flag": "--cert",
+              "desc": "Sertifikat fayli yo'li (.pem)."
+            },
+            {
+              "flag": "--key",
+              "desc": "Maxfiy kalit fayli yo'li (.pem)."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domeni yoki ID."
+            }
+          ],
+          "example": "azurehound -a 11111111-1111-1111-1111-111111111111 --cert ./cert.pem --key ./key.pem --tenant example.com list -o cert_out.json"
+        },
+        "en": {
+          "summary": "Authenticates as a Service Principal using PEM certificate and private key files instead of a client secret. Used in hardened environments.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Application (Client) ID."
+            },
+            {
+              "flag": "--cert",
+              "desc": "Path to certificate file (.pem)."
+            },
+            {
+              "flag": "--key",
+              "desc": "Path to private key file (.pem)."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domain or ID."
+            }
+          ],
+          "example": "azurehound -a 11111111-1111-1111-1111-111111111111 --cert ./cert.pem --key ./key.pem --tenant example.com list -o cert_out.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC2WRPNVW4PFRPZARCE",
+      "category": "authentication",
+      "title": {
+        "uz": "Service Principal App ID va Secret orqali yig'ish",
+        "en": "Collect data using Service Principal App ID and Secret"
+      },
+      "command": "azurehound -a {{USER}} -s '{{PASSLIST}}' --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ro'yxatdan o'tgan Azure ilovasi (Service Principal) Client ID va Secret kaliti yordamida ma'lumot yig'adi. Avtomatlashtirilgan audit yoki qo'lga kiritilgan app secret bilan ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Application (Client) ID qiymati."
+            },
+            {
+              "flag": "-s",
+              "desc": "App registration uchun yaratilgan Client Secret."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domeni yoki GUID."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish JSON fayli."
+            }
+          ],
+          "example": "azurehound -a 11111111-1111-1111-1111-111111111111 -s 'ClientSecretValue' --tenant example.com list -o sp_out.json"
+        },
+        "en": {
+          "summary": "Enumerates tenant data using a registered Service Principal's Client ID and Secret. Used for automated audits or when an application secret is obtained.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Application (Client) ID."
+            },
+            {
+              "flag": "-s",
+              "desc": "Client secret generated for the app registration."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domain or GUID."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output JSON file."
+            }
+          ],
+          "example": "azurehound -a 11111111-1111-1111-1111-111111111111 -s 'ClientSecretValue' --tenant example.com list -o sp_out.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC3A6J08CC3YZMKNTMX",
+      "category": "full-and-scoped-collection",
+      "title": {
+        "uz": "Barcha Azure va Entra ID ob'ektlarini stdout ga chiqarish",
+        "en": "Print all Azure and Entra ID objects to stdout"
+      },
+      "command": "azurehound list",
+      "explanation": {
+        "uz": {
+          "summary": "Konfiguratsiya yoki muhit o'zgaruvchilari orqali barcha mavjud Azure ma'lumotlarini yig'ib ekranga (stdout) chiqaradi. Boshqa vositalarga pipe qilish uchun qulay.",
+          "example": "azurehound list"
+        },
+        "en": {
+          "summary": "Enumerates all accessible Azure tenant data using configured credentials and prints JSON to stdout. Useful for piping output into other tools.",
+          "example": "azurehound list"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC3F1RHCWZYNJ2HHCMC",
+      "category": "authentication",
+      "title": {
+        "uz": "User-Assigned Managed Identity orqali yig'ish",
+        "en": "Collect data using User-Assigned Managed Identity"
+      },
+      "command": "azurehound --managed-identity --managed-identity-client-id {{USER}} --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Resursga biriktirilgan ma'lum bir User-Assigned Managed Identity Client ID sini ko'rsatib autentifikatsiya qiladi. Bir nechta identity biriktirilgan VM larda kerak bo'ladi.",
+          "flags": [
+            {
+              "flag": "--managed-identity",
+              "desc": "Managed Identity rejimini yoqadi."
+            },
+            {
+              "flag": "--managed-identity-client-id",
+              "desc": "User-assigned managed identity Client ID si."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domeni."
+            }
+          ],
+          "example": "azurehound --managed-identity --managed-identity-client-id 11111111-1111-1111-1111-111111111111 --tenant example.com list -o uami_out.json"
+        },
+        "en": {
+          "summary": "Authenticates using a specific User-Assigned Managed Identity by providing its Client ID. Useful when multiple managed identities are attached to a resource.",
+          "flags": [
+            {
+              "flag": "--managed-identity",
+              "desc": "Enables Managed Identity mode."
+            },
+            {
+              "flag": "--managed-identity-client-id",
+              "desc": "Client ID of the user-assigned managed identity."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domain."
+            }
+          ],
+          "example": "azurehound --managed-identity --managed-identity-client-id 11111111-1111-1111-1111-111111111111 --tenant example.com list -o uami_out.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967HZC3SFCE6PA88KXEX3W7",
+      "category": "authentication",
+      "title": {
+        "uz": "System-Assigned Managed Identity orqali yig'ish",
+        "en": "Collect data using System-Assigned Managed Identity"
+      },
+      "command": "azurehound --managed-identity --tenant {{DOMAIN}} list -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Azure VM yoki App Service ichidan turib resursga biriktirilgan System-Assigned Managed Identity orqali autentifikatsiya qiladi. Azure resursiga kirish qo'lga kiritilganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--managed-identity",
+              "desc": "Azure Managed Identity autentifikatsiyasini yoqadi."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domeni yoki GUID."
+            }
+          ],
+          "example": "azurehound --managed-identity --tenant example.com list -o mi_out.json"
+        },
+        "en": {
+          "summary": "Authenticates from within an Azure VM or App Service using its System-Assigned Managed Identity. Used after gaining access to an Azure compute resource.",
+          "flags": [
+            {
+              "flag": "--managed-identity",
+              "desc": "Enables Azure Managed Identity authentication."
+            },
+            {
+              "flag": "--tenant",
+              "desc": "Azure tenant domain or GUID."
+            }
+          ],
+          "example": "azurehound --managed-identity --tenant example.com list -o mi_out.json"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

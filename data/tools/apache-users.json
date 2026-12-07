@@ -1,0 +1,804 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "apache-users",
+    "name": "apache-users",
+    "section": "scanning",
+    "description": {
+      "uz": "Apache UserDir moduli yoqilgan tizimlarda foydalanuvchi nomlarini tekshirish va aniqlash uchun Perl skripti. Masofaviy xost, port, SSL sozlamasi, lug'at fayli, HTTP kod va oqimlar soni bo'yicha konfiguratsiyani qo'llab-quvvatlaydi.",
+      "en": "Perl utility for testing and enumerating usernames on systems running Apache with the UserDir module enabled. Supports target host, port, SSL toggle, wordlist path, HTTP status code matching, and thread count."
+    },
+    "homepage": "https://www.kali.org/tools/apache-users/",
+    "repo": "https://github.com/rapid7/metasploit-framework",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y apache-users"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "target-and-wordlist",
+      "order": 10,
+      "name": {
+        "uz": "Xost va lug'at sozlamalari",
+        "en": "Target and Wordlist Options"
+      }
+    },
+    {
+      "slug": "target-and-wordlist-execution",
+      "order": 10,
+      "name": {
+        "uz": "Manzil va lug'at bilan ishga tushirish",
+        "en": "Target and Wordlist Execution"
+      }
+    },
+    {
+      "slug": "ports-ssl-and-status-codes",
+      "order": 20,
+      "name": {
+        "uz": "Port, SSL va status kodlar",
+        "en": "Ports, SSL, and Status Codes"
+      }
+    },
+    {
+      "slug": "transport-and-status-matching",
+      "order": 20,
+      "name": {
+        "uz": "Transport va HTTP kod sozlamalari",
+        "en": "Transport and Status Matching"
+      }
+    },
+    {
+      "slug": "concurrency-and-help",
+      "order": 30,
+      "name": {
+        "uz": "Oqimlar va yordam parametrlari",
+        "en": "Concurrency and Help Options"
+      }
+    },
+    {
+      "slug": "threads-and-help",
+      "order": 30,
+      "name": {
+        "uz": "Oqimlar va yordam",
+        "en": "Threads and Help"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M964YG8YKN3V35WBSP2KMXTR",
+      "category": "target-and-wordlist-execution",
+      "title": {
+        "uz": "Xost va foydalanuvchilar lug'ati bilan tekshirish (-h, -l)",
+        "en": "Run against target host with username wordlist (-h, -l)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan xost va lug'at fayli asosida UserDir tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Manzil xost yoki IP."
+            },
+            {
+              "flag": "-l",
+              "desc": "Foydalanuvchi nomlari fayli."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l /usr/share/wordlists/metasploit/unix_users.txt"
+        },
+        "en": {
+          "summary": "Checks usernames from a wordlist against the target host.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Target host or IP."
+            },
+            {
+              "flag": "-l",
+              "desc": "Username list file."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l /usr/share/wordlists/metasploit/unix_users.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YG8Z2WRPN0JSKSAXTC7T",
+      "category": "transport-and-status-matching",
+      "title": {
+        "uz": "HTTPS (SSL=1) va 443-port bilan tekshirish (-p 443, -s 1)",
+        "en": "Run over HTTPS port 443 with SSL enabled (-p 443, -s 1)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 443 -s 1 -e 403",
+      "explanation": {
+        "uz": {
+          "summary": "443-portda SSL yoqilgan holda so'rovlar yuboradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "HTTPS port."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL ni yoqadi (1)."
+            },
+            {
+              "flag": "-e",
+              "desc": "HTTP status kodi."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 443 -s 1 -e 403"
+        },
+        "en": {
+          "summary": "Sends UserDir checks over port 443 with SSL enabled.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "HTTPS port."
+            },
+            {
+              "flag": "-s",
+              "desc": "Enable SSL (1)."
+            },
+            {
+              "flag": "-e",
+              "desc": "HTTP status code."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 443 -s 1 -e 403"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YG8Z5KVB2GNREJ4ZRVZR",
+      "category": "transport-and-status-matching",
+      "title": {
+        "uz": "Port, SSL o'chirish va HTTP kod bilan tekshirish (-p, -s, -e)",
+        "en": "Configure port, disable SSL, and match HTTP code (-p, -s, -e)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0 -e 403",
+      "explanation": {
+        "uz": {
+          "summary": "80-portda SSL siz ishlab, 403 HTTP javob kodini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Manzil port."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL (1=yoqilgan, 0=o'chirilgan)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Kutilgan HTTP status kodi."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403"
+        },
+        "en": {
+          "summary": "Queries port 80 without SSL while matching HTTP status 403.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL support (1=true, 0=false)."
+            },
+            {
+              "flag": "-e",
+              "desc": "HTTP status code."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YG8ZY31JC6WWBPWQ7KYJ",
+      "category": "concurrency-and-help",
+      "title": {
+        "uz": "Foydalanish yordamini ko'rish (-h)",
+        "en": "Display CLI usage help (-h)"
+      },
+      "command": "apache-users -h",
+      "explanation": {
+        "uz": {
+          "summary": "Skriptning buyruq satri argumentlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumoti."
+            }
+          ],
+          "example": "apache-users -h"
+        },
+        "en": {
+          "summary": "Shows available command-line options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Usage help."
+            }
+          ],
+          "example": "apache-users -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YG8ZYSSHWJG7Q9YHVQ1W",
+      "category": "concurrency-and-help",
+      "title": {
+        "uz": "Oqimlar sonini belgilab to'liq tekshiruv (-t)",
+        "en": "Run check with explicit thread count (-t)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0 -e 403 -t 10",
+      "explanation": {
+        "uz": {
+          "summary": "10 ta oqim yordamida so'rovlarni tezlashtiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Parallel oqimlar soni."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403 -t 10"
+        },
+        "en": {
+          "summary": "Executes username checks using 10 concurrent threads.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403 -t 10"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKHZEDAE1BRR9KX21X0",
+      "category": "target-and-wordlist",
+      "title": {
+        "uz": "Domen nomi va lug'at bilan tekshirish (-h, -l)",
+        "en": "Check domain target with wordlist (-h, -l)"
+      },
+      "command": "apache-users -h {{DOMAIN}} -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen manziliga lug'at fayli asosida so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Manzil domen."
+            },
+            {
+              "flag": "-l",
+              "desc": "Lug'at fayli."
+            }
+          ],
+          "example": "apache-users -h example.test -l users.txt"
+        },
+        "en": {
+          "summary": "Tests a domain target against entries in a wordlist.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-l",
+              "desc": "Wordlist file."
+            }
+          ],
+          "example": "apache-users -h example.test -l users.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKJWR9DP74ZKD2X6J4W",
+      "category": "target-and-wordlist",
+      "title": {
+        "uz": "80-portda lug'at bilan tekshirish (-p 80)",
+        "en": "Check target on port 80 with wordlist (-p 80)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80",
+      "explanation": {
+        "uz": {
+          "summary": "80-port orqali lug'atdagi nomlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Port raqami."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80"
+        },
+        "en": {
+          "summary": "Queries port 80 using the provided username file.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKJXYNMAGRN5WTNXNNZ",
+      "category": "target-and-wordlist",
+      "title": {
+        "uz": "8080-portda tekshirish (-p 8080)",
+        "en": "Check target on port 8080 (-p 8080)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 8080",
+      "explanation": {
+        "uz": {
+          "summary": "8080-portda UserDir javoblarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Port raqami."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 8080"
+        },
+        "en": {
+          "summary": "Runs checks against port 8080.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 8080"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKK66VCB5D63002T7V0",
+      "category": "target-and-wordlist",
+      "title": {
+        "uz": "8443-portda tekshirish (-p 8443)",
+        "en": "Check target on port 8443 (-p 8443)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 8443 -s 1",
+      "explanation": {
+        "uz": {
+          "summary": "8443-portda SSL bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Port raqami."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL yoqilgan (1)."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 8443 -s 1"
+        },
+        "en": {
+          "summary": "Runs checks on port 8443 with SSL enabled.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL enabled (1)."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 8443 -s 1"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKKZ774B33G4P7BXN9W",
+      "category": "target-and-wordlist",
+      "title": {
+        "uz": "8000-portda tekshirish (-p 8000)",
+        "en": "Check target on port 8000 (-p 8000)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 8000",
+      "explanation": {
+        "uz": {
+          "summary": "8000-port bo'yicha tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Port raqami."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 8000"
+        },
+        "en": {
+          "summary": "Runs checks against port 8000.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 8000"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKMHC8A45YM78A84XHZ",
+      "category": "ports-ssl-and-status-codes",
+      "title": {
+        "uz": "200 HTTP kodini kutib tekshirish (-e 200)",
+        "en": "Match HTTP status code 200 (-e 200)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0 -e 200",
+      "explanation": {
+        "uz": {
+          "summary": "200 status kodini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "HTTP status kodi."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 200"
+        },
+        "en": {
+          "summary": "Matches HTTP 200 responses.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "HTTP status code."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 200"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKMWNFPKX5JDE4XK26R",
+      "category": "ports-ssl-and-status-codes",
+      "title": {
+        "uz": "SSL o'chirilgan holda 80-portda tekshirish (-s 0)",
+        "en": "Run on port 80 with SSL disabled (-s 0)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0",
+      "explanation": {
+        "uz": {
+          "summary": "SSL o'chirilgan holda 80-portga so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "SSL o'chirilgan (0)."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0"
+        },
+        "en": {
+          "summary": "Sends HTTP requests on port 80 without SSL.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "SSL disabled (0)."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKMZW1TKAR9APKF9HMA",
+      "category": "ports-ssl-and-status-codes",
+      "title": {
+        "uz": "SSL yoqilgan holda 443-portda tekshirish (-s 1)",
+        "en": "Run on port 443 with SSL enabled (-s 1)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 443 -s 1",
+      "explanation": {
+        "uz": {
+          "summary": "SSL yoqilgan holda 443-portga so'rov yuboradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "SSL yoqilgan (1)."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 443 -s 1"
+        },
+        "en": {
+          "summary": "Sends HTTPS requests on port 443 with SSL enabled.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "SSL enabled (1)."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 443 -s 1"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKNFH18S2554EWG1387",
+      "category": "ports-ssl-and-status-codes",
+      "title": {
+        "uz": "401 HTTP kodini kutib tekshirish (-e 401)",
+        "en": "Match HTTP status code 401 (-e 401)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0 -e 401",
+      "explanation": {
+        "uz": {
+          "summary": "401 autentifikatsiya kodini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "HTTP status kodi."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 401"
+        },
+        "en": {
+          "summary": "Matches HTTP 401 responses.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "HTTP status code."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 401"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKNRV554PKXRJNTF6W3",
+      "category": "threads-and-help",
+      "title": {
+        "uz": "5 ta oqim bilan tekshirish (-t 5)",
+        "en": "Run with 5 threads (-t 5)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0 -e 403 -t 5",
+      "explanation": {
+        "uz": {
+          "summary": "5 ta oqim yordamida tekshiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403 -t 5"
+        },
+        "en": {
+          "summary": "Executes checks across 5 threads.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403 -t 5"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M964YVKP8KJJ62A9YW0D8777",
+      "category": "threads-and-help",
+      "title": {
+        "uz": "20 ta oqim bilan tekshirish (-t 20)",
+        "en": "Run with 20 threads (-t 20)"
+      },
+      "command": "apache-users -h {{IP}} -l {{FILE}} -p 80 -s 0 -e 403 -t 20",
+      "explanation": {
+        "uz": {
+          "summary": "20 ta oqim bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403 -t 20"
+        },
+        "en": {
+          "summary": "Executes checks across 20 threads.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Thread count."
+            }
+          ],
+          "example": "apache-users -h 192.168.1.202 -l users.txt -p 80 -s 0 -e 403 -t 20"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

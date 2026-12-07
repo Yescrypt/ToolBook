@@ -1,0 +1,1429 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "eyewithness",
+    "name": "eyewithness",
+    "section": "web",
+    "description": {
+      "uz": "eyewitness — bu veb-saytlardan skrinshotlar olish, server sarlavhalari ma'lumotlarini ko'rsatish va mumkin bo'lganda standart hisob ma'lumotlarini aniqlashga mo'ljallangan tezkor veb-tahlil vositasi. U URL fayli (-f), Nmap/Nessus XML (-x) yoki bitta URL (--single) kiritmalarini qabul qilib, oqimlar, timeout, jitter/delay, proksi, cookie va --resume parametrlarini qo'llab-quvvatlaydi.",
+      "en": "eyewitness is a rapid web application triage utility that captures website screenshots, displays server header details, and identifies default credentials when possible. It accepts URL lists (-f), Nmap/Nessus XML (-x), or a single target (--single) with options for threads, timeouts, jitter/delay, proxies, cookies, and resume databases."
+    },
+    "homepage": "https://www.kali.org/tools/eyewitness/#eyewitness-1",
+    "repo": "https://github.com/RedSiege/EyeWitness",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install eyewitness -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "inputs-and-reporting",
+      "order": 10,
+      "name": {
+        "uz": "Kirish manbalari va hisobotlar",
+        "en": "Inputs and Reports"
+      }
+    },
+    {
+      "slug": "inputs-and-targets",
+      "order": 10,
+      "name": {
+        "uz": "Kirish manbalari va nishonlar",
+        "en": "Inputs and Targets"
+      }
+    },
+    {
+      "slug": "timing-and-network",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt, tarmoq va sessiya sozlamalari",
+        "en": "Timing, Network, and Session Options"
+      }
+    },
+    {
+      "slug": "timing-and-threads",
+      "order": 20,
+      "name": {
+        "uz": "Vaqt, kechikish va oqimlar",
+        "en": "Timing, Delay, and Threads"
+      }
+    },
+    {
+      "slug": "reports-and-web-options",
+      "order": 30,
+      "name": {
+        "uz": "Hisobotlar, sarlavhalar va portlar",
+        "en": "Reports, Headers, and Ports"
+      }
+    },
+    {
+      "slug": "proxy-cookies-and-resume",
+      "order": 40,
+      "name": {
+        "uz": "Proksi, cookie, log va resume",
+        "en": "Proxy, Cookies, Logs, and Resume"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96EW8NXBBNFQKNTGFXCW63C",
+      "category": "inputs-and-reporting",
+      "title": {
+        "uz": "Nmap/Nessus XML (-x) yoki bitta URL (--single) va port filtrlari",
+        "en": "Nmap/Nessus XML (-x) or single URL (--single) with port filters"
+      },
+      "command": "eyewitness --web -x {{FILE}} --single http://{{DOMAIN}}:{{PORT}} --prepend-https --add-http-ports 8080 --add-https-ports 8443 --only-ports 80,443,8080,8443 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "XML yoki bitta manzilni port filtrlari va https qo'shish bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Nmap yoki Nessus XML fayli."
+            },
+            {
+              "flag": "--single",
+              "desc": "Bitta URL yoki host."
+            },
+            {
+              "flag": "--prepend-https",
+              "desc": "http:// va https:// qo'shish."
+            },
+            {
+              "flag": "--only-ports",
+              "desc": "Faqat ko'rsatilgan portlar."
+            }
+          ],
+          "example": "eyewitness --web -x nmap.xml --single http://example.com:8080 --prepend-https --only-ports 80,443,8080 -d /tmp/ew_xml --no-prompt"
+        },
+        "en": {
+          "summary": "Scans XML or a single target with port filtering and scheme prepending.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Nmap or Nessus XML file."
+            },
+            {
+              "flag": "--single",
+              "desc": "Single URL or host."
+            },
+            {
+              "flag": "--prepend-https",
+              "desc": "Prepend http:// and https://."
+            },
+            {
+              "flag": "--only-ports",
+              "desc": "Exclusive comma-separated ports."
+            }
+          ],
+          "example": "eyewitness --web -x nmap.xml --single http://example.com:8080 --prepend-https --only-ports 80,443,8080 -d /tmp/ew_xml --no-prompt"
+        }
+      },
+      "targets": [
+        "file",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EW8NXDBG3X0T95CGBE0MZ",
+      "category": "inputs-and-reporting",
+      "title": {
+        "uz": "URL ro'yxati (-f), hisobot katalogi (-d) va --no-prompt bilan tekshirish",
+        "en": "Capture from URL file (-f), output dir (-d), and --no-prompt"
+      },
+      "command": "eyewitness --web -f {{FILE}} -d {{OUTPUT}} --results 25 --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi manzillardan skrinshot oladi va hisobotni ko'rsatilgan katalogga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "URL ro'yxati fayli."
+            },
+            {
+              "flag": "-d",
+              "desc": "Hisobot katalogi."
+            },
+            {
+              "flag": "--results",
+              "desc": "Sahifadagi hostlar soni."
+            },
+            {
+              "flag": "--no-prompt",
+              "desc": "Hisobotni ochish so'rovini o'tkazib yuborish."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt -d /tmp/ew_report --results 25 --no-prompt"
+        },
+        "en": {
+          "summary": "Captures screenshots for URLs in a file and saves the report to the target directory.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Line-separated URL file."
+            },
+            {
+              "flag": "-d",
+              "desc": "Report output directory."
+            },
+            {
+              "flag": "--results",
+              "desc": "Hosts per report page."
+            },
+            {
+              "flag": "--no-prompt",
+              "desc": "Skip open-report prompt."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt -d /tmp/ew_report --results 25 --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EW8NY0WFDJWTPS94EMCSV",
+      "category": "timing-and-network",
+      "title": {
+        "uz": "Oqimlar, timeout, jitter/delay, proksi, cookie, resolve va --resume",
+        "en": "Threads, timeout, jitter/delay, proxy, cookies, resolve, and --resume"
+      },
+      "command": "eyewitness --web -f {{FILE}} --threads 5 --timeout 10 --jitter 2 --delay 1 --max-retries 2 --proxy-ip {{IP}} --proxy-port {{PORT}} --proxy-type http --cookies session=test --resolve --no-dns -d {{OUTPUT}} --resume {{FILE}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Oqimlar, vaqt sozlamalari, proksi, cookie va bazani davom ettirish bilan skanerlashni bajaradi.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Oqimlar soni."
+            },
+            {
+              "flag": "--timeout / --delay / --jitter",
+              "desc": "Kutish, kechikish va tasodifiy vaqt."
+            },
+            {
+              "flag": "--proxy-ip / --proxy-port / --proxy-type",
+              "desc": "Proksi sozlamalari."
+            },
+            {
+              "flag": "--resume",
+              "desc": "Baza faylidan davom ettirish."
+            }
+          ],
+          "example": "eyewitness --web -f urls.txt --threads 5 --timeout 10 --proxy-ip 127.0.0.1 --proxy-port 8080 --proxy-type http -d /tmp/ew_out --resume /tmp/ew_out/ew.db --no-prompt"
+        },
+        "en": {
+          "summary": "Runs captures with thread, timing, proxy, cookie, resolution, and resume database controls.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Thread count."
+            },
+            {
+              "flag": "--timeout / --delay / --jitter",
+              "desc": "Timeout, delay, and jitter."
+            },
+            {
+              "flag": "--proxy-ip / --proxy-port / --proxy-type",
+              "desc": "Proxy options."
+            },
+            {
+              "flag": "--resume",
+              "desc": "Resume from database file."
+            }
+          ],
+          "example": "eyewitness --web -f urls.txt --threads 5 --timeout 10 --proxy-ip 127.0.0.1 --proxy-port 8080 --proxy-type http -d /tmp/ew_out --resume /tmp/ew_out/ew.db --no-prompt"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ4VNYXVQHA9CJBYN62",
+      "category": "inputs-and-targets",
+      "title": {
+        "uz": "Nmap/Nessus XML faylidan (-x) tekshirish",
+        "en": "Capture from Nmap/Nessus XML (-x)"
+      },
+      "command": "eyewitness --web -x {{FILE}} -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Nmap yoki Nessus XML natijasidagi xizmatlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Nmap yoki Nessus XML fayli."
+            }
+          ],
+          "example": "eyewitness --web -x /tmp/nmap.xml -d /tmp/ew_xml --no-prompt"
+        },
+        "en": {
+          "summary": "Captures web services from Nmap or Nessus XML.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Nmap XML or .Nessus file."
+            }
+          ],
+          "example": "eyewitness --web -x /tmp/nmap.xml -d /tmp/ew_xml --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ4WPANJ1QGC9BFJ8Y5",
+      "category": "inputs-and-targets",
+      "title": {
+        "uz": "URL faylidan (--web -f) skrinshot olish",
+        "en": "Capture from URL file (--web -f)"
+      },
+      "command": "eyewitness --web -f {{FILE}} -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL ro'yxatidan skrinshot oladi.",
+          "flags": [
+            {
+              "flag": "--web",
+              "desc": "Selenium orqali HTTP skrinshot."
+            },
+            {
+              "flag": "-f",
+              "desc": "URL ro'yxati fayli."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt -d /tmp/ew_urls --no-prompt"
+        },
+        "en": {
+          "summary": "Captures screenshots from a URL list file.",
+          "flags": [
+            {
+              "flag": "--web",
+              "desc": "HTTP screenshot using Selenium."
+            },
+            {
+              "flag": "-f",
+              "desc": "File containing URLs."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt -d /tmp/ew_urls --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ58MJ6GJKJ8GSVP5XB",
+      "category": "inputs-and-targets",
+      "title": {
+        "uz": "DNS rezolyutsiyasiz (--no-dns) ulanish",
+        "en": "Skip DNS resolution (--no-dns)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --no-dns -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovisiz to'g'ridan-to'g'ri ulanadi.",
+          "flags": [
+            {
+              "flag": "--no-dns",
+              "desc": "DNS rezolyutsiyasini o'tkazib yuborish."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/ips.txt --no-dns -d /tmp/ew_nodns --no-prompt"
+        },
+        "en": {
+          "summary": "Connects without DNS resolution.",
+          "flags": [
+            {
+              "flag": "--no-dns",
+              "desc": "Skip DNS resolution."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/ips.txt --no-dns -d /tmp/ew_nodns --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ58YC5J1Q1HAW15QVP",
+      "category": "inputs-and-targets",
+      "title": {
+        "uz": "Bitta URL yoki hostni (--single) tekshirish",
+        "en": "Capture single URL or host (--single)"
+      },
+      "command": "eyewitness --web --single http://{{DOMAIN}} -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta manzildan skrinshot oladi.",
+          "flags": [
+            {
+              "flag": "--single",
+              "desc": "Bitta URL yoki host."
+            }
+          ],
+          "example": "eyewitness --web --single http://example.com -d /tmp/ew_single --no-prompt"
+        },
+        "en": {
+          "summary": "Captures a single target URL or host.",
+          "flags": [
+            {
+              "flag": "--single",
+              "desc": "Single URL or host."
+            }
+          ],
+          "example": "eyewitness --web --single http://example.com -d /tmp/ew_single --no-prompt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ6FBSDPM76TNYMWTD7",
+      "category": "inputs-and-targets",
+      "title": {
+        "uz": "http:// va https:// prefiksini qo'shish (--prepend-https)",
+        "en": "Prepend http:// and https:// (--prepend-https)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --prepend-https -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Sxemasiz URL larga http:// va https:// qo'shadi.",
+          "flags": [
+            {
+              "flag": "--prepend-https",
+              "desc": "http:// va https:// qo'shish."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/hosts.txt --prepend-https -d /tmp/ew_https --no-prompt"
+        },
+        "en": {
+          "summary": "Prepends http:// and https:// to schemeless targets.",
+          "flags": [
+            {
+              "flag": "--prepend-https",
+              "desc": "Prepend http:// and https://."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/hosts.txt --prepend-https -d /tmp/ew_https --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ6N6KHG8D2CNK18N9N",
+      "category": "inputs-and-targets",
+      "title": {
+        "uz": "IP va hostname ni aniqlash (--resolve)",
+        "en": "Resolve IP and hostname (--resolve)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --resolve -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Nishonlar uchun IP/hostname ni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "--resolve",
+              "desc": "IP/Hostname ni aniqlash."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --resolve -d /tmp/ew_resolve --no-prompt"
+        },
+        "en": {
+          "summary": "Resolves IP/hostname for targets.",
+          "flags": [
+            {
+              "flag": "--resolve",
+              "desc": "Resolve IP/Hostname for targets."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --resolve -d /tmp/ew_resolve --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ6TPYHB6H4KB0V02V9",
+      "category": "timing-and-threads",
+      "title": {
+        "uz": "So'rov kutish vaqtini (--timeout) belgilash",
+        "en": "Set request timeout (--timeout)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --timeout 15 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifa kutish maksimal vaqtini (sekund) belgilaydi.",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Maksimal kutish vaqti (sekund)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --timeout 15 -d /tmp/ew_to --no-prompt"
+        },
+        "en": {
+          "summary": "Sets maximum request timeout in seconds.",
+          "flags": [
+            {
+              "flag": "--timeout",
+              "desc": "Timeout in seconds."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --timeout 15 -d /tmp/ew_to --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ770AGBF07X51QQRZ9",
+      "category": "timing-and-threads",
+      "title": {
+        "uz": "Tasodifiy tartib va kechikish (--jitter)",
+        "en": "Randomize URLs and jitter (--jitter)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --jitter 3 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "URL larni aralashtirib, so'rovlar orasida kechikish qo'shadi.",
+          "flags": [
+            {
+              "flag": "--jitter",
+              "desc": "Tasodifiy kechikish (sekund)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --jitter 3 -d /tmp/ew_jit --no-prompt"
+        },
+        "en": {
+          "summary": "Randomizes URLs and adds random delay between requests.",
+          "flags": [
+            {
+              "flag": "--jitter",
+              "desc": "Random delay in seconds."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --jitter 3 -d /tmp/ew_jit --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ8C2PTF676545D0REF",
+      "category": "timing-and-threads",
+      "title": {
+        "uz": "Oqimlar sonini (--threads) belgilash",
+        "en": "Set worker threads (--threads)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --threads 6 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl kiritmasi uchun parallel oqimlar sonini beradi.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --threads 6 -d /tmp/ew_thr --no-prompt"
+        },
+        "en": {
+          "summary": "Sets number of threads for file-based input.",
+          "flags": [
+            {
+              "flag": "--threads",
+              "desc": "Number of threads."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --threads 6 -d /tmp/ew_thr --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ8Z6FF0Y5DKE2876HG",
+      "category": "timing-and-threads",
+      "title": {
+        "uz": "Brauzer ochilgach kechikish (--delay)",
+        "en": "Set post-open delay (--delay)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --delay 2 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Navigator ochilgach skrinshot olishdan oldin kutadi.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Kechikish vaqti (sekund)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --delay 2 -d /tmp/ew_del --no-prompt"
+        },
+        "en": {
+          "summary": "Waits after opening browser before capturing.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Delay in seconds."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --delay 2 -d /tmp/ew_del --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ9040EENJQT6P87TXE",
+      "category": "timing-and-threads",
+      "title": {
+        "uz": "Vaqt va oqim parametrlarini birlashtirish",
+        "en": "Combine timing and thread options"
+      },
+      "command": "eyewitness --web -f {{FILE}} --threads 4 --timeout 10 --jitter 1 --delay 1 --max-retries 2 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Oqim, timeout, jitter, delay va qayta urinishlarni birga ishlatadi.",
+          "flags": [
+            {
+              "flag": "--threads / --timeout / --jitter / --delay / --max-retries",
+              "desc": "Vaqt va oqim sozlamalari."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --threads 4 --timeout 10 --jitter 1 --delay 1 --max-retries 2 -d /tmp/ew_time --no-prompt"
+        },
+        "en": {
+          "summary": "Combines threads, timeout, jitter, delay, and retries.",
+          "flags": [
+            {
+              "flag": "--threads / --timeout / --jitter / --delay / --max-retries",
+              "desc": "Timing and thread controls."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --threads 4 --timeout 10 --jitter 1 --delay 1 --max-retries 2 -d /tmp/ew_time --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQ9NN87A9Y06BXDQPKV",
+      "category": "timing-and-threads",
+      "title": {
+        "uz": "Timeout da qayta urinishlar (--max-retries)",
+        "en": "Set max timeout retries (--max-retries)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --timeout 8 --max-retries 3 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Timeout yuz berganda maksimal qayta urinishlar sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--max-retries",
+              "desc": "Maksimal qayta urinishlar."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --timeout 8 --max-retries 3 -d /tmp/ew_ret --no-prompt"
+        },
+        "en": {
+          "summary": "Sets maximum retries when a request times out.",
+          "flags": [
+            {
+              "flag": "--max-retries",
+              "desc": "Max retries on timeout."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --timeout 8 --max-retries 3 -d /tmp/ew_ret --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQA0GE5SW57XMFQA2JD",
+      "category": "reports-and-web-options",
+      "title": {
+        "uz": "Hisobot katalogi (-d) va sahifadagi hostlar soni (--results)",
+        "en": "Output directory (-d) and hosts per page (--results)"
+      },
+      "command": "eyewitness --web -f {{FILE}} -d {{OUTPUT}} --results 10 --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Hisobot katalogi va har bir sahifadagi hostlar sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Hisobot katalogi nomi."
+            },
+            {
+              "flag": "--results",
+              "desc": "Sahifadagi hostlar soni."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt -d /tmp/ew_res --results 10 --no-prompt"
+        },
+        "en": {
+          "summary": "Sets report output directory and hosts per report page.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Directory name for report output."
+            },
+            {
+              "flag": "--results",
+              "desc": "Hosts per page of report."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt -d /tmp/ew_res --results 10 --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQA6GEZ4HKEYPMYE33P",
+      "category": "reports-and-web-options",
+      "title": {
+        "uz": "Maxsus User-Agent (--user-agent) va farq chegarasi (--difference)",
+        "en": "Custom User-Agent (--user-agent) and difference threshold (--difference)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --user-agent \"Mozilla/5.0\" --difference 50 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "User-Agent va javob farqi chegarasini belgilaydi.",
+          "flags": [
+            {
+              "flag": "--user-agent",
+              "desc": "So'rov User-Agent satri."
+            },
+            {
+              "flag": "--difference",
+              "desc": "Farq chegarasi (standart 50)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --user-agent \"Mozilla/5.0\" --difference 50 -d /tmp/ew_ua --no-prompt"
+        },
+        "en": {
+          "summary": "Sets User-Agent string and response difference threshold.",
+          "flags": [
+            {
+              "flag": "--user-agent",
+              "desc": "User Agent for requests."
+            },
+            {
+              "flag": "--difference",
+              "desc": "Difference threshold (default 50)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --user-agent \"Mozilla/5.0\" --difference 50 -d /tmp/ew_ua --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQB50SHSS8ERFEF8Y4N",
+      "category": "reports-and-web-options",
+      "title": {
+        "uz": "Faqat belgilangan portlarni (--only-ports) skanerlash",
+        "en": "Scan exclusive ports only (--only-ports)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --only-ports 80,443,8080 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan portlar bo'yicha tekshiradi.",
+          "flags": [
+            {
+              "flag": "--only-ports",
+              "desc": "Faqat ishlatiladigan portlar."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/hosts.txt --only-ports 80,443,8080 -d /tmp/ew_only --no-prompt"
+        },
+        "en": {
+          "summary": "Restricts scanning to exclusive comma-separated ports.",
+          "flags": [
+            {
+              "flag": "--only-ports",
+              "desc": "Exclusive list of ports."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/hosts.txt --only-ports 80,443,8080 -d /tmp/ew_only --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQB9QVY6MY3WAY2K56R",
+      "category": "reports-and-web-options",
+      "title": {
+        "uz": "Qo'shimcha HTTP va HTTPS portlar (--add-http-ports, --add-https-ports)",
+        "en": "Add HTTP and HTTPS ports (--add-http-ports, --add-https-ports)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --add-http-ports 8018,8028 --add-https-ports 8443,9443 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha HTTP va HTTPS portlarni ro'yxatga qo'shadi.",
+          "flags": [
+            {
+              "flag": "--add-http-ports",
+              "desc": "Qo'shimcha HTTP portlar."
+            },
+            {
+              "flag": "--add-https-ports",
+              "desc": "Qo'shimcha HTTPS portlar."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/hosts.txt --add-http-ports 8018,8028 --add-https-ports 8443,9443 -d /tmp/ew_ports --no-prompt"
+        },
+        "en": {
+          "summary": "Adds extra HTTP and HTTPS ports to scan.",
+          "flags": [
+            {
+              "flag": "--add-http-ports",
+              "desc": "Additional HTTP ports."
+            },
+            {
+              "flag": "--add-https-ports",
+              "desc": "Additional HTTPS ports."
+            }
+          ],
+          "example": "eyewitness --web -f /tmp/hosts.txt --add-http-ports 8018,8028 --add-https-ports 8443,9443 -d /tmp/ew_ports --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQBXAT29FD5ZAF69CBD",
+      "category": "reports-and-web-options",
+      "title": {
+        "uz": "Selenium oynasini ko'rsatish (--show-selenium)",
+        "en": "Show Selenium display (--show-selenium)"
+      },
+      "command": "eyewitness --web --single http://{{DOMAIN}} --show-selenium -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Selenium brauzer oynasini ko'rsatgan holda ishlaydi.",
+          "flags": [
+            {
+              "flag": "--show-selenium",
+              "desc": "Selenium oynasini ko'rsatish."
+            }
+          ],
+          "example": "eyewitness --web --single http://example.com --show-selenium -d /tmp/ew_ui --no-prompt"
+        },
+        "en": {
+          "summary": "Displays the Selenium browser window during capture.",
+          "flags": [
+            {
+              "flag": "--show-selenium",
+              "desc": "Show display for selenium."
+            }
+          ],
+          "example": "eyewitness --web --single http://example.com --show-selenium -d /tmp/ew_ui --no-prompt"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQCGG96Z7BENAJRBRD9",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "Qo'shimcha cookie lar (--cookies) bilan tekshirish",
+        "en": "Capture with custom cookies (--cookies)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --cookies session=abc,auth=1 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP so'rovlarga cookie qiymatlarini qo'shadi.",
+          "flags": [
+            {
+              "flag": "--cookies",
+              "desc": "Qo'shimcha cookie lar (key1=value1,key2=value2)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --cookies session=abc,auth=1 -d /tmp/ew_cookies --no-prompt"
+        },
+        "en": {
+          "summary": "Adds extra cookies to web requests.",
+          "flags": [
+            {
+              "flag": "--cookies",
+              "desc": "Additional cookies (key1=value1,key2=value2)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --cookies session=abc,auth=1 -d /tmp/ew_cookies --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQCKNY597WKKQDR22S6",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "SOCKS5 proksi (--proxy-type socks5) orqali tekshirish",
+        "en": "Capture via SOCKS5 proxy (--proxy-type socks5)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --proxy-ip {{IP}} --proxy-port {{PORT}} --proxy-type socks5 -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni SOCKS5 proksi orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "--proxy-type",
+              "desc": "socks5 proksi turi."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --proxy-ip 127.0.0.1 --proxy-port 9050 --proxy-type socks5 -d /tmp/ew_socks5 --no-prompt"
+        },
+        "en": {
+          "summary": "Routes traffic through a SOCKS5 proxy.",
+          "flags": [
+            {
+              "flag": "--proxy-type",
+              "desc": "socks5 proxy type."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --proxy-ip 127.0.0.1 --proxy-port 9050 --proxy-type socks5 -d /tmp/ew_socks5 --no-prompt"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQCT1EPWPEW740D2NMD",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "HTTP proksi (--proxy-ip, --proxy-port, --proxy-type http) orqali tekshirish",
+        "en": "Capture via HTTP proxy (--proxy-ip, --proxy-port, --proxy-type http)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --proxy-ip {{IP}} --proxy-port {{PORT}} --proxy-type http -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlarni HTTP proksi orqali yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "--proxy-ip",
+              "desc": "Proksi IP manzili."
+            },
+            {
+              "flag": "--proxy-port",
+              "desc": "Proksi porti."
+            },
+            {
+              "flag": "--proxy-type",
+              "desc": "Proksi turi (socks5/http)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --proxy-ip 127.0.0.1 --proxy-port 8080 --proxy-type http -d /tmp/ew_http_p --no-prompt"
+        },
+        "en": {
+          "summary": "Routes traffic through an HTTP proxy.",
+          "flags": [
+            {
+              "flag": "--proxy-ip",
+              "desc": "IP of web proxy."
+            },
+            {
+              "flag": "--proxy-port",
+              "desc": "Port of web proxy."
+            },
+            {
+              "flag": "--proxy-type",
+              "desc": "Proxy type (socks5/http)."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --proxy-ip 127.0.0.1 --proxy-port 8080 --proxy-type http -d /tmp/ew_http_p --no-prompt"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQDME2DSCF8P56NAVJB",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "Oldingi sessiyani (--resume) davom ettirish",
+        "en": "Resume previous scan (--resume)"
+      },
+      "command": "eyewitness --web --resume {{FILE}} -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "ew.db baza fayli orqali to'xtagan skanerlashni davom ettiradi.",
+          "flags": [
+            {
+              "flag": "--resume",
+              "desc": "Davom ettirish uchun db fayli yo'li."
+            }
+          ],
+          "example": "eyewitness --web --resume /tmp/ew_out/ew.db -d /tmp/ew_out --no-prompt"
+        },
+        "en": {
+          "summary": "Resumes a scan using the saved database file.",
+          "flags": [
+            {
+              "flag": "--resume",
+              "desc": "Path to db file to resume."
+            }
+          ],
+          "example": "eyewitness --web --resume /tmp/ew_out/ew.db -d /tmp/ew_out --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQDR9SEY5BE4NGCG1ZA",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "Geckodriver log fayli yo'lini (--selenium-log-path) belgilash",
+        "en": "Set geckodriver log path (--selenium-log-path)"
+      },
+      "command": "eyewitness --web -f {{FILE}} --selenium-log-path {{FILE}} -d {{OUTPUT}} --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Selenium geckodriver log faylini belgilangan manzilga yozadi.",
+          "flags": [
+            {
+              "flag": "--selenium-log-path",
+              "desc": "Selenium geckodriver log fayli."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --selenium-log-path /tmp/geckodriver.log -d /tmp/ew_log --no-prompt"
+        },
+        "en": {
+          "summary": "Writes Selenium geckodriver logs to the specified file.",
+          "flags": [
+            {
+              "flag": "--selenium-log-path",
+              "desc": "Selenium geckodriver log path."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --selenium-log-path /tmp/geckodriver.log -d /tmp/ew_log --no-prompt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQEC1NQAVFVB24PBGXZ",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "Barcha asosiy parametrlarni birlashtirib ishga tushirish",
+        "en": "Full combined EyeWitness run"
+      },
+      "command": "eyewitness --web -f {{FILE}} --threads 5 --timeout 10 --jitter 1 --delay 1 --max-retries 2 --proxy-ip {{IP}} --proxy-port {{PORT}} --proxy-type http --cookies session=test --resolve --selenium-log-path {{FILE}} -d {{OUTPUT}} --results 25 --no-prompt",
+      "explanation": {
+        "uz": {
+          "summary": "Oqim, vaqt, proksi, cookie, resolve, log va hisobot parametrlarini birga qo'llaydi.",
+          "flags": [
+            {
+              "flag": "--threads / --timeout / --jitter / --delay / --max-retries",
+              "desc": "Oqim va vaqt sozlamalari."
+            },
+            {
+              "flag": "--proxy-ip / --proxy-port / --proxy-type",
+              "desc": "Proksi parametrlari."
+            },
+            {
+              "flag": "--cookies / --resolve / --selenium-log-path",
+              "desc": "Cookie, IP/host aniqlash va log."
+            },
+            {
+              "flag": "-d / --results / --no-prompt",
+              "desc": "Hisobot katalogi va chiqish sozlamalari."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --threads 5 --timeout 10 --jitter 1 --delay 1 --max-retries 2 --proxy-ip 127.0.0.1 --proxy-port 8080 --proxy-type http --cookies session=test --resolve --selenium-log-path /tmp/ew_gecko.log -d /tmp/ew_full --results 25 --no-prompt"
+        },
+        "en": {
+          "summary": "Combines threads, timing, proxy, cookies, resolution, logging, and report options.",
+          "flags": [
+            {
+              "flag": "--threads / --timeout / --jitter / --delay / --max-retries",
+              "desc": "Thread and timing options."
+            },
+            {
+              "flag": "--proxy-ip / --proxy-port / --proxy-type",
+              "desc": "Proxy options."
+            },
+            {
+              "flag": "--cookies / --resolve / --selenium-log-path",
+              "desc": "Cookies, resolution, and log path."
+            },
+            {
+              "flag": "-d / --results / --no-prompt",
+              "desc": "Report directory and output controls."
+            }
+          ],
+          "example": "eyewitness --web -f /root/urls.txt --threads 5 --timeout 10 --jitter 1 --delay 1 --max-retries 2 --proxy-ip 127.0.0.1 --proxy-port 8080 --proxy-type http --cookies session=test --resolve --selenium-log-path /tmp/ew_gecko.log -d /tmp/ew_full --results 25 --no-prompt"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQEC667ZZ4T5G53SSAS",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "Geckodriver host, port va log darajasi bilan ishga tushirish",
+        "en": "Run geckodriver with host, port, and log level"
+      },
+      "command": "geckodriver --host {{IP}} --port {{PORT}} --log info -vv > {{OUTPUT}} 2>&1",
+      "explanation": {
+        "uz": {
+          "summary": "Geckodriver WebDriver serverini ko'rsatilgan host, port va batafsil log bilan ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "--host",
+              "desc": "WebDriver server host IP."
+            },
+            {
+              "flag": "--port",
+              "desc": "WebDriver server porti."
+            },
+            {
+              "flag": "--log",
+              "desc": "Gecko log darajasi."
+            },
+            {
+              "flag": "-vv",
+              "desc": "Trace darajasidagi log."
+            }
+          ],
+          "example": "geckodriver --host 127.0.0.1 --port 4444 --log info -vv > /tmp/geckodriver_run.log 2>&1"
+        },
+        "en": {
+          "summary": "Starts geckodriver WebDriver server with host, port, and verbose trace logging.",
+          "flags": [
+            {
+              "flag": "--host",
+              "desc": "WebDriver server host IP."
+            },
+            {
+              "flag": "--port",
+              "desc": "WebDriver server port."
+            },
+            {
+              "flag": "--log",
+              "desc": "Gecko log level."
+            },
+            {
+              "flag": "-vv",
+              "desc": "Trace verbosity."
+            }
+          ],
+          "example": "geckodriver --host 127.0.0.1 --port 4444 --log info -vv > /tmp/geckodriver_run.log 2>&1"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96EWKQFY99CG59KGBP72SDR",
+      "category": "proxy-cookies-and-resume",
+      "title": {
+        "uz": "Geckodriver brauzer binary, profil va Marionette/WebSocket portlari",
+        "en": "Geckodriver with binary, profile root, and Marionette/WebSocket ports"
+      },
+      "command": "geckodriver -b {{FILE}} --profile-root {{FILE}} --marionette-host {{IP}} --marionette-port 2828 --websocket-port 9222 --log-no-truncate > {{OUTPUT}} 2>&1",
+      "explanation": {
+        "uz": {
+          "summary": "Firefox binary, profil katalogi va Marionette/WebSocket portlari bilan geckodriver ni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Firefox binary yo'li."
+            },
+            {
+              "flag": "--profile-root",
+              "desc": "Profil katalogi."
+            },
+            {
+              "flag": "--marionette-host / --marionette-port",
+              "desc": "Marionette host va port."
+            },
+            {
+              "flag": "--websocket-port",
+              "desc": "WebDriver BiDi WebSocket porti."
+            }
+          ],
+          "example": "geckodriver -b /usr/bin/firefox --profile-root /tmp/ff_profiles --marionette-host 127.0.0.1 --marionette-port 2828 --websocket-port 9222 --log-no-truncate > /tmp/gecko_ports.log 2>&1"
+        },
+        "en": {
+          "summary": "Runs geckodriver with custom Firefox binary, profile root, and Marionette/WebSocket ports.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Path to Firefox binary."
+            },
+            {
+              "flag": "--profile-root",
+              "desc": "Directory to create profiles."
+            },
+            {
+              "flag": "--marionette-host / --marionette-port",
+              "desc": "Marionette host and port."
+            },
+            {
+              "flag": "--websocket-port",
+              "desc": "WebDriver BiDi WebSocket port."
+            }
+          ],
+          "example": "geckodriver -b /usr/bin/firefox --profile-root /tmp/ff_profiles --marionette-host 127.0.0.1 --marionette-port 2828 --websocket-port 9222 --log-no-truncate > /tmp/gecko_ports.log 2>&1"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}
