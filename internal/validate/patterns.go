@@ -46,12 +46,26 @@ func IsAllowedIP(addr netip.Addr) bool {
 	return false
 }
 
+// inLongerNumberChain reports whether text[start:end] is a piece of a longer
+// dotted-number sequence (more than four numeric labels, e.g. an SNMP OID).
+func inLongerNumberChain(text string, start, end int) bool {
+	isDigit := func(b byte) bool { return b >= '0' && b <= '9' }
+	if end+1 < len(text) && text[end] == '.' && isDigit(text[end+1]) {
+		return true
+	}
+	return start >= 2 && text[start-1] == '.' && isDigit(text[start-2])
+}
+
 // FindDisallowedIPs returns every IP literal in text that is not in the
 // SPEC §15.3 allow-list (E_REAL_IP candidates).
 func FindDisallowedIPs(text string) []string {
 	var found []string
 	seen := map[string]bool{}
-	for _, m := range ipv4Candidate.FindAllString(text, -1) {
+	for _, loc := range ipv4Candidate.FindAllStringIndex(text, -1) {
+		m := text[loc[0]:loc[1]]
+		if inLongerNumberChain(text, loc[0], loc[1]) {
+			continue // part of an SNMP OID such as .1.3.6.1.2.1.1.5.0, not an address
+		}
 		addr, err := netip.ParseAddr(m)
 		if err != nil || IsAllowedIP(addr) || seen[m] {
 			continue
