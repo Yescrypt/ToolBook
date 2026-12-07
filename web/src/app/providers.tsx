@@ -11,7 +11,7 @@ import { ThemeProvider } from '@/lib/theme';
 import { I18nProvider } from '@/lib/i18n';
 import { ToastProvider } from '@/components/ui/Toast';
 import { AppShell } from '@/components/AppShell';
-import { DisclaimerModal } from '@/components/DisclaimerModal';
+import { Intro } from '@/components/Intro';
 
 export function Providers({ children }: { children: ReactNode }) {
   // Created once per mount (not module scope) so each client gets its own
@@ -35,7 +35,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <I18nProvider>
           <ToastProvider>
             <AppShell>{children}</AppShell>
-            <DisclaimerModal />
+            <Intro />
           </ToastProvider>
         </I18nProvider>
       </ThemeProvider>
