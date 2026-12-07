@@ -1,0 +1,1774 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "goshs",
+    "name": "goshs",
+    "section": "basic",
+    "description": {
+      "uz": "goshs — bu Go tilida yozilgan ko'p protokolli HTTP, WebDAV, FTP/SFTP, TFTP, SMB, LDAP, DNS va SMTP server hamda diagnostika vositasi. U TLS sertifikatlar, asosiy yoki sertifikat autentifikatsiyasi, IP cheklovlari, webhook bildirishnomalari va shablonlash parametrlarini boshqarish imkonini beradi. Xavfsizlik auditi davomida mutaxassislar fayl almashinuvi nazoratlari, protokol xatti-harakati va tarmoq loglarini tekshirishda foydalanadilar.",
+      "en": "goshs is a Go-based multi-protocol HTTP, WebDAV, FTP/SFTP, TFTP, SMB, LDAP, DNS, and SMTP server and inspection utility. It provides options for TLS certificates, basic or certificate authentication, IP allowlists, webhooks, and template rendering during network assessments. Security assessors use it to review file-transfer controls, protocol behavior, and service telemetry."
+    },
+    "homepage": "https://www.kali.org/tools/goshs/#goshs-1",
+    "repo": "https://github.com/patrickhener/goshs",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install goshs -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "auth-and-tls",
+      "order": 10,
+      "name": {
+        "uz": "Autentifikatsiya va TLS",
+        "en": "Authentication and TLS"
+      }
+    },
+    {
+      "slug": "http-and-webdav",
+      "order": 10,
+      "name": {
+        "uz": "HTTP va WebDAV sozlamalari",
+        "en": "HTTP and WebDAV Options"
+      }
+    },
+    {
+      "slug": "extra-services",
+      "order": 20,
+      "name": {
+        "uz": "Qo'shimcha servislar",
+        "en": "Additional Services"
+      }
+    },
+    {
+      "slug": "tls-and-auth",
+      "order": 20,
+      "name": {
+        "uz": "TLS, autentifikatsiya va cheklovlar",
+        "en": "TLS, Auth, and Restrictions"
+      }
+    },
+    {
+      "slug": "protocols-and-collaboration",
+      "order": 30,
+      "name": {
+        "uz": "Qo'shimcha protokollar va webhook",
+        "en": "Extra Protocols and Webhooks"
+      }
+    },
+    {
+      "slug": "runtime-and-cli",
+      "order": 30,
+      "name": {
+        "uz": "Ishlash va CLI parametrlari",
+        "en": "Runtime and CLI Options"
+      }
+    },
+    {
+      "slug": "config-and-diagnostics",
+      "order": 40,
+      "name": {
+        "uz": "Konfiguratsiya va diagnostika",
+        "en": "Config and Diagnostics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96BMSXMJ8GE0C5TF2HVKHTV",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "IP (-i), port (-p) va katalog (-d) bilan HTTP server",
+        "en": "Start HTTP server with IP (-i), port (-p), and directory (-d)"
+      },
+      "command": "goshs -i {{IP}} -p {{PORT}} -d {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tinglash IP manzili, porti va ildiz katalogini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "IP yoki interfeys."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port."
+            },
+            {
+              "flag": "-d",
+              "desc": "Web root katalogi."
+            }
+          ],
+          "example": "goshs -i 10.10.14.5 -p 8080 -d /tmp/share"
+        },
+        "en": {
+          "summary": "Configures bind IP, listening port, and web root directory.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "IP or interface."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port."
+            },
+            {
+              "flag": "-d",
+              "desc": "Web root path."
+            }
+          ],
+          "example": "goshs -i 10.10.14.5 -p 8080 -d /tmp/share"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXMR372RRHGRJHWCQ29",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "Standart parametrlar bilan HTTP serverni ishga tushirish",
+        "en": "Start HTTP server with default options"
+      },
+      "command": "goshs",
+      "explanation": {
+        "uz": {
+          "summary": "Standart IP va 8000-portda HTTP serverni ishga tushiradi.",
+          "example": "goshs"
+        },
+        "en": {
+          "summary": "Starts the HTTP server on default interface and port 8000.",
+          "example": "goshs"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXN9NBZ4Y2EWKWRWMKP",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "WebDAV (-w) va WebDAV porti (-wp) bilan ishga tushirish",
+        "en": "Enable WebDAV (-w) on custom port (-wp)"
+      },
+      "command": "goshs -w -wp {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP bilan birga WebDAV protokolini ko'rsatilgan portda faollashtiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "WebDAV rejimini yoqadi."
+            },
+            {
+              "flag": "-wp",
+              "desc": "WebDAV porti."
+            }
+          ],
+          "example": "goshs -w -wp 8001"
+        },
+        "en": {
+          "summary": "Serves files using WebDAV on a specified port.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Enable WebDAV."
+            },
+            {
+              "flag": "-wp",
+              "desc": "WebDAV port."
+            }
+          ],
+          "example": "goshs -w -wp 8001"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXPGT6AWB1C4YY4NEHN",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "Faqat yuklash (-uo), katalog (-uf) va hajm cheklovi (-mu)",
+        "en": "Upload-only (-uo) with folder (-uf) and size limit (-mu)"
+      },
+      "command": "goshs -uo -uf {{FILE}} -mu 10485760",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat yuklash rejimini yoqib, yuklash katalogi va maksimal hajmni (baytda) belgilaydi.",
+          "flags": [
+            {
+              "flag": "-uo",
+              "desc": "Upload-only rejimi."
+            },
+            {
+              "flag": "-uf",
+              "desc": "Yuklash katalogi."
+            },
+            {
+              "flag": "-mu",
+              "desc": "Maksimal yuklash hajmi (bayt)."
+            }
+          ],
+          "example": "goshs -uo -uf /tmp/uploads -mu 10485760"
+        },
+        "en": {
+          "summary": "Enables upload-only mode with target directory and byte size cap.",
+          "flags": [
+            {
+              "flag": "-uo",
+              "desc": "Upload-only mode."
+            },
+            {
+              "flag": "-uf",
+              "desc": "Upload folder."
+            },
+            {
+              "flag": "-mu",
+              "desc": "Max upload bytes."
+            }
+          ],
+          "example": "goshs -uo -uf /tmp/uploads -mu 10485760"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXPVWH8ZVPZ02003HJK",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "Faqat o'qish (-ro) va o'chirishni taqiqlash (-nd) rejimi",
+        "en": "Read-only mode (-ro) with delete disabled (-nd)"
+      },
+      "command": "goshs -ro -nd",
+      "explanation": {
+        "uz": {
+          "summary": "Yuklab olishni cheklab, fayl yuklash va o'chirish amallarini bloklaydi.",
+          "flags": [
+            {
+              "flag": "-ro",
+              "desc": "Read-only rejimi."
+            },
+            {
+              "flag": "-nd",
+              "desc": "O'chirishni o'chiradi."
+            }
+          ],
+          "example": "goshs -ro -nd"
+        },
+        "en": {
+          "summary": "Disables uploads and file deletion for read-only serving.",
+          "flags": [
+            {
+              "flag": "-ro",
+              "desc": "Read-only mode."
+            },
+            {
+              "flag": "-nd",
+              "desc": "Disable delete."
+            }
+          ],
+          "example": "goshs -ro -nd"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXQEEVE5CRVMTVKT8KT",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "Chatni o'chirish (-nc), saqlash (-pc) va rasm saqlash (-pci)",
+        "en": "Chat persistence (-pc, -pci) or disable chat (-nc)"
+      },
+      "command": "goshs -pc -pci -nc",
+      "explanation": {
+        "uz": {
+          "summary": "Team chat loglash va o'chirish bayroqlarini boshqarish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Chatni o'chiradi."
+            },
+            {
+              "flag": "-pc",
+              "desc": "Chatni diskka saqlaydi."
+            },
+            {
+              "flag": "-pci",
+              "desc": "Chat rasmlarini diskka yozadi."
+            }
+          ],
+          "example": "goshs -pc -pci"
+        },
+        "en": {
+          "summary": "Controls chat logging, image persistence, or disabling chat.",
+          "flags": [
+            {
+              "flag": "-nc",
+              "desc": "Disable chat."
+            },
+            {
+              "flag": "-pc",
+              "desc": "Persist chat."
+            },
+            {
+              "flag": "-pci",
+              "desc": "Persist chat images."
+            }
+          ],
+          "example": "goshs -pc -pci"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXRQBN8XJ9HKDBWJMG9",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "Shablonlash (--template va --tpl-var) bilan ishga tushirish",
+        "en": "Start with payload templating (--template and --tpl-var)"
+      },
+      "command": "goshs -i {{IP}} --template --tpl-var LPORT={{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "?tpl so'rovlarida shablon o'zgaruvchilarini render qilishni yoqadi.",
+          "flags": [
+            {
+              "flag": "--template",
+              "desc": "Shablon o'zgaruvchilarini render qiladi."
+            },
+            {
+              "flag": "--tpl-var",
+              "desc": "KALIT=QIYMAT shablon o'zgaruvchisi."
+            }
+          ],
+          "example": "goshs -i 10.10.14.5 --template --tpl-var LPORT=4444"
+        },
+        "en": {
+          "summary": "Enables rendering of template placeholders with supplied key-value variables.",
+          "flags": [
+            {
+              "flag": "--template",
+              "desc": "Render template variables."
+            },
+            {
+              "flag": "--tpl-var",
+              "desc": "Template variable KEY=VALUE."
+            }
+          ],
+          "example": "goshs -i 10.10.14.5 --template --tpl-var LPORT=4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXRZ5B0RT5F1PKY0WCC",
+      "category": "http-and-webdav",
+      "title": {
+        "uz": "Invisible (-I), silent (-si), embedded (-e) va tunnel (-t)",
+        "en": "Invisible (-I), silent (-si), embedded (-e), and tunnel (-t) options"
+      },
+      "command": "goshs -si -e -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katalog ro'yxatisiz, ichki fayllar bilan ishga tushiradi va chiqishni faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-si",
+              "desc": "Katalog ro'yxatisiz ishlaydi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Ichki fayllarni ko'rsatadi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqishni log fayliga yozadi."
+            }
+          ],
+          "example": "goshs -si -e -o goshs.log"
+        },
+        "en": {
+          "summary": "Runs without directory listing, shows embedded files, and writes output log.",
+          "flags": [
+            {
+              "flag": "-si",
+              "desc": "No dir listing."
+            },
+            {
+              "flag": "-e",
+              "desc": "Embedded files."
+            },
+            {
+              "flag": "-o",
+              "desc": "Write output to logfile."
+            }
+          ],
+          "example": "goshs -si -e -o goshs.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXSWSR88GMG2WF2EZNR",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "TLS (-s) va self-signed sertifikat (-ss) bilan ishga tushirish",
+        "en": "Start HTTPS with TLS (-s) and self-signed cert (-ss)"
+      },
+      "command": "goshs -s -ss -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik self-signed sertifikat yordamida TLS/HTTPS serverni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TLS yoqadi."
+            },
+            {
+              "flag": "-ss",
+              "desc": "Self-signed sertifikat ishlatadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port."
+            }
+          ],
+          "example": "goshs -s -ss -p 8443"
+        },
+        "en": {
+          "summary": "Starts a TLS-enabled server using a generated self-signed certificate.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Use TLS."
+            },
+            {
+              "flag": "-ss",
+              "desc": "Self-signed certificate."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port."
+            }
+          ],
+          "example": "goshs -s -ss -p 8443"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXT6BW9BEA82HJRGW7V",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Maxsus sertifikat (-sc), kalit (-sk) va PKCS12 (-p12) sozlamalari",
+        "en": "Use custom cert (-sc), key (-sk), or PKCS12 (-p12)"
+      },
+      "command": "goshs -s -sc {{FILE}} -sk {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan sertifikat va shaxsiy kalit fayllari bilan HTTPS serverni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TLS yoqadi."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Server sertifikat fayli."
+            },
+            {
+              "flag": "-sk",
+              "desc": "Server kalit fayli."
+            }
+          ],
+          "example": "goshs -s -sc cert.pem -sk key.pem"
+        },
+        "en": {
+          "summary": "Configures TLS using specified certificate and private key files.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Use TLS."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Server certificate path."
+            },
+            {
+              "flag": "-sk",
+              "desc": "Server key path."
+            }
+          ],
+          "example": "goshs -s -sc cert.pem -sk key.pem"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXVNXMBXDK6R3RM6DJY",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Let's Encrypt (-sl, -sld, -sle, -slh, -slt) bilan TLS sozlash",
+        "en": "Configure TLS with Let's Encrypt (-sl, -sld, -sle)"
+      },
+      "command": "goshs -s -sl -sle admin@{{DOMAIN}} -sld {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen va elektron pochta orqali Let's Encrypt sertifikat sozlamasini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "TLS yoqadi."
+            },
+            {
+              "flag": "-sl",
+              "desc": "Let's Encrypt xizmatini yoqadi."
+            },
+            {
+              "flag": "-sle",
+              "desc": "Let's Encrypt email."
+            },
+            {
+              "flag": "-sld",
+              "desc": "Domen(lar) ro'yxati."
+            }
+          ],
+          "example": "goshs -s -sl -sle admin@example.com -sld example.com"
+        },
+        "en": {
+          "summary": "Requests certificates via Let's Encrypt for the given email and domain list.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Use TLS."
+            },
+            {
+              "flag": "-sl",
+              "desc": "Use Let's Encrypt."
+            },
+            {
+              "flag": "-sle",
+              "desc": "Let's Encrypt email."
+            },
+            {
+              "flag": "-sld",
+              "desc": "Comma-separated domains."
+            }
+          ],
+          "example": "goshs -s -sl -sle admin@example.com -sld example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXW1ZMYJMPD123V3100",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Basic Auth (-b), CA autentifikatsiyasi (-ca) va parol xeshlash (-H)",
+        "en": "Basic auth (-b), client CA auth (-ca), and password hash (-H)"
+      },
+      "command": "goshs -b 'audituser:ChangeMe123!' -s -ss",
+      "explanation": {
+        "uz": {
+          "summary": "Basic autentifikatsiya va TLS bilan kirishni himoyalaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Basic auth (foydalanuvchi:parol)."
+            },
+            {
+              "flag": "-ca",
+              "desc": "CA sertifikat autentifikatsiyasi."
+            },
+            {
+              "flag": "-H",
+              "desc": "Parolni xeshlash."
+            }
+          ],
+          "example": "goshs -b 'audituser:ChangeMe123!' -s -ss"
+        },
+        "en": {
+          "summary": "Protects access with basic authentication over TLS.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Basic auth (user:pass)."
+            },
+            {
+              "flag": "-ca",
+              "desc": "CA certificate auth."
+            },
+            {
+              "flag": "-H",
+              "desc": "Hash password."
+            }
+          ],
+          "example": "goshs -b 'audituser:ChangeMe123!' -s -ss"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXX6XBEGWHCGVFVAYNG",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "IP oq ro'yxati (-ipw) va ishonchli proxy ro'yxati (-tpw)",
+        "en": "Restrict access with IP whitelist (-ipw) and proxy whitelist (-tpw)"
+      },
+      "command": "goshs -ipw {{IP}} -tpw 127.0.0.1",
+      "explanation": {
+        "uz": {
+          "summary": "Ruxsat etilgan IP va ishonchli proxy manzillar ro'yxatini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-ipw",
+              "desc": "Ruxsat etilgan IP ro'yxati."
+            },
+            {
+              "flag": "-tpw",
+              "desc": "Ishonchli proxy ro'yxati."
+            }
+          ],
+          "example": "goshs -ipw 10.10.14.5 -tpw 127.0.0.1"
+        },
+        "en": {
+          "summary": "Limits client access to whitelisted IPs and trusted proxies.",
+          "flags": [
+            {
+              "flag": "-ipw",
+              "desc": "IP whitelist."
+            },
+            {
+              "flag": "-tpw",
+              "desc": "Trusted proxy whitelist."
+            }
+          ],
+          "example": "goshs -ipw 10.10.14.5 -tpw 127.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXXMYDQR0E7NT2YRNQF",
+      "category": "protocols-and-collaboration",
+      "title": {
+        "uz": "FTP/SFTP (-ftp, -ftp-port, -ftp-sftp, -fkf, -fhk) serverini ishga tushirish",
+        "en": "Start FTP/SFTP server (-ftp, -ftp-port, -ftp-sftp)"
+      },
+      "command": "goshs -ftp -ftp-port 2121 -ftp-sftp",
+      "explanation": {
+        "uz": {
+          "summary": "FTP yoki SFTP fayl server modulini belgilangan portda faollashtiradi.",
+          "flags": [
+            {
+              "flag": "-ftp",
+              "desc": "FTP/SFTP serverni yoqadi."
+            },
+            {
+              "flag": "-ftp-port",
+              "desc": "FTP/SFTP porti."
+            },
+            {
+              "flag": "-ftp-sftp",
+              "desc": "SFTP rejimiga o'tkazadi."
+            }
+          ],
+          "example": "goshs -ftp -ftp-port 2121 -ftp-sftp"
+        },
+        "en": {
+          "summary": "Activates FTP or SFTP file transfer capabilities on a given port.",
+          "flags": [
+            {
+              "flag": "-ftp",
+              "desc": "Enable FTP/SFTP."
+            },
+            {
+              "flag": "-ftp-port",
+              "desc": "FTP/SFTP port."
+            },
+            {
+              "flag": "-ftp-sftp",
+              "desc": "Switch to SFTP."
+            }
+          ],
+          "example": "goshs -ftp -ftp-port 2121 -ftp-sftp"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXY7GWH9WDWVEZ95GRJ",
+      "category": "protocols-and-collaboration",
+      "title": {
+        "uz": "TFTP (-tftp, -tftp-port) va SMB (-smb, -smb-port, -smb-domain, -smb-share)",
+        "en": "Enable TFTP (-tftp) and SMB (-smb) servers"
+      },
+      "command": "goshs -tftp -tftp-port 69 -smb -smb-port 445",
+      "explanation": {
+        "uz": {
+          "summary": "TFTP va SMB server modullarini ko'rsatilgan portlarda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-tftp",
+              "desc": "TFTP serverni yoqadi."
+            },
+            {
+              "flag": "-tftp-port",
+              "desc": "TFTP porti."
+            },
+            {
+              "flag": "-smb",
+              "desc": "SMB serverni yoqadi."
+            },
+            {
+              "flag": "-smb-port",
+              "desc": "SMB porti."
+            }
+          ],
+          "example": "goshs -tftp -tftp-port 69 -smb -smb-port 445"
+        },
+        "en": {
+          "summary": "Starts TFTP and SMB server listeners on configured ports.",
+          "flags": [
+            {
+              "flag": "-tftp",
+              "desc": "Enable TFTP."
+            },
+            {
+              "flag": "-tftp-port",
+              "desc": "TFTP port."
+            },
+            {
+              "flag": "-smb",
+              "desc": "Enable SMB."
+            },
+            {
+              "flag": "-smb-port",
+              "desc": "SMB port."
+            }
+          ],
+          "example": "goshs -tftp -tftp-port 69 -smb -smb-port 445"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSXZR1S7TKKSZ1GNW1RH",
+      "category": "protocols-and-collaboration",
+      "title": {
+        "uz": "LDAP (-ldap, -ldap-port, -ldap-jndi, -ldap-jndi-base) serverini yoqish",
+        "en": "Start LDAP server (-ldap, -ldap-port, -ldap-jndi)"
+      },
+      "command": "goshs -ldap -ldap-port 389",
+      "explanation": {
+        "uz": {
+          "summary": "LDAP tinglovchi modulini ko'rsatilgan portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-ldap",
+              "desc": "LDAP serverni yoqadi."
+            },
+            {
+              "flag": "-ldap-port",
+              "desc": "LDAP porti."
+            }
+          ],
+          "example": "goshs -ldap -ldap-port 389"
+        },
+        "en": {
+          "summary": "Activates the LDAP listener on the specified port.",
+          "flags": [
+            {
+              "flag": "-ldap",
+              "desc": "Enable LDAP server."
+            },
+            {
+              "flag": "-ldap-port",
+              "desc": "LDAP port."
+            }
+          ],
+          "example": "goshs -ldap -ldap-port 389"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSY1J668HCAD1874WK52",
+      "category": "protocols-and-collaboration",
+      "title": {
+        "uz": "DNS (-dns, -dns-port, -dns-ip) va SMTP (-smtp, -smtp-port, -smtp-domain)",
+        "en": "Enable DNS (-dns) and SMTP (-smtp) servers"
+      },
+      "command": "goshs -dns -dns-port 8053 -dns-ip {{IP}} -smtp -smtp-port 2525",
+      "explanation": {
+        "uz": {
+          "summary": "DNS va SMTP server modullarini port va javob parametrlari bilan ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-dns",
+              "desc": "DNS serverni yoqadi."
+            },
+            {
+              "flag": "-dns-port",
+              "desc": "DNS porti."
+            },
+            {
+              "flag": "-dns-ip",
+              "desc": "DNS javob IP manzili."
+            },
+            {
+              "flag": "-smtp",
+              "desc": "SMTP serverni yoqadi."
+            }
+          ],
+          "example": "goshs -dns -dns-port 8053 -dns-ip 127.0.0.1 -smtp -smtp-port 2525"
+        },
+        "en": {
+          "summary": "Enables DNS and SMTP server modules with custom ports and reply IP.",
+          "flags": [
+            {
+              "flag": "-dns",
+              "desc": "Enable DNS server."
+            },
+            {
+              "flag": "-dns-port",
+              "desc": "DNS port."
+            },
+            {
+              "flag": "-dns-ip",
+              "desc": "DNS reply IP."
+            },
+            {
+              "flag": "-smtp",
+              "desc": "Enable SMTP server."
+            }
+          ],
+          "example": "goshs -dns -dns-port 8053 -dns-ip 127.0.0.1 -smtp -smtp-port 2525"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSY20B2KTKJ5Y1BCRGMX",
+      "category": "protocols-and-collaboration",
+      "title": {
+        "uz": "Webhook (-W, -Wu, -We, -Wp) bildirishnomalarini sozlash",
+        "en": "Configure webhooks (-W, -Wu, -We, -Wp)"
+      },
+      "command": "goshs -W -Wu \"https://{{DOMAIN}}/hook\" -We upload,download -Wp Slack",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan hodisalar uchun webhook bildirishnoma URL va provayderini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Webhook yoqadi."
+            },
+            {
+              "flag": "-Wu",
+              "desc": "Webhook URL."
+            },
+            {
+              "flag": "-We",
+              "desc": "Hodisalar ro'yxati."
+            },
+            {
+              "flag": "-Wp",
+              "desc": "Webhook provayderi."
+            }
+          ],
+          "example": "goshs -W -Wu \"https://hooks.example.com/hook\" -We upload,download -Wp Slack"
+        },
+        "en": {
+          "summary": "Sends notifications for selected events to a webhook endpoint.",
+          "flags": [
+            {
+              "flag": "-W",
+              "desc": "Enable webhook."
+            },
+            {
+              "flag": "-Wu",
+              "desc": "Webhook URL."
+            },
+            {
+              "flag": "-We",
+              "desc": "Events list."
+            },
+            {
+              "flag": "-Wp",
+              "desc": "Webhook provider."
+            }
+          ],
+          "example": "goshs -W -Wu \"https://hooks.example.com/hook\" -We upload,download -Wp Slack"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSY3992394GRBR1WGQ5B",
+      "category": "config-and-diagnostics",
+      "title": {
+        "uz": "Konfiguratsiya fayli (-C) va namunaviy konfig (-P) chiqarish",
+        "en": "Load config file (-C) or print sample config (-P)"
+      },
+      "command": "goshs -P > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Namunaviy konfiguratsiyani faylga chiqaradi yoki -C bilan konfiguratsiya yuklaydi.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Namunaviy konfig chiqaradi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Konfiguratsiya fayli yo'li."
+            }
+          ],
+          "example": "goshs -P > config.yaml"
+        },
+        "en": {
+          "summary": "Exports a sample configuration file or loads one via -C.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Print sample config."
+            },
+            {
+              "flag": "-C",
+              "desc": "Config file path."
+            }
+          ],
+          "example": "goshs -P > config.yaml"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BMSY4Q5E8G92J897Q9PHM",
+      "category": "config-and-diagnostics",
+      "title": {
+        "uz": "TTL (--ttl), TUI (--tui), verbose (-V), versiya (-v) va yordam (-h)",
+        "en": "TTL (--ttl), TUI (--tui), verbose (-V), version (-v), and help (-h)"
+      },
+      "command": "goshs -V --ttl 30m -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil loglash va belgilangan vaqt (TTL) bilan ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Verbose loglash."
+            },
+            {
+              "flag": "--ttl",
+              "desc": "Avto-yakunlash vaqti."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port."
+            }
+          ],
+          "example": "goshs -V --ttl 30m -p 8000"
+        },
+        "en": {
+          "summary": "Starts with verbose logging and an expiration timer.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Verbose log output."
+            },
+            {
+              "flag": "--ttl",
+              "desc": "Self-destruct duration."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port."
+            }
+          ],
+          "example": "goshs -V --ttl 30m -p 8000"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HCFB9CM7GFXRV61WF5",
+      "category": "auth-and-tls",
+      "title": {
+        "uz": "ACL uchun parol xeshi (-H) yaratish",
+        "en": "Generate password hash for ACLs (-H)"
+      },
+      "command": "goshs -H",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl asosidagi kirish nazorati uchun parol xeshini yaratadi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Parolni xeshlash."
+            }
+          ],
+          "example": "goshs -H"
+        },
+        "en": {
+          "summary": "Produces a hashed password value for ACL configuration.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Hash password."
+            }
+          ],
+          "example": "goshs -H"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HCQ0NH2YFYM1RTA676",
+      "category": "auth-and-tls",
+      "title": {
+        "uz": "Bo'sh foydalanuvchi bilan Basic Auth (-b)",
+        "en": "Basic auth with empty username (-b)"
+      },
+      "command": "goshs -b ':ChangeMe123!' -s -ss",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchi nomisiz parol asosida TLS himoyali kirishni yoqadi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Basic auth (:parol)."
+            },
+            {
+              "flag": "-s",
+              "desc": "TLS yoqadi."
+            },
+            {
+              "flag": "-ss",
+              "desc": "Self-signed sertifikat."
+            }
+          ],
+          "example": "goshs -b ':ChangeMe123!' -s -ss"
+        },
+        "en": {
+          "summary": "Enables password-only basic authentication over TLS.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Basic auth (:pass)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Use TLS."
+            },
+            {
+              "flag": "-ss",
+              "desc": "Self-signed cert."
+            }
+          ],
+          "example": "goshs -b ':ChangeMe123!' -s -ss"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HCZRHPZJJ38V4CQ1JJ",
+      "category": "auth-and-tls",
+      "title": {
+        "uz": "CA sertifikat (-ca) bilan autentifikatsiya",
+        "en": "Client certificate auth via CA (-ca)"
+      },
+      "command": "goshs -s -sc {{FILE}} -sk {{FILE}} -ca {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Klient sertifikatlarini tekshirish uchun CA sertifikatini ulaydi.",
+          "flags": [
+            {
+              "flag": "-ca",
+              "desc": "CA sertifikat fayli."
+            }
+          ],
+          "example": "goshs -s -sc cert.pem -sk key.pem -ca ca.pem"
+        },
+        "en": {
+          "summary": "Requires client certificate verification against a CA certificate.",
+          "flags": [
+            {
+              "flag": "-ca",
+              "desc": "CA certificate path."
+            }
+          ],
+          "example": "goshs -s -sc cert.pem -sk key.pem -ca ca.pem"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HD4C6AQQNP455QCBHP",
+      "category": "auth-and-tls",
+      "title": {
+        "uz": "PKCS12 (-p12) sertifikat bilan TLS ishga tushirish",
+        "en": "Start TLS server with PKCS12 (-p12)"
+      },
+      "command": "goshs -s -p12 {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "PKCS12 formatidagi sertifikat fayli bilan TLS serverni ochadi.",
+          "flags": [
+            {
+              "flag": "-p12",
+              "desc": "Server p12 fayli."
+            }
+          ],
+          "example": "goshs -s -p12 server.p12"
+        },
+        "en": {
+          "summary": "Configures TLS using a PKCS12 bundle file.",
+          "flags": [
+            {
+              "flag": "-p12",
+              "desc": "Server p12 path."
+            }
+          ],
+          "example": "goshs -s -p12 server.p12"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HDH3GVWSCH0303BX9A",
+      "category": "auth-and-tls",
+      "title": {
+        "uz": "Bo'sh parolli PKCS12 (-p12 -p12np) bilan TLS",
+        "en": "TLS with passwordless PKCS12 (-p12 -p12np)"
+      },
+      "command": "goshs -s -p12 {{FILE}} -p12np",
+      "explanation": {
+        "uz": {
+          "summary": "Parolsiz PKCS12 sertifikat bilan TLS ulanishni sozlaydi.",
+          "flags": [
+            {
+              "flag": "-p12np",
+              "desc": "Bo'sh parolli p12."
+            }
+          ],
+          "example": "goshs -s -p12 nopass.p12 -p12np"
+        },
+        "en": {
+          "summary": "Loads a PKCS12 bundle that uses an empty password.",
+          "flags": [
+            {
+              "flag": "-p12np",
+              "desc": "Empty p12 password."
+            }
+          ],
+          "example": "goshs -s -p12 nopass.p12 -p12np"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HE6SKX21A4SAZMMENX",
+      "category": "extra-services",
+      "title": {
+        "uz": "SFTP kalit fayllari (-fkf, -fhk) bilan server",
+        "en": "SFTP server with key files (-fkf, -fhk)"
+      },
+      "command": "goshs -ftp -ftp-sftp -ftp-port 2121 -fkf {{FILE}} -fhk {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "SFTP rejimida authorized_keys va host kalit fayllari bilan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-fkf",
+              "desc": "Authorized_keys fayli."
+            },
+            {
+              "flag": "-fhk",
+              "desc": "SSH host kalit fayli."
+            }
+          ],
+          "example": "goshs -ftp -ftp-sftp -ftp-port 2121 -fkf auth_keys -fhk host_key"
+        },
+        "en": {
+          "summary": "Configures SFTP using authorized_keys and host key files.",
+          "flags": [
+            {
+              "flag": "-fkf",
+              "desc": "Authorized keys file."
+            },
+            {
+              "flag": "-fhk",
+              "desc": "Host key file."
+            }
+          ],
+          "example": "goshs -ftp -ftp-sftp -ftp-port 2121 -fkf auth_keys -fhk host_key"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HEMEY1KVJXTX34H64K",
+      "category": "auth-and-tls",
+      "title": {
+        "uz": "Let's Encrypt HTTP (-slh) va TLS (-slt) portlarini belgilash",
+        "en": "Set Let's Encrypt HTTP (-slh) and TLS (-slt) ports"
+      },
+      "command": "goshs -s -sl -sle admin@{{DOMAIN}} -sld {{DOMAIN}} -slh 80 -slt 443",
+      "explanation": {
+        "uz": {
+          "summary": "Let's Encrypt tekshiruvlari uchun HTTP va TLS portlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-slh",
+              "desc": "HTTP challenge porti."
+            },
+            {
+              "flag": "-slt",
+              "desc": "TLS challenge porti."
+            }
+          ],
+          "example": "goshs -s -sl -sle admin@example.com -sld example.com -slh 80 -slt 443"
+        },
+        "en": {
+          "summary": "Specifies challenge ports for Let's Encrypt verification.",
+          "flags": [
+            {
+              "flag": "-slh",
+              "desc": "HTTP challenge port."
+            },
+            {
+              "flag": "-slt",
+              "desc": "TLS challenge port."
+            }
+          ],
+          "example": "goshs -s -sl -sle admin@example.com -sld example.com -slh 80 -slt 443"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HFQCXEEQDCJ5AHCFVW",
+      "category": "extra-services",
+      "title": {
+        "uz": "SMB domen (-smb-domain) va ulashma (-smb-share) sozlamasi",
+        "en": "SMB domain (-smb-domain) and share (-smb-share) options"
+      },
+      "command": "goshs -smb -smb-port 445 -smb-domain WORKGROUP -smb-share share",
+      "explanation": {
+        "uz": {
+          "summary": "SMB server uchun domen va ulashma nomini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-smb-domain",
+              "desc": "SMB domeni."
+            },
+            {
+              "flag": "-smb-share",
+              "desc": "SMB ulashma nomi."
+            }
+          ],
+          "example": "goshs -smb -smb-port 445 -smb-domain WORKGROUP -smb-share share"
+        },
+        "en": {
+          "summary": "Sets domain and share names for the SMB listener.",
+          "flags": [
+            {
+              "flag": "-smb-domain",
+              "desc": "SMB domain."
+            },
+            {
+              "flag": "-smb-share",
+              "desc": "SMB share."
+            }
+          ],
+          "example": "goshs -smb -smb-port 445 -smb-domain WORKGROUP -smb-share share"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HFYYA1G1RF7J86CKRW",
+      "category": "extra-services",
+      "title": {
+        "uz": "SMTP domen (-smtp-domain) parametrini belgilash",
+        "en": "Set SMTP domain option (-smtp-domain)"
+      },
+      "command": "goshs -smtp -smtp-port 2525 -smtp-domain {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "SMTP server uchun domen nomini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-smtp-domain",
+              "desc": "SMTP domeni."
+            }
+          ],
+          "example": "goshs -smtp -smtp-port 2525 -smtp-domain mail.example.com"
+        },
+        "en": {
+          "summary": "Configures the domain name for the SMTP server.",
+          "flags": [
+            {
+              "flag": "-smtp-domain",
+              "desc": "SMTP domain."
+            }
+          ],
+          "example": "goshs -smtp -smtp-port 2525 -smtp-domain mail.example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HFZBMRVCS7X5GYQ1FV",
+      "category": "extra-services",
+      "title": {
+        "uz": "LDAP JNDI (-ldap-jndi) va baza URL (-ldap-jndi-base) sozlamasi",
+        "en": "LDAP JNDI (-ldap-jndi) and base URL (-ldap-jndi-base)"
+      },
+      "command": "goshs -ldap -ldap-port 389 -ldap-jndi -ldap-jndi-base 'http://{{IP}}:8000/'",
+      "explanation": {
+        "uz": {
+          "summary": "LDAP modulida JNDI parametrlarini va baza URL manzilini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-ldap-jndi",
+              "desc": "JNDI rejimini yoqadi."
+            },
+            {
+              "flag": "-ldap-jndi-base",
+              "desc": "JNDI baza URL."
+            }
+          ],
+          "example": "goshs -ldap -ldap-port 389 -ldap-jndi -ldap-jndi-base 'http://10.10.14.5:8000/'"
+        },
+        "en": {
+          "summary": "Configures LDAP JNDI mode and base URL override.",
+          "flags": [
+            {
+              "flag": "-ldap-jndi",
+              "desc": "Enable JNDI mode."
+            },
+            {
+              "flag": "-ldap-jndi-base",
+              "desc": "Override codeBase URL."
+            }
+          ],
+          "example": "goshs -ldap -ldap-port 389 -ldap-jndi -ldap-jndi-base 'http://10.10.14.5:8000/'"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HG666XAQE3YJHDWERK",
+      "category": "runtime-and-cli",
+      "title": {
+        "uz": "Konfiguratsiya fayli (-C) bilan ishga tushirish",
+        "en": "Start using config file (-C)"
+      },
+      "command": "goshs -C {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan YAML konfiguratsiya faylini yuklab ishga tushadi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Konfiguratsiya fayli yo'li."
+            }
+          ],
+          "example": "goshs -C goshs.yaml"
+        },
+        "en": {
+          "summary": "Loads service settings from a configuration file.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Config file path."
+            }
+          ],
+          "example": "goshs -C goshs.yaml"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HGT92F5AK8020N3KR1",
+      "category": "runtime-and-cli",
+      "title": {
+        "uz": "mDNS (-m) va TUI (--tui) rejimlari bilan ishga tushirish",
+        "en": "Enable mDNS (-m) and terminal UI (--tui)"
+      },
+      "command": "goshs -m --tui",
+      "explanation": {
+        "uz": {
+          "summary": "mDNS ro'yxatga olish va interaktiv terminal boshqaruvini yoqadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "mDNS yoqadi."
+            },
+            {
+              "flag": "--tui",
+              "desc": "Terminal dashboard."
+            }
+          ],
+          "example": "goshs -m --tui"
+        },
+        "en": {
+          "summary": "Enables mDNS registration and the interactive terminal dashboard.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Enable mDNS."
+            },
+            {
+              "flag": "--tui",
+              "desc": "Terminal dashboard."
+            }
+          ],
+          "example": "goshs -m --tui"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HHJ74QC3VK7F85JP1W",
+      "category": "runtime-and-cli",
+      "title": {
+        "uz": "Joriy versiyani (-v) va yordamni (-h) tekshirish",
+        "en": "Check version (-v) and help (-h)"
+      },
+      "command": "goshs -v && goshs -h",
+      "explanation": {
+        "uz": {
+          "summary": "Dastur versiyasi va buyruq bayroqlari ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiya."
+            },
+            {
+              "flag": "-h",
+              "desc": "Yordam."
+            }
+          ],
+          "example": "goshs -v && goshs -h"
+        },
+        "en": {
+          "summary": "Displays version information and command-line help.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Version."
+            },
+            {
+              "flag": "-h",
+              "desc": "Help."
+            }
+          ],
+          "example": "goshs -v && goshs -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BP7HHPG7ECC1WNX65DC9P",
+      "category": "runtime-and-cli",
+      "title": {
+        "uz": "Shell avto-to'ldirish (--completion) sozlash",
+        "en": "Generate shell completion (--completion)"
+      },
+      "command": "goshs --completion bash > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Shell uchun tab-completion skriptini faylga chiqaradi.",
+          "flags": [
+            {
+              "flag": "--completion",
+              "desc": "Shell turi (bash|fish|zsh)."
+            }
+          ],
+          "example": "goshs --completion bash > goshs_completion.sh"
+        },
+        "en": {
+          "summary": "Outputs a shell tab-completion script to a file.",
+          "flags": [
+            {
+              "flag": "--completion",
+              "desc": "Shell type (bash|fish|zsh)."
+            }
+          ],
+          "example": "goshs --completion bash > goshs_completion.sh"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

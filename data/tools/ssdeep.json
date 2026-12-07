@@ -1,0 +1,333 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "ssdeep",
+    "name": "ssdeep",
+    "section": "forensics",
+    "description": {
+      "uz": "ssdeep — bu Context Triggered Piecewise Hashing (fuzzy hashing) usulida fayllar uchun xesh hisoblovchi va ularni solishtiruvchi forensika vositasi. U qisman o'zgartirilgan, ma'lumot qo'shilgan yoki o'chirilgan fayllarni topish imkonini beradi hamda rekursiv rejim (-r), katalog rejimi (-d), moslik chegarasi (-t), CSV chiqish (-c) va klasterlash (-g) kabi bayroqlarni qo'llab-quvvatlaydi.",
+      "en": "ssdeep is a recursive piecewise hashing utility that computes and matches context-triggered fuzzy hashes to detect similar but non-identical files. It helps identify modified files after insertions, edits, or deletions and supports recursive traversal (-r), directory matching (-d), score thresholds (-t), CSV output (-c), and match clustering (-g)."
+    },
+    "homepage": "https://ssdeep-project.github.io/ssdeep/",
+    "repo": "https://github.com/ssdeep-project/ssdeep",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install ssdeep -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "hash-generation-and-formatting",
+      "order": 10,
+      "name": {
+        "uz": "Xesh hisoblash va formatlash",
+        "en": "Hash Generation and Formatting"
+      }
+    },
+    {
+      "slug": "matching-and-thresholds",
+      "order": 20,
+      "name": {
+        "uz": "Solishtirish, chegaralar va klasterlash",
+        "en": "Matching, Thresholds, and Clustering"
+      }
+    },
+    {
+      "slug": "signature-comparison",
+      "order": 30,
+      "name": {
+        "uz": "Signaturalarni solishtirish va nazorat",
+        "en": "Signature Comparison and Control"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96DP81J7X5KFMM7CDDEXM9W",
+      "category": "hash-generation-and-formatting",
+      "title": {
+        "uz": "Rekursiv (-r), CSV (-c), nisbiy yo'l (-l) va batafsil (-v) fuzzy xesh yaratish",
+        "en": "Compute recursive (-r) fuzzy hashes in CSV (-c) with relative paths (-l) and verbose (-v)"
+      },
+      "command": "ssdeep -r -c -l -v {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katalogdagi fayllar uchun CSV formatida fuzzy xeshlar yaratadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Rekursiv rejim."
+            },
+            {
+              "flag": "-c",
+              "desc": "CSV chiqish formati."
+            },
+            {
+              "flag": "-l",
+              "desc": "Nisbiy fayl yo'llari."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            }
+          ],
+          "example": "ssdeep -r -c -l -v /tmp/samples > hashes.csv"
+        },
+        "en": {
+          "summary": "Generates CSV fuzzy hashes recursively across files with relative paths.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Recursive mode."
+            },
+            {
+              "flag": "-c",
+              "desc": "CSV output format."
+            },
+            {
+              "flag": "-l",
+              "desc": "Relative filenames."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "ssdeep -r -c -l -v /tmp/samples > hashes.csv"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DP81JRFEPJSZNGMKFWWMB",
+      "category": "hash-generation-and-formatting",
+      "title": {
+        "uz": "Faqat fayl nomi (-b) va jim rejim (-s) bilan xesh olish",
+        "en": "Compute hashes using bare filenames (-b) in silent mode (-s)"
+      },
+      "command": "ssdeep -r -b -s {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'l ma'lumotlarisiz faqat fayl nomlarini saqlab, xatolarni bostirgan holda xesh chiqaradi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Faqat fayl nomi."
+            },
+            {
+              "flag": "-s",
+              "desc": "Jim rejim."
+            }
+          ],
+          "example": "ssdeep -r -b -s /tmp/samples > bare_hashes.txt"
+        },
+        "en": {
+          "summary": "Outputs hashes with bare filenames while suppressing error messages.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Bare filenames only."
+            },
+            {
+              "flag": "-s",
+              "desc": "Silent mode."
+            }
+          ],
+          "example": "ssdeep -r -b -s /tmp/samples > bare_hashes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DP81JS4VJ95KM3CZ4JJ86",
+      "category": "matching-and-thresholds",
+      "title": {
+        "uz": "Katalog rejimi (-d), pretty (-p) va klasterlash (-g) bilan solishtirish",
+        "en": "Directory mode (-d) with pretty matching (-p) and clustering (-g)"
+      },
+      "command": "ssdeep -r -d -p -g {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Katalogdagi fayllarni o'zaro solishtirib, o'xshash fayllarni guruhlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Katalog rejimi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Pretty moslik rejimi."
+            },
+            {
+              "flag": "-g",
+              "desc": "Mosliklarni klasterlash."
+            }
+          ],
+          "example": "ssdeep -r -d -p -g /tmp/samples > clusters.txt"
+        },
+        "en": {
+          "summary": "Compares files in directory mode and clusters related matches together.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Directory mode."
+            },
+            {
+              "flag": "-p",
+              "desc": "Pretty matching mode."
+            },
+            {
+              "flag": "-g",
+              "desc": "Cluster matches."
+            }
+          ],
+          "example": "ssdeep -r -d -p -g /tmp/samples > clusters.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DP81JY2BFH8VD36BRBX36",
+      "category": "matching-and-thresholds",
+      "title": {
+        "uz": "Ma'lum xeshlarga (-m) moslikni chegara (-t) va barcha natijalar (-a) bilan tekshirish",
+        "en": "Match files against known hashes (-m) with threshold (-t) and all matches (-a)"
+      },
+      "command": "ssdeep -r -m {{FILE}} -t 50 -a {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lum xeshlar bazasiga ko'ra mosliklarni belgilangan ball chegarasida tekshiradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Ma'lum xeshlar fayli."
+            },
+            {
+              "flag": "-t",
+              "desc": "Minimal moslik chegarasi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Barcha mosliklarni ko'rsatish."
+            }
+          ],
+          "example": "ssdeep -r -m known.hash -t 50 -a /tmp/scan > matches.txt"
+        },
+        "en": {
+          "summary": "Matches target files against known hashes using a score threshold and all-match display.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Known hashes file."
+            },
+            {
+              "flag": "-t",
+              "desc": "Match score threshold."
+            },
+            {
+              "flag": "-a",
+              "desc": "Display all matches."
+            }
+          ],
+          "example": "ssdeep -r -m known.hash -t 50 -a /tmp/scan > matches.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DP81K56A7XX0BKFRJVVRH",
+      "category": "signature-comparison",
+      "title": {
+        "uz": "Signaturalarni (-k) va signatura fayllarni (-x) solishtirish",
+        "en": "Compare signatures (-k) and signature files (-x)"
+      },
+      "command": "ssdeep -k {{FILE}} -x {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kirish signaturalarini baza signaturalari va signatura fayllari bilan solishtiradi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Signaturalarni bazaga solishtirish."
+            },
+            {
+              "flag": "-x",
+              "desc": "Fayllarni signatura fayli sifatida solishtirish."
+            }
+          ],
+          "example": "ssdeep -k base.sig -x candidate.sig > sig_compare.txt"
+        },
+        "en": {
+          "summary": "Matches input signatures against a signature file and compares signature files directly.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Match against signatures in file."
+            },
+            {
+              "flag": "-x",
+              "desc": "Compare files as signature files."
+            }
+          ],
+          "example": "ssdeep -k base.sig -x candidate.sig > sig_compare.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

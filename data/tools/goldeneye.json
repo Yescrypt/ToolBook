@@ -1,0 +1,761 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "goldeneye",
+    "name": "goldeneye",
+    "section": "web",
+    "description": {},
+    "homepage": "https://www.kali.org/tools/goldeneye",
+    "repo": "https://github.com/jseidl/GoldenEye",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install goldeneye -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "concurrency-tuning",
+      "order": 10,
+      "name": {
+        "uz": "Parallel ulanish va soket sozlamalari",
+        "en": "Concurrency and Socket Tuning"
+      }
+    },
+    {
+      "slug": "connection-and-load",
+      "order": 10,
+      "name": {
+        "uz": "Ulanish va yuklama parametrlari",
+        "en": "Connection and Load Options"
+      }
+    },
+    {
+      "slug": "methods-and-tls",
+      "order": 20,
+      "name": {
+        "uz": "HTTP metodlari va TLS sozlamalari",
+        "en": "HTTP Methods and TLS Options"
+      }
+    },
+    {
+      "slug": "request-profiles",
+      "order": 20,
+      "name": {
+        "uz": "So'rov profillari va TLS tekshiruvi",
+        "en": "Request Profiles and TLS Checks"
+      }
+    },
+    {
+      "slug": "debug-and-help",
+      "order": 30,
+      "name": {
+        "uz": "Diagnostika va yordam",
+        "en": "Debug and Help"
+      }
+    },
+    {
+      "slug": "diagnostics-and-logging",
+      "order": 30,
+      "name": {
+        "uz": "Diagnostika va loglash",
+        "en": "Diagnostics and Logging"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96BXVSZ65TW8YQSCX11THGS",
+      "category": "connection-and-load",
+      "title": {
+        "uz": "Standart parametrlar bilan maqsad URLni tekshirish",
+        "en": "Run against target URL with defaults"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Standart worker va soket qiymatlari bilan URL ulanishini tekshiradi.",
+          "example": "goldeneye http://example.com:80/"
+        },
+        "en": {
+          "summary": "Tests target URL using default worker and socket settings.",
+          "example": "goldeneye http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT0H31BG0TSY7XN47J9",
+      "category": "connection-and-load",
+      "title": {
+        "uz": "Worker (-w) va soket (-s) sonini belgilash",
+        "en": "Set worker (-w) and socket (-s) counts"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -w 10 -s 100",
+      "explanation": {
+        "uz": {
+          "summary": "Parallel ishchi oqimlar va soketlar sonini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -w 10 -s 100"
+        },
+        "en": {
+          "summary": "Configures concurrent worker and socket counts.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -w 10 -s 100"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT18H3TG6PPQZ2VXY4T",
+      "category": "connection-and-load",
+      "title": {
+        "uz": "User-Agent ro'yxati fayli (-u) bilan ishlash",
+        "en": "Use custom user-agent list file (-u)"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -u {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi User-Agent qiymatlarini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-Agent fayli."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -u ua.txt"
+        },
+        "en": {
+          "summary": "Loads User-Agent strings from a specified file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-agents file."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -u ua.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT1S8JYMSNZ9QKJ1Y7W",
+      "category": "methods-and-tls",
+      "title": {
+        "uz": "HTTP metodini (-m: get, post, random) tanlash",
+        "en": "Select HTTP method (-m: get, post, random)"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -m get",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov uchun HTTP metodini (get, post yoki random) belgilaydi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metodi."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -m post"
+        },
+        "en": {
+          "summary": "Sets the HTTP request method to get, post, or random.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -m post"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT2FKBMZQ36TQVPFG8B",
+      "category": "methods-and-tls",
+      "title": {
+        "uz": "SSL sertifikat tekshiruvini o'chirish (-n)",
+        "en": "Disable SSL certificate verification (-n)"
+      },
+      "command": "goldeneye https://{{DOMAIN}}:443/ -n",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS ulanishida SSL sertifikat tekshiruvini o'chiradi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "SSL tekshiruvsiz."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -n"
+        },
+        "en": {
+          "summary": "Skips SSL certificate verification on HTTPS targets.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "No SSL check."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -n"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT3P1WMSGD6F8TS36GJ",
+      "category": "debug-and-help",
+      "title": {
+        "uz": "Debug rejimini (-d) yoqish va natijani saqlash",
+        "en": "Enable debug mode (-d) and save output"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -d > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil diagnostika chiqishini yoqadi va faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -d > goldeneye_debug.log"
+        },
+        "en": {
+          "summary": "Enables verbose debug output and redirects it to a file.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -d > goldeneye_debug.log"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT3S2KJW0CSQWVXEFPR",
+      "category": "methods-and-tls",
+      "title": {
+        "uz": "Barcha asosiy parametrlarni (-u, -w, -s, -m, -n, -d) birlashtirish",
+        "en": "Combine main flags (-u, -w, -s, -m, -n, -d)"
+      },
+      "command": "goldeneye https://{{DOMAIN}}:443/ -u {{FILE}} -w 10 -s 100 -m random -n -d",
+      "explanation": {
+        "uz": {
+          "summary": "User-Agent, worker, soket, metod, SSL va debug parametrlarini birga qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-Agent fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-n",
+              "desc": "SSL tekshiruvsiz."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -u ua.txt -w 10 -s 100 -m random -n -d"
+        },
+        "en": {
+          "summary": "Combines user-agent, worker, socket, method, SSL, and debug flags.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-agents file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-n",
+              "desc": "No SSL check."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -u ua.txt -w 10 -s 100 -m random -n -d"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96BXVT4D8H0M35RT90A4QGX",
+      "category": "debug-and-help",
+      "title": {
+        "uz": "Yordam menyusini ko'rish (-h)",
+        "en": "Display help menu (-h)"
+      },
+      "command": "goldeneye -h",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud CLI bayroqlar va standart qiymatlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam."
+            }
+          ],
+          "example": "goldeneye -h"
+        },
+        "en": {
+          "summary": "Prints CLI flags and default options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Help."
+            }
+          ],
+          "example": "goldeneye -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C072HT0PW9D20F7PWW0Y5",
+      "category": "concurrency-tuning",
+      "title": {
+        "uz": "Yuqori worker (-w) va soket (-s) qiymatlari bilan tekshirish",
+        "en": "Test with high worker (-w) and socket (-s) counts"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -w 50 -s 1000",
+      "explanation": {
+        "uz": {
+          "summary": "Kengaytirilgan worker va soket qiymatlari bilan server ulanish chidamliligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -w 50 -s 1000"
+        },
+        "en": {
+          "summary": "Evaluates server connection handling using higher worker and socket limits.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -w 50 -s 1000"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C072HZY5JBBQP31RH6A4W",
+      "category": "concurrency-tuning",
+      "title": {
+        "uz": "User-Agent fayli (-u) va yuqori soketlar (-s) bilan tekshirish",
+        "en": "Combine user-agent file (-u) with high socket count (-s)"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -u {{FILE}} -w 25 -s 750",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus User-Agent ro'yxati hamda oshirilgan worker va soket qiymatlarini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-Agent fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -u ua.txt -w 25 -s 750"
+        },
+        "en": {
+          "summary": "Applies a custom user-agent list alongside increased worker and socket counts.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-agents file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -u ua.txt -w 25 -s 750"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C072JQQ9X7QMEW8GY3H4A",
+      "category": "request-profiles",
+      "title": {
+        "uz": "POST metodi (-m post) va SSL tekshiruvsiz (-n) HTTPS tekshiruvi",
+        "en": "Test HTTPS with POST method (-m post) and no SSL check (-n)"
+      },
+      "command": "goldeneye https://{{DOMAIN}}:443/ -m post -n -w 20 -s 500",
+      "explanation": {
+        "uz": {
+          "summary": "HTTPS manzilga POST so'rovlari va SSL sertifikat tekshiruvsiz profilni qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-n",
+              "desc": "SSL tekshiruvsiz."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -m post -n -w 20 -s 500"
+        },
+        "en": {
+          "summary": "Runs HTTPS tests using POST requests and disabled certificate validation.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-n",
+              "desc": "No SSL check."
+            },
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -m post -n -w 20 -s 500"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C072K7C1RKR4MV5HYR007",
+      "category": "request-profiles",
+      "title": {
+        "uz": "Tasodfiy metod (-m random) va User-Agent ro'yxati (-u) bilan tekshirish",
+        "en": "Random HTTP method (-m random) with user-agent file (-u)"
+      },
+      "command": "goldeneye http://{{DOMAIN}}:{{PORT}}/ -m random -u {{FILE}} -w 30 -s 600",
+      "explanation": {
+        "uz": {
+          "summary": "Aralash HTTP metodlari va fayldagi User-Agent qiymatlari bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-u",
+              "desc": "User-Agent fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -m random -u ua.txt -w 30 -s 600"
+        },
+        "en": {
+          "summary": "Tests endpoints using randomized HTTP methods and a user-agent list.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-u",
+              "desc": "User-agents file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            }
+          ],
+          "example": "goldeneye http://example.com:80/ -m random -u ua.txt -w 30 -s 600"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C072M3HZQ2RXMHXXVYEPN",
+      "category": "diagnostics-and-logging",
+      "title": {
+        "uz": "To'liq parametrlar va debug (-d) bilan log yozish",
+        "en": "Full flags with debug (-d) saved to output file"
+      },
+      "command": "goldeneye https://{{DOMAIN}}:443/ -u {{FILE}} -w 40 -s 800 -m random -n -d > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha asosiy bayroqlar va debug chiqishini belgilangan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-Agent fayli."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker soni."
+            },
+            {
+              "flag": "-s",
+              "desc": "Soket soni."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP metodi."
+            },
+            {
+              "flag": "-n",
+              "desc": "SSL tekshiruvsiz."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -u ua.txt -w 40 -s 800 -m random -n -d > run.log"
+        },
+        "en": {
+          "summary": "Captures detailed debug telemetry across all core flags into a log file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "User-agents file."
+            },
+            {
+              "flag": "-w",
+              "desc": "Workers."
+            },
+            {
+              "flag": "-s",
+              "desc": "Sockets."
+            },
+            {
+              "flag": "-m",
+              "desc": "HTTP method."
+            },
+            {
+              "flag": "-n",
+              "desc": "No SSL check."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "goldeneye https://example.com:443/ -u ua.txt -w 40 -s 800 -m random -n -d > run.log"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "dvwa",
+    "name": "dvwa",
+    "section": "web",
+    "description": {
+      "uz": "dvwa (Damn Vulnerable Web Application) — bu turli qiyinlik darajalariga ega keng tarqalgan veb-zaifliklarni o'rganish va xavfsizlik vositalarini sinash uchun mo'ljallangan PHP/MySQL veb-ilovasi (ochiq internetga chiqarish man etiladi). Kali Linux'da o'zining nginx serverida `dvwa.service` orqali ishlaydi hamda `dvwa-start` va `dvwa-stop` buyruqlari bilan boshqariladi.",
+      "en": "dvwa (Damn Vulnerable Web Application) is a PHP/MySQL web application designed to practice common web vulnerabilities across difficulty levels and test security tools in a legal environment (never expose it on internet-facing servers). On Kali Linux, it runs in its own nginx server via `dvwa.service` and is managed with `dvwa-start` and `dvwa-stop`."
+    },
+    "homepage": "https://dvwa.co.uk/",
+    "repo": "https://github.com/digininja/DVWA",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "windows",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "source",
+        "command": "sudo bash -c \"$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/IamCarron/DVWA-Script/main/Install-DVWA.sh)\""
+      },
+      {
+        "method": "apt",
+        "command": "sudo apt install dvwa -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "lifecycle-and-services",
+      "order": 10,
+      "name": {
+        "uz": "Servisni ishga tushirish va to'xtatish",
+        "en": "Service Start and Stop"
+      }
+    },
+    {
+      "slug": "systemd-and-logs",
+      "order": 20,
+      "name": {
+        "uz": "Systemd holati va loglar",
+        "en": "Systemd Status and Logs"
+      }
+    },
+    {
+      "slug": "processes-and-ports",
+      "order": 30,
+      "name": {
+        "uz": "Jarayonlar, portlar va nginx",
+        "en": "Processes, Ports, and Nginx"
+      }
+    },
+    {
+      "slug": "health-and-diagnostics",
+      "order": 40,
+      "name": {
+        "uz": "Tekshiruvlar va diagnostika",
+        "en": "Health Checks and Diagnostics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96F8Q61M9AD7NTVANQP4V6R",
+      "category": "lifecycle-and-services",
+      "title": {
+        "uz": "DVWA servisini ishga tushirish (dvwa-start)",
+        "en": "Start DVWA service (dvwa-start)"
+      },
+      "command": "dvwa-start",
+      "explanation": {
+        "uz": {
+          "summary": "DVWA servisini va nginx muhitini ishga tushiradi.",
+          "example": "dvwa-start"
+        },
+        "en": {
+          "summary": "Starts the DVWA service and nginx instance.",
+          "example": "dvwa-start"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q620ENPBX695V1MGV2F",
+      "category": "processes-and-ports",
+      "title": {
+        "uz": "Portda tinglayotgan DVWA xizmatini tekshirish",
+        "en": "Check listening DVWA service on port"
+      },
+      "command": "ss -tulpn | grep {{PORT}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan portni tekshiradi.",
+          "example": "ss -tulpn | grep 42001 > /tmp/dvwa_port.txt"
+        },
+        "en": {
+          "summary": "Checks listener on target port.",
+          "example": "ss -tulpn | grep 42001 > /tmp/dvwa_port.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q622CT4QM79PD84HGS7",
+      "category": "processes-and-ports",
+      "title": {
+        "uz": "Barcha tinglovchi TCP portlarni ro'yxatga olish",
+        "en": "List all listening TCP ports"
+      },
+      "command": "ss -tlpn > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TCP tinglovchi portlarni saqlaydi.",
+          "example": "ss -tlpn > /tmp/dvwa_tcp.txt"
+        },
+        "en": {
+          "summary": "Saves listening TCP sockets.",
+          "example": "ss -tlpn > /tmp/dvwa_tcp.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q62ESB920JBHBAJMXWK",
+      "category": "lifecycle-and-services",
+      "title": {
+        "uz": "Servisni qayta ishga tushirish (stop va start)",
+        "en": "Restart service (stop then start)"
+      },
+      "command": "dvwa-stop && dvwa-start",
+      "explanation": {
+        "uz": {
+          "summary": "DVWA xizmatini to'xtatib qayta ishga tushiradi.",
+          "example": "dvwa-stop && dvwa-start"
+        },
+        "en": {
+          "summary": "Stops and restarts the DVWA service.",
+          "example": "dvwa-stop && dvwa-start"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q62F9DDVGN4QZE0P7VV",
+      "category": "processes-and-ports",
+      "title": {
+        "uz": "Port bo'yicha ochiq soketlarni (lsof) ko'rish",
+        "en": "Inspect open sockets by port (lsof)"
+      },
+      "command": "lsof -i :{{PORT}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Portdagi ochiq soketlarni saqlaydi.",
+          "example": "lsof -i :42001 > /tmp/dvwa_lsof.txt"
+        },
+        "en": {
+          "summary": "Saves open sockets for port.",
+          "example": "lsof -i :42001 > /tmp/dvwa_lsof.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q62PNQEEMYS9E5JJDNG",
+      "category": "processes-and-ports",
+      "title": {
+        "uz": "DVWA, nginx, php va mysql jarayonlarini tekshirish",
+        "en": "List DVWA, nginx, php, and mysql processes"
+      },
+      "command": "ps aux | grep -iE \"dvwa|nginx|php|mysql|mariadb\" > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tegishli jarayonlarni faylga yozadi.",
+          "example": "ps aux | grep -iE \"dvwa|nginx|php|mysql|mariadb\" > /tmp/dvwa_procs.txt"
+        },
+        "en": {
+          "summary": "Writes related processes to file.",
+          "example": "ps aux | grep -iE \"dvwa|nginx|php|mysql|mariadb\" > /tmp/dvwa_procs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q62WVB73MPAFND6G9EB",
+      "category": "lifecycle-and-services",
+      "title": {
+        "uz": "DVWA servisini to'xtatish (dvwa-stop)",
+        "en": "Stop DVWA service (dvwa-stop)"
+      },
+      "command": "dvwa-stop",
+      "explanation": {
+        "uz": {
+          "summary": "DVWA servisini to'xtatadi.",
+          "example": "dvwa-stop"
+        },
+        "en": {
+          "summary": "Stops the DVWA service.",
+          "example": "dvwa-stop"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q630A7TTYJE7S5M1R13",
+      "category": "processes-and-ports",
+      "title": {
+        "uz": "Tarmoq interfeyslari va IP manzillarni ko'rish",
+        "en": "Show network interfaces and IPs"
+      },
+      "command": "ip addr show > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq interfeyslarini faylga saqlaydi.",
+          "example": "ip addr show > /tmp/dvwa_ip.txt"
+        },
+        "en": {
+          "summary": "Saves network interfaces to file.",
+          "example": "ip addr show > /tmp/dvwa_ip.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q6392BQJEZCA3ZTPHEJ",
+      "category": "processes-and-ports",
+      "title": {
+        "uz": "Firewall (ufw) holatini tekshirish",
+        "en": "Check firewall (ufw) status"
+      },
+      "command": "ufw status verbose > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "UFW holatini faylga yozadi.",
+          "example": "ufw status verbose > /tmp/dvwa_ufw.txt"
+        },
+        "en": {
+          "summary": "Writes UFW status to file.",
+          "example": "ufw status verbose > /tmp/dvwa_ufw.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q63BFNPG4CETM2C9VK7",
+      "category": "health-and-diagnostics",
+      "title": {
+        "uz": "Xotira va protsessor yuklamasini tekshirish",
+        "en": "Check memory and CPU usage"
+      },
+      "command": "free -h > {{OUTPUT}} && uptime >> {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xotira va uptime ma'lumotini saqlaydi.",
+          "example": "free -h > /tmp/dvwa_res.txt && uptime >> /tmp/dvwa_res.txt"
+        },
+        "en": {
+          "summary": "Saves memory and uptime stats.",
+          "example": "free -h > /tmp/dvwa_res.txt && uptime >> /tmp/dvwa_res.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q63W7N8C0J11YFAVW2F",
+      "category": "health-and-diagnostics",
+      "title": {
+        "uz": "HTTP javob sarlavhalarini curl bilan tekshirish",
+        "en": "Check HTTP headers with curl"
+      },
+      "command": "curl -I http://{{IP}}:{{PORT}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP sarlavhalarni faylga saqlaydi.",
+          "example": "curl -I http://127.0.0.1:42001 > /tmp/dvwa_headers.txt"
+        },
+        "en": {
+          "summary": "Saves HTTP response headers.",
+          "example": "curl -I http://127.0.0.1:42001 > /tmp/dvwa_headers.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q63X1VS9V83DRYK4DF2",
+      "category": "health-and-diagnostics",
+      "title": {
+        "uz": "Bosh sahifa HTTP holat kodini olish",
+        "en": "Get root endpoint HTTP status code"
+      },
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://{{IP}}:{{PORT}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP status kodini faylga yozadi.",
+          "example": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://127.0.0.1:42001 > /tmp/dvwa_code.txt"
+        },
+        "en": {
+          "summary": "Writes HTTP status code to file.",
+          "example": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://127.0.0.1:42001 > /tmp/dvwa_code.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96F8Q63XCQY7XY712FG93QX",
+      "category": "health-and-diagnostics",
+      "title": {
+        "uz": "Paket ma'lumoti va versiyasini tekshirish",
+        "en": "Check installed package status"
+      },
+      "command": "dpkg -s dvwa > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Paket ma'lumotlarini faylga yozadi.",
+          "example": "dpkg -s dvwa > /tmp/dvwa_pkg.txt"
+        },
+        "en": {
+          "summary": "Writes package details to file.",
+          "example": "dpkg -s dvwa > /tmp/dvwa_pkg.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

@@ -1,0 +1,1242 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "sslsniff",
+    "name": "sslsniff",
+    "section": "network",
+    "description": {
+      "uz": "sslsniff — bu SSL/TLS ulanishlari uchun dinamik sertifikatlar va OCSP/sertifikat zanjiri xatti-harakatini tahlil qilish hamda ulanishlarni tekshirish uchun mo'ljallangan vosita. U authority va targeted rejimlarida sertifikat zanjirlarini yaratish, HTTP/HTTPS trafikni qayd etish va brauzer/protokol xususiyatlarini kuzatish imkonini beradi. Xavfsizlik auditi davomida mutaxassislar TLS tekshiruvlari va sertifikat himoyasi mexanizmlarining mustahkamligini baholashlari mumkin.",
+      "en": "sslsniff is an SSL/TLS traffic inspection utility designed to analyze dynamic certificate generation, certificate chains, OCSP behavior, and connection handling. It supports authority and targeted modes, HTTP/HTTPS logging, and browser-filtered monitoring. Security assessors use it to evaluate TLS validation controls and certificate handling resilience."
+    },
+    "homepage": "https://github.com/moxie0/sslsniff",
+    "repo": "https://github.com/moxie0/sslsniff",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install sslsniff -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "modes-and-certificates",
+      "order": 10,
+      "name": {
+        "uz": "Rejimlar va sertifikatlar",
+        "en": "Modes and Certificates"
+      }
+    },
+    {
+      "slug": "logging-and-ports",
+      "order": 20,
+      "name": {
+        "uz": "Loglash va portlar",
+        "en": "Logging and Ports"
+      }
+    },
+    {
+      "slug": "filtering-and-options",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlash va opsiyalar",
+        "en": "Filtering and Options"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M969KEDXSEV7RHDJQNDKPVJ1",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "Authority rejimida CA sertifikat bilan ishga tushirish",
+        "en": "Run in authority mode with CA certificate"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "CA sertifikat/kalit bilan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Authority rejimi."
+            },
+            {
+              "flag": "-c",
+              "desc": "CA sertifikat/kalit fayli."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL tinglash porti."
+            },
+            {
+              "flag": "-w",
+              "desc": "Log fayli."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -w log.txt"
+        },
+        "en": {
+          "summary": "Runs in authority mode using a CA cert/key.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Authority mode."
+            },
+            {
+              "flag": "-c",
+              "desc": "CA cert/key file."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL listen port."
+            },
+            {
+              "flag": "-w",
+              "desc": "Log output file."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -w log.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEDXV1QVVNN4H004MAWQ",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "Targeted rejimida sertifikat katalogi bilan ishga tushirish",
+        "en": "Run in targeted mode with certificate directory"
+      },
+      "command": "sslsniff -t -c {{FILE}} -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikatlar katalogi bilan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted rejimi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Sertifikatlar katalogi."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -s 8443 -w log.txt"
+        },
+        "en": {
+          "summary": "Runs in targeted mode with a cert directory.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted mode."
+            },
+            {
+              "flag": "-c",
+              "desc": "Certificate directory."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -s 8443 -w log.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEDYATQJQBDT5PZ7MFD2",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "Oraliq sertifikat zanjiri bilan ishlash",
+        "en": "Include intermediary certificate chain"
+      },
+      "command": "sslsniff -a -c {{FILE}} -m chain.pem -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oraliq sertifikat zanjirini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Oraliq sertifikatlar fayli."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -m chain.pem -s 8443 -w log.txt"
+        },
+        "en": {
+          "summary": "Applies an intermediary certificate chain.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Intermediary certificate chain."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -m chain.pem -s 8443 -w log.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEDYSE6JCVTHBHH7C4C7",
+      "category": "logging-and-ports",
+      "title": {
+        "uz": "HTTP va SSL portlari bilan ishga tushirish",
+        "en": "Run with HTTP and SSL interception ports"
+      },
+      "command": "sslsniff -a -c {{FILE}} -h {{PORT}} -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP va SSL portlarini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP tinglash porti."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL tinglash porti."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -h 8080 -s 8443 -w log.txt"
+        },
+        "en": {
+          "summary": "Configures HTTP and SSL ports.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP listen port."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL listen port."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -h 8080 -s 8443 -w log.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEDZDT6TJ3WBNZG0JEGC",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Brauzer turi bo'yicha filtrlash",
+        "en": "Filter by browser fingerprint"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -f ff -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan brauzer so'rovlarini ajratadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Brauzer filtri."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f ff -w ff.log"
+        },
+        "en": {
+          "summary": "Filters requests by browser type.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Browser filter."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f ff -w ff.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEDZWD8A0146BSFK25BW",
+      "category": "logging-and-ports",
+      "title": {
+        "uz": "Faqat HTTP POST so'rovlarini loglash",
+        "en": "Log HTTP POST requests only"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -p -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat POST so'rovlarini qayd etadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Faqat HTTP POST loglash."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -p -w post.log"
+        },
+        "en": {
+          "summary": "Logs only HTTP POST requests.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Log HTTP POSTs only."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -p -w post.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEE05W57519JJJDKPDS3",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Firefox XML yangilanish fayli bilan ishga tushirish",
+        "en": "Specify Firefox XML update file location"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -u updates.xml -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Firefox XML yangilanish fayli yo'lini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Firefox XML yangilanish fayli."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -u updates.xml -w upd.log"
+        },
+        "en": {
+          "summary": "Sets the location of Firefox XML update files.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Firefox XML update file."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -u updates.xml -w upd.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969KEE0QB1T672MY8QTBBK0",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "OCSP so'rovlarini rad etish bilan ishlash",
+        "en": "Deny OCSP requests during inspection"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -d -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OCSP so'rovlariga rad javobi beradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "OCSP so'rovlarini rad etadi."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -d -w ocsp.log"
+        },
+        "en": {
+          "summary": "Denies OCSP requests during traffic inspection.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Deny OCSP requests."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -d -w ocsp.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZFAGEVCV2BRG9QZ61N",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Mozilla qo'shimcha yangilanishlarini tutish",
+        "en": "Intercept Mozilla Addon updates"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -e {{URL}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan URL uchun Mozilla qo'shimcha yangilanish so'rovlarini tutadi. Yangilanish tekshiruvini tahlil qilishda kerak.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Mozilla Addon yangilanish URL manzili."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -e https://example.com/update.rdf -w addons.log"
+        },
+        "en": {
+          "summary": "Intercepts Mozilla Addon update requests for a target URL. Useful for inspecting update checks.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Mozilla Addon update URL."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -e https://example.com/update.rdf -w addons.log"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZGWAXFNR5F98JCD32V",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "SHA-256 qiymati bilan qo'shimcha injeksiya sozlamasi",
+        "en": "Configure addon injection with SHA-256 hash"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -e {{URL}} -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yangilanish URL bilan birga maqsadli SHA-256 qiymatini belgilaydi. Tekshiruv stsenariylarida qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Yangilanish URL manzili."
+            },
+            {
+              "flag": "-j",
+              "desc": "Qo'shimchaning SHA-256 xeshi."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -e https://example.com/update.rdf -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -w inject.log"
+        },
+        "en": {
+          "summary": "Pairs an update URL with a target SHA-256 digest. Used in controlled assessment scenarios.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Update URL."
+            },
+            {
+              "flag": "-j",
+              "desc": "SHA-256 value of the addon."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -e https://example.com/update.rdf -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -w inject.log"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZHA2XBR731Y3NTZRX6",
+      "category": "logging-and-ports",
+      "title": {
+        "uz": "HTTP fingerprint porti va faqat POST loglash",
+        "en": "HTTP fingerprint port with POST-only logging"
+      },
+      "command": "sslsniff -a -c {{FILE}} -h {{PORT}} -s {{PORT}} -p -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP va SSL portlarini ishga tushirib, faqat POST so'rovlarini qayd etadi. Forma yuborish trafikini kuzatishda foydali.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP tinglash porti."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL tinglash porti."
+            },
+            {
+              "flag": "-p",
+              "desc": "Faqat HTTP POST so'rovlarini loglaydi."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -h 8080 -s 8443 -p -w post_only.log"
+        },
+        "en": {
+          "summary": "Listens on both HTTP and SSL ports while recording only POST requests. Helpful for observing form submissions.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP listen port."
+            },
+            {
+              "flag": "-s",
+              "desc": "SSL listen port."
+            },
+            {
+              "flag": "-p",
+              "desc": "Log HTTP POSTs only."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -h 8080 -s 8443 -p -w post_only.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZHWZ44DMYB1A1R40ED",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "Targeted rejimida oraliq zanjir va OCSP rad etish",
+        "en": "Targeted mode with chain and OCSP denial"
+      },
+      "command": "sslsniff -t -c {{FILE}} -m chain.pem -d -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat katalogi va oraliq zanjir bilan ishlab, OCSP so'rovlarini rad etadi. Sertifikat validatsiyasini sinashda kerak.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted rejimi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Oraliq sertifikatlar fayli."
+            },
+            {
+              "flag": "-d",
+              "desc": "OCSP so'rovlarini rad etadi."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -m chain.pem -d -s 8443 -w target_ocsp.log"
+        },
+        "en": {
+          "summary": "Runs in targeted mode with an intermediate chain while denying OCSP checks. Useful for testing certificate validation.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted mode."
+            },
+            {
+              "flag": "-m",
+              "desc": "Intermediary certificate chain."
+            },
+            {
+              "flag": "-d",
+              "desc": "Deny OCSP requests."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -m chain.pem -d -s 8443 -w target_ocsp.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZJ796R9SD2GP78KRVN",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "IE va Opera so'rovlarini HTTP port bilan kuzatish",
+        "en": "Filter IE and Opera traffic with HTTP port"
+      },
+      "command": "sslsniff -a -c {{FILE}} -h {{PORT}} -s {{PORT}} -f ie,opera -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP fingerprinting porti bilan IE va Opera klientlari trafikini filtrlaydi. Brauzer aniqlashni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP tinglash porti."
+            },
+            {
+              "flag": "-f",
+              "desc": "Brauzer filtri (ie,opera)."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -h 8080 -s 8443 -f ie,opera -w ie_opera.log"
+        },
+        "en": {
+          "summary": "Filters IE and Opera client traffic with an HTTP fingerprinting port. Useful for verifying browser detection.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "HTTP listen port."
+            },
+            {
+              "flag": "-f",
+              "desc": "Browser filter (ie,opera)."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -h 8080 -s 8443 -f ie,opera -w ie_opera.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZJCP70ZRG6AMEBF2CJ",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Safari va iOS so'rovlarini ajratib kuzatish",
+        "en": "Filter traffic from Safari and iOS clients"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -f safari,ios -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat Safari va iOS brauzer barmoq iziga mos ulanishlarni tutadi. Mobil klientlarni ajratishda kerak.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Brauzer filtri (safari,ios)."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f safari,ios -w apple.log"
+        },
+        "en": {
+          "summary": "Captures connections matching Safari and iOS browser fingerprints. Useful for isolating mobile clients.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Browser filter (safari,ios)."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f safari,ios -w apple.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZM70P0J7K3ES3CQT8W",
+      "category": "logging-and-ports",
+      "title": {
+        "uz": "Targeted rejimida HTTP porti va POST loglash",
+        "en": "Targeted mode with HTTP port and POST logging"
+      },
+      "command": "sslsniff -t -c {{FILE}} -h {{PORT}} -s {{PORT}} -p -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Targeted sertifikat katalogi bilan HTTP/SSL portlarini ochib, faqat POST so'rovlarini yozadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted rejimi."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP tinglash porti."
+            },
+            {
+              "flag": "-p",
+              "desc": "Faqat HTTP POST so'rovlarini loglaydi."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -h 8080 -s 8443 -p -w target_post.log"
+        },
+        "en": {
+          "summary": "Opens HTTP and SSL ports in targeted mode while logging only POST requests.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted mode."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP listen port."
+            },
+            {
+              "flag": "-p",
+              "desc": "Log HTTP POSTs only."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -h 8080 -s 8443 -p -w target_post.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZMHR3K5QCX8F5FJCVQ",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "Authority rejimida OCSP rad etish va Firefox XML",
+        "en": "Authority mode with OCSP denial and Firefox XML"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -d -u updates.xml -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OCSP so'rovlarini rad etadi va Firefox XML yangilanish faylini biriktiradi. Sertifikat va yangilanish tahlilida kerak.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "OCSP so'rovlarini rad etadi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Firefox XML yangilanish fayli."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -d -u updates.xml -w auth_ocsp.log"
+        },
+        "en": {
+          "summary": "Denies OCSP requests and specifies a Firefox XML update file. Useful for certificate and update analysis.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Deny OCSP requests."
+            },
+            {
+              "flag": "-u",
+              "desc": "Firefox XML update file."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -d -u updates.xml -w auth_ocsp.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZNE0RDJYH49AQ8KJ3K",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Firefox brauzeri va POST so'rovlarini birga filtrlash",
+        "en": "Filter Firefox requests and log POSTs only"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -f ff -p -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat Firefox so'rovlarini tutib, ichidan POST so'rovlarini log faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Brauzer filtri (ff)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Faqat HTTP POST loglash."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f ff -p -w ff_post.log"
+        },
+        "en": {
+          "summary": "Intercepts Firefox traffic and records only HTTP POST requests to the log file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Browser filter (ff)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Log HTTP POSTs only."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f ff -p -w ff_post.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZP9WBWWQP1SVEER0J7",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Barcha qo'llab-quvvatlanadigan brauzerlarni filtrlash",
+        "en": "Filter requests across all supported browsers"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -f ff,ie,safari,opera,ios -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha ro'yxatdagi brauzer barmoq izlarini filtrlash rejimida ishga tushiradi. Klient identifikatsiyasini tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Barcha brauzerlar filtri."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f ff,ie,safari,opera,ios -w all_browsers.log"
+        },
+        "en": {
+          "summary": "Enables browser fingerprinting across all supported client types. Useful for verifying client detection.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "All supported browsers filter."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -f ff,ie,safari,opera,ios -w all_browsers.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZPYDPAMEX7FVG9GKBF",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "Oraliq sertifikat va Firefox XML bilan ishga tushirish",
+        "en": "Run with intermediary chain and Firefox XML"
+      },
+      "command": "sslsniff -a -c {{FILE}} -m chain.pem -u updates.xml -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oraliq sertifikat zanjiri va Firefox XML fayli bilan TLS sessiyalarini kuzatadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Oraliq sertifikatlar fayli."
+            },
+            {
+              "flag": "-u",
+              "desc": "Firefox XML yangilanish fayli."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -m chain.pem -u updates.xml -s 8443 -w chain_xml.log"
+        },
+        "en": {
+          "summary": "Monitors TLS traffic using an intermediate certificate chain and a Firefox XML update file.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Intermediary certificate chain."
+            },
+            {
+              "flag": "-u",
+              "desc": "Firefox XML update file."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -m chain.pem -u updates.xml -s 8443 -w chain_xml.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZQC5G1PYC458NJPSR4",
+      "category": "logging-and-ports",
+      "title": {
+        "uz": "Targeted rejimida OCSP rad etish va Firefox XML",
+        "en": "Targeted mode with OCSP denial and Firefox XML"
+      },
+      "command": "sslsniff -t -c {{FILE}} -s {{PORT}} -d -u updates.xml -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Targeted sertifikat katalogi bilan OCSP rad etish va Firefox XML faylini birlashtiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted rejimi."
+            },
+            {
+              "flag": "-d",
+              "desc": "OCSP so'rovlarini rad etadi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Firefox XML yangilanish fayli."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -s 8443 -d -u updates.xml -w target_xml.log"
+        },
+        "en": {
+          "summary": "Combines a targeted certificate directory with OCSP denial and a Firefox XML update file.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted mode."
+            },
+            {
+              "flag": "-d",
+              "desc": "Deny OCSP requests."
+            },
+            {
+              "flag": "-u",
+              "desc": "Firefox XML update file."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -s 8443 -d -u updates.xml -w target_xml.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZRYBN6SC37ZCH5DS6Q",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Firefox XML va SHA-256 bilan tekshiruv rejimi",
+        "en": "Inspection mode with Firefox XML and SHA-256 hash"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -u updates.xml -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Firefox XML yangilanish fayli va SHA-256 xeshi bilan ishlashni sinaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Firefox XML yangilanish fayli."
+            },
+            {
+              "flag": "-j",
+              "desc": "SHA-256 xesh qiymati."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -u updates.xml -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -w xml_sha.log"
+        },
+        "en": {
+          "summary": "Tests configuration combining a Firefox XML update file with a SHA-256 digest.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Firefox XML update file."
+            },
+            {
+              "flag": "-j",
+              "desc": "SHA-256 digest value."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -u updates.xml -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -w xml_sha.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZSBFTSF3TGAM959NFZ",
+      "category": "modes-and-certificates",
+      "title": {
+        "uz": "To'liq parametrlar bilan Authority sessiyasi",
+        "en": "Authority session with combined chain, HTTP port, and OCSP denial"
+      },
+      "command": "sslsniff -a -c {{FILE}} -m chain.pem -h {{PORT}} -s {{PORT}} -d -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oraliq zanjir, HTTP/SSL portlari va OCSP rad etishni bitta buyruqda birlashtiradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Oraliq sertifikatlar fayli."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP tinglash porti."
+            },
+            {
+              "flag": "-d",
+              "desc": "OCSP so'rovlarini rad etadi."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -m chain.pem -h 8080 -s 8443 -d -w full_auth.log"
+        },
+        "en": {
+          "summary": "Combines an intermediate chain, HTTP/SSL ports, and OCSP denial in one run.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Intermediary certificate chain."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP listen port."
+            },
+            {
+              "flag": "-d",
+              "desc": "Deny OCSP requests."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -m chain.pem -h 8080 -s 8443 -d -w full_auth.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZSCGMQVQAJ81FR4D3B",
+      "category": "logging-and-ports",
+      "title": {
+        "uz": "Targeted rejimida oraliq zanjir va HTTP port bilan ishlash",
+        "en": "Targeted mode with intermediate chain and HTTP port"
+      },
+      "command": "sslsniff -t -c {{FILE}} -m chain.pem -h {{PORT}} -s {{PORT}} -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Targeted sertifikatlar katalogi, oraliq zanjir va HTTP/SSL portlari bilan ulanishlarni qayd etadi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted rejimi."
+            },
+            {
+              "flag": "-m",
+              "desc": "Oraliq sertifikatlar fayli."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP tinglash porti."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -m chain.pem -h 8080 -s 8443 -w full_target.log"
+        },
+        "en": {
+          "summary": "Logs connections using a targeted certificate directory, intermediate chain, and HTTP/SSL ports.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Targeted mode."
+            },
+            {
+              "flag": "-m",
+              "desc": "Intermediary certificate chain."
+            },
+            {
+              "flag": "-h",
+              "desc": "HTTP listen port."
+            }
+          ],
+          "example": "sslsniff -t -c certs_dir -m chain.pem -h 8080 -s 8443 -w full_target.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969NYZT6WFBJ6N4TATYKN0S",
+      "category": "filtering-and-options",
+      "title": {
+        "uz": "Addon URL, SHA-256 va POST loglash kombinatsiyasi",
+        "en": "Combine addon URL, SHA-256 hash, and POST-only logging"
+      },
+      "command": "sslsniff -a -c {{FILE}} -s {{PORT}} -e {{URL}} -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -p -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mozilla yangilanish URL va SHA-256 parametrlarini faqat HTTP POST loglash bilan birga ishlatadi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Mozilla Addon yangilanish URL manzili."
+            },
+            {
+              "flag": "-j",
+              "desc": "Qo'shimchaning SHA-256 xeshi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Faqat HTTP POST so'rovlarini loglaydi."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -e https://example.com/update.rdf -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -p -w addon_post.log"
+        },
+        "en": {
+          "summary": "Combines addon update URL and SHA-256 hash options with POST-only request logging.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Mozilla Addon update URL."
+            },
+            {
+              "flag": "-j",
+              "desc": "SHA-256 value of the addon."
+            },
+            {
+              "flag": "-p",
+              "desc": "Log HTTP POSTs only."
+            }
+          ],
+          "example": "sslsniff -a -c ca.pem -s 8443 -e https://example.com/update.rdf -j e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 -p -w addon_post.log"
+        }
+      },
+      "targets": [
+        "file",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}
