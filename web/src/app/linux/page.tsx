@@ -1,0 +1,14 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+
+import { Suspense } from 'react';
+import { Skeleton } from '@/components/ui/Skeleton';
+import { LinuxPageClient } from './LinuxPageClient';
+
+export default function LinuxPage() {
+  return (
+    <Suspense fallback={<Skeleton className="h-32 w-full" />}>
+      <LinuxPageClient />
+    </Suspense>
+  );
+}
