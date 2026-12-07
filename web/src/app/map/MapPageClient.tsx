@@ -53,7 +53,7 @@ function mk(partial: Partial<TNode> & Pick<TNode, 'id' | 'kind' | 'label' | 'hue
 
 export function MapPageClient() {
   const { t, lang } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const qc = useQueryClient();
   const sections = useSections();
   const activeTarget = useActiveTarget();
@@ -360,7 +360,7 @@ export function MapPageClient() {
       show(t('map.copied'));
       setTimeout(() => setCopied((c) => (c === n.id ? '' : c)), 1400);
     } catch {
-      show(t('map.copy_failed'));
+      error(t('map.copy_failed'));
     }
   }
 
