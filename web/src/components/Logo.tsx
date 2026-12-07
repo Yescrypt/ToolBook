@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 
 import { useId } from 'react';
 import clsx from 'clsx';

@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 
 'use client';
 
@@ -21,10 +21,12 @@ export function CategoryTabs({
   const total = categories.reduce((sum, c) => sum + c.command_count, 0);
   const items = [
     { id: '', label: `${t('category.all')} (${total})` },
-    ...categories.map((c) => ({
-      id: c.slug,
-      label: `${langText(c.name, lang)} (${c.command_count})`,
-    })),
+    ...categories
+      .filter((c) => c.command_count > 0) // empty categories would show as dead "(0)" tabs
+      .map((c) => ({
+        id: c.slug,
+        label: `${langText(c.name, lang)} (${c.command_count})`,
+      })),
   ];
   return <Tabs items={items} activeId={activeCategory} onChange={onChange} />;
 }
