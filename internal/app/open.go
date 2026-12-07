@@ -25,3 +25,29 @@ func OpenBrowser(url string) {
 		go func() { _ = cmd.Wait() }()
 	}
 }
+
+// OpenAppWindow opens url in a standalone, chrome-less window (Chromium-family
+// "--app" mode) so ToolBook feels like a desktop app; it falls back to the
+// default browser when none is installed. Program names are fixed.
+func OpenAppWindow(url string) {
+	arg := "--app=" + url
+	var cmd *exec.Cmd
+	switch runtime.GOOS {
+	case "windows": // Edge ships with Windows; `start` resolves it through App Paths
+		cmd = exec.Command("cmd", "/c", "start", "", "msedge", arg)
+	case "darwin":
+		cmd = exec.Command("open", "-na", "Google Chrome", "--args", arg)
+	default:
+		for _, name := range []string{"google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "brave-browser"} {
+			if p, err := exec.LookPath(name); err == nil {
+				cmd = exec.Command(p, arg)
+				break
+			}
+		}
+	}
+	if cmd != nil && cmd.Start() == nil {
+		go func() { _ = cmd.Wait() }()
+		return
+	}
+	OpenBrowser(url)
+}

@@ -117,6 +117,8 @@ function Install-ToolBook {
                 $sh = New-Object -ComObject WScript.Shell
                 $lnk = $sh.CreateShortcut($path)
                 $lnk.TargetPath = $exe
+                $lnk.Arguments = 'start --app'
+                $lnk.WindowStyle = 7
                 $lnk.WorkingDirectory = $dir
                 $lnk.Description = 'ToolBook - local command reference'
                 $lnk.Save()
