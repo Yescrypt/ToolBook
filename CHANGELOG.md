@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- foremost, yara, rockyou_uzb and tshark pages were empty or thin: now 9-14 explained commands each.
+
 ### Changed
 - README (EN/UZ) and Settings → Help updated: 280 tools, 6,900+ commands, 15 sections, map, app window, in-app update.
 
