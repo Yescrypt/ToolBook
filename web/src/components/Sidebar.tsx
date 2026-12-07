@@ -6,6 +6,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { Logo } from './Logo';
 import clsx from 'clsx';
 import {
   ChevronDown,
@@ -252,12 +253,7 @@ function Brand() {
       title={t('app.name')}
       className="tb-sidebar-item mb-4 flex items-center gap-3 px-3 py-1"
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-sm font-semibold text-primary-fg shadow-[0_0_24px_var(--color-glow)]"
-      >
-        &gt;_
-      </span>
+      <Logo animated className="h-9 w-9 shrink-0 drop-shadow-[0_0_14px_var(--color-glow)]" />
       <span className="tb-sidebar-label flex min-w-0 flex-col leading-tight">
         <span className="text-base font-medium tracking-tight text-text">{t('app.name')}</span>
         <span className="truncate text-[0.7rem] text-text-muted">{t('app.tagline')}</span>
