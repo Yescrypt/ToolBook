@@ -20,6 +20,7 @@ import {
   Waypoints,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { DownloadLinks } from './DownloadLinks';
 import { SocialLinks } from './SocialLinks';
 import { useI18n } from '@/lib/i18n';
 import { SIDEBAR_STORAGE_KEY } from '@/lib/theme';
@@ -326,6 +327,7 @@ export function Sidebar() {
     <aside className="tb-sidebar tb-slide-in tb-card sticky top-0 z-20 hidden h-screen shrink-0 flex-col border-r border-border bg-surface/80 p-3 backdrop-blur-md lg:flex">
       <SidebarContent />
       <div className="border-t border-border pt-1">
+        <DownloadLinks />
         <SocialLinks />
         <CollapseToggle />
       </div>
