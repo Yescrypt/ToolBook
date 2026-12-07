@@ -44,6 +44,14 @@ func main() {
 	switch os.Args[1] {
 	case "start":
 		os.Exit(runStart(os.Args[2:]))
+	case "desktop":
+		p, err := app.InstallDesktopEntry()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "toolbook:", err)
+			os.Exit(1)
+		}
+		fmt.Println("Added to the application menu:", p)
+		os.Exit(0)
 	case "stop":
 		os.Exit(runStop(os.Args[2:]))
 	case "status":
