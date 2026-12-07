@@ -225,14 +225,6 @@ function NavList({ path, section }: { path: string; section: string | null }) {
   return (
     <>
       <p className="tb-sidebar-label tb-eyebrow mt-2 mb-1 px-3">{t('sidebar.sections')}</p>
-      <NavItem
-        href={sectionHref('all')}
-        icon={LayoutGrid}
-        label={t('sidebar.all')}
-        active={path === '/section' && section === 'all'}
-        count={all?.total}
-        hue={38}
-      />
       {groups.map(({ group, items }) => (
         <SidebarGroup
           key={group.key}
@@ -260,6 +252,14 @@ function NavList({ path, section }: { path: string; section: string | null }) {
           ))}
         </SidebarGroup>
       ))}
+      <NavItem
+        href={sectionHref('all')}
+        icon={LayoutGrid}
+        label={t('sidebar.all')}
+        active={path === '/section' && section === 'all'}
+        count={all?.total}
+        hue={38}
+      />
       <p className="tb-sidebar-label tb-eyebrow mt-5 mb-1 px-3">{t('sidebar.library')}</p>
       {LIBRARY_NAV.map(({ href, icon, key, hue }) => (
         <NavItem
