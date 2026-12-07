@@ -28,7 +28,7 @@ func TestToolLifecycle(t *testing.T) {
 	}
 
 	secs, _ := s.ListSections(ctx)
-	if len(secs) != len(model.Sections) || secs[1].ToolCount != 1 || secs[2].ToolCount != 1 {
+	if len(secs) != len(model.Sections) || secs[2].ToolCount != 1 || secs[3].ToolCount != 1 {
 		t.Errorf("sections = %+v", secs)
 	}
 	items, total, err := s.ListTools(ctx, "", "NMA", 100, 0)
