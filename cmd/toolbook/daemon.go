@@ -201,3 +201,18 @@ func stopServer(dir string, port int) error {
 // defaultBackground: plain `toolbook` detaches everywhere except Windows, where
 // a double-clicked .exe has no terminal to give back (its window is the app).
 func defaultBackground() bool { return runtime.GOOS != "windows" }
+
+// restartOnNewBinary hands over to the freshly installed binary after a
+// one-click update: `start` sees this (older) server still running, stops it
+// and starts the new one, exactly like running `toolbook` by hand.
+func restartOnNewBinary(port int) {
+	exe, err := os.Executable()
+	if err != nil {
+		return
+	}
+	cmd := exec.Command(exe, "start", "--no-open", "--port", strconv.Itoa(port))
+	detach(cmd)
+	if cmd.Start() == nil {
+		_ = cmd.Process.Release()
+	}
+}

@@ -236,7 +236,28 @@ func ValidateCommand(pointer string, cmd model.Command, catSlugs map[string]bool
 // not check slug-vs-filename (there is no file) or categories (checked
 // separately via ValidateCategory).
 func ValidateToolMeta(tool model.Tool) []Finding {
-	return validateSections("api", tool)
+	return append(validateSections("api", tool), validateToolFields("api", tool)...)
+}
+
+// validateToolFields mirrors the tool JSON Schema rules the editors could
+// otherwise break (https-only links, non-empty install rows), so the app
+// refuses them on save instead of failing later in the sync/CI check.
+func validateToolFields(filename string, tool model.Tool) []Finding {
+	var out []Finding
+	for ptr, link := range map[string]string{"/tool/homepage": tool.Homepage, "/tool/repo": tool.Repo} {
+		if link != "" && !strings.HasPrefix(link, "https://") {
+			out = append(out, newFinding(filename, ptr, ESchema, "havola https:// bilan boshlanishi kerak: %s", link))
+		}
+	}
+	for i, in := range tool.Install {
+		if strings.TrimSpace(string(in.Method)) == "" {
+			out = append(out, newFinding(filename, fmt.Sprintf("/tool/install/%d/method", i), ESchema, "o'rnatish usuli bo'sh"))
+		}
+		if strings.TrimSpace(in.Command) == "" {
+			out = append(out, newFinding(filename, fmt.Sprintf("/tool/install/%d/command", i), ESchema, "o'rnatish buyrug'i bo'sh"))
+		}
+	}
+	return out
 }
 
 // ValidateCategory checks one category for duplication against the
