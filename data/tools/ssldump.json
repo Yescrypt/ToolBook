@@ -1,0 +1,954 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "ssldump",
+    "name": "ssldump",
+    "section": "network",
+    "description": {
+      "uz": "ssldump — bu tcpdump asosida qurilgan SSLv3/TLS tarmoq protokoli analizatori bo'lib, TCP ulanishlaridagi shifrlangan trafikni tutish va tahlil qilish uchun mo'ljallangan. U SSL/TLS handshake va paket tuzilmalarini dekodlaydi, tegishli kalit fayllari yoki SSL key log berilganda esa dasturiy ma'lumotlar oqimini ko'rsatish imkonini beradi. Xavfsizlik auditi davomida mutaxassislar TLS sozlamalari va tarmoq trafikini tekshirishda foydalanadilar.",
+      "en": "ssldump is a tcpdump-based SSLv3/TLS network protocol analyzer designed to capture and inspect traffic over TCP connections. It decodes SSL/TLS protocol exchanges and, when supplied with appropriate key material or an SSL key log file, can decrypt and display application data streams. Security assessors use it to verify TLS behavior and analyze network captures."
+    },
+    "homepage": "https://www.rtfm.com/ssldump/",
+    "repo": "https://github.com/adulau/ssldump",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install ssldump -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "capture-and-interfaces",
+      "order": 10,
+      "name": {
+        "uz": "Tutish va interfeyslar",
+        "en": "Capture and Interfaces"
+      }
+    },
+    {
+      "slug": "offline-and-decryption",
+      "order": 20,
+      "name": {
+        "uz": "Oflayn tahlil va dekodlash",
+        "en": "Offline Analysis and Decoding"
+      }
+    },
+    {
+      "slug": "output-and-display",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish va ko'rinish",
+        "en": "Output and Display"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M969DT5V2RJ9CG97D8DT4C5G",
+      "category": "capture-and-interfaces",
+      "title": {
+        "uz": "Interfeys orqali SSL/TLS trafikni tahlil qilish",
+        "en": "Analyze SSL/TLS traffic on interface"
+      },
+      "command": "ssldump -i eth0",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan interfeysdagi SSL/TLS ulanishlarni kuzatadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tarmoq interfeysi."
+            }
+          ],
+          "example": "ssldump -i eth0"
+        },
+        "en": {
+          "summary": "Monitors SSL/TLS connections on a network interface.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface."
+            }
+          ],
+          "example": "ssldump -i eth0"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5W4Q42Q6H98M3Y9MD7",
+      "category": "capture-and-interfaces",
+      "title": {
+        "uz": "Host filtri bilan interfeysni kuzatish",
+        "en": "Monitor interface with host filter"
+      },
+      "command": "ssldump -i eth0 host {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan IP manzil bilan bog'liq trafikni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interfeys nomi."
+            }
+          ],
+          "example": "ssldump -i eth0 host 10.0.0.1"
+        },
+        "en": {
+          "summary": "Filters captured traffic for a specific host IP.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interface name."
+            }
+          ],
+          "example": "ssldump -i eth0 host 10.0.0.1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5WQRRRQ1H3TXSX2S0Q",
+      "category": "capture-and-interfaces",
+      "title": {
+        "uz": "Trafikni pcap faylga yozish",
+        "en": "Write captured traffic to pcap file"
+      },
+      "command": "ssldump -i eth0 -w {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tutilgan paketlarni keyingi tahlil uchun pcap faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Chiqish pcap fayli."
+            }
+          ],
+          "example": "ssldump -i eth0 -w capture.pcap"
+        },
+        "en": {
+          "summary": "Saves captured packets to an output pcap file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Output pcap file."
+            }
+          ],
+          "example": "ssldump -i eth0 -w capture.pcap"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5XB350MKW8B8C7288K",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "Kalit fayli va parol bilan dumpni tahlil qilish",
+        "en": "Analyze dump with key file and password"
+      },
+      "command": "ssldump -r {{FILE}} -k server.key -p secret",
+      "explanation": {
+        "uz": {
+          "summary": "Kalit fayli va parol ko'rsatilgan holda faylni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Kalit fayli."
+            },
+            {
+              "flag": "-p",
+              "desc": "Kalit paroli."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -k server.key -p secret"
+        },
+        "en": {
+          "summary": "Inspects a capture file using a key file and password.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Key file."
+            },
+            {
+              "flag": "-p",
+              "desc": "Key password."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -k server.key -p secret"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5XP78D5MDFDAV5NARP",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "Saqlangan dump faylini o'qish",
+        "en": "Read saved dump file"
+      },
+      "command": "ssldump -r {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tayyor dump/pcap faylidagi SSL/TLS trafikni tahlil qiladi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Kirish dump fayli."
+            }
+          ],
+          "example": "ssldump -r capture.pcap"
+        },
+        "en": {
+          "summary": "Analyzes SSL/TLS traffic from a saved dump file.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Input dump file."
+            }
+          ],
+          "example": "ssldump -r capture.pcap"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5XZ8DDPF5TRKM2JC93",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "SSL key log fayli bilan sessiyani dekodlash",
+        "en": "Decode session using SSL key log file"
+      },
+      "command": "ssldump -r {{FILE}} -l sslkey.log",
+      "explanation": {
+        "uz": {
+          "summary": "Kalit log fayli yordamida sessiya ma'lumotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "SSL key log fayli."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -l sslkey.log"
+        },
+        "en": {
+          "summary": "Displays session data using an SSL key log file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "SSL key log file."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -l sslkey.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5YTZ2EW9Y374XS6S4Y",
+      "category": "output-and-display",
+      "title": {
+        "uz": "Vaqt tamg'asi va DNS nomlari bilan kuzatish",
+        "en": "Monitor with timestamps and DNS resolution"
+      },
+      "command": "ssldump -i eth0 -t -n",
+      "explanation": {
+        "uz": {
+          "summary": "Paket vaqt belgilari va manzil ko'rinishini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Vaqt tamg'asi."
+            },
+            {
+              "flag": "-n",
+              "desc": "DNS rezolyutsiyasiz manzillar."
+            }
+          ],
+          "example": "ssldump -i eth0 -t -n"
+        },
+        "en": {
+          "summary": "Displays packet timestamps and numeric address formatting.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Print timestamps."
+            },
+            {
+              "flag": "-n",
+              "desc": "Numeric addresses."
+            }
+          ],
+          "example": "ssldump -i eth0 -t -n"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969DT5YYF5DFBRWKJQ5W160",
+      "category": "output-and-display",
+      "title": {
+        "uz": "Dasturiy ma'lumotlar va batafsil chiqish bilan o'qish",
+        "en": "Read dump with application data and verbose output"
+      },
+      "command": "ssldump -r {{FILE}} -A -v",
+      "explanation": {
+        "uz": {
+          "summary": "Dasturiy qatlam ma'lumotlari va batafsil izohlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Dasturiy ma'lumotlarni chiqaradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil rejim."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -A -v"
+        },
+        "en": {
+          "summary": "Shows application data along with verbose details.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Print application data."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -A -v"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP41NWK6VX09RYCVSRP",
+      "category": "capture-and-interfaces",
+      "title": {
+        "uz": "Port bo'yicha jonli SSL/TLS trafikni filtrlash",
+        "en": "Filter live SSL/TLS traffic by port"
+      },
+      "command": "ssldump -i eth0 port {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan interfeysda faqat ko'rsatilgan portdagi TLS ulanishlarni tutadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tarmoq interfeysi."
+            }
+          ],
+          "example": "ssldump -i eth0 port 443"
+        },
+        "en": {
+          "summary": "Captures TLS connections on a specified port over an interface.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface."
+            }
+          ],
+          "example": "ssldump -i eth0 port 443"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP56XRQPKYMXGZ7QGPV",
+      "category": "capture-and-interfaces",
+      "title": {
+        "uz": "Subnet bo'yicha jonli trafikni kuzatish",
+        "en": "Monitor live traffic by subnet"
+      },
+      "command": "ssldump -i eth0 net {{CIDR}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan tarmoq segmentidagi SSL/TLS paketlarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Tarmoq interfeysi."
+            }
+          ],
+          "example": "ssldump -i eth0 net 10.0.0.0/24"
+        },
+        "en": {
+          "summary": "Filters SSL/TLS traffic matching a target CIDR subnet.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Network interface."
+            }
+          ],
+          "example": "ssldump -i eth0 net 10.0.0.0/24"
+        }
+      },
+      "targets": [
+        "cidr"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP6YNPJVSFW56VZDWKF",
+      "category": "capture-and-interfaces",
+      "title": {
+        "uz": "Port va host filtri bilan pcap faylga yozish",
+        "en": "Write filtered port and host traffic to pcap"
+      },
+      "command": "ssldump -i eth0 -w {{OUTPUT}} host {{IP}} and port {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Muayyan IP va port trafikini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Chiqish pcap fayli."
+            }
+          ],
+          "example": "ssldump -i eth0 -w target.pcap host 10.0.0.1 and port 443"
+        },
+        "en": {
+          "summary": "Saves traffic for a specific IP and port to a pcap file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Output pcap file."
+            }
+          ],
+          "example": "ssldump -i eth0 -w target.pcap host 10.0.0.1 and port 443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP7AZ4EK9TYYRTGE96F",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "SSL key log bilan dasturiy ma'lumotlarni dekodlash",
+        "en": "Decode application data using SSL key log"
+      },
+      "command": "ssldump -r {{FILE}} -l sslkey.log -A -d",
+      "explanation": {
+        "uz": {
+          "summary": "Kalit logi yordamida dekodlangan dasturiy ma'lumotlarni matn ko'rinishida chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "SSL key log fayli."
+            },
+            {
+              "flag": "-A",
+              "desc": "Dasturiy ma'lumotlar."
+            },
+            {
+              "flag": "-d",
+              "desc": "Dasturiy qatlam oqimi."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -l sslkey.log -A -d"
+        },
+        "en": {
+          "summary": "Decrypts and prints application layer streams using an SSL key log.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "SSL key log file."
+            },
+            {
+              "flag": "-A",
+              "desc": "Print application data."
+            },
+            {
+              "flag": "-d",
+              "desc": "Display application data."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -l sslkey.log -A -d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP7F9TFEV3ZEP5KRXAV",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "Dump fayldan faqat ma'lum IP trafikni ajratish",
+        "en": "Filter saved dump by specific host IP"
+      },
+      "command": "ssldump -r {{FILE}} host {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oflayn fayldan ko'rsatilgan xostga oid sessiyalarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Kirish dump fayli."
+            }
+          ],
+          "example": "ssldump -r capture.pcap host 10.0.0.1"
+        },
+        "en": {
+          "summary": "Extracts sessions involving a specific IP from a dump file.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Input dump file."
+            }
+          ],
+          "example": "ssldump -r capture.pcap host 10.0.0.1"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP8NJFVH4W6DJGFFBA6",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "Server kalit fayli bilan sessiyalarni dekodlash",
+        "en": "Decode sessions using server private key file"
+      },
+      "command": "ssldump -r {{FILE}} -k server.key -d",
+      "explanation": {
+        "uz": {
+          "summary": "Parolsiz kalit fayli orqali dasturiy ma'lumotlarni dekodlaydi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Kalit fayli."
+            },
+            {
+              "flag": "-d",
+              "desc": "Dasturiy ma'lumotlar."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -k server.key -d"
+        },
+        "en": {
+          "summary": "Decrypts application data using an unencrypted key file.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Key file."
+            },
+            {
+              "flag": "-d",
+              "desc": "Display application data."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -k server.key -d"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP8Y2RJJY85D2CHNB35",
+      "category": "offline-and-decryption",
+      "title": {
+        "uz": "Dump fayldan faqat ma'lum portni ajratib tahlil qilish",
+        "en": "Analyze specific port traffic from dump file"
+      },
+      "command": "ssldump -r {{FILE}} port {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan fayldan ko'rsatilgan port ulanishlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Kirish fayli."
+            }
+          ],
+          "example": "ssldump -r capture.pcap port 8443"
+        },
+        "en": {
+          "summary": "Inspects connections on a target port from a saved capture.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Input file."
+            }
+          ],
+          "example": "ssldump -r capture.pcap port 8443"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP90WVQN6FFYHN94X47",
+      "category": "output-and-display",
+      "title": {
+        "uz": "Mutlaq vaqt tamg'alari bilan ko'rsatish",
+        "en": "Display with absolute timestamps"
+      },
+      "command": "ssldump -r {{FILE}} -T -n",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlarisiz mutlaq vaqt belgilarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Mutlaq vaqt tamg'asi."
+            },
+            {
+              "flag": "-n",
+              "desc": "Raqamli IP manzillar."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -T -n"
+        },
+        "en": {
+          "summary": "Shows absolute timestamps without DNS lookups.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Absolute timestamps."
+            },
+            {
+              "flag": "-n",
+              "desc": "Numeric IP addresses."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -T -n"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFP9JXD3N7S20JYGW64G",
+      "category": "output-and-display",
+      "title": {
+        "uz": "Paket ma'lumotlarini hex formatda chiqarish",
+        "en": "Print packet payloads in hex format"
+      },
+      "command": "ssldump -r {{FILE}} -x",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir rekord tarkibini hex ko'rinishda chiqaradi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Hex dump chiqishi."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -x"
+        },
+        "en": {
+          "summary": "Outputs each SSL/TLS record payload in hexadecimal.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Hex dump output."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -x"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFPA0ZAQ7YJKEH1AQR1G",
+      "category": "output-and-display",
+      "title": {
+        "uz": "To'liq sertifikat va handshake tahlili",
+        "en": "Full certificate and handshake inspection"
+      },
+      "command": "ssldump -r {{FILE}} -v -V -N",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikatlar va handshake xabarlarini batafsil dekodlaydi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil rejim."
+            },
+            {
+              "flag": "-V",
+              "desc": "Sertifikat tafsilotlari."
+            },
+            {
+              "flag": "-N",
+              "desc": "ASN.1 tuzilmalari."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -v -V -N"
+        },
+        "en": {
+          "summary": "Decodes certificates and handshake messages in detail.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose mode."
+            },
+            {
+              "flag": "-V",
+              "desc": "Certificate details."
+            },
+            {
+              "flag": "-N",
+              "desc": "ASN.1 structures."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -v -V -N"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFPAV7PPEBX8P5XRWZJT",
+      "category": "output-and-display",
+      "title": {
+        "uz": "TCP va IP sarlavha tafsilotlarini ko'rsatish",
+        "en": "Show TCP and IP header details"
+      },
+      "command": "ssldump -r {{FILE}} -e -N",
+      "explanation": {
+        "uz": {
+          "summary": "TCP va tarmoq sarlavhalari hamda ASN.1 maydonlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "TCP/IP sarlavha ma'lumotlari."
+            },
+            {
+              "flag": "-N",
+              "desc": "ASN.1 dekodlash."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -e -N"
+        },
+        "en": {
+          "summary": "Prints TCP/IP header fields alongside ASN.1 decoding.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "TCP/IP header details."
+            },
+            {
+              "flag": "-N",
+              "desc": "ASN.1 decoding."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -e -N"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969FFPBQFAC4WJHCHF1628X",
+      "category": "output-and-display",
+      "title": {
+        "uz": "Handshake va ilova rekordlarini birga ko'rsatish",
+        "en": "Display all SSL records and application data"
+      },
+      "command": "ssldump -r {{FILE}} -a -A",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha SSL/TLS rekordlari va dasturiy ma'lumotlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Barcha rekordlarni ko'rsatadi."
+            },
+            {
+              "flag": "-A",
+              "desc": "Dasturiy ma'lumotlarni ko'rsatadi."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -a -A"
+        },
+        "en": {
+          "summary": "Prints all SSL/TLS records and application data.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Print all records."
+            },
+            {
+              "flag": "-A",
+              "desc": "Print application data."
+            }
+          ],
+          "example": "ssldump -r capture.pcap -a -A"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

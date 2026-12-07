@@ -1,0 +1,3060 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "vyre",
+    "name": "vyre",
+    "section": "recon",
+    "description": {
+      "uz": "vyre — bu Rust tilida yozilgan yuqori unumdorlikka ega subdomen va HTTP/HTTPS tekshiruvchi (`prober`) vosita. HTTP va HTTPS so'rovlarini parallel yuboradi, status kod (`-sc`), uzunlik (`-cl`), sarlavha (`--title`), IP/CNAME (`--ip`, `--cname`), favicon hash (`--favicon`) kabi probelarni chiqaradi, moslashtiruvchi (`-mc`, `-ms`, `-mr`) va filtr (`-fc`, `-fs`, `-fpt`) bayroqlari hamda tezlik/ulanish sozlamalarini (`--concurrency`, `--delay`, `--ports`, `--timeout`) qo'llab-quvvatlaydi.",
+      "en": "vyre is a high-performance subdomain and HTTP/HTTPS prober written in Rust. It probes HTTP and HTTPS simultaneously, extracts details such as status code (`-sc`), content length (`-cl`), title (`--title`), IP/CNAME (`--ip`, `--cname`), and favicon hash (`--favicon`), and supports matchers (`-mc`, `-ms`, `-mr`), filters (`-fc`, `-fs`, `-fpt`), and concurrency/timing options (`--concurrency`, `--delay`, `--ports`, `--timeout`)."
+    },
+    "repo": "https://github.com/rix4uni/vyre",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y git curl cargo rustc && git clone --depth 1 https://github.com/rix4uni/vyre.git && cd vyre && cargo build --release && sudo cp target/release/vyre /usr/local/bin/"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basic-probing",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy tekshiruv va ma'lumot yig'ish",
+        "en": "Basic Probing and Metadata"
+      }
+    },
+    {
+      "slug": "probes-and-metadata",
+      "order": 10,
+      "name": {
+        "uz": "HTTP/HTTPS probelar va metadata",
+        "en": "HTTP/HTTPS Probes and Metadata"
+      }
+    },
+    {
+      "slug": "matchers",
+      "order": 20,
+      "name": {
+        "uz": "Moslashtiruvchi bayroqlar (Matchers)",
+        "en": "Response Matchers"
+      }
+    },
+    {
+      "slug": "matchers-and-filters",
+      "order": 20,
+      "name": {
+        "uz": "Moslashtiruvchilar va filtrlar",
+        "en": "Matchers and Filters"
+      }
+    },
+    {
+      "slug": "filters",
+      "order": 30,
+      "name": {
+        "uz": "Filtrlash bayroqlari (Filters)",
+        "en": "Response Filters"
+      }
+    },
+    {
+      "slug": "rate-ports-and-redirects",
+      "order": 30,
+      "name": {
+        "uz": "Tezlik, portlar va yo'naltirishlar",
+        "en": "Concurrency, Ports, and Redirects"
+      }
+    },
+    {
+      "slug": "output-and-diagnostics",
+      "order": 40,
+      "name": {
+        "uz": "Chiqish fayli va statistika",
+        "en": "Output File and Diagnostics"
+      }
+    },
+    {
+      "slug": "rate-ports-redirects-and-output",
+      "order": 40,
+      "name": {
+        "uz": "Tezlik, portlar, redirect va chiqish",
+        "en": "Rate, Ports, Redirects, and Output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96H8YNBKBA0SSJX96SNHJ2G",
+      "category": "basic-probing",
+      "title": {
+        "uz": "Bitta domen yoki subdomen ro'yxatini tekshirish",
+        "en": "Probe single domain or subdomain list"
+      },
+      "command": "cat {{FILE}} | vyre --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi domen/subdomenlarni HTTP va HTTPS bo'yicha tekshiradi.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "Natijalarni yozish uchun fayl yo'li."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --output /tmp/vyre_alive.txt"
+        },
+        "en": {
+          "summary": "Probes hosts from file over HTTP and HTTPS and saves output.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --output /tmp/vyre_alive.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNBNQY6D76A1RS4PVZ2",
+      "category": "basic-probing",
+      "title": {
+        "uz": "Status kod, hajm, sarlavha va vaqt bilan to'liq tekshirish",
+        "en": "Probe with status code, length, title, and response time"
+      },
+      "command": "cat {{FILE}} | vyre -sc -cl --title -rt --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP status kod, kontent uzunligi, sahifa sarlavhasi va javob vaqtini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Javob status kodini ko'rsatish."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Javob kontent uzunligini ko'rsatish."
+            },
+            {
+              "flag": "--title",
+              "desc": "Sahifa sarlavhasini chiqarish."
+            },
+            {
+              "flag": "-rt",
+              "desc": "Javob vaqtini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -cl --title -rt --output /tmp/vyre_info.txt"
+        },
+        "en": {
+          "summary": "Displays status code, content length, page title, and response time.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Display response content-length."
+            },
+            {
+              "flag": "--title",
+              "desc": "Display page title."
+            },
+            {
+              "flag": "-rt",
+              "desc": "Display response time."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -cl --title -rt --output /tmp/vyre_info.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNC07FDQH3SEM5S4V4Z",
+      "category": "basic-probing",
+      "title": {
+        "uz": "Server, IP, CNAME, kontent turi va favicon ma'lumotlarini olish",
+        "en": "Extract server, IP, CNAME, content type, and favicon hash"
+      },
+      "command": "cat {{FILE}} | vyre --server --ip --cname -ct --favicon --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xost infratuzilmasi va /favicon.ico mmh3 xeshini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--server",
+              "desc": "Server nomini ko'rsatish."
+            },
+            {
+              "flag": "--ip",
+              "desc": "Xost IP manzilini ko'rsatish."
+            },
+            {
+              "flag": "--cname",
+              "desc": "Xost CNAME yozuvini ko'rsatish."
+            },
+            {
+              "flag": "-ct",
+              "desc": "Javob content-type qiymatini ko'rsatish."
+            },
+            {
+              "flag": "--favicon",
+              "desc": "/favicon.ico uchun mmh3 xeshini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --server --ip --cname -ct --favicon --output /tmp/vyre_infra.txt"
+        },
+        "en": {
+          "summary": "Displays server header, IP, CNAME, content-type, and favicon mmh3 hash.",
+          "flags": [
+            {
+              "flag": "--server",
+              "desc": "Display server name."
+            },
+            {
+              "flag": "--ip",
+              "desc": "Display host ip."
+            },
+            {
+              "flag": "--cname",
+              "desc": "Display host cname."
+            },
+            {
+              "flag": "-ct",
+              "desc": "Display response content-type."
+            },
+            {
+              "flag": "--favicon",
+              "desc": "Display mmh3 hash for '/favicon.ico' file."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --server --ip --cname -ct --favicon --output /tmp/vyre_infra.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNCE74CGVPEHS1CZ898",
+      "category": "matchers-and-filters",
+      "title": {
+        "uz": "Status kod, uzunlik, satr, so'z, favicon, matn, regex va vaqt bo'yicha moslashtirish",
+        "en": "Match responses by code, length, lines, words, favicon, string, regex, and time"
+      },
+      "command": "cat {{FILE}} | vyre -mc 200,302 -ml 100,102 -mlc 423,532 -mwc 43,55 -mfc 1494302000 -ms admin -mr admin -mrt \"less than 1\" --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan moslashtiruvchi shartlarga mos keluvchi javoblarni saqlaydi.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Berilgan status kodga mos javobni olish."
+            },
+            {
+              "flag": "-ml",
+              "desc": "Berilgan kontent uzunligiga mos javobni olish."
+            },
+            {
+              "flag": "-mlc",
+              "desc": "Berilgan satrlar soniga mos javobni olish."
+            },
+            {
+              "flag": "-mwc",
+              "desc": "Berilgan so'zlar soniga mos javobni olish."
+            },
+            {
+              "flag": "-mfc",
+              "desc": "Berilgan favicon xeshiga mos javobni olish."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Berilgan matn mavjud javobni olish."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Berilgan regex ga mos javobni olish."
+            },
+            {
+              "flag": "-mrt",
+              "desc": "Javob vaqti (sekund) shartiga mos javobni olish."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -mc 200,302 -ms admin --output /tmp/vyre_matched.txt"
+        },
+        "en": {
+          "summary": "Keeps responses that match any of the specified matcher criteria.",
+          "flags": [
+            {
+              "flag": "-mc",
+              "desc": "Match response with specified status code."
+            },
+            {
+              "flag": "-ml",
+              "desc": "Match response with specified content length."
+            },
+            {
+              "flag": "-mlc",
+              "desc": "Match response with specified line count."
+            },
+            {
+              "flag": "-mwc",
+              "desc": "Match response with specified word count."
+            },
+            {
+              "flag": "-mfc",
+              "desc": "Match response with specified favicon hash."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Match response with specified string."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Match response with specified regex."
+            },
+            {
+              "flag": "-mrt",
+              "desc": "Match response with specified response time in seconds."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -mc 200,302 -ms admin --output /tmp/vyre_matched.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNCQ9KY9B3SVTDKQ5JC",
+      "category": "basic-probing",
+      "title": {
+        "uz": "Satr, so'z va redirect manzilini ko'rsatib eng kattasini saralash",
+        "en": "Show line count, word count, location, and sort largest (-best)"
+      },
+      "command": "cat {{FILE}} | vyre -lc -wc --location -best --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Satr/so'z soni va redirect location bilan natijalarni hajm bo'yicha saralaydi.",
+          "flags": [
+            {
+              "flag": "-lc",
+              "desc": "Javob matni satrlar sonini ko'rsatish."
+            },
+            {
+              "flag": "-wc",
+              "desc": "Javob matni so'zlar sonini ko'rsatish."
+            },
+            {
+              "flag": "--location",
+              "desc": "Redirect manzilini ko'rsatish."
+            },
+            {
+              "flag": "-best",
+              "desc": "Natijalarni content-length bo'yicha kamayish tartibida saralash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -lc -wc --location -best --output /tmp/vyre_best.txt"
+        },
+        "en": {
+          "summary": "Displays line count, word count, and redirect location sorted by size.",
+          "flags": [
+            {
+              "flag": "-lc",
+              "desc": "Display response body line count."
+            },
+            {
+              "flag": "-wc",
+              "desc": "Display response body word count."
+            },
+            {
+              "flag": "--location",
+              "desc": "Display response redirect location."
+            },
+            {
+              "flag": "-best",
+              "desc": "Sort output by content-length, highest first."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -lc -wc --location -best --output /tmp/vyre_best.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YND660Y44YM18TM7EXZ",
+      "category": "matchers-and-filters",
+      "title": {
+        "uz": "Status kod, sahifa turi, hajm, satr, so'z, favicon, matn, regex va vaqt bo'yicha filtrlash",
+        "en": "Filter responses by code, page type, length, lines, words, favicon, string, regex, and time"
+      },
+      "command": "cat {{FILE}} | vyre -fc 403,401 -fpt login,captcha,parked -fl 23,33 -flc 423,532 -fwc 43,55 -ffc 1494302000 -fs admin -fe admin -frt \"greater than 1\" --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan filtr shartlariga tushgan javoblarni chiqarishdan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-fc",
+              "desc": "Berilgan status kodli javobni filtrlash."
+            },
+            {
+              "flag": "-fpt",
+              "desc": "Sahifa turi (login, captcha, parked) bo'yicha filtrlash."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Kontent uzunligi bo'yicha filtrlash."
+            },
+            {
+              "flag": "-flc",
+              "desc": "Satrlar soni bo'yicha filtrlash."
+            },
+            {
+              "flag": "-fwc",
+              "desc": "So'zlar soni bo'yicha filtrlash."
+            },
+            {
+              "flag": "-ffc",
+              "desc": "Favicon xeshi bo'yicha filtrlash."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Berilgan matn bo'yicha filtrlash."
+            },
+            {
+              "flag": "-fe",
+              "desc": "Berilgan regex bo'yicha filtrlash."
+            },
+            {
+              "flag": "-frt",
+              "desc": "Javob vaqti (sekund) bo'yicha filtrlash."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fc 403,404 -fpt parked --output /tmp/vyre_filtered.txt"
+        },
+        "en": {
+          "summary": "Drops responses matching any of the specified filter criteria.",
+          "flags": [
+            {
+              "flag": "-fc",
+              "desc": "Filter response with specified status code."
+            },
+            {
+              "flag": "-fpt",
+              "desc": "Filter response with specified page type."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Filter response with specified content length."
+            },
+            {
+              "flag": "-flc",
+              "desc": "Filter response with specified line count."
+            },
+            {
+              "flag": "-fwc",
+              "desc": "Filter response with specified word count."
+            },
+            {
+              "flag": "-ffc",
+              "desc": "Filter response with specified favicon hash."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filter response with specified string."
+            },
+            {
+              "flag": "-fe",
+              "desc": "Filter response with specified regex."
+            },
+            {
+              "flag": "-frt",
+              "desc": "Filter response with specified response time in seconds."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fc 403,404 -fpt parked --output /tmp/vyre_filtered.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNDMXQQPV5E5S27QEK4",
+      "category": "rate-ports-and-redirects",
+      "title": {
+        "uz": "Parallellik, kechikish, portlar va protokolni sozlash",
+        "en": "Configure concurrency, delay, ports, and protocol"
+      },
+      "command": "cat {{FILE}} | vyre --concurrency 5000 --delay 200ms --ports 80,443,8080,8443 --only https --retries 2 --timeout 10 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash oqimlari, kechikish, portlar, protokol, qayta urinish va timeout ni belgilaydi.",
+          "flags": [
+            {
+              "flag": "--concurrency",
+              "desc": "Bir vaqtdagi parallel so'rovlar soni."
+            },
+            {
+              "flag": "--delay",
+              "desc": "HTTP so'rovlar orasidagi kutish vaqti."
+            },
+            {
+              "flag": "--ports",
+              "desc": "Tekshiriladigan portlar (vergul bilan ajratilgan)."
+            },
+            {
+              "flag": "--only",
+              "desc": "Faqat bitta protokolni (http yoki https) tekshirish."
+            },
+            {
+              "flag": "--retries",
+              "desc": "Qayta urinishlar soni."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Kutish vaqti (sekund)."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --concurrency 5000 --ports 80,443,8080,8443 --only https --output /tmp/vyre_custom.txt"
+        },
+        "en": {
+          "summary": "Sets concurrency, delay, ports, protocol mode, retries, and timeout.",
+          "flags": [
+            {
+              "flag": "--concurrency",
+              "desc": "Number of concurrent probes."
+            },
+            {
+              "flag": "--delay",
+              "desc": "Duration between each http request."
+            },
+            {
+              "flag": "--ports",
+              "desc": "Ports to probe, comma separated."
+            },
+            {
+              "flag": "--only",
+              "desc": "Probe only one protocol: http or https."
+            },
+            {
+              "flag": "--retries",
+              "desc": "Number of retries."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Timeout in seconds."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --concurrency 5000 --ports 80,443,8080,8443 --only https --output /tmp/vyre_custom.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNE5H56SQATEHJ7T642",
+      "category": "rate-ports-and-redirects",
+      "title": {
+        "uz": "Redirectlarni kuzatish (-fr, -maxr, -fhr) bilan tekshirish",
+        "en": "Follow redirects (-fr, -maxr, -fhr) during probing"
+      },
+      "command": "cat {{FILE}} | vyre -fr -maxr 5 -fhr --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP redirectlarni belgilangan limit va xost qoidasi asosida kuzatadi.",
+          "flags": [
+            {
+              "flag": "-fr",
+              "desc": "HTTP redirectlarni kuzatish."
+            },
+            {
+              "flag": "-maxr",
+              "desc": "Har bir xost uchun maksimal redirect soni."
+            },
+            {
+              "flag": "-fhr",
+              "desc": "Bir xil xost ichidagi redirectlarni kuzatish."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -fr -maxr 5 -fhr --output /tmp/vyre_redirects.txt"
+        },
+        "en": {
+          "summary": "Follows HTTP redirects up to max redirects and same-host redirect rules.",
+          "flags": [
+            {
+              "flag": "-fr",
+              "desc": "Follow http redirects."
+            },
+            {
+              "flag": "-maxr",
+              "desc": "Max number of redirects to follow per host."
+            },
+            {
+              "flag": "-fhr",
+              "desc": "Follow redirects on the same host."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -fr -maxr 5 -fhr --output /tmp/vyre_redirects.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNE8BQZNXWY3FE2WZ8E",
+      "category": "output-and-diagnostics",
+      "title": {
+        "uz": "Statistika (--stats), rangsiz rejim (-nc) va silent rejimi (--silent)",
+        "en": "Run with --stats, --no-color (-nc), or --silent mode"
+      },
+      "command": "cat {{FILE}} | vyre --silent -nc --stats --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash statistikasini ko'rsatadi, ranglarni o'chiradi va chiqishni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--stats",
+              "desc": "Skanerlash statistikasini ko'rsatish."
+            },
+            {
+              "flag": "-nc",
+              "desc": "CLI chiqishida ranglarni o'chirish."
+            },
+            {
+              "flag": "--silent",
+              "desc": "Silent rejimi."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --silent -nc --stats --output /tmp/vyre_stats.txt"
+        },
+        "en": {
+          "summary": "Shows scan statistics, disables colors, and writes output to file.",
+          "flags": [
+            {
+              "flag": "--stats",
+              "desc": "Display scan statistic."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Disable colors in cli output."
+            },
+            {
+              "flag": "--silent",
+              "desc": "Silent mode."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --silent -nc --stats --output /tmp/vyre_stats.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H8YNEXQK0D0TC6Q50AR9Z",
+      "category": "output-and-diagnostics",
+      "title": {
+        "uz": "Yordam (--help) va versiya (--version) ma'lumotini saqlash",
+        "en": "Save --help and --version output to file"
+      },
+      "command": "vyre --version > {{OUTPUT}} && vyre --help >> {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "vyre versiyasi va yordam matnini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "vyre versiyasini ko'rsatish."
+            },
+            {
+              "flag": "--help",
+              "desc": "Yordamni ko'rsatish."
+            }
+          ],
+          "example": "vyre --version > /tmp/vyre_vh.txt && vyre --help >> /tmp/vyre_vh.txt"
+        },
+        "en": {
+          "summary": "Writes vyre version and help text to output file.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Display vyre version."
+            },
+            {
+              "flag": "--help",
+              "desc": "Display help."
+            }
+          ],
+          "example": "vyre --version > /tmp/vyre_vh.txt && vyre --help >> /tmp/vyre_vh.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRM7X4NPZHEGAX747H4",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Kontent uzunligi (-cl / --content-length) bilan tekshirish",
+        "en": "Probe with content length (-cl / --content-length)"
+      },
+      "command": "cat {{FILE}} | vyre --content-length --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Gzip siqilishi ochilgan kontent hajmini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--content-length",
+              "desc": "Javob kontent uzunligini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --content-length --output /tmp/vyre_cl.txt"
+        },
+        "en": {
+          "summary": "Shows response content length.",
+          "flags": [
+            {
+              "flag": "--content-length",
+              "desc": "Display response content-length."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --content-length --output /tmp/vyre_cl.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRMG1XK82NASP0XHSX0",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Status kod (-sc / --status-code) bilan tekshirish",
+        "en": "Probe with status code (-sc / --status-code)"
+      },
+      "command": "cat {{FILE}} | vyre --status-code --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir javobning HTTP status kodini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--status-code",
+              "desc": "Javob status kodini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --status-code --output /tmp/vyre_sc.txt"
+        },
+        "en": {
+          "summary": "Displays HTTP status codes for probed hosts.",
+          "flags": [
+            {
+              "flag": "--status-code",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --status-code --output /tmp/vyre_sc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRMJ3YBK9QQ9AGP3HVB",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Kontent turi (-ct / --content-type) bilan tekshirish",
+        "en": "Probe with content type (-ct / --content-type)"
+      },
+      "command": "cat {{FILE}} | vyre --content-type --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javobning Content-Type sarlavhasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--content-type",
+              "desc": "Javob content-type qiymatini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --content-type --output /tmp/vyre_ct.txt"
+        },
+        "en": {
+          "summary": "Displays response Content-Type header.",
+          "flags": [
+            {
+              "flag": "--content-type",
+              "desc": "Display response content-type."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --content-type --output /tmp/vyre_ct.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRMS9VXZHMV8W7B2WJ7",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Bitta domen yoki subdomenni standart probelash",
+        "en": "Run basic probe on target domain"
+      },
+      "command": "echo \"{{DOMAIN}}\" | vyre --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun HTTP/HTTPS tekshiruvini bajarib natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "Natijalar yoziladigan fayl."
+            }
+          ],
+          "example": "echo \"example.com\" | vyre --output /tmp/vyre_single.txt"
+        },
+        "en": {
+          "summary": "Probes a single domain over HTTP/HTTPS and saves output.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "echo \"example.com\" | vyre --output /tmp/vyre_single.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRN3QKX7RDGN12C80JK",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Redirect manzilini (--location) ko'rsatish",
+        "en": "Probe with redirect location (--location)"
+      },
+      "command": "cat {{FILE}} | vyre --location --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yo'naltirish (Location) manzilini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--location",
+              "desc": "Javob redirect manzilini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --location --output /tmp/vyre_loc.txt"
+        },
+        "en": {
+          "summary": "Displays response redirect location.",
+          "flags": [
+            {
+              "flag": "--location",
+              "desc": "Display response redirect location."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --location --output /tmp/vyre_loc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRN8513ZJBX2ETSN7ET",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Favicon mmh3 xeshini (--favicon) olish",
+        "en": "Probe favicon mmh3 hash (--favicon)"
+      },
+      "command": "cat {{FILE}} | vyre --favicon --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "/favicon.ico fayli uchun mmh3 xeshini hisoblaydi.",
+          "flags": [
+            {
+              "flag": "--favicon",
+              "desc": "/favicon.ico uchun mmh3 xeshini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --favicon --output /tmp/vyre_fav.txt"
+        },
+        "en": {
+          "summary": "Displays mmh3 hash for /favicon.ico.",
+          "flags": [
+            {
+              "flag": "--favicon",
+              "desc": "Display mmh3 hash for '/favicon.ico' file."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --favicon --output /tmp/vyre_fav.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRNTHM8PR43VJAY8CTM",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Javob vaqtini (-rt / --response-time) o'lchash",
+        "en": "Probe response time (-rt / --response-time)"
+      },
+      "command": "cat {{FILE}} | vyre --response-time --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "So'rov-javob vaqtini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--response-time",
+              "desc": "Javob vaqtini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --response-time --output /tmp/vyre_rt.txt"
+        },
+        "en": {
+          "summary": "Displays response time for each probed host.",
+          "flags": [
+            {
+              "flag": "--response-time",
+              "desc": "Display response time."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --response-time --output /tmp/vyre_rt.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRP3JNVD5DEWRHZ8EFV",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Javob satrlari sonini (-lc / --line-count) ko'rish",
+        "en": "Probe response line count (-lc / --line-count)"
+      },
+      "command": "cat {{FILE}} | vyre --line-count --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob matnidagi satrlar sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--line-count",
+              "desc": "Javob matni satrlar sonini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --line-count --output /tmp/vyre_lc.txt"
+        },
+        "en": {
+          "summary": "Displays response body line count.",
+          "flags": [
+            {
+              "flag": "--line-count",
+              "desc": "Display response body line count."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --line-count --output /tmp/vyre_lc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRP4B6SKRH7NCMQX2BD",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Javob so'zlari sonini (-wc / --word-count) ko'rish",
+        "en": "Probe response word count (-wc / --word-count)"
+      },
+      "command": "cat {{FILE}} | vyre --word-count --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob matnidagi so'zlar sonini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--word-count",
+              "desc": "Javob matni so'zlar sonini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --word-count --output /tmp/vyre_wc.txt"
+        },
+        "en": {
+          "summary": "Displays response body word count.",
+          "flags": [
+            {
+              "flag": "--word-count",
+              "desc": "Display response body word count."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --word-count --output /tmp/vyre_wc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRPFVQKA66WKZKBGFF0",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Xost IP manzilini (--ip) ko'rsatish",
+        "en": "Probe host IP (--ip)"
+      },
+      "command": "cat {{FILE}} | vyre --ip --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xostga biriktirilgan IP manzilni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--ip",
+              "desc": "Xost IP manzilini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --ip --output /tmp/vyre_ip.txt"
+        },
+        "en": {
+          "summary": "Displays host IP address.",
+          "flags": [
+            {
+              "flag": "--ip",
+              "desc": "Display host ip."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --ip --output /tmp/vyre_ip.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRPK0212C7EVJP58DAZ",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Sahifa sarlavhasini (--title) chiqarish",
+        "en": "Probe page title (--title)"
+      },
+      "command": "cat {{FILE}} | vyre --title --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Dastlabki 8KB dan sahifa sarlavhasini ajratib oladi.",
+          "flags": [
+            {
+              "flag": "--title",
+              "desc": "Sahifa sarlavhasini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --title --output /tmp/vyre_title.txt"
+        },
+        "en": {
+          "summary": "Extracts page title from probed hosts.",
+          "flags": [
+            {
+              "flag": "--title",
+              "desc": "Display page title."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --title --output /tmp/vyre_title.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRPP97TZQ64F2880JVH",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Server nomini (--server) aniqlash",
+        "en": "Probe server header (--server)"
+      },
+      "command": "cat {{FILE}} | vyre --server --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Veb-server nomini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--server",
+              "desc": "Server nomini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --server --output /tmp/vyre_server.txt"
+        },
+        "en": {
+          "summary": "Displays server name for each host.",
+          "flags": [
+            {
+              "flag": "--server",
+              "desc": "Display server name."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --server --output /tmp/vyre_server.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRQ4FSS65YDQWCAENT5",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Natijalarni hajm bo'yicha kamayish tartibida saralash (-best)",
+        "en": "Sort output by content-length highest first (-best)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -cl -best --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eng katta kontent uzunligiga ega javoblarni yuqorida ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Kontent uzunligini ko'rsatish."
+            },
+            {
+              "flag": "-best",
+              "desc": "Natijalarni content-length bo'yicha saralash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -cl -best --output /tmp/vyre_best.txt"
+        },
+        "en": {
+          "summary": "Sorts probed results by content-length descending.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-cl",
+              "desc": "Display response content-length."
+            },
+            {
+              "flag": "-best",
+              "desc": "Sort output by content-length, highest first."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -cl -best --output /tmp/vyre_best.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRQ7SQHJSZ98DY7MFC0",
+      "category": "probes-and-metadata",
+      "title": {
+        "uz": "Xost CNAME yozuvini (--cname) ko'rsatish",
+        "en": "Probe host CNAME (--cname)"
+      },
+      "command": "cat {{FILE}} | vyre --cname --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xost CNAME ma'lumotini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--cname",
+              "desc": "Xost CNAME yozuvini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --cname --output /tmp/vyre_cname.txt"
+        },
+        "en": {
+          "summary": "Displays host CNAME record.",
+          "flags": [
+            {
+              "flag": "--cname",
+              "desc": "Display host cname."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --cname --output /tmp/vyre_cname.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRQD4V1G622CC4R0B5S",
+      "category": "matchers",
+      "title": {
+        "uz": "Status kod bo'yicha moslashtirish (-mc)",
+        "en": "Match responses by status code (-mc)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -mc 200,302 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat 200 yoki 302 status kodli javoblarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Berilgan status kodga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -mc 200,302 --output /tmp/vyre_mc.txt"
+        },
+        "en": {
+          "summary": "Keeps only responses matching 200 or 302.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-mc",
+              "desc": "Match response with specified status code."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -mc 200,302 --output /tmp/vyre_mc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRRB2ZXFX98KTMXAZ49",
+      "category": "matchers",
+      "title": {
+        "uz": "So'zlar soni bo'yicha moslashtirish (-mwc)",
+        "en": "Match responses by word count (-mwc)"
+      },
+      "command": "cat {{FILE}} | vyre -wc -mwc 43,55 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan so'zlar soniga mos javoblarni oladi.",
+          "flags": [
+            {
+              "flag": "-wc",
+              "desc": "So'zlar sonini ko'rsatish."
+            },
+            {
+              "flag": "-mwc",
+              "desc": "Berilgan so'zlar soniga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -wc -mwc 43,55 --output /tmp/vyre_mwc.txt"
+        },
+        "en": {
+          "summary": "Matches responses by body word count.",
+          "flags": [
+            {
+              "flag": "-wc",
+              "desc": "Display response body word count."
+            },
+            {
+              "flag": "-mwc",
+              "desc": "Match response with specified word count."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -wc -mwc 43,55 --output /tmp/vyre_mwc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRRG4P41VHGJS16G7R6",
+      "category": "matchers",
+      "title": {
+        "uz": "Favicon xeshi bo'yicha moslashtirish (-mfc)",
+        "en": "Match responses by favicon hash (-mfc)"
+      },
+      "command": "cat {{FILE}} | vyre --favicon -mfc 1494302000 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan favicon mmh3 xeshiga mos xostlarni topadi.",
+          "flags": [
+            {
+              "flag": "--favicon",
+              "desc": "Favicon xeshini ko'rsatish."
+            },
+            {
+              "flag": "-mfc",
+              "desc": "Berilgan favicon xeshiga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --favicon -mfc 1494302000 --output /tmp/vyre_mfc.txt"
+        },
+        "en": {
+          "summary": "Matches hosts with a specific favicon hash.",
+          "flags": [
+            {
+              "flag": "--favicon",
+              "desc": "Display mmh3 hash for '/favicon.ico' file."
+            },
+            {
+              "flag": "-mfc",
+              "desc": "Match response with specified favicon hash."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --favicon -mfc 1494302000 --output /tmp/vyre_mfc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRRT3TT2SVRNR99G025",
+      "category": "matchers",
+      "title": {
+        "uz": "Kontent uzunligi bo'yicha moslashtirish (-ml)",
+        "en": "Match responses by content length (-ml)"
+      },
+      "command": "cat {{FILE}} | vyre -cl -ml 100,102 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan uzunlikdagi javoblarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "Kontent uzunligini ko'rsatish."
+            },
+            {
+              "flag": "-ml",
+              "desc": "Berilgan kontent uzunligiga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -cl -ml 100,102 --output /tmp/vyre_ml.txt"
+        },
+        "en": {
+          "summary": "Keeps responses matching specified content lengths.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "Display response content-length."
+            },
+            {
+              "flag": "-ml",
+              "desc": "Match response with specified content length."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -cl -ml 100,102 --output /tmp/vyre_ml.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRRVNZDAA8163G6EY75",
+      "category": "matchers",
+      "title": {
+        "uz": "Satrlar soni bo'yicha moslashtirish (-mlc)",
+        "en": "Match responses by line count (-mlc)"
+      },
+      "command": "cat {{FILE}} | vyre -lc -mlc 423,532 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan satrlar soniga mos javoblarni oladi.",
+          "flags": [
+            {
+              "flag": "-lc",
+              "desc": "Satrlar sonini ko'rsatish."
+            },
+            {
+              "flag": "-mlc",
+              "desc": "Berilgan satrlar soniga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -lc -mlc 423,532 --output /tmp/vyre_mlc.txt"
+        },
+        "en": {
+          "summary": "Matches responses by body line count.",
+          "flags": [
+            {
+              "flag": "-lc",
+              "desc": "Display response body line count."
+            },
+            {
+              "flag": "-mlc",
+              "desc": "Match response with specified line count."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -lc -mlc 423,532 --output /tmp/vyre_mlc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRSHS8H6PQD6E7YKQQS",
+      "category": "matchers",
+      "title": {
+        "uz": "Regex bo'yicha moslashtirish (-mr)",
+        "en": "Match responses by regular expression (-mr)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -mr admin --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Muntazam ifoda (regex) ga mos javoblarni oladi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Berilgan regex ga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -mr admin --output /tmp/vyre_mr.txt"
+        },
+        "en": {
+          "summary": "Matches responses against a regular expression.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-mr",
+              "desc": "Match response with specified regex."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -mr admin --output /tmp/vyre_mr.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRSKVDGB9GN1Z31GC1M",
+      "category": "matchers",
+      "title": {
+        "uz": "Matn bo'yicha moslashtirish (-ms)",
+        "en": "Match responses by string (-ms)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -ms admin --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob tarkibida 'admin' matni uchragan xostlarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Berilgan matn mavjud javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -ms admin --output /tmp/vyre_ms.txt"
+        },
+        "en": {
+          "summary": "Keeps responses containing the specified string.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Match response with specified string."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -ms admin --output /tmp/vyre_ms.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRTJ001YJYWTJA4FAP4",
+      "category": "matchers",
+      "title": {
+        "uz": "Javob vaqti bo'yicha moslashtirish (-mrt)",
+        "en": "Match responses by response time (-mrt)"
+      },
+      "command": "cat {{FILE}} | vyre -rt -mrt \"less than 1\" --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob vaqti 1 sekunddan kam bo'lgan natijalarni qoldiradi.",
+          "flags": [
+            {
+              "flag": "-rt",
+              "desc": "Javob vaqtini ko'rsatish."
+            },
+            {
+              "flag": "-mrt",
+              "desc": "Javob vaqti (sekund) shartiga mos javobni olish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -rt -mrt \"less than 1\" --output /tmp/vyre_mrt.txt"
+        },
+        "en": {
+          "summary": "Matches responses where response time is less than 1 second.",
+          "flags": [
+            {
+              "flag": "-rt",
+              "desc": "Display response time."
+            },
+            {
+              "flag": "-mrt",
+              "desc": "Match response with specified response time in seconds."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -rt -mrt \"less than 1\" --output /tmp/vyre_mrt.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRTNJ9PTM8VA64A2959",
+      "category": "filters",
+      "title": {
+        "uz": "Status kod bo'yicha filtrlash (-fc)",
+        "en": "Filter responses by status code (-fc)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -fc 403,401 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "403 va 401 status kodli javoblarni chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Berilgan status kodli javobni filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fc 403,401 --output /tmp/vyre_fc.txt"
+        },
+        "en": {
+          "summary": "Filters out responses with 403 or 401 status codes.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-fc",
+              "desc": "Filter response with specified status code."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fc 403,401 --output /tmp/vyre_fc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRV296JSKEJJDD65QM7",
+      "category": "filters",
+      "title": {
+        "uz": "Sahifa turi bo'yicha filtrlash (-fpt)",
+        "en": "Filter responses by page type (-fpt)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -fpt login,captcha,parked --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "login, captcha va parked sahifalarni chiqarishdan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-fpt",
+              "desc": "Sahifa turi (login, captcha, parked) bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fpt login,captcha,parked --output /tmp/vyre_fpt.txt"
+        },
+        "en": {
+          "summary": "Filters out login, captcha, and parked pages.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-fpt",
+              "desc": "Filter response with specified page type."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fpt login,captcha,parked --output /tmp/vyre_fpt.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRV7980TRKDRE71P08V",
+      "category": "filters",
+      "title": {
+        "uz": "Kontent uzunligi bo'yicha filtrlash (-fl)",
+        "en": "Filter responses by content length (-fl)"
+      },
+      "command": "cat {{FILE}} | vyre -cl -fl 23,33 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan hajmdagi javoblarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "Kontent uzunligini ko'rsatish."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Kontent uzunligi bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -cl -fl 23,33 --output /tmp/vyre_fl.txt"
+        },
+        "en": {
+          "summary": "Drops responses matching specified content lengths.",
+          "flags": [
+            {
+              "flag": "-cl",
+              "desc": "Display response content-length."
+            },
+            {
+              "flag": "-fl",
+              "desc": "Filter response with specified content length."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -cl -fl 23,33 --output /tmp/vyre_fl.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRVNB3Y83GB3X8GDGJY",
+      "category": "filters",
+      "title": {
+        "uz": "Satrlar soni bo'yicha filtrlash (-flc)",
+        "en": "Filter responses by line count (-flc)"
+      },
+      "command": "cat {{FILE}} | vyre -lc -flc 423,532 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan satrlar soniga ega javoblarni filtrlash.",
+          "flags": [
+            {
+              "flag": "-lc",
+              "desc": "Satrlar sonini ko'rsatish."
+            },
+            {
+              "flag": "-flc",
+              "desc": "Satrlar soni bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -lc -flc 423,532 --output /tmp/vyre_flc.txt"
+        },
+        "en": {
+          "summary": "Drops responses matching specified line counts.",
+          "flags": [
+            {
+              "flag": "-lc",
+              "desc": "Display response body line count."
+            },
+            {
+              "flag": "-flc",
+              "desc": "Filter response with specified line count."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -lc -flc 423,532 --output /tmp/vyre_flc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRVZFRMDCSEKSMSRZ54",
+      "category": "filters",
+      "title": {
+        "uz": "So'zlar soni bo'yicha filtrlash (-fwc)",
+        "en": "Filter responses by word count (-fwc)"
+      },
+      "command": "cat {{FILE}} | vyre -wc -fwc 43,55 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan so'zlar soniga ega javoblarni filtrlash.",
+          "flags": [
+            {
+              "flag": "-wc",
+              "desc": "So'zlar sonini ko'rsatish."
+            },
+            {
+              "flag": "-fwc",
+              "desc": "So'zlar soni bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -wc -fwc 43,55 --output /tmp/vyre_fwc.txt"
+        },
+        "en": {
+          "summary": "Drops responses matching specified word counts.",
+          "flags": [
+            {
+              "flag": "-wc",
+              "desc": "Display response body word count."
+            },
+            {
+              "flag": "-fwc",
+              "desc": "Filter response with specified word count."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -wc -fwc 43,55 --output /tmp/vyre_fwc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRW4K7MWW9JTDVXQW9F",
+      "category": "filters",
+      "title": {
+        "uz": "Javob vaqti bo'yicha filtrlash (-frt)",
+        "en": "Filter responses by response time (-frt)"
+      },
+      "command": "cat {{FILE}} | vyre -rt -frt \"greater than 1\" --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob vaqti 1 sekunddan katta bo'lgan xostlarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-rt",
+              "desc": "Javob vaqtini ko'rsatish."
+            },
+            {
+              "flag": "-frt",
+              "desc": "Javob vaqti (sekund) bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -rt -frt \"greater than 1\" --output /tmp/vyre_frt.txt"
+        },
+        "en": {
+          "summary": "Filters out responses slower than 1 second.",
+          "flags": [
+            {
+              "flag": "-rt",
+              "desc": "Display response time."
+            },
+            {
+              "flag": "-frt",
+              "desc": "Filter response with specified response time in seconds."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -rt -frt \"greater than 1\" --output /tmp/vyre_frt.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRW88SDGPGXQNFXCNRA",
+      "category": "filters",
+      "title": {
+        "uz": "Matn bo'yicha filtrlash (-fs)",
+        "en": "Filter responses by string (-fs)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -fs admin --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan matn uchragan javoblarni olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Berilgan matn bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fs admin --output /tmp/vyre_fs.txt"
+        },
+        "en": {
+          "summary": "Filters out responses containing the specified string.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-fs",
+              "desc": "Filter response with specified string."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fs admin --output /tmp/vyre_fs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRWKVQFQ2AY8WM9SNNV",
+      "category": "filters",
+      "title": {
+        "uz": "Favicon xeshi bo'yicha filtrlash (-ffc)",
+        "en": "Filter responses by favicon hash (-ffc)"
+      },
+      "command": "cat {{FILE}} | vyre --favicon -ffc 1494302000 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan favicon xeshiga ega xostlarni chiqarishdan olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "--favicon",
+              "desc": "Favicon xeshini ko'rsatish."
+            },
+            {
+              "flag": "-ffc",
+              "desc": "Favicon xeshi bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --favicon -ffc 1494302000 --output /tmp/vyre_ffc.txt"
+        },
+        "en": {
+          "summary": "Drops hosts matching specified favicon hash.",
+          "flags": [
+            {
+              "flag": "--favicon",
+              "desc": "Display mmh3 hash for '/favicon.ico' file."
+            },
+            {
+              "flag": "-ffc",
+              "desc": "Filter response with specified favicon hash."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --favicon -ffc 1494302000 --output /tmp/vyre_ffc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRWZTY770KYHB7H2C2Z",
+      "category": "filters",
+      "title": {
+        "uz": "Regex bo'yicha filtrlash (-fe)",
+        "en": "Filter responses by regular expression (-fe)"
+      },
+      "command": "cat {{FILE}} | vyre -sc -fe admin --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Muntazam ifodaga mos javoblarni filtrlash.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "-fe",
+              "desc": "Berilgan regex bo'yicha filtrlash."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fe admin --output /tmp/vyre_fe.txt"
+        },
+        "en": {
+          "summary": "Drops responses matching the specified regular expression.",
+          "flags": [
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "-fe",
+              "desc": "Filter response with specified regex."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -sc -fe admin --output /tmp/vyre_fe.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRX6V3V2Y0CY0QRFQX6",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Parallel oqimlar sonini (--concurrency) sozlash",
+        "en": "Set concurrent probes (--concurrency)"
+      },
+      "command": "cat {{FILE}} | vyre --concurrency 5000 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtdagi so'rovlar sonini 5000 ga o'rnatadi.",
+          "flags": [
+            {
+              "flag": "--concurrency",
+              "desc": "Bir vaqtdagi parallel so'rovlar soni."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --concurrency 5000 --output /tmp/vyre_conc.txt"
+        },
+        "en": {
+          "summary": "Sets concurrent probe workers to 5000.",
+          "flags": [
+            {
+              "flag": "--concurrency",
+              "desc": "Number of concurrent probes."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --concurrency 5000 --output /tmp/vyre_conc.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRXGK77BQCJ7PVMF4DS",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "So'rovlar orasida kechikish (--delay) belgilash",
+        "en": "Set delay between requests (--delay)"
+      },
+      "command": "cat {{FILE}} | vyre --delay 200ms --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir HTTP so'rov orasida 200ms kutish o'rnatadi.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "HTTP so'rovlar orasidagi kutish vaqti."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --delay 200ms --output /tmp/vyre_delay.txt"
+        },
+        "en": {
+          "summary": "Adds a 200ms delay between HTTP requests.",
+          "flags": [
+            {
+              "flag": "--delay",
+              "desc": "Duration between each http request."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --delay 200ms --output /tmp/vyre_delay.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRY482QVFCJJP66H989",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Faqat HTTPS protokolini (--only https) tekshirish",
+        "en": "Probe HTTPS protocol only (--only https)"
+      },
+      "command": "cat {{FILE}} | vyre --only https -sc --title -rt --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat HTTPS so'rovlarini yuborib status, sarlavha va vaqtni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--only",
+              "desc": "Faqat bitta protokolni (http yoki https) tekshirish."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Status kodni ko'rsatish."
+            },
+            {
+              "flag": "--title",
+              "desc": "Sarlavhani ko'rsatish."
+            },
+            {
+              "flag": "-rt",
+              "desc": "Javob vaqtini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --only https -sc --title -rt --output /tmp/vyre_https.txt"
+        },
+        "en": {
+          "summary": "Probes HTTPS only with status code, title, and response time.",
+          "flags": [
+            {
+              "flag": "--only",
+              "desc": "Probe only one protocol: http or https."
+            },
+            {
+              "flag": "-sc",
+              "desc": "Display response status-code."
+            },
+            {
+              "flag": "--title",
+              "desc": "Display page title."
+            },
+            {
+              "flag": "-rt",
+              "desc": "Display response time."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --only https -sc --title -rt --output /tmp/vyre_https.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRYF36NE6SHSP8QCAW9",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Qo'shimcha portlarni (--ports) tekshirish",
+        "en": "Probe custom ports (--ports)"
+      },
+      "command": "cat {{FILE}} | vyre --ports 80,443,8080,8443 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "80, 443, 8080 va 8443 portlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--ports",
+              "desc": "Tekshiriladigan portlar (vergul bilan ajratilgan)."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --ports 80,443,8080,8443 --output /tmp/vyre_ports.txt"
+        },
+        "en": {
+          "summary": "Probes ports 80, 443, 8080, and 8443.",
+          "flags": [
+            {
+              "flag": "--ports",
+              "desc": "Ports to probe, comma separated."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --ports 80,443,8080,8443 --output /tmp/vyre_ports.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRYS9A42JM6MGF5S2MC",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Redirectlarni kuzatish (-fr va -maxr) bilan tekshirish",
+        "en": "Follow HTTP redirects with limit (-fr and -maxr)"
+      },
+      "command": "cat {{FILE}} | vyre -fr -maxr 5 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir xost uchun 5 tagacha redirectni kuzatadi.",
+          "flags": [
+            {
+              "flag": "-fr",
+              "desc": "HTTP redirectlarni kuzatish."
+            },
+            {
+              "flag": "-maxr",
+              "desc": "Har bir xost uchun maksimal redirect soni."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -fr -maxr 5 --output /tmp/vyre_fr.txt"
+        },
+        "en": {
+          "summary": "Follows up to 5 HTTP redirects per host.",
+          "flags": [
+            {
+              "flag": "-fr",
+              "desc": "Follow http redirects."
+            },
+            {
+              "flag": "-maxr",
+              "desc": "Max number of redirects to follow per host."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -fr -maxr 5 --output /tmp/vyre_fr.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRZ6EYHTYTAY1BB7F7R",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Qayta urinish (--retries) va timeout (--timeout) sozlash",
+        "en": "Configure retries (--retries) and timeout (--timeout)"
+      },
+      "command": "cat {{FILE}} | vyre --retries 2 --timeout 10 --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Xatoliklarda 2 marta qayta urinish va 10s kutish vaqtini o'rnatadi.",
+          "flags": [
+            {
+              "flag": "--retries",
+              "desc": "Qayta urinishlar soni."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Kutish vaqti (sekund)."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --retries 2 --timeout 10 --output /tmp/vyre_rt_cfg.txt"
+        },
+        "en": {
+          "summary": "Sets 2 retries and a 10-second timeout.",
+          "flags": [
+            {
+              "flag": "--retries",
+              "desc": "Number of retries."
+            },
+            {
+              "flag": "--timeout",
+              "desc": "Timeout in seconds."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --retries 2 --timeout 10 --output /tmp/vyre_rt_cfg.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENRZM4TNY2V3SVP80Z10",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Bir xil xost ichidagi redirectlarni kuzatish (-fhr)",
+        "en": "Follow same-host redirects (-fhr)"
+      },
+      "command": "cat {{FILE}} | vyre -fhr --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat bir xil xost ichidagi redirectlarga ergashadi.",
+          "flags": [
+            {
+              "flag": "-fhr",
+              "desc": "Bir xil xost ichidagi redirectlarni kuzatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -fhr --output /tmp/vyre_fhr.txt"
+        },
+        "en": {
+          "summary": "Follows redirects on the same host.",
+          "flags": [
+            {
+              "flag": "-fhr",
+              "desc": "Follow redirects on the same host."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre -fhr --output /tmp/vyre_fhr.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENS0QAB6S3ZTYZFSG17A",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Silent rejim (--silent) va rangsiz chiqish (-nc)",
+        "en": "Run in silent mode (--silent) with no color (-nc)"
+      },
+      "command": "cat {{FILE}} | vyre --silent -nc --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qo'shimcha loglarsiz va ranglarsiz natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--silent",
+              "desc": "Silent rejimi."
+            },
+            {
+              "flag": "-nc",
+              "desc": "CLI chiqishida ranglarni o'chirish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --silent -nc --output /tmp/vyre_silent.txt"
+        },
+        "en": {
+          "summary": "Runs silently with ANSI colors disabled and writes to file.",
+          "flags": [
+            {
+              "flag": "--silent",
+              "desc": "Silent mode."
+            },
+            {
+              "flag": "-nc",
+              "desc": "Disable colors in cli output."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --silent -nc --output /tmp/vyre_silent.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENS0XQ1HSR7XJSWWPKD8",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "Skanerlash statistikasini (--stats) ko'rsatish",
+        "en": "Display scan statistics (--stats)"
+      },
+      "command": "cat {{FILE}} | vyre --stats --output {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kirish, saqlangan va olib tashlangan xostlar statistikasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--stats",
+              "desc": "Skanerlash statistikasini ko'rsatish."
+            },
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --stats --output /tmp/vyre_stats.txt"
+        },
+        "en": {
+          "summary": "Displays input, kept, and removed counts at scan end.",
+          "flags": [
+            {
+              "flag": "--stats",
+              "desc": "Display scan statistic."
+            },
+            {
+              "flag": "--output",
+              "desc": "File to write output results."
+            }
+          ],
+          "example": "cat /tmp/subs.txt | vyre --stats --output /tmp/vyre_stats.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENS14TXWG6ZCWY2TXQER",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "vyre versiyasini (--version) ko'rish",
+        "en": "Display vyre version (--version)"
+      },
+      "command": "vyre --version > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan vyre versiyasini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "vyre versiyasini ko'rsatish."
+            }
+          ],
+          "example": "vyre --version > /tmp/vyre_ver.txt"
+        },
+        "en": {
+          "summary": "Writes installed vyre version to output file.",
+          "flags": [
+            {
+              "flag": "--version",
+              "desc": "Display vyre version."
+            }
+          ],
+          "example": "vyre --version > /tmp/vyre_ver.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96HENS1P9FZD704PPNGSVN7",
+      "category": "rate-ports-redirects-and-output",
+      "title": {
+        "uz": "vyre yordam ma'lumotini (--help) ko'rish",
+        "en": "Display vyre help (--help)"
+      },
+      "command": "vyre --help > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "vyre buyruq satri bayroqlari ro'yxatini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Yordamni ko'rsatish."
+            }
+          ],
+          "example": "vyre --help > /tmp/vyre_help.txt"
+        },
+        "en": {
+          "summary": "Writes vyre CLI flags and help text to output file.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Display help."
+            }
+          ],
+          "example": "vyre --help > /tmp/vyre_help.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

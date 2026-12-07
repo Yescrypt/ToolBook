@@ -1,0 +1,788 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "tailscale",
+    "name": "tailscale",
+    "section": "network",
+    "description": {
+      "uz": "tailscale — bu WireGuard asosida ishlaydigan xavfsiz tarmoq ulanish platformasi. Tarkibida `tailscaled` foydalanuvchi/tizim xizmati va `tailscale` CLI vositasi mavjud bo'lib, `up`, `down`, `set`, `status`, `ip`, `ping`, `ssh`, `nc`, `serve`, `funnel`, `cert`, `file`, `netcheck`, `dns`, `whois` kabi subkomandalar orqali tarmoqni boshqarish imkonini beradi.",
+      "en": "tailscale is a secure connectivity platform built on WireGuard. It includes the `tailscaled` daemon and `tailscale` CLI tool, providing subcommands such as `up`, `down`, `set`, `status`, `ip`, `ping`, `ssh`, `nc`, `serve`, `funnel`, `cert`, `file`, `netcheck`, `dns`, and `whois` to manage nodes and connections."
+    },
+    "homepage": "https://tailscale.com/",
+    "repo": "https://github.com/tailscale/tailscale",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install tailscale -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "connection-and-session",
+      "order": 10,
+      "name": {
+        "uz": "Ulanish, autentifikatsiya va sessiyalar",
+        "en": "Connection, Auth, and Sessions"
+      }
+    },
+    {
+      "slug": "network-diagnostics",
+      "order": 20,
+      "name": {
+        "uz": "Tarmoq holati, IP, DNS va diagnostika",
+        "en": "Network Status, IP, DNS, and Diagnostics"
+      }
+    },
+    {
+      "slug": "access-and-routing",
+      "order": 30,
+      "name": {
+        "uz": "Masofaviy kirish, port va marshrutlash",
+        "en": "Remote Access, Ports, and Routing"
+      }
+    },
+    {
+      "slug": "services-certs-and-files",
+      "order": 40,
+      "name": {
+        "uz": "Xizmatlar, sertifikatlar va fayllar",
+        "en": "Services, Certificates, and File Sharing"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96GDP6K0K5850X9KCYP1B6Q",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Tarmoqdan chiqish va kalitni tugatish (logout)",
+        "en": "Log out and expire node key (logout)"
+      },
+      "command": "tailscale logout",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanishni uzadi va joriy tugun kalitini muddatidan oldin tugatadi.",
+          "example": "tailscale logout"
+        },
+        "en": {
+          "summary": "Disconnects and expires the current node key.",
+          "example": "tailscale logout"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6K7AYCJ8475VF9R8S6",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Tailscale hisobiga kirish (login)",
+        "en": "Log in to a Tailscale account (login)"
+      },
+      "command": "tailscale login",
+      "explanation": {
+        "uz": {
+          "summary": "Hisobga kirish jarayonini boshlaydi.",
+          "example": "tailscale login"
+        },
+        "en": {
+          "summary": "Starts account login flow.",
+          "example": "tailscale login"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6K7D2AD8C766C4KPME",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Tailscale tarmog'iga ulanish (up)",
+        "en": "Connect to Tailscale network (up)"
+      },
+      "command": "tailscale up",
+      "explanation": {
+        "uz": {
+          "summary": "Tugunni Tailscale tarmog'iga ulaydi.",
+          "example": "tailscale up"
+        },
+        "en": {
+          "summary": "Connects the node to Tailscale.",
+          "example": "tailscale up"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6KHREB3QA7JCGPNC9A",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Tailscale ulanishini uzish (down)",
+        "en": "Disconnect from Tailscale (down)"
+      },
+      "command": "tailscale down",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy Tailscale tarmoq ulanishini uzadi.",
+          "example": "tailscale down"
+        },
+        "en": {
+          "summary": "Disconnects from the Tailscale network.",
+          "example": "tailscale down"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6MA9HY046N4153R6HV",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Ulanish holatini ko'rish (status)",
+        "en": "Show state of tailscaled and peers (status)"
+      },
+      "command": "tailscale status > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Daemon va ulangan tugunlar holatini faylga saqlaydi.",
+          "example": "tailscale status > /tmp/ts_status.txt"
+        },
+        "en": {
+          "summary": "Saves daemon and peer connection status to file.",
+          "example": "tailscale status > /tmp/ts_status.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6MAZEZ9GHX2KWZFMZ1",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Xostni qo'shimcha funksiyalar uchun sozlash (configure)",
+        "en": "Configure host features (configure)"
+      },
+      "command": "tailscale configure --help > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "configure buyrug'i parametrlarini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Buyruq yordamini ko'rsatish."
+            }
+          ],
+          "example": "tailscale configure --help > /tmp/ts_configure_help.txt"
+        },
+        "en": {
+          "summary": "Saves configure subcommand help to file.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Show subcommand help."
+            }
+          ],
+          "example": "tailscale configure --help > /tmp/ts_configure_help.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6MRQHM3WQZ0BH62GDZ",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Tailscale versiyasini yangilash (update)",
+        "en": "Update Tailscale version (update)"
+      },
+      "command": "tailscale update --dry-run > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yangilash amallarini o'zgartirish kiritmasdan tekshiradi.",
+          "flags": [
+            {
+              "flag": "--dry-run",
+              "desc": "Sinov rejimida yangilashni tekshirish."
+            }
+          ],
+          "example": "tailscale update --dry-run > /tmp/ts_update_check.txt"
+        },
+        "en": {
+          "summary": "Checks update behavior in dry-run mode.",
+          "flags": [
+            {
+              "flag": "--dry-run",
+              "desc": "Preview update without applying."
+            }
+          ],
+          "example": "tailscale update --dry-run > /tmp/ts_update_check.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6MSGQ5JZGHFYRFKN6Z",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Ulanish parametrlarini o'zgartirish (set)",
+        "en": "Change connection preferences (set)"
+      },
+      "command": "tailscale set --accept-routes=false",
+      "explanation": {
+        "uz": {
+          "summary": "Tugun sozlamalarini qayta ulanmasdan yangilaydi.",
+          "flags": [
+            {
+              "flag": "--accept-routes",
+              "desc": "Reklama qilingan marshrutlarni qabul qilishni sozlash."
+            }
+          ],
+          "example": "tailscale set --accept-routes=false"
+        },
+        "en": {
+          "summary": "Updates node preferences without reconnecting.",
+          "flags": [
+            {
+              "flag": "--accept-routes",
+              "desc": "Configure acceptance of advertised routes."
+            }
+          ],
+          "example": "tailscale set --accept-routes=false"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6MXNJHKQRVGAG46HCA",
+      "category": "connection-and-session",
+      "title": {
+        "uz": "Tailscale versiyasini tekshirish (version)",
+        "en": "Print Tailscale version (version)"
+      },
+      "command": "tailscale version > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tailscale versiyasi ma'lumotini faylga yozadi.",
+          "example": "tailscale version > /tmp/ts_version.txt"
+        },
+        "en": {
+          "summary": "Writes Tailscale version info to file.",
+          "example": "tailscale version > /tmp/ts_version.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6N2XCBNPGN74X02EB6",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Lokal tarmoq sharoitini tahlil qilish (netcheck)",
+        "en": "Analyze local network conditions (netcheck)"
+      },
+      "command": "tailscale netcheck > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "DERP, NAT va tarmoq tahlili natijasini faylga yozadi.",
+          "example": "tailscale netcheck > /tmp/ts_netcheck.txt"
+        },
+        "en": {
+          "summary": "Writes DERP, NAT, and network analysis to file.",
+          "example": "tailscale netcheck > /tmp/ts_netcheck.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6N403GM9E1038CPK6K",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Ichki DNS yo'naltirgichni tekshirish (dns)",
+        "en": "Diagnose internal DNS forwarder (dns)"
+      },
+      "command": "tailscale dns status > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS sozlamalari va holatini faylga saqlaydi.",
+          "example": "tailscale dns status > /tmp/ts_dns.txt"
+        },
+        "en": {
+          "summary": "Saves internal DNS status to file.",
+          "example": "tailscale dns status > /tmp/ts_dns.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6NBS0YQN29JBF8JX93",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Tizim siyosati konfiguratsiyasini tekshirish (syspolicy)",
+        "en": "Diagnose system policy configuration (syspolicy)"
+      },
+      "command": "tailscale syspolicy > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "MDM va tizim siyosati holatini faylga saqlaydi.",
+          "example": "tailscale syspolicy > /tmp/ts_syspolicy.txt"
+        },
+        "en": {
+          "summary": "Saves system policy diagnostics to file.",
+          "example": "tailscale syspolicy > /tmp/ts_syspolicy.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6NCDM12ZD6SZ71YV9A",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Tailscale IP manzillarini ko'rish (ip)",
+        "en": "Show Tailscale IP addresses (ip)"
+      },
+      "command": "tailscale ip > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tugunning Tailscale IPv4/IPv6 manzillarini saqlaydi.",
+          "example": "tailscale ip > /tmp/ts_ip.txt"
+        },
+        "en": {
+          "summary": "Saves node Tailscale IP addresses to file.",
+          "example": "tailscale ip > /tmp/ts_ip.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6NSKSKJPH949B0ATRR",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Diagnostika identifikatori yaratish (bugreport)",
+        "en": "Generate shareable diagnostic ID (bugreport)"
+      },
+      "command": "tailscale bugreport > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Muammolarni aniqlash uchun diagnostika hisoboti ID sini saqlaydi.",
+          "example": "tailscale bugreport > /tmp/ts_bugreport.txt"
+        },
+        "en": {
+          "summary": "Saves shareable bugreport identifier to file.",
+          "example": "tailscale bugreport > /tmp/ts_bugreport.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6NZ3RDPT3943Y9KESW",
+      "category": "network-diagnostics",
+      "title": {
+        "uz": "Tailscale metrikalarini ko'rish (metrics)",
+        "en": "Show Tailscale metrics (metrics)"
+      },
+      "command": "tailscale metrics > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy metrikalarni faylga yozadi.",
+          "example": "tailscale metrics > /tmp/ts_metrics.txt"
+        },
+        "en": {
+          "summary": "Writes Tailscale metrics to file.",
+          "example": "tailscale metrics > /tmp/ts_metrics.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6P0NWM7NJ5SZ5CWS1F",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Tailnet lock holatini tekshirish (lock)",
+        "en": "Check tailnet lock status (lock)"
+      },
+      "command": "tailscale lock status > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tailnet lock holatini faylga saqlaydi.",
+          "example": "tailscale lock status > /tmp/ts_lock.txt"
+        },
+        "en": {
+          "summary": "Saves tailnet lock status to file.",
+          "example": "tailscale lock status > /tmp/ts_lock.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6P0S9B7DB8K89K2ZJ0",
+      "category": "access-and-routing",
+      "title": {
+        "uz": "Exit node tugunlarini ko'rish (exit-node)",
+        "en": "Show configured exit nodes (exit-node)"
+      },
+      "command": "tailscale exit-node list > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tailnet'dagi exit node qurilmalarini faylga saqlaydi.",
+          "example": "tailscale exit-node list > /tmp/ts_exit_nodes.txt"
+        },
+        "en": {
+          "summary": "Saves available exit nodes in tailnet to file.",
+          "example": "tailscale exit-node list > /tmp/ts_exit_nodes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6P4MTCGH6VF1F1NRY7",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Lokal xizmatni tailnet ichida ulashish (serve)",
+        "en": "Serve local server on tailnet (serve)"
+      },
+      "command": "tailscale serve {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan lokal portni tailnet ichida taqdim etadi.",
+          "example": "tailscale serve 8080"
+        },
+        "en": {
+          "summary": "Exposes a local port over the tailnet.",
+          "example": "tailscale serve 8080"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6P89VFDNWQTF3N6BVV",
+      "category": "access-and-routing",
+      "title": {
+        "uz": "App connector marshrutlarini ko'rish (appc-routes)",
+        "en": "Print current app connector routes (appc-routes)"
+      },
+      "command": "tailscale appc-routes > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "App connector marshrutlarini faylga yozadi.",
+          "example": "tailscale appc-routes > /tmp/ts_appc_routes.txt"
+        },
+        "en": {
+          "summary": "Writes current app connector routes to file.",
+          "example": "tailscale appc-routes > /tmp/ts_appc_routes.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6PGY5839A5801ZCY3B",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Yuborilgan fayllarni qabul qilish (file get)",
+        "en": "Receive sent files (file get)"
+      },
+      "command": "tailscale file get {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qabul qilingan fayllarni ko'rsatilgan katalogga saqlaydi.",
+          "example": "tailscale file get /tmp/received"
+        },
+        "en": {
+          "summary": "Saves received files into target directory.",
+          "example": "tailscale file get /tmp/received"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6PJCDWFWFAM4WS1JRY",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Tailscale veb interfeysini ishga tushirish (web)",
+        "en": "Run web control server (web)"
+      },
+      "command": "tailscale web --listen 127.0.0.1:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Boshqaruv veb serverini belgilangan manzil va portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "--listen",
+              "desc": "Tinglash manzili va porti."
+            }
+          ],
+          "example": "tailscale web --listen 127.0.0.1:8080"
+        },
+        "en": {
+          "summary": "Runs control web UI on address and port.",
+          "flags": [
+            {
+              "flag": "--listen",
+              "desc": "Listen address and port."
+            }
+          ],
+          "example": "tailscale web --listen 127.0.0.1:8080"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6PPZ13XERXV8J07VXQ",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Lokal xizmatni internetga chiqarish (funnel)",
+        "en": "Expose local server to the internet (funnel)"
+      },
+      "command": "tailscale funnel {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan portni internet orqali ochiq qiladi.",
+          "example": "tailscale funnel 8443"
+        },
+        "en": {
+          "summary": "Publishes a local port to the internet.",
+          "example": "tailscale funnel 8443"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6Q39PQEEM9APS8N43R",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Katalog ulashish (drive) va litsenziyalarni ko'rish (licenses)",
+        "en": "Check drive share and open source licenses"
+      },
+      "command": "tailscale licenses > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq kodli litsenziyalar ma'lumotini faylga yozadi.",
+          "example": "tailscale licenses > /tmp/ts_licenses.txt"
+        },
+        "en": {
+          "summary": "Writes open source license info to file.",
+          "example": "tailscale licenses > /tmp/ts_licenses.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GDP6QMDGNM7B1AHZ3AF4T",
+      "category": "services-certs-and-files",
+      "title": {
+        "uz": "Shell avtoto'ldirish skriptini yaratish (completion)",
+        "en": "Generate shell completion script (completion)"
+      },
+      "command": "tailscale completion bash > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bash avtoto'ldirish skriptini faylga saqlaydi.",
+          "example": "tailscale completion bash > /tmp/ts_completion.bash"
+        },
+        "en": {
+          "summary": "Writes bash tab-completion script to file.",
+          "example": "tailscale completion bash > /tmp/ts_completion.bash"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

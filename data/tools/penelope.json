@@ -1,0 +1,3068 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "penelope",
+    "name": "penelope",
+    "section": "exploitation",
+    "description": {
+      "uz": "penelope — bu Python standart kutubxonasi asosida ishlaydigan, ulanish sessiyalarini boshqarish, loglash va fayl almashish diagnostikasi uchun mo'ljallangan vosita. U interfeyslar ro'yxatini ko'rish, port va ulanish parametrlarini sozlash, sessiya loglarini yuritish hamda diagnostika rejimlarini boshqarish imkonini beradi. Xavfsizlik auditi davomida mutaxassislar ulanishlar barqarorligi va nazorat sozlamalarini tekshirishda foydalanadilar.",
+      "en": "penelope is a Python standard-library utility designed for managing connection sessions, logging activity, and performing file-transfer diagnostics. It supports interface listing, port and connection configuration, session logging, and diagnostic modes. Security assessors use it to inspect connection handling and operational controls."
+    },
+    "repo": "https://github.com/brightio/penelope",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install penelope -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "listeners-and-connections",
+      "order": 10,
+      "name": {
+        "uz": "Tinglash va ulanishlar",
+        "en": "Listeners and Connections"
+      }
+    },
+    {
+      "slug": "logging-and-session-control",
+      "order": 20,
+      "name": {
+        "uz": "Loglash va sessiya boshqaruvi",
+        "en": "Logging and Session Control"
+      }
+    },
+    {
+      "slug": "file-server-and-diagnostics",
+      "order": 30,
+      "name": {
+        "uz": "Fayl serveri va diagnostika",
+        "en": "File Server and Diagnostics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M969ZPBM7Q6V8E0T2RA3KZWP",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Bir nechta portda tinglash",
+        "en": "Listen on multiple ports"
+      },
+      "command": "penelope -p 4444,5555",
+      "explanation": {
+        "uz": {
+          "summary": "Vergul bilan ajratilgan bir nechta portni ochadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Vergul bilan ajratilgan portlar ro'yxati."
+            }
+          ],
+          "example": "penelope -p 4444,5555"
+        },
+        "en": {
+          "summary": "Opens multiple comma-separated ports for listening.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Comma-separated port list."
+            }
+          ],
+          "example": "penelope -p 4444,5555"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBM96VBRBBEB8QN1346",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Ko'rsatilgan portda tinglash",
+        "en": "Listen on specified port"
+      },
+      "command": "penelope -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan portda ulanishlarni qabul qiladi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "penelope -p 4444"
+        },
+        "en": {
+          "summary": "Listens for connections on a target port.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Target port."
+            }
+          ],
+          "example": "penelope -p 4444"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBMEYG7XRNXSPNRE0BZ",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Standart portda tinglashni boshlash",
+        "en": "Start default listener"
+      },
+      "command": "penelope",
+      "explanation": {
+        "uz": {
+          "summary": "Standart port va interfeys sozlamalari bilan ulanishlarni kutadi.",
+          "example": "penelope"
+        },
+        "en": {
+          "summary": "Listens for incoming connections using default port and interface settings.",
+          "example": "penelope"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBNKTC51ZN3YWCRBAWV",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Muayyan IP interfeysda tinglash",
+        "en": "Listen on specific interface IP"
+      },
+      "command": "penelope -i {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan lokal IP manzil orqali ulanishlarni kutadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Lokal interfeys yoki IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444"
+        },
+        "en": {
+          "summary": "Listens only on a specified local interface or IP address.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Local interface or IP."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBNPJKFNWCY72YHYZ45",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Tarmoq interfeyslarini ro'yxatga olish",
+        "en": "List available network interfaces"
+      },
+      "command": "penelope -l",
+      "explanation": {
+        "uz": {
+          "summary": "Tizimdagi mavjud tarmoq interfeyslari va IP manzillarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Tarmoq interfeyslarini chiqaradi."
+            }
+          ],
+          "example": "penelope -l"
+        },
+        "en": {
+          "summary": "Displays available network interfaces and addresses.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "List network interfaces."
+            }
+          ],
+          "example": "penelope -l"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBNZ3QM5WW59KHATDKB",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Masofaviy xostga to'g'ridan-to'g'ri ulanish",
+        "en": "Connect to remote host"
+      },
+      "command": "penelope -c {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan xost va portga chiqish ulanishini o'rnatadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost manzili."
+            },
+            {
+              "flag": "-p",
+              "desc": "Masofaviy port."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555"
+        },
+        "en": {
+          "summary": "Initiates an outbound connection to a remote host and port.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Remote port."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBP21KRP3CTW72MTNZQ",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Sessiya loglarini o'chirib ishga tushirish",
+        "en": "Run with session logging disabled"
+      },
+      "command": "penelope -L -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya log fayllarini yozmasdan ishlaydi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Sessiya loglarini o'chiradi."
+            }
+          ],
+          "example": "penelope -L -p 4444"
+        },
+        "en": {
+          "summary": "Disables writing session log files during execution.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Disable session log files."
+            }
+          ],
+          "example": "penelope -L -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBP6ASV6FBD17AEZ50V",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Loglarda vaqt tamg'alarini o'chirish",
+        "en": "Disable timestamps in session logs"
+      },
+      "command": "penelope -T -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya loglariga vaqt belgilarini qo'shmaydi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Vaqt tamg'alarini o'chiradi."
+            }
+          ],
+          "example": "penelope -T -p 4444"
+        },
+        "en": {
+          "summary": "Omits timestamps from session log entries.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Disable timestamps in logs."
+            }
+          ],
+          "example": "penelope -T -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBPC5YDTCZ7JA1BBZ4J",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Faol tinglovchilar uchun ulanish namunalarini ko'rish",
+        "en": "Show connection payload samples for active listeners"
+      },
+      "command": "penelope -a -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faol portlar uchun ulanish satri namunalarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Namuna satrlarni ko'rsatadi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "penelope -a -p 4444"
+        },
+        "en": {
+          "summary": "Displays sample connection strings for active listeners.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Show sample strings."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            }
+          ],
+          "example": "penelope -a -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBQHY8X75Q323Z1BC72",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Avtomatik sessiya yangilashni o'chirish",
+        "en": "Disable automatic session upgrade"
+      },
+      "command": "penelope -U -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiyalarni avtomatik yangilash jarayonini to'xtatadi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Avto-yangilashni o'chiradi."
+            }
+          ],
+          "example": "penelope -U -p 4444"
+        },
+        "en": {
+          "summary": "Disables automatic session upgrade behavior.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Disable auto-upgrade."
+            }
+          ],
+          "example": "penelope -U -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBQSTA27W1ZTJC4SMRZ",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Asosiy menyu rejimida boshlash",
+        "en": "Start in the Main Menu"
+      },
+      "command": "penelope -M",
+      "explanation": {
+        "uz": {
+          "summary": "Interaktiv asosiy menyu interfeysini ochadi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Asosiy menyuda ishga tushiradi."
+            }
+          ],
+          "example": "penelope -M"
+        },
+        "en": {
+          "summary": "Starts directly in the interactive Main Menu.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Start in Main Menu."
+            }
+          ],
+          "example": "penelope -M"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBQVH1E8Q6XNWK3YHF7",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Yangi sessiyaga avtomatik birikmaslik",
+        "en": "Do not auto-attach to new sessions"
+      },
+      "command": "penelope -C -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Yangi ulanish kelganda ekranni unga avtomatik o'tkazmaydi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Avto-birikishni o'chiradi."
+            }
+          ],
+          "example": "penelope -C -p 4444"
+        },
+        "en": {
+          "summary": "Prevents automatic switching when a new session arrives.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -C -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBR7S5D13KKNQ9QJ9K5",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "URL prefiksi bilan fayl serverini ishga tushirish",
+        "en": "Run file server with custom URL prefix"
+      },
+      "command": "penelope -s -p {{PORT}} -prefix files",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP server yo'liga maxsus URL prefiksini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri rejimi."
+            },
+            {
+              "flag": "-prefix",
+              "desc": "URL yo'l prefiksi."
+            }
+          ],
+          "example": "penelope -s -p 8000 -prefix files"
+        },
+        "en": {
+          "summary": "Sets a custom URL path prefix for the HTTP server.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server mode."
+            },
+            {
+              "flag": "-prefix",
+              "desc": "URL path prefix."
+            }
+          ],
+          "example": "penelope -s -p 8000 -prefix files"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBRC9GPYCT7585HS22T",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "OSCP-safe rejimida ishga tushirish",
+        "en": "Enable OSCP-safe mode"
+      },
+      "command": "penelope -O -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Imtihon qoidalariga mos cheklangan rejimni yoqadi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe rejimi."
+            }
+          ],
+          "example": "penelope -O -p 4444"
+        },
+        "en": {
+          "summary": "Enables restricted mode aligned with exam rules.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe mode."
+            }
+          ],
+          "example": "penelope -O -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBRN7APTY0KWC32V0YR",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "HTTP fayl serveri rejimini ishga tushirish",
+        "en": "Run HTTP file server mode"
+      },
+      "command": "penelope -s -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayl uzatishni sinash uchun HTTP serverni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri rejimi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Server porti."
+            }
+          ],
+          "example": "penelope -s -p 8000"
+        },
+        "en": {
+          "summary": "Starts an HTTP file server for transfer testing.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server mode."
+            },
+            {
+              "flag": "-p",
+              "desc": "Server port."
+            }
+          ],
+          "example": "penelope -s -p 8000"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBRW5TACY43Y15JACF8",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Debug chiqishi bilan ishga tushirish",
+        "en": "Enable debug output"
+      },
+      "command": "penelope -d -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil diagnostika va debug xabarlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "penelope -d -p 4444"
+        },
+        "en": {
+          "summary": "Prints verbose diagnostic and debug output.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "penelope -d -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBS17FZ9J38TXQ98GBY",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Ichki URL manzillar holatini tekshirish",
+        "en": "Check hardcoded URLs health and exit"
+      },
+      "command": "penelope -cu",
+      "explanation": {
+        "uz": {
+          "summary": "Dasturdagi URL manzillar mavjudligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-cu",
+              "desc": "URL holatini tekshiradi."
+            }
+          ],
+          "example": "penelope -cu"
+        },
+        "en": {
+          "summary": "Checks health of hardcoded URLs and exits.",
+          "flags": [
+            {
+              "flag": "-cu",
+              "desc": "Check URLs health."
+            }
+          ],
+          "example": "penelope -cu"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M969ZPBS6PHAK1NV30WCG2SV",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Versiyani ko'rish va chiqish",
+        "en": "Print version and exit"
+      },
+      "command": "penelope -v",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan versiya ma'lumotini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Versiyani chiqaradi."
+            }
+          ],
+          "example": "penelope -v"
+        },
+        "en": {
+          "summary": "Displays version information and exits.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Print version."
+            }
+          ],
+          "example": "penelope -v"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYC94Q47FSV0QM74T7R",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Interfeys va ko'p port bilan tinglash",
+        "en": "Listen on interface across multiple ports"
+      },
+      "command": "penelope -i {{IP}} -p 4444,5555,8443",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta portda ulanishlarni kutadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444,5555,8443"
+        },
+        "en": {
+          "summary": "Listens across multiple ports on one interface.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port list."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444,5555,8443"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYD8HK9PJ7T86MVYQNK",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Jump nuqtasi orqali ulanishni qabul qilish",
+        "en": "Accept connections via jump endpoint"
+      },
+      "command": "penelope -j {{IP}}:{{PORT}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Jump manzili bilan ulanishlarni sozlaydi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump nuqtasi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444"
+        },
+        "en": {
+          "summary": "Configures endpoints with a jump target.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump endpoint."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYE7NDYTSDV14JFZ79Y",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Har bir xost uchun maksimal sessiyani cheklash",
+        "en": "Limit maximum active sessions per host"
+      },
+      "command": "penelope -p {{PORT}} -ms 2",
+      "explanation": {
+        "uz": {
+          "summary": "Xost bo'yicha faol sessiyalar sonini cheklaydi.",
+          "flags": [
+            {
+              "flag": "-ms",
+              "desc": "Maksimal sessiyalar soni."
+            }
+          ],
+          "example": "penelope -p 4444 -ms 2"
+        },
+        "en": {
+          "summary": "Caps active sessions allowed per host.",
+          "flags": [
+            {
+              "flag": "-ms",
+              "desc": "Max active sessions."
+            }
+          ],
+          "example": "penelope -p 4444 -ms 2"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYEDMZHH48YTDYEFHM4",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Faqat birinchi sessiyani qabul qilish",
+        "en": "Accept only the first created session"
+      },
+      "command": "penelope -p {{PORT}} -S",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ilk ulanishni saqlab qoladi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Yagona sessiya rejimi."
+            }
+          ],
+          "example": "penelope -p 4444 -S"
+        },
+        "en": {
+          "summary": "Keeps only the initial session.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Single-session mode."
+            }
+          ],
+          "example": "penelope -p 4444 -S"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYF18B11M2VWN91DPBP",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Maqsad uchun N ta sessiyani saqlab turish",
+        "en": "Maintain N sessions per target"
+      },
+      "command": "penelope -p {{PORT}} -m 2",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir maqsad uchun belgilangan miqdorda sessiya tutadi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Sessiyalar soni."
+            }
+          ],
+          "example": "penelope -p 4444 -m 2"
+        },
+        "en": {
+          "summary": "Maintains a target count of sessions per host.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Maintain session count."
+            }
+          ],
+          "example": "penelope -p 4444 -m 2"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYGZM95RY0RH6VY7AW9",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Rangli vaqt tamg'alarisiz log yuritish",
+        "en": "Disable colored timestamps in logs"
+      },
+      "command": "penelope -p {{PORT}} -CT",
+      "explanation": {
+        "uz": {
+          "summary": "Loglardagi rangli vaqt belgilarini o'chiradi.",
+          "flags": [
+            {
+              "flag": "-CT",
+              "desc": "Rangli vaqt belgisini o'chiradi."
+            }
+          ],
+          "example": "penelope -p 4444 -CT"
+        },
+        "en": {
+          "summary": "Disables colored timestamp formatting in logs.",
+          "flags": [
+            {
+              "flag": "-CT",
+              "desc": "No colored timestamps."
+            }
+          ],
+          "example": "penelope -p 4444 -CT"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYHJXHMX6A4Q4S0T0SS",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Yo'q utilitalarni simulyatsiya qilib ishga tushirish",
+        "en": "Simulate missing target binaries"
+      },
+      "command": "penelope -p {{PORT}} -N python3,nc",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan utilitalar yo'qligini tekshirish uchun simulyatsiya qiladi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Simulyatsiya qilinadigan binarlar."
+            }
+          ],
+          "example": "penelope -p 4444 -N python3,nc"
+        },
+        "en": {
+          "summary": "Simulates missing binaries on the target.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Missing binaries list."
+            }
+          ],
+          "example": "penelope -p 4444 -N python3,nc"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A1AYJ0PG39CV24A3FWHMQ",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Developer rejimida ishga tushirish",
+        "en": "Enable developer diagnostic mode"
+      },
+      "command": "penelope -dd -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kengaytirilgan diagnostika ma'lumotlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-dd",
+              "desc": "Developer rejimi."
+            }
+          ],
+          "example": "penelope -dd -p 4444"
+        },
+        "en": {
+          "summary": "Outputs extended developer diagnostics.",
+          "flags": [
+            {
+              "flag": "-dd",
+              "desc": "Developer mode."
+            }
+          ],
+          "example": "penelope -dd -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYW9RSPW8BEXP5QNHE2",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Masofaviy xostga avto-yangilashsiz ulanish",
+        "en": "Connect to remote host without auto-upgrade"
+      },
+      "command": "penelope -c {{IP}} -p {{PORT}} -U",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqish ulanishini avtomatik yangilashsiz amalga oshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost."
+            },
+            {
+              "flag": "-U",
+              "desc": "Avto-yangilashni o'chiradi."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -U"
+        },
+        "en": {
+          "summary": "Connects outbound without running automatic session upgrades.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host."
+            },
+            {
+              "flag": "-U",
+              "desc": "Disable auto-upgrade."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -U"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYWD3XQSG79DFYNGXV6",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Masofaviy xostga yagona sessiya rejimida ulanish",
+        "en": "Connect to remote host in single-session mode"
+      },
+      "command": "penelope -c {{IP}} -p {{PORT}} -S",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan manzilga ulanadi va faqat bitta sessiyani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost."
+            },
+            {
+              "flag": "-S",
+              "desc": "Yagona sessiya."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -S"
+        },
+        "en": {
+          "summary": "Connects to a remote host and maintains a single session.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host."
+            },
+            {
+              "flag": "-S",
+              "desc": "Single-session mode."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -S"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYWQMX230D8P4H7T7DM",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Bir nechta interfeys va portda tinglash",
+        "en": "Listen on specific interface and multiple ports with payload hints"
+      },
+      "command": "penelope -i {{IP}} -p 4444,9001 -a",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan IP va portlar uchun namuna ulanish satrlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            },
+            {
+              "flag": "-a",
+              "desc": "Namuna satrlar."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444,9001 -a"
+        },
+        "en": {
+          "summary": "Displays sample connection strings for the given IP and ports.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port list."
+            },
+            {
+              "flag": "-a",
+              "desc": "Show sample strings."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444,9001 -a"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYWVDMDKQQKB9ZWHG0M",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Jump nuqtasi va avto-birikmaslik bilan tinglash",
+        "en": "Listen with jump endpoint without auto-attaching"
+      },
+      "command": "penelope -j {{IP}}:{{PORT}} -p {{PORT}} -C",
+      "explanation": {
+        "uz": {
+          "summary": "Jump nuqtasini sozlaydi va yangi sessiyalarni fonda ushlab turadi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump nuqtasi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Avto-birikishni o'chiradi."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444 -C"
+        },
+        "en": {
+          "summary": "Configures a jump endpoint and keeps incoming sessions backgrounded.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump endpoint."
+            },
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444 -C"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYX2CYJSG75C423VM5X",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Asosiy menyu va interfeys bilan boshlash",
+        "en": "Start in Main Menu bound to specific interface"
+      },
+      "command": "penelope -M -i {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan IP manzilda tinglab, darhol asosiy menyuni ochadi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Asosiy menyu."
+            },
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            }
+          ],
+          "example": "penelope -M -i 10.10.14.5 -p 4444"
+        },
+        "en": {
+          "summary": "Binds to a local IP and opens directly in the Main Menu.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Main Menu."
+            },
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            }
+          ],
+          "example": "penelope -M -i 10.10.14.5 -p 4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYXDGD3BWGPAPNW2CHV",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "OSCP-safe rejimi va loglashni o'chirish",
+        "en": "Run in OSCP-safe mode with logging disabled"
+      },
+      "command": "penelope -O -L -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OSCP-safe rejimini yoqadi va diskka log yozmaydi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe rejimi."
+            },
+            {
+              "flag": "-L",
+              "desc": "Loglarni o'chiradi."
+            }
+          ],
+          "example": "penelope -O -L -p 4444"
+        },
+        "en": {
+          "summary": "Enables OSCP-safe mode while disabling session log files.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe mode."
+            },
+            {
+              "flag": "-L",
+              "desc": "Disable logs."
+            }
+          ],
+          "example": "penelope -O -L -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYXP7HBK0TVV4220XDW",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Yangi ulanishlarni rad etish (maksimal 0 sessiya)",
+        "en": "Reject all new incoming sessions with max-sessions 0"
+      },
+      "command": "penelope -p {{PORT}} -ms 0",
+      "explanation": {
+        "uz": {
+          "summary": "Yangi sessiyalar yaratilishini to'liq bloklaydi.",
+          "flags": [
+            {
+              "flag": "-ms",
+              "desc": "Maksimal sessiyalar (0 = rad etish)."
+            }
+          ],
+          "example": "penelope -p 4444 -ms 0"
+        },
+        "en": {
+          "summary": "Rejects all new incoming sessions per host.",
+          "flags": [
+            {
+              "flag": "-ms",
+              "desc": "Max sessions (0 = reject all)."
+            }
+          ],
+          "example": "penelope -p 4444 -ms 0"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYXRCMDVN9GXMAEXAV8",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Sessiyalarni saqlash va avto-birikmaslik",
+        "en": "Maintain N sessions without auto-attaching"
+      },
+      "command": "penelope -p {{PORT}} -m 3 -C",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad uchun 3 ta sessiyani saqlab, yangilariga avtomatik o'tmaydi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Saqlanadigan sessiyalar soni."
+            },
+            {
+              "flag": "-C",
+              "desc": "Avto-birikishni o'chiradi."
+            }
+          ],
+          "example": "penelope -p 4444 -m 3 -C"
+        },
+        "en": {
+          "summary": "Maintains 3 sessions per target without auto-attaching.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Maintain session count."
+            },
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -p 4444 -m 3 -C"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYXWJZ3X0R7CYQ0N77T",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Jump nuqtasi va bir nechta port bilan tinglash",
+        "en": "Listen across multiple ports with jump endpoint"
+      },
+      "command": "penelope -j {{IP}}:{{PORT}} -p 4444,5555",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta port va jump nuqtasini birga ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump nuqtasi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444,5555"
+        },
+        "en": {
+          "summary": "Combines multiple listening ports with a jump endpoint.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump endpoint."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port list."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444,5555"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYY0JY6K8TQZJ9B4W6R",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Yagona sessiya va avto-yangilashsiz rejim",
+        "en": "Single session mode without auto-upgrade"
+      },
+      "command": "penelope -S -U -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat birinchi sessiyani qabul qiladi va avto-yangilashni o'chiradi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Yagona sessiya."
+            },
+            {
+              "flag": "-U",
+              "desc": "Avto-yangilashni o'chiradi."
+            }
+          ],
+          "example": "penelope -S -U -p 4444"
+        },
+        "en": {
+          "summary": "Accepts only the first session and disables auto-upgrade.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Single-session mode."
+            },
+            {
+              "flag": "-U",
+              "desc": "Disable auto-upgrade."
+            }
+          ],
+          "example": "penelope -S -U -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYY73F66VGAGBFR3PHJ",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Maksimal sessiya cheklovi va OSCP-safe rejimi",
+        "en": "Cap sessions per host in OSCP-safe mode"
+      },
+      "command": "penelope -O -ms 3 -C -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OSCP-safe rejimida har bir xost uchun sessiyalar sonini 3 tagacha cheklaydi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe rejimi."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Maksimal sessiyalar."
+            },
+            {
+              "flag": "-C",
+              "desc": "Avto-birikmaslik."
+            }
+          ],
+          "example": "penelope -O -ms 3 -C -p 4444"
+        },
+        "en": {
+          "summary": "Limits active sessions to 3 per host while running in OSCP-safe mode.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe mode."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Max sessions per host."
+            },
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -O -ms 3 -C -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYY9GSVMK96H7C5SHM8",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Asosiy menyu va loglashsiz rejimda boshlash",
+        "en": "Start in Main Menu with session logging disabled"
+      },
+      "command": "penelope -M -L -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy menyu interfeysida boshlaydi va sessiya fayllarini yozmaydi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Asosiy menyu."
+            },
+            {
+              "flag": "-L",
+              "desc": "Loglashni o'chiradi."
+            }
+          ],
+          "example": "penelope -M -L -p 4444"
+        },
+        "en": {
+          "summary": "Opens in the Main Menu with session log files disabled.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Main Menu."
+            },
+            {
+              "flag": "-L",
+              "desc": "Disable logs."
+            }
+          ],
+          "example": "penelope -M -L -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYYCHQKVQKS2VVREBMF",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Vaqt tamg'asi va rangsiz loglash kombinatsiyasi",
+        "en": "Disable both timestamps and colored timestamps"
+      },
+      "command": "penelope -T -CT -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Log fayllaridan vaqt belgilari va rang kodlarini olib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Vaqt tamg'alarini o'chiradi."
+            },
+            {
+              "flag": "-CT",
+              "desc": "Rangli vaqt tamg'alarini o'chiradi."
+            }
+          ],
+          "example": "penelope -T -CT -p 4444"
+        },
+        "en": {
+          "summary": "Strips timestamps and ANSI color codes from session logs.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "No timestamps."
+            },
+            {
+              "flag": "-CT",
+              "desc": "No colored timestamps."
+            }
+          ],
+          "example": "penelope -T -CT -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYYXZJSAZ1YZVVWY1VV",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Avto-yangilashsiz va loglarsiz tezkor tinglovchi",
+        "en": "Lightweight listener without auto-upgrade or logging"
+      },
+      "command": "penelope -U -L -C -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Avto-yangilash, loglash va avto-birikishni o'chirgan holda ishlaydi.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Avto-yangilashni o'chiradi."
+            },
+            {
+              "flag": "-L",
+              "desc": "Loglashni o'chiradi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Avto-birikmaslik."
+            }
+          ],
+          "example": "penelope -U -L -C -p 4444"
+        },
+        "en": {
+          "summary": "Runs a minimal listener with auto-upgrade, logging, and auto-attach disabled.",
+          "flags": [
+            {
+              "flag": "-U",
+              "desc": "Disable auto-upgrade."
+            },
+            {
+              "flag": "-L",
+              "desc": "Disable logs."
+            },
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -U -L -C -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYZ59X2VPNPEXYZJXDH",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Fayl serverini ko'rsatilgan fayl yoki katalog uchun ishga tushirish",
+        "en": "Serve specific file or directory over HTTP"
+      },
+      "command": "penelope -s -p {{PORT}} {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan fayl yoki katalogni HTTP orqali taqdim etadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-p",
+              "desc": "Server porti."
+            }
+          ],
+          "example": "penelope -s -p 8000 ./share"
+        },
+        "en": {
+          "summary": "Serves a specific target file or directory over HTTP.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-p",
+              "desc": "Server port."
+            }
+          ],
+          "example": "penelope -s -p 8000 ./share"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYZDGVZDF9TVQ8440WH",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "URL prefiksi va ma'lum fayl bilan HTTP server",
+        "en": "Serve target path with custom URL prefix"
+      },
+      "command": "penelope -s -i {{IP}} -p {{PORT}} -prefix assets {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan faylni maxsus URL prefiksi ostida taqdim etadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-prefix",
+              "desc": "URL yo'l prefiksi."
+            }
+          ],
+          "example": "penelope -s -i 10.10.14.5 -p 8000 -prefix assets ./share"
+        },
+        "en": {
+          "summary": "Serves a target file path under a custom URL prefix.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-prefix",
+              "desc": "URL path prefix."
+            }
+          ],
+          "example": "penelope -s -i 10.10.14.5 -p 8000 -prefix assets ./share"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYZHQZW3HS1Z40ZPR73",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Fayl serverini ma'lum IP va portda ishga tushirish",
+        "en": "Run HTTP file server on specific IP and port"
+      },
+      "command": "penelope -s -i {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP fayl serverini faqat ko'rsatilgan interfeysda ochadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Server porti."
+            }
+          ],
+          "example": "penelope -s -i 10.10.14.5 -p 8000"
+        },
+        "en": {
+          "summary": "Binds the HTTP file server to a specific local IP and port.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Server port."
+            }
+          ],
+          "example": "penelope -s -i 10.10.14.5 -p 8000"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYZKP6RER85QEKVMQ8Q",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Bir nechta portda HTTP fayl serverini ochish",
+        "en": "Run HTTP file server across multiple ports"
+      },
+      "command": "penelope -s -p 8000,8080",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP fayl serverini bir vaqtda bir nechta portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "penelope -s -p 8000,8080"
+        },
+        "en": {
+          "summary": "Starts the HTTP file server on multiple ports simultaneously.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port list."
+            }
+          ],
+          "example": "penelope -s -p 8000,8080"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RYZYJBZT1T4NVX8E6CX",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Kengaytirilgan yo'q utilitalar simulyatsiyasi va debug",
+        "en": "Simulate multiple missing binaries with debug output"
+      },
+      "command": "penelope -d -p {{PORT}} -N python,python3,perl,ruby",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta utilita yo'qligini simulyatsiya qilib, debug chiqishini yoqadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            },
+            {
+              "flag": "-N",
+              "desc": "Yo'q binarlar ro'yxati."
+            }
+          ],
+          "example": "penelope -d -p 4444 -N python,python3,perl,ruby"
+        },
+        "en": {
+          "summary": "Simulates several missing binaries while enabling debug output.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            },
+            {
+              "flag": "-N",
+              "desc": "Missing binaries list."
+            }
+          ],
+          "example": "penelope -d -p 4444 -N python,python3,perl,ruby"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A2RZ0YT6B0EX8G94KRCBQ",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Developer diagnostikasi va OSCP-safe kombinatsiyasi",
+        "en": "Run developer diagnostics in OSCP-safe mode"
+      },
+      "command": "penelope -dd -O -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OSCP-safe rejimida kengaytirilgan diagnostika ma'lumotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-dd",
+              "desc": "Developer rejimi."
+            },
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe rejimi."
+            }
+          ],
+          "example": "penelope -dd -O -p 4444"
+        },
+        "en": {
+          "summary": "Displays extended developer diagnostics while in OSCP-safe mode.",
+          "flags": [
+            {
+              "flag": "-dd",
+              "desc": "Developer mode."
+            },
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe mode."
+            }
+          ],
+          "example": "penelope -dd -O -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41DY5Z5RYSQGX32VP8V5",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Masofaviy xostga asosiy menyu bilan ulanish",
+        "en": "Connect to remote host and open Main Menu"
+      },
+      "command": "penelope -c {{IP}} -p {{PORT}} -M",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy xostga ulanib, darhol asosiy menyu interfeysini ochadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost."
+            },
+            {
+              "flag": "-p",
+              "desc": "Masofaviy port."
+            },
+            {
+              "flag": "-M",
+              "desc": "Asosiy menyu."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -M"
+        },
+        "en": {
+          "summary": "Connects to a remote target and starts in the Main Menu.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host."
+            },
+            {
+              "flag": "-p",
+              "desc": "Remote port."
+            },
+            {
+              "flag": "-M",
+              "desc": "Main Menu."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -M"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41DYGRQ3YCZBWYY9J06Q",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Interfeys va jump nuqtasi bilan tinglash",
+        "en": "Listen on specific interface with jump endpoint"
+      },
+      "command": "penelope -i {{IP}} -j {{IP}}:{{PORT}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan interfeysda tinglab, ulanishlarni jump nuqtasi orqali yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            },
+            {
+              "flag": "-j",
+              "desc": "Jump nuqtasi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -j 10.10.14.2:9000 -p 4444"
+        },
+        "en": {
+          "summary": "Listens on a local interface while routing through a jump endpoint.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            },
+            {
+              "flag": "-j",
+              "desc": "Jump endpoint."
+            },
+            {
+              "flag": "-p",
+              "desc": "Listen port."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -j 10.10.14.2:9000 -p 4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41DZFHGXY5GGJPB6XDEM",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Masofaviy xostga avto-birikmasdan ulanish",
+        "en": "Connect to remote host without auto-attaching"
+      },
+      "command": "penelope -c {{IP}} -p {{PORT}} -C",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqish ulanishini o'rnatib, sessiyani fonda qoldiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost."
+            },
+            {
+              "flag": "-C",
+              "desc": "Avto-birikishni o'chiradi."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -C"
+        },
+        "en": {
+          "summary": "Establishes an outbound connection and keeps the session backgrounded.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host."
+            },
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -C"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E0TTSG75BM651PMBD7",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Bir nechta masofaviy portga ketma-ket ulanish",
+        "en": "Connect to multiple ports on remote host"
+      },
+      "command": "penelope -c {{IP}} -p 4444,5555,9001",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan xostning bir nechta portiga chiqish ulanishini sinaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 4444,5555,9001"
+        },
+        "en": {
+          "summary": "Initiates outbound connections across multiple ports on a target host.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port list."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 4444,5555,9001"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E0YWNTTA59TR25Y7M6",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Jump nuqtasi va payload namunalarini ko'rsatish",
+        "en": "Show payload samples with jump endpoint configured"
+      },
+      "command": "penelope -j {{IP}}:{{PORT}} -p {{PORT}} -a",
+      "explanation": {
+        "uz": {
+          "summary": "Jump nuqtasi sozlangan tinglovchi uchun namuna satrlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump nuqtasi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Namuna satrlar."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444 -a"
+        },
+        "en": {
+          "summary": "Displays sample connection strings for a listener using a jump endpoint.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump endpoint."
+            },
+            {
+              "flag": "-a",
+              "desc": "Show sample strings."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444 -a"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E10N3CEA751P5F3A09",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "N ta sessiyani saqlash va maksimal cheklov qo'yish",
+        "en": "Maintain N sessions with per-host maximum cap"
+      },
+      "command": "penelope -p {{PORT}} -m 2 -ms 4",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir maqsad uchun 2 ta sessiya tutadi va umumiy sonni 4 tagacha cheklaydi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Saqlanadigan sessiyalar."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Maksimal sessiyalar."
+            }
+          ],
+          "example": "penelope -p 4444 -m 2 -ms 4"
+        },
+        "en": {
+          "summary": "Maintains 2 sessions per target while capping total active sessions at 4.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Maintain session count."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Max active sessions."
+            }
+          ],
+          "example": "penelope -p 4444 -m 2 -ms 4"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E1SXHCS3HGZC6WJ6R2",
+      "category": "listeners-and-connections",
+      "title": {
+        "uz": "Interfeysda yagona sessiya rejimida tinglash",
+        "en": "Listen on specific interface in single-session mode"
+      },
+      "command": "penelope -i {{IP}} -p {{PORT}} -S",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan IP manzilda bitta sessiyani qabul qiladi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            },
+            {
+              "flag": "-S",
+              "desc": "Yagona sessiya rejimi."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444 -S"
+        },
+        "en": {
+          "summary": "Accepts only the first incoming session on a bound local IP.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            },
+            {
+              "flag": "-S",
+              "desc": "Single-session mode."
+            }
+          ],
+          "example": "penelope -i 10.10.14.5 -p 4444 -S"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E2SZ4FKX6Z1D9BWSP5",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Asosiy menyu va N ta sessiyani saqlash rejimi",
+        "en": "Start in Main Menu while maintaining N sessions"
+      },
+      "command": "penelope -M -m 2 -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy menyuni ochadi va har bir maqsad uchun 2 ta sessiyani saqlab turadi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Asosiy menyu."
+            },
+            {
+              "flag": "-m",
+              "desc": "Sessiyalar soni."
+            }
+          ],
+          "example": "penelope -M -m 2 -p 4444"
+        },
+        "en": {
+          "summary": "Opens in the Main Menu while maintaining 2 sessions per target.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Main Menu."
+            },
+            {
+              "flag": "-m",
+              "desc": "Maintain session count."
+            }
+          ],
+          "example": "penelope -M -m 2 -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E2V1QQ1JHHTYMXDP9F",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "OSCP-safe rejimida avto-yangilashsiz tinglash",
+        "en": "Run in OSCP-safe mode without auto-upgrade"
+      },
+      "command": "penelope -O -U -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OSCP-safe cheklovlari bilan avtomatik sessiya yangilashni o'chiradi.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe rejimi."
+            },
+            {
+              "flag": "-U",
+              "desc": "Avto-yangilashni o'chiradi."
+            }
+          ],
+          "example": "penelope -O -U -p 4444"
+        },
+        "en": {
+          "summary": "Combines OSCP-safe mode with disabled automatic session upgrades.",
+          "flags": [
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe mode."
+            },
+            {
+              "flag": "-U",
+              "desc": "Disable auto-upgrade."
+            }
+          ],
+          "example": "penelope -O -U -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E3M0WMH07ZY3APG7DB",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Rangsiz loglar va yagona sessiya rejimi",
+        "en": "Single session mode with uncolored timestamps"
+      },
+      "command": "penelope -S -CT -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat birinchi sessiyani qabul qilib, loglarni rang kodlarisiz yozadi.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Yagona sessiya."
+            },
+            {
+              "flag": "-CT",
+              "desc": "Rangsiz vaqt tamg'alari."
+            }
+          ],
+          "example": "penelope -S -CT -p 4444"
+        },
+        "en": {
+          "summary": "Accepts only the first session while writing uncolored timestamps.",
+          "flags": [
+            {
+              "flag": "-S",
+              "desc": "Single-session mode."
+            },
+            {
+              "flag": "-CT",
+              "desc": "No colored timestamps."
+            }
+          ],
+          "example": "penelope -S -CT -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E3XHK5RZV4SBB5KMHM",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Vaqt tamg'asisiz va avto-birikmaslik bilan tinglash",
+        "en": "Listen without timestamps and without auto-attaching"
+      },
+      "command": "penelope -T -C -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Loglarda vaqt belgilarini o'chiradi va yangi sessiyalarni fonda qoldiradi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Vaqt tamg'alarini o'chiradi."
+            },
+            {
+              "flag": "-C",
+              "desc": "Avto-birikmaslik."
+            }
+          ],
+          "example": "penelope -T -C -p 4444"
+        },
+        "en": {
+          "summary": "Disables log timestamps and prevents auto-attaching to new sessions.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Disable timestamps."
+            },
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            }
+          ],
+          "example": "penelope -T -C -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E4D368D1A7KYSNG21C",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Jump nuqtasi va maksimal sessiya cheklovi",
+        "en": "Cap sessions per host when using jump endpoint"
+      },
+      "command": "penelope -j {{IP}}:{{PORT}} -p {{PORT}} -ms 2",
+      "explanation": {
+        "uz": {
+          "summary": "Jump nuqtasi orqali kelayotgan ulanishlarni xost boshiga 2 tagacha cheklaydi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump nuqtasi."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Maksimal sessiyalar."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444 -ms 2"
+        },
+        "en": {
+          "summary": "Caps active sessions to 2 per host when using a jump endpoint.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "Jump endpoint."
+            },
+            {
+              "flag": "-ms",
+              "desc": "Max sessions per host."
+            }
+          ],
+          "example": "penelope -j 10.10.14.2:9000 -p 4444 -ms 2"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E4TEW98D3XYATC3JP6",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "Masofaviy ulanishda loglashni o'chirish",
+        "en": "Connect to remote host with session logging disabled"
+      },
+      "command": "penelope -c {{IP}} -p {{PORT}} -L",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy xostga ulanadi va sessiya loglarini saqlamaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Masofaviy xost."
+            },
+            {
+              "flag": "-L",
+              "desc": "Loglashni o'chiradi."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -L"
+        },
+        "en": {
+          "summary": "Connects outbound to a remote host without writing session logs.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Remote host."
+            },
+            {
+              "flag": "-L",
+              "desc": "Disable logs."
+            }
+          ],
+          "example": "penelope -c 10.10.10.20 -p 5555 -L"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E5KE9N4EQQZ63VBF9S",
+      "category": "logging-and-session-control",
+      "title": {
+        "uz": "OSCP-safe rejimida asosiy menyu bilan boshlash",
+        "en": "Start in Main Menu with OSCP-safe mode enabled"
+      },
+      "command": "penelope -M -O -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "OSCP-safe rejimini yoqib, darhol asosiy menyu interfeysini ochadi.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Asosiy menyu."
+            },
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe rejimi."
+            }
+          ],
+          "example": "penelope -M -O -p 4444"
+        },
+        "en": {
+          "summary": "Starts directly in the Main Menu with OSCP-safe restrictions active.",
+          "flags": [
+            {
+              "flag": "-M",
+              "desc": "Main Menu."
+            },
+            {
+              "flag": "-O",
+              "desc": "OSCP-safe mode."
+            }
+          ],
+          "example": "penelope -M -O -p 4444"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E6B8QBWHP91A3KNC69",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "URL prefiksi va debug bilan HTTP fayl serveri",
+        "en": "Run HTTP file server with URL prefix and debug mode"
+      },
+      "command": "penelope -s -d -p {{PORT}} -prefix tools",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus URL prefiksi ostida fayl serverini debug rejimida ochadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            },
+            {
+              "flag": "-prefix",
+              "desc": "URL yo'l prefiksi."
+            }
+          ],
+          "example": "penelope -s -d -p 8000 -prefix tools"
+        },
+        "en": {
+          "summary": "Starts the HTTP file server with a custom URL prefix and debug output.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            },
+            {
+              "flag": "-prefix",
+              "desc": "URL path prefix."
+            }
+          ],
+          "example": "penelope -s -d -p 8000 -prefix tools"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E6RPKHC53KVS37MG6S",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Fayl serverini debug chiqishi bilan ishga tushirish",
+        "en": "Run HTTP file server with debug logging"
+      },
+      "command": "penelope -s -d -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP fayl serverini batafsil diagnostika xabarlari bilan ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            }
+          ],
+          "example": "penelope -s -d -p 8000"
+        },
+        "en": {
+          "summary": "Runs the HTTP file server with verbose debug output.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            }
+          ],
+          "example": "penelope -s -d -p 8000"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E7QNM825WBASFQ04WA",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Fayl serverini ma'lum IP va ko'p portda ishga tushirish",
+        "en": "Serve files on specific IP across multiple ports"
+      },
+      "command": "penelope -s -i {{IP}} -p 8000,8888",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan IP manzilda bir nechta port orqali HTTP fayl serverini ochadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP fayl serveri."
+            },
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            },
+            {
+              "flag": "-p",
+              "desc": "Portlar ro'yxati."
+            }
+          ],
+          "example": "penelope -s -i 10.10.14.5 -p 8000,8888"
+        },
+        "en": {
+          "summary": "Binds the HTTP file server to a specific IP across multiple ports.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "HTTP file server."
+            },
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port list."
+            }
+          ],
+          "example": "penelope -s -i 10.10.14.5 -p 8000,8888"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E8D44TM932MTR6FP8K",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Developer rejimida interfeys va port bilan tinglash",
+        "en": "Run developer diagnostics bound to specific interface"
+      },
+      "command": "penelope -dd -i {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan interfeysda kengaytirilgan developer diagnostikasini ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-dd",
+              "desc": "Developer rejimi."
+            },
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            }
+          ],
+          "example": "penelope -dd -i 10.10.14.5 -p 4444"
+        },
+        "en": {
+          "summary": "Runs extended developer diagnostics on a specific local interface.",
+          "flags": [
+            {
+              "flag": "-dd",
+              "desc": "Developer mode."
+            },
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            }
+          ],
+          "example": "penelope -dd -i 10.10.14.5 -p 4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E8VPEQ0VX2KFK3VRYM",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Binarlar yo'qligini simulyatsiya qilish va avto-birikmaslik",
+        "en": "Simulate missing binaries without auto-attaching"
+      },
+      "command": "penelope -C -p {{PORT}} -N bash,script,python3",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan utilitalar yo'qligini simulyatsiya qilib, sessiyaga avtomatik o'tmaydi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Avto-birikmaslik."
+            },
+            {
+              "flag": "-N",
+              "desc": "Yo'q binarlar ro'yxati."
+            }
+          ],
+          "example": "penelope -C -p 4444 -N bash,script,python3"
+        },
+        "en": {
+          "summary": "Simulates missing binaries while keeping new sessions backgrounded.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Do not auto-attach."
+            },
+            {
+              "flag": "-N",
+              "desc": "Missing binaries list."
+            }
+          ],
+          "example": "penelope -C -p 4444 -N bash,script,python3"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96A41E9YEB9XJCAMC0D4PB0",
+      "category": "file-server-and-diagnostics",
+      "title": {
+        "uz": "Debug chiqishi va payload namunalarini birga ko'rish",
+        "en": "Enable debug output alongside payload samples"
+      },
+      "command": "penelope -d -a -i {{IP}} -p {{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Namuna ulanish satrlarini chiqarib, debug ma'lumotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug rejimi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Namuna satrlar."
+            },
+            {
+              "flag": "-i",
+              "desc": "Lokal IP manzil."
+            }
+          ],
+          "example": "penelope -d -a -i 10.10.14.5 -p 4444"
+        },
+        "en": {
+          "summary": "Displays sample connection strings together with debug output.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug mode."
+            },
+            {
+              "flag": "-a",
+              "desc": "Show sample strings."
+            },
+            {
+              "flag": "-i",
+              "desc": "Local IP address."
+            }
+          ],
+          "example": "penelope -d -a -i 10.10.14.5 -p 4444"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

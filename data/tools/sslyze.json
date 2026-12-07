@@ -1,0 +1,1312 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "sslyze",
+    "name": "sslyze",
+    "section": "scanning",
+    "description": {
+      "uz": "SSL/TLS server konfiguratsiyasi, sertifikat zanjiri, protokol versiyalari va himoya sozlamalarini ruxsat etilgan xavfsizlik auditi doirasida tekshirish uchun vosita. U turli TLS versiyalari, kengaytmalar, HTTP sarlavhalari hamda JSON hisobot eksportini qo'llab-quvvatlaydi.",
+      "en": "Tool for auditing SSL/TLS server configuration, certificate chains, protocol support, and hardening settings during authorized assessments. It covers TLS versions, extensions, HTTP headers, and JSON output export."
+    },
+    "homepage": "https://github.com/nabla-c0d3/sslyze",
+    "repo": "https://github.com/nabla-c0d3/sslyze",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y sslyze"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "help-and-trust-stores",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va ishonch omborlari",
+        "en": "Help and Trust Stores"
+      }
+    },
+    {
+      "slug": "mozilla-and-custom-tls-audits",
+      "order": 10,
+      "name": {
+        "uz": "Mozilla va maxsus TLS auditlari",
+        "en": "Mozilla and Custom TLS Audits"
+      }
+    },
+    {
+      "slug": "client-certificates-and-trust",
+      "order": 20,
+      "name": {
+        "uz": "Mijoz sertifikatlari va ishonch tekshiruvi",
+        "en": "Client Certificates and Trust Validation"
+      }
+    },
+    {
+      "slug": "protocols-and-mozilla-profiles",
+      "order": 20,
+      "name": {
+        "uz": "Protokollar va Mozilla profillari",
+        "en": "Protocols and Mozilla Profiles"
+      }
+    },
+    {
+      "slug": "certificates-and-http-headers",
+      "order": 30,
+      "name": {
+        "uz": "Sertifikatlar va HTTP sarlavhalar",
+        "en": "Certificates and HTTP Headers"
+      }
+    },
+    {
+      "slug": "starttls-and-proxy-workflows",
+      "order": 30,
+      "name": {
+        "uz": "STARTTLS va proksi ish oqimlari",
+        "en": "STARTTLS and Proxy Workflows"
+      }
+    },
+    {
+      "slug": "sessions-extensions-and-checks",
+      "order": 40,
+      "name": {
+        "uz": "Sessiyalar, kengaytmalar va tekshiruvlar",
+        "en": "Sessions, Extensions, and Checks"
+      }
+    },
+    {
+      "slug": "targeted-checks-and-json-exports",
+      "order": 40,
+      "name": {
+        "uz": "Yo'naltirilgan tekshiruvlar va JSON eksport",
+        "en": "Targeted Checks and JSON Exports"
+      }
+    },
+    {
+      "slug": "connectivity-starttls-and-output",
+      "order": 50,
+      "name": {
+        "uz": "Ulanish, STARTTLS va chiqish",
+        "en": "Connectivity, STARTTLS, and Output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9621V6F727K0ZBPFBM9F4E7",
+      "category": "help-and-trust-stores",
+      "title": {
+        "uz": "sslyze yordam menyusini ko'rish (-h)",
+        "en": "Display sslyze help menu (-h)"
+      },
+      "command": "sslyze -h",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha skanerlash va ulanish bayroqlari ro'yxatini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam xabarini ko'rsatadi va chiqadi."
+            }
+          ],
+          "example": "sslyze -h"
+        },
+        "en": {
+          "summary": "Prints usage syntax and all supported command-line options.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show this help message and exit."
+            }
+          ],
+          "example": "sslyze -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6G5M1G7734D746NVV4",
+      "category": "protocols-and-mozilla-profiles",
+      "title": {
+        "uz": "TLS 1.2 va TLS 1.3 qo'llab-quvvatlanishini tekshirish",
+        "en": "Check TLS 1.2 and TLS 1.3 support"
+      },
+      "command": "sslyze --tlsv1_2 --tlsv1_3 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsad serverda zamonaviy TLS 1.2 va TLS 1.3 protokollarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--tlsv1_2",
+              "desc": "TLS 1.2 qo'llab-quvvatlanishini tekshiradi."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "TLS 1.3 qo'llab-quvvatlanishini tekshiradi."
+            }
+          ],
+          "example": "sslyze --tlsv1_2 --tlsv1_3 example.com"
+        },
+        "en": {
+          "summary": "Tests whether the target server supports TLS 1.2 and TLS 1.3.",
+          "flags": [
+            {
+              "flag": "--tlsv1_2",
+              "desc": "Test a server for TLS 1.2 support."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "Test a server for TLS 1.3 support."
+            }
+          ],
+          "example": "sslyze --tlsv1_2 --tlsv1_3 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6G7GPNPNYR47FYW2G1",
+      "category": "protocols-and-mozilla-profiles",
+      "title": {
+        "uz": "Eskirgan SSL/TLS versiyalarini tekshirish",
+        "en": "Check legacy SSL and early TLS protocol support"
+      },
+      "command": "sslyze --sslv2 --sslv3 --tlsv1 --tlsv1_1 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eskirgan SSL 2.0, SSL 3.0, TLS 1.0 va TLS 1.1 yoqilganligini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "--sslv2",
+              "desc": "SSL 2.0 qo'llab-quvvatlanishini tekshiradi."
+            },
+            {
+              "flag": "--sslv3",
+              "desc": "SSL 3.0 qo'llab-quvvatlanishini tekshiradi."
+            },
+            {
+              "flag": "--tlsv1",
+              "desc": "TLS 1.0 qo'llab-quvvatlanishini tekshiradi."
+            },
+            {
+              "flag": "--tlsv1_1",
+              "desc": "TLS 1.1 qo'llab-quvvatlanishini tekshiradi."
+            }
+          ],
+          "example": "sslyze --sslv2 --sslv3 --tlsv1 --tlsv1_1 example.com"
+        },
+        "en": {
+          "summary": "Audits whether deprecated SSL 2.0, SSL 3.0, TLS 1.0, or TLS 1.1 remain enabled.",
+          "flags": [
+            {
+              "flag": "--sslv2",
+              "desc": "Test a server for SSL 2.0 support."
+            },
+            {
+              "flag": "--sslv3",
+              "desc": "Test a server for SSL 3.0 support."
+            },
+            {
+              "flag": "--tlsv1",
+              "desc": "Test a server for TLS 1.0 support."
+            },
+            {
+              "flag": "--tlsv1_1",
+              "desc": "Test a server for TLS 1.1 support."
+            }
+          ],
+          "example": "sslyze --sslv2 --sslv3 --tlsv1 --tlsv1_1 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6GSM8726MNKF9BZ81A",
+      "category": "help-and-trust-stores",
+      "title": {
+        "uz": "Standart ishonch omborlarini yangilash (--update_trust_stores)",
+        "en": "Update default trust stores (--update_trust_stores)"
+      },
+      "command": "sslyze --update_trust_stores",
+      "explanation": {
+        "uz": {
+          "summary": "SSLyze ishlatadigan standart ildiz sertifikatlari omborini yangilaydi.",
+          "flags": [
+            {
+              "flag": "--update_trust_stores",
+              "desc": "Standart ishonch omborlarini alohida buyruq sifatida yangilaydi."
+            }
+          ],
+          "example": "sslyze --update_trust_stores"
+        },
+        "en": {
+          "summary": "Updates the default trust stores used by SSLyze for certificate validation.",
+          "flags": [
+            {
+              "flag": "--update_trust_stores",
+              "desc": "Update default trust stores; meant to be used separately."
+            }
+          ],
+          "example": "sslyze --update_trust_stores"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6GT61TB89GPWJ8DFRK",
+      "category": "protocols-and-mozilla-profiles",
+      "title": {
+        "uz": "Mozilla modern TLS profiliga muvofiqlikni tekshirish (--mozilla_config)",
+        "en": "Audit against Mozilla modern TLS profile (--mozilla_config)"
+      },
+      "command": "sslyze --mozilla_config=modern {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Server TLS sozlamalarini Mozilla'ning modern profili bilan solishtiradi.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Mozilla TLS tavsiya profilini tanlaydi (modern, intermediate, old, disable)."
+            }
+          ],
+          "example": "sslyze --mozilla_config=modern example.com"
+        },
+        "en": {
+          "summary": "Queues checks comparing server TLS configuration against Mozilla's modern profile.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Shortcut to check against Mozilla recommended TLS configuration."
+            }
+          ],
+          "example": "sslyze --mozilla_config=modern example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6H4GFY5NVGY4762KRT",
+      "category": "protocols-and-mozilla-profiles",
+      "title": {
+        "uz": "Maxsus TLS JSON konfiguratsiyasi bilan tekshirish (--custom_tls_config)",
+        "en": "Check server against custom TLS config JSON (--custom_tls_config)"
+      },
+      "command": "sslyze --custom_tls_config={{FILE}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mozilla formatidagi JSON fayldagi TLS talablariga muvofiqlikni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--custom_tls_config",
+              "desc": "Maxsus TLS konfiguratsiyasi JSON fayli yo'li (--mozilla_config bilan birga ishlatilmaydi)."
+            }
+          ],
+          "example": "sslyze --custom_tls_config=tls_policy.json example.com"
+        },
+        "en": {
+          "summary": "Evaluates the target against a JSON file specifying desired TLS settings.",
+          "flags": [
+            {
+              "flag": "--custom_tls_config",
+              "desc": "Path to JSON file following Mozilla format; mutually exclusive with --mozilla_config."
+            }
+          ],
+          "example": "sslyze --custom_tls_config=tls_policy.json example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6HEG3R14TFS6W3GA29",
+      "category": "certificates-and-http-headers",
+      "title": {
+        "uz": "Xavfsizlik HTTP sarlavhalarini tekshirish (--http_headers)",
+        "en": "Check security-related HTTP headers (--http_headers)"
+      },
+      "command": "sslyze --http_headers {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Server javobida xavfsizlik bilan bog'liq HTTP sarlavhalar mavjudligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--http_headers",
+              "desc": "Xavfsizlikka oid HTTP sarlavhalar mavjudligini sinaydi."
+            }
+          ],
+          "example": "sslyze --http_headers example.com"
+        },
+        "en": {
+          "summary": "Tests the target server for the presence of security-related HTTP headers.",
+          "flags": [
+            {
+              "flag": "--http_headers",
+              "desc": "Test a server for presence of security-related HTTP headers."
+            }
+          ],
+          "example": "sslyze --http_headers example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6HHWJPFQ8AS0437JHB",
+      "category": "certificates-and-http-headers",
+      "title": {
+        "uz": "Sertifikat ma'lumotlari va qo'shimcha CA fayli bilan tekshirish",
+        "en": "Inspect certificate with custom CA bundle (--certinfo, --certinfo_ca_file)"
+      },
+      "command": "sslyze --certinfo --certinfo_ca_file={{FILE}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Server sertifikatini ko'rsatilgan PEM ildiz CA sertifikatlari asosida tekshiradi.",
+          "flags": [
+            {
+              "flag": "--certinfo",
+              "desc": "Server sertifikatini olib, haqiqiyligini tahlil qiladi."
+            },
+            {
+              "flag": "--certinfo_ca_file",
+              "desc": "Tekshirish uchun PEM formatidagi ildiz sertifikatlar fayli."
+            }
+          ],
+          "example": "sslyze --certinfo --certinfo_ca_file=corp_ca.pem internal.example.com"
+        },
+        "en": {
+          "summary": "Retrieves and validates the server certificate against a custom PEM CA file.",
+          "flags": [
+            {
+              "flag": "--certinfo",
+              "desc": "Retrieve and analyze a server's certificate(s) to verify validity."
+            },
+            {
+              "flag": "--certinfo_ca_file",
+              "desc": "Path to PEM root certificates file used with --certinfo."
+            }
+          ],
+          "example": "sslyze --certinfo --certinfo_ca_file=corp_ca.pem internal.example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6HJ90F2DEGKFD259G1",
+      "category": "sessions-extensions-and-checks",
+      "title": {
+        "uz": "Sessiyani qayta tiklash va urinishlar sonini belgilash (--resum, --resum_attempts)",
+        "en": "Test session resumption with custom attempt count (--resum, --resum_attempts)"
+      },
+      "command": "sslyze --resum --resum_attempts=100 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS 1.2 sessiya tiklash mexanizmini 100 ta urinish bilan aniqroq baholaydi.",
+          "flags": [
+            {
+              "flag": "--resum",
+              "desc": "Session ID va TLS ticket orqali sessiya tiklashni tekshiradi."
+            },
+            {
+              "flag": "--resum_attempts",
+              "desc": "Sessiya tiklash urinishlari soni (standart 5)."
+            }
+          ],
+          "example": "sslyze --resum --resum_attempts=100 example.com"
+        },
+        "en": {
+          "summary": "Evaluates TLS 1.2 session resumption across 100 attempts for statistical accuracy.",
+          "flags": [
+            {
+              "flag": "--resum",
+              "desc": "Test TLS 1.2 session resumption using session IDs and TLS tickets."
+            },
+            {
+              "flag": "--resum_attempts",
+              "desc": "Number of session resumption attempts to perform (default 5)."
+            }
+          ],
+          "example": "sslyze --resum --resum_attempts=100 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6JC7S6C91W0ZB0GY7W",
+      "category": "sessions-extensions-and-checks",
+      "title": {
+        "uz": "TLS kengaytmalari va xavfsizlik mexanizmlarini tekshirish",
+        "en": "Audit TLS extensions and downgrade/renegotiation protections"
+      },
+      "command": "sslyze --elliptic_curves --ems --fallback --reneg --compression --early_data {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Elliptik egri chiziqlar, EMS, fallback himoyasi, qayta kelishuv, siqish va early data'ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--elliptic_curves",
+              "desc": "Qo'llab-quvvatlanadigan elliptik egri chiziqlarni tekshiradi."
+            },
+            {
+              "flag": "--ems",
+              "desc": "Extended Master Secret kengaytmasini tekshiradi."
+            },
+            {
+              "flag": "--fallback",
+              "desc": "TLS_FALLBACK_SCSV himoyasini tekshiradi."
+            },
+            {
+              "flag": "--reneg",
+              "desc": "Xavfsiz bo'lmagan TLS qayta kelishuvini tekshiradi."
+            },
+            {
+              "flag": "--compression",
+              "desc": "CRIME xavfi bilan bog'liq TLS siqishni tekshiradi."
+            },
+            {
+              "flag": "--early_data",
+              "desc": "TLS 1.3 early data qo'llab-quvvatlanishini tekshiradi."
+            }
+          ],
+          "example": "sslyze --elliptic_curves --ems --fallback --reneg --compression --early_data example.com"
+        },
+        "en": {
+          "summary": "Assesses supported curves, EMS, downgrade fallback protection, renegotiation, compression, and early data.",
+          "flags": [
+            {
+              "flag": "--elliptic_curves",
+              "desc": "Test a server for supported elliptic curves."
+            },
+            {
+              "flag": "--ems",
+              "desc": "Test for TLS Extended Master Secret extension support."
+            },
+            {
+              "flag": "--fallback",
+              "desc": "Test TLS_FALLBACK_SCSV downgrade prevention mechanism."
+            },
+            {
+              "flag": "--reneg",
+              "desc": "Test for insecure and client-initiated TLS renegotiation."
+            },
+            {
+              "flag": "--compression",
+              "desc": "Test for TLS compression support (CRIME)."
+            },
+            {
+              "flag": "--early_data",
+              "desc": "Test for TLS 1.3 early data support."
+            }
+          ],
+          "example": "sslyze --elliptic_curves --ems --fallback --reneg --compression --early_data example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6K07XH6V8P7T9F68PV",
+      "category": "sessions-extensions-and-checks",
+      "title": {
+        "uz": "Ma'lum TLS zaifliklarini tekshirish (--heartbleed, --openssl_ccs, --robot)",
+        "en": "Check known TLS vulnerabilities (--heartbleed, --openssl_ccs, --robot)"
+      },
+      "command": "sslyze --heartbleed --openssl_ccs --robot {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Heartbleed, OpenSSL CCS Injection va ROBOT zaifliklarini ruxsat etilgan tekshiruvda baholaydi.",
+          "flags": [
+            {
+              "flag": "--heartbleed",
+              "desc": "OpenSSL Heartbleed zaifligini tekshiradi."
+            },
+            {
+              "flag": "--openssl_ccs",
+              "desc": "OpenSSL CCS Injection (CVE-2014-0224) zaifligini tekshiradi."
+            },
+            {
+              "flag": "--robot",
+              "desc": "ROBOT zaifligini tekshiradi."
+            }
+          ],
+          "example": "sslyze --heartbleed --openssl_ccs --robot example.com"
+        },
+        "en": {
+          "summary": "Tests a server for Heartbleed, OpenSSL CCS Injection, and ROBOT vulnerabilities.",
+          "flags": [
+            {
+              "flag": "--heartbleed",
+              "desc": "Test a server for the OpenSSL Heartbleed vulnerability."
+            },
+            {
+              "flag": "--openssl_ccs",
+              "desc": "Test for OpenSSL CCS Injection vulnerability (CVE-2014-0224)."
+            },
+            {
+              "flag": "--robot",
+              "desc": "Test a server for the ROBOT vulnerability."
+            }
+          ],
+          "example": "sslyze --heartbleed --openssl_ccs --robot example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6KQ61ZVNFFHY9VNK15",
+      "category": "connectivity-starttls-and-output",
+      "title": {
+        "uz": "STARTTLS protokoli orqali xizmatni tekshirish (--starttls)",
+        "en": "Audit service over STARTTLS handshake (--starttls)"
+      },
+      "command": "sslyze --starttls=smtp --tlsv1_2 --tlsv1_3 {{DOMAIN}}:587",
+      "explanation": {
+        "uz": {
+          "summary": "STARTTLS qo'l siqishidan keyin pochta/xizmat portidagi TLS sozlamalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--starttls",
+              "desc": "STARTTLS protokolini tanlaydi (auto, smtp, xmpp, xmpp_server, pop3, imap, ftp, ldap, rdp, postgres)."
+            },
+            {
+              "flag": "--tlsv1_2",
+              "desc": "TLS 1.2 ni tekshiradi."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "TLS 1.3 ni tekshiradi."
+            }
+          ],
+          "example": "sslyze --starttls=smtp --tlsv1_2 --tlsv1_3 smtp.example.com:587"
+        },
+        "en": {
+          "summary": "Performs a STARTTLS handshake before evaluating TLS protocol support on the service port.",
+          "flags": [
+            {
+              "flag": "--starttls",
+              "desc": "Perform StartTLS handshake (auto, smtp, xmpp, xmpp_server, pop3, imap, ftp, ldap, rdp, postgres)."
+            },
+            {
+              "flag": "--tlsv1_2",
+              "desc": "Test TLS 1.2 support."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "Test TLS 1.3 support."
+            }
+          ],
+          "example": "sslyze --starttls=smtp --tlsv1_2 --tlsv1_3 smtp.example.com:587"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6KR4DB351QQX0NP17Q",
+      "category": "connectivity-starttls-and-output",
+      "title": {
+        "uz": "SNI, sekin ulanish va proksi orqali tekshirish",
+        "en": "Scan with SNI, slow connection pacing, and HTTPS proxy tunnel"
+      },
+      "command": "sslyze --sni={{DOMAIN}} --slow_connection --https_tunnel={{URL}} {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "SNI nomi, kamaytirilgan parallel ulanishlar va HTTP CONNECT proksi orqali tekshiradi.",
+          "flags": [
+            {
+              "flag": "--sni",
+              "desc": "Server Name Indication (SNI) xost nomini ko'rsatadi."
+            },
+            {
+              "flag": "--slow_connection",
+              "desc": "Parallel ulanishlar sonini kamaytirib taym-autlarni kamaytiradi."
+            },
+            {
+              "flag": "--https_tunnel",
+              "desc": "Trafikni HTTP CONNECT proksi orqali yo'naltiradi."
+            }
+          ],
+          "example": "sslyze --sni=example.com --slow_connection --https_tunnel=http://proxy.local:8080/ example.com"
+        },
+        "en": {
+          "summary": "Sets SNI hostname, reduces concurrent connections for reliability, and tunnels via proxy.",
+          "flags": [
+            {
+              "flag": "--sni",
+              "desc": "Use Server Name Indication to specify hostname to connect to."
+            },
+            {
+              "flag": "--slow_connection",
+              "desc": "Greatly reduce concurrent connections to avoid timeouts."
+            },
+            {
+              "flag": "--https_tunnel",
+              "desc": "Tunnel traffic through an HTTP CONNECT proxy URL."
+            }
+          ],
+          "example": "sslyze --sni=example.com --slow_connection --https_tunnel=http://proxy.local:8080/ example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9621V6MJ195ZSY0S7YR6QH6",
+      "category": "connectivity-starttls-and-output",
+      "title": {
+        "uz": "Maqsadlar ro'yxatini fayldan o'qib JSON hisobot saqlash (--targets_in, --json_out, --quiet)",
+        "en": "Scan targets from file and write JSON output quietly (--targets_in, --json_out, --quiet)"
+      },
+      "command": "sslyze --targets_in={{FILE}} --json_out={{OUTPUT}}.json --quiet",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi host:port ro'yxatini tekshirib, natijani ortiqcha konsol chiqishisiz JSON faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--targets_in",
+              "desc": "Har satrda bitta host:port bo'lgan maqsadlar fayli."
+            },
+            {
+              "flag": "--json_out",
+              "desc": "Natijani JSON formatda ko'rsatilgan faylga (yoki '-' bilan stdout'ga) yozadi."
+            },
+            {
+              "flag": "--quiet",
+              "desc": "stdout ga chiqishni o'chiradi (--json_out bilan qulay)."
+            }
+          ],
+          "example": "sslyze --targets_in=targets.txt --json_out=report.json --quiet"
+        },
+        "en": {
+          "summary": "Reads host:port entries from a file and exports serialized JSON results without stdout noise.",
+          "flags": [
+            {
+              "flag": "--targets_in",
+              "desc": "Read targets to scan from file (one host:port per line)."
+            },
+            {
+              "flag": "--json_out",
+              "desc": "Write scan results as JSON to file (or '-' for stdout)."
+            },
+            {
+              "flag": "--quiet",
+              "desc": "Suppress stdout output; useful with --json_out."
+            }
+          ],
+          "example": "sslyze --targets_in=targets.txt --json_out=report.json --quiet"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5A60KMVPW3WJ93MMD2",
+      "category": "mozilla-and-custom-tls-audits",
+      "title": {
+        "uz": "Mozilla intermediate TLS profiliga muvofiqlikni tekshirish",
+        "en": "Check server against Mozilla intermediate TLS profile"
+      },
+      "command": "sslyze --mozilla_config=intermediate {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Server TLS sozlamalarini Mozilla'ning standart intermediate profili bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Mozilla tavsiya profilini tanlaydi (standart 'intermediate')."
+            }
+          ],
+          "example": "sslyze --mozilla_config=intermediate example.com"
+        },
+        "en": {
+          "summary": "Queues scan checks comparing target TLS settings to Mozilla's intermediate profile.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Selects Mozilla recommended TLS profile (default 'intermediate')."
+            }
+          ],
+          "example": "sslyze --mozilla_config=intermediate example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5BE6KCCY87X95QQF6P",
+      "category": "mozilla-and-custom-tls-audits",
+      "title": {
+        "uz": "Mozilla old TLS profili bilan moslikni baholash",
+        "en": "Evaluate server against Mozilla old TLS profile"
+      },
+      "command": "sslyze --mozilla_config=old {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Eskirgan mijozlar bilan moslik uchun belgilangan Mozilla old profiliga ko'ra tekshiradi.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Mozilla 'old' profili bo'yicha tekshiruvni ishga tushiradi."
+            }
+          ],
+          "example": "sslyze --mozilla_config=old example.com"
+        },
+        "en": {
+          "summary": "Runs checks aligned with Mozilla's 'old' backward-compatibility profile.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Selects Mozilla 'old' TLS configuration profile."
+            }
+          ],
+          "example": "sslyze --mozilla_config=old example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5BF4WWDFR163TWC0QC",
+      "category": "mozilla-and-custom-tls-audits",
+      "title": {
+        "uz": "Mozilla profil tekshiruvini o'chirib aniq bayroqlar bilan skanerlash",
+        "en": "Disable Mozilla profile shortcut and run explicit checks"
+      },
+      "command": "sslyze --mozilla_config=disable --certinfo --tlsv1_3 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart Mozilla profil navbatini o'chirib, faqat sertifikat va TLS 1.3 ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "'disable' qiymati bilan avtomatik Mozilla profil tekshiruvini o'chiradi."
+            },
+            {
+              "flag": "--certinfo",
+              "desc": "Sertifikat ma'lumotlari va haqiqiyligini tekshiradi."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "TLS 1.3 qo'llab-quvvatlanishini tekshiradi."
+            }
+          ],
+          "example": "sslyze --mozilla_config=disable --certinfo --tlsv1_3 example.com"
+        },
+        "en": {
+          "summary": "Disables default Mozilla profile queueing and runs explicit certificate and TLS 1.3 checks.",
+          "flags": [
+            {
+              "flag": "--mozilla_config",
+              "desc": "Use 'disable' to skip automatic Mozilla configuration checks."
+            },
+            {
+              "flag": "--certinfo",
+              "desc": "Retrieve and analyze server certificate validity."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "Test TLS 1.3 support."
+            }
+          ],
+          "example": "sslyze --mozilla_config=disable --certinfo --tlsv1_3 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5C01M95MP0F047WN1T",
+      "category": "starttls-and-proxy-workflows",
+      "title": {
+        "uz": "XMPP STARTTLS ulanishida maqsad xost nomini ko'rsatish (--xmpp_to)",
+        "en": "Set target hostname for XMPP STARTTLS (--starttls, --xmpp_to)"
+      },
+      "command": "sslyze --starttls=xmpp --xmpp_to={{DOMAIN}} --certinfo {{DOMAIN}}:5222",
+      "explanation": {
+        "uz": {
+          "summary": "XMPP oqimidagi 'to' atributiga ko'rsatilgan xost nomini qo'yib STARTTLS tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "--starttls",
+              "desc": "STARTTLS protokolini 'xmpp' qilib belgilaydi."
+            },
+            {
+              "flag": "--xmpp_to",
+              "desc": "XMPP oqimidagi 'to' atributi uchun xost nomi."
+            },
+            {
+              "flag": "--certinfo",
+              "desc": "Server sertifikatini tekshiradi."
+            }
+          ],
+          "example": "sslyze --starttls=xmpp --xmpp_to=chat.example.com --certinfo chat.example.com:5222"
+        },
+        "en": {
+          "summary": "Performs XMPP STARTTLS negotiation using a custom 'to' stream attribute hostname.",
+          "flags": [
+            {
+              "flag": "--starttls",
+              "desc": "Perform StartTLS handshake using xmpp."
+            },
+            {
+              "flag": "--xmpp_to",
+              "desc": "Hostname placed in the 'to' attribute of the XMPP stream."
+            },
+            {
+              "flag": "--certinfo",
+              "desc": "Retrieve and analyze server certificate."
+            }
+          ],
+          "example": "sslyze --starttls=xmpp --xmpp_to=chat.example.com --certinfo chat.example.com:5222"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5CYDW6SVH4T8KC9PTG",
+      "category": "client-certificates-and-trust",
+      "title": {
+        "uz": "PEM mijoz sertifikati va shaxsiy kalit bilan ulanib tekshirish",
+        "en": "Connect with PEM client certificate and private key (--cert, --key)"
+      },
+      "command": "sslyze --cert={{FILE}} --key={{FILE}} --certinfo {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mutual TLS (mTLS) talab qiladigan serverga PEM mijoz sertifikati va kaliti bilan ulanadi.",
+          "flags": [
+            {
+              "flag": "--cert",
+              "desc": "PEM formatidagi mijoz sertifikati zanjiri fayli."
+            },
+            {
+              "flag": "--key",
+              "desc": "Mijoz shaxsiy kaliti fayli."
+            },
+            {
+              "flag": "--certinfo",
+              "desc": "Server sertifikatini tahlil qiladi."
+            }
+          ],
+          "example": "sslyze --cert=client.pem --key=client.key --certinfo mtls.example.com"
+        },
+        "en": {
+          "summary": "Presents a PEM client certificate chain and private key when auditing mTLS endpoints.",
+          "flags": [
+            {
+              "flag": "--cert",
+              "desc": "Client certificate chain filename in PEM format."
+            },
+            {
+              "flag": "--key",
+              "desc": "Client private key filename."
+            },
+            {
+              "flag": "--certinfo",
+              "desc": "Retrieve and analyze server certificate."
+            }
+          ],
+          "example": "sslyze --cert=client.pem --key=client.key --certinfo mtls.example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5CZJQH1B3A71V5871R",
+      "category": "starttls-and-proxy-workflows",
+      "title": {
+        "uz": "Portga qarab avtomatik STARTTLS protokolini aniqlash (--starttls=auto)",
+        "en": "Auto-detect STARTTLS protocol from port (--starttls=auto)"
+      },
+      "command": "sslyze --starttls=auto --tlsv1_2 --tlsv1_3 {{DOMAIN}}:993",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan port raqamiga qarab STARTTLS protokolini avtomatik tanlab tekshiradi.",
+          "flags": [
+            {
+              "flag": "--starttls",
+              "desc": "'auto' rejimida port raqamiga qarab protokolni aniqlaydi."
+            },
+            {
+              "flag": "--tlsv1_2",
+              "desc": "TLS 1.2 ni tekshiradi."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "TLS 1.3 ni tekshiradi."
+            }
+          ],
+          "example": "sslyze --starttls=auto --tlsv1_2 --tlsv1_3 imap.example.com:993"
+        },
+        "en": {
+          "summary": "Lets SSLyze deduce the STARTTLS protocol from the target port number before testing TLS.",
+          "flags": [
+            {
+              "flag": "--starttls",
+              "desc": "Use 'auto' to deduce protocol from the supplied port number."
+            },
+            {
+              "flag": "--tlsv1_2",
+              "desc": "Test TLS 1.2 support."
+            },
+            {
+              "flag": "--tlsv1_3",
+              "desc": "Test TLS 1.3 support."
+            }
+          ],
+          "example": "sslyze --starttls=auto --tlsv1_2 --tlsv1_3 imap.example.com:993"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5D0VE9HKF6VGKDNT4C",
+      "category": "starttls-and-proxy-workflows",
+      "title": {
+        "uz": "Autentifikatsiyali HTTP CONNECT proksi orqali tekshirish (--https_tunnel)",
+        "en": "Route scan through authenticated HTTP CONNECT proxy (--https_tunnel)"
+      },
+      "command": "sslyze --https_tunnel={{URL}} --http_headers {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Login/parol ko'rsatilgan HTTP CONNECT proksi (Basic Auth) orqali serverni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--https_tunnel",
+              "desc": "Proksi URL manzili ('http://USER:PW@HOST:PORT/')."
+            },
+            {
+              "flag": "--http_headers",
+              "desc": "Xavfsizlik HTTP sarlavhalarini tekshiradi."
+            }
+          ],
+          "example": "sslyze --https_tunnel=http://user:pass@proxy.example.com:3128/ --http_headers target.example.com"
+        },
+        "en": {
+          "summary": "Tunnels SSLyze traffic through an HTTP CONNECT proxy using Basic Authentication credentials.",
+          "flags": [
+            {
+              "flag": "--https_tunnel",
+              "desc": "Proxy URL in 'http://USER:PW@HOST:PORT/' format."
+            },
+            {
+              "flag": "--http_headers",
+              "desc": "Test presence of security-related HTTP headers."
+            }
+          ],
+          "example": "sslyze --https_tunnel=http://user:pass@proxy.example.com:3128/ --http_headers target.example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5DXBDCJN8ESM4WR512",
+      "category": "targeted-checks-and-json-exports",
+      "title": {
+        "uz": "Sekin ulanish va SNI bilan Heartbleed hamda TLS 1.2 tekshiruvi",
+        "en": "Run Heartbleed and TLS 1.2 checks with SNI and slow pacing"
+      },
+      "command": "sslyze --sni={{DOMAIN}} --slow_connection --heartbleed --tlsv1_2 {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ulanish uzilishlarining oldini olish uchun --slow_connection bilan SNI, Heartbleed va TLS 1.2 ni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--sni",
+              "desc": "SNI xost nomini belgilaydi."
+            },
+            {
+              "flag": "--slow_connection",
+              "desc": "Parallel ulanishlarni kamaytiradi."
+            },
+            {
+              "flag": "--heartbleed",
+              "desc": "OpenSSL Heartbleed zaifligini tekshiradi."
+            },
+            {
+              "flag": "--tlsv1_2",
+              "desc": "TLS 1.2 qo'llab-quvvatlanishini tekshiradi."
+            }
+          ],
+          "example": "sslyze --sni=example.com --slow_connection --heartbleed --tlsv1_2 example.com"
+        },
+        "en": {
+          "summary": "Combines SNI, reduced concurrency, Heartbleed testing, and TLS 1.2 verification for sensitive targets.",
+          "flags": [
+            {
+              "flag": "--sni",
+              "desc": "Specify hostname via Server Name Indication."
+            },
+            {
+              "flag": "--slow_connection",
+              "desc": "Reduce concurrent connections to avoid timeouts."
+            },
+            {
+              "flag": "--heartbleed",
+              "desc": "Test server for OpenSSL Heartbleed vulnerability."
+            },
+            {
+              "flag": "--tlsv1_2",
+              "desc": "Test TLS 1.2 support."
+            }
+          ],
+          "example": "sslyze --sni=example.com --slow_connection --heartbleed --tlsv1_2 example.com"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9622V5DZXGM2TZGA33YKVFA",
+      "category": "targeted-checks-and-json-exports",
+      "title": {
+        "uz": "JSON natijani stdout'ga chiqarib boshqa vositaga uzatish (--json_out -)",
+        "en": "Stream JSON output to stdout with --json_out - and --quiet"
+      },
+      "command": "sslyze --certinfo --json_out - --quiet {{DOMAIN}} | jq '.server_scan_results[0].server_location'",
+      "explanation": {
+        "uz": {
+          "summary": "JSON natijani '-' orqali standart chiqishga yuborib, jq bilan maydonlarni filtrlashni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--certinfo",
+              "desc": "Server sertifikatini tahlil qiladi."
+            },
+            {
+              "flag": "--json_out",
+              "desc": "'-' qiymati bilan JSON natijani stdout'ga chiqaradi."
+            },
+            {
+              "flag": "--quiet",
+              "desc": "Oddiy matn chiqishini o'chiradi."
+            }
+          ],
+          "example": "sslyze --certinfo --json_out - --quiet example.com | jq ."
+        },
+        "en": {
+          "summary": "Prints serialized JSON output to stdout using '-' while suppressing standard console text.",
+          "flags": [
+            {
+              "flag": "--certinfo",
+              "desc": "Retrieve and analyze server certificate."
+            },
+            {
+              "flag": "--json_out",
+              "desc": "Set to '-' to print JSON output to stdout."
+            },
+            {
+              "flag": "--quiet",
+              "desc": "Suppress non-JSON stdout output."
+            }
+          ],
+          "example": "sslyze --certinfo --json_out - --quiet example.com | jq ."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

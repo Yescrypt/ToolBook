@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "bypass-403",
+    "name": "bypass-403",
+    "section": "web",
+    "description": {
+      "uz": "bypass-403 — bu `curl` yordamida HTTP 403 javoblarini tekshirish va turli shartlar ostidagi javoblarni solishtirish uchun mo'ljallangan Bash skript (`bypass-403.sh`). Maqsadli URL va yo'l (`path`) berilganda, kirish cheklovlari, sarlavhalar (`X-Forwarded-Host` va boshqalar) hamda yo'l ko'rinishlari bo'yicha natijalarni ko'rsatadi; qo'shimcha ravishda `figlet` va `jq` vositalaridan foydalanadi.",
+      "en": "bypass-403 is a Bash script (`bypass-403.sh`) using `curl` to test HTTP 403 responses and compare behavior across conditions. Given a target URL and path, it checks access variations, headers (such as `X-Forwarded-Host`), and path representations, optionally relying on `figlet` and `jq`."
+    },
+    "repo": "https://github.com/iamj0ker/bypass-403",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y git curl figlet jq && git clone https://github.com/iamj0ker/bypass-403.git"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "setup-and-verification",
+      "order": 10,
+      "name": {
+        "uz": "Sozlash va tekshirish",
+        "en": "Setup and Verification"
+      }
+    },
+    {
+      "slug": "http-403-testing",
+      "order": 20,
+      "name": {
+        "uz": "HTTP 403 tekshiruvi va tahlil",
+        "en": "HTTP 403 Testing and Analysis"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96GMBXG6WN50EF2QM4F98WB",
+      "category": "setup-and-verification",
+      "title": {
+        "uz": "bypass-403 skriptiga bajarish ruxsatini berish",
+        "en": "Grant executable permission to bypass-403.sh"
+      },
+      "command": "chmod +x bypass-403.sh",
+      "explanation": {
+        "uz": {
+          "summary": "Skriptni to'g'ridan-to'g'ri ishga tushirish uchun chmod +x o'rnatadi.",
+          "flags": [
+            {
+              "flag": "+x",
+              "desc": "Bajarish ruxsatini qo'shish."
+            }
+          ],
+          "example": "chmod +x bypass-403.sh"
+        },
+        "en": {
+          "summary": "Adds execute permission to run the script directly.",
+          "flags": [
+            {
+              "flag": "+x",
+              "desc": "Add execute permission."
+            }
+          ],
+          "example": "chmod +x bypass-403.sh"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GMBXH9GA8W4ZAYDGG3X7N",
+      "category": "setup-and-verification",
+      "title": {
+        "uz": "Skript bog'liqliklari (curl, figlet, jq) mavjudligini tekshirish",
+        "en": "Check script dependencies (curl, figlet, jq)"
+      },
+      "command": "command -v curl figlet jq > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skript ishlatadigan yordamchi dasturlar yo'lini faylga yozadi.",
+          "example": "command -v curl figlet jq > /tmp/bypass403_deps.txt"
+        },
+        "en": {
+          "summary": "Saves resolved paths of helper utilities to a file.",
+          "example": "command -v curl figlet jq > /tmp/bypass403_deps.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GMBXJEJAM146SNTV8F9JH",
+      "category": "http-403-testing",
+      "title": {
+        "uz": "Maqsadli domen va yo'l bo'yicha HTTP 403 tekshiruvini o'tkazish",
+        "en": "Run HTTP 403 test against target domain and path"
+      },
+      "command": "./bypass-403.sh https://{{DOMAIN}} admin",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan HTTPS manzil va yo'l uchun skript tekshiruvlarini bajaradi.",
+          "example": "./bypass-403.sh https://example.com admin"
+        },
+        "en": {
+          "summary": "Executes script checks for the target HTTPS URL and path.",
+          "example": "./bypass-403.sh https://example.com admin"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GMBXJKJ7F1X4Y4C2GXCT7",
+      "category": "http-403-testing",
+      "title": {
+        "uz": "HTTP 403 tekshiruv natijasini faylga saqlash",
+        "en": "Save HTTP 403 test output to file"
+      },
+      "command": "./bypass-403.sh https://{{DOMAIN}} admin > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv natijalarini tahlil qilish uchun faylga yozadi.",
+          "example": "./bypass-403.sh https://example.com admin > /tmp/bypass403_out.txt"
+        },
+        "en": {
+          "summary": "Writes test output to a file for later inspection.",
+          "example": "./bypass-403.sh https://example.com admin > /tmp/bypass403_out.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GMBXKG5SZBMW8VXBQSK1W",
+      "category": "http-403-testing",
+      "title": {
+        "uz": "IP manzil va port bo'yicha HTTP 403 tekshiruvini bajarish",
+        "en": "Run HTTP 403 test against target IP and port"
+      },
+      "command": "./bypass-403.sh http://{{IP}}:{{PORT}} admin > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP va portdagi xizmat yo'lini tekshiradi.",
+          "example": "./bypass-403.sh http://192.168.1.50:8080 admin > /tmp/bypass403_ip.txt"
+        },
+        "en": {
+          "summary": "Tests path behavior on a target IP and port.",
+          "example": "./bypass-403.sh http://192.168.1.50:8080 admin > /tmp/bypass403_ip.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

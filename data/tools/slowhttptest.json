@@ -1,0 +1,578 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "slowhttptest",
+    "name": "slowhttptest",
+    "section": "scanning",
+    "description": {
+      "uz": "slowhttptest — bu HTTP ulanish vaqtlari, soket holati o'zgarishlari hamda timeout sozlamalari ta'sirida veb-server barqarorligini tekshirish vositasi. U turli sinov rejimlari, ulanish tezligi, hisobot eksporti va proksi parametrlarini boshqarish imkonini beradi. Xavfsizlik auditi davomida mutaxassislar ulanish cheklovlari va vaqt tugashi nazoratlarini tekshirishda foydalanadilar.",
+      "en": "slowhttptest is an HTTP connection and timeout-testing utility for evaluating web-server resilience across connection durations, socket states, and header/body pacing. It supports test modes, connection rates, report output, and proxy options during authorized testing. Security assessors use it to review timeout enforcement and connection-pool limits."
+    },
+    "homepage": "https://www.kali.org/tools/slowhttptest/#slowhttptest-1",
+    "repo": "https://github.com/shekyan/slowhttptest",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install slowhttptest -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "range-and-slow-read-tuning",
+      "order": 10,
+      "name": {
+        "uz": "Range va Slow-Read parametrlari",
+        "en": "Range and Slow-Read Options"
+      }
+    },
+    {
+      "slug": "test-modes",
+      "order": 10,
+      "name": {
+        "uz": "Sinov rejimlari",
+        "en": "Test Modes"
+      }
+    },
+    {
+      "slug": "body-and-proxy-profiles",
+      "order": 20,
+      "name": {
+        "uz": "Body, proksi va hisobot profillari",
+        "en": "Body, Proxy, and Report Profiles"
+      }
+    },
+    {
+      "slug": "general-and-reporting",
+      "order": 20,
+      "name": {
+        "uz": "Asosiy parametrlar va hisobotlar",
+        "en": "General Options and Reporting"
+      }
+    },
+    {
+      "slug": "probe-proxy-and-specialized",
+      "order": 30,
+      "name": {
+        "uz": "Proksi, probe va maxsus rejimlari",
+        "en": "Proxy, Probe, and Specialized Options"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96C8WWSTW689ABEC8GRJPZW",
+      "category": "test-modes",
+      "title": {
+        "uz": "Slow headers rejimi (-H) bilan ulanishni tekshirish",
+        "en": "Test connection with slow headers mode (-H)"
+      },
+      "command": "slowhttptest -H -c 100 -r 20 -u http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Sarlavha ulanish muddati va timeout sozlamalarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Slow headers rejimi."
+            },
+            {
+              "flag": "-c",
+              "desc": "Ulanishlar soni."
+            },
+            {
+              "flag": "-r",
+              "desc": "Sekundiga ulanish tezligi."
+            },
+            {
+              "flag": "-u",
+              "desc": "Maqsad URL."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -r 20 -u http://example.com:80/"
+        },
+        "en": {
+          "summary": "Evaluates header pacing and timeout behavior against a target URL.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Slow headers mode."
+            },
+            {
+              "flag": "-c",
+              "desc": "Connections count."
+            },
+            {
+              "flag": "-r",
+              "desc": "Connection rate per second."
+            },
+            {
+              "flag": "-u",
+              "desc": "Target URL."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -r 20 -u http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C8WWTY56WAK80S02KGGVW",
+      "category": "general-and-reporting",
+      "title": {
+        "uz": "Statistika (-g), hisobot nomi (-o), interval (-i) va metod (-t)",
+        "en": "Statistics (-g), output prefix (-o), interval (-i), and verb (-t)"
+      },
+      "command": "slowhttptest -H -c 100 -g -o {{OUTPUT}} -i 10 -r 20 -t GET -u http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Soket holati statistikasini yig'adi va HTML/CSV hisobot fayllarini yaratadi.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Statistika generatsiyasi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Hisobot fayl prefiksi."
+            },
+            {
+              "flag": "-i",
+              "desc": "Ma'lumot intervali (sekund)."
+            },
+            {
+              "flag": "-t",
+              "desc": "HTTP metodi."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -g -o slowhttp -i 10 -r 20 -t GET -u http://example.com:80/"
+        },
+        "en": {
+          "summary": "Generates socket-state statistics and exports HTML and CSV reports.",
+          "flags": [
+            {
+              "flag": "-g",
+              "desc": "Generate statistics."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file prefix."
+            },
+            {
+              "flag": "-i",
+              "desc": "Followup interval in seconds."
+            },
+            {
+              "flag": "-t",
+              "desc": "HTTP verb."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -g -o slowhttp -i 10 -r 20 -t GET -u http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C8WWTZ9ZMRDS0GD960V3S",
+      "category": "test-modes",
+      "title": {
+        "uz": "Slow body (-B), range (-R) va slow read (-X) rejimlari",
+        "en": "Slow body (-B), range (-R), and slow read (-X) modes"
+      },
+      "command": "slowhttptest -X -c 100 -r 20 -u http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Body, range yoki slow read rejimida server ulanish buferini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Slow read rejimi."
+            },
+            {
+              "flag": "-B",
+              "desc": "Slow body rejimi."
+            },
+            {
+              "flag": "-R",
+              "desc": "Range rejimi."
+            }
+          ],
+          "example": "slowhttptest -X -c 100 -r 20 -u http://example.com:80/"
+        },
+        "en": {
+          "summary": "Checks server buffer and connection handling under slow read, body, or range modes.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Slow read mode."
+            },
+            {
+              "flag": "-B",
+              "desc": "Slow body mode."
+            },
+            {
+              "flag": "-R",
+              "desc": "Range mode."
+            }
+          ],
+          "example": "slowhttptest -X -c 100 -r 20 -u http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C8WWV16D5JK84M70NQTK2",
+      "category": "general-and-reporting",
+      "title": {
+        "uz": "Davomiylik (-l), uzunlik (-s, -x), sarlavha (-f, -m) va log darajasi (-v)",
+        "en": "Duration (-l), sizes (-s, -x), headers (-f, -m), and verbosity (-v)"
+      },
+      "command": "slowhttptest -H -c 100 -l 60 -r 20 -s 4096 -x 24 -f application/x-www-form-urlencoded -m '*/*' -v 2 -u http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Sinov davomiyligi, bayt qiymatlari, HTTP sarlavhalari va log darajasini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Sinov davomiyligi (sekund)."
+            },
+            {
+              "flag": "-s",
+              "desc": "Content-Length qiymati."
+            },
+            {
+              "flag": "-x",
+              "desc": "Maksimal bayt uzunligi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Log darajasi (0-4)."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -l 60 -r 20 -s 4096 -x 24 -v 2 -u http://example.com:80/"
+        },
+        "en": {
+          "summary": "Configures test duration, byte limits, request headers, and verbosity level.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Test duration in seconds."
+            },
+            {
+              "flag": "-s",
+              "desc": "Content-Length value."
+            },
+            {
+              "flag": "-x",
+              "desc": "Max followup byte length."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbosity level (0-4)."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -l 60 -r 20 -s 4096 -x 24 -v 2 -u http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C8WWVBNX27ZMW9HJCCV50",
+      "category": "probe-proxy-and-specialized",
+      "title": {
+        "uz": "Proksi (-d, -e), timeout (-p), cookie (-j) va rejim parametrlari (-a, -b, -k, -n, -w, -y, -z)",
+        "en": "Proxy (-d, -e), timeout (-p), cookie (-j), and mode-specific flags"
+      },
+      "command": "slowhttptest -H -c 100 -r 20 -p 3 -j 'session=test' -d {{IP}}:{{PORT}} -u http://{{DOMAIN}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi yo'nalishi, probe timeout, cookie va maxsus rejim parametrlarini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Trafik proksisi (host:port)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Probe proksisi (host:port)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Probe timeout (sekund)."
+            },
+            {
+              "flag": "-j",
+              "desc": "Cookie sarlavhasi."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -r 20 -p 3 -j 'session=test' -d 127.0.0.1:8080 -u http://example.com/"
+        },
+        "en": {
+          "summary": "Sets proxy routing, probe timeout, cookie header, and mode-specific options.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Traffic proxy (host:port)."
+            },
+            {
+              "flag": "-e",
+              "desc": "Probe proxy (host:port)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Probe timeout in seconds."
+            },
+            {
+              "flag": "-j",
+              "desc": "Cookie header value."
+            }
+          ],
+          "example": "slowhttptest -H -c 100 -r 20 -p 3 -j 'session=test' -d 127.0.0.1:8080 -u http://example.com/"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C9Q5MSHFWENY6M9CWZJ7W",
+      "category": "range-and-slow-read-tuning",
+      "title": {
+        "uz": "Range chegaralari (-a, -b) bilan tekshirish",
+        "en": "Test with Range boundary options (-a, -b)"
+      },
+      "command": "slowhttptest -R -c 100 -r 20 -a 5 -b 2000 -u http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Range sarlavha chegaralarini sozlab ulanish javobini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Range rejimi."
+            },
+            {
+              "flag": "-a",
+              "desc": "Chap chegara."
+            },
+            {
+              "flag": "-b",
+              "desc": "O'ng chegara limiti."
+            }
+          ],
+          "example": "slowhttptest -R -c 100 -r 20 -a 5 -b 2000 -u http://example.com:80/"
+        },
+        "en": {
+          "summary": "Checks connection handling with configured Range header boundaries.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Range mode."
+            },
+            {
+              "flag": "-a",
+              "desc": "Left boundary."
+            },
+            {
+              "flag": "-b",
+              "desc": "Right boundary limit."
+            }
+          ],
+          "example": "slowhttptest -R -c 100 -r 20 -a 5 -b 2000 -u http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C9Q5PXXF7P1NAPQCBVK4Q",
+      "category": "range-and-slow-read-tuning",
+      "title": {
+        "uz": "Slow-Read parametrlari (-k, -n, -w, -y, -z) bilan tekshirish",
+        "en": "Test with Slow-Read buffer options (-k, -n, -w, -y, -z)"
+      },
+      "command": "slowhttptest -X -c 100 -r 20 -k 2 -n 1 -w 1 -y 512 -z 5 -u http://{{DOMAIN}}:{{PORT}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Qabul qilish buferi va o'qish intervali parametrlarini sinaydi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Slow read rejimi."
+            },
+            {
+              "flag": "-k",
+              "desc": "So'rov takrori."
+            },
+            {
+              "flag": "-n",
+              "desc": "O'qish intervali."
+            },
+            {
+              "flag": "-z",
+              "desc": "Bir o'qish baytlari."
+            }
+          ],
+          "example": "slowhttptest -X -c 100 -r 20 -k 2 -n 1 -w 1 -y 512 -z 5 -u http://example.com:80/"
+        },
+        "en": {
+          "summary": "Evaluates receive-buffer pacing and read intervals under slow-read mode.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Slow read mode."
+            },
+            {
+              "flag": "-k",
+              "desc": "Request repeat count."
+            },
+            {
+              "flag": "-n",
+              "desc": "Read interval."
+            },
+            {
+              "flag": "-z",
+              "desc": "Single read bytes."
+            }
+          ],
+          "example": "slowhttptest -X -c 100 -r 20 -k 2 -n 1 -w 1 -y 512 -z 5 -u http://example.com:80/"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96C9Q5QGB0TQGRTWXMXWJRS",
+      "category": "body-and-proxy-profiles",
+      "title": {
+        "uz": "Slow body (-B), probe proksi (-e) va hisobot (-g, -o) bilan tekshirish",
+        "en": "Slow body (-B) with probe proxy (-e) and reporting (-g, -o)"
+      },
+      "command": "slowhttptest -B -c 100 -r 20 -g -o {{OUTPUT}} -e {{IP}}:{{PORT}} -u http://{{DOMAIN}}/",
+      "explanation": {
+        "uz": {
+          "summary": "Slow body rejimida probe proksi va hisobot fayllarini yaratadi.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Slow body rejimi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Probe proksisi."
+            },
+            {
+              "flag": "-g",
+              "desc": "Statistika."
+            },
+            {
+              "flag": "-o",
+              "desc": "Hisobot nomi."
+            }
+          ],
+          "example": "slowhttptest -B -c 100 -r 20 -g -o body_rep -e 127.0.0.1:8080 -u http://example.com/"
+        },
+        "en": {
+          "summary": "Runs slow-body checks with a probe proxy and exports statistics reports.",
+          "flags": [
+            {
+              "flag": "-B",
+              "desc": "Slow body mode."
+            },
+            {
+              "flag": "-e",
+              "desc": "Probe proxy."
+            },
+            {
+              "flag": "-g",
+              "desc": "Statistics."
+            },
+            {
+              "flag": "-o",
+              "desc": "Report prefix."
+            }
+          ],
+          "example": "slowhttptest -B -c 100 -r 20 -g -o body_rep -e 127.0.0.1:8080 -u http://example.com/"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

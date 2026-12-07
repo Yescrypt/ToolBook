@@ -1,0 +1,2362 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "phpggc",
+    "name": "phpggc",
+    "section": "web",
+    "description": {
+      "uz": "PHP obyekt deserializatsiyasi xatti-harakatlarini va gadget zanjirlarini tahlil qilish hamda sinov ma'lumotlarini shakllantirish vositasi.",
+      "en": "Tool for analyzing PHP object deserialization behavior, inspecting gadget chains, and generating test artifacts."
+    },
+    "homepage": "https://www.kali.org/tools/phpggc/",
+    "repo": "https://github.com/ambionics/phpggc",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y phpggc"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "enhancements-and-wrappers",
+      "order": 10,
+      "name": {
+        "uz": "Kengaytmalar va wrapperlar",
+        "en": "Enhancements and Wrappers"
+      }
+    },
+    {
+      "slug": "information-and-listing",
+      "order": 10,
+      "name": {
+        "uz": "Ma'lumot va ro'yxatlar",
+        "en": "Information and Listings"
+      }
+    },
+    {
+      "slug": "encoding-and-chaining",
+      "order": 20,
+      "name": {
+        "uz": "Kodlash va zanjirlash",
+        "en": "Encoding and Chaining"
+      }
+    },
+    {
+      "slug": "output-and-phar",
+      "order": 20,
+      "name": {
+        "uz": "Chiqish va PHAR sozlamalari",
+        "en": "Output and PHAR Options"
+      }
+    },
+    {
+      "slug": "creation-and-testing",
+      "order": 30,
+      "name": {
+        "uz": "Yaratish va sinov",
+        "en": "Creation and Testing"
+      }
+    },
+    {
+      "slug": "formatting-and-encoding",
+      "order": 30,
+      "name": {
+        "uz": "Formatlash va kodlash",
+        "en": "Formatting and Encoding"
+      }
+    },
+    {
+      "slug": "development-and-testing",
+      "order": 40,
+      "name": {
+        "uz": "Yaratish va sinov",
+        "en": "Creation and Testing"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M93R8DGM6PD8SAY8GQJQARJW",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Zanjir haqida ma'lumot olish (-i)",
+        "en": "Display chain information (-i)"
+      },
+      "command": "phpggc -i Laravel/RCE1",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan zanjir tafsilotlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Zanjir haqida ma'lumot chiqaradi."
+            }
+          ],
+          "example": "phpggc -i Laravel/RCE1"
+        },
+        "en": {
+          "summary": "Displays metadata for a selected chain.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Displays chain information."
+            }
+          ],
+          "example": "phpggc -i Laravel/RCE1"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGMATS68XTJ0NWPSWCT",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Yordam menyusini ko'rish (-h)",
+        "en": "Show help message (-h)"
+      },
+      "command": "phpggc -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy buyruqlar va parametrlar ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "phpggc -h"
+        },
+        "en": {
+          "summary": "Displays available options and usage syntax.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Displays help."
+            }
+          ],
+          "example": "phpggc -h"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGMJ8CD9Y0V4WN13JWA",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Filtr bo'yicha zanjirlarni ko'rish (-l filter)",
+        "en": "Filter listed chains (-l filter)"
+      },
+      "command": "phpggc -l drupal",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan kalit so'z bo'yicha zanjirlarni filtrlab chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxatlaydi."
+            }
+          ],
+          "example": "phpggc -l drupal"
+        },
+        "en": {
+          "summary": "Filters listed entries by keyword.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Lists matching entries."
+            }
+          ],
+          "example": "phpggc -l drupal"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGMJPXAFAN9T6K1TWW2",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Mavjud zanjirlarni ro'yxatlash (-l)",
+        "en": "List available chains (-l)"
+      },
+      "command": "phpggc -l",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud zanjirlar ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Zanjirlar ro'yxatini chiqaradi."
+            }
+          ],
+          "example": "phpggc -l"
+        },
+        "en": {
+          "summary": "Lists available chains.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Lists available chains."
+            }
+          ],
+          "example": "phpggc -l"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGNC615B1TG690KZMAR",
+      "category": "output-and-phar",
+      "title": {
+        "uz": "Polyglot JPEG/PHAR fayl yaratish (-pj)",
+        "en": "Create polyglot JPEG/PHAR file (-pj)"
+      },
+      "command": "phpggc -pj {{FILE}} -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan rasm asosida qo'shma JPEG/PHAR fayl hosil qiladi.",
+          "flags": [
+            {
+              "flag": "-pj",
+              "desc": "Boshlang'ich rasm fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc -pj image.jpg -o polyglot.jpg Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Builds a combined JPEG/PHAR file from an input image.",
+          "flags": [
+            {
+              "flag": "-pj",
+              "desc": "Input image file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc -pj image.jpg -o polyglot.jpg Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGNGC1CDRMTRSZ8NCGH",
+      "category": "formatting-and-encoding",
+      "title": {
+        "uz": "Formatlash va wrapper parametrlarini qo'llash (-f, -a, -A, -n, -w)",
+        "en": "Apply formatting and wrapper options (-f, -a, -A, -n, -w)"
+      },
+      "command": "phpggc -f -a -A -n i -w {{FILE}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Destruct vaqti, satr formatlash, raqam belgilari va wrapper funksiyasini sozlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Tezkor destruct rejimi."
+            },
+            {
+              "flag": "-a",
+              "desc": "ASCII bo'lmagan baytlarni formatlash."
+            },
+            {
+              "flag": "-A",
+              "desc": "Barcha baytlarni formatlash."
+            },
+            {
+              "flag": "-n",
+              "desc": "Son oldiga + qo'shish."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wrapper skript fayli."
+            }
+          ],
+          "example": "phpggc -f -a -w wrapper.php Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Configures destruction timing, string serialization format, numeric signs, and wrapper hooks.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct mode."
+            },
+            {
+              "flag": "-a",
+              "desc": "Non-ASCII string formatting."
+            },
+            {
+              "flag": "-A",
+              "desc": "All-character string formatting."
+            },
+            {
+              "flag": "-n",
+              "desc": "Plus sign on numbers."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wrapper file path."
+            }
+          ],
+          "example": "phpggc -f -a -w wrapper.php Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGNTBKCN17BCJWHN7D2",
+      "category": "output-and-phar",
+      "title": {
+        "uz": "PHAR arxiv formatini yaratish (-p)",
+        "en": "Create PHAR archive format (-p)"
+      },
+      "command": "phpggc -p tar -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan formatda (tar, zip, phar) PHAR konteyner yaratadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "PHAR formati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc -p tar -o archive.tar Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Creates a PHAR container in the specified format.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "PHAR format (tar|zip|phar)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc -p tar -o archive.tar Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGNZ6R68DK0FF5XS57G",
+      "category": "output-and-phar",
+      "title": {
+        "uz": "Natijani faylga yozish (-o)",
+        "en": "Write output to a file (-o)"
+      },
+      "command": "phpggc -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqishni standart chiqish o'rniga ko'rsatilgan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "phpggc -o output.txt Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Writes generated output to a file instead of stdout.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "phpggc -o output.txt Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGP9Z4G1YKQGNVQ796C",
+      "category": "development-and-testing",
+      "title": {
+        "uz": "Yangi zanjir fayl tuzilmasini yaratish (-N)",
+        "en": "Create new chain file structure (-N)"
+      },
+      "command": "phpggc -N Drupal RCE",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan freymvork va tur uchun yangi zanjir shablon fayllarini yaratadi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Yangi zanjir shablonini yaratadi."
+            }
+          ],
+          "example": "phpggc -N Drupal RCE"
+        },
+        "en": {
+          "summary": "Generates boilerplate file structure for a new chain target.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Creates new chain structure."
+            }
+          ],
+          "example": "phpggc -N Drupal RCE"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGPA16NMGKDTNZZQE2G",
+      "category": "development-and-testing",
+      "title": {
+        "uz": "Lokal muhitda deserializatsiya sinovi (--test-payload)",
+        "en": "Test deserialization locally (--test-payload)"
+      },
+      "command": "phpggc --test-payload Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal muhitda autoload orqali deserializatsiya xatti-harakatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "--test-payload",
+              "desc": "Lokal sinov rejimida ishga tushiradi."
+            }
+          ],
+          "example": "phpggc --test-payload Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Tests local deserialization behavior using project autoloading.",
+          "flags": [
+            {
+              "flag": "--test-payload",
+              "desc": "Runs local deserialization test."
+            }
+          ],
+          "example": "phpggc --test-payload Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93R8DGPX9SGZ12H3WMTYXEE",
+      "category": "formatting-and-encoding",
+      "title": {
+        "uz": "Chiqishni URL, Base64 va JSON formatlarida kodlash (-s, -u, -b, -j)",
+        "en": "Encode output with URL, Base64, and JSON options (-s, -u, -b, -j)"
+      },
+      "command": "phpggc -b -u -j Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani ketma-ket kodlash (URL, soft URL, Base64, JSON) usullari bilan o'zgartiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Soft URL encode."
+            },
+            {
+              "flag": "-u",
+              "desc": "URL encode."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base64 kodlash."
+            },
+            {
+              "flag": "-j",
+              "desc": "JSON kodlash."
+            }
+          ],
+          "example": "phpggc -b -u Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Chains encoding transformations including URL, soft URL, Base64, and JSON.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Soft URLencode."
+            },
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base64 encoding."
+            },
+            {
+              "flag": "-j",
+              "desc": "JSON encoding."
+            }
+          ],
+          "example": "phpggc -b -u Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0T9KGGGPH6SSWP2P1A",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Barcha zanjirlar (--list)",
+        "en": "All chains via --list"
+      },
+      "command": "phpggc --list",
+      "explanation": {
+        "uz": {
+          "summary": "To'liq ro'yxatni uzun bayroq orqali ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--list",
+              "desc": "Ro'yxat opsiyasi."
+            }
+          ],
+          "example": "phpggc --list"
+        },
+        "en": {
+          "summary": "Lists entries using --list.",
+          "flags": [
+            {
+              "flag": "--list",
+              "desc": "List flag."
+            }
+          ],
+          "example": "phpggc --list"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0TYWEB63WXS783F94X",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "To'liq yordam menyusi (--help)",
+        "en": "Full help option (--help)"
+      },
+      "command": "phpggc --help",
+      "explanation": {
+        "uz": {
+          "summary": "Batafsil CLI yordam ma'lumotini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Yordam opsiyasi."
+            }
+          ],
+          "example": "phpggc --help"
+        },
+        "en": {
+          "summary": "Prints full CLI help information.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Help flag."
+            }
+          ],
+          "example": "phpggc --help"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0V01QMBBSH8DECRHH1",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Laravel bo'yicha filtrlash",
+        "en": "Filter list by laravel"
+      },
+      "command": "phpggc -l laravel",
+      "explanation": {
+        "uz": {
+          "summary": "Laravel kalit so'zi bo'yicha mos yozuvlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxat."
+            }
+          ],
+          "example": "phpggc -l laravel"
+        },
+        "en": {
+          "summary": "Filters list entries matching laravel.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtered list."
+            }
+          ],
+          "example": "phpggc -l laravel"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0VF90TTN54PAX7CM0X",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Symfony bo'yicha filtrlash",
+        "en": "Filter list by symfony"
+      },
+      "command": "phpggc -l symfony",
+      "explanation": {
+        "uz": {
+          "summary": "Symfony bo'yicha mos yozuvlarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxat."
+            }
+          ],
+          "example": "phpggc -l symfony"
+        },
+        "en": {
+          "summary": "Filters list entries matching symfony.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtered list."
+            }
+          ],
+          "example": "phpggc -l symfony"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0WB17KPGJKYGDGCS7C",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Monolog bo'yicha filtrlash",
+        "en": "Filter list by monolog"
+      },
+      "command": "phpggc -l monolog",
+      "explanation": {
+        "uz": {
+          "summary": "Monolog bo'yicha mos yozuvlarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxat."
+            }
+          ],
+          "example": "phpggc -l monolog"
+        },
+        "en": {
+          "summary": "Filters list entries matching monolog.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtered list."
+            }
+          ],
+          "example": "phpggc -l monolog"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0WBQCP9V0GC58MKBFT",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Guzzle bo'yicha filtrlash",
+        "en": "Filter list by guzzle"
+      },
+      "command": "phpggc -l guzzle",
+      "explanation": {
+        "uz": {
+          "summary": "Guzzle bo'yicha mos yozuvlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxat."
+            }
+          ],
+          "example": "phpggc -l guzzle"
+        },
+        "en": {
+          "summary": "Filters list entries matching guzzle.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtered list."
+            }
+          ],
+          "example": "phpggc -l guzzle"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0WTJNT9C0MZ983KJD0",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "SwiftMailer bo'yicha filtrlash",
+        "en": "Filter list by swiftmailer"
+      },
+      "command": "phpggc -l swiftmailer",
+      "explanation": {
+        "uz": {
+          "summary": "SwiftMailer bo'yicha mos yozuvlarni filtrlaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxat."
+            }
+          ],
+          "example": "phpggc -l swiftmailer"
+        },
+        "en": {
+          "summary": "Filters list entries matching swiftmailer.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtered list."
+            }
+          ],
+          "example": "phpggc -l swiftmailer"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0WWVPB7F34AA0PD46S",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "WordPress bo'yicha filtrlash",
+        "en": "Filter list by wordpress"
+      },
+      "command": "phpggc -l wordpress",
+      "explanation": {
+        "uz": {
+          "summary": "WordPress bo'yicha mos yozuvlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtr bilan ro'yxat."
+            }
+          ],
+          "example": "phpggc -l wordpress"
+        },
+        "en": {
+          "summary": "Filters list entries matching wordpress.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Filtered list."
+            }
+          ],
+          "example": "phpggc -l wordpress"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0XG4HKTA8C8595S2TV",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Ro'yxatni faylga saqlash",
+        "en": "Save listed chains to file"
+      },
+      "command": "phpggc -l > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud zanjirlar ro'yxatini chiqish fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Ro'yxat chiqarish."
+            }
+          ],
+          "example": "phpggc -l > chains.txt"
+        },
+        "en": {
+          "summary": "Saves the list of chains to an output file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "List option."
+            }
+          ],
+          "example": "phpggc -l > chains.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0XJJ0E172EF8JQDASV",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Ro'yxatni qatorlar bo'yicha qisqartirish",
+        "en": "Limit listed output lines"
+      },
+      "command": "phpggc -l | head -n 25",
+      "explanation": {
+        "uz": {
+          "summary": "Zanjirlar ro'yxatining dastlabki 25 qatorini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Ro'yxat chiqarish."
+            }
+          ],
+          "example": "phpggc -l | head -n 25"
+        },
+        "en": {
+          "summary": "Shows the first 25 lines of the listed entries.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "List option."
+            }
+          ],
+          "example": "phpggc -l | head -n 25"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0XJZN8Y67QET66N6KK",
+      "category": "information-and-listing",
+      "title": {
+        "uz": "Zanjir ma'lumoti (--information)",
+        "en": "Chain info via --information"
+      },
+      "command": "phpggc --information Monolog/RCE1",
+      "explanation": {
+        "uz": {
+          "summary": "Monolog zanjiri haqida ma'lumot chiqaradi.",
+          "flags": [
+            {
+              "flag": "--information",
+              "desc": "Ma'lumot ko'rsatish."
+            }
+          ],
+          "example": "phpggc --information Monolog/RCE1"
+        },
+        "en": {
+          "summary": "Shows metadata for a chain via --information.",
+          "flags": [
+            {
+              "flag": "--information",
+              "desc": "Info flag."
+            }
+          ],
+          "example": "phpggc --information Monolog/RCE1"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0Y69YB3RZXSE1CFE4F",
+      "category": "output-and-phar",
+      "title": {
+        "uz": "Chiqish fayli (--output)",
+        "en": "Output file via --output"
+      },
+      "command": "phpggc --output {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--output parametri bilan natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc --output out.txt Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Writes output to a file using --output.",
+          "flags": [
+            {
+              "flag": "--output",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc --output out.txt Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0YKKK10ZSASY65J01G",
+      "category": "output-and-phar",
+      "title": {
+        "uz": "ZIP formatida PHAR yaratish (-p zip)",
+        "en": "Create PHAR in zip format (-p zip)"
+      },
+      "command": "phpggc -p zip -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "zip formatidagi PHAR faylini hosil qiladi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "PHAR formati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc -p zip -o out.zip Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Generates a zip-formatted PHAR file.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "PHAR format."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc -p zip -o out.zip Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0Z6N19W1SCPDJ4HCYS",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Fast-destruct (--fast-destruct)",
+        "en": "Fast-destruct via --fast-destruct"
+      },
+      "command": "phpggc --fast-destruct Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--fast-destruct parametri bilan tezkor destruct rejimini ishlatadi.",
+          "flags": [
+            {
+              "flag": "--fast-destruct",
+              "desc": "Fast-destruct."
+            }
+          ],
+          "example": "phpggc --fast-destruct Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Applies fast-destruct using --fast-destruct.",
+          "flags": [
+            {
+              "flag": "--fast-destruct",
+              "desc": "Fast-destruct."
+            }
+          ],
+          "example": "phpggc --fast-destruct Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0ZB4DE8XJDTD3QXRZN",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Fast-destruct opsiyasi (-f)",
+        "en": "Fast-destruct option (-f)"
+      },
+      "command": "phpggc -f Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Tezkor destruct rejimini faollashtiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            }
+          ],
+          "example": "phpggc -f Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Enables fast-destruct behavior.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            }
+          ],
+          "example": "phpggc -f Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0ZFQ77Y32PM1RJEK8H",
+      "category": "output-and-phar",
+      "title": {
+        "uz": "JPEG/PHAR polyglot (--phar-jpeg)",
+        "en": "JPEG/PHAR via --phar-jpeg"
+      },
+      "command": "phpggc --phar-jpeg {{FILE}} -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--phar-jpeg parametri bilan rasm asosida PHAR yaratadi.",
+          "flags": [
+            {
+              "flag": "--phar-jpeg",
+              "desc": "Rasm fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc --phar-jpeg pic.jpg -o out.jpg Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Creates a JPEG/PHAR file using --phar-jpeg.",
+          "flags": [
+            {
+              "flag": "--phar-jpeg",
+              "desc": "Image file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc --phar-jpeg pic.jpg -o out.jpg Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ0ZWWNKPRAK3EYVAKY6",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "ASCII bo'lmagan satr formati (-a)",
+        "en": "Non-ASCII string format (-a)"
+      },
+      "command": "phpggc -a Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Chop etilmaydigan baytlar uchun S formatini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "ASCII strings format."
+            }
+          ],
+          "example": "phpggc -a Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Uses S serialization format for non-printable bytes.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "ASCII strings."
+            }
+          ],
+          "example": "phpggc -a Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ1096EFCQ04W4WBRSYC",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Barcha belgilar uchun S format (-A)",
+        "en": "Armor strings format (-A)"
+      },
+      "command": "phpggc -A Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir belgi uchun hex ko'rinishidagi S formatini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Armor strings."
+            }
+          ],
+          "example": "phpggc -A Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Formats every character using S hex representation.",
+          "flags": [
+            {
+              "flag": "-A",
+              "desc": "Armor strings."
+            }
+          ],
+          "example": "phpggc -A Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ10ZS722HB0ZFXQXXVZ",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "ASCII format (--ascii-strings)",
+        "en": "ASCII format via --ascii-strings"
+      },
+      "command": "phpggc --ascii-strings Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--ascii-strings parametri bilan S satr formatini qo'llaydi.",
+          "flags": [
+            {
+              "flag": "--ascii-strings",
+              "desc": "ASCII strings."
+            }
+          ],
+          "example": "phpggc --ascii-strings Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Applies S format via --ascii-strings.",
+          "flags": [
+            {
+              "flag": "--ascii-strings",
+              "desc": "ASCII strings."
+            }
+          ],
+          "example": "phpggc --ascii-strings Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ119QSCNMACV5GDKC2M",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Sonlar oldiga + (--plus-numbers)",
+        "en": "Plus sign via --plus-numbers"
+      },
+      "command": "phpggc --plus-numbers id Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Butun va kasr sonlar oldiga + belgisi qo'shadi.",
+          "flags": [
+            {
+              "flag": "--plus-numbers",
+              "desc": "Number types."
+            }
+          ],
+          "example": "phpggc --plus-numbers id Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Prepends + to integer and float types.",
+          "flags": [
+            {
+              "flag": "--plus-numbers",
+              "desc": "Number types."
+            }
+          ],
+          "example": "phpggc --plus-numbers id Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ11ARG332WFN1C3DPGE",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Armor format (--armor-strings)",
+        "en": "Armor format via --armor-strings"
+      },
+      "command": "phpggc --armor-strings Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--armor-strings parametri bilan satrlarni formatlaydi.",
+          "flags": [
+            {
+              "flag": "--armor-strings",
+              "desc": "Armor strings."
+            }
+          ],
+          "example": "phpggc --armor-strings Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Applies armor string formatting via --armor-strings.",
+          "flags": [
+            {
+              "flag": "--armor-strings",
+              "desc": "Armor strings."
+            }
+          ],
+          "example": "phpggc --armor-strings Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ11ZRKPR6BV2JGY4WAQ",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Sonlar oldiga + belgisi (-n)",
+        "en": "Plus sign on numbers (-n)"
+      },
+      "command": "phpggc -n i Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan son turlari oldiga + belgisini qo'shadi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Number types."
+            }
+          ],
+          "example": "phpggc -n i Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Prepends a + sign to numbers of the specified types.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Number types."
+            }
+          ],
+          "example": "phpggc -n i Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ127QY7ADY3MWEVR48S",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Soft URL kodlash (-s)",
+        "en": "Soft URLencode (-s)"
+      },
+      "command": "phpggc -s Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Soft URLencode formatida chiqaradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Soft URLencode."
+            }
+          ],
+          "example": "phpggc -s Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Applies soft URL encoding.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Soft URLencode."
+            }
+          ],
+          "example": "phpggc -s Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ128WWK3TVN0N99WG75",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Wrapper fayli (--wrapper)",
+        "en": "Wrapper file via --wrapper"
+      },
+      "command": "phpggc --wrapper {{FILE}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--wrapper parametri bilan wrapper faylini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--wrapper",
+              "desc": "Wrapper fayli."
+            }
+          ],
+          "example": "phpggc --wrapper wrapper.php Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Specifies a wrapper file using --wrapper.",
+          "flags": [
+            {
+              "flag": "--wrapper",
+              "desc": "Wrapper file."
+            }
+          ],
+          "example": "phpggc --wrapper wrapper.php Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ12M4H58G6Q7898V52C",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Fast-destruct va ASCII birgalikda",
+        "en": "Combine fast-destruct and ASCII strings"
+      },
+      "command": "phpggc -f -a Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "-f va -a parametrlarini birgalikda qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            },
+            {
+              "flag": "-a",
+              "desc": "ASCII strings."
+            }
+          ],
+          "example": "phpggc -f -a Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Combines fast-destruct with ASCII string formatting.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            },
+            {
+              "flag": "-a",
+              "desc": "ASCII strings."
+            }
+          ],
+          "example": "phpggc -f -a Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ12M8BCGE6GP4E4DNEQ",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Wrapper faylini ulash (-w)",
+        "en": "Attach wrapper file (-w)"
+      },
+      "command": "phpggc -w {{FILE}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Wrapper funksiyalari mavjud faylni ulaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wrapper fayli."
+            }
+          ],
+          "example": "phpggc -w wrapper.php Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Loads a wrapper script file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Wrapper file."
+            }
+          ],
+          "example": "phpggc -w wrapper.php Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ12S2F8KM20ENBK6D0Q",
+      "category": "enhancements-and-wrappers",
+      "title": {
+        "uz": "Fast-destruct, sonlar va wrapper",
+        "en": "Combine fast-destruct, numbers, and wrapper"
+      },
+      "command": "phpggc -f -n i -w {{FILE}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "-f, -n va -w parametrlarini birga ishlatadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            },
+            {
+              "flag": "-n",
+              "desc": "Number types."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wrapper file."
+            }
+          ],
+          "example": "phpggc -f -n i -w wrapper.php Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Combines fast-destruct, numeric signs, and a wrapper file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            },
+            {
+              "flag": "-n",
+              "desc": "Number types."
+            },
+            {
+              "flag": "-w",
+              "desc": "Wrapper file."
+            }
+          ],
+          "example": "phpggc -f -n i -w wrapper.php Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ133RN5JRPBGRJ325AF",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "URL kodlash (-u)",
+        "en": "URLencode (-u)"
+      },
+      "command": "phpggc -u Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani URL formatida kodlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            }
+          ],
+          "example": "phpggc -u Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "URL-encodes the output.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            }
+          ],
+          "example": "phpggc -u Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ134ATZQHFKZ7WMH08C",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Soft URL kodlash (--soft)",
+        "en": "Soft URLencode via --soft"
+      },
+      "command": "phpggc --soft Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--soft parametri bilan soft URL kodlashni qo'llaydi.",
+          "flags": [
+            {
+              "flag": "--soft",
+              "desc": "Soft URLencode."
+            }
+          ],
+          "example": "phpggc --soft Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Applies soft URL encoding via --soft.",
+          "flags": [
+            {
+              "flag": "--soft",
+              "desc": "Soft URLencode."
+            }
+          ],
+          "example": "phpggc --soft Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ13AEGSJGP2ERG7XG96",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Base64 kodlash (--base64)",
+        "en": "Base64 via --base64"
+      },
+      "command": "phpggc --base64 Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--base64 parametri bilan Base64 kodlaydi.",
+          "flags": [
+            {
+              "flag": "--base64",
+              "desc": "Base64."
+            }
+          ],
+          "example": "phpggc --base64 Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Encodes output to Base64 via --base64.",
+          "flags": [
+            {
+              "flag": "--base64",
+              "desc": "Base64."
+            }
+          ],
+          "example": "phpggc --base64 Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ13E8YH0C29692FNM0G",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "URL kodlash (--url)",
+        "en": "URLencode via --url"
+      },
+      "command": "phpggc --url Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--url parametri bilan URL kodlashni qo'llaydi.",
+          "flags": [
+            {
+              "flag": "--url",
+              "desc": "URLencode."
+            }
+          ],
+          "example": "phpggc --url Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "URL-encodes output using --url.",
+          "flags": [
+            {
+              "flag": "--url",
+              "desc": "URLencode."
+            }
+          ],
+          "example": "phpggc --url Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ13KEJQZZB1EPWSXWM5",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Base64 kodlash (-b)",
+        "en": "Base64 encoding (-b)"
+      },
+      "command": "phpggc -b Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani Base64 ko'rinishiga o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            }
+          ],
+          "example": "phpggc -b Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Converts output to Base64.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            }
+          ],
+          "example": "phpggc -b Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ140K3PVG3J3PCYBDSQ",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Soft URL va Base64 zanjiri",
+        "en": "Chain soft URL and Base64 encoders"
+      },
+      "command": "phpggc -s -b Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Soft URL va Base64 kodlashni ketma-ket qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Soft URLencode."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            }
+          ],
+          "example": "phpggc -s -b Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Chains soft URL encoding with Base64.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Soft URLencode."
+            },
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            }
+          ],
+          "example": "phpggc -s -b Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ146T9YQJCW6Q94F8F1",
+      "category": "creation-and-testing",
+      "title": {
+        "uz": "Yangi zanjir shabloni (--new)",
+        "en": "New chain template via --new"
+      },
+      "command": "phpggc --new Laravel RCE",
+      "explanation": {
+        "uz": {
+          "summary": "--new parametri bilan yangi zanjir shablonini yaratadi.",
+          "flags": [
+            {
+              "flag": "--new",
+              "desc": "Yangi zanjir shabloni."
+            }
+          ],
+          "example": "phpggc --new Laravel RCE"
+        },
+        "en": {
+          "summary": "Generates new chain boilerplate via --new.",
+          "flags": [
+            {
+              "flag": "--new",
+              "desc": "New chain template."
+            }
+          ],
+          "example": "phpggc --new Laravel RCE"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ149EXMPNZXERW7E51R",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "JSON kodlash (--json)",
+        "en": "JSON via --json"
+      },
+      "command": "phpggc --json Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "--json parametri bilan JSON formatiga o'tkazadi.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON."
+            }
+          ],
+          "example": "phpggc --json Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Formats output as JSON via --json.",
+          "flags": [
+            {
+              "flag": "--json",
+              "desc": "JSON."
+            }
+          ],
+          "example": "phpggc --json Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ14EQCPA9PEMFCZGY20",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "JSON kodlash (-j)",
+        "en": "JSON encoding (-j)"
+      },
+      "command": "phpggc -j Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani JSON formatiga o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON."
+            }
+          ],
+          "example": "phpggc -j Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Converts output to JSON format.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON."
+            }
+          ],
+          "example": "phpggc -j Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ14G7D955PW1CR825K7",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Kodlangan natijani faylga saqlash",
+        "en": "Save encoded output to file"
+      },
+      "command": "phpggc -b -u -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Base64 va URL kodlangan natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            },
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc -b -u -o encoded.txt Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Writes Base64 and URL-encoded output to a file.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            },
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc -b -u -o encoded.txt Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ14M0GQ46T8K13CHHPV",
+      "category": "encoding-and-chaining",
+      "title": {
+        "uz": "Base64 va ikki marta URL kodlash",
+        "en": "Chain Base64 and double URL encoding"
+      },
+      "command": "phpggc -b -u -u Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Avval Base64, keyin ikki marta URL kodlashni zanjirlaydi.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            },
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            }
+          ],
+          "example": "phpggc -b -u -u Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Chains Base64 followed by double URL encoding.",
+          "flags": [
+            {
+              "flag": "-b",
+              "desc": "Base64."
+            },
+            {
+              "flag": "-u",
+              "desc": "URLencode."
+            }
+          ],
+          "example": "phpggc -b -u -u Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ156VE4F8Y24VTAQ5SZ",
+      "category": "creation-and-testing",
+      "title": {
+        "uz": "Fast-destruct bilan lokal sinov",
+        "en": "Local test with fast-destruct"
+      },
+      "command": "phpggc -f --test-payload Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "Tezkor destruct opsiyasi bilan lokal sinovni o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            },
+            {
+              "flag": "--test-payload",
+              "desc": "Lokal sinov."
+            }
+          ],
+          "example": "phpggc -f --test-payload Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Tests local deserialization with fast-destruct enabled.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Fast-destruct."
+            },
+            {
+              "flag": "--test-payload",
+              "desc": "Local test."
+            }
+          ],
+          "example": "phpggc -f --test-payload Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ15D071K13S09CQ5FY1",
+      "category": "creation-and-testing",
+      "title": {
+        "uz": "Zanjir ma'lumoti va faylga eksport",
+        "en": "Export chain info to file"
+      },
+      "command": "phpggc -i Laravel/RCE1 > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan zanjir ma'lumotini matn fayliga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Ma'lumot ko'rsatish."
+            }
+          ],
+          "example": "phpggc -i Laravel/RCE1 > info.txt"
+        },
+        "en": {
+          "summary": "Saves selected chain information to a file.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Shows info."
+            }
+          ],
+          "example": "phpggc -i Laravel/RCE1 > info.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ15KE8W8501PB8PCHRW",
+      "category": "creation-and-testing",
+      "title": {
+        "uz": "PHAR formatida lokal sinov",
+        "en": "Local test with PHAR option"
+      },
+      "command": "phpggc -p tar --test-payload Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "PHAR formati opsiyasi bilan lokal sinov rejimini chaqiradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "PHAR formati."
+            },
+            {
+              "flag": "--test-payload",
+              "desc": "Lokal sinov."
+            }
+          ],
+          "example": "phpggc -p tar --test-payload Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Invokes local testing with the PHAR format option.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "PHAR format."
+            },
+            {
+              "flag": "--test-payload",
+              "desc": "Local test."
+            }
+          ],
+          "example": "phpggc -p tar --test-payload Laravel/RCE1 id"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ15KWG0XGHQ6NQBE20Y",
+      "category": "creation-and-testing",
+      "title": {
+        "uz": "Parametrlarni JSON ko'rinishida chiqarish",
+        "en": "Output formatted chain as JSON"
+      },
+      "command": "phpggc -j -o {{OUTPUT}} Laravel/RCE1 id",
+      "explanation": {
+        "uz": {
+          "summary": "JSON kodlangan natijani belgilangan faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "phpggc -j -o result.json Laravel/RCE1 id"
+        },
+        "en": {
+          "summary": "Saves JSON-encoded output to a target file.",
+          "flags": [
+            {
+              "flag": "-j",
+              "desc": "JSON."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file."
+            }
+          ],
+          "example": "phpggc -j -o result.json Laravel/RCE1 id"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    },
+    {
+      "id": "01M93RBZ15RTRV978RY6C5K6F2",
+      "category": "creation-and-testing",
+      "title": {
+        "uz": "Yangi zanjir yaratib katalog holatini tekshirish",
+        "en": "Create new chain and inspect files"
+      },
+      "command": "phpggc -N Symfony RCE && ls -la",
+      "explanation": {
+        "uz": {
+          "summary": "Yangi zanjir shablonini yaratadi va joriy katalogdagi fayllarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "Yangi zanjir shabloni."
+            }
+          ],
+          "example": "phpggc -N Symfony RCE && ls -la"
+        },
+        "en": {
+          "summary": "Generates new chain files and lists the current directory.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "New chain template."
+            }
+          ],
+          "example": "phpggc -N Symfony RCE && ls -la"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-05",
+      "updated": "2026-12-05"
+    }
+  ]
+}

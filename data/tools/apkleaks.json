@@ -1,0 +1,436 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "apkleaks",
+    "name": "ApkLeaks",
+    "section": "forensics",
+    "description": {
+      "uz": "apkleaks — bu APK fayllarini dekompilyatsiya qilib, ichidan URI, endpoint va maxfiy ma'lumotlarni (API kalitlari, tokenlar, secret'lar) qidiruvchi vosita. `jadx` dekompilyatoridan foydalanadi hamda `-f/--file`, `-o/--output`, `-p/--pattern`, `-a/--args` va `--json` bayroqlari orqali natijalarni matn yoki JSON formatda saqlash imkonini beradi.",
+      "en": "apkleaks is a static analysis tool that decompiles APK files to scan for URIs, endpoints, and secrets such as API keys and tokens. It relies on `jadx` and supports `-f/--file`, `-o/--output`, `-p/--pattern`, `-a/--args`, and `--json` to save results in text or JSON format."
+    },
+    "repo": "https://github.com/dwisiswant0/apkleaks",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y python3-pip jadx && pip3 install apkleaks"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/dwisiswant0/apkleaks && cd apkleaks/ && pip3 install -r requirements.txt"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "apk-scanning",
+      "order": 10,
+      "name": {
+        "uz": "APK fayllarni skanerlash",
+        "en": "APK Scanning"
+      }
+    },
+    {
+      "slug": "output-and-json",
+      "order": 20,
+      "name": {
+        "uz": "Chiqish fayllari va JSON format",
+        "en": "Output Files and JSON Format"
+      }
+    },
+    {
+      "slug": "patterns-and-disassembler",
+      "order": 30,
+      "name": {
+        "uz": "Maxsus qoidalar va jadx parametrlari",
+        "en": "Custom Patterns and Disassembler Args"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96GWP6F09XGSHVG3ZFTMMCC",
+      "category": "output-and-json",
+      "title": {
+        "uz": "Natijalarni belgilangan faylga (-o) saqlash",
+        "en": "Write scan results to output file (-o)"
+      },
+      "command": "apkleaks -f {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash natijasini ko'rsatilgan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK fayl yo'li."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl yo'li."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -o /tmp/apkleaks_results.txt"
+        },
+        "en": {
+          "summary": "Writes scan output to the specified file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK file path."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -o /tmp/apkleaks_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GWP6FRK712VV6D3TFRKZG",
+      "category": "output-and-json",
+      "title": {
+        "uz": "Natijalarni JSON formatida (--json) saqlash",
+        "en": "Save results in JSON format (--json)"
+      },
+      "command": "apkleaks -f {{FILE}} -o {{OUTPUT}} --json",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan ma'lumotlarni JSON formatida faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK fayl yo'li."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            },
+            {
+              "flag": "--json",
+              "desc": "JSON formatida saqlash."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -o /tmp/apkleaks_results.json --json"
+        },
+        "en": {
+          "summary": "Saves extracted findings as JSON to output file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK file path."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "--json",
+              "desc": "Save in JSON format."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -o /tmp/apkleaks_results.json --json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GWP6FS007XG9MWW6YJXWN",
+      "category": "apk-scanning",
+      "title": {
+        "uz": "--file bayrog'i bilan APK faylni tekshirish",
+        "en": "Scan APK file using --file flag"
+      },
+      "command": "apkleaks --file {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "--file uzun bayrog'i orqali APK faylni skanerlaydi.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "Skanerlanadigan APK fayl."
+            }
+          ],
+          "example": "apkleaks --file /tmp/app.apk"
+        },
+        "en": {
+          "summary": "Scans target APK using --file option.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "APK file to scan."
+            }
+          ],
+          "example": "apkleaks --file /tmp/app.apk"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GWP6FSWPWWX6AS4GP5GSW",
+      "category": "apk-scanning",
+      "title": {
+        "uz": "APK faylni standart qoidalar bilan skanerlash (-f)",
+        "en": "Scan APK file with default patterns (-f)"
+      },
+      "command": "apkleaks -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "APK faylni dekompilyatsiya qilib URI, endpoint va secret'larni qidiradi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Skanerlanadigan APK fayl yo'li."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk"
+        },
+        "en": {
+          "summary": "Decompiles APK and scans for URIs, endpoints, and secrets.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK file to scan."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GWP6G5K3G3BK1RCTJMAQA",
+      "category": "patterns-and-disassembler",
+      "title": {
+        "uz": "Maxsus regex pattern JSON fayli (-p) bilan skanerlash",
+        "en": "Scan using custom regex patterns JSON (-p)"
+      },
+      "command": "apkleaks -f {{FILE}} -p {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchi JSON qoidalar fayli asosida qidiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK fayl yo'li."
+            },
+            {
+              "flag": "-p",
+              "desc": "Maxsus regex qoidalar JSON fayli yo'li."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli yo'li."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -p /tmp/custom-rules.json -o /tmp/custom_results.txt"
+        },
+        "en": {
+          "summary": "Scans APK using custom regex rules from a JSON file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK file path."
+            },
+            {
+              "flag": "-p",
+              "desc": "Path to custom patterns JSON."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -p /tmp/custom-rules.json -o /tmp/custom_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GWP6GCTQ2G3NH8WVE62F3",
+      "category": "patterns-and-disassembler",
+      "title": {
+        "uz": "Maxsus pattern va JSON chiqish bilan to'liq skanerlash",
+        "en": "Scan with custom pattern, jadx args, and JSON output"
+      },
+      "command": "apkleaks -f {{FILE}} -p {{FILE}} -a \"--threads-count 4\" -o {{OUTPUT}} --json",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus qoidalar va jadx oqimlari bilan JSON natija oladi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK fayl yo'li."
+            },
+            {
+              "flag": "-p",
+              "desc": "Maxsus pattern JSON fayli."
+            },
+            {
+              "flag": "-a",
+              "desc": "Dekompilator argumentlari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli yo'li."
+            },
+            {
+              "flag": "--json",
+              "desc": "JSON formatida saqlash."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -p /tmp/custom-rules.json -a \"--threads-count 4\" -o /tmp/full_results.json --json"
+        },
+        "en": {
+          "summary": "Runs scan with custom rules and jadx thread flag, saving JSON.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK file path."
+            },
+            {
+              "flag": "-p",
+              "desc": "Custom patterns JSON file."
+            },
+            {
+              "flag": "-a",
+              "desc": "Disassembler arguments."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            },
+            {
+              "flag": "--json",
+              "desc": "Save as JSON format."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -p /tmp/custom-rules.json -a \"--threads-count 4\" -o /tmp/full_results.json --json"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96GWP6GV8HHNFYNQ5QMBKAS",
+      "category": "patterns-and-disassembler",
+      "title": {
+        "uz": "jadx dekompilyator argumentlari (-a) bilan skanerlash",
+        "en": "Scan with disassembler arguments (-a / --args)"
+      },
+      "command": "apkleaks -f {{FILE}} -a \"--deobf --log-level DEBUG\" -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Dekompilatsiya jarayoniga jadx parametrlarini uzatadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK fayl yo'li."
+            },
+            {
+              "flag": "-a",
+              "desc": "Dekompilator (jadx) argumentlari."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli yo'li."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -a \"--deobf --log-level DEBUG\" -o /tmp/deobf_results.txt"
+        },
+        "en": {
+          "summary": "Passes custom arguments to the disassembler.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "APK file path."
+            },
+            {
+              "flag": "-a",
+              "desc": "Disassembler arguments."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "apkleaks -f /tmp/target.apk -a \"--deobf --log-level DEBUG\" -o /tmp/deobf_results.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}
