@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- 7 new tools: cariddi (web crawler for secrets/endpoints), Findsploit (exploit-db/Metasploit search), Osmedeus (recon workflow engine), Retire.js (vulnerable JS library scanner), Jaeles (signature-based web scanner, archived), Arachni (web app scanner, archived), AiSOC (self-hosted AI SOC platform).
+- Curated, corrected one-liner recon/vuln-hunting chains added to gau, httpx, subfinder, dalfox, sqlmap and nuclei (subdomain filtering via crt.sh/dnsx, open-redirect and reflected-parameter probing, LFI/SQLi/Gxss chains, Tor-routed sqlmap, nuclei headless screenshots).
+
 ### Changed
 - New/edit command form: grouped into clear sections (Basics, Command, Explanation, Options), risk is now color-coded pills instead of plain radios, and targets/tags/OS are compact animated pill checkboxes.
 - New/edit tool form: extra sections and OS are now compact, animated pill checkboxes that wrap into a few lines instead of a tall checkbox grid.

@@ -1,0 +1,298 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "jaeles",
+    "name": "Jaeles",
+    "section": "web",
+    "description": {
+      "uz": "YAML imzolar (signatures) asosida veb-ilovalarni zaifliklarga tekshiruvchi avtomatlashtirilgan skaner framework'i. Diqqat: loyiha arxivlangan, o'rniga Vigolium tavsiya etiladi.",
+      "en": "Automated web-vulnerability scanning framework driven by YAML signatures. Note: the project is archived; its successor is Vigolium."
+    },
+    "repo": "https://github.com/jaeles-project/jaeles",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install github.com/jaeles-project/jaeles@latest"
+      },
+      {
+        "method": "docker",
+        "command": "docker pull j3ssie/jaeles"
+      }
+    ],
+    "tags": []
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "signatures",
+      "order": 20,
+      "name": {
+        "uz": "Imzolarni boshqarish",
+        "en": "Signature selection"
+      }
+    },
+    {
+      "slug": "configuration",
+      "order": 30,
+      "name": {
+        "uz": "Sozlamalar va natija",
+        "en": "Configuration & output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9953N1033N4N79RAG0CZXJK",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta URL'ni bitta imzo bilan skanerlash",
+        "en": "Scan a single URL with one signature"
+      },
+      "command": "jaeles scan -s 'wordpress' -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan URL'ni `wordpress` imzo to'plami bo'yicha tekshiradi."
+        },
+        "en": {
+          "summary": "Scans the given URL against the `wordpress` signature set."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953N1NWFGZCMSD57SY6AHY",
+      "category": "basics",
+      "title": {
+        "uz": "URL ro'yxatini parallel skanerlash",
+        "en": "Scan a list of URLs with concurrency"
+      },
+      "command": "jaeles scan -c 50 -s 'wordpress' -U {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi URL manzillarni 50 ta parallel so'rov bilan tekshiradi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallellik darajasi."
+            },
+            {
+              "flag": "-U",
+              "desc": "URL ro'yxati fayli."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Scans the URLs from the file with 50 concurrent requests.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency level."
+            },
+            {
+              "flag": "-U",
+              "desc": "File of target URLs."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953N28307K1C0V77Z16ZRE",
+      "category": "signatures",
+      "title": {
+        "uz": "Bir nechta imzoni birga ishlatish",
+        "en": "Combine multiple signatures"
+      },
+      "command": "jaeles scan -s 'jira' -s 'ruby' -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta imzo to'plamini (`jira`, `ruby`) bitta nishonga qarshi qo'llaydi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Imzo (signature) tanlash, bir necha marta qaytarilishi mumkin."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Applies several signature sets (`jira`, `ruby`) against a single target.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Selects a signature; repeatable."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953N2W00AJ3FG4W28K6SRY",
+      "category": "signatures",
+      "title": {
+        "uz": "Ma'lum imzoni istisno qilish",
+        "en": "Exclude a specific signature"
+      },
+      "command": "jaeles scan -c 50 -s 'java' -x 'tomcat' -U {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "`java` imzo to'plamini qo'llaydi, lekin `tomcat` imzosini chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Istisno qilinadigan imzo."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Applies the `java` signature set but excludes the `tomcat` signature.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Signature to exclude."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953N3HB9FVSNWZR88JBDJX",
+      "category": "configuration",
+      "title": {
+        "uz": "Burp Suite orqali proksilab skanerlash",
+        "en": "Scan through a Burp Suite proxy"
+      },
+      "command": "jaeles scan -c 50 -s 'wordpress' -U {{FILE}} --proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarni Burp Suite orqali o'tkazib, trafikni kuzatish imkonini beradi.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proksi manzili."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Routes all requests through Burp Suite so traffic can be inspected.",
+          "flags": [
+            {
+              "flag": "--proxy",
+              "desc": "Proxy URL."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953N439H35TTPN1G49BQD8",
+      "category": "configuration",
+      "title": {
+        "uz": "Batafsil natijani papkaga yozish",
+        "en": "Write verbose output to a directory"
+      },
+      "command": "jaeles scan -v -c 50 -s 'wordpress' -U {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash jarayonini batafsil ko'rsatib, natijalarni belgilangan papkaga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil chiqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija saqlanadigan papka."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Shows verbose scan progress and saves results into the given output directory.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output directory for results."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "cariddi",
+    "name": "cariddi",
+    "section": "web",
+    "description": {
+      "uz": "Veb-saytlarni aylanib (crawl) chiqib, maxfiy ma'lumotlar, foydali endpointlar, xatoliklar va qiziqarli fayl kengaytmalarini topadigan Go'da yozilgan tezkor crawler.",
+      "en": "Fast Go web crawler that hunts for secrets, juicy endpoints, errors and interesting file extensions while crawling target sites."
+    },
+    "repo": "https://github.com/edoardottt/cariddi",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "go",
+        "command": "go install -v github.com/edoardottt/cariddi/cmd/cariddi@latest"
+      },
+      {
+        "method": "brew",
+        "command": "brew install cariddi"
+      }
+    ],
+    "tags": [
+      "beginner"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "hunting",
+      "order": 20,
+      "name": {
+        "uz": "Qidiruv rejimlari",
+        "en": "Hunting modes"
+      }
+    },
+    {
+      "slug": "configuration",
+      "order": 30,
+      "name": {
+        "uz": "Sozlamalar",
+        "en": "Configuration"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 40,
+      "name": {
+        "uz": "Natijani saqlash",
+        "en": "Output"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9953MAHS3JW72CREA7C1WT1",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta URL'ni aylanib chiqish",
+        "en": "Crawl a single URL"
+      },
+      "command": "echo {{URL}} | cariddi",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan manzilni crawl qilib, uning sahifalaridagi havolalarni kuzatadi."
+        },
+        "en": {
+          "summary": "Crawls the given URL, following links found on its pages."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MB7XCZ795ZFEW5MX2NS",
+      "category": "basics",
+      "title": {
+        "uz": "Bir nechta manzilni fayldan o'qib aylanib chiqish",
+        "en": "Crawl multiple targets from a file"
+      },
+      "command": "cat {{FILE}} | cariddi",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir URL manzilini navbat bilan crawl qiladi."
+        },
+        "en": {
+          "summary": "Crawls every URL listed in the given file, one by one."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MBWXHT9D1DEPQDAP75H",
+      "category": "hunting",
+      "title": {
+        "uz": "Subdomenlarni ham qo'shib intensiv crawl qilish",
+        "en": "Intensive crawl including subdomains"
+      },
+      "command": "cat {{FILE}} | cariddi -intensive",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy domen bilan birga uning subdomenlarini ham (`*.example.com`) crawl qiladi.",
+          "flags": [
+            {
+              "flag": "-intensive",
+              "desc": "Subdomenlarni ham qamrab oladi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Also crawls the target's subdomains (`*.example.com`), not just the root domain.",
+          "flags": [
+            {
+              "flag": "-intensive",
+              "desc": "Also crawls subdomains."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MCJRCEMZ68QTYNZ2XVP",
+      "category": "hunting",
+      "title": {
+        "uz": "Maxfiy ma'lumotlarni (secrets) qidirish",
+        "en": "Hunt for leaked secrets"
+      },
+      "command": "cat {{FILE}} | cariddi -s",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifalar va JS fayllar ichidan API kalit, token kabi maxfiy ma'lumotlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Maxfiy ma'lumotlarni qidirish rejimini yoqadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Searches crawled pages and JS files for leaked API keys, tokens and other secrets.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Enables secret-hunting mode."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MD5ZX3R5VGN52VWMG5V",
+      "category": "hunting",
+      "title": {
+        "uz": "Foydali (juicy) endpointlarni qidirish",
+        "en": "Hunt for juicy endpoints"
+      },
+      "command": "cat {{FILE}} | cariddi -e",
+      "explanation": {
+        "uz": {
+          "summary": "Admin panel, backup, konfiguratsiya kabi qiziqarli endpointlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Foydali endpointlarni qidirish rejimini yoqadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Looks for interesting endpoints such as admin panels, backups and config paths.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Enables juicy-endpoint hunting."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MDS2E5NB0DSP7Q0JX81",
+      "category": "hunting",
+      "title": {
+        "uz": "Xatolik xabarlarini (errors) qidirish",
+        "en": "Hunt for error messages"
+      },
+      "command": "cat {{FILE}} | cariddi -err",
+      "explanation": {
+        "uz": {
+          "summary": "Javoblarda stack trace yoki debug xatolik xabarlarini qidiradi.",
+          "flags": [
+            {
+              "flag": "-err",
+              "desc": "Xatolik xabarlarini qidirish rejimini yoqadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Searches responses for stack traces or debug error messages.",
+          "flags": [
+            {
+              "flag": "-err",
+              "desc": "Enables error-hunting mode."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MEE4E9JYF5SZYZ28G7J",
+      "category": "hunting",
+      "title": {
+        "uz": "Qiziqarli fayl kengaytmalarini qidirish",
+        "en": "Hunt for juicy file extensions"
+      },
+      "command": "cat {{FILE}} | cariddi -ext 3",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan darajadagi (1=eng qiziqarli, 7=eng kam) fayl kengaytmalarini qidiradi.",
+          "flags": [
+            {
+              "flag": "-ext",
+              "desc": "Qiziqarlik darajasi (1-7)."
+            }
+          ],
+          "example": "cat urls.txt | cariddi -ext 3"
+        },
+        "en": {
+          "summary": "Hunts for file extensions at the given juiciness level (1=most juicy, 7=least).",
+          "flags": [
+            {
+              "flag": "-ext",
+              "desc": "Juiciness level (1-7)."
+            }
+          ],
+          "example": "cat urls.txt | cariddi -ext 3"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MF3PSQS7TKN8NCCPSRH",
+      "category": "configuration",
+      "title": {
+        "uz": "Burp Suite orqali proksilab crawl qilish",
+        "en": "Crawl through a Burp Suite proxy"
+      },
+      "command": "cat {{FILE}} | cariddi -proxy http://127.0.0.1:8080",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha so'rovlarni Burp Suite (yoki boshqa proksi) orqali yuboradi.",
+          "flags": [
+            {
+              "flag": "-proxy",
+              "desc": "Proksi manzili (http yoki socks5)."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Routes all requests through Burp Suite (or another HTTP/SOCKS5 proxy).",
+          "flags": [
+            {
+              "flag": "-proxy",
+              "desc": "Proxy URL (http or socks5)."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MFN4JK808FW20CJZP14",
+      "category": "configuration",
+      "title": {
+        "uz": "Parallellik va kechikishni sozlash",
+        "en": "Tune concurrency and delay"
+      },
+      "command": "cat {{FILE}} | cariddi -c 200 -d 1",
+      "explanation": {
+        "uz": {
+          "summary": "Bir vaqtda ishlaydigan so'rovlar sonini va sahifalar orasidagi kechikishni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Parallellik darajasi (standart 20)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Sahifalar orasidagi kechikish (soniya)."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Sets the concurrency level and the delay between crawled pages.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Concurrency level (default 20)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Delay in seconds between pages."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MG9H4PQDS8AQTTCAF13",
+      "category": "output",
+      "title": {
+        "uz": "Natijani matn faylga yozish",
+        "en": "Save results to a text file"
+      },
+      "command": "cat {{FILE}} | cariddi -s -e -ot {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Secrets va endpoint qidiruvi natijalarini belgilangan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-ot",
+              "desc": "Natijani TXT faylga yozadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Writes secret and juicy-endpoint hunting results to the given output file.",
+          "flags": [
+            {
+              "flag": "-ot",
+              "desc": "Writes results to a TXT file."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MGY7K5H2RJ61QZ4PHEA",
+      "category": "output",
+      "title": {
+        "uz": "Natijani JSON formatda chiqarish",
+        "en": "Output results as JSON"
+      },
+      "command": "cat {{FILE}} | cariddi -json",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan natijalarni avtomatlashtirish uchun JSON ko'rinishida chiqaradi.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "JSON chiqish formatini yoqadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Prints findings as JSON, convenient for scripting and automation.",
+          "flags": [
+            {
+              "flag": "-json",
+              "desc": "Enables JSON output format."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}
