@@ -6,6 +6,7 @@ package api
 import (
 	"log/slog"
 	"net/http"
+	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/update"
 )
@@ -72,4 +73,10 @@ func (d *Deps) handleUpdateApply(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	WriteJSON(w, http.StatusOK, map[string]bool{"restart_required": true})
+	if d.OnUpdated != nil {
+		go func() {
+			time.Sleep(time.Second) // let the response reach the browser first
+			d.OnUpdated()
+		}()
+	}
 }
