@@ -74,6 +74,7 @@ func runStart(args []string) int {
 	fs := flag.NewFlagSet("start", flag.ExitOnError)
 	port := fs.Int("port", 7777, "listen port (127.0.0.1 only)")
 	noOpen := fs.Bool("no-open", false, "do not open the browser")
+	appWin := fs.Bool("app", false, "open in a standalone app window (Chrome/Edge/Chromium) instead of a browser tab")
 	if err := fs.Parse(args); err != nil {
 		return 1
 	}
@@ -132,7 +133,11 @@ func runStart(args []string) int {
 		fmt.Printf("\n  Started in the background: %s\n", url)
 	}
 	if !*noOpen {
-		app.OpenBrowser(url)
+		if *appWin {
+			app.OpenAppWindow(url)
+		} else {
+			app.OpenBrowser(url)
+		}
 	}
 	fmt.Println("  Closed the tab? Run  toolbook  again.   Stop:  toolbook stop   ·   Status:  toolbook status")
 	return 0

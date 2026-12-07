@@ -136,6 +136,7 @@ mkdir -p "$BIN_DIR"
 install -m 0755 toolbook "$BIN_DIR/toolbook"
 ln -sf toolbook "$BIN_DIR/tbook"   # short alias
 ok "installed to $BIN_DIR/toolbook (alias: tbook)"
+if [ "$(uname -s)" = Linux ]; then "$BIN_DIR/toolbook" desktop >/dev/null 2>&1 && ok "added ToolBook to the application menu" || true; fi
 ON_PATH=1
 case ":$PATH:" in *":$BIN_DIR:"*) ;; *) ON_PATH=0 ;; esac
 
