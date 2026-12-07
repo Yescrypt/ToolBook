@@ -64,6 +64,14 @@ export interface SectionGroup {
 /** Sidebar and form grouping of the (flat) sections; purely a UI concern. */
 export const SECTION_GROUPS: SectionGroup[] = [
   {
+    key: 'basics',
+    hue: 40,
+    uz: 'Asosiy',
+    en: 'Essentials',
+    icon: Layers,
+    sections: ['linux', 'basic', 'wordlists', 'workflows'],
+  },
+  {
     key: 'recon',
     hue: 205,
     uz: 'Razvedka va OSINT',
@@ -102,14 +110,6 @@ export const SECTION_GROUPS: SectionGroup[] = [
     en: 'Analysis & AI',
     icon: Shield,
     sections: ['forensics', 'ai'],
-  },
-  {
-    key: 'basics',
-    hue: 40,
-    uz: 'Asosiy',
-    en: 'Essentials',
-    icon: Layers,
-    sections: ['linux', 'basic', 'wordlists', 'workflows'],
   },
 ];
 
