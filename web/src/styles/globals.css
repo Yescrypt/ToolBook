@@ -308,7 +308,11 @@ main h1 {
 /* Interactive map: dotted canvas, gliding nodes, soft entrance. */
 .tb-map {
   background-color: var(--color-surface);
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-text-muted) 28%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-text-muted) 28%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 22px 22px;
 }
 .tb-map-node {
@@ -358,6 +362,94 @@ main h1 {
 }
 [data-sidebar='collapsed'] .tb-sidebar .tb-branch-line {
   display: none;
+}
+
+/* Logo intro: the book opens from its spine, the ">" draws, then the cursor blinks.
+   Reduced motion jumps straight to the end frame (rule above). */
+.tb-logo-animated .tb-logo-page {
+  transform-box: view-box;
+  transform-origin: 32px 50%;
+  animation: tb-logo-open 700ms var(--ease-out) both;
+}
+.tb-logo-animated .tb-logo-page-r {
+  animation-delay: 80ms;
+}
+.tb-logo-animated .tb-logo-chev {
+  stroke-dasharray: 20;
+  animation: tb-logo-draw 450ms var(--ease-out) 550ms both;
+}
+.tb-logo-animated .tb-logo-cursor {
+  animation: tb-logo-blink 1.1s steps(1, end) 1s infinite both;
+}
+.tb-logo-chev,
+.tb-logo-cursor {
+  transition: transform 250ms var(--ease-out);
+}
+a:hover > .tb-logo .tb-logo-chev,
+a:focus-visible > .tb-logo .tb-logo-chev {
+  transform: translateX(1.5px);
+}
+@keyframes tb-logo-open {
+  from {
+    transform: scaleX(0.05);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes tb-logo-draw {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tb-logo-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* About page: two soft glows drifting slowly behind the hero. */
+.tb-about-glow {
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.tb-about-orb {
+  position: absolute;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: tb-about-drift 22s ease-in-out infinite alternate;
+}
+.tb-about-orb-a {
+  top: 2rem;
+  left: 18%;
+  background: var(--color-primary);
+}
+.tb-about-orb-b {
+  top: 5rem;
+  right: 16%;
+  background: var(--color-secondary);
+  opacity: 0.16;
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+@keyframes tb-about-drift {
+  from {
+    transform: translate(-3rem, -1rem) scale(0.9);
+  }
+  to {
+    transform: translate(3rem, 2rem) scale(1.1);
+  }
 }
 
 /* Toasts: slide up with a little overshoot, a bar counts the time down, hover pauses it. */
