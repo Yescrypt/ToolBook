@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 
 package importer_test
 
@@ -158,7 +158,7 @@ func TestCommitAddsInOneTransactionAndRevalidates(t *testing.T) {
 	badCat := model.Command{Category: "nope", Command: "nmap -p 1", Risk: model.RiskNoisy, Title: model.LangText{EN: "x"},
 		Explanation: model.Explanation{EN: &model.ExplanationBody{Summary: "s"}}}
 	res, err := importer.Commit(ctx, s, importer.CommitRequest{
-		Tool: "nmap", Items: []model.Command{good, forbidden, badCat, good}, OnDuplicate: "skip", Author: "outis",
+		Tool: "nmap", Items: []model.Command{good, forbidden, badCat, good}, OnDuplicate: "skip", Author: "Omadbek Xusanboyev",
 	})
 	if err != nil {
 		t.Fatal(err)

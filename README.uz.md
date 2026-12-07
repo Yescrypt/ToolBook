@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 -->
 
 <img src="assets/banner.png" alt="ToolBook: pentest, bug bounty va CLI uchun oflayn buyruqlar kitobi" width="100%">
@@ -10,8 +10,9 @@
 <p align="center"><a href="README.md">English</a> · <b>O'zbekcha</b></p>
 
 <p align="center">
-  <b>Pentest, bug bounty va kundalik CLI vositalari uchun oflayn buyruqlar shpargalkasi.</b><br>
-  6900+ buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
+  <b>Bitta nmap flagini har safar Google'dan qidirishni bas qiling.</b> Targetni bir marta kiriting, 7700+ buyruq o'zi to'ldiriladi. Nusxalang, joylang, tamom.<br><br>
+  Pentest, bug bounty va kundalik CLI vositalari uchun oflayn buyruqlar shpargalkasi.<br>
+  7700+ buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
 </p>
 
 <p align="center">
@@ -42,7 +43,7 @@
 
 ---
 
-**ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 270 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **6900 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
+**ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 380 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **7700 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo: targetni bir marta kiriting, tool'ni oching, Info'ni o'qing va buyruqni nusxalang, hamma tool'lar bo'ylab qidiring, xarita va yig'ilgan menyuni ko'ring" width="860">
@@ -92,7 +93,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 
 ## Tarkibida nima bor
 
-280 ta tool va 6900 dan ortiq buyruq, 15 ta bo'limda. 47 ta tool chuqur yoritilgan (har birida 50+ buyruq); qolganlari boshlang'ich yozuvlar: o'rnatish buyrug'i va birinchi foydali buyruq, kengaytirishga tayyor.
+389 ta tool va 7700 dan ortiq buyruq, 16 ta bo'limda. 48 ta tool chuqur yoritilgan (har birida 50+ buyruq); qolganlari boshlang'ich yozuvlar: o'rnatish buyrug'i va birinchi foydali buyruq, kengaytirishga tayyor.
 
 | Bo'lim | Tool'lar |
 |---|---|
@@ -110,6 +111,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 | AI vositalari (4) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike |
 | Bug bounty (14) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
 | Asosiy tool'lar (17) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Linux buyruqlari (109) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … har birida parametrlar ma'lumotnomasi, `/linux` sahifasida mavzular bo'yicha |
 | Wordlist'lar (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
 | Workflow'lar (6) | Subdomenlardan jonli hostlargacha, tez port skaner va Nmap, kontent topish, passiv OSINT, wayback endpoint'lar, xizmat triaji |
 

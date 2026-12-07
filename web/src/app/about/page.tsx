@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 
 'use client';
 
@@ -134,7 +134,7 @@ export default function AboutPage() {
       <div className="mt-14 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <section className="rounded-xl border border-border bg-surface/60 p-5">
           <h2 className="tb-eyebrow">{t('about.made_by')}</h2>
-          <p className="mt-3 text-lg font-medium text-text">outis / Yescrypt</p>
+          <p className="mt-3 text-lg font-medium text-text">Omadbek Xusanboyev / Yescrypt</p>
           <p className="mt-1 text-sm text-text-muted">{t('about.author_note')}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {SOCIAL_LINKS.map((l) => (
