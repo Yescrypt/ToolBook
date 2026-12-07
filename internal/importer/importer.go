@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"strings"
 
 	"github.com/Yescrypt/ToolBook/internal/model"
 	"github.com/Yescrypt/ToolBook/internal/sanitize"
@@ -159,10 +160,15 @@ func body(b *model.ExplanationBody) *model.ExplanationBody {
 func SanitizeTool(f model.ToolFile) model.ToolFile {
 	f.Tool.Name = sanitize.Text(f.Tool.Name)
 	f.Tool.Description = lang(f.Tool.Description)
-	f.Tool.Install = append([]model.Install(nil), f.Tool.Install...)
-	for i := range f.Tool.Install {
-		f.Tool.Install[i].Command = sanitize.CommandText(f.Tool.Install[i].Command)
+	f.Tool.Homepage, f.Tool.Repo = upgradeHTTP(f.Tool.Homepage), upgradeHTTP(f.Tool.Repo)
+	var install []model.Install
+	for _, in := range f.Tool.Install {
+		in.Command = sanitize.CommandText(in.Command)
+		if strings.TrimSpace(in.Command) != "" { // an empty row would fail the schema later
+			install = append(install, in)
+		}
 	}
+	f.Tool.Install = install
 	f.Categories = append([]model.Category(nil), f.Categories...)
 	for i := range f.Categories {
 		f.Categories[i].Name = lang(f.Categories[i].Name)
@@ -176,6 +182,14 @@ func SanitizeTool(f model.ToolFile) model.ToolFile {
 		c.Explanation = model.Explanation{UZ: body(c.Explanation.UZ), EN: body(c.Explanation.EN)}
 	}
 	return f
+}
+
+// upgradeHTTP rewrites a plain http:// link to https://; the schema only allows https.
+func upgradeHTTP(u string) string {
+	if strings.HasPrefix(u, "http://") {
+		return "https://" + strings.TrimPrefix(u, "http://")
+	}
+	return u
 }
 
 // SanitizeWorkflow cleans every user-supplied text field of a workflow in
