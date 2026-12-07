@@ -5,6 +5,7 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { PageHeader } from '@/components/ui/PageHeader';
 import clsx from 'clsx';
 import { DatabaseBackup, Download, GitBranch, LifeBuoy, RefreshCw, Upload } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -394,7 +395,7 @@ export function SettingsPageClient() {
   const [tab, setTab] = useState<SettingsTab>('backup');
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-text">{t('nav.settings')}</h1>
+      <PageHeader title={t('nav.settings')} description={t('settings.sub')} />
       <div className="grid gap-6 md:grid-cols-[13rem_minmax(0,1fr)]">
         <nav
           role="tablist"
@@ -420,7 +421,7 @@ export function SettingsPageClient() {
             </button>
           ))}
         </nav>
-        <div className={clsx('min-w-0 space-y-5', tab === 'help' ? 'max-w-4xl' : 'max-w-2xl')}>
+        <div className={clsx('min-w-0 space-y-5', tab === 'help' ? 'max-w-5xl' : 'max-w-3xl')}>
           {tab === 'backup' && (
             <div className="space-y-6">
               <p className="text-sm text-text-muted">{t('settings.backup_intro')}</p>
