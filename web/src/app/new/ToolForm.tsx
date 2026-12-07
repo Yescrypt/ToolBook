@@ -4,7 +4,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { ClipboardEvent } from 'react';
+import type { ClipboardEvent, FocusEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowDown, ArrowUp, CheckCircle2, Plus, Trash2 } from 'lucide-react';
@@ -129,21 +129,40 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
     setInstall((prev) => prev.filter((_, idx) => idx !== i));
   }
 
-  // Pasting a multi-line install sequence (clone, cd, venv, pip install …) joins it into
-  // one `&&`-chained line instead of leaving stray newlines in a single-line field.
-  function handleInstallPaste(i: number, e: ClipboardEvent<HTMLInputElement>) {
-    const text = e.clipboardData.getData('text');
-    if (!text.includes('\n')) return;
-    e.preventDefault();
-    const joined = text
+  // The install command field grows as you type (Enter adds a line) so a multi-step
+  // sequence (clone, cd, venv, pip install …) can be typed one line at a time; on blur,
+  // and on paste, the lines join into one `&&`-chained command for storage/copy.
+  function autoGrowInstall(el: HTMLTextAreaElement | null) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }
+
+  function joinInstallLines(text: string): string {
+    return text
       .split('\n')
       .map((line) => line.trim())
       .filter(Boolean)
       .join(' && ');
+  }
+
+  function handleInstallPaste(i: number, e: ClipboardEvent<HTMLTextAreaElement>) {
+    const text = e.clipboardData.getData('text');
+    if (!text.includes('\n')) return;
+    e.preventDefault();
+    const joined = joinInstallLines(text);
     const el = e.currentTarget;
     const before = el.value.slice(0, el.selectionStart ?? el.value.length);
     const after = el.value.slice(el.selectionEnd ?? el.value.length);
     updateInstallRow(i, { command: before + joined + after });
+    requestAnimationFrame(() => autoGrowInstall(el));
+  }
+
+  function handleInstallBlur(i: number, e: FocusEvent<HTMLTextAreaElement>) {
+    const el = e.currentTarget;
+    if (!el.value.includes('\n')) return;
+    updateInstallRow(i, { command: joinInstallLines(el.value) });
+    requestAnimationFrame(() => autoGrowInstall(el));
   }
 
   function handleSubmit() {
@@ -371,7 +390,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
         <div>
           <div className="space-y-2">
             {install.map((row, i) => (
-              <div key={i} className="grid grid-cols-[9rem_minmax(0,1fr)_auto] items-center gap-2">
+              <div key={i} className="grid grid-cols-[9rem_minmax(0,1fr)_auto] items-start gap-2">
                 <Select
                   value={row.method}
                   onChange={(e) => updateInstallRow(i, { method: e.target.value })}
@@ -386,13 +405,19 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
                     </option>
                   ))}
                 </Select>
-                <Input
+                <Textarea
+                  ref={autoGrowInstall}
                   value={row.command}
-                  onChange={(e) => updateInstallRow(i, { command: e.target.value })}
+                  onChange={(e) => {
+                    updateInstallRow(i, { command: e.target.value });
+                    autoGrowInstall(e.target);
+                  }}
                   onPaste={(e) => handleInstallPaste(i, e)}
+                  onBlur={(e) => handleInstallBlur(i, e)}
                   aria-label={t('form.install_command')}
                   placeholder="go install github.com/…@latest"
-                  className="font-mono"
+                  rows={1}
+                  className="resize-none overflow-hidden font-mono"
                 />
                 <div className="flex gap-1">
                   <IconButton
