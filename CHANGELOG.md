@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- First run opens with an animated intro (a terminal types the start command, the logo opens, the name rises) that ends in the language choice and the authorized-use agreement, replacing the plain disclaimer dialog. Skippable; reduced motion shows the final screen at once.
+
 ## [0.1.5] - 2026-12-07
 
 ### Added
