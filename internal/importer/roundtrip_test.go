@@ -18,6 +18,9 @@ import (
 // export again produces byte-identical files (SPEC §20 P1 acceptance:
 // "import -> export -> bayt-bayt bir xil").
 func TestRealDataRoundTrips(t *testing.T) {
+	if testing.Short() {
+		t.Skip("walks the whole data/ tree; too slow under -race, run without -short")
+	}
 	repoData := filepath.Join("..", "..", "data")
 	if _, err := os.Stat(filepath.Join(repoData, "tools")); os.IsNotExist(err) {
 		t.Skip("no data/tools yet")
