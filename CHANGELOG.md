@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- 60 new tools from a round of community recon/OSINT/red-team/defensive lists: Sn1per, bbot, fscan, OneForAll, Web-Check, GHunt, social-analyzer, PhoneInfoga (unmaintained), holehe, Maigret, Osintgram, MobSF, radare2, Cutter/Rizin, x64dbg, ImHex, Detect It Easy, MVT, Ciphey, RouterSploit, hackingtool, TheFatRat, fsociety (abandoned), ESP8266 Deauther, osquery, Wazuh, Prowler, Kubescape, CodeQL, OSS-Fuzz, Sigma CLI, exif-link, BugScanner, GTFOBins, xray, PentestGPT, Penetration-List, plus reference-only entries for 16 widely-used learning/reference repos (HackTricks, h4cker, Awesome-Pentest, Awesome-Hacking, Awesome-Security, Awesome-Web-Security, PENTESTING-BIBLE, Hacker101, 90DaysOfCyberSecurity, Resources-for-Beginner-Bug-Bounty-Hunters, OSINT Framework, Awesome-CTF, OWASP MASTG, Reverse-Engineering, Red-Teaming-Toolkit, Awesome-Threat-Intelligence) and 8 commercial OSINT web platforms (UserSearch, Social Links Crimewall, OSINT Industries, Hudson Rock, OSINTLeak, Arkham Intelligence, Epieos; Maltego already existed and was left untouched).
+
 ### Changed
 - New/edit command form: grouped into clear sections (Basics, Command, Explanation, Options), risk is now color-coded pills instead of plain radios, and targets/tags/OS are compact animated pill checkboxes.
 - New/edit tool form: extra sections and OS are now compact, animated pill checkboxes that wrap into a few lines instead of a tall checkbox grid.
