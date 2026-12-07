@@ -1,0 +1,386 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "osmedeus",
+    "name": "Osmedeus",
+    "section": "recon",
+    "description": {
+      "uz": "YAML workflow'lar asosida ishlaydigan, recon bosqichlarini (subdomen, port, web, vuln) avtomatlashtiruvchi ochiq manbali orkestratsiya dvigateli.",
+      "en": "Open-source workflow engine that automates recon stages (subdomains, ports, web, vulns) via YAML-defined flows and modules."
+    },
+    "repo": "https://github.com/j3ssie/Osmedeus",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos"
+    ],
+    "install": [
+      {
+        "method": "source",
+        "command": "curl -sSL http://www.osmedeus.org/install.sh | bash"
+      }
+    ],
+    "tags": [],
+    "extra_sections": [
+      "scanning"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "workflows",
+      "order": 20,
+      "name": {
+        "uz": "Workflow boshqaruvi",
+        "en": "Workflow management"
+      }
+    },
+    {
+      "slug": "distributed",
+      "order": 30,
+      "name": {
+        "uz": "Server va klaster",
+        "en": "Server & distributed"
+      }
+    },
+    {
+      "slug": "utilities",
+      "order": 40,
+      "name": {
+        "uz": "Yordamchi buyruqlar",
+        "en": "Utilities"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9953MP0P1XHV79Z91ZDA2KP",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta modulni bitta nishonga ishga tushirish",
+        "en": "Run a single module against one target"
+      },
+      "command": "osmedeus run -m recon -t {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan modulni (masalan, recon) bitta domen uchun bajaradi."
+        },
+        "en": {
+          "summary": "Executes the given module (e.g. recon) against a single domain."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MPNHSECEHW55S529P0Q",
+      "category": "basics",
+      "title": {
+        "uz": "To'liq flow'ni ishga tushirish",
+        "en": "Run a full flow"
+      },
+      "command": "osmedeus run -f general -t {{DOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "`general` flow'ini bajarib, bir nechta modulni ketma-ket ishga tushiradi."
+        },
+        "en": {
+          "summary": "Runs the `general` flow, executing several chained modules end-to-end."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MQATM9BZPEXWSJQ15D3",
+      "category": "basics",
+      "title": {
+        "uz": "Fayldagi nishonlarni parallel skanerlash",
+        "en": "Scan targets from a file with concurrency"
+      },
+      "command": "osmedeus run -m recon -T {{FILE}} -c 5",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir domen uchun modulni belgilangan parallellikda bajaradi.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "Nishonlar ro'yxati fayli."
+            },
+            {
+              "flag": "-c",
+              "desc": "Parallel ishlaydigan nishonlar soni."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Runs the module against every domain in the file with the given concurrency.",
+          "flags": [
+            {
+              "flag": "-T",
+              "desc": "File of target domains."
+            },
+            {
+              "flag": "-c",
+              "desc": "Concurrent target count."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MR4JPJPE2KFTP6YHMAY",
+      "category": "workflows",
+      "title": {
+        "uz": "Mavjud workflow'larni ko'rish",
+        "en": "List available workflows"
+      },
+      "command": "osmedeus workflow list",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan barcha flow va modullar ro'yxatini chiqaradi."
+        },
+        "en": {
+          "summary": "Lists all installed flows and modules."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MRSJPKA1VZN1KPJPNRC",
+      "category": "workflows",
+      "title": {
+        "uz": "Ba'zi modullarni istisno qilib flow ishga tushirish",
+        "en": "Run a flow while excluding modules"
+      },
+      "command": "osmedeus run -f general -t {{DOMAIN}} -x portscan -X brute",
+      "explanation": {
+        "uz": {
+          "summary": "`general` flow'idan `portscan` modulini va nomida \"brute\" so'zi bor modullarni chiqarib tashlaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Aniq modul nomini istisno qiladi."
+            },
+            {
+              "flag": "-X",
+              "desc": "Nomida shu qism bor modullarni istisno qiladi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Runs the `general` flow but skips the `portscan` module and any module whose name contains \"brute\".",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Excludes an exact module name."
+            },
+            {
+              "flag": "-X",
+              "desc": "Excludes modules whose name contains this substring."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MSB2H9XCWXFK95B22CM",
+      "category": "workflows",
+      "title": {
+        "uz": "Flow'ni bajarmasdan ko'rib chiqish",
+        "en": "Preview a flow without executing it"
+      },
+      "command": "osmedeus run -m recon -t {{DOMAIN}} --dry-run",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi bosqichlar bajarilishini haqiqiy skanerlashsiz ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "--dry-run",
+              "desc": "Haqiqiy bajarmasdan ko'rsatadi."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Shows which steps would run, without actually scanning the target.",
+          "flags": [
+            {
+              "flag": "--dry-run",
+              "desc": "Previews the run without executing it."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MSXB5MB6YNBH0P2NW7Y",
+      "category": "distributed",
+      "title": {
+        "uz": "Veb interfeys bilan server rejimida ishga tushirish",
+        "en": "Start the server/UI mode"
+      },
+      "command": "osmedeus serve --port 8080",
+      "explanation": {
+        "uz": {
+          "summary": "Natijalarni veb interfeys orqali kuzatish uchun lokal serverni ishga tushiradi."
+        },
+        "en": {
+          "summary": "Starts the local server so results can be tracked through a web UI."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MTJHYGJQEWZE0GX27T1",
+      "category": "distributed",
+      "title": {
+        "uz": "Workerni Redis navbatiga ulash",
+        "en": "Join a worker to the Redis queue"
+      },
+      "command": "osmedeus worker join --redis-url redis://{{IP}}:6379",
+      "explanation": {
+        "uz": {
+          "summary": "Taqsimlangan skanerlash uchun workerni markaziy Redis navbatiga qo'shadi."
+        },
+        "en": {
+          "summary": "Adds this worker to the central Redis queue for distributed scanning."
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MV4T9PCH90WP3TEM41X",
+      "category": "utilities",
+      "title": {
+        "uz": "Topilgan asset'larni JSON ko'rinishida ko'rish",
+        "en": "Query discovered assets as JSON"
+      },
+      "command": "osmedeus assets {{DOMAIN}} --json",
+      "explanation": {
+        "uz": {
+          "summary": "Shu domen uchun avval topilgan barcha asset (subdomen, port va h.k.) ma'lumotlarini chiqaradi."
+        },
+        "en": {
+          "summary": "Prints all previously discovered assets (subdomains, ports, etc.) for the domain."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9953MVVQ9PHVM4YWEQGRN84",
+      "category": "utilities",
+      "title": {
+        "uz": "Tashqi vositalarni o'rnatish",
+        "en": "Install external tool dependencies"
+      },
+      "command": "osmedeus install binary --all",
+      "explanation": {
+        "uz": {
+          "summary": "Workflow'lar talab qiladigan barcha tashqi vositalarni (subfinder, nuclei va h.k.) o'rnatadi."
+        },
+        "en": {
+          "summary": "Installs all external tools (subfinder, nuclei, etc.) the workflows depend on."
+        }
+      },
+      "targets": [],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}
