@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- Linux commands: 46 more commands (echo, alias, nano, vim, apt, dpkg, su, visudo, lsof, htop, watch, dmesg, traceroute, whois, scp, iptables, ufw, sha256sum, base64, xxd, strings and more) and three new topics (Packages, Text editors, Firewall). Every command now has an "Options reference" card with its main `--help` flags explained; 109 commands, about 600 examples.
+
 ## [0.1.6] - 2026-12-07
 
 ### Changed
