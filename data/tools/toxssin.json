@@ -1,0 +1,246 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "toxssin",
+    "name": "toxssin",
+    "section": "web",
+    "extra_sections": [
+      "bugbounty"
+    ],
+    "description": {
+      "uz": "toxssin — bu Cross-Site Scripting (XSS) zaifliklarining ta'sirini o'rganish va audit qilish uchun mo'ljallangan ochiq kodli vosita (`toxssin.py` va `toxin.js`). HTTPS server sifatida ishlaydi, SSL sertifikat va shaxsiy kalit bilan ishga tushiriladi hamda sessiyalar, loglar va tahlil jarayonini boshqarish imkonini beradi.",
+      "en": "toxssin is an open-source penetration testing utility (`toxssin.py` and `toxin.js`) for researching and auditing Cross-Site Scripting (XSS) impact in authorized environments. It runs an HTTPS server configured with an SSL certificate and private key to interpret traffic and manage sessions and logs."
+    },
+    "repo": "https://github.com/t3l3machus/toxssin",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y git python3 python3-pip openssl && git clone https://github.com/t3l3machus/toxssin.git"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "certificate-and-setup",
+      "order": 10,
+      "name": {
+        "uz": "Sertifikat va muhitni tayyorlash",
+        "en": "Certificates and Environment Setup"
+      }
+    },
+    {
+      "slug": "server-and-session-control",
+      "order": 20,
+      "name": {
+        "uz": "HTTPS server va sessiya boshqaruvi",
+        "en": "HTTPS Server and Session Control"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96H3N9AK00FH4DNE3C7F4GM",
+      "category": "certificate-and-setup",
+      "title": {
+        "uz": "Test uchun o'z-o'zidan imzolangan SSL sertifikat va kalit yaratish",
+        "en": "Generate self-signed SSL certificate and key for testing"
+      },
+      "command": "openssl req -x509 -newkey rsa:2048 -keyout {{FILE}} -out {{OUTPUT}} -days 365",
+      "explanation": {
+        "uz": {
+          "summary": "Laboratoriya sinovlari uchun RSA 2048 kalit va sertifikat yaratadi.",
+          "flags": [
+            {
+              "flag": "-x509",
+              "desc": "O'z-o'zidan imzolangan sertifikat chiqarish."
+            },
+            {
+              "flag": "-newkey",
+              "desc": "Yangi kalit juftligini yaratish."
+            },
+            {
+              "flag": "-days",
+              "desc": "Sertifikat amal qilish muddati (kun)."
+            }
+          ],
+          "example": "openssl req -x509 -newkey rsa:2048 -keyout /tmp/key.pem -out /tmp/cert.pem -days 365"
+        },
+        "en": {
+          "summary": "Creates an RSA 2048 private key and certificate for lab testing.",
+          "flags": [
+            {
+              "flag": "-x509",
+              "desc": "Output a self-signed certificate."
+            },
+            {
+              "flag": "-newkey",
+              "desc": "Generate a new private key."
+            },
+            {
+              "flag": "-days",
+              "desc": "Validity period in days."
+            }
+          ],
+          "example": "openssl req -x509 -newkey rsa:2048 -keyout /tmp/key.pem -out /tmp/cert.pem -days 365"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H3N9B2CSZM9V12AM12QYY",
+      "category": "server-and-session-control",
+      "title": {
+        "uz": "toxssin CLI yordam parametrlarini ko'rish va saqlash",
+        "en": "View and save toxssin.py CLI help options"
+      },
+      "command": "python3 toxssin.py -h > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "toxssin.py buyruq satri argumentlarini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini ko'rsatish."
+            }
+          ],
+          "example": "python3 toxssin.py -h > /tmp/toxssin_help.txt"
+        },
+        "en": {
+          "summary": "Writes toxssin.py command-line options to output file.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help message."
+            }
+          ],
+          "example": "python3 toxssin.py -h > /tmp/toxssin_help.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H3N9B5PKDH60S4N73SVHX",
+      "category": "server-and-session-control",
+      "title": {
+        "uz": "toxssin HTTPS serverini sertifikat va kalit bilan ishga tushirish",
+        "en": "Start toxssin HTTPS server with URL, cert, and key"
+      },
+      "command": "python3 toxssin.py -u https://{{DOMAIN}} -c {{FILE}} -k {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Domen URL, sertifikat (-c) va shaxsiy kalit (-k) bilan serverni ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Server URL manzili."
+            },
+            {
+              "flag": "-c",
+              "desc": "SSL sertifikat fayli yo'li."
+            },
+            {
+              "flag": "-k",
+              "desc": "Shaxsiy kalit (privkey) fayli yo'li."
+            }
+          ],
+          "example": "python3 toxssin.py -u https://lab.example.com -c /tmp/cert.pem -k /tmp/key.pem"
+        },
+        "en": {
+          "summary": "Starts the HTTPS server using URL (-u), certificate (-c), and key (-k).",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Server URL."
+            },
+            {
+              "flag": "-c",
+              "desc": "Path to SSL certificate file."
+            },
+            {
+              "flag": "-k",
+              "desc": "Path to private key file."
+            }
+          ],
+          "example": "python3 toxssin.py -u https://lab.example.com -c /tmp/cert.pem -k /tmp/key.pem"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96H3N9BXN8FT7BHRGDPB246",
+      "category": "certificate-and-setup",
+      "title": {
+        "uz": "Python bog'liqliklarini o'rnatish",
+        "en": "Install Python dependencies from requirements.txt"
+      },
+      "command": "pip3 install -r requirements.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha uchun zarur Python paketlarini o'rnatadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Talablar faylidan o'rnatish."
+            }
+          ],
+          "example": "pip3 install -r requirements.txt"
+        },
+        "en": {
+          "summary": "Installs required Python packages listed in requirements.txt.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Install from requirements file."
+            }
+          ],
+          "example": "pip3 install -r requirements.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

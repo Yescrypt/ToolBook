@@ -1,0 +1,488 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "kerberoast",
+    "name": "kerberoast",
+    "section": "ad",
+    "description": {
+      "uz": "Microsoft Kerberos autentifikatsiya muhitlarida xizmat chiptalari (TGS), SPN hisoblari hamda kriptografik himoya sozlamalarini ruxsat etilgan xavfsizlik auditi va mudofaa tahlili doirasida tekshirish uchun utilitalar to'plami. U chiptalarni ajratib olish, formatlarni aylantirish va tarmoq yozuvlarini tahlil qilish jarayonlarini qamrab oladi.",
+      "en": "Toolkit for auditing Microsoft Kerberos service ticket handling, SPN account exposure, and cryptographic hardening during authorized security assessments and defensive reviews. It covers ticket extraction, format conversion, and packet capture analysis workflows."
+    },
+    "homepage": "https://www.kali.org/tools/kerberoast/",
+    "repo": "https://github.com/nidem/kerberoast",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y kerberoast"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "script-inspection-and-help",
+      "order": 10,
+      "name": {
+        "uz": "Skriptlarni ko'rish va yordam",
+        "en": "Script Inspection and Help"
+      }
+    },
+    {
+      "slug": "toolkit-inventory-and-help",
+      "order": 10,
+      "name": {
+        "uz": "To'plam tarkibi va yordam",
+        "en": "Toolkit Inventory and Help"
+      }
+    },
+    {
+      "slug": "ticket-and-pcap-parsing",
+      "order": 20,
+      "name": {
+        "uz": "Chipta va PCAP tahlili",
+        "en": "Ticket and PCAP Parsing"
+      }
+    },
+    {
+      "slug": "ticket-extraction-and-conversion",
+      "order": 20,
+      "name": {
+        "uz": "Chiptalarni ajratish va aylantirish",
+        "en": "Ticket Extraction and Conversion"
+      }
+    },
+    {
+      "slug": "defensive-auditing-and-logging",
+      "order": 30,
+      "name": {
+        "uz": "Himoya auditi va loglash",
+        "en": "Defensive Auditing and Logging"
+      }
+    },
+    {
+      "slug": "defensive-hardening-and-review",
+      "order": 30,
+      "name": {
+        "uz": "Himoya sozlamalari va tahlil",
+        "en": "Defensive Hardening and Review"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M961ABXP8FN2S8G2SQN1YGE7",
+      "category": "ticket-extraction-and-conversion",
+      "title": {
+        "uz": "Tarmoq yozuvidan TGS javoblarini ajratib olish",
+        "en": "Extract TGS responses from packet capture"
+      },
+      "command": "python3 /usr/share/kerberoast/extracttgsrepfrompcap.py {{FILE}} > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq yozuvi faylidan TGS javob ma'lumotlarini ajratib oladi.",
+          "example": "python3 /usr/share/kerberoast/extracttgsrepfrompcap.py capture.pcap > tgs_reps.txt"
+        },
+        "en": {
+          "summary": "Extracts TGS response data from a packet capture file for defensive review.",
+          "example": "python3 /usr/share/kerberoast/extracttgsrepfrompcap.py capture.pcap > tgs_reps.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961ABXPT8E7EVMZZ3DFZN11",
+      "category": "toolkit-inventory-and-help",
+      "title": {
+        "uz": "kerberoast asosiy yordam va skriptlar ro'yxatini ko'rish",
+        "en": "Display kerberoast help and available scripts"
+      },
+      "command": "kerberoast -h && ls -la /usr/share/kerberoast",
+      "explanation": {
+        "uz": {
+          "summary": "To'plam haqida ma'lumot va o'rnatilgan skriptlar ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "kerberoast -h && ls -la /usr/share/kerberoast"
+        },
+        "en": {
+          "summary": "Shows toolkit overview and lists installed scripts under /usr/share/kerberoast.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help output."
+            }
+          ],
+          "example": "kerberoast -h && ls -la /usr/share/kerberoast"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961ABXQC11J77BP7Y9SKNCA",
+      "category": "defensive-hardening-and-review",
+      "title": {
+        "uz": "SPN hisoblari auditi va AES shifrlash siyosatini tekshirish",
+        "en": "Audit SPN accounts and verify AES encryption policy"
+      },
+      "command": "ls -la /usr/share/kerberoast/GetUserSPNs.* && grep -rn \"aes\" /usr/share/kerberoast/ | head -n 20",
+      "explanation": {
+        "uz": {
+          "summary": "SPN tekshiruv skriptlari va kuchli shifrlash (AES) qo'llab-quvvatlanishini ko'rib chiqadi.",
+          "example": "ls -la /usr/share/kerberoast/GetUserSPNs.*"
+        },
+        "en": {
+          "summary": "Inspects SPN query scripts and checks references to AES encryption support.",
+          "example": "ls -la /usr/share/kerberoast/GetUserSPNs.*"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ4XMVXXJK6TH8Q13BW0",
+      "category": "script-inspection-and-help",
+      "title": {
+        "uz": "kerberoast katalogi va yordam ma'lumotini ko'rish",
+        "en": "View kerberoast directory and help output"
+      },
+      "command": "kerberoast -h && ls -la /usr/share/kerberoast/",
+      "explanation": {
+        "uz": {
+          "summary": "Yordam matni va o'rnatilgan skriptlar ro'yxatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini chiqaradi."
+            }
+          ],
+          "example": "kerberoast -h && ls -la /usr/share/kerberoast/"
+        },
+        "en": {
+          "summary": "Displays help output and lists installed scripts.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help information."
+            }
+          ],
+          "example": "kerberoast -h && ls -la /usr/share/kerberoast/"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ4Y8NZ72Z65AFRGEWF7",
+      "category": "script-inspection-and-help",
+      "title": {
+        "uz": "Python skriptlarning yordam parametrlarini tekshirish",
+        "en": "Check help options for Python utilities"
+      },
+      "command": "python3 /usr/share/kerberoast/kerberoast.py -h ; python3 /usr/share/kerberoast/tgsrepcrack.py -h",
+      "explanation": {
+        "uz": {
+          "summary": "Asosiy Python skriptlarning CLI parametrlarini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "python3 /usr/share/kerberoast/kerberoast.py -h"
+        },
+        "en": {
+          "summary": "Prints CLI usage options for core Python utilities.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help output."
+            }
+          ],
+          "example": "python3 /usr/share/kerberoast/kerberoast.py -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ4ZSCW90YRV69NCNC57",
+      "category": "script-inspection-and-help",
+      "title": {
+        "uz": "PCAP va Kirbi konvertor skriptlari yordamini ko'rish",
+        "en": "View help for PCAP and Kirbi parser scripts"
+      },
+      "command": "python3 /usr/share/kerberoast/extracttgsrepfrompcap.py -h ; python3 /usr/share/kerberoast/kirbi2john.py -h",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq yozuvi va chipta formatlash skriptlari parametrlarini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam menyusini chiqaradi."
+            }
+          ],
+          "example": "python3 /usr/share/kerberoast/kirbi2john.py -h"
+        },
+        "en": {
+          "summary": "Checks usage flags for packet extraction and ticket parser scripts.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help output."
+            }
+          ],
+          "example": "python3 /usr/share/kerberoast/kirbi2john.py -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ51HBYKZAMN768AD49C",
+      "category": "script-inspection-and-help",
+      "title": {
+        "uz": "krbroast-pcap2hashcat skripti yordamini ko'rish",
+        "en": "Display help for krbroast-pcap2hashcat.py"
+      },
+      "command": "python3 /usr/share/kerberoast/krbroast-pcap2hashcat.py -h",
+      "explanation": {
+        "uz": {
+          "summary": "PCAP'dan eksport qilish skripti parametrlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "python3 /usr/share/kerberoast/krbroast-pcap2hashcat.py -h"
+        },
+        "en": {
+          "summary": "Shows options for the PCAP-to-Hashcat export script.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Show help output."
+            }
+          ],
+          "example": "python3 /usr/share/kerberoast/krbroast-pcap2hashcat.py -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ52H2ZBCCDBCN1HR0JA",
+      "category": "script-inspection-and-help",
+      "title": {
+        "uz": "PowerShell va VBS SPN skriptlari mavjudligini tekshirish",
+        "en": "Verify PowerShell and VBS SPN scripts"
+      },
+      "command": "ls -la /usr/share/kerberoast/GetUserSPNs.ps1 /usr/share/kerberoast/GetUserSPNs.vbs",
+      "explanation": {
+        "uz": {
+          "summary": "SPN hisoblarini tekshirish skriptlari fayl ma'lumotlarini ko'rsatadi.",
+          "example": "ls -la /usr/share/kerberoast/GetUserSPNs.ps1"
+        },
+        "en": {
+          "summary": "Displays file metadata for bundled SPN inspection scripts.",
+          "example": "ls -la /usr/share/kerberoast/GetUserSPNs.ps1"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ53CX0QESK9ZFR6927F",
+      "category": "ticket-and-pcap-parsing",
+      "title": {
+        "uz": "PCAP fayldan Kerberos ma'lumotlarini eksport qilish",
+        "en": "Export Kerberos data from PCAP file"
+      },
+      "command": "python3 /usr/share/kerberoast/krbroast-pcap2hashcat.py {{FILE}} > {{OUTPUT}}.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Tarmoq yozuvidagi Kerberos chipta ma'lumotlarini faylga yozadi.",
+          "example": "python3 /usr/share/kerberoast/krbroast-pcap2hashcat.py capture.pcap > out.txt"
+        },
+        "en": {
+          "summary": "Writes extracted Kerberos ticket structures from PCAP to a file.",
+          "example": "python3 /usr/share/kerberoast/krbroast-pcap2hashcat.py capture.pcap > out.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ53FXEEVAETV4BCPQF0",
+      "category": "ticket-and-pcap-parsing",
+      "title": {
+        "uz": "Ajratilgan chipta fayli satrlarini sanash",
+        "en": "Count extracted ticket lines in output file"
+      },
+      "command": "wc -l {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Chiqish faylidagi ajratilgan chipta yozuvlari sonini hisoblaydi.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Satrlar sonini chiqaradi."
+            }
+          ],
+          "example": "wc -l tgs.txt"
+        },
+        "en": {
+          "summary": "Counts lines in an extracted ticket output file.",
+          "flags": [
+            {
+              "flag": "-l",
+              "desc": "Print newline counts."
+            }
+          ],
+          "example": "wc -l tgs.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ546987D03R5B2CV67H",
+      "category": "defensive-auditing-and-logging",
+      "title": {
+        "uz": "Audit natijasini log faylga yozish",
+        "en": "Write audit summary to a log file"
+      },
+      "command": "ls -la /usr/share/kerberoast/ > {{OUTPUT}}.log",
+      "explanation": {
+        "uz": {
+          "summary": "To'plam inventarizatsiyasini hujjat uchun log fayliga saqlaydi.",
+          "example": "ls -la /usr/share/kerberoast/ > kerberoast_audit.log"
+        },
+        "en": {
+          "summary": "Saves toolkit directory inventory to a log file for documentation.",
+          "example": "ls -la /usr/share/kerberoast/ > kerberoast_audit.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M961BJ54YD0P2693W9VYRNY7",
+      "category": "defensive-auditing-and-logging",
+      "title": {
+        "uz": "To'plam skriptlarida shifrlash sozlamalarini qidirish",
+        "en": "Search toolkit scripts for encryption references"
+      },
+      "command": "grep -rn \"aes\\|rc4\\|etype\" /usr/share/kerberoast/",
+      "explanation": {
+        "uz": {
+          "summary": "Skriptlarda shifrlash turlari bilan bog'liq satrlarni ko'rib chiqadi.",
+          "flags": [
+            {
+              "flag": "-rn",
+              "desc": "Rekursiv qidiruv va satr raqamlarini ko'rsatadi."
+            }
+          ],
+          "example": "grep -rn \"aes\\|rc4\\|etype\" /usr/share/kerberoast/"
+        },
+        "en": {
+          "summary": "Searches bundled scripts for encryption type references during posture review.",
+          "flags": [
+            {
+              "flag": "-rn",
+              "desc": "Recursive search with line numbers."
+            }
+          ],
+          "example": "grep -rn \"aes\\|rc4\\|etype\" /usr/share/kerberoast/"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

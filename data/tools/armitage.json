@@ -1,0 +1,709 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "armitage",
+    "name": "armitage",
+    "section": "exploitation",
+    "description": {
+      "uz": "armitage — bu Metasploit muhitini vizual boshqarish, jamoaviy ish jarayonini muvofiqlashtirish va tarmoq xostlari holatini kuzatish uchun mo'ljallangan vosita (`teamserver` hamda grafik/skript interfeyslarini o'z ichiga oladi). U masofaviy server ulanishlari, sessiya boshqaruvi va tahlil natijalarini tartiblash imkonini beradi. Xavfsizlik auditi davomida mutaxassislar tarmoq infratuzilmasi holatini tekshirish va test jarayonlarini boshqarishda foydalanadilar.",
+      "en": "armitage is a visual management and collaboration interface for Metasploit that organizes target hosts, sessions, and workflow states alongside a backend teamserver component. It supports centralized session coordination, workspace tracking, and scripted workflow actions. Security assessors use it to oversee infrastructure assessment workflows and manage session states."
+    },
+    "homepage": "https://www.fastandeasyhacking.com/",
+    "repo": "https://github.com/rsmudge/armitage",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install armitage -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "teamserver-startup",
+      "order": 10,
+      "name": {
+        "uz": "Teamserver ishga tushirish",
+        "en": "Teamserver Startup"
+      }
+    },
+    {
+      "slug": "client-and-sessions",
+      "order": 20,
+      "name": {
+        "uz": "Klient va sessiya boshqaruvi",
+        "en": "Client and Session Management"
+      }
+    },
+    {
+      "slug": "diagnostics-and-service",
+      "order": 30,
+      "name": {
+        "uz": "Diagnostika va servis holati",
+        "en": "Diagnostics and Service State"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96AWSV1SC7HHA112HZR9EA9",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Tashqi IP va parol bilan teamserver ishga tushirish",
+        "en": "Start teamserver with external IP and shared password"
+      },
+      "command": "teamserver {{IP}} team_password",
+      "explanation": {
+        "uz": {
+          "summary": "55553-portda klientlar ulanishi uchun teamserver servisini ishga tushiradi.",
+          "example": "teamserver 10.10.14.5 team_password"
+        },
+        "en": {
+          "summary": "Starts teamserver for client connections on port 55553.",
+          "example": "teamserver 10.10.14.5 team_password"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV2F1X2HQW4VP6WCY77",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Teamserver'ni alohida sessiya (setsid) bilan ishga tushirish",
+        "en": "Start teamserver detached in a new session"
+      },
+      "command": "setsid teamserver {{IP}} team_password > {{OUTPUT}} 2>&1 < /dev/null &",
+      "explanation": {
+        "uz": {
+          "summary": "Terminal uzilganda ham teamserver ishlashini davom ettiradi.",
+          "example": "setsid teamserver 10.10.14.5 team_password > ts.log 2>&1 < /dev/null &"
+        },
+        "en": {
+          "summary": "Keeps teamserver running detached from the controlling terminal.",
+          "example": "setsid teamserver 10.10.14.5 team_password > ts.log 2>&1 < /dev/null &"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV2Z57XE33CD1MJZC1Z",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Fon rejimida teamserver ishga tushirish",
+        "en": "Run teamserver in background with nohup"
+      },
+      "command": "nohup teamserver {{IP}} team_password > {{OUTPUT}} 2>&1 &",
+      "explanation": {
+        "uz": {
+          "summary": "Teamserver jarayonini fonda ishga tushirib, chiqishni log fayliga yo'naltiradi.",
+          "example": "nohup teamserver 10.10.14.5 team_password > teamserver.log 2>&1 &"
+        },
+        "en": {
+          "summary": "Runs teamserver in the background and redirects output to a log file.",
+          "example": "nohup teamserver 10.10.14.5 team_password > teamserver.log 2>&1 &"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV3VSHTPDE9K9GFVW2T",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Muhit o'zgaruvchisi orqali parol uzatib teamserver ochish",
+        "en": "Start teamserver using password from environment variable"
+      },
+      "command": "teamserver {{IP}} \"$TEAM_PASS\"",
+      "explanation": {
+        "uz": {
+          "summary": "Shell tarixida ochiq parol qoldirmasdan teamserver ishga tushiradi.",
+          "example": "teamserver 10.10.14.5 \"$TEAM_PASS\""
+        },
+        "en": {
+          "summary": "Starts teamserver using a password variable to avoid shell history exposure.",
+          "example": "teamserver 10.10.14.5 \"$TEAM_PASS\""
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV3XMSZG4EH4F5S5HMC",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Maxsus ishchi katalogda teamserver ishga tushirish",
+        "en": "Start teamserver inside a dedicated workspace directory"
+      },
+      "command": "bash -c 'cd {{FILE}} && teamserver {{IP}} team_password'",
+      "explanation": {
+        "uz": {
+          "summary": "Belgilangan katalogga o'tib, teamserver ishchi fayllarini shu yerda saqlaydi.",
+          "example": "bash -c 'cd /opt/armitage_ws && teamserver 10.10.14.5 team_password'"
+        },
+        "en": {
+          "summary": "Switches to a workspace directory before starting teamserver.",
+          "example": "bash -c 'cd /opt/armitage_ws && teamserver 10.10.14.5 team_password'"
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV40BZ6AN697DJP9GE1",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Vaqtinchalik test paroli bilan teamserver ishga tushirish",
+        "en": "Start teamserver with a lab session password"
+      },
+      "command": "teamserver {{IP}} LabTeamPass123",
+      "explanation": {
+        "uz": {
+          "summary": "Laboratoriya muhiti uchun ko'rsatilgan IP va parol bilan teamserver ochadi.",
+          "example": "teamserver 10.10.14.5 LabTeamPass123"
+        },
+        "en": {
+          "summary": "Launches teamserver on the given IP with a lab password.",
+          "example": "teamserver 10.10.14.5 LabTeamPass123"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV4DXWTW13VD4JNKMEN",
+      "category": "teamserver-startup",
+      "title": {
+        "uz": "Teamserver ishga tushgach 55553-portni tekshirish",
+        "en": "Verify port 55553 listening after starting teamserver"
+      },
+      "command": "teamserver {{IP}} team_password & ss -tulpn | grep 55553",
+      "explanation": {
+        "uz": {
+          "summary": "Teamserver ishga tushganidan so'ng 55553-port tinglanayotganini tekshiradi.",
+          "example": "teamserver 10.10.14.5 team_password & ss -tulpn | grep 55553"
+        },
+        "en": {
+          "summary": "Starts teamserver and checks that port 55553 is bound.",
+          "example": "teamserver 10.10.14.5 team_password & ss -tulpn | grep 55553"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV5JK0FE1H2XJQK2P50",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "Armitage grafik klientini ishga tushirish",
+        "en": "Launch Armitage graphical client"
+      },
+      "command": "armitage",
+      "explanation": {
+        "uz": {
+          "summary": "Armitage interfeysini ochib, teamserver ulanish oynasini ko'rsatadi.",
+          "example": "armitage"
+        },
+        "en": {
+          "summary": "Launches the Armitage UI and displays the connection dialog.",
+          "example": "armitage"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV5W8D86GPYCXS9CFHT",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "Xotira hajmini oshirib Armitage ishga tushirish",
+        "en": "Launch Armitage with increased JVM heap memory"
+      },
+      "command": "bash -c 'sed -i \"s/-Xmx.*/-Xmx2g/\" /usr/share/armitage/armitage 2>/dev/null; armitage'",
+      "explanation": {
+        "uz": {
+          "summary": "Katta sessiya va xost ro'yxatlari bilan ishlash uchun JVM xotirasini sozlaydi.",
+          "example": "bash -c 'sed -i \"s/-Xmx.*/-Xmx2g/\" /usr/share/armitage/armitage 2>/dev/null; armitage'"
+        },
+        "en": {
+          "summary": "Adjusts JVM heap memory before starting Armitage for larger workspaces.",
+          "example": "bash -c 'sed -i \"s/-Xmx.*/-Xmx2g/\" /usr/share/armitage/armitage 2>/dev/null; armitage'"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV60XQSBTHCXDAMAB98",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "Masofaviy teamserver portiga ulanishni tekshirish",
+        "en": "Test TCP reachability to teamserver port 55553"
+      },
+      "command": "nc -zv {{IP}} 55553",
+      "explanation": {
+        "uz": {
+          "summary": "Armitage klienti ulanishidan oldin teamserver porti ochiqligini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Ma'lumot yubormasdan portni tekshiradi."
+            },
+            {
+              "flag": "-v",
+              "desc": "Batafsil natija chiqaradi."
+            }
+          ],
+          "example": "nc -zv 10.10.14.5 55553"
+        },
+        "en": {
+          "summary": "Checks TCP connectivity to teamserver port 55553 before opening the client.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Zero-I/O port check."
+            },
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "nc -zv 10.10.14.5 55553"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV6S91VGN781MSHET2R",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "Armitage chiqishini log fayliga yozib ishga tushirish",
+        "en": "Start Armitage while logging client output to file"
+      },
+      "command": "armitage > {{OUTPUT}} 2>&1",
+      "explanation": {
+        "uz": {
+          "summary": "Klient jarayonidagi diagnostika va xato xabarlarini faylga saqlaydi.",
+          "example": "armitage > armitage_client.log 2>&1"
+        },
+        "en": {
+          "summary": "Captures Armitage client console output and errors into a file.",
+          "example": "armitage > armitage_client.log 2>&1"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV7G1363FFMJ6RVZR80",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "SSH lokal port forward orqali 55553-portga ulanish",
+        "en": "Forward local port 55553 over SSH to teamserver host"
+      },
+      "command": "ssh -L 55553:127.0.0.1:55553 {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Teamserver 55553-portini SSH tunnel orqali lokal xostga yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Lokal port yo'naltirish."
+            }
+          ],
+          "example": "ssh -L 55553:127.0.0.1:55553 10.10.14.5"
+        },
+        "en": {
+          "summary": "Forwards teamserver port 55553 over SSH to the local machine.",
+          "flags": [
+            {
+              "flag": "-L",
+              "desc": "Local port forwarding."
+            }
+          ],
+          "example": "ssh -L 55553:127.0.0.1:55553 10.10.14.5"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV86XFPQG18WCRNRM17",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "Metasploit ma'lumotlar bazasi holatini tekshirish",
+        "en": "Check PostgreSQL service status used by Metasploit/Armitage"
+      },
+      "command": "systemctl status postgresql",
+      "explanation": {
+        "uz": {
+          "summary": "Sessiya va xost ma'lumotlarini saqlovchi PostgreSQL servisini tekshiradi.",
+          "example": "systemctl status postgresql"
+        },
+        "en": {
+          "summary": "Checks the PostgreSQL database service backing Metasploit data.",
+          "example": "systemctl status postgresql"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV8M0M3GHY3N5BZXHJY",
+      "category": "client-and-sessions",
+      "title": {
+        "uz": "X11 yo'naltirish bilan SSH orqali Armitage ochish",
+        "en": "Run Armitage over SSH with X11 forwarding"
+      },
+      "command": "ssh -X {{IP}} armitage",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy xostda Armitage grafik oynasini X11 orqali ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "X11 grafik yo'naltirish."
+            }
+          ],
+          "example": "ssh -X 10.10.14.5 armitage"
+        },
+        "en": {
+          "summary": "Starts Armitage on a remote host and forwards the GUI via X11.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Enable X11 forwarding."
+            }
+          ],
+          "example": "ssh -X 10.10.14.5 armitage"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV9BVXZNH5QYMH88R5D",
+      "category": "diagnostics-and-service",
+      "title": {
+        "uz": "Ishlayotgan teamserver jarayonlarini ko'rish",
+        "en": "List running teamserver processes"
+      },
+      "command": "ps aux | grep -i teamserver",
+      "explanation": {
+        "uz": {
+          "summary": "Tizimda ishlayotgan teamserver jarayonlari va argumentlarini ko'rsatadi.",
+          "example": "ps aux | grep -i teamserver"
+        },
+        "en": {
+          "summary": "Shows active teamserver processes and their command arguments.",
+          "example": "ps aux | grep -i teamserver"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSV9NW97Q33QN74MBHN4",
+      "category": "diagnostics-and-service",
+      "title": {
+        "uz": "55553-portni eshitayotgan soketlarni ko'rish",
+        "en": "Show sockets listening on port 55553"
+      },
+      "command": "ss -tulpn | grep 55553",
+      "explanation": {
+        "uz": {
+          "summary": "Teamserver tinglayotgan TCP soket va jarayon ma'lumotini chiqaradi.",
+          "example": "ss -tulpn | grep 55553"
+        },
+        "en": {
+          "summary": "Displays TCP sockets and process details bound to port 55553.",
+          "example": "ss -tulpn | grep 55553"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSVAPKRBJQ4D6FTDP34B",
+      "category": "diagnostics-and-service",
+      "title": {
+        "uz": "Armitage o'rnatilgan paket va versiyasini tekshirish",
+        "en": "Check installed Armitage package details"
+      },
+      "command": "dpkg -s armitage",
+      "explanation": {
+        "uz": {
+          "summary": "O'rnatilgan armitage paketi versiyasi va holatini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Paket holati haqida ma'lumot."
+            }
+          ],
+          "example": "dpkg -s armitage"
+        },
+        "en": {
+          "summary": "Displays installation status and metadata for the armitage package.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Package status."
+            }
+          ],
+          "example": "dpkg -s armitage"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSVBGP7Z3BRJRJXFTEJ9",
+      "category": "diagnostics-and-service",
+      "title": {
+        "uz": "Java muhiti versiyasini tekshirish",
+        "en": "Check Java runtime version used by Armitage"
+      },
+      "command": "java -version",
+      "explanation": {
+        "uz": {
+          "summary": "Armitage klienti ishlashi uchun zarur Java versiyasini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Java versiyasini chiqaradi."
+            }
+          ],
+          "example": "java -version"
+        },
+        "en": {
+          "summary": "Displays the Java runtime version available for running Armitage.",
+          "flags": [
+            {
+              "flag": "-version",
+              "desc": "Print version."
+            }
+          ],
+          "example": "java -version"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSVCMM5SR3WRPNFWXSHX",
+      "category": "diagnostics-and-service",
+      "title": {
+        "uz": "To'xtab qolgan teamserver jarayonini to'xtatish",
+        "en": "Stop running teamserver process cleanly"
+      },
+      "command": "pkill -f teamserver",
+      "explanation": {
+        "uz": {
+          "summary": "Nomi bo'yicha ishlayotgan teamserver jarayonini yakunlaydi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "To'liq buyruq satri bo'yicha moslashtiradi."
+            }
+          ],
+          "example": "pkill -f teamserver"
+        },
+        "en": {
+          "summary": "Terminates matching teamserver processes by command pattern.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Match full command line."
+            }
+          ],
+          "example": "pkill -f teamserver"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AWSVCN02F629Y4XX7SBSB",
+      "category": "diagnostics-and-service",
+      "title": {
+        "uz": "Teamserver log faylini real vaqtda kuzatish",
+        "en": "Tail teamserver log output in real time"
+      },
+      "command": "tail -f {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Teamserver log fayliga yozilayotgan yangi satrlarni kuzatadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Yangi satrlarni kuzatib boradi."
+            }
+          ],
+          "example": "tail -f teamserver.log"
+        },
+        "en": {
+          "summary": "Follows new lines appended to a teamserver log file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Follow log updates."
+            }
+          ],
+          "example": "tail -f teamserver.log"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}
