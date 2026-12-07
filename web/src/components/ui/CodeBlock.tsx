@@ -10,14 +10,23 @@ import { IconButton } from './IconButton';
 
 // shortcut: no placeholder ({{DOMAIN}}, …) highlighting yet — that needs the
 // placeholder system (SPEC §7, P4). Upgrade once internal/placeholder lands.
-export function CodeBlock({ code, className }: { code: string; className?: string }) {
+export function CodeBlock({
+  code,
+  copyText,
+  className,
+}: {
+  code: string;
+  /** What the copy button puts on the clipboard, if different from the displayed `code`. */
+  copyText?: string;
+  className?: string;
+}) {
   const { t } = useI18n();
   const [state, setState] = useState<'idle' | 'copied' | 'fallback'>('idle');
   const preRef = useRef<HTMLPreElement>(null);
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(copyText ?? code);
       setState('copied');
     } catch {
       const range = document.createRange();

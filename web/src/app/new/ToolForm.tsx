@@ -130,12 +130,18 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
   }
 
   // The install command field grows as you type (Enter adds a line) so a multi-step
-  // sequence (clone, cd, venv, pip install …) can be typed one line at a time; on blur,
-  // and on paste, the lines join into one `&&`-chained command for storage/copy.
+  // sequence (clone, cd, venv, pip install …) can be typed one line at a time. The field
+  // always displays one step per line (even once stored as a single `&&`-chained command,
+  // which is what the tool page and the API store/copy) so it never collapses back to a
+  // single word-wrapped line after blur.
   function autoGrowInstall(el: HTMLTextAreaElement | null) {
     if (!el) return;
     el.style.height = 'auto';
     el.style.height = `${el.scrollHeight}px`;
+  }
+
+  function installDisplayValue(command: string): string {
+    return command.split(' && ').join('\n');
   }
 
   function joinInstallLines(text: string): string {
@@ -407,7 +413,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
                 </Select>
                 <Textarea
                   ref={autoGrowInstall}
-                  value={row.command}
+                  value={installDisplayValue(row.command)}
                   onChange={(e) => {
                     updateInstallRow(i, { command: e.target.value });
                     autoGrowInstall(e.target);
