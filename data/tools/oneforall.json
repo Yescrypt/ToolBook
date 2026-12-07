@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "oneforall",
+    "name": "OneForAll",
+    "section": "recon",
+    "description": {
+      "uz": "Sertifikat shaffofligi, DNS, qidiruv tizimlari va threat-intel manbalaridan subdomenlarni yig'ib, ularni brute-force, DNS-resolve va takeover xavfi bo'yicha tekshiruvchi vosita.",
+      "en": "Collects subdomains from certificate transparency, DNS, search engines and threat-intel sources, then brute-forces, resolves and checks them for takeover risk."
+    },
+    "repo": "https://github.com/shmilylty/OneForAll",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "source",
+        "command": "git clone https://github.com/shmilylty/OneForAll.git && cd OneForAll && pip3 install -r requirements.txt"
+      }
+    ],
+    "tags": []
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9973GRQVG65FHJDYZN0EA0K",
+      "category": "basics",
+      "title": {
+        "uz": "Oddiy subdomen yig'ish",
+        "en": "Basic subdomain collection"
+      },
+      "command": "python3 oneforall.py --target {{DOMAIN}} run",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen uchun standart subdomen yig'ish, DNS-resolve va takeover tekshiruvini bajaradi."
+        },
+        "en": {
+          "summary": "Runs standard subdomain collection, DNS resolution and takeover checking for the given domain."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GSCNPYYQ9FA694M52Y2",
+      "category": "basics",
+      "title": {
+        "uz": "Bir nechta domenni fayldan o'qib ishlatish",
+        "en": "Run against a file of domains"
+      },
+      "command": "python3 oneforall.py --targets domains.txt run",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi barcha domenlar uchun ketma-ket skanerlashni bajaradi."
+        },
+        "en": {
+          "summary": "Runs the scan sequentially for every domain listed in the file."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GT1FE4B4RXRMF8HWY3Q",
+      "category": "basics",
+      "title": {
+        "uz": "Natijani CSV formatida eksport qilish",
+        "en": "Export results as CSV"
+      },
+      "command": "python3 oneforall.py --target {{DOMAIN}} --fmt csv run",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomenlarni CSV formatida saqlaydi (json ham mumkin)."
+        },
+        "en": {
+          "summary": "Saves the found subdomains as CSV (json is also supported)."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GTV9JJENY92V82B3KGX",
+      "category": "basics",
+      "title": {
+        "uz": "Brute-force modulini yoqish",
+        "en": "Enable the brute-force module"
+      },
+      "command": "python3 oneforall.py --target {{DOMAIN}} --brute True run",
+      "explanation": {
+        "uz": {
+          "summary": "Lug'at asosida qo'shimcha subdomenlarni brute-force qilib qidiradi — sekinroq, lekin ko'proq natija beradi."
+        },
+        "en": {
+          "summary": "Adds dictionary-based brute-forcing for extra subdomains — slower but more thorough."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GVJHMHTBKJP14KMAC99",
+      "category": "basics",
+      "title": {
+        "uz": "DNS-resolve bosqichini o'tkazib yuborish",
+        "en": "Skip the DNS resolution step"
+      },
+      "command": "python3 oneforall.py --target {{DOMAIN}} --dns False run",
+      "explanation": {
+        "uz": {
+          "summary": "Topilgan subdomenlarni DNS orqali tasdiqlamasdan tezroq natija chiqaradi."
+        },
+        "en": {
+          "summary": "Skips DNS-verifying the found subdomains for a faster result."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9973GW8MFNWJ39MCKQ96VPD",
+      "category": "basics",
+      "title": {
+        "uz": "Takeover tekshiruvini o'chirish",
+        "en": "Disable the takeover check"
+      },
+      "command": "python3 oneforall.py --target {{DOMAIN}} --takeover False run",
+      "explanation": {
+        "uz": {
+          "summary": "Subdomain takeover tekshiruvini o'tkazib yuborib skanerlashni tezlashtiradi.",
+          "notes": "Natijalar `results/` papkasiga CSV va SQLite ko'rinishida saqlanadi; API kalitlar `config/api.py` faylida."
+        },
+        "en": {
+          "summary": "Speeds up the scan by skipping the subdomain-takeover check.",
+          "notes": "Results are saved to `results/` as CSV and SQLite; API keys go in `config/api.py`."
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}
