@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- 18 thin tools filled out to 5+ commands each: arsenal-ng, assetnote, cymothoa, dradis, mimikatz, obsidian, veil, x8, and the Linux basics at, chgrp, column, comm, hostname, nice, paste, source, strings, umask.
+
 ### Changed
 - Author name is now Omadbek Xusanboyev (Yescrypt) everywhere: source headers, LICENSE, the app footer and About page, installers, the .deb maintainer field and the built-in commands.
 - README: a one-line hook at the top, and the numbers and contents table now include the Linux section (389 tools, 7,700+ commands, 16 sections).
