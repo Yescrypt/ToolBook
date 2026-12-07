@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- The intro is now a ~6-second motion piece with no buttons, played each time ToolBook opens (once per tab session): a counting loader, the pentest phases in giant type over streaming commands, the logo and name with the authorized-use line, then a curtain split into the app. Click or any key skips it; reduced motion turns it off. The language is chosen in the header toggle.
+
 ## [0.1.7] - 2026-12-07
 
 ### Added

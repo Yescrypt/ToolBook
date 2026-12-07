@@ -114,7 +114,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 
 ## Usage
 
-1. Run `toolbook`. On first launch accept the "authorized use only" notice and choose a language.
+1. Run `toolbook`. A short intro plays (click or press any key to skip), then the app opens; switch the language with `UZ / EN` at the top.
 2. Enter a **target** at the top: IP, CIDR, domain, subdomain, URL, or upload a file with one domain per line.
 3. Pick a tool in the sidebar (or press `/` to search), read **Info**, click **Copy** and paste it into your terminal.
 
