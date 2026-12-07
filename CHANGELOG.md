@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- App-like launch: `toolbook start --app` opens a standalone window (Chrome/Chromium/Edge); the .deb adds ToolBook to the Linux application menu with an icon, `toolbook desktop` does the same for user installs, and the Windows Start Menu shortcut opens the app window.
+- Sidebar: Linux and Windows download links above the author links.
+
 ## [0.1.1] - 2026-12-07
 
 ### Added
