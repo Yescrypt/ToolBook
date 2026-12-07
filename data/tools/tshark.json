@@ -138,6 +138,412 @@
       "author": "local",
       "created": "2026-12-03",
       "updated": "2026-12-03"
+    },
+    {
+      "id": "01M9XMPZ0W1VP9X1GJRH3RHQAP",
+      "category": "display-and-fields",
+      "title": {
+        "uz": "Pcap faylini o'qish",
+        "en": "Read a pcap file"
+      },
+      "command": "tshark -r {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Saqlangan trafik faylidagi paketlarni qisqacha ro'yxat qilib chiqaradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "O'qiladigan fayl."
+            }
+          ],
+          "example": "tshark -r capture.pcap"
+        },
+        "en": {
+          "summary": "Prints the packets of a saved capture as a summary list.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "File to read."
+            }
+          ],
+          "example": "tshark -r capture.pcap"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9E2102ZD78MJ6KY6KNDRTP0",
+      "category": "display-and-fields",
+      "title": {
+        "uz": "Bitta IP bo'yicha filtr",
+        "en": "Filter by one IP"
+      },
+      "command": "tshark -r {{FILE}} -Y \"ip.addr=={{IP}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat berilgan IP bilan bog'liq paketlarni ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "Ko'rsatish filtri."
+            }
+          ],
+          "example": "tshark -r capture.pcap -Y \"ip.addr==10.0.0.1\""
+        },
+        "en": {
+          "summary": "Shows only packets involving the given IP.",
+          "flags": [
+            {
+              "flag": "-Y",
+              "desc": "Display filter."
+            }
+          ],
+          "example": "tshark -r capture.pcap -Y \"ip.addr==10.0.0.1\""
+        }
+      },
+      "targets": [
+        "file",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9DHR7DGTFF0RTERJHHB08S9",
+      "category": "display-and-fields",
+      "title": {
+        "uz": "HTTP so'rovlarini chiqarish",
+        "en": "List HTTP requests"
+      },
+      "command": "tshark -r {{FILE}} -Y http.request -T fields -e ip.src -e http.host -e http.request.uri",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir HTTP so'rovning manba IP, host va yo'lini jadval qilib beradi.",
+          "flags": [
+            {
+              "flag": "-T fields",
+              "desc": "Maydonlar chiqishi."
+            },
+            {
+              "flag": "-e",
+              "desc": "Chiqariladigan maydon."
+            }
+          ],
+          "example": "tshark -r capture.pcap -Y http.request -T fields -e ip.src -e http.host -e http.request.uri"
+        },
+        "en": {
+          "summary": "Lists source IP, host and path of every HTTP request.",
+          "flags": [
+            {
+              "flag": "-T fields",
+              "desc": "Field output."
+            },
+            {
+              "flag": "-e",
+              "desc": "Field to print."
+            }
+          ],
+          "example": "tshark -r capture.pcap -Y http.request -T fields -e ip.src -e http.host -e http.request.uri"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9P78JAAN6J4DY1DKVGDWVV4",
+      "category": "display-and-fields",
+      "title": {
+        "uz": "TLS SNI nomlari",
+        "en": "TLS SNI server names"
+      },
+      "command": "tshark -r {{FILE}} -Y tls.handshake.type==1 -T fields -e tls.handshake.extensions_server_name",
+      "explanation": {
+        "uz": {
+          "summary": "Shifrlangan ulanishlarda mijoz qaysi saytga ulanayotganini (SNI) ko'rsatadi.",
+          "example": "tshark -r capture.pcap -Y tls.handshake.type==1 -T fields -e tls.handshake.extensions_server_name"
+        },
+        "en": {
+          "summary": "Shows which site the client connects to (SNI) in encrypted connections.",
+          "example": "tshark -r capture.pcap -Y tls.handshake.type==1 -T fields -e tls.handshake.extensions_server_name"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9AMC5TW19QZYH5AH4AEMD31",
+      "category": "display-and-fields",
+      "title": {
+        "uz": "FTP login va parollari",
+        "en": "FTP usernames and passwords"
+      },
+      "command": "tshark -r {{FILE}} -Y \"ftp.request.command==USER || ftp.request.command==PASS\" -T fields -e ip.dst -e ftp.request.arg",
+      "explanation": {
+        "uz": {
+          "summary": "Shifrlanmagan FTP trafikidagi login va parollarni topadi: nega FTP xavfli ekanini ko'rsatadi.",
+          "example": "tshark -r capture.pcap -Y \"ftp.request.command==USER || ftp.request.command==PASS\" -T fields -e ip.dst -e ftp.request.arg"
+        },
+        "en": {
+          "summary": "Finds usernames and passwords in unencrypted FTP traffic, showing why FTP is unsafe.",
+          "example": "tshark -r capture.pcap -Y \"ftp.request.command==USER || ftp.request.command==PASS\" -T fields -e ip.dst -e ftp.request.arg"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9KHMCBPGCEZZP2K3TMPA89G",
+      "category": "tshark-pipelines",
+      "title": {
+        "uz": "DNS so'rovlarining noyob ro'yxati",
+        "en": "Unique DNS query names"
+      },
+      "command": "tshark -r {{FILE}} -Y \"dns.flags.response==0\" -T fields -e dns.qry.name | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikda so'ralgan barcha domen nomlarini takrorlarsiz chiqaradi.",
+          "example": "tshark -r capture.pcap -Y \"dns.flags.response==0\" -T fields -e dns.qry.name | sort -u"
+        },
+        "en": {
+          "summary": "Lists every domain name queried in the traffic, without repeats.",
+          "example": "tshark -r capture.pcap -Y \"dns.flags.response==0\" -T fields -e dns.qry.name | sort -u"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9SAG71TPKM902TJY8B6M42V",
+      "category": "tshark-pipelines",
+      "title": {
+        "uz": "TCP suhbatlar statistikasi",
+        "en": "TCP conversation statistics"
+      },
+      "command": "tshark -r {{FILE}} -q -z conv,tcp",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi IP juftliklari qancha ma'lumot almashganini jadval qilib beradi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Paketlarni chiqarmaslik."
+            },
+            {
+              "flag": "-z conv,tcp",
+              "desc": "TCP suhbat statistikasi."
+            }
+          ],
+          "example": "tshark -r capture.pcap -q -z conv,tcp"
+        },
+        "en": {
+          "summary": "Shows which IP pairs exchanged how much data.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Do not print packets."
+            },
+            {
+              "flag": "-z conv,tcp",
+              "desc": "TCP conversation stats."
+            }
+          ],
+          "example": "tshark -r capture.pcap -q -z conv,tcp"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9AZ896QC9MPYKA19KY0CAXW",
+      "category": "tshark-pipelines",
+      "title": {
+        "uz": "Protokollar ierarxiyasi",
+        "en": "Protocol hierarchy"
+      },
+      "command": "tshark -r {{FILE}} -q -z io,phs",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikda qaysi protokollar qancha ulushda ekanini ko'rsatadi: tahlilni boshlash uchun yaxshi.",
+          "flags": [
+            {
+              "flag": "-z io,phs",
+              "desc": "Protokol ierarxiyasi."
+            }
+          ],
+          "example": "tshark -r capture.pcap -q -z io,phs"
+        },
+        "en": {
+          "summary": "Shows how much of the traffic each protocol makes up: a good place to start analysis.",
+          "flags": [
+            {
+              "flag": "-z io,phs",
+              "desc": "Protocol hierarchy."
+            }
+          ],
+          "example": "tshark -r capture.pcap -q -z io,phs"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M99SCJDJ550D5PY9J7JQZRPK",
+      "category": "tshark-pipelines",
+      "title": {
+        "uz": "HTTP obyektlarini ajratib olish",
+        "en": "Extract HTTP objects"
+      },
+      "command": "tshark -r {{FILE}} --export-objects http,{{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Trafikdagi HTTP orqali uzatilgan fayllarni (rasm, skript, hujjat) papkaga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--export-objects",
+              "desc": "Obyektlarni eksport qilish."
+            }
+          ],
+          "example": "tshark -r capture.pcap --export-objects http,extracted/"
+        },
+        "en": {
+          "summary": "Saves files transferred over HTTP (images, scripts, documents) into a folder.",
+          "flags": [
+            {
+              "flag": "--export-objects",
+              "desc": "Export objects."
+            }
+          ],
+          "example": "tshark -r capture.pcap --export-objects http,extracted/"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9S3JC9XBJRK02KQBTCJDVHM",
+      "category": "capture-basics",
+      "title": {
+        "uz": "Trafikni faylga yozish",
+        "en": "Capture traffic to a file"
+      },
+      "command": "sudo tshark -i {{IFACE}} -w capture.pcap",
+      "explanation": {
+        "uz": {
+          "summary": "Interfeysdagi trafikni capture.pcap ga yozadi (Ctrl+C bilan to'xtating); keyin -r bilan tahlil qilinadi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interfeys."
+            },
+            {
+              "flag": "-w",
+              "desc": "Yoziladigan fayl."
+            }
+          ],
+          "example": "sudo tshark -i eth0 -w capture.pcap"
+        },
+        "en": {
+          "summary": "Writes the interface's traffic to capture.pcap (stop with Ctrl+C); analyze it later with -r.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Interface."
+            },
+            {
+              "flag": "-w",
+              "desc": "Output file."
+            }
+          ],
+          "example": "sudo tshark -i eth0 -w capture.pcap"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
     }
   ]
 }
