@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Fixed
+- Commands with SNMP OIDs (e.g. `.1.3.6.1.2.1.1.5.0`) were rejected as real IP addresses during JSON import; OIDs are no longer treated as IPs.
+- Commands lost to earlier import errors were refilled for httpie, smbmap, smbclient, dirbuster, snmp-check, braa, dsniff, responder, netsniff-ng and others.
+
 ### Added
 - foremost, yara, rockyou_uzb and tshark pages were empty or thin: now 9-14 explained commands each.
 
