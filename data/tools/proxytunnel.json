@@ -1,0 +1,1160 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "proxytunnel",
+    "name": "proxytunnel",
+    "section": "network",
+    "description": {
+      "uz": "proxytunnel — bu HTTP va HTTPS proksi serverlar orqali ixtiyoriy TCP ulanishlar uchun tunnel qurish va ulanish xatti-harakatini tahlil qilish uchun mo'ljallangan vosita. U lokal va masofaviy proksilarni bog'lash, standalone yoki inetd rejimida ishlash, SSL/TLS shifrlash, NTLM/basic autentifikatsiya hamda maxsus HTTP sarlavhalar/SNI sozlamalarini qo'llab-quvvatlaydi. Xavfsizlik auditi davomida mutaxassislar proksi cheklovlari va marshrutlash qoidalarini tekshirishda foydalanadilar.",
+      "en": "proxytunnel is a TCP-over-HTTP/HTTPS tunneling utility designed to establish tunnels through proxy servers and inspect connection paths. It supports single and chained proxies, standalone or inetd execution, SSL/TLS encryption options, authentication mechanisms, and custom HTTP headers or SNI settings. Security assessors use it to evaluate proxy routing controls and connection handling."
+    },
+    "repo": "https://github.com/proxytunnel/proxytunnel",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install proxytunnel -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "proxy-and-tunneling",
+      "order": 10,
+      "name": {
+        "uz": "Proksi va tunnel sozlamalari",
+        "en": "Proxy and Tunneling"
+      }
+    },
+    {
+      "slug": "tls-and-auth",
+      "order": 20,
+      "name": {
+        "uz": "SSL/TLS va autentifikatsiya",
+        "en": "SSL/TLS and Authentication"
+      }
+    },
+    {
+      "slug": "headers-and-modes",
+      "order": 30,
+      "name": {
+        "uz": "Sarlavhalar, SNI va rejimlari",
+        "en": "Headers, SNI, and Modes"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96AN19GDPG5RT9DWJ1X3K3J",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "Lokal proksi orqali manzilga ulanish",
+        "en": "Connect to destination through local proxy"
+      },
+      "command": "proxytunnel -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal proksi orqali maqsad xost va portga tunnel ochadi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Lokal proksi (host:port)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad manzil (host:port)."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Opens a tunnel to a destination host and port via a local proxy.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Local proxy (host:port)."
+            },
+            {
+              "flag": "-d",
+              "desc": "Destination (host:port)."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19H5HCQJQGPGBQ22BSC",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "Ikki zanjirlangan proksi orqali ulanish",
+        "en": "Chain local and remote proxies to destination"
+      },
+      "command": "proxytunnel -p {{IP}}:{{PORT}} -r proxy2.local:8080 -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal va masofaviy proksi orqali ketma-ket tunnel quradi.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Lokal proksi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Masofaviy proksi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad manzil."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -r proxy2.local:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Builds a multi-hop tunnel through local and remote proxies.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Local proxy."
+            },
+            {
+              "flag": "-r",
+              "desc": "Remote proxy."
+            },
+            {
+              "flag": "-d",
+              "desc": "Destination."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -r proxy2.local:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19HPF30JQ1FC6N2V6GY",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "IPv4 protokoli bilan lokal proksiga ulanish",
+        "en": "Enforce IPv4 connection to local proxy"
+      },
+      "command": "proxytunnel -4 -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal proksi bilan faqat IPv4 ulanishdan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-4",
+              "desc": "IPv4 ulanishni majburlaydi."
+            }
+          ],
+          "example": "proxytunnel -4 -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Forces IPv4 when connecting to the local proxy.",
+          "flags": [
+            {
+              "flag": "-4",
+              "desc": "Enforce IPv4."
+            }
+          ],
+          "example": "proxytunnel -4 -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19HQGB058S5QV52K3YV",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "Standalone daemon rejimida portni tinglash",
+        "en": "Run as standalone daemon listening on port"
+      },
+      "command": "proxytunnel -a {{PORT}} -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan portda daemon sifatida ishlab, proksi orqali yo'naltiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Standalone port yoki manzil:port."
+            },
+            {
+              "flag": "-p",
+              "desc": "Lokal proksi."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsad manzil."
+            }
+          ],
+          "example": "proxytunnel -a 2222 -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Runs as a standalone listener forwarding traffic through a proxy.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Standalone port or addr:port."
+            },
+            {
+              "flag": "-p",
+              "desc": "Local proxy."
+            },
+            {
+              "flag": "-d",
+              "desc": "Destination."
+            }
+          ],
+          "example": "proxytunnel -a 2222 -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19HSVV7KGBHQMCSQ6DF",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "Standalone rejimida aniq manzil va portga bog'lash",
+        "en": "Bind standalone daemon to specific address and port"
+      },
+      "command": "proxytunnel -a {{IP}}:{{PORT}} -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Daemonni muayyan IP va portda ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Manzil:port."
+            }
+          ],
+          "example": "proxytunnel -a 127.0.0.1:2222 -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Binds the standalone listener to a specific address and port.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Address:port."
+            }
+          ],
+          "example": "proxytunnel -a 127.0.0.1:2222 -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19J7WZZXXZ0S53BC5RG",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Klient va lokal proksi orasini SSL shifrlash",
+        "en": "SSL encrypt connection between client and local proxy"
+      },
+      "command": "proxytunnel -E -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Klient va lokal proksi o'rtasidagi ulanishni SSL bilan shifrlaydi.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Klient va lokal proksini SSL shifrlaydi."
+            }
+          ],
+          "example": "proxytunnel -E -p 127.0.0.1:8443 -d example.com:22"
+        },
+        "en": {
+          "summary": "Encrypts the leg between the client and local proxy with SSL.",
+          "flags": [
+            {
+              "flag": "-E",
+              "desc": "Encrypt client-to-proxy."
+            }
+          ],
+          "example": "proxytunnel -E -p 127.0.0.1:8443 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19JNZJ7PNZ8627CR4SC",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "IPv6 protokoli bilan lokal proksiga ulanish",
+        "en": "Enforce IPv6 connection to local proxy"
+      },
+      "command": "proxytunnel -6 -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal proksi bilan faqat IPv6 ulanishdan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-6",
+              "desc": "IPv6 ulanishni majburlaydi."
+            }
+          ],
+          "example": "proxytunnel -6 -p ::1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Forces IPv6 when connecting to the local proxy.",
+          "flags": [
+            {
+              "flag": "-6",
+              "desc": "Enforce IPv6."
+            }
+          ],
+          "example": "proxytunnel -6 -p ::1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19JVXH0N8ZRDMFT2086",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Proksi va maqsad o'rtasida SSL shifrlash",
+        "en": "SSL encrypt traffic between local proxy and destination"
+      },
+      "command": "proxytunnel -e -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal proksi va yakuniy manzil orasidagi ma'lumotlarni SSL bilan shifrlaydi.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Proksi va manzil orasini SSL shifrlaydi."
+            }
+          ],
+          "example": "proxytunnel -e -p 127.0.0.1:8080 -d example.com:443"
+        },
+        "en": {
+          "summary": "Encrypts traffic with SSL between the local proxy and destination.",
+          "flags": [
+            {
+              "flag": "-e",
+              "desc": "Encrypt proxy-to-dest."
+            }
+          ],
+          "example": "proxytunnel -e -p 127.0.0.1:8080 -d example.com:443"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19JXPNBWN6XTPDYFC2Y",
+      "category": "proxy-and-tunneling",
+      "title": {
+        "uz": "inetd rejimida tunnelni ishga tushirish",
+        "en": "Run tunnel in inetd mode"
+      },
+      "command": "proxytunnel -i -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Standart kirish/chiqishni inetd rejimida ulaydi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "inetd rejimida ishlaydi."
+            }
+          ],
+          "example": "proxytunnel -i -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Runs stdin/stdout tunneling suitable for inetd invocation.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "Run from inetd."
+            }
+          ],
+          "example": "proxytunnel -i -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19KBNHD4W34MY0X345T",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Lokal va masofaviy proksi orasini SSL shifrlash",
+        "en": "SSL encrypt traffic between local and remote proxy"
+      },
+      "command": "proxytunnel -X -p {{IP}}:{{PORT}} -r proxy2.local:8443 -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ikki proksi orasidagi ulanishni SSL bilan shifrlaydi.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Proksilar orasini SSL shifrlaydi."
+            }
+          ],
+          "example": "proxytunnel -X -p 127.0.0.1:8080 -r proxy2.local:8443 -d example.com:22"
+        },
+        "en": {
+          "summary": "Encrypts the link between local and remote proxies with SSL.",
+          "flags": [
+            {
+              "flag": "-X",
+              "desc": "Encrypt proxy-to-proxy."
+            }
+          ],
+          "example": "proxytunnel -X -p 127.0.0.1:8080 -r proxy2.local:8443 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19KWKVYE1TZRZYFHREG",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Server SSL sertifikatini tekshirmaslik",
+        "en": "Skip server SSL certificate verification"
+      },
+      "command": "proxytunnel -e -z -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "SSL ulanishda server sertifikatini tekshirmaydi.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Server SSL sertifikatini tekshirmaslik."
+            }
+          ],
+          "example": "proxytunnel -e -z -p 127.0.0.1:8080 -d example.com:443"
+        },
+        "en": {
+          "summary": "Disables server SSL certificate validation during TLS handshake.",
+          "flags": [
+            {
+              "flag": "-z",
+              "desc": "Do not check server cert."
+            }
+          ],
+          "example": "proxytunnel -e -z -p 127.0.0.1:8080 -d example.com:443"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19MAKNQRK01DZBYZGTA",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Proksi autentifikatsiya ma'lumotlari bilan ulanish",
+        "en": "Authenticate to local proxy with credentials"
+      },
+      "command": "proxytunnel -p {{IP}}:{{PORT}} -P user:pass -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal proksi uchun foydalanuvchi va parol uzatadi.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Proksi autentifikatsiya (user:pass)."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -P user:pass -d example.com:22"
+        },
+        "en": {
+          "summary": "Supplies user:pass credentials for local proxy authentication.",
+          "flags": [
+            {
+              "flag": "-P",
+              "desc": "Proxy auth (user:pass)."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -P user:pass -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19MB18CGGF60VACJ08Y",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Parol fayli orqali proksi autentifikatsiyasi",
+        "en": "Authenticate to proxy using credentials file"
+      },
+      "command": "proxytunnel -p {{IP}}:{{PORT}} -F {{FILE}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Autentifikatsiya ma'lumotlarini fayldan o'qiydi.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Autentifikatsiya ma'lumotlari fayli."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -F auth.txt -d example.com:22"
+        },
+        "en": {
+          "summary": "Reads proxy authentication credentials from a file.",
+          "flags": [
+            {
+              "flag": "-F",
+              "desc": "Credentials file."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -F auth.txt -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "file",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19MMFPNDXYTZPWWB3XD",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "NTLM autentifikatsiya va domen bilan ulanish",
+        "en": "Use NTLM authentication with domain"
+      },
+      "command": "proxytunnel -N -t CORP -p {{IP}}:{{PORT}} -P user:pass -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan NTLM domen bilan proksi autentifikatsiyasini bajaradi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "NTLM autentifikatsiya."
+            },
+            {
+              "flag": "-t",
+              "desc": "NTLM domeni."
+            }
+          ],
+          "example": "proxytunnel -N -t CORP -p 127.0.0.1:8080 -P user:pass -d example.com:22"
+        },
+        "en": {
+          "summary": "Performs proxy authentication using NTLM and a target domain.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "NTLM auth."
+            },
+            {
+              "flag": "-t",
+              "desc": "NTLM domain."
+            }
+          ],
+          "example": "proxytunnel -N -t CORP -p 127.0.0.1:8080 -P user:pass -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19MZQY7SMF30NRDQJ5M",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Ishonchli CA sertifikat fayli bilan tekshirish",
+        "en": "Verify server certificate against trusted CA file"
+      },
+      "command": "proxytunnel -e -C {{FILE}} -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan CA sertifikat fayli orqali serverni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Ishonchli CA sertifikat fayli yoki katalogi."
+            }
+          ],
+          "example": "proxytunnel -e -C ca.pem -p 127.0.0.1:8080 -d example.com:443"
+        },
+        "en": {
+          "summary": "Validates server TLS certificate using a specified CA file or path.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Trusted CA cert file/dir."
+            }
+          ],
+          "example": "proxytunnel -e -C ca.pem -p 127.0.0.1:8080 -d example.com:443"
+        }
+      },
+      "targets": [
+        "file",
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19NTPDHQ9Z1YHCSE63S",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Klient SSL sertifikat va kalit fayli bilan ulanish",
+        "en": "Connect using client SSL certificate and key"
+      },
+      "command": "proxytunnel -E -c client.pem -k client.key -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS ulanishda klient sertifikati va maxfiy kalitidan foydalanadi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Klient SSL sertifikat fayli."
+            },
+            {
+              "flag": "-k",
+              "desc": "Klient SSL kalit fayli."
+            }
+          ],
+          "example": "proxytunnel -E -c client.pem -k client.key -p 127.0.0.1:8443 -d example.com:22"
+        },
+        "en": {
+          "summary": "Presents a client SSL certificate and private key during TLS setup.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Client SSL cert."
+            },
+            {
+              "flag": "-k",
+              "desc": "Client SSL key."
+            }
+          ],
+          "example": "proxytunnel -E -c client.pem -k client.key -p 127.0.0.1:8443 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19NZBCM5TNK7QRBCM00",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "Masofaviy proksi autentifikatsiyasi bilan ulanish",
+        "en": "Authenticate to remote proxy in chained setup"
+      },
+      "command": "proxytunnel -p {{IP}}:{{PORT}} -r proxy2.local:8080 -R user:pass -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ikkinchi (masofaviy) proksi uchun autentifikatsiya ma'lumotlarini yuboradi.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Masofaviy proksi auth (user:pass)."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -r proxy2.local:8080 -R user:pass -d example.com:22"
+        },
+        "en": {
+          "summary": "Provides authentication credentials for the remote proxy hop.",
+          "flags": [
+            {
+              "flag": "-R",
+              "desc": "Remote proxy auth (user:pass)."
+            }
+          ],
+          "example": "proxytunnel -p 127.0.0.1:8080 -r proxy2.local:8080 -R user:pass -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19P45DN45TJQKV0Y9SG",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "SNI kengaytmasini o'chirib ulanish",
+        "en": "Disable TLS SNI extension"
+      },
+      "command": "proxytunnel -e -I -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "TLS handshake vaqtida SNI kengaytmasini yubormaydi.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "SNI ni o'chiradi."
+            }
+          ],
+          "example": "proxytunnel -e -I -p 127.0.0.1:8080 -d example.com:443"
+        },
+        "en": {
+          "summary": "Omits the SNI extension during TLS negotiation.",
+          "flags": [
+            {
+              "flag": "-I",
+              "desc": "Disable SNI."
+            }
+          ],
+          "example": "proxytunnel -e -I -p 127.0.0.1:8080 -d example.com:443"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19P4P9VXWFH720KWTMG",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "Maxsus Host sarlavha va SNI ko'rsatish",
+        "en": "Send custom Host header and SNI"
+      },
+      "command": "proxytunnel -o {{DOMAIN}} -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maxsus Host sarlavhasi va SNI qiymatini yuboradi.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Maxsus Host sarlavha/SNI."
+            }
+          ],
+          "example": "proxytunnel -o example.com -p 127.0.0.1:8080 -d example.com:443"
+        },
+        "en": {
+          "summary": "Sets a custom HTTP Host header and TLS SNI value.",
+          "flags": [
+            {
+              "flag": "-o",
+              "desc": "Custom Host header/SNI."
+            }
+          ],
+          "example": "proxytunnel -o example.com -p 127.0.0.1:8080 -d example.com:443"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19P7B1S6HXBE7HXWGJJ",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "Jarayon nomini o'zgartirib ishga tushirish",
+        "en": "Set custom process title"
+      },
+      "command": "proxytunnel -x ssh_tunnel -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Jarayonlar ro'yxatida ko'rinadigan nomni belgilaydi.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Jarayon sarlavhasi."
+            }
+          ],
+          "example": "proxytunnel -x ssh_tunnel -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Sets a custom process title visible in process listings.",
+          "flags": [
+            {
+              "flag": "-x",
+              "desc": "Process title."
+            }
+          ],
+          "example": "proxytunnel -x ssh_tunnel -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19PFGGPJ5GHTKFYJKJF",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "Qo'shimcha HTTP sarlavha bilan ulanish",
+        "en": "Add custom HTTP header to proxy request"
+      },
+      "command": "proxytunnel -H \"X-Custom-Header: value\" -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi so'roviga qo'shimcha HTTP sarlavha qo'shadi.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Qo'shimcha HTTP sarlavha."
+            }
+          ],
+          "example": "proxytunnel -H \"X-Custom-Header: value\" -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Appends an extra HTTP header when negotiating with the proxy.",
+          "flags": [
+            {
+              "flag": "-H",
+              "desc": "Additional HTTP header."
+            }
+          ],
+          "example": "proxytunnel -H \"X-Custom-Header: value\" -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19Q33P684FZVXVSJ4ME",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "Xabarlarni chiqarmasdan (quiet) rejimda ishga tushirish",
+        "en": "Run in quiet mode suppressing messages"
+      },
+      "command": "proxytunnel -q -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ortiqcha diagnostika xabarlarini chiqarmaydi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Xabarlarni yashiradi."
+            }
+          ],
+          "example": "proxytunnel -q -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Suppresses informational status messages during execution.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Suppress messages."
+            }
+          ],
+          "example": "proxytunnel -q -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19QE71RHK99DG51QRHR",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "Batafsil diagnostika xabarlari bilan ishga tushirish",
+        "en": "Run with verbose diagnostic output"
+      },
+      "command": "proxytunnel -v -p {{IP}}:{{PORT}} -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Proksi muzokaralari va ulanish bosqichlarini batafsil chiqaradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil rejim."
+            }
+          ],
+          "example": "proxytunnel -v -p 127.0.0.1:8080 -d example.com:22"
+        },
+        "en": {
+          "summary": "Prints detailed proxy negotiation and connection steps.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose output."
+            }
+          ],
+          "example": "proxytunnel -v -p 127.0.0.1:8080 -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96AN19QEGWJ6TMH6BJTS7N8",
+      "category": "headers-and-modes",
+      "title": {
+        "uz": "Versiyani ko'rsatish va chiqish",
+        "en": "Print version and exit"
+      },
+      "command": "proxytunnel -V",
+      "explanation": {
+        "uz": {
+          "summary": "proxytunnel versiyasini chiqaradi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Versiyani chiqaradi."
+            }
+          ],
+          "example": "proxytunnel -V"
+        },
+        "en": {
+          "summary": "Displays the proxytunnel version and exits.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Print version."
+            }
+          ],
+          "example": "proxytunnel -V"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96APEB1E88H93B46XB1JD7Q",
+      "category": "tls-and-auth",
+      "title": {
+        "uz": "NTLM auth bilan ulanish",
+        "en": "NTLM proxy auth"
+      },
+      "command": "proxytunnel -N -p {{IP}}:{{PORT}} -P user:pass -d {{DOMAIN}}:{{PORT}}",
+      "explanation": {
+        "uz": {
+          "summary": "NTLM autentifikatsiya ishlatadi.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "NTLM auth."
+            }
+          ],
+          "example": "proxytunnel -N -p 127.0.0.1:8080 -P user:pass -d example.com:22"
+        },
+        "en": {
+          "summary": "Uses NTLM authentication.",
+          "flags": [
+            {
+              "flag": "-N",
+              "desc": "NTLM auth."
+            }
+          ],
+          "example": "proxytunnel -N -p 127.0.0.1:8080 -P user:pass -d example.com:22"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

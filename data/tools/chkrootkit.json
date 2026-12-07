@@ -1,0 +1,241 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "chkrootkit",
+    "name": "chkrootkit",
+    "section": "forensics",
+    "description": {
+      "uz": "chkrootkit — bu Linux tizimlarida rootkit belgilari, o'zgartirilgan tizim buyruqlari hamda wtmp/lastlog loglaridagi o'chirilgan yozuvlarni tekshiruvchi tahlil vositasi. U chklastlog, chkwtmp va chkrootkit-daily komponentlari bilan birga ishlash, filtrlash hamda diagnostika parametrlarini qo'llab-quvvatlaydi.",
+      "en": "chkrootkit is a system-inspection utility for scanning host binaries, detecting rootkit indicators, and checking wtmp or lastlog entries for gaps. It supports filtering, alternate root paths, debug output, and accompanying utilities such as chklastlog, chkwtmp, and chkrootkit-daily."
+    },
+    "homepage": "https://www.chkrootkit.org/",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install chkrootkit -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "rootkit-scans",
+      "order": 10,
+      "name": {
+        "uz": "Rootkit skanerlash va filtrlash",
+        "en": "Rootkit Scans and Filtering"
+      }
+    },
+    {
+      "slug": "log-and-path-checks",
+      "order": 20,
+      "name": {
+        "uz": "Log, katalog va yo'l tekshiruvlari",
+        "en": "Log, Root, and Path Checks"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96CQ5MRJ9714H99NBFSMMZ7",
+      "category": "rootkit-scans",
+      "title": {
+        "uz": "Versiya (-V), testlar ro'yxati (-l) va standart skanerlash",
+        "en": "Version (-V), test list (-l), and standard scan"
+      },
+      "command": "chkrootkit -V && chkrootkit -l && chkrootkit > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Versiya, mavjud testlar va asosiy skanerlash natijasini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Versiya."
+            },
+            {
+              "flag": "-l",
+              "desc": "Testlar ro'yxati."
+            }
+          ],
+          "example": "chkrootkit -V && chkrootkit -l && chkrootkit > chkrootkit_out.txt"
+        },
+        "en": {
+          "summary": "Outputs version, available tests, and standard scan results to a file.",
+          "flags": [
+            {
+              "flag": "-V",
+              "desc": "Version."
+            },
+            {
+              "flag": "-l",
+              "desc": "List tests."
+            }
+          ],
+          "example": "chkrootkit -V && chkrootkit -l && chkrootkit > chkrootkit_out.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96CQ5MS5NCQ8PBKN7T11CX4",
+      "category": "rootkit-scans",
+      "title": {
+        "uz": "Filtrlash (-e, -s), NFS/FSTYPE (-n, -T) va debug/expert (-d, -q, -x)",
+        "en": "Filtering (-e, -s), mount skips (-n, -T), and diagnostic modes (-d, -q, -x)"
+      },
+      "command": "chkrootkit -d -x -n -T nfs -e '{{FILE}}' -s 'sshd' > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Istisno fayllar, sniffer filtri, o'tkazib yuboriladigan fayl tizimlari va batafsil rejimni sozlaydi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug."
+            },
+            {
+              "flag": "-x",
+              "desc": "Expert rejimi."
+            },
+            {
+              "flag": "-n",
+              "desc": "NFS o'tkazish."
+            },
+            {
+              "flag": "-T",
+              "desc": "FSTYPE o'tkazish."
+            }
+          ],
+          "example": "chkrootkit -d -x -n -T nfs -e '/tmp/skip' -s 'sshd' > scan.txt"
+        },
+        "en": {
+          "summary": "Configures exclusions, sniffer regex filter, skipped mount types, and diagnostic output.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Debug."
+            },
+            {
+              "flag": "-x",
+              "desc": "Expert mode."
+            },
+            {
+              "flag": "-n",
+              "desc": "Skip NFS."
+            },
+            {
+              "flag": "-T",
+              "desc": "Skip FSTYPE."
+            }
+          ],
+          "example": "chkrootkit -d -x -n -T nfs -e '/tmp/skip' -s 'sshd' > scan.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96CQ5MTK4PM8MYT1VMPZQQC",
+      "category": "log-and-path-checks",
+      "title": {
+        "uz": "Muqobil ildiz (-r), buyruqlar yo'li (-p) va quiet (-q) tekshiruvi",
+        "en": "Alternate root (-r), command path (-p), and quiet scan (-q)"
+      },
+      "command": "chkrootkit -q -r {{FILE}} -p /bin:/sbin:/usr/bin:/usr/sbin",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan ildiz katalogi va tashqi utilitalar yo'li bo'yicha tekshiradi.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet rejimi."
+            },
+            {
+              "flag": "-r",
+              "desc": "Root katalogi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Buyruqlar yo'li."
+            }
+          ],
+          "example": "chkrootkit -q -r /mnt/target -p /bin:/sbin:/usr/bin:/usr/sbin"
+        },
+        "en": {
+          "summary": "Scans a specified root directory using explicit external binary paths.",
+          "flags": [
+            {
+              "flag": "-q",
+              "desc": "Quiet mode."
+            },
+            {
+              "flag": "-r",
+              "desc": "Root dir."
+            },
+            {
+              "flag": "-p",
+              "desc": "Command path."
+            }
+          ],
+          "example": "chkrootkit -q -r /mnt/target -p /bin:/sbin:/usr/bin:/usr/sbin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96CQ5MVRZ8BT20RVNBDSFJX",
+      "category": "log-and-path-checks",
+      "title": {
+        "uz": "chklastlog, chkwtmp va chkrootkit-daily tekshiruvlari",
+        "en": "Run chklastlog, chkwtmp, and chkrootkit-daily checks"
+      },
+      "command": "chklastlog && chkwtmp && chkrootkit-daily",
+      "explanation": {
+        "uz": {
+          "summary": "wtmp va lastlog loglaridagi tafovutlarni hamda rejalashtirilgan tekshiruvni ishga tushiradi.",
+          "example": "chklastlog && chkwtmp && chkrootkit-daily"
+        },
+        "en": {
+          "summary": "Checks wtmp and lastlog discrepancies and runs the scheduled check routine.",
+          "example": "chklastlog && chkwtmp && chkrootkit-daily"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

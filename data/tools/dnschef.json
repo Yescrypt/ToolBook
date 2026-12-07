@@ -1,0 +1,475 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "dnschef",
+    "name": "dnschef",
+    "section": "network",
+    "description": {
+      "uz": "Tarmoq trafigini tahlil qilish, DNS so'rovlarini boshqarish yoki yuqori DNS serverlarga yo'naltirish uchun sozlanuvchi DNS proksi vositasi. U maxsus domenlar yoki yozuv fayllari bilan ishlash, log yuritish hamda TCP/IPv6 rejimlarni qo'llab-quvvatlaydi.",
+      "en": "Configurable DNS proxy for traffic inspection, selective response handling, or upstream forwarding during authorized testing and analysis. Supports fake/true domain lists, record mapping files, logging, and TCP or IPv6 listeners."
+    },
+    "homepage": "https://thesprawl.org/projects/dnschef/",
+    "repo": "https://github.com/iphelix/dnschef",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install -y dnschef"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "listener-and-transport-options",
+      "order": 10,
+      "name": {
+        "uz": "Tinglovchi va transport parametrlari",
+        "en": "Listener and Transport Options"
+      }
+    },
+    {
+      "slug": "record-type-overrides",
+      "order": 10,
+      "name": {
+        "uz": "DNS yozuv turlari sozlamalari",
+        "en": "DNS Record Type Options"
+      }
+    },
+    {
+      "slug": "domain-and-record-mapping",
+      "order": 20,
+      "name": {
+        "uz": "Domen va yozuvlarni xaritalash",
+        "en": "Domain and Record Mapping"
+      }
+    },
+    {
+      "slug": "true-domains-and-transport",
+      "order": 20,
+      "name": {
+        "uz": "Haqiqiy domenlar va transport",
+        "en": "True Domains and Transport"
+      }
+    },
+    {
+      "slug": "logging-and-resolver-tuning",
+      "order": 30,
+      "name": {
+        "uz": "Loglash va resolver sozlamalari",
+        "en": "Logging and Resolver Tuning"
+      }
+    },
+    {
+      "slug": "logging-and-upstream-resolvers",
+      "order": 30,
+      "name": {
+        "uz": "Loglash va yuqori DNS serverlar",
+        "en": "Logging and Upstream Resolvers"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M963ZA81F57M9WEMBJ7V9WDY",
+      "category": "listener-and-transport-options",
+      "title": {
+        "uz": "TCP va IPv6 rejimida sarlavhasiz ishga tushirish (-t, -6, -q)",
+        "en": "Run over TCP and IPv6 in quiet mode (-t, -6, -q)"
+      },
+      "command": "dnschef -t -6 -q -i ::1",
+      "explanation": {
+        "uz": {
+          "summary": "TCP DNS proksini IPv6 rejimida sarlavhasiz ishga tushiradi.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "TCP DNS proksidan foydalanadi."
+            },
+            {
+              "flag": "-6",
+              "desc": "IPv6 rejimida ishlaydi."
+            },
+            {
+              "flag": "-q",
+              "desc": "Sarlavhalarni ko'rsatmaydi."
+            }
+          ],
+          "example": "dnschef -t -6 -q -i ::1"
+        },
+        "en": {
+          "summary": "Runs a TCP DNS proxy in IPv6 mode without banner headers.",
+          "flags": [
+            {
+              "flag": "-t",
+              "desc": "Use TCP DNS proxy."
+            },
+            {
+              "flag": "-6",
+              "desc": "Run in IPv6 mode."
+            },
+            {
+              "flag": "-q",
+              "desc": "Suppress headers."
+            }
+          ],
+          "example": "dnschef -t -6 -q -i ::1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M963ZA81TGH2WKS3P35VXT1W",
+      "category": "listener-and-transport-options",
+      "title": {
+        "uz": "Interfeys va portda DNS proksini ishga tushirish (-i, -p)",
+        "en": "Start DNS proxy on interface and port (-i, -p)"
+      },
+      "command": "dnschef -i {{IP}} -p 5353",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan manzil va portda DNS so'rovlarini qabul qiladi.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "DNS tinglovchi interfeysi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 -p 5353"
+        },
+        "en": {
+          "summary": "Listens for DNS requests on a specified address and port.",
+          "flags": [
+            {
+              "flag": "-i",
+              "desc": "DNS listener interface."
+            },
+            {
+              "flag": "-p",
+              "desc": "Port number for DNS requests."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 -p 5353"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M963ZA82NKRZ36RXFTN9145M",
+      "category": "domain-and-record-mapping",
+      "title": {
+        "uz": "Yozuvlar fayli asosida javoblarni boshqarish (--file)",
+        "en": "Configure DNS responses from a mapping file (--file)"
+      },
+      "command": "dnschef -i {{IP}} --file {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi DOMAIN=IP juftliklari asosida DNS javoblarini qaytaradi.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "DOMAIN=IP juftliklari fayli."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --file records.txt"
+        },
+        "en": {
+          "summary": "Resolves queries according to DOMAIN=IP entries in a mapping file.",
+          "flags": [
+            {
+              "flag": "--file",
+              "desc": "File containing DOMAIN=IP pairs."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --file records.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M963ZA834SEN6CZSS1W997QQ",
+      "category": "domain-and-record-mapping",
+      "title": {
+        "uz": "Tanlangan domenlarni alohida IP bilan qaytarish (--fakedomains, --fakeip)",
+        "en": "Override specific domains with a target IP (--fakedomains, --fakeip)"
+      },
+      "command": "dnschef -i {{IP}} --fakedomains {{DOMAIN}} --fakeip {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan domenlar uchun berilgan IP manzilni qaytaradi.",
+          "flags": [
+            {
+              "flag": "--fakedomains",
+              "desc": "Maxsus qaytariladigan domenlar."
+            },
+            {
+              "flag": "--fakeip",
+              "desc": "A so'rovlari uchun IP manzil."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --fakedomains example.test --fakeip 127.0.0.1"
+        },
+        "en": {
+          "summary": "Returns a specified IP address for listed domains during testing.",
+          "flags": [
+            {
+              "flag": "--fakedomains",
+              "desc": "Comma-separated domains to override."
+            },
+            {
+              "flag": "--fakeip",
+              "desc": "IP address for matching A queries."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --fakedomains example.test --fakeip 127.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9640RN35QEGFBFA8MH234BS",
+      "category": "record-type-overrides",
+      "title": {
+        "uz": "IPv6 AAAA yozuvlarini qaytarish (--fakeipv6)",
+        "en": "Return custom IPv6 AAAA responses (--fakeipv6)"
+      },
+      "command": "dnschef -i {{IP}} --fakeipv6 2001:db8::1",
+      "explanation": {
+        "uz": {
+          "summary": "AAAA so'rovlariga ko'rsatilgan IPv6 manzilni qaytaradi.",
+          "flags": [
+            {
+              "flag": "--fakeipv6",
+              "desc": "AAAA so'rovlari uchun IPv6 manzil."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --fakeipv6 2001:db8::1"
+        },
+        "en": {
+          "summary": "Responds to AAAA queries with a configured IPv6 address.",
+          "flags": [
+            {
+              "flag": "--fakeipv6",
+              "desc": "IPv6 address for matching AAAA queries."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --fakeipv6 2001:db8::1"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9640RN4NXCBQ4QTQR7AG482",
+      "category": "record-type-overrides",
+      "title": {
+        "uz": "MX, CNAME va NS yozuvlarini sozlash (--fakemail, --fakealias, --fakens)",
+        "en": "Configure MX, CNAME, and NS responses (--fakemail, --fakealias, --fakens)"
+      },
+      "command": "dnschef -i {{IP}} --fakemail mail.test.local --fakealias alias.test.local --fakens ns.test.local",
+      "explanation": {
+        "uz": {
+          "summary": "MX, CNAME va NS so'rovlari uchun ko'rsatilgan qiymatlarni qaytaradi.",
+          "flags": [
+            {
+              "flag": "--fakemail",
+              "desc": "MX nomi."
+            },
+            {
+              "flag": "--fakealias",
+              "desc": "CNAME nomi."
+            },
+            {
+              "flag": "--fakens",
+              "desc": "NS nomi."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --fakemail mail.test.local --fakealias alias.test.local --fakens ns.test.local"
+        },
+        "en": {
+          "summary": "Sets custom MX, CNAME, and NS names for matching DNS queries.",
+          "flags": [
+            {
+              "flag": "--fakemail",
+              "desc": "MX name for matching queries."
+            },
+            {
+              "flag": "--fakealias",
+              "desc": "CNAME name for matching queries."
+            },
+            {
+              "flag": "--fakens",
+              "desc": "NS name for matching queries."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --fakemail mail.test.local --fakealias alias.test.local --fakens ns.test.local"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9640RN52AWAMTYJ2V3Y2EB3",
+      "category": "true-domains-and-transport",
+      "title": {
+        "uz": "Tanlangan domenlarni haqiqiy qiymat bilan yechish (--truedomains)",
+        "en": "Resolve selected domains to true values (--truedomains)"
+      },
+      "command": "dnschef -i {{IP}} --truedomains {{DOMAIN}} --fakeip {{IP}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan domenlarni haqiqiy qiymatiga qaytaradi.",
+          "flags": [
+            {
+              "flag": "--truedomains",
+              "desc": "Haqiqiy qiymatda qaytariladigan domenlar."
+            },
+            {
+              "flag": "--fakeip",
+              "desc": "Qolgan A so'rovlari uchun IP."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --truedomains example.com --fakeip 127.0.0.1"
+        },
+        "en": {
+          "summary": "Resolves listed domains to true values while overriding others.",
+          "flags": [
+            {
+              "flag": "--truedomains",
+              "desc": "Domains resolved to true values."
+            },
+            {
+              "flag": "--fakeip",
+              "desc": "IP address for matching A queries."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --truedomains example.com --fakeip 127.0.0.1"
+        }
+      },
+      "targets": [
+        "ip",
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M9640RN6K28NBP22CGFNPPVR",
+      "category": "true-domains-and-transport",
+      "title": {
+        "uz": "TCP proksi va maxsus port bilan ishga tushirish (--tcp, --port)",
+        "en": "Start TCP DNS proxy on a custom port (--tcp, --port)"
+      },
+      "command": "dnschef -i {{IP}} --tcp --port 5353",
+      "explanation": {
+        "uz": {
+          "summary": "DNS so'rovlarini TCP orqali 5353-portda qabul qiladi.",
+          "flags": [
+            {
+              "flag": "--tcp",
+              "desc": "TCP DNS proksi."
+            },
+            {
+              "flag": "--port",
+              "desc": "Tinglash porti."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --tcp --port 5353"
+        },
+        "en": {
+          "summary": "Runs a TCP DNS listener on port 5353.",
+          "flags": [
+            {
+              "flag": "--tcp",
+              "desc": "Use TCP DNS proxy."
+            },
+            {
+              "flag": "--port",
+              "desc": "Port number for DNS requests."
+            }
+          ],
+          "example": "dnschef -i 127.0.0.1 --tcp --port 5353"
+        }
+      },
+      "targets": [
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

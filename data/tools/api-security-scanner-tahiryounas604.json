@@ -1,0 +1,881 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "api-security-scanner-tahiryounas604",
+    "name": "api-security-scanner",
+    "section": "web",
+    "description": {
+      "uz": "api-security-scanner (`tahiryounas604/api-security-scanner`) — bu veb va REST/GraphQL API xavfsizligini tekshirish, endpoint'larni aniqlash, autentifikatsiya, avtorizatsiya, CORS, HTTP metodlar, rate-limit va kirish parametrlarini audit qilish uchun mo'ljallangan xavfsizlik skaneri. Skanerlash jarayonini sozlash, ro'yxatlar (`{{FILE}}`), manzillar (`{{DOMAIN}}`, `{{IP}}`, `{{PORT}}`) va natijalarni (`{{OUTPUT}}`) boshqarish imkonini beradi.",
+      "en": "api-security-scanner (`tahiryounas604/api-security-scanner`) is an API security scanner designed to discover endpoints and audit authentication, authorization, CORS, HTTP methods, rate limiting, headers, and input handling on target APIs. It supports scanning target hosts (`{{DOMAIN}}`, `{{IP}}`, `{{PORT}}`), endpoint/wordlist inputs (`{{FILE}}`), and saving structured scan outputs (`{{OUTPUT}}`)."
+    },
+    "repo": "https://github.com/tahiryounas604/api-security-scanner",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install -y git python3 python3-pip && git clone https://github.com/tahiryounas604/api-security-scanner.git"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "setup-and-cli",
+      "order": 10,
+      "name": {
+        "uz": "O'rnatish, CLI va muhit sozlamalari",
+        "en": "Setup, CLI, and Environment"
+      }
+    },
+    {
+      "slug": "endpoint-and-method-audit",
+      "order": 20,
+      "name": {
+        "uz": "Endpoint, metod va sarlavha auditi",
+        "en": "Endpoint, Method, and Header Audit"
+      }
+    },
+    {
+      "slug": "auth-cors-and-rate-limit",
+      "order": 30,
+      "name": {
+        "uz": "Autentifikatsiya, CORS va rate-limit tekshiruvi",
+        "en": "Authentication, CORS, and Rate-Limit Checks"
+      }
+    },
+    {
+      "slug": "vuln-and-reporting",
+      "order": 40,
+      "name": {
+        "uz": "Zaiflik tahlili, tokenlar va hisobot saqlash",
+        "en": "Vulnerability Checks, Tokens, and Reporting"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96J4R2Y0672BVZ6Q354X47A",
+      "category": "setup-and-cli",
+      "title": {
+        "uz": "Python bog'liqliklarini requirements.txt orqali o'rnatish",
+        "en": "Install Python dependencies from requirements.txt"
+      },
+      "command": "pip3 install -r requirements.txt",
+      "explanation": {
+        "uz": {
+          "summary": "Skaner ishlashi uchun zarur Python paketlarini o'rnatadi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Talablar faylidan o'rnatish."
+            }
+          ],
+          "example": "pip3 install -r requirements.txt"
+        },
+        "en": {
+          "summary": "Installs required Python dependencies listed in requirements.txt.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Install from requirements file."
+            }
+          ],
+          "example": "pip3 install -r requirements.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R2YECH7FVZPJQG5YVYV",
+      "category": "setup-and-cli",
+      "title": {
+        "uz": "Skaner yordam parametrlarini ko'rish va faylga saqlash",
+        "en": "View and save scanner CLI help options"
+      },
+      "command": "python3 scanner.py --help > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skaner buyruq satri argumentlari va yordam ma'lumotini faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Yordam ma'lumotini ko'rsatish."
+            }
+          ],
+          "example": "python3 scanner.py --help > /tmp/api_scanner_help.txt"
+        },
+        "en": {
+          "summary": "Saves CLI help and options to the output file.",
+          "flags": [
+            {
+              "flag": "--help",
+              "desc": "Display help message."
+            }
+          ],
+          "example": "python3 scanner.py --help > /tmp/api_scanner_help.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R2ZP6XS9KQ8G68QPM3N",
+      "category": "setup-and-cli",
+      "title": {
+        "uz": "Loyiha katalogidagi skriptlar va test fayllarini ko'rish",
+        "en": "List repository scripts and test files"
+      },
+      "command": "ls -la > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Loyiha katalogidagi fayllar va modullar ro'yxatini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-la",
+              "desc": "Barcha fayllarni batafsil ko'rsatish."
+            }
+          ],
+          "example": "ls -la > /tmp/api_scanner_files.txt"
+        },
+        "en": {
+          "summary": "Writes detailed listing of repository files to output file.",
+          "flags": [
+            {
+              "flag": "-la",
+              "desc": "List all files with details."
+            }
+          ],
+          "example": "ls -la > /tmp/api_scanner_files.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R2ZR7QBQC8CERMVZ21N",
+      "category": "setup-and-cli",
+      "title": {
+        "uz": "Loyiha test to'plamini (pytest) ishga tushirish va saqlash",
+        "en": "Run project test suite with pytest and save output"
+      },
+      "command": "pytest -v > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha birlik/integratsiya testlarini ishga tushirib natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil test chiqishini ko'rsatish."
+            }
+          ],
+          "example": "pytest -v > /tmp/api_scanner_tests.txt"
+        },
+        "en": {
+          "summary": "Runs verbose test suite and writes results to output file.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Verbose test output."
+            }
+          ],
+          "example": "pytest -v > /tmp/api_scanner_tests.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R2ZSRKXHA78X6BTA0VF",
+      "category": "endpoint-and-method-audit",
+      "title": {
+        "uz": "Domen API manzilini bazaviy xavfsizlik skanerlashdan o'tkazish",
+        "en": "Run baseline API security scan on target domain"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Maqsadli domen API URL manzilini tekshirib natijani chiqish fayliga yozadi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Tekshiriladigan maqsadli URL manzili."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija saqlanadigan fayl yo'li."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_base.txt"
+        },
+        "en": {
+          "summary": "Scans target API URL and saves findings to output file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target base URL to scan."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_base.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R30K6HS4Z6EC4VKJT1A",
+      "category": "endpoint-and-method-audit",
+      "title": {
+        "uz": "IP va port bo'yicha API xizmatini skanerlash",
+        "en": "Scan API service on target IP and port"
+      },
+      "command": "python3 scanner.py -u http://{{IP}}:{{PORT}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ko'rsatilgan IP va portdagi API xizmatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli IP va port URL manzili."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli yo'li."
+            }
+          ],
+          "example": "python3 scanner.py -u http://192.168.1.50:8000 -o /tmp/api_ip_port.txt"
+        },
+        "en": {
+          "summary": "Audits an API endpoint hosted on the specified IP and port.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target IP and port URL."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u http://192.168.1.50:8000 -o /tmp/api_ip_port.txt"
+        }
+      },
+      "targets": [
+        "ip",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R30VF5B2B3D0T9S1WPS",
+      "category": "endpoint-and-method-audit",
+      "title": {
+        "uz": "Endpoint ro'yxati fayli (-w / -f) asosida API yo'llarini qidirish",
+        "en": "Discover and audit API endpoints from wordlist file"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} -w {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan yo'llar/so'zlar fayli asosida API endpoint'larini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Asosiy API URL manzili."
+            },
+            {
+              "flag": "-w",
+              "desc": "Endpoint/so'zlar ro'yxati fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -w /tmp/endpoints.txt -o /tmp/api_endpoints.txt"
+        },
+        "en": {
+          "summary": "Tests candidate API paths from a wordlist file against target URL.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target base API URL."
+            },
+            {
+              "flag": "-w",
+              "desc": "Endpoint wordlist file path."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -w /tmp/endpoints.txt -o /tmp/api_endpoints.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R3145ABS72GYC5PFB8F",
+      "category": "endpoint-and-method-audit",
+      "title": {
+        "uz": "OpenAPI / Swagger yoki API spetsifikatsiya faylini audit qilish",
+        "en": "Audit endpoints defined in an OpenAPI/Swagger or target file"
+      },
+      "command": "python3 scanner.py -f {{FILE}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi API spetsifikatsiyasi yoki maqsadlar ro'yxati bo'yicha tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Kirish spetsifikatsiyasi yoki maqsadlar fayli."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/openapi.json -o /tmp/api_spec_audit.txt"
+        },
+        "en": {
+          "summary": "Audits API endpoints from an input specification or target list file.",
+          "flags": [
+            {
+              "flag": "-f",
+              "desc": "Input specification or target list file."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -f /tmp/openapi.json -o /tmp/api_spec_audit.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R31S6W3EZ8ZF855F9VT",
+      "category": "endpoint-and-method-audit",
+      "title": {
+        "uz": "HTTP metodlarini (GET, POST, PUT, DELETE, PATCH, OPTIONS) tekshirish",
+        "en": "Test allowed and unsafe HTTP methods on API endpoint"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --methods GET,POST,PUT,DELETE,PATCH,OPTIONS -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Endpoint'da ruxsat etilgan va xavfli HTTP metodlar javobini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--methods",
+              "desc": "Tekshiriladigan HTTP metodlar ro'yxati."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com/v1/items --methods GET,POST,PUT,DELETE,PATCH,OPTIONS -o /tmp/api_methods.txt"
+        },
+        "en": {
+          "summary": "Checks responses across HTTP methods on the target endpoint.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--methods",
+              "desc": "Comma-separated HTTP methods to test."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com/v1/items --methods GET,POST,PUT,DELETE,PATCH,OPTIONS -o /tmp/api_methods.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R3243F25ED80KEZXB48",
+      "category": "auth-cors-and-rate-limit",
+      "title": {
+        "uz": "Autentifikatsiyasiz (unauthenticated) kirish imkoniyatini tekshirish",
+        "en": "Check endpoints for missing or weak authentication"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --check-auth -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Token/kalitsiz so'rovlarga javob beruvchi himoyalanmagan endpoint'larni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--check-auth",
+              "desc": "Autentifikatsiya tekshiruvini yoqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_auth.txt"
+        },
+        "en": {
+          "summary": "Tests endpoints for missing or bypassed authentication controls.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--check-auth",
+              "desc": "Enable authentication checks."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_auth.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R32KHAG4DRCRQSQT9SS",
+      "category": "endpoint-and-method-audit",
+      "title": {
+        "uz": "Xavfsizlik sarlavhalari (Security Headers) va ma'lumot oshkorligini tekshirish",
+        "en": "Audit API security headers and information disclosure"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --check-headers -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Javob sarlavhalaridagi xavfsizlik cheklovlari va ortiqcha ma'lumotlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--check-headers",
+              "desc": "Xavfsizlik sarlavhalarini tekshirish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_headers.txt"
+        },
+        "en": {
+          "summary": "Inspects HTTP response headers for missing controls and leaks.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--check-headers",
+              "desc": "Check security headers."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_headers.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R335SN8RKRSDJ94EA88",
+      "category": "auth-cors-and-rate-limit",
+      "title": {
+        "uz": "Rate Limiting va so'rovlar oqimi cheklovlarini tekshirish",
+        "en": "Test API rate-limiting behavior under repeated requests"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --check-ratelimit -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Ketma-ket so'rovlarga javoban rate-limit (429) mexanizmi ishlashini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--check-ratelimit",
+              "desc": "Rate-limit tekshiruvini yoqish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_ratelimit.txt"
+        },
+        "en": {
+          "summary": "Evaluates rate-limiting enforcement across repeated API requests.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--check-ratelimit",
+              "desc": "Enable rate-limit check."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_ratelimit.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R33KHXM909Z7T2S941K",
+      "category": "auth-cors-and-rate-limit",
+      "title": {
+        "uz": "CORS (Cross-Origin Resource Sharing) sozlamalarini tekshirish",
+        "en": "Audit CORS policy and origin reflection on API"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --check-cors -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "CORS sarlavhalari va ruxsatsiz origin'larga javob berish holatini tekshiradi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--check-cors",
+              "desc": "CORS konfiguratsiyasini tekshirish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_cors.txt"
+        },
+        "en": {
+          "summary": "Checks CORS response headers for overly permissive origin policies.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--check-cors",
+              "desc": "Check CORS configuration."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_cors.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R33QNHVREVZ1A51NY0F",
+      "category": "vuln-and-reporting",
+      "title": {
+        "uz": "Kirish parametrlari va payload zaifliklarini tekshirish",
+        "en": "Audit API parameters and input handling for common flaws"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --check-vulns -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "API parametrlaridagi potensial zaiflik belgilarini tekshirib natijani saqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--check-vulns",
+              "desc": "Zaiflik tekshiruvlarini ishga tushirish."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_vulns.txt"
+        },
+        "en": {
+          "summary": "Runs vulnerability checks against API inputs and saves findings.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--check-vulns",
+              "desc": "Run vulnerability checks."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com -o /tmp/api_vulns.txt"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "attack",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R34AXPCQEXNVHJKATVZ",
+      "category": "vuln-and-reporting",
+      "title": {
+        "uz": "Skanerlash hisobotini JSON formatida faylga eksport qilish",
+        "en": "Export API scan results in JSON format to output file"
+      },
+      "command": "python3 scanner.py -u https://{{DOMAIN}} --format json -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash natijalarini JSON ko'rinishida faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Maqsadli API URL."
+            },
+            {
+              "flag": "--format",
+              "desc": "Hisobot formati (json)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Chiqish fayli."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com --format json -o /tmp/api_report.json"
+        },
+        "en": {
+          "summary": "Exports API assessment results as JSON to the target file.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Target API URL."
+            },
+            {
+              "flag": "--format",
+              "desc": "Output format (json)."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file path."
+            }
+          ],
+          "example": "python3 scanner.py -u https://api.example.com --format json -o /tmp/api_report.json"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96J4R34KM1CB7CQ3KVREPNM",
+      "category": "vuln-and-reporting",
+      "title": {
+        "uz": "Natija faylini saralab muhim topilmalarni ajratish",
+        "en": "Filter saved scan output for high-severity findings"
+      },
+      "command": "grep -iE \"high|critical|vuln|cors|auth\" {{FILE}} > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Skanerlash natijasidan muhim xavfsizlik topilmalarini ajratib faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Katta-kichik harflarni farqlamasdan kengaytirilgan regex qidiruvi."
+            }
+          ],
+          "example": "grep -iE \"high|critical|vuln|cors|auth\" /tmp/api_base.txt > /tmp/api_high_findings.txt"
+        },
+        "en": {
+          "summary": "Extracts key findings from a saved scan report into output file.",
+          "flags": [
+            {
+              "flag": "-iE",
+              "desc": "Case-insensitive extended regex search."
+            }
+          ],
+          "example": "grep -iE \"high|critical|vuln|cors|auth\" /tmp/api_base.txt > /tmp/api_high_findings.txt"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

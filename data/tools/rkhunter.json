@@ -1,0 +1,563 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "rkhunter",
+    "name": "rkhunter",
+    "section": "forensics",
+    "description": {
+      "uz": "rkhunter (Rootkit Hunter) — bu tizimdagi rootkitlar, backdoorlar, snifferlar va zaiflik izlarini skanerlash vositasi. U SHA256 xesh o'zgarishlari, yashirin fayllar, yadro modullaridagi shubhali satrlar va fayl ruxsatlarini tekshiradi hamda bazani yangilash, loglarni boshqarish va ma'lum testlarni yoqish/o'chirish imkonini beradi.",
+      "en": "rkhunter (Rootkit Hunter) is a host-integrity scanner that checks for known and unknown rootkits, backdoors, sniffers, and exploit indicators. It inspects SHA256 hash changes, hidden files, suspicious kernel-module strings, and permissions while supporting database updates, log handling, and selective test execution."
+    },
+    "homepage": "https://rkhunter.sourceforge.net/",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install rkhunter -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "selective-tests-and-output",
+      "order": 10,
+      "name": {
+        "uz": "Tanlanma testlar va chiqish",
+        "en": "Selective Tests and Output"
+      }
+    },
+    {
+      "slug": "system-checks",
+      "order": 10,
+      "name": {
+        "uz": "Tizimni tekshirish va testlar",
+        "en": "System Checks and Tests"
+      }
+    },
+    {
+      "slug": "database-and-logs",
+      "order": 20,
+      "name": {
+        "uz": "Baza, xesh va log boshqaruvi",
+        "en": "Database, Hashes, and Logs"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M96DJX31GESPPVWW4452HM7D",
+      "category": "system-checks",
+      "title": {
+        "uz": "Asosiy tizim tekshiruvini (--check) tugma bosmasdan (--sk) ishga tushirish",
+        "en": "Run system check (--check) skipping keypress prompts (--sk)"
+      },
+      "command": "rkhunter --check --sk -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mahalliy tizimni tekshiradi va logni ko'rsatilgan faylga yozadi.",
+          "flags": [
+            {
+              "flag": "--check",
+              "desc": "Mahalliy tizimni tekshirish."
+            },
+            {
+              "flag": "--sk",
+              "desc": "Har testdan keyin tugma kutmaslik."
+            },
+            {
+              "flag": "-l",
+              "desc": "Log fayli."
+            }
+          ],
+          "example": "rkhunter --check --sk -l /tmp/rkhunter.log"
+        },
+        "en": {
+          "summary": "Checks the local system without waiting for keypresses and writes a log.",
+          "flags": [
+            {
+              "flag": "--check",
+              "desc": "Check local system."
+            },
+            {
+              "flag": "--sk",
+              "desc": "Skip keypress after each test."
+            },
+            {
+              "flag": "-l",
+              "desc": "Log file."
+            }
+          ],
+          "example": "rkhunter --check --sk -l /tmp/rkhunter.log"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DJX31ZBX3B6AJD0V52EM6",
+      "category": "system-checks",
+      "title": {
+        "uz": "Konfiguratsiyani tekshirish (--config-check) va mavjud testlarni ro'yxatlash (--list)",
+        "en": "Verify configuration (--config-check) and list available tests (--list)"
+      },
+      "command": "rkhunter --config-check && rkhunter --list tests > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Konfiguratsiya faylini tekshiradi va testlar ro'yxatini faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--config-check",
+              "desc": "Konfiguratsiyani tekshirib chiqish."
+            },
+            {
+              "flag": "--list",
+              "desc": "Mavjud elementlar ro'yxatini chiqarish."
+            }
+          ],
+          "example": "rkhunter --config-check && rkhunter --list tests > /tmp/tests.txt"
+        },
+        "en": {
+          "summary": "Checks configuration syntax and saves available test names to a file.",
+          "flags": [
+            {
+              "flag": "--config-check",
+              "desc": "Check configuration file."
+            },
+            {
+              "flag": "--list",
+              "desc": "List available items."
+            }
+          ],
+          "example": "rkhunter --config-check && rkhunter --list tests > /tmp/tests.txt"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DJX32JP1Q9RM8VCQKA5W3",
+      "category": "system-checks",
+      "title": {
+        "uz": "Faqat ogohlantirishlarni (--rwo) va xesh funksiyasini (--hash) sozlab tekshirish",
+        "en": "Report warnings only (--rwo) with selected hash function (--hash)"
+      },
+      "command": "rkhunter --check --sk --rwo --hash SHA256 -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "SHA256 xesh bilan tekshirib, faqat ogohlantirish xabarlarini chiqaradi.",
+          "flags": [
+            {
+              "flag": "--rwo",
+              "desc": "Faqat ogohlantirishlarni ko'rsatish."
+            },
+            {
+              "flag": "--hash",
+              "desc": "Fayl xesh funksiyasi."
+            }
+          ],
+          "example": "rkhunter --check --sk --rwo --hash SHA256 -l /tmp/warnings.log"
+        },
+        "en": {
+          "summary": "Runs checks using SHA256 and outputs warning messages only.",
+          "flags": [
+            {
+              "flag": "--rwo",
+              "desc": "Show warnings only."
+            },
+            {
+              "flag": "--hash",
+              "desc": "File hash function."
+            }
+          ],
+          "example": "rkhunter --check --sk --rwo --hash SHA256 -l /tmp/warnings.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DJX32NBHTTT2MX1K6CZXV",
+      "category": "database-and-logs",
+      "title": {
+        "uz": "Lock faylini olib tashlash (--unlock) va cron rejimida (--cronjob) tekshirish",
+        "en": "Remove lock (--unlock) and run in cron mode (--cronjob)"
+      },
+      "command": "rkhunter --unlock && rkhunter --cronjob -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qolgan lock faylini tozalaydi va interaktiv so'rovlarsiz tekshiruv o'tkazadi.",
+          "flags": [
+            {
+              "flag": "--unlock",
+              "desc": "Lock faylini o'chirish."
+            },
+            {
+              "flag": "--cronjob",
+              "desc": "Cron rejimi (-c, --sk, --nocolors)."
+            }
+          ],
+          "example": "rkhunter --unlock && rkhunter --cronjob -l /tmp/cron_rk.log"
+        },
+        "en": {
+          "summary": "Clears any stale lock file and runs non-interactive checks.",
+          "flags": [
+            {
+              "flag": "--unlock",
+              "desc": "Remove lock file."
+            },
+            {
+              "flag": "--cronjob",
+              "desc": "Cron job mode."
+            }
+          ],
+          "example": "rkhunter --unlock && rkhunter --cronjob -l /tmp/cron_rk.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DJX32Y2MQQQ5H6WB5AHHP",
+      "category": "database-and-logs",
+      "title": {
+        "uz": "Bazani yangilash (--update) va fayl xossalari bazasini yangilash (--propupd)",
+        "en": "Update databases (--update) and file properties (--propupd)"
+      },
+      "command": "rkhunter --update && rkhunter --propupd {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Imzo bazalarini yangilaydi va ko'rsatilgan fayl yoki paket uchun xossalar bazasini yangilaydi.",
+          "flags": [
+            {
+              "flag": "--update",
+              "desc": "Baza fayllarini yangilash."
+            },
+            {
+              "flag": "--propupd",
+              "desc": "Fayl xossalari bazasini yangilash."
+            }
+          ],
+          "example": "rkhunter --update && rkhunter --propupd /usr/bin/ssh"
+        },
+        "en": {
+          "summary": "Updates signature databases and refreshes file properties for a target entry.",
+          "flags": [
+            {
+              "flag": "--update",
+              "desc": "Update database files."
+            },
+            {
+              "flag": "--propupd",
+              "desc": "Update file properties database."
+            }
+          ],
+          "example": "rkhunter --update && rkhunter --propupd /usr/bin/ssh"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DK6YABMQG4VNZSWZ3H76A",
+      "category": "system-checks",
+      "title": {
+        "uz": "To'liq tizim tekshiruvi (--check) va tugma o'tkazish (--sk)",
+        "en": "Full system check (--check) skipping keypresses (--sk)"
+      },
+      "command": "rkhunter --check --sk --nocolors -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Mahalliy tizimni rangsiz rejimda tekshiradi va logni faylga saqlaydi.",
+          "flags": [
+            {
+              "flag": "--check",
+              "desc": "Tizimni tekshirish."
+            },
+            {
+              "flag": "--sk",
+              "desc": "Tugma kutmaslik."
+            },
+            {
+              "flag": "--nocolors",
+              "desc": "Rangsiz chiqish."
+            }
+          ],
+          "example": "rkhunter --check --sk --nocolors -l /tmp/rk_full.log"
+        },
+        "en": {
+          "summary": "Checks the local system with plain output and logs results to a file.",
+          "flags": [
+            {
+              "flag": "--check",
+              "desc": "Check local system."
+            },
+            {
+              "flag": "--sk",
+              "desc": "Skip keypress."
+            },
+            {
+              "flag": "--nocolors",
+              "desc": "No color output."
+            }
+          ],
+          "example": "rkhunter --check --sk --nocolors -l /tmp/rk_full.log"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DK6YAEVACRKKNSJ01YJBV",
+      "category": "selective-tests-and-output",
+      "title": {
+        "uz": "Muayyan testlarni yoqish (--enable) va o'chirish (--disable)",
+        "en": "Enable (--enable) and disable (--disable) specific tests"
+      },
+      "command": "rkhunter --check --sk --enable trojans,hashes --disable suspscan,hidden_procs -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan testlarni ishga tushirib, ayrimlarini vaqtincha o'chiradi.",
+          "flags": [
+            {
+              "flag": "--enable",
+              "desc": "Testlarni yoqish."
+            },
+            {
+              "flag": "--disable",
+              "desc": "Testlarni o'chirish."
+            }
+          ],
+          "example": "rkhunter --check --sk --enable trojans,hashes --disable suspscan -l /tmp/rk_sel.log"
+        },
+        "en": {
+          "summary": "Runs selected tests while skipping specified checks.",
+          "flags": [
+            {
+              "flag": "--enable",
+              "desc": "Enable tests."
+            },
+            {
+              "flag": "--disable",
+              "desc": "Disable tests."
+            }
+          ],
+          "example": "rkhunter --check --sk --enable trojans,hashes --disable suspscan -l /tmp/rk_sel.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DK6YAF18VY09XH6VSAP0E",
+      "category": "selective-tests-and-output",
+      "title": {
+        "uz": "Faqat ogohlantirishlar (--rwo), xesh (--hash) va syslog (--syslog)",
+        "en": "Warnings only (--rwo), hash selection (--hash), and syslog (--syslog)"
+      },
+      "command": "rkhunter --check --sk --rwo --hash SHA256 --syslog -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "SHA256 xesh bilan tekshirib, ogohlantirishlarni chiqaradi va syslog'ga yozadi.",
+          "flags": [
+            {
+              "flag": "--rwo",
+              "desc": "Faqat ogohlantirishlar."
+            },
+            {
+              "flag": "--hash",
+              "desc": "Xesh algoritmi."
+            },
+            {
+              "flag": "--syslog",
+              "desc": "Syslog'ga yozish."
+            }
+          ],
+          "example": "rkhunter --check --sk --rwo --hash SHA256 --syslog -l /tmp/rk_warn.log"
+        },
+        "en": {
+          "summary": "Uses SHA256 hashes, displays warnings only, and logs to syslog.",
+          "flags": [
+            {
+              "flag": "--rwo",
+              "desc": "Warnings only."
+            },
+            {
+              "flag": "--hash",
+              "desc": "Hash algorithm."
+            },
+            {
+              "flag": "--syslog",
+              "desc": "Log to syslog."
+            }
+          ],
+          "example": "rkhunter --check --sk --rwo --hash SHA256 --syslog -l /tmp/rk_warn.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DK6YAZRRAJWMKSR35MZKJ",
+      "category": "database-and-logs",
+      "title": {
+        "uz": "Bazani yangilash (--update), paket menejeri (--pkgmgr) va propupd (--propupd)",
+        "en": "Update DB (--update), package manager (--pkgmgr), and properties (--propupd)"
+      },
+      "command": "rkhunter --update && rkhunter --pkgmgr DPKG --propupd {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Imzo bazasini yangilaydi va DPKG ma'lumotlari asosida fayl xossalarini yangilaydi.",
+          "flags": [
+            {
+              "flag": "--update",
+              "desc": "Bazani yangilash."
+            },
+            {
+              "flag": "--pkgmgr",
+              "desc": "Paket menejeri."
+            },
+            {
+              "flag": "--propupd",
+              "desc": "Xossalar bazasini yangilash."
+            }
+          ],
+          "example": "rkhunter --update && rkhunter --pkgmgr DPKG --propupd /usr/bin/sudo"
+        },
+        "en": {
+          "summary": "Updates signatures and refreshes file properties using DPKG.",
+          "flags": [
+            {
+              "flag": "--update",
+              "desc": "Update DB."
+            },
+            {
+              "flag": "--pkgmgr",
+              "desc": "Package manager."
+            },
+            {
+              "flag": "--propupd",
+              "desc": "Update properties DB."
+            }
+          ],
+          "example": "rkhunter --update && rkhunter --pkgmgr DPKG --propupd /usr/bin/sudo"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M96DK6YBF1QF1WY1VDVPF6Y6",
+      "category": "database-and-logs",
+      "title": {
+        "uz": "Lock faylini olib tashlash (--unlock) va cron rejimida (--cronjob) ishga tushirish",
+        "en": "Unlock (--unlock) and run in cronjob mode (--cronjob)"
+      },
+      "command": "rkhunter --unlock && rkhunter --cronjob --nomow -l {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Lock faylini tozalaydi va pochta ogohlantirishisiz cron tekshiruvini bajaradi.",
+          "flags": [
+            {
+              "flag": "--unlock",
+              "desc": "Lock'ni o'chirish."
+            },
+            {
+              "flag": "--cronjob",
+              "desc": "Cron rejimi."
+            },
+            {
+              "flag": "--nomow",
+              "desc": "Ogohlantirishda xat yubormaslik."
+            }
+          ],
+          "example": "rkhunter --unlock && rkhunter --cronjob --nomow -l /tmp/rk_cron.log"
+        },
+        "en": {
+          "summary": "Removes stale lock files and runs non-interactive checks without mail alerts.",
+          "flags": [
+            {
+              "flag": "--unlock",
+              "desc": "Remove lock file."
+            },
+            {
+              "flag": "--cronjob",
+              "desc": "Cron mode."
+            },
+            {
+              "flag": "--nomow",
+              "desc": "No mail on warning."
+            }
+          ],
+          "example": "rkhunter --unlock && rkhunter --cronjob --nomow -l /tmp/rk_cron.log"
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}

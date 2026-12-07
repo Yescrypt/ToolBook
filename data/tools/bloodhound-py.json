@@ -1,0 +1,1628 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "bloodhound-py",
+    "name": "BloodHound.py",
+    "section": "ad",
+    "description": {
+      "uz": "BloodHound.py (buyrug'i: bloodhound-python) — bu Impacket kutubxonasi asosida yozilgan Python 3 vositasi bo'lib, Active Directory muhitidan ma'lumotlarni yig'ish va ularni BloodHound tizimiga uzatish uchun mo'ljallangan. Vosita LDAP/LDAPS, SMB va Kerberos/NTLM autentifikatsiya usullari orqali domen foydalanuvchilari, guruhlari, ACL ruxsatlari, sessiyalar, mahalliy administratorlar hamda domen ishonchlari (trusts) haqida ma'lumot to'playdi. Pentesterlar va xavfsizlik mutaxassislari yig'ilgan JSON yoki ZIP fayllarni BloodHound'ga yuklab, domen ichidagi yashirin hujum yo'llarini (attack paths) va imtiyoz oshirish nuqtalarini tahlil qilishlari mumkin.",
+      "en": "BloodHound.py (CLI: bloodhound-python) is a Python 3 ingestor built on Impacket that collects Active Directory data for BloodHound. Using LDAP/LDAPS, SMB, and Kerberos or NTLM authentication, it enumerates users, groups, sessions, local admins, ACLs, and domain trusts. Security analysts and penetration testers import the resulting JSON or ZIP files into BloodHound to map attack paths and identify privilege escalation opportunities."
+    },
+    "repo": "https://github.com/dirkjanm/BloodHound.py",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install bloodhound.py -y"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "collection-methods",
+      "order": 10,
+      "name": {
+        "uz": "Yig'ish usullari (Collection Methods)",
+        "en": "Collection Methods"
+      }
+    },
+    {
+      "slug": "help-and-collection-methods",
+      "order": 10,
+      "name": {
+        "uz": "Yordam va yig'ish usullari",
+        "en": "Help and Collection Methods"
+      }
+    },
+    {
+      "slug": "authentication",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya usullari",
+        "en": "Authentication Methods"
+      }
+    },
+    {
+      "slug": "authentication-and-dns",
+      "order": 20,
+      "name": {
+        "uz": "Autentifikatsiya va DNS sozlamalari",
+        "en": "Authentication and DNS Options"
+      }
+    },
+    {
+      "slug": "dns-and-dc-routing",
+      "order": 30,
+      "name": {
+        "uz": "DNS, DC va Global Catalog sozlamalari",
+        "en": "DNS, DC, and Global Catalog Routing"
+      }
+    },
+    {
+      "slug": "output-and-performance",
+      "order": 30,
+      "name": {
+        "uz": "Chiqish fayllari va unumdorlik",
+        "en": "Output and Performance"
+      }
+    },
+    {
+      "slug": "ldap-security",
+      "order": 40,
+      "name": {
+        "uz": "LDAPS va LDAP Channel Binding",
+        "en": "LDAPS and LDAP Channel Binding"
+      }
+    },
+    {
+      "slug": "scoping-and-performance",
+      "order": 50,
+      "name": {
+        "uz": "Filtrlash, kesh va unumdorlik",
+        "en": "Scoping, Caching, and Performance"
+      }
+    },
+    {
+      "slug": "output-and-debugging",
+      "order": 60,
+      "name": {
+        "uz": "Chiqish fayllari va diagnostika",
+        "en": "Output Formatting and Debugging"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M967RTH85YV6CQP2S0V78PJ0",
+      "category": "help-and-collection-methods",
+      "title": {
+        "uz": "Yordam menyusini ko'rsatish",
+        "en": "Display help menu"
+      },
+      "command": "bloodhound-python -h",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud flaglar va collection method'lar ro'yxatini chiqaradi. Sintaksisni tekshirishda kerak.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Yordam ma'lumotini ko'rsatadi."
+            }
+          ],
+          "example": "bloodhound-python -h"
+        },
+        "en": {
+          "summary": "Prints available options and collection methods. Useful for checking command syntax.",
+          "flags": [
+            {
+              "flag": "-h",
+              "desc": "Shows help message."
+            }
+          ],
+          "example": "bloodhound-python -h"
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTH8KJ5PN33GQ5S7M8D0",
+      "category": "help-and-collection-methods",
+      "title": {
+        "uz": "Standart ma'lumotlarni yig'ish",
+        "en": "Collect default Active Directory data"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Group, LocalAdmin, Session va Trusts ma'lumotlarini yig'adi. Asosiy domen tahlili uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Domen foydalanuvchisi."
+            },
+            {
+              "flag": "-p",
+              "desc": "Foydalanuvchi paroli."
+            },
+            {
+              "flag": "-d",
+              "desc": "Maqsadli domen."
+            },
+            {
+              "flag": "-c",
+              "desc": "Yig'ish usuli (Default)."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Password123' -d example.com -c Default"
+        },
+        "en": {
+          "summary": "Collects Group, LocalAdmin, Session, and Trusts data. Standard starting point for domain mapping.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Domain username."
+            },
+            {
+              "flag": "-p",
+              "desc": "User password."
+            },
+            {
+              "flag": "-d",
+              "desc": "Target domain."
+            },
+            {
+              "flag": "-c",
+              "desc": "Collection method (Default)."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Password123' -d example.com -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTH9TPTZJ480CRP3M08B",
+      "category": "help-and-collection-methods",
+      "title": {
+        "uz": "Faqat DC orqali yig'ish (kompyuterlarga ulanmasdan)",
+        "en": "Collect DC-only data without computer connections"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c DCOnly",
+      "explanation": {
+        "uz": {
+          "summary": "Ishchi stansiyalarga ulanmasdan faqat Domain Controller'dan LDAP ma'lumotlarini oladi. Tarmoq shovqinini kamaytirish uchun qulay.",
+          "flags": [
+            {
+              "flag": "-c DCOnly",
+              "desc": "Kompyuter sessiyalarisiz faqat DC ma'lumotlarini yig'adi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Pass123' -d example.com -c DCOnly"
+        },
+        "en": {
+          "summary": "Queries only the Domain Controller without connecting to workstations. Helps reduce network noise.",
+          "flags": [
+            {
+              "flag": "-c DCOnly",
+              "desc": "Collects data from DC without computer connections."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Pass123' -d example.com -c DCOnly"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHAWVMPKCNAWXY3B9W5",
+      "category": "help-and-collection-methods",
+      "title": {
+        "uz": "ACL va ObjectProps ma'lumotlarini yig'ish",
+        "en": "Collect ACL and ObjectProps data"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c ACL,ObjectProps",
+      "explanation": {
+        "uz": {
+          "summary": "Ob'ektlar ruxsatlari (ACL) va xususiyatlarini yig'adi. Ruxsatlar orqali imtiyoz oshirish yo'llarini topishda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-c ACL,ObjectProps",
+              "desc": "ACL va ob'ekt xususiyatlarini birga yig'adi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Pass123' -d example.com -c ACL,ObjectProps"
+        },
+        "en": {
+          "summary": "Collects access control lists and object properties. Useful for identifying permission-based escalation paths.",
+          "flags": [
+            {
+              "flag": "-c ACL,ObjectProps",
+              "desc": "Collects both ACLs and object properties."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Pass123' -d example.com -c ACL,ObjectProps"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHB0F0VRW06AQR2ER37",
+      "category": "authentication-and-dns",
+      "title": {
+        "uz": "NTLM hash orqali autentifikatsiya qilish",
+        "en": "Authenticate using NTLM hashes"
+      },
+      "command": "bloodhound-python -u {{USER}} --hashes {{PASSLIST}} -d {{DOMAIN}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Ochiq parol o'rniga LM:NTLM hash yordamida autentifikatsiya qiladi. Hash qo'lga kiritilganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--hashes",
+              "desc": "LM:NTLM hash qiymati."
+            }
+          ],
+          "example": "bloodhound-python -u admin --hashes aad3b435b51404eeaad3b435b51404ee:8846f7eaee8fb117ad06bdd830b7586c -d example.com -c Default"
+        },
+        "en": {
+          "summary": "Authenticates using LM:NTLM hashes instead of a plaintext password. Used when credential hashes are available.",
+          "flags": [
+            {
+              "flag": "--hashes",
+              "desc": "LM:NTLM hash pair."
+            }
+          ],
+          "example": "bloodhound-python -u admin --hashes aad3b435b51404eeaad3b435b51404ee:8846f7eaee8fb117ad06bdd830b7586c -d example.com -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHBC822F1XYE63QJ2YZ",
+      "category": "help-and-collection-methods",
+      "title": {
+        "uz": "To'liq ma'lumot yig'ish (LoggedOn dan tashqari)",
+        "en": "Collect All supported data except LoggedOn"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c All",
+      "explanation": {
+        "uz": {
+          "summary": "LoggedOn dan tashqari barcha qo'llab-quvvatlanadigan metodlar bo'yicha ma'lumot to'playdi. To'liq audit uchun qo'llaniladi.",
+          "flags": [
+            {
+              "flag": "-c All",
+              "desc": "LoggedOn dan tashqari barcha metodlarni faollashtiradi."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Pass123' -d example.com -c All"
+        },
+        "en": {
+          "summary": "Runs all collection methods except LoggedOn. Used for broad domain enumeration.",
+          "flags": [
+            {
+              "flag": "-c All",
+              "desc": "Enables all methods except LoggedOn."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Pass123' -d example.com -c All"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHC0F7STR3MXWKF4Z84",
+      "category": "authentication-and-dns",
+      "title": {
+        "uz": "Kerberos ccache va LDAPS orqali yig'ish",
+        "en": "Collect using Kerberos ccache and LDAPS"
+      },
+      "command": "bloodhound-python -k -no-pass --use-ldaps -d {{DOMAIN}} -dc {{SUBDOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "Kerberos ccache fayli va shifrlangan LDAPS (636-port) orqali ma'lumot yig'adi. Parolsiz va shifrlangan ulanish kerak bo'lganda foydali.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Kerberos ccache faylidan foydalanadi."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Parol so'ramaydi."
+            },
+            {
+              "flag": "--use-ldaps",
+              "desc": "LDAPS (636-port) orqali ulanadi."
+            },
+            {
+              "flag": "-dc",
+              "desc": "Domain Controller hostname."
+            }
+          ],
+          "example": "bloodhound-python -k -no-pass --use-ldaps -d example.com -dc dc01.example.com"
+        },
+        "en": {
+          "summary": "Uses a Kerberos ccache ticket over LDAPS without prompting for a password. Useful for encrypted authentication.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Uses Kerberos ccache file."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Skips password prompt."
+            },
+            {
+              "flag": "--use-ldaps",
+              "desc": "Uses LDAPS on port 636."
+            },
+            {
+              "flag": "-dc",
+              "desc": "Target Domain Controller hostname."
+            }
+          ],
+          "example": "bloodhound-python -k -no-pass --use-ldaps -d example.com -dc dc01.example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHDJY6XN7K2NJT9JAHV",
+      "category": "authentication-and-dns",
+      "title": {
+        "uz": "Maxsus DNS server va DC ko'rsatib yig'ish",
+        "en": "Collect specifying custom nameserver and DC"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -ns {{IP}} -dc {{SUBDOMAIN}}",
+      "explanation": {
+        "uz": {
+          "summary": "DNS rezolyutsiyasi uchun maxsus nameserver va so'rov yuboriladigan DC ni belgilaydi. Mahalliy DNS domen nomlarini hal qilolmaganda ishlatiladi.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "DNS server IP manzili."
+            },
+            {
+              "flag": "-dc",
+              "desc": "Domain Controller hostname."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Pass123' -d example.com -ns 10.0.0.1 -dc dc01.example.com"
+        },
+        "en": {
+          "summary": "Specifies a custom DNS nameserver and Domain Controller. Useful when local DNS cannot resolve internal domain records.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "DNS nameserver IP address."
+            },
+            {
+              "flag": "-dc",
+              "desc": "Target Domain Controller hostname."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Pass123' -d example.com -ns 10.0.0.1 -dc dc01.example.com"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHE5T5H2YZRPGKNEG2A",
+      "category": "output-and-performance",
+      "title": {
+        "uz": "Natijani ZIP arxivga siqib, prefiks va worker soni bilan yig'ish",
+        "en": "Collect into a ZIP archive with output prefix and workers"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --zip -op {{OUTPUT}} -w {{THREADS}}",
+      "explanation": {
+        "uz": {
+          "summary": "JSON fayllarni ZIP arxivga joylaydi, fayl nomiga prefiks qo'shadi va worker oqimlari sonini belgilaydi. Natijalarni qulay saqlash va tezlatish uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--zip",
+              "desc": "JSON natijalarni ZIP arxivga siqadi."
+            },
+            {
+              "flag": "-op",
+              "desc": "Chiqish fayllari prefiksi."
+            },
+            {
+              "flag": "-w",
+              "desc": "Worker oqimlari soni."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Pass123' -d example.com --zip -op audit_ -w 15"
+        },
+        "en": {
+          "summary": "Compresses JSON output into a ZIP archive, applies a filename prefix, and sets worker concurrency. Helpful for organized and faster collection.",
+          "flags": [
+            {
+              "flag": "--zip",
+              "desc": "Compresses JSON output into a ZIP file."
+            },
+            {
+              "flag": "-op",
+              "desc": "Prefix for output files."
+            },
+            {
+              "flag": "-w",
+              "desc": "Number of worker threads."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Pass123' -d example.com --zip -op audit_ -w 15"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967RTHFPG5DD3B4125FDDWZ",
+      "category": "output-and-performance",
+      "title": {
+        "uz": "Kompyuterlar ro'yxati fayli va DC larni chetlash bilan yig'ish",
+        "en": "Collect using a computer allowlist file and exclude DCs"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --computerfile {{FILE}} --exclude-dcs",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan fayldagi kompyuterlarni tekshiradi va Domain Controller'larni o'tkazib yuboradi. Skanerlash doirasini cheklash uchun ishlatiladi.",
+          "flags": [
+            {
+              "flag": "--computerfile",
+              "desc": "Kompyuter FQDN lari yozilgan fayl."
+            },
+            {
+              "flag": "--exclude-dcs",
+              "desc": "DC larni kompyuter tekshiruvidan chiqaradi."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Pass123' -d example.com --computerfile targets.txt --exclude-dcs"
+        },
+        "en": {
+          "summary": "Limits computer enumeration to hosts listed in a file while skipping Domain Controllers. Useful for scoped assessments.",
+          "flags": [
+            {
+              "flag": "--computerfile",
+              "desc": "File containing target computer FQDNs."
+            },
+            {
+              "flag": "--exclude-dcs",
+              "desc": "Skips Domain Controllers during computer enumeration."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Pass123' -d example.com --computerfile targets.txt --exclude-dcs"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQGRV1DQC0V79NH0HWG",
+      "category": "collection-methods",
+      "title": {
+        "uz": "Faqat Guruhlar va Domen ishonchlarini yig'ish",
+        "en": "Collect only Groups and Domain Trusts"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c Group,Trusts",
+      "explanation": {
+        "uz": {
+          "summary": "Domen guruhlari a'zoligi va boshqa domenlar bilan trust aloqalarini aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-c Group,Trusts",
+              "desc": "Guruhlar va trust'larni yig'adi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c Group,Trusts"
+        },
+        "en": {
+          "summary": "Enumerates domain group memberships and inter-domain trust relationships.",
+          "flags": [
+            {
+              "flag": "-c Group,Trusts",
+              "desc": "Collects groups and trusts."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c Group,Trusts"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQH47S3KZDVAR5XG3X7",
+      "category": "collection-methods",
+      "title": {
+        "uz": "Faqat faol sessiyalar va LocalAdmin'larni yig'ish",
+        "en": "Collect active Sessions and LocalAdmins"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c Session,LocalAdmin",
+      "explanation": {
+        "uz": {
+          "summary": "Kompyuterlardagi faol foydalanuvchi sessiyalari va mahalliy administratorlarni aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-c Session,LocalAdmin",
+              "desc": "Sessiya va mahalliy admin huquqlarini yig'adi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c Session,LocalAdmin"
+        },
+        "en": {
+          "summary": "Enumerates active user sessions and local administrators across domain hosts.",
+          "flags": [
+            {
+              "flag": "-c Session,LocalAdmin",
+              "desc": "Collects sessions and local admins."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c Session,LocalAdmin"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQJYJWWVDPCDA3J492A",
+      "category": "collection-methods",
+      "title": {
+        "uz": "LoggedOn sessiyalarni Remote Registry orqali yig'ish",
+        "en": "Collect LoggedOn sessions via Remote Registry"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c LoggedOn",
+      "explanation": {
+        "uz": {
+          "summary": "Kompyuterlarda tizimga kirgan foydalanuvchilarni Remote Registry orqali aniqlaydi.",
+          "flags": [
+            {
+              "flag": "-c LoggedOn",
+              "desc": "Tizimga kirgan foydalanuvchilarni tekshiradi."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Password123' -d example.com -c LoggedOn"
+        },
+        "en": {
+          "summary": "Identifies logged-on users on remote computers via Remote Registry.",
+          "flags": [
+            {
+              "flag": "-c LoggedOn",
+              "desc": "Collects logged-on user data."
+            }
+          ],
+          "example": "bloodhound-python -u admin -p 'Password123' -d example.com -c LoggedOn"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "noisy"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQKFEKJ02ZYFE24JB6P",
+      "category": "collection-methods",
+      "title": {
+        "uz": "DCOM, RDP va PSRemote ruxsatlarini yig'ish",
+        "en": "Collect DCOM, RDP, and PSRemote permissions"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c DCOM,RDP,PSRemote",
+      "explanation": {
+        "uz": {
+          "summary": "Masofaviy boshqaruv guruhlari va ruxsatlarini (DCOM, RDP, PSRemote) yig'adi.",
+          "flags": [
+            {
+              "flag": "-c DCOM,RDP,PSRemote",
+              "desc": "Masofaviy kirish huquqlarini tekshiradi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c DCOM,RDP,PSRemote"
+        },
+        "en": {
+          "summary": "Enumerates remote execution privileges for DCOM, RDP, and PSRemote.",
+          "flags": [
+            {
+              "flag": "-c DCOM,RDP,PSRemote",
+              "desc": "Collects remote access rights."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c DCOM,RDP,PSRemote"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQKVDBWFFRJK5G36Z16",
+      "category": "collection-methods",
+      "title": {
+        "uz": "ACL, Container va ObjectProps ma'lumotlarini yig'ish",
+        "en": "Collect ACL, Container, and ObjectProps data"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c ACL,Container,ObjectProps",
+      "explanation": {
+        "uz": {
+          "summary": "Ob'ekt ACL ruxsatlari, OU tuzilmasi va xususiyatlarini yig'adi.",
+          "flags": [
+            {
+              "flag": "-c ACL,Container,ObjectProps",
+              "desc": "ACL, konteyner va xususiyatlarni yig'adi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c ACL,Container,ObjectProps"
+        },
+        "en": {
+          "summary": "Collects object ACLs, Organizational Unit structure, and attributes.",
+          "flags": [
+            {
+              "flag": "-c ACL,Container,ObjectProps",
+              "desc": "Collects ACLs, containers, and object properties."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -c ACL,Container,ObjectProps"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQMSPA132KHZ1KZ1QVN",
+      "category": "authentication",
+      "title": {
+        "uz": "UPN formatidagi foydalanuvchi nomi bilan kirish",
+        "en": "Authenticate using UPN username format"
+      },
+      "command": "bloodhound-python -u {{USER}}@{{DOMAIN}} -p '{{PASSLIST}}' -d {{DOMAIN}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Foydalanuvchini user@domain formatida ko'rsatib autentifikatsiya qiladi.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "UPN formatidagi foydalanuvchi nomi."
+            }
+          ],
+          "example": "bloodhound-python -u jdoe@example.com -p 'Password123' -d example.com -c Default"
+        },
+        "en": {
+          "summary": "Authenticates using the user@domain UPN format.",
+          "flags": [
+            {
+              "flag": "-u",
+              "desc": "Username in UPN format."
+            }
+          ],
+          "example": "bloodhound-python -u jdoe@example.com -p 'Password123' -d example.com -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQN011DY00QV6MGZ986",
+      "category": "authentication",
+      "title": {
+        "uz": "Kerberos AES kaliti orqali autentifikatsiya qilish",
+        "en": "Authenticate using a Kerberos AES key"
+      },
+      "command": "bloodhound-python -u {{USER}} -aesKey {{PASSLIST}} -d {{DOMAIN}} -dc {{SUBDOMAIN}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "128 yoki 256 bitli hex AES kaliti orqali Kerberos autentifikatsiyasini bajaradi.",
+          "flags": [
+            {
+              "flag": "-aesKey",
+              "desc": "128/256-bit hex AES kalit."
+            }
+          ],
+          "example": "bloodhound-python -u svc_acct -aesKey 4a2b... -d example.com -dc dc01.example.com -c Default"
+        },
+        "en": {
+          "summary": "Authenticates via Kerberos using a 128-bit or 256-bit hex AES key.",
+          "flags": [
+            {
+              "flag": "-aesKey",
+              "desc": "Hex AES key for Kerberos."
+            }
+          ],
+          "example": "bloodhound-python -u svc_acct -aesKey 4a2b... -d example.com -dc dc01.example.com -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQNNFV0BHHEZP7Q1QED",
+      "category": "authentication",
+      "title": {
+        "uz": "Kerberos ccache fayli orqali parolsiz yig'ish",
+        "en": "Collect using Kerberos ccache without password"
+      },
+      "command": "bloodhound-python -k -no-pass -d {{DOMAIN}} -dc {{SUBDOMAIN}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "KRB5CCNAME muhitidagi Kerberos biletidan foydalanib parolsiz autentifikatsiya qiladi.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Kerberos ccache faylini ishlatadi."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Parol so'rashni o'chiradi."
+            }
+          ],
+          "example": "bloodhound-python -k -no-pass -d example.com -dc dc01.example.com -c Default"
+        },
+        "en": {
+          "summary": "Authenticates using a Kerberos ccache ticket without prompting for a password.",
+          "flags": [
+            {
+              "flag": "-k",
+              "desc": "Uses Kerberos ccache file."
+            },
+            {
+              "flag": "-no-pass",
+              "desc": "Disables password prompt."
+            }
+          ],
+          "example": "bloodhound-python -k -no-pass -d example.com -dc dc01.example.com -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQPKCQEKMZYRKKPE49F",
+      "category": "authentication",
+      "title": {
+        "uz": "Faqat NTLM autentifikatsiyasini majburlash",
+        "en": "Force NTLM-only authentication"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --auth-method ntlm -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Kerberos ishlamaydigan yoki vaqt sinxronizatsiyasi buzilgan muhitda faqat NTLM ishlatadi.",
+          "flags": [
+            {
+              "flag": "--auth-method ntlm",
+              "desc": "Autentifikatsiyani faqat NTLM ga cheklaydi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --auth-method ntlm -c Default"
+        },
+        "en": {
+          "summary": "Forces NTLM authentication when Kerberos fails due to clock skew or SPN issues.",
+          "flags": [
+            {
+              "flag": "--auth-method ntlm",
+              "desc": "Restricts authentication to NTLM."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --auth-method ntlm -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQQMQ46V9VQGG2CN2HV",
+      "category": "authentication",
+      "title": {
+        "uz": "Faqat Kerberos autentifikatsiyasini majburlash",
+        "en": "Force Kerberos-only authentication"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -dc {{SUBDOMAIN}} --auth-method kerberos -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "NTLM fallback'ni o'chirib, faqat Kerberos orqali ulanishni majburlaydi.",
+          "flags": [
+            {
+              "flag": "--auth-method kerberos",
+              "desc": "Faqat Kerberos autentifikatsiyasini ishlatadi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -dc dc01.example.com --auth-method kerberos -c Default"
+        },
+        "en": {
+          "summary": "Disables NTLM fallback and enforces Kerberos-only authentication.",
+          "flags": [
+            {
+              "flag": "--auth-method kerberos",
+              "desc": "Enforces Kerberos authentication."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -dc dc01.example.com --auth-method kerberos -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQRJZQHYJ4XAHQVGY98",
+      "category": "dns-and-dc-routing",
+      "title": {
+        "uz": "TCP orqali DNS so'rovlarini yuborish (--dns-tcp)",
+        "en": "Use TCP instead of UDP for DNS queries"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -ns {{IP}} --dns-tcp -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "SOCKS proksi yoki tunnel orqali ishlaganda DNS so'rovlarini TCP da yuboradi.",
+          "flags": [
+            {
+              "flag": "--dns-tcp",
+              "desc": "DNS uchun UDP o'rniga TCP ishlatadi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -ns 10.0.0.1 --dns-tcp -c Default"
+        },
+        "en": {
+          "summary": "Forces DNS lookups over TCP, required when tunneling through SOCKS proxies.",
+          "flags": [
+            {
+              "flag": "--dns-tcp",
+              "desc": "Uses TCP for DNS queries."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -ns 10.0.0.1 --dns-tcp -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQRWJXRR2Q5810WY83R",
+      "category": "dns-and-dc-routing",
+      "title": {
+        "uz": "Maxsus DNS server (-ns) orqali yig'ish",
+        "en": "Collect using a custom DNS nameserver"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -ns {{IP}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Ichki domen yozuvlarini hal qilish uchun DC yoki ichki DNS IP manzilini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "DNS server IP manzili."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -ns 10.0.0.1 -c Default"
+        },
+        "en": {
+          "summary": "Specifies an internal DNS server IP to resolve Active Directory SRV and host records.",
+          "flags": [
+            {
+              "flag": "-ns",
+              "desc": "DNS nameserver IP."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -ns 10.0.0.1 -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQSNCPBEMDCS05V5ZS5",
+      "category": "dns-and-dc-routing",
+      "title": {
+        "uz": "DNS kutish vaqtini oshirish (--dns-timeout)",
+        "en": "Increase DNS query timeout"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -ns {{IP}} --dns-timeout 10 -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Sekin yoki tunnel orqali ulangan tarmoqlarda DNS timeout vaqtini uzaytiradi.",
+          "flags": [
+            {
+              "flag": "--dns-timeout",
+              "desc": "DNS javobini kutish soniyasi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -ns 10.0.0.1 --dns-timeout 10 -c Default"
+        },
+        "en": {
+          "summary": "Increases DNS query timeout in seconds for high-latency or tunneled networks.",
+          "flags": [
+            {
+              "flag": "--dns-timeout",
+              "desc": "DNS timeout in seconds."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -ns 10.0.0.1 --dns-timeout 10 -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "ip"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQTRGFZH6E34E3WSEBE",
+      "category": "dns-and-dc-routing",
+      "title": {
+        "uz": "Aniq Domain Controller va Global Catalog ko'rsatish",
+        "en": "Specify explicit Domain Controller and Global Catalog"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -dc {{SUBDOMAIN}} -gc {{SUBDOMAIN}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "So'rovlar yuboriladigan Domain Controller va Global Catalog hostlarini qo'lda belgilaydi.",
+          "flags": [
+            {
+              "flag": "-dc",
+              "desc": "Domain Controller hostname."
+            },
+            {
+              "flag": "-gc",
+              "desc": "Global Catalog hostname."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -dc dc01.example.com -gc gc01.example.com -c Default"
+        },
+        "en": {
+          "summary": "Explicitly sets the target Domain Controller and Global Catalog hostnames.",
+          "flags": [
+            {
+              "flag": "-dc",
+              "desc": "Target Domain Controller."
+            },
+            {
+              "flag": "-gc",
+              "desc": "Target Global Catalog."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -dc dc01.example.com -gc gc01.example.com -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQV5B00GJ2HKDGS401F",
+      "category": "dns-and-dc-routing",
+      "title": {
+        "uz": "Global Catalog avtomatik tanlashni o'chirish (--disable-autogc)",
+        "en": "Disable automatic Global Catalog selection"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -dc {{SUBDOMAIN}} --disable-autogc -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Avtomatik GC tanlash xatolik berganda uni o'chirib qo'yadi.",
+          "flags": [
+            {
+              "flag": "--disable-autogc",
+              "desc": "Avtomatik Global Catalog tanlashni o'chiradi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -dc dc01.example.com --disable-autogc -c Default"
+        },
+        "en": {
+          "summary": "Disables automatic Global Catalog discovery when GC queries cause errors.",
+          "flags": [
+            {
+              "flag": "--disable-autogc",
+              "desc": "Disables automatic GC selection."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -dc dc01.example.com --disable-autogc -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "subdomain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQVV7Y93B0KHD8SECR8",
+      "category": "ldap-security",
+      "title": {
+        "uz": "LDAPS (636-port) orqali shifrlangan yig'ish",
+        "en": "Collect over encrypted LDAPS (port 636)"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --use-ldaps -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Oddiy LDAP o'rniga TLS bilan shifrlangan LDAPS (636-port) dan foydalanadi.",
+          "flags": [
+            {
+              "flag": "--use-ldaps",
+              "desc": "LDAP over TLS (636-port) ni yoqadi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --use-ldaps -c Default"
+        },
+        "en": {
+          "summary": "Uses LDAP over TLS on port 636 instead of plaintext LDAP.",
+          "flags": [
+            {
+              "flag": "--use-ldaps",
+              "desc": "Enables LDAPS on port 636."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --use-ldaps -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQWQY7MA37PZ5Q2Y42V",
+      "category": "scoping-and-performance",
+      "title": {
+        "uz": "Tanlangan kompyuterlar fayli bo'yicha yig'ish (--computerfile)",
+        "en": "Scope collection to a computer allowlist file"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --computerfile {{FILE}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat ko'rsatilgan fayldagi kompyuter FQDN lariga ulanib sessiya va adminlarni tekshiradi.",
+          "flags": [
+            {
+              "flag": "--computerfile",
+              "desc": "Maqsadli kompyuterlar ro'yxati fayli."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --computerfile hosts.txt -c Default"
+        },
+        "en": {
+          "summary": "Restricts computer-based enumeration to FQDNs listed in the specified file.",
+          "flags": [
+            {
+              "flag": "--computerfile",
+              "desc": "Allowlist file of computer FQDNs."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --computerfile hosts.txt -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQWY2T594ME5337S3XW",
+      "category": "ldap-security",
+      "title": {
+        "uz": "LDAP Channel Binding bilan ulanish",
+        "en": "Collect using LDAP Channel Binding"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --ldap-channel-binding -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "LDAP Channel Binding talab qilinadigan himoyalangan DC larda LDAPS ni majburiy yoqadi.",
+          "flags": [
+            {
+              "flag": "--ldap-channel-binding",
+              "desc": "LDAP Channel Binding va LDAPS ni yoqadi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --ldap-channel-binding -c Default"
+        },
+        "en": {
+          "summary": "Enables LDAP Channel Binding (forcing LDAPS) for hardened Domain Controllers.",
+          "flags": [
+            {
+              "flag": "--ldap-channel-binding",
+              "desc": "Enforces LDAP Channel Binding over LDAPS."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --ldap-channel-binding -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQX7XQQN4H9R71WJJTA",
+      "category": "scoping-and-performance",
+      "title": {
+        "uz": "Domain Controller'larni kompyuter tekshiruvidan chiqarish",
+        "en": "Exclude Domain Controllers from computer enumeration"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --exclude-dcs -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "DC larga SMB/RPC ulanishlarni chetlab o'tib, aniqlanish xavfini kamaytiradi.",
+          "flags": [
+            {
+              "flag": "--exclude-dcs",
+              "desc": "DC larni kompyuter skanerlashidan chiqaradi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --exclude-dcs -c Default"
+        },
+        "en": {
+          "summary": "Skips Domain Controllers during computer enumeration to avoid triggering DC alerts.",
+          "flags": [
+            {
+              "flag": "--exclude-dcs",
+              "desc": "Excludes DCs from computer enumeration."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --exclude-dcs -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "stealth"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQYA5YX65G2XAND22YR",
+      "category": "scoping-and-performance",
+      "title": {
+        "uz": "Kesh faylidan foydalanish (--cachefile)",
+        "en": "Use experimental cache file"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --cachefile {{FILE}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Qayta skanerlashda vaqtni tejash uchun kesh faylini saqlaydi yoki o'qiydi.",
+          "flags": [
+            {
+              "flag": "--cachefile",
+              "desc": "Kesh fayli yo'li."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --cachefile bh_cache.json -c Default"
+        },
+        "en": {
+          "summary": "Reads or writes an experimental cache file to speed up repeated runs.",
+          "flags": [
+            {
+              "flag": "--cachefile",
+              "desc": "Path to cache file."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --cachefile bh_cache.json -c Default"
+        }
+      },
+      "targets": [
+        "domain",
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQYTRN2HGEV5FWSB9X1",
+      "category": "scoping-and-performance",
+      "title": {
+        "uz": "Worker oqimlari sonini sozlash (-w)",
+        "en": "Adjust concurrency worker count"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -w {{THREADS}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Kompyuterlarni parallel tekshirish uchun worker oqimlari sonini belgilaydi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Parallel worker'lar soni (standart: 10)."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -w 25 -c Default"
+        },
+        "en": {
+          "summary": "Sets the number of concurrent workers for computer enumeration.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Number of workers (default: 10)."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -w 25 -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPQZA6TBD12TV8C9SAH3",
+      "category": "output-and-debugging",
+      "title": {
+        "uz": "Natijalarni ZIP arxivga siqib saqlash (--zip)",
+        "en": "Compress JSON output into a ZIP archive"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --zip -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha JSON natijalarni BloodHound UI ga to'g'ridan-to'g'ri yuklash uchun ZIP faylga jamlaydi.",
+          "flags": [
+            {
+              "flag": "--zip",
+              "desc": "JSON fayllarni bitta ZIP arxivga siqadi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --zip -c Default"
+        },
+        "en": {
+          "summary": "Packages output JSON files into a single ZIP archive ready for BloodHound import.",
+          "flags": [
+            {
+              "flag": "--zip",
+              "desc": "Compresses output JSON files into a zip."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --zip -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPR0CR4K94TMKX3MGK1B",
+      "category": "output-and-debugging",
+      "title": {
+        "uz": "Batafsil log (-v) va ACL multiprocessing o'chirish",
+        "en": "Run with verbose output and disabled ACL pooling"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} -v --disable-pooling -c ACL",
+      "explanation": {
+        "uz": {
+          "summary": "ACL tahlilidagi xatolarni aniqlash uchun batafsil loglarni yoqadi va subprocess pooling'ni o'chiradi.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Batafsil (verbose) chiqishni yoqadi."
+            },
+            {
+              "flag": "--disable-pooling",
+              "desc": "ACL tahlili uchun subprocess'larni o'chiradi."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -v --disable-pooling -c ACL"
+        },
+        "en": {
+          "summary": "Enables verbose output and disables subprocess pooling for debugging ACL parsing issues.",
+          "flags": [
+            {
+              "flag": "-v",
+              "desc": "Enables verbose logging."
+            },
+            {
+              "flag": "--disable-pooling",
+              "desc": "Disables multiprocessing for ACL parsing."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com -v --disable-pooling -c ACL"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "01M967VPR0H5E2FYGXF3EKK8EP",
+      "category": "output-and-debugging",
+      "title": {
+        "uz": "Chiqish fayllariga prefiks qo'shish (-op)",
+        "en": "Prepend a custom prefix to output filenames"
+      },
+      "command": "bloodhound-python -u {{USER}} -p '{{PASSLIST}}' -d {{DOMAIN}} --zip -op {{OUTPUT}} -c Default",
+      "explanation": {
+        "uz": {
+          "summary": "Bir nechta domen natijalarini ajratish uchun fayl nomlariga prefiks qo'shadi.",
+          "flags": [
+            {
+              "flag": "-op",
+              "desc": "Chiqish fayllari nomi oldidan qo'shiladigan matn."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --zip -op corp_ -c Default"
+        },
+        "en": {
+          "summary": "Prepends a string to output filenames to separate multi-domain engagements.",
+          "flags": [
+            {
+              "flag": "-op",
+              "desc": "Prefix string for output filenames."
+            }
+          ],
+          "example": "bloodhound-python -u user1 -p 'Password123' -d example.com --zip -op corp_ -c Default"
+        }
+      },
+      "targets": [
+        "domain"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
+    }
+  ]
+}
