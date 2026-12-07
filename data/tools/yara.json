@@ -24,6 +24,536 @@
       }
     ]
   },
-  "categories": [],
-  "commands": []
+  "categories": [
+    {
+      "slug": "scan",
+      "order": 10,
+      "name": {
+        "uz": "Skanerlash",
+        "en": "Scanning"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 20,
+      "name": {
+        "uz": "Chiqishni boshqarish",
+        "en": "Output control"
+      }
+    },
+    {
+      "slug": "advanced",
+      "order": 30,
+      "name": {
+        "uz": "Qoidalar va samaradorlik",
+        "en": "Rules and performance"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M94CQDD92Z9R8S7NS20RX9JK",
+      "category": "scan",
+      "title": {
+        "uz": "Faylni qoidalar bilan tekshirish",
+        "en": "Scan a file with rules"
+      },
+      "command": "yara rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "rules.yar dagi qoidalarni faylga qo'llaydi va mos kelgan qoida nomlarini chiqaradi.",
+          "example": "yara rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "Applies the rules in rules.yar to the file and prints the names of matching rules.",
+          "example": "yara rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9PXNNYSCBJEJPC55FNJE5BA",
+      "category": "scan",
+      "title": {
+        "uz": "Papkani rekursiv skanerlash",
+        "en": "Scan a directory recursively"
+      },
+      "command": "yara -r rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Papka ichidagi barcha fayllarni, ichki papkalar bilan, tekshiradi.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Rekursiv."
+            }
+          ],
+          "example": "yara -r rules.yar /home/user/downloads"
+        },
+        "en": {
+          "summary": "Scans every file in a directory, including sub-directories.",
+          "flags": [
+            {
+              "flag": "-r",
+              "desc": "Recursive."
+            }
+          ],
+          "example": "yara -r rules.yar /home/user/downloads"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9R4JEZFRVA4BRJ8KQ9SGZCM",
+      "category": "scan",
+      "title": {
+        "uz": "Ishlayotgan jarayonni tekshirish",
+        "en": "Scan a running process"
+      },
+      "command": "sudo yara rules.yar 1234",
+      "explanation": {
+        "uz": {
+          "summary": "PID bo'yicha jarayon xotirasini qoidalar bilan tekshiradi (1234 o'rniga PID qo'ying).",
+          "example": "sudo yara rules.yar 1234"
+        },
+        "en": {
+          "summary": "Scans a process's memory by PID with the rules (replace 1234 with the PID).",
+          "example": "sudo yara rules.yar 1234"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9G5RH45Q6TCW12QX6NFGBG1",
+      "category": "output",
+      "title": {
+        "uz": "Mos kelgan satrlarni ko'rsatish",
+        "en": "Show matching strings"
+      },
+      "command": "yara -s rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qoida mos kelganda aynan qaysi satrlar va qaysi offset'da topilganini ko'rsatadi.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Mos satrlar va offsetlar."
+            }
+          ],
+          "example": "yara -s rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "Shows which strings matched and at which offsets.",
+          "flags": [
+            {
+              "flag": "-s",
+              "desc": "Matched strings and offsets."
+            }
+          ],
+          "example": "yara -s rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M93EB9ARC5Y7VAS21NSRB1QV",
+      "category": "output",
+      "title": {
+        "uz": "Metama'lumotni ko'rsatish",
+        "en": "Show rule metadata"
+      },
+      "command": "yara -m rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qoidadagi meta bo'limni (muallif, tavsif) natija bilan birga chiqaradi.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Meta chiqarish."
+            }
+          ],
+          "example": "yara -m rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "Prints the rule's meta section (author, description) with each match.",
+          "flags": [
+            {
+              "flag": "-m",
+              "desc": "Print metadata."
+            }
+          ],
+          "example": "yara -m rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9KV80C6J8QTACE0YVPSKVGF",
+      "category": "output",
+      "title": {
+        "uz": "Faqat mos kelganlar sonini chiqarish",
+        "en": "Print only the match count"
+      },
+      "command": "yara -c rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir fayl uchun nechta qoida mos kelganini sanaydi.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Faqat son."
+            }
+          ],
+          "example": "yara -c rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "Counts how many rules matched.",
+          "flags": [
+            {
+              "flag": "-c",
+              "desc": "Count only."
+            }
+          ],
+          "example": "yara -c rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9GE69TQ3MQDDCTT6D87739Z",
+      "category": "output",
+      "title": {
+        "uz": "Mos kelmaganlarni ko'rsatish",
+        "en": "Show rules that did not match"
+      },
+      "command": "yara -n rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Aksincha, faylga mos kelmagan qoidalarni chiqaradi.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Mos kelmaganlar."
+            }
+          ],
+          "example": "yara -n rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "The opposite: prints the rules that did not match the file.",
+          "flags": [
+            {
+              "flag": "-n",
+              "desc": "Non-matching rules."
+            }
+          ],
+          "example": "yara -n rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9V9CESWP3PEBRXWJMBNYB8M",
+      "category": "output",
+      "title": {
+        "uz": "Ogohlantirishlarni o'chirish",
+        "en": "Suppress warnings"
+      },
+      "command": "yara -w rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qoidalarni kompilyatsiya qilishdagi ogohlantirishlarni yashiradi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Ogohlantirishsiz."
+            }
+          ],
+          "example": "yara -w rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "Hides rule compilation warnings.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "No warnings."
+            }
+          ],
+          "example": "yara -w rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M99E49WMXFYXDHXCEMSJQY3G",
+      "category": "advanced",
+      "title": {
+        "uz": "Qoidalarni oldindan kompilyatsiya qilish",
+        "en": "Precompile rules"
+      },
+      "command": "yarac rules.yar rules.yarc",
+      "explanation": {
+        "uz": {
+          "summary": "Qoidalarni ikkilik faylga kompilyatsiya qiladi: katta qoidalar to'plamida keyingi skanerlar tezroq boshlanadi.",
+          "example": "yarac rules.yar rules.yarc"
+        },
+        "en": {
+          "summary": "Compiles rules to a binary file so later scans start faster with large rule sets.",
+          "example": "yarac rules.yar rules.yarc"
+        }
+      },
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9VWR0ZS402W86YTEQXADF40",
+      "category": "advanced",
+      "title": {
+        "uz": "Kompilyatsiya qilingan qoidalar bilan skanerlash",
+        "en": "Scan with compiled rules"
+      },
+      "command": "yara -C rules.yarc {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "yarac bilan tayyorlangan qoidalarni ishlatadi.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Kompilyatsiya qilingan qoidalar."
+            }
+          ],
+          "example": "yara -C rules.yarc sample.exe"
+        },
+        "en": {
+          "summary": "Uses rules prepared with yarac.",
+          "flags": [
+            {
+              "flag": "-C",
+              "desc": "Compiled rules."
+            }
+          ],
+          "example": "yara -C rules.yarc sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M94YKCEAXQYRJKNBG9SKFBCD",
+      "category": "advanced",
+      "title": {
+        "uz": "Ko'p oqimli skanerlash",
+        "en": "Multi-threaded scan"
+      },
+      "command": "yara -r -p {{THREADS}} rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Papkani bir nechta oqimda skanerlaydi: katta to'plamlarda tezroq.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Oqimlar soni."
+            }
+          ],
+          "example": "yara -r -p 8 rules.yar /samples"
+        },
+        "en": {
+          "summary": "Scans a directory with several threads: faster on big collections.",
+          "flags": [
+            {
+              "flag": "-p",
+              "desc": "Number of threads."
+            }
+          ],
+          "example": "yara -r -p 8 rules.yar /samples"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9TM5KC3X6BE5NACD23MD45Z",
+      "category": "advanced",
+      "title": {
+        "uz": "Vaqt chegarasi bilan skanerlash",
+        "en": "Scan with a timeout"
+      },
+      "command": "yara -a 60 rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta faylni skanerlash 60 soniyadan oshsa to'xtatadi: katta yoki murakkab fayllarda qotib qolmaslik uchun.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Soniyadagi chegara."
+            }
+          ],
+          "example": "yara -a 60 rules.yar sample.bin"
+        },
+        "en": {
+          "summary": "Stops scanning a single file after 60 seconds, so huge or tricky files do not hang the run.",
+          "flags": [
+            {
+              "flag": "-a",
+              "desc": "Timeout in seconds."
+            }
+          ],
+          "example": "yara -a 60 rules.yar sample.bin"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "01M9AEX3WPB98BW5PTDQGBRMW0",
+      "category": "advanced",
+      "title": {
+        "uz": "Tashqi o'zgaruvchi berish",
+        "en": "Define an external variable"
+      },
+      "command": "yara -d filename=\\\"evil.exe\\\" rules.yar {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Qoidada ishlatiladigan tashqi o'zgaruvchiga qiymat beradi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "o'zgaruvchi=qiymat."
+            }
+          ],
+          "example": "yara -d filename=\\\"evil.exe\\\" rules.yar sample.exe"
+        },
+        "en": {
+          "summary": "Sets a value for an external variable used by the rules.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "variable=value."
+            }
+          ],
+          "example": "yara -d filename=\\\"evil.exe\\\" rules.yar sample.exe"
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "outis",
+      "created": "2026-12-07",
+      "updated": "2026-12-07"
+    }
+  ]
 }
