@@ -5,6 +5,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Changed
+- New/edit command form: grouped into clear sections (Basics, Command, Explanation, Options), risk is now color-coded pills instead of plain radios, and targets/tags/OS are compact animated pill checkboxes.
 - New/edit tool form: extra sections and OS are now compact, animated pill checkboxes that wrap into a few lines instead of a tall checkbox grid.
 - Pasting a multi-line install sequence (clone, cd, venv, install) into an install row joins it into one `&&`-chained command instead of leaving stray line breaks.
 
