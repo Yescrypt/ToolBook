@@ -155,7 +155,7 @@ function TargetRow({ target }: { target: Target }) {
 
 function UploadDomainsFile() {
   const { t } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const upload = useUploadDomainsFile();
 
@@ -167,7 +167,7 @@ function UploadDomainsFile() {
           `${t('target.accepted_count')}: ${result.accepted} · ${t('target.rejected_count')}: ${result.rejected}`,
         );
       },
-      onError: () => show(t('error.load_failed')),
+      onError: () => error(t('error.load_failed')),
     });
     if (inputRef.current) inputRef.current.value = '';
   }
@@ -192,7 +192,7 @@ function UploadDomainsFile() {
 
 function PlaceholderDefaultsForm() {
   const { t } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const defaults = usePlaceholderDefaults();
   const update = useUpdateSettings();
   const [values, setValues] = useState<PlaceholderDefaults>(defaults);

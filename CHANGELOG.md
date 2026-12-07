@@ -4,6 +4,16 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- New toasts: icon, title, action button, countdown bar (pauses on hover); error, info and "new" variants.
+- "What's new" toast after an update: shows the new version and how many new tools arrived.
+- Adding a tool or importing JSON now confirms with a toast that links to the tool.
+
+### Changed
+- JSON import: the AI prompt is at the top with a one-click copy button.
+- Add page: aligned cards and a "Fastest" label on JSON import.
+- Settings: side navigation with icons, wider layout; Help commands are grouped (start, update, data) in a two-column grid.
+
 ## [0.1.3] - 2026-12-07
 
 ### Fixed
