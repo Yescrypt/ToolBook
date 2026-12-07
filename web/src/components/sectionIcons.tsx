@@ -16,6 +16,7 @@ import {
   Network,
   Radar,
   ScanLine,
+  SquareTerminal,
   Search,
   Swords,
   Terminal,
@@ -41,11 +42,14 @@ export const SECTION_ICONS: Record<string, LucideIcon> = {
   social: Mail,
   forensics: Microscope,
   ai: Bot,
+  linux: SquareTerminal,
 };
 
-/** Workflows aren't tools, so their section card/link goes to the workflows page. */
+/** Workflows and Linux commands have their own pages; other sections use the section list. */
 export function sectionHref(slug: string): string {
-  return slug === 'workflows' ? '/workflows' : `/section?s=${slug}`;
+  if (slug === 'workflows') return '/workflows';
+  if (slug === 'linux') return '/linux';
+  return `/section?s=${slug}`;
 }
 
 export interface SectionGroup {
@@ -105,7 +109,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
     uz: 'Asosiy',
     en: 'Essentials',
     icon: Layers,
-    sections: ['basic', 'wordlists', 'workflows'],
+    sections: ['linux', 'basic', 'wordlists', 'workflows'],
   },
 ];
 

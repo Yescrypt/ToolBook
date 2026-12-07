@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+
+	"github.com/Yescrypt/ToolBook/internal/model"
 )
 
 func TestSecurityGates(t *testing.T) {
@@ -47,8 +49,8 @@ func TestSections(t *testing.T) {
 	if code, _ := e.do("GET", "/api/v1/sections", nil, &secs); code != 200 {
 		t.Fatalf("code %d", code)
 	}
-	if len(secs) != 16 {
-		t.Fatalf("sections = %d, want 8", len(secs))
+	if len(secs) != len(model.Sections) {
+		t.Fatalf("sections = %d, want %d", len(secs), len(model.Sections))
 	}
 	counts := map[string]int{}
 	for _, s := range secs {
