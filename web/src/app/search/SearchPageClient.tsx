@@ -15,6 +15,7 @@ import { usePageShortcuts } from '@/components/CommandList';
 import { CommandRow } from '@/components/CommandRow';
 import { Input } from '@/components/ui/Input';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
@@ -80,11 +81,12 @@ export function SearchPageClient() {
   }, [q, page, data?.pages, activeTarget?.kind]);
 
   return (
-    <div className="space-y-4">
-      <div className="relative max-w-lg">
+    <div className="space-y-6">
+      <PageHeader title={t('search.title')} description={t('search.sub')} />
+      <div className="relative">
         <SearchIcon
-          size={16}
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+          size={20}
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary"
           aria-hidden="true"
         />
         <Input
@@ -93,11 +95,17 @@ export function SearchPageClient() {
           onChange={(e) => handleQChange(e.target.value)}
           placeholder={t('topbar.search_placeholder')}
           aria-label={t('topbar.search_placeholder')}
-          className="h-10 pl-9"
+          className="h-14 rounded-xl pl-12 text-lg shadow-[0_0_0_1px_transparent] focus:shadow-[0_0_24px_var(--color-glow)]"
         />
       </div>
 
-      {q.trim() === '' && <EmptyState title={t('search.prompt')} />}
+      {q.trim() === '' && (
+        <EmptyState
+          icon={<SearchIcon size={32} />}
+          title={t('search.prompt')}
+          description={t('search.prompt_hint')}
+        />
+      )}
 
       {q.trim() !== '' && isLoading && (
         <div className="space-y-3">
@@ -114,11 +122,20 @@ export function SearchPageClient() {
         />
       )}
 
-      {data && data.items.length === 0 && <EmptyState title={t('search.empty')} />}
+      {data && data.items.length === 0 && (
+        <EmptyState
+          icon={<SearchIcon size={32} />}
+          title={t('search.empty')}
+          description={t('search.empty_hint')}
+        />
+      )}
 
       {data && data.items.length > 0 && (
         <div className="space-y-4">
-          {data.truncated && <p className="text-sm text-text-muted">{t('search.truncated')}</p>}
+          <p className="text-sm text-text-muted">
+            {t('search.count').replace('{n}', String(data.total))}
+            {data.truncated && ` · ${t('search.truncated')}`}
+          </p>
           <div className="space-y-3">
             {data.items.map((result) => (
               <CommandRow
