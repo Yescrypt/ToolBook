@@ -13,7 +13,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
       <select
         ref={ref}
         className={clsx(
-          'h-10 w-full rounded-md border border-border bg-surface px-3 text-text',
+          'tb-select h-11 w-full cursor-pointer appearance-none rounded-lg border border-border bg-surface pr-9 pl-3.5 text-text transition-colors duration-150 hover:border-primary/40 focus:border-primary/70',
           className,
         )}
         {...props}

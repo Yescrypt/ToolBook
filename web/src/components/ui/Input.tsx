@@ -13,7 +13,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
       <input
         ref={ref}
         className={clsx(
-          'h-10 w-full rounded-md border border-border bg-surface px-3 text-text placeholder:text-text-muted',
+          'h-11 w-full rounded-lg border border-border bg-surface px-3.5 text-text transition-colors duration-150 placeholder:text-text-muted hover:border-primary/40 focus:border-primary/70 aria-[invalid=true]:border-risk-attack',
           className,
         )}
         {...props}
