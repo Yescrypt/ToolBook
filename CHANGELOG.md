@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-07
+
 ### Added
 - New toasts: icon, title, action button, countdown bar (pauses on hover); error, info and "new" variants.
 - "What's new" toast after an update: shows the new version and how many new tools arrived.
