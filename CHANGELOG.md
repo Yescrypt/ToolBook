@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- New/edit tool form: extra sections and OS are now compact, animated pill checkboxes that wrap into a few lines instead of a tall checkbox grid.
+- Pasting a multi-line install sequence (clone, cd, venv, install) into an install row joins it into one `&&`-chained command instead of leaving stray line breaks.
+
 ### Added
 - 18 thin tools filled out to 5+ commands each: arsenal-ng, assetnote, cymothoa, dradis, mimikatz, obsidian, veil, x8, and the Linux basics at, chgrp, column, comm, hostname, nice, paste, source, strings, umask.
 
