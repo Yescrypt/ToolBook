@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- Linux commands (`/linux`): a separate learning section where every core command (ls, cd, cp, rm, cat, grep, find, chmod …) has its own page with explained options and copyable examples, grouped by topic with a quick filter. First 15 commands, 116 examples.
+
 ## [0.1.4] - 2026-12-07
 
 ### Added
