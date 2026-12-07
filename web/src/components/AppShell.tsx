@@ -3,6 +3,7 @@
 
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useI18n } from '@/lib/i18n';
@@ -19,6 +20,8 @@ import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
+  // the map page uses the whole area under the top bar, edge to edge
+  const bleed = (usePathname() ?? '').replace(/\/$/, '') === '/map';
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { shortcutsOpen, setShortcutsOpen } = useKeyboardShortcuts();
   const { unreachable } = useServerHealth();
@@ -53,12 +56,20 @@ export function AppShell({ children }: { children: ReactNode }) {
             {t('server.unreachable')}
           </div>
         )}
-        <main className="mx-auto w-full max-w-(--content-max-width) flex-1 px-4 py-6 print:max-w-none">
+        <main
+          className={
+            bleed
+              ? 'relative flex w-full flex-1 flex-col'
+              : 'mx-auto w-full max-w-(--content-max-width) flex-1 px-4 py-6 print:max-w-none'
+          }
+        >
           {children}
         </main>
-        <div className="print:hidden">
-          <Footer />
-        </div>
+        {!bleed && (
+          <div className="print:hidden">
+            <Footer />
+          </div>
+        )}
       </div>
       <KeyboardShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
