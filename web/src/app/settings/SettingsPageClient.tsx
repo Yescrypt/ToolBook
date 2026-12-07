@@ -6,7 +6,8 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import clsx from 'clsx';
-import { Download, Upload } from 'lucide-react';
+import { DatabaseBackup, Download, GitBranch, LifeBuoy, RefreshCw, Upload } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { API_BASE } from '@/lib/api';
 import { useImportBackup } from '@/hooks/useBackup';
@@ -21,7 +22,6 @@ import {
 } from '@/hooks/useSync';
 import type { SyncSettingsInput } from '@/hooks/useSync';
 import { Button } from '@/components/ui/Button';
-import { Tabs } from '@/components/ui/Tabs';
 import { HelpSection } from './HelpSection';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Input } from '@/components/ui/Input';
@@ -82,7 +82,7 @@ function ReportSummary({ report }: { report: ImportReport }) {
 
 function BackupImport() {
   const { t } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<ImportReport | null>(null);
@@ -94,7 +94,7 @@ function BackupImport() {
     setPreview(null);
     importBackup.mutate(
       { file: f, dryRun: true },
-      { onSuccess: setPreview, onError: () => show(t('error.load_failed')) },
+      { onSuccess: setPreview, onError: () => error(t('error.load_failed')) },
     );
   }
 
@@ -108,7 +108,7 @@ function BackupImport() {
           setFile(null);
           setPreview(null);
         },
-        onError: () => show(t('error.load_failed')),
+        onError: () => error(t('error.load_failed')),
       },
     );
   }
@@ -153,7 +153,7 @@ function SyncSettingsForm({
   data: NonNullable<ReturnType<typeof useSyncSettings>['data']>;
 }) {
   const { t } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const status = useSyncStatus(true);
   const update = useUpdateSyncSettings();
   const setToken = useSetGithubToken();
@@ -178,7 +178,7 @@ function SyncSettingsForm({
   function handleSave() {
     update.mutate(draft, {
       onSuccess: () => show(t('targets.saved')),
-      onError: () => show(t('error.load_failed')),
+      onError: () => error(t('error.load_failed')),
     });
   }
 
@@ -189,14 +189,14 @@ function SyncSettingsForm({
         setTokenInput('');
         show(t('sync.token_saved'));
       },
-      onError: () => show(t('error.load_failed')),
+      onError: () => error(t('error.load_failed')),
     });
   }
 
   function handleSyncNow() {
     triggerSync.mutate(undefined, {
       onSuccess: () => show(t('sync.started')),
-      onError: () => show(t('error.load_failed')),
+      onError: () => error(t('error.load_failed')),
     });
   }
 
@@ -334,7 +334,7 @@ function SyncSettingsForm({
 
 function UpdateSection() {
   const { t } = useI18n();
-  const { show } = useToast();
+  const { show, error } = useToast();
   const { data } = useUpdateInfo();
   const setCheck = useSetUpdateCheck();
   const checkNow = useCheckUpdateNow();
@@ -363,7 +363,7 @@ function UpdateSection() {
                       ? `${t('update.available')} v${d.latest}`
                       : t('update.up_to_date'),
                 ),
-              onError: () => show(t('error.load_failed')),
+              onError: () => error(t('error.load_failed')),
             })
           }
         >
@@ -382,43 +382,68 @@ function UpdateSection() {
 
 type SettingsTab = 'backup' | 'github' | 'updates' | 'help';
 
+const SETTINGS_TABS: { id: SettingsTab; icon: LucideIcon; key: string }[] = [
+  { id: 'backup', icon: DatabaseBackup, key: 'settings.tab_backup' },
+  { id: 'github', icon: GitBranch, key: 'settings.tab_github' },
+  { id: 'updates', icon: RefreshCw, key: 'settings.tab_updates' },
+  { id: 'help', icon: LifeBuoy, key: 'settings.tab_help' },
+];
+
 export function SettingsPageClient() {
   const { t } = useI18n();
   const [tab, setTab] = useState<SettingsTab>('backup');
   return (
-    <div className="max-w-xl space-y-5">
-      <h1 className="text-xl font-semibold text-text">{t('nav.settings')}</h1>
-      <Tabs
-        items={[
-          { id: 'backup', label: t('settings.tab_backup') },
-          { id: 'github', label: t('settings.tab_github') },
-          { id: 'updates', label: t('settings.tab_updates') },
-          { id: 'help', label: t('settings.tab_help') },
-        ]}
-        activeId={tab}
-        onChange={(id) => setTab(id as SettingsTab)}
-      />
-      {tab === 'backup' && (
-        <div className="space-y-6">
-          <p className="text-sm text-text-muted">{t('settings.backup_intro')}</p>
-          <BackupExport />
-          <BackupImport />
+    <div className="space-y-6">
+      <h1 className="text-2xl font-semibold text-text">{t('nav.settings')}</h1>
+      <div className="grid gap-6 md:grid-cols-[13rem_minmax(0,1fr)]">
+        <nav
+          role="tablist"
+          aria-label={t('settings.nav_label')}
+          className="flex gap-1 overflow-x-auto md:flex-col md:self-start"
+        >
+          {SETTINGS_TABS.map(({ id, icon: Icon, key }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={clsx(
+                'flex items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors',
+                tab === id
+                  ? 'bg-primary/15 text-text shadow-[inset_2px_0_0_var(--color-primary)]'
+                  : 'text-text-muted hover:bg-surface-2 hover:text-text',
+              )}
+            >
+              <Icon size={16} className={tab === id ? 'text-primary' : ''} aria-hidden="true" />
+              {t(key)}
+            </button>
+          ))}
+        </nav>
+        <div className={clsx('min-w-0 space-y-5', tab === 'help' ? 'max-w-4xl' : 'max-w-2xl')}>
+          {tab === 'backup' && (
+            <div className="space-y-6">
+              <p className="text-sm text-text-muted">{t('settings.backup_intro')}</p>
+              <BackupExport />
+              <BackupImport />
+            </div>
+          )}
+          {tab === 'github' && (
+            <div className="space-y-4">
+              <p className="text-sm text-text-muted">{t('settings.github_intro')}</p>
+              <SyncSettingsSection />
+            </div>
+          )}
+          {tab === 'updates' && <UpdateSection />}
+          {tab === 'help' && <HelpSection />}
+          <p className="text-sm text-text-muted">
+            {t('settings.placeholder_defaults_hint')}{' '}
+            <Link href="/targets" className="text-secondary hover:underline">
+              {t('targets.title')}
+            </Link>
+          </p>
         </div>
-      )}
-      {tab === 'github' && (
-        <div className="space-y-4">
-          <p className="text-sm text-text-muted">{t('settings.github_intro')}</p>
-          <SyncSettingsSection />
-        </div>
-      )}
-      {tab === 'updates' && <UpdateSection />}
-      {tab === 'help' && <HelpSection />}
-      <p className="text-sm text-text-muted">
-        {t('settings.placeholder_defaults_hint')}{' '}
-        <Link href="/targets" className="text-secondary hover:underline">
-          {t('targets.title')}
-        </Link>
-      </p>
+      </div>
     </div>
   );
 }

@@ -71,10 +71,17 @@ function TypeChooser() {
             key={href}
             href={href}
             style={{ animationDelay: `${100 + i * 90}ms` }}
-            className="tb-card tb-rise group flex min-h-48 flex-col justify-between gap-6 rounded-lg border border-border bg-surface p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift"
+            className="tb-card tb-rise group relative flex flex-col gap-5 rounded-lg border border-border bg-surface p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift"
           >
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface-2 text-primary transition-colors group-hover:border-primary/50">
-              <Icon size={22} aria-hidden="true" />
+            <span className="flex items-start justify-between">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface-2 text-primary transition-colors group-hover:border-primary/50">
+                <Icon size={22} aria-hidden="true" />
+              </span>
+              {href === '/import' && (
+                <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-medium text-primary">
+                  {t('new.badge_fast')}
+                </span>
+              )}
             </span>
             <span>
               <span className="flex items-center justify-between text-lg font-medium text-text">
@@ -90,7 +97,7 @@ function TypeChooser() {
           </Link>
         ))}
       </div>
-      <ul className="max-w-2xl space-y-1.5 rounded-lg border border-border bg-surface p-4 text-sm text-text-muted">
+      <ul className="max-w-3xl space-y-2 rounded-lg border border-border bg-surface p-5 text-sm text-text-muted">
         <li className="font-medium text-text">{t('new.which_title')}</li>
         <li>• {t('new.which_one')}</li>
         <li>• {t('new.which_tool')}</li>
