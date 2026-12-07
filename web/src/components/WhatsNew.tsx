@@ -1,0 +1,59 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026/2027 outis (Yescrypt). MIT License.
+
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { useI18n } from '@/lib/i18n';
+import { useAppVersion } from '@/hooks/useServerHealth';
+import { useSections } from '@/hooks/useTools';
+import { useToast } from '@/components/ui/Toast';
+
+const KEY = 'toolbook.seen';
+
+function readSeen(): { v?: string; tools?: number } | null {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) ?? 'null') as { v?: string; tools?: number } | null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Remembers the version and tool count of the last visit and, when either
+ * changed (an update brought new tools), shows one friendly toast. The very
+ * first visit only records the numbers.
+ */
+export function WhatsNew() {
+  const { t } = useI18n();
+  const { news } = useToast();
+  const version = useAppVersion();
+  const sections = useSections();
+  const done = useRef(false);
+
+  const tools = sections.data?.reduce((sum, s) => sum + s.tool_count, 0) ?? 0;
+
+  useEffect(() => {
+    if (done.current || tools === 0) return;
+    done.current = true;
+    const seen = readSeen();
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ v: version, tools }));
+    } catch {
+      /* storage blocked: skip the toast, nothing breaks */
+    }
+    if (!seen) return;
+    const added = tools - (seen.tools ?? tools);
+    if (added > 0) {
+      news(t('whatsnew.tools').replace('{n}', String(added)), {
+        title:
+          seen.v !== version ? t('whatsnew.updated').replace('{v}', version) : t('whatsnew.title'),
+        action: { label: t('whatsnew.see'), href: '/' },
+      });
+    } else if (seen.v && seen.v !== version) {
+      news(t('whatsnew.updated').replace('{v}', version), { title: t('whatsnew.title') });
+    }
+  }, [tools, version, news, t]);
+
+  return null;
+}
