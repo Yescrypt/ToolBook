@@ -1,0 +1,306 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "torcrawl",
+    "name": "TorCrawl.py",
+    "section": "osint",
+    "description": {
+      "uz": "Tor tarmog'i orqali (shu jumladan .onion) saytlarni aylanib chiqadigan va kontentini saqlab oluvchi Python vositasi.",
+      "en": "Python tool for crawling and extracting content from sites (including .onion) through the Tor network."
+    },
+    "repo": "https://github.com/MikeMeliz/TorCrawl.py",
+    "icon": {
+      "type": "letter"
+    },
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "pip",
+        "command": "pip install torcrawl"
+      },
+      {
+        "method": "source",
+        "command": "git clone https://github.com/MikeMeliz/TorCrawl.py.git && cd TorCrawl.py && pip install -r requirements.txt"
+      }
+    ],
+    "tags": [],
+    "extra_sections": [
+      "web"
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "extract",
+      "order": 20,
+      "name": {
+        "uz": "Kontentni ajratib olish",
+        "en": "Extract"
+      }
+    },
+    {
+      "slug": "crawl",
+      "order": 30,
+      "name": {
+        "uz": "Sayt bo'ylab yurish (crawl)",
+        "en": "Crawl"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M996AYDFT2WN91HNVW75YASQ",
+      "category": "basics",
+      "title": {
+        "uz": "Sahifa kodini terminalga chiqarish",
+        "en": "Extract page source to the terminal"
+      },
+      "command": "python torcrawl.py -u {{URL}}",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan manzil (shu jumladan .onion) sahifasining HTML kodini Tor orqali olib, terminalga chiqaradi."
+        },
+        "en": {
+          "summary": "Fetches the given URL's (including .onion) HTML through Tor and prints it to the terminal."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real",
+        "beginner"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M996AYE4YYFAP00Z16ZM51E9",
+      "category": "basics",
+      "title": {
+        "uz": "Tor'siz, natijani faylga saqlab olish",
+        "en": "Extract without Tor, saving to a file"
+      },
+      "command": "python torcrawl.py -w -u {{URL}} -o {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oddiy (klirnet) manzilni Tor'siz olib, natijani faylga yozadi.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Tor ishlatmaydi."
+            },
+            {
+              "flag": "-o",
+              "desc": "Natija yoziladigan fayl."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Fetches an ordinary (clearnet) URL without Tor and writes the result to a file.",
+          "flags": [
+            {
+              "flag": "-w",
+              "desc": "Skips using Tor."
+            },
+            {
+              "flag": "-o",
+              "desc": "Output file to write to."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M996AYEQQEW8FYB18CHN72E5",
+      "category": "extract",
+      "title": {
+        "uz": "Fayldagi URL manzillar ro'yxatini qayta ishlash",
+        "en": "Process a list of URLs from a file"
+      },
+      "command": "python torcrawl.py -i {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Fayldagi har bir manzilni (bir qatorda bittadan) navbat bilan oladi."
+        },
+        "en": {
+          "summary": "Fetches every URL listed in the file, one per line."
+        }
+      },
+      "targets": [
+        "file"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M996AYFCJVR78VWCRDMDXX3Q",
+      "category": "extract",
+      "title": {
+        "uz": "Kalit so'z (yara) bo'yicha qidiruv bilan ajratib olish",
+        "en": "Extract with a yara keyword search"
+      },
+      "command": "python torcrawl.py -v -w -u {{URL}} -e -y h",
+      "explanation": {
+        "uz": {
+          "summary": "Sahifa HTML kodida `res/keyword.yar` faylidagi kalit so'zlarni qidiradi.",
+          "flags": [
+            {
+              "flag": "-y h",
+              "desc": "Butun HTML ichida qidiradi (t = faqat matn)."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Searches the page's HTML for keywords defined in `res/keyword.yar`.",
+          "flags": [
+            {
+              "flag": "-y h",
+              "desc": "Searches the whole HTML (t = text only)."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M996AYFYRW0ZKBG759X2T6E7",
+      "category": "crawl",
+      "title": {
+        "uz": "Saytni Tor'siz aylanib chiqish",
+        "en": "Crawl a site without Tor"
+      },
+      "command": "python torcrawl.py -v -w -u {{URL}} -c",
+      "explanation": {
+        "uz": {
+          "summary": "Saytdagi havolalarni yig'ib, standart `website/links.txt` fayliga yozadi."
+        },
+        "en": {
+          "summary": "Collects the site's links and writes them to the default `website/links.txt` file."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M996AYGMRBEXYT0BNXEJ6FK8",
+      "category": "crawl",
+      "title": {
+        "uz": "Chuqurlik va kechikishni belgilab crawl qilish",
+        "en": "Crawl with a set depth and pause"
+      },
+      "command": "python torcrawl.py -v -u {{URL}} -c -d 2 -p 5",
+      "explanation": {
+        "uz": {
+          "summary": "Saytni 2 daraja chuqurlikda, har so'rov orasida 5 soniya kutib aylanib chiqadi.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl chuqurligi (standart 1)."
+            },
+            {
+              "flag": "-p",
+              "desc": "So'rovlar orasidagi kutish (soniya)."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Crawls the site 2 levels deep, pausing 5 seconds between requests.",
+          "flags": [
+            {
+              "flag": "-d",
+              "desc": "Crawl depth (default 1)."
+            },
+            {
+              "flag": "-p",
+              "desc": "Pause between requests (seconds)."
+            }
+          ]
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    },
+    {
+      "id": "01M996AYH91DQEHF50BY28GJK7",
+      "category": "crawl",
+      "title": {
+        "uz": "Crawl qilib, topilgan sahifalarni ham ajratib olish",
+        "en": "Crawl and extract the discovered pages"
+      },
+      "command": "python torcrawl.py -v -u {{URL}} -c -d 2 -p 5 -e",
+      "explanation": {
+        "uz": {
+          "summary": "Saytni aylanib chiqib, topilgan har bir sahifaning kontentini ham saqlaydi."
+        },
+        "en": {
+          "summary": "Crawls the site and also saves the content of every discovered page."
+        }
+      },
+      "targets": [
+        "url"
+      ],
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "local",
+      "created": "2026-12-08",
+      "updated": "2026-12-08"
+    }
+  ]
+}
