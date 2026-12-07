@@ -38,6 +38,11 @@ const LIBRARY_NAV = [
 
 const tint = (hue: number) => `hsl(${hue} 72% 64%)`;
 
+/** The desktop sidebar is collapsed to the icon rail (attribute set on <html>). */
+function railMode(): boolean {
+  return document.documentElement.getAttribute('data-sidebar') === 'collapsed';
+}
+
 function stripSlash(p: string): string {
   return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
 }
@@ -50,7 +55,9 @@ function NavItem({
   count,
   hue,
   branch,
+  onNavigate,
 }: {
+  onNavigate?: () => void;
   href: string;
   icon?: LucideIcon;
   label: string;
@@ -72,6 +79,8 @@ function NavItem({
       <Link
         href={href}
         title={label}
+        data-tip={label}
+        onClick={onNavigate}
         aria-current={active ? 'page' : undefined}
         className={clsx(
           'tb-sidebar-item group relative flex items-center gap-3 rounded-full border text-sm transition-colors duration-200',
@@ -114,6 +123,7 @@ function SidebarGroup({
   label,
   count,
   open,
+  active,
   onToggle,
   children,
 }: {
@@ -121,6 +131,8 @@ function SidebarGroup({
   label: string;
   count: number;
   open: boolean;
+  /** one of its sections is the current page */
+  active: boolean;
   onToggle: () => void;
   children: React.ReactNode;
 }) {
@@ -132,8 +144,10 @@ function SidebarGroup({
         onClick={onToggle}
         aria-expanded={open}
         title={label}
+        data-tip={label}
+        data-active={active || undefined}
         className={clsx(
-          'tb-group-head group flex w-full items-center gap-3 rounded-full border px-3 py-2 text-sm transition-colors duration-200',
+          'tb-group-head tb-sidebar-item group flex w-full items-center gap-3 rounded-full border px-3 py-2 text-sm transition-colors duration-200',
           open
             ? 'border-border bg-surface-2/50 text-text'
             : 'border-transparent text-text-muted hover:bg-surface-2/60 hover:text-text',
@@ -186,9 +200,26 @@ function NavList({ path, section }: { path: string; section: string | null }) {
   // accordion: opening one group closes the others; following a link opens its group
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (activeGroup) setOpenGroup(activeGroup);
+    // in the collapsed rail an open group is a flyout, so it must not pop open on its own
+    if (activeGroup && !railMode())
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setOpenGroup(activeGroup);
   }, [activeGroup]);
+  useEffect(() => {
+    // rail flyouts close on a click outside them or on Escape
+    function onDown(e: MouseEvent) {
+      if (railMode() && !(e.target as Element).closest?.('.tb-group')) setOpenGroup(null);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape' && railMode()) setOpenGroup(null);
+    }
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   return (
     <>
@@ -208,10 +239,12 @@ function NavList({ path, section }: { path: string; section: string | null }) {
           label={lang === 'en' ? group.en : group.uz}
           count={items.reduce((n, s) => n + (s.slug === 'workflows' ? 0 : s.tool_count), 0)}
           open={openGroup === group.key}
+          active={group.key === activeGroup}
           onToggle={() => setOpenGroup((g) => (g === group.key ? null : group.key))}
         >
           {items.map((s, i) => (
             <NavItem
+              onNavigate={() => railMode() && setOpenGroup(null)}
               key={s.slug}
               href={sectionHref(s.slug)}
               label={lang === 'en' ? s.en : s.uz}
