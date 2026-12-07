@@ -30,7 +30,7 @@ QOIDALAR:
 3. "command" — buyruqning o'zi, aniq manbadagidek; faqat target qiymatlarini placeholder bilan almashtir:
    IP → {{IP}}, subnet → {{CIDR}}, domen → {{DOMAIN}}, subdomen → {{SUBDOMAIN}}, URL → {{URL}}, domenlar fayli → {{FILE}},
    port → {{PORT}} yoki {{PORTS}}, wordlist → {{WORDLIST}}, chiqish fayli → {{OUTPUT}}, LHOST/LPORT → {{LHOST}}/{{LPORT}},
-   foydalanuvchi → {{USER}}, foydalanuvchilar/parollar ro'yxati → {{USERLIST}}/{{PASSLIST}}, threadlar → {{THREADS}}.
+   foydalanuvchi → {{USER}}, foydalanuvchilar/parollar ro'yxati → {{USERLIST}}/{{PASSLIST}}, threadlar → {{THREADS}}, MAC → {{MAC}}, tarmoq interfeysi → {{IFACE}}, host → {{HOST}}, email → {{EMAIL}}, hash → {{HASH}}, parol → {{PASSWORD}}, versiya/teg → {{TAG}}. Boshqa {{NOMLAR}} o'ylab topmang: o'zgaruvchi boshqa qiymat uchun neytral misol yozing (masalan output.txt, 8080).
    Boshqa placeholder ishlatma. Ikkinchi IP kerak bo'lsa 10.0.0.2 yoz.
 4. Real IP, domen, token, parol, kalit YO'Q. Misollarda faqat 10.0.0.1, 10.0.0.0/24, example.com, api.example.com, 00:11:22:33:44:55 ishlat.
 5. "title" va "explanation" — o'zbekcha (uz) VA inglizcha (en). O'zbekcha tabiiy lotin yozuvida; texnik atamalar (port, payload, flag, subdomain, filter) va buyruq/flaglar tarjima qilinmaydi.
@@ -91,7 +91,7 @@ RULES:
 3. "command" is the command exactly as in the source; only replace target values with placeholders:
    IP → {{IP}}, subnet → {{CIDR}}, domain → {{DOMAIN}}, subdomain → {{SUBDOMAIN}}, URL → {{URL}}, domains file → {{FILE}},
    port → {{PORT}} or {{PORTS}}, wordlist → {{WORDLIST}}, output file → {{OUTPUT}}, LHOST/LPORT → {{LHOST}}/{{LPORT}},
-   user → {{USER}}, user/password lists → {{USERLIST}}/{{PASSLIST}}, threads → {{THREADS}}.
+   user → {{USER}}, user/password lists → {{USERLIST}}/{{PASSLIST}}, threads → {{THREADS}}, MAC → {{MAC}}, network interface → {{IFACE}}, host → {{HOST}}, email → {{EMAIL}}, hash → {{HASH}}, password → {{PASSWORD}}, version/tag → {{TAG}}. Never invent other {{NAMES}}: for any other changing value write a neutral example (e.g. output.txt, 8080).
    Use no other placeholders. If a second IP is needed, write 10.0.0.2.
 4. NO real IPs, domains, tokens, passwords or keys. Examples use only 10.0.0.1, 10.0.0.0/24, example.com, api.example.com, 00:11:22:33:44:55.
 5. "title" and "explanation" in Uzbek (uz) AND English (en). Uzbek in natural Latin script; technical terms (port, payload, flag, subdomain, filter) and commands/flags are never translated.

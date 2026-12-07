@@ -29,4 +29,7 @@ type Deps struct {
 	// IconClient fetches user-supplied icon URLs; nil means the locked-down
 	// default (tests inject their own).
 	IconClient *http.Client
+	// OnUpdated runs after an update was applied and its response was sent;
+	// the app uses it to restart itself on the new binary (nil: manual restart).
+	OnUpdated func()
 }
