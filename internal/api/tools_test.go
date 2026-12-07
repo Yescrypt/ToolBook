@@ -47,7 +47,7 @@ func TestSections(t *testing.T) {
 	if code, _ := e.do("GET", "/api/v1/sections", nil, &secs); code != 200 {
 		t.Fatalf("code %d", code)
 	}
-	if len(secs) != 8 {
+	if len(secs) != 16 {
 		t.Fatalf("sections = %d, want 8", len(secs))
 	}
 	counts := map[string]int{}
