@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- README (EN/UZ) and Settings → Help updated: 280 tools, 6,900+ commands, 15 sections, map, app window, in-app update.
+
 ## [0.1.2] - 2026-12-07
 
 ### Added
