@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="uz">
+    <html lang="uz" suppressHydrationWarning>
       <head>
         {/* Static, developer-authored script (no user data) — sets data-theme
             before paint to avoid a flash of the wrong theme (SPEC §10.1).
