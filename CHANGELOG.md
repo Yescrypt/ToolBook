@@ -4,6 +4,11 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-09
+
+### Library
+- Library: 0 new tools/workflows and 4 new or updated tool icons.
+
 ## [0.1.15] - 2026-12-09
 
 ### Library
