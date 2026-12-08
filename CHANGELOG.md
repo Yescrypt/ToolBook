@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Fixed
+- Settings → Updates could fail with "Tekshirib bo'lmadi (internet yoki GitHub)" even with a working connection: the in-app update checker called `api.github.com` directly (60 req/hour per IP, easy to exhaust behind a shared/NAT connection). It now resolves the latest release through the unthrottled `github.com/.../releases/latest` redirect first, like `install.ps1` already did, and only falls back to the API if that fails.
+
 ## [0.1.13] - 2026-12-08
 
 ### Added
