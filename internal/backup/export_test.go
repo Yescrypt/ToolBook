@@ -47,6 +47,9 @@ func TestExportRoundTrip(t *testing.T) {
 	if _, err := s.AddTarget(ctx, "ip", "10.0.0.9", ""); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := s.CreateNote(ctx, "test note", "body", []string{"tag1"}); err != nil {
+		t.Fatal(err)
+	}
 
 	for _, withLocal := range []bool{false, true} {
 		data, err := Export(ctx, s, a.dir, withLocal)
@@ -63,7 +66,7 @@ func TestExportRoundTrip(t *testing.T) {
 				t.Fatalf("missing %s in %v", n, names)
 			}
 		}
-		if names["local/targets.json"] != withLocal {
+		if names["local/targets.json"] != withLocal || names["local/notes.json"] != withLocal {
 			t.Fatalf("withLocal=%v entries %v", withLocal, names)
 		}
 
@@ -82,6 +85,13 @@ func TestExportRoundTrip(t *testing.T) {
 		cmds, _ := s2.CommandsByTool(ctx, "nmap")
 		if len(cmds) != 1 || cmds[0].Command != "nmap -sV {{IP}}" {
 			t.Fatalf("commands: %+v", cmds)
+		}
+		notes, _, _ := s2.ListNotes(ctx, 1, "", "")
+		switch {
+		case !withLocal && len(notes) != 0:
+			t.Fatalf("notes must not be restored without local-only data: %+v", notes)
+		case withLocal && (len(notes) != 1 || notes[0].Title != "test note"):
+			t.Fatalf("notes restored: %+v", notes)
 		}
 	}
 }

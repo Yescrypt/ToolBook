@@ -283,6 +283,7 @@ func Import(ctx context.Context, s *store.Store, dataDir string, zipData []byte,
 	var localHistory []store.RawHistory
 	var localTargets []store.TargetRow
 	var localSettings map[string]string
+	var localNotes []store.NoteRow
 	haveLocal := false
 	for _, e := range entries {
 		if entryTargetDir(e.path) != "local/" {
@@ -303,6 +304,8 @@ func Import(ctx context.Context, s *store.Store, dataDir string, zipData []byte,
 			decodeErr = json.Unmarshal(raw, &localTargets)
 		case "settings.json":
 			decodeErr = json.Unmarshal(raw, &localSettings)
+		case "notes.json":
+			decodeErr = json.Unmarshal(raw, &localNotes)
 		default:
 			continue
 		}
@@ -398,6 +401,11 @@ func Import(ctx context.Context, s *store.Store, dataDir string, zipData []byte,
 		if localSettings != nil {
 			if err := s.ReplaceSettings(ctx, localSettings); err != nil {
 				report.Errors = append(report.Errors, FileError{"local/settings.json", err.Error()})
+			}
+		}
+		if localNotes != nil {
+			if err := s.ReplaceNotes(ctx, localNotes); err != nil {
+				report.Errors = append(report.Errors, FileError{"local/notes.json", err.Error()})
 			}
 		}
 	}
