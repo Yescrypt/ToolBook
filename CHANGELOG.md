@@ -4,8 +4,12 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-09
+
 ### Added
 - A new **Notes** section, alongside Favorites/History/Targets: a free-form personal knowledge base for snippets, findings, and ideas you want to keep, independent of the Tools/Commands library. Each note has a title, body, and free-form tags (create-as-you-go, with autocomplete from tags you've already used); list view supports search and tag filtering. Notes are local-only data, included in manual backups only when you opt in to exporting local data, and always covered by the automatic daily snapshot.
+- Notes **graph view**: an edge-to-edge, Obsidian-style map of your notes, linked by shared tags. Nodes can be dragged (connected notes follow elastically), the view zooms with the mouse wheel and fits itself to the screen, search and tag filters dim non-matching notes, and clicking a node opens that note.
+- Notes are now created and edited in a side panel that slides in from the right, with a larger body field and short hints under each field; tags get a consistent color per tag everywhere they appear.
 - If the running server gets replaced while a tab is still open (manual `stop`/start, `sudo apt upgrade`, the one-click apply flow, …), that tab now gets a "reload to switch to the new version" toast instead of silently sitting on the stale build.
 - `toolbook help` prints a full, OS-aware command reference from the terminal; the post-start banner and the install scripts (`install.sh`, `install.ps1`, `get-toolbook.sh`) now point to it.
 
