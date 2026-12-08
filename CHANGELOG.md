@@ -4,6 +4,11 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-09
+
+### Library
+- Library: 0 new tools/workflows and 235 new or updated tool icons.
+
 ### Added
 - **GitHub backup**: Settings → GitHub now connects with a short device code (no token to copy), then backs up *everything* — tools, commands, workflows, uploaded images, notes, targets, history, favorites and settings — to a private `toolbook-backup` repository in your own account, created on first use. Only changed files are sent, it can run automatically every day, and **Restore** brings it all back on another computer, with a preview first. Works through the GitHub API only, so no git install is needed on Windows, macOS or Linux. ToolBook refuses to write to the backup repo if it was made public.
 - **Share with the community**: one button sends just the tools/commands/workflows you added or changed (with their uploaded icons) as a pull request from your fork of ToolBook; the fork is created for you. Private data never goes to the fork, since a fork of a public repo is always public.
