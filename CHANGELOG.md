@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-08
+
 ### Fixed
 - `toolbook`/`tbook` (the same binary under either name) could race with itself when run twice at once: one invocation could read the other's pid file mid-update and either fail with a confusing "process already finished" or kill the replacement server the other had just started, leaving an old version running. Start/stop now serialize through a lock file, and a stale pid left behind by an earlier crash no longer blocks replacing the server.
 
