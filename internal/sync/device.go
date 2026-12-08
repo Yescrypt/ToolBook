@@ -19,7 +19,7 @@ import (
 // flow enabled). It is not a secret. The release build may override it with
 // -ldflags "-X .../sync.ClientID=…"; TOOLBOOK_GITHUB_CLIENT_ID overrides both
 // (dev, or a fork that registers its own app).
-var ClientID = ""
+var ClientID = "Ov23liB85F56wTJNbvPc"
 
 // deviceScope: repo = create the private backup repo, fork and open a PR;
 // workflow = sync a fork whose upstream changed .github/workflows (GitHub
