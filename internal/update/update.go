@@ -28,13 +28,23 @@ import (
 )
 
 const (
-	defaultAPI    = "https://api.github.com/repos/Yescrypt/ToolBook/releases/latest"
-	assetPrefix   = "https://github.com/Yescrypt/ToolBook/releases/download/"
-	aptCommand    = "sudo apt update && sudo apt install --only-upgrade toolbook"
-	dockerCommand = "docker pull ghcr.io/yescrypt/toolbook:latest"
-	maxBinary     = 200 << 20
-	cacheTTL      = 24 * time.Hour
+	defaultAPI       = "https://api.github.com/repos/Yescrypt/ToolBook/releases/latest"
+	defaultRedirect  = "https://github.com/Yescrypt/ToolBook/releases/latest"
+	defaultTagBase   = "https://github.com/Yescrypt/ToolBook/releases/tag/"
+	defaultAssetBase = "https://github.com/Yescrypt/ToolBook/releases/download/"
+	aptCommand       = "sudo apt update && sudo apt install --only-upgrade toolbook"
+	dockerCommand    = "docker pull ghcr.io/yescrypt/toolbook:latest"
+	maxBinary        = 200 << 20
+	cacheTTL         = 24 * time.Hour
 )
+
+// buildTargets mirrors the GOOS/GOARCH matrix .github/workflows/release.yml
+// builds for every tag, used to synthesize asset names/URLs without an API call.
+var buildTargets = [...]struct{ os, arch string }{
+	{"linux", "amd64"}, {"linux", "arm64"},
+	{"darwin", "amd64"}, {"darwin", "arm64"},
+	{"windows", "amd64"},
+}
 
 // PubKeyHex is the release-signing ed25519 public key (64 hex chars). The
 // release build injects it with -ldflags "-X .../update.PubKeyHex=…"; while it
@@ -54,29 +64,30 @@ type Info struct {
 	CheckError bool   `json:"check_error,omitempty"`
 }
 
+type asset struct {
+	Name string `json:"name"`
+	URL  string `json:"browser_download_url"`
+}
+
 type release struct {
-	Tag    string `json:"tag_name"`
-	URL    string `json:"html_url"`
-	Assets []struct {
-		Name string `json:"name"`
-		URL  string `json:"browser_download_url"`
-	} `json:"assets"`
+	Tag    string  `json:"tag_name"`
+	URL    string  `json:"html_url"`
+	Assets []asset `json:"assets"`
 }
 
 // Service caches the latest-release lookup for 24 hours.
 type Service struct {
-	Current string
-	api     string
-	client  *http.Client
-	exe     func() (string, error)
-	pub     ed25519.PublicKey
+	Current                      string
+	api                          string
+	redirect, tagBase, assetBase string
+	client                       *http.Client
+	exe                          func() (string, error)
+	pub                          ed25519.PublicKey
 
 	mu   sync.Mutex
 	rel  *release
 	at   time.Time
 	fail bool
-
-	testAssetBase string // tests only
 }
 
 // New returns a Service for the running version.
@@ -86,10 +97,13 @@ func New(current string) *Service {
 		pub = b
 	}
 	return &Service{
-		pub:     pub,
-		Current: strings.TrimPrefix(current, "v"),
-		api:     defaultAPI,
-		exe:     os.Executable,
+		pub:       pub,
+		Current:   strings.TrimPrefix(current, "v"),
+		api:       defaultAPI,
+		redirect:  defaultRedirect,
+		tagBase:   defaultTagBase,
+		assetBase: defaultAssetBase,
+		exe:       os.Executable,
 		client: &http.Client{Timeout: 15 * time.Second, CheckRedirect: func(req *http.Request, _ []*http.Request) error {
 			if req.URL.Scheme != "https" {
 				return errors.New("update: redirect to a non-https URL refused")
@@ -202,7 +216,58 @@ func (s *Service) Check(ctx context.Context, force bool) Info {
 	return info
 }
 
+// fetch resolves the latest release, preferring the unthrottled
+// github.com/.../releases/latest redirect over api.github.com (60 req/hour
+// per IP, easily exhausted behind a shared/NAT connection - the exact cause
+// of "could not check for updates" reports; install.ps1 has the same fix).
 func (s *Service) fetch(ctx context.Context) (*release, error) {
+	if rel, err := s.fetchViaRedirect(ctx); err == nil {
+		return rel, nil
+	}
+	return s.fetchViaAPI(ctx)
+}
+
+// fetchViaRedirect finds the latest tag from the redirect alone and
+// synthesizes the asset URLs the release workflow always produces for it, so
+// no API call is needed at all in the common case.
+func (s *Service) fetchViaRedirect(ctx context.Context) (*release, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.redirect, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", "ToolBook")
+	c := *s.client
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	resp, err := c.Do(req)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = resp.Body.Close() }()
+	loc := resp.Header.Get("Location")
+	if resp.StatusCode < 300 || resp.StatusCode >= 400 || loc == "" {
+		return nil, fmt.Errorf("update: redirect returned %d", resp.StatusCode)
+	}
+	tag := loc[strings.LastIndex(loc, "/")+1:]
+	if _, ok := parse(tag); !ok {
+		return nil, fmt.Errorf("update: unexpected tag in redirect %q", tag)
+	}
+	v := strings.TrimPrefix(tag, "v")
+	assets := []asset{
+		{"SHA256SUMS", s.assetBase + tag + "/SHA256SUMS"},
+		{"SHA256SUMS.sig", s.assetBase + tag + "/SHA256SUMS.sig"},
+	}
+	for _, bt := range buildTargets {
+		ext := ""
+		if bt.os == "windows" {
+			ext = ".exe"
+		}
+		name := fmt.Sprintf("toolbook_%s_%s_%s%s", v, bt.os, bt.arch, ext)
+		assets = append(assets, asset{name, s.assetBase + tag + "/" + name})
+	}
+	return &release{Tag: tag, URL: s.tagBase + tag, Assets: assets}, nil
+}
+
+func (s *Service) fetchViaAPI(ctx context.Context) (*release, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.api, nil)
 	if err != nil {
 		return nil, err
@@ -228,7 +293,7 @@ func (s *Service) fetch(ctx context.Context) (*release, error) {
 }
 
 func (s *Service) download(ctx context.Context, url string, limit int64) ([]byte, error) {
-	if !strings.HasPrefix(url, assetPrefix) && (s.testAssetBase == "" || !strings.HasPrefix(url, s.testAssetBase)) {
+	if !strings.HasPrefix(url, s.assetBase) {
 		return nil, fmt.Errorf("update: refusing asset URL outside the project's releases")
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)

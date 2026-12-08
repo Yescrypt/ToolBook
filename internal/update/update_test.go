@@ -48,20 +48,28 @@ func fixtureSigned(t *testing.T, binary []byte, sum string, validSig bool) (*Ser
 	mux := http.NewServeMux()
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
+	// redirect is tried first (mirrors github.com/.../releases/latest); api
+	// stays as the fallback path, exercised by its own tests below.
+	mux.HandleFunc("/redirect", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, srv.URL+"/tag/v0.2.0", http.StatusFound)
+	})
 	mux.HandleFunc("/api", func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = fmt.Fprintf(w, `{"tag_name":"v0.2.0","html_url":"https://example.com/r","assets":[
-{"name":%q,"browser_download_url":"%s/bin"},{"name":"SHA256SUMS","browser_download_url":"%s/sums"},{"name":"SHA256SUMS.sig","browser_download_url":"%s/sig"}]}`, name, srv.URL, srv.URL, srv.URL)
+{"name":%q,"browser_download_url":"%s/dl/v0.2.0/bin"},{"name":"SHA256SUMS","browser_download_url":"%s/dl/v0.2.0/sums"},{"name":"SHA256SUMS.sig","browser_download_url":"%s/dl/v0.2.0/sig"}]}`, name, srv.URL, srv.URL, srv.URL)
 	})
-	mux.HandleFunc("/bin", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(binary) })
-	mux.HandleFunc("/sums", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(sums)) })
-	mux.HandleFunc("/sig", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(sig) })
+	mux.HandleFunc("/dl/v0.2.0/toolbook_0.2.0_"+runtime.GOOS+"_"+runtime.GOARCH, func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(binary) })
+	mux.HandleFunc("/dl/v0.2.0/bin", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(binary) })
+	mux.HandleFunc("/dl/v0.2.0/SHA256SUMS", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(sums)) })
+	mux.HandleFunc("/dl/v0.2.0/sums", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(sums)) })
+	mux.HandleFunc("/dl/v0.2.0/SHA256SUMS.sig", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(sig) })
+	mux.HandleFunc("/dl/v0.2.0/sig", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(sig) })
 
 	exe := filepath.Join(t.TempDir(), "toolbook")
 	if err := os.WriteFile(exe, []byte("old"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	s := New("0.1.0")
-	s.api, s.testAssetBase, s.pub = srv.URL+"/api", srv.URL, pub
+	s.api, s.redirect, s.tagBase, s.assetBase, s.pub = srv.URL+"/api", srv.URL+"/redirect", srv.URL+"/tag/", srv.URL+"/dl/", pub
 	s.exe = func() (string, error) { return exe, nil }
 	return s, exe
 }
@@ -118,6 +126,24 @@ func TestApplyRejectsBadSignature(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(exe); string(got) != "old" {
 		t.Fatalf("binary must stay untouched, got %q", got)
+	}
+}
+
+func TestFetchFallsBackToAPIWhenRedirectFails(t *testing.T) {
+	mux := http.NewServeMux()
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	mux.HandleFunc("/redirect", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNotFound) // simulates the redirect host being unreachable/rate-limited
+	})
+	mux.HandleFunc("/api", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = fmt.Fprint(w, `{"tag_name":"v0.3.0","html_url":"https://example.com/r","assets":[]}`)
+	})
+	s := New("0.1.0")
+	s.api, s.redirect = srv.URL+"/api", srv.URL+"/redirect"
+	info := s.Check(context.Background(), true)
+	if info.Latest != "0.3.0" {
+		t.Fatalf("expected fallback to the API release, got %+v", info)
 	}
 }
 
