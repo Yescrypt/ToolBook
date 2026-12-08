@@ -18,6 +18,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/Yescrypt/ToolBook/internal/coredata"
 	"github.com/Yescrypt/ToolBook/internal/icons"
 	"github.com/Yescrypt/ToolBook/internal/model"
 	"github.com/Yescrypt/ToolBook/internal/sanitize"
@@ -77,6 +78,13 @@ func (d *Deps) handleGetIcon(w http.ResponseWriter, r *http.Request) {
 		case model.IconSimpleIcons:
 			if b, ok := icons.FindSimpleIcon(t.Icon.Value); ok {
 				data = icons.Badge(b)
+			}
+		case model.IconCore:
+			ext := t.Icon.Value
+			if m, ok := iconMIME[ext]; ok {
+				if b, ok := coredata.Icon(slug, ext); ok {
+					data, mime = b, m
+				}
 			}
 		}
 	}

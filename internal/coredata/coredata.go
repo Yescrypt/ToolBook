@@ -7,6 +7,7 @@ package coredata
 import (
 	"embed"
 	"io/fs"
+	"strings"
 )
 
 // files is filled by `make coredata` before `go build`.
@@ -14,11 +15,20 @@ import (
 //go:embed all:files
 var files embed.FS
 
-// FS returns the embedded data root (it holds tools/ and workflows/).
+// FS returns the embedded data root (it holds tools/, workflows/ and icons/).
 func FS() fs.FS {
 	sub, err := fs.Sub(files, "files")
 	if err != nil {
 		panic("coredata: embed is broken: " + err.Error())
 	}
 	return sub
+}
+
+// Icon returns the embedded bytes of data/icons/<slug>.<ext>, and whether it exists.
+func Icon(slug, ext string) ([]byte, bool) {
+	if slug == "" || strings.ContainsAny(slug, "/\\.") || strings.ContainsAny(ext, "/\\.") {
+		return nil, false
+	}
+	b, err := files.ReadFile("files/icons/" + slug + "." + ext)
+	return b, err == nil
 }

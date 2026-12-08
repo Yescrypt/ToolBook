@@ -88,7 +88,10 @@ export function IconPicker({
   onStageUrl?: (url: string) => void;
 }) {
   const { t } = useI18n();
-  const [mode, setMode] = useState<Mode>(value.type);
+  // 'core' (a ToolBook-shipped default) has no own tab here; its preview
+  // already shows via the `canUpload` branch below, and "upload" is the tab
+  // that replaces it with the user's own picture.
+  const [mode, setMode] = useState<Mode>(value.type === 'core' ? 'upload' : value.type);
   const [query, setQuery] = useState('');
   const { data: results, isLoading: searching } = useSearchSimpleIcons(query);
   const upload = useUploadToolIcon(slug);

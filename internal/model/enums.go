@@ -101,12 +101,16 @@ const (
 	IconSimpleIcons IconType = "simpleicons"
 	IconUpload      IconType = "upload"
 	IconLetter      IconType = "letter"
+	// IconCore is a curated icon shipped with ToolBook itself (embedded from
+	// data/icons/<slug>.<ext>), unlike IconUpload which lives in the user's
+	// own data directory and doesn't travel between installs.
+	IconCore IconType = "core"
 )
 
 // ValidIconType reports whether t is one of the fixed IconType values.
 func ValidIconType(t IconType) bool {
 	switch t {
-	case IconSimpleIcons, IconUpload, IconLetter:
+	case IconSimpleIcons, IconUpload, IconLetter, IconCore:
 		return true
 	default:
 		return false
