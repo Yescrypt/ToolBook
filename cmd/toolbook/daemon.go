@@ -28,8 +28,40 @@ const bigName = `
   | | (_) | (_) | | |_) | (_) | (_) |   <
   |_|\___/ \___/|_|____/ \___/ \___/|_|\_\`
 
-func pidPath(dir string) string { return filepath.Join(dir, "toolbook.pid") }
-func logPath(dir string) string { return filepath.Join(dir, "toolbook.log") }
+func pidPath(dir string) string  { return filepath.Join(dir, "toolbook.pid") }
+func logPath(dir string) string  { return filepath.Join(dir, "toolbook.log") }
+func lockPath(dir string) string { return filepath.Join(dir, "toolbook.lock") }
+
+// acquireLock serializes start/stop so two invocations racing (e.g. "tbook"
+// and "toolbook" run at nearly the same time - they are the same binary) can't
+// both act on the old server at once: one would read a pid the other already
+// killed ("process already finished"), or worse, kill the replacement the
+// other just started. The loser waits; by the time it gets the lock, the
+// winner's result is already in place. A lock file older than the longest
+// start can take is treated as left over from a crash and reclaimed.
+func acquireLock(dir string) (func(), error) {
+	path := lockPath(dir)
+	deadline := time.Now().Add(45 * time.Second)
+	for {
+		f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+		if err == nil {
+			_, _ = f.WriteString(strconv.Itoa(os.Getpid()))
+			_ = f.Close()
+			return func() { _ = os.Remove(path) }, nil
+		}
+		if !os.IsExist(err) {
+			return nil, err
+		}
+		if fi, serr := os.Stat(path); serr == nil && time.Since(fi.ModTime()) > 45*time.Second {
+			_ = os.Remove(path)
+			continue
+		}
+		if time.Now().After(deadline) {
+			return nil, fmt.Errorf("another toolbook start/stop is already in progress; try again in a moment")
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+}
 
 // running asks the local server for its health; true only for a ToolBook answer.
 func running(port int) (ver string, ok bool) {
@@ -82,25 +114,30 @@ func runStart(args []string) int {
 	fmt.Println(bigName)
 	fmt.Println("  Local, copy-only command reference · by " + version.Author)
 
+	dir, ok := dataDirOrExit()
+	if !ok {
+		return 1
+	}
+	release, err := acquireLock(dir)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "toolbook:", err)
+		return 1
+	}
+	defer release()
+
 	ver, up := running(*port)
 	if up && ver != version.Version {
 		// an older (or newer) build is still serving: replace it so the user always sees this version
-		if dir, ok := dataDirOrExit(); ok {
-			if err := stopServer(dir, *port); err != nil {
-				fmt.Printf("\n  An older ToolBook (%s) is still running and could not be replaced: %v\n", ver, err)
-			} else {
-				fmt.Printf("\n  Replaced the running ToolBook %s with %s.\n", ver, version.Version)
-				up = false
-			}
+		if err := stopServer(dir, *port); err != nil {
+			fmt.Printf("\n  An older ToolBook (%s) is still running and could not be replaced: %v\n", ver, err)
+		} else {
+			fmt.Printf("\n  Replaced the running ToolBook %s with %s.\n", ver, version.Version)
+			up = false
 		}
 	}
 	if up {
 		fmt.Printf("\n  Already running (%s): %s\n", ver, url)
 	} else {
-		dir, ok := dataDirOrExit()
-		if !ok {
-			return 1
-		}
 		exe, err := os.Executable()
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "toolbook:", err)
@@ -167,6 +204,13 @@ func runStop(args []string) int {
 	if !ok {
 		return 1
 	}
+	release, err := acquireLock(dir)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "toolbook:", err)
+		return 1
+	}
+	defer release()
+
 	if _, up := running(*port); !up {
 		_ = os.Remove(pidPath(dir))
 		fmt.Println("ToolBook is not running.")
@@ -181,17 +225,19 @@ func runStop(args []string) int {
 }
 
 // stopServer ends the background server recorded in the pid file and waits until it is gone.
+// Call this only while holding acquireLock(dir), so the pid file can't be
+// rewritten underneath it by a concurrent start/stop.
 func stopServer(dir string, port int) error {
 	pid := readPID(dir)
 	if pid <= 0 {
 		return fmt.Errorf("it is running, but not under a background start (press Ctrl+C in its window)")
 	}
-	p, err := os.FindProcess(pid)
-	if err == nil {
-		err = terminate(p)
-	}
-	if err != nil {
-		return fmt.Errorf("could not stop it: %w", err)
+	if p, err := os.FindProcess(pid); err != nil || terminate(p) != nil {
+		// the pid file was already stale (e.g. left behind by an earlier
+		// crash that skipped cleanup) - nothing to signal under it, so drop
+		// it and fall through to check whether the port is still held by
+		// something else instead of reporting a confusing "already finished"
+		_ = os.Remove(pidPath(dir))
 	}
 	for i := 0; i < 50; i++ {
 		if _, up := running(port); !up {
