@@ -65,3 +65,9 @@ func BadRequest(w http.ResponseWriter, detail string) {
 func InternalError(w http.ResponseWriter, detail string) {
 	WriteProblem(w, http.StatusInternalServerError, "Internal Server Error", detail)
 }
+
+// BadGateway writes a 502 problem for a failed call to GitHub. detail is the
+// user-facing reason (GitHub's message or ours) — never a token or a path.
+func BadGateway(w http.ResponseWriter, detail string) {
+	WriteProblem(w, http.StatusBadGateway, "Bad Gateway", detail)
+}

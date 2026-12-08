@@ -82,7 +82,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 - **Bir bosishda yangilash.** Yangi versiya chiqsa, ilovaning o'zida yangilanadi va qayta ishga tushadi (apt'da buyruq ko'rsatiladi).
 - **Hamma tool'lar bo'ylab qidiruv** va klaviatura yorliqlari (`?` ni bosing).
 - **O'z buyruqlaringiz.** Forma orqali yoki JSON joylab/yuklab qo'shing; JSON'ni AI yordamchi tayyorlab berishi mumkin.
-- **Ma'lumotlar sizniki.** Hammasi lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy GitHub sync.
+- **Ma'lumotlar sizniki.** Hammasi lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy, bir tugmali GitHub zaxira — o'zingizning yopiq repo'ingizga (rasmlar va qaydlar bilan).
 
 <p>
   <img src="assets/screenshots/home-dark.png" alt="ToolBook bosh sahifasi: bo'limlar bo'yicha tool'lar va faol target" width="49%">
@@ -121,7 +121,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 2. Tepada **target** kiriting: IP, CIDR, domen, subdomen, URL yoki har qatorda bitta domen bo'lgan fayl.
 3. Yon paneldan tool tanlang (yoki `/` bilan qidiring), **Info** ni o'qing, **Copy** ni bosib terminalga qo'ying.
 
-Zaxira, kunlik GitHub sync, yangilanishlar va terminal buyruqlari ilovaning ichida tushuntirilgan: **Sozlamalar → Yordam**.
+Zaxira, GitHub zaxira va ulashish, xavfsizlik tekshiruvi, yangilanishlar va terminal buyruqlari ilovaning ichida tushuntirilgan: **Sozlamalar → Yordam**.
 
 ## O'z buyruqlaringizni qo'shish
 
@@ -135,7 +135,7 @@ Zaxira, kunlik GitHub sync, yangilanishlar va terminal buyruqlari ilovaning ichi
 
 **ToolBook buyruqlarni o'zi ishga tushiradimi?** Yo'q. U faqat nusxalaydi.
 
-**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub sync va siz qo'ygan URL'dan ikonka yuklash; ularni ishlatmasangiz bo'ladi.
+**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub zaxira/ulashish, xavfsizlik tekshiruvi (faqat paket nomi va versiyasi yuboriladi) va siz qo'ygan URL'dan ikonka yuklash; ularni ishlatmasangiz bo'ladi.
 
 **Qaysi tizimlar qo'llab-quvvatlanadi?** Linux va macOS (amd64, arm64), Windows 10/11 (amd64).
 
@@ -147,7 +147,7 @@ Zaxira, kunlik GitHub sync, yangilanishlar va terminal buyruqlari ilovaning ichi
 
 - Faqat `127.0.0.1` da ishlaydi; tarmoqqa hech qachon ochilmaydi.
 - Buyruqlar hech qachon bajarilmaydi, faqat nusxalanadi.
-- Telemetriya, analitika va CDN yo'q. Tashqariga so'rovlar faqat yangilanishni tekshirish, GitHub sync yoki URL'dan ikonka yuklashni ishlatganingizda yuboriladi.
+- Telemetriya, analitika va CDN yo'q. Tashqariga so'rovlar faqat yangilanishni tekshirish, GitHub zaxira/ulashish, xavfsizlik tekshiruvi yoki URL'dan ikonka yuklashni ishlatganingizda yuboriladi.
 - Qat'iy Content-Security-Policy, CSRF himoyasi va DNS rebinding'ga qarshi Host sarlavhasi tekshiruvi.
 - Matnlar va yuklangan SVG'lar tozalanadi; target qiymatlari shell injection'ga qarshi tekshiriladi.
 - GitHub token OT keyring'ida saqlanadi.

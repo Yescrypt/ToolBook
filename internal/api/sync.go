@@ -4,6 +4,7 @@
 package api
 
 import (
+	"errors"
 	"log/slog"
 	"net/http"
 	"regexp"
@@ -20,12 +21,14 @@ func RegisterSyncRoutes(mux *http.ServeMux, deps *Deps) {
 	mux.HandleFunc("DELETE /api/v1/settings/github-token", deps.handleDeleteGithubToken)
 	mux.HandleFunc("POST /api/v1/sync/run", deps.handleSyncRun)
 	mux.HandleFunc("GET /api/v1/sync/status", deps.handleSyncStatus)
+	mux.HandleFunc("POST /api/v1/github/login", deps.handleGithubLogin)
+	mux.HandleFunc("DELETE /api/v1/github/login", deps.handleGithubLoginCancel)
+	mux.HandleFunc("POST /api/v1/github/backup", deps.handleGithubBackup)
+	mux.HandleFunc("POST /api/v1/github/restore", deps.handleGithubRestore)
 }
 
 type syncSettingsDTO struct {
 	Enabled  bool   `json:"enabled"`
-	RepoPath string `json:"repo_path"`
-	Remote   string `json:"remote"`
 	Base     string `json:"base"`
 	Branch   string `json:"branch"`
 	Upstream string `json:"upstream"`
@@ -41,15 +44,13 @@ func (d *Deps) handleGetSyncSettings(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	WriteJSON(w, http.StatusOK, syncSettingsDTO{
-		Enabled: s.Enabled, RepoPath: s.RepoPath, Remote: s.Remote, Base: s.Base,
+		Enabled: s.Enabled, Base: s.Base,
 		Branch: s.Branch, Upstream: s.Upstream, Time: s.Time, HasToken: sync.HasToken(),
 	})
 }
 
 type patchSyncSettingsRequest struct {
 	Enabled  *bool   `json:"enabled"`
-	RepoPath *string `json:"repo_path"`
-	Remote   *string `json:"remote"`
 	Base     *string `json:"base"`
 	Branch   *string `json:"branch"`
 	Upstream *string `json:"upstream"`
@@ -71,16 +72,6 @@ func (d *Deps) handlePutSyncSettings(w http.ResponseWriter, r *http.Request) {
 			patch["enabled"] = "1"
 		} else {
 			patch["enabled"] = "0"
-		}
-	}
-	if req.RepoPath != nil {
-		patch["repo_path"] = *req.RepoPath
-	}
-	if req.Remote != nil {
-		if *req.Remote == "" {
-			errs = append(errs, FieldError{Field: "remote", Code: "required", Message: "remote is required"})
-		} else {
-			patch["remote"] = *req.Remote
 		}
 	}
 	if req.Base != nil {
@@ -145,7 +136,11 @@ func (d *Deps) handlePutGithubToken(w http.ResponseWriter, r *http.Request) {
 }
 
 func (d *Deps) handleDeleteGithubToken(w http.ResponseWriter, r *http.Request) {
-	if err := sync.ClearToken(); err != nil {
+	clear := sync.ClearToken
+	if d.Sync != nil {
+		clear = func() error { return d.Sync.Logout(r.Context()) }
+	}
+	if err := clear(); err != nil {
 		slog.ErrorContext(r.Context(), "github token clear error", "err", err)
 		InternalError(w, "could not clear the token")
 		return
@@ -177,4 +172,70 @@ func (d *Deps) handleSyncStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	WriteJSON(w, http.StatusOK, status)
+}
+
+func (d *Deps) requireSync(w http.ResponseWriter) bool {
+	if d.Sync == nil {
+		InternalError(w, "sync is not configured")
+		return false
+	}
+	return true
+}
+
+// handleGithubLogin starts a device-code login: the UI shows user_code and
+// opens verification_uri; /sync/status reports when it is approved.
+func (d *Deps) handleGithubLogin(w http.ResponseWriter, r *http.Request) {
+	if !d.requireSync(w) {
+		return
+	}
+	dc, err := d.Sync.StartLogin(r.Context())
+	if err != nil {
+		slog.ErrorContext(r.Context(), "github login start", "err", err)
+		BadGateway(w, err.Error())
+		return
+	}
+	WriteJSON(w, http.StatusOK, dc)
+}
+
+func (d *Deps) handleGithubLoginCancel(w http.ResponseWriter, _ *http.Request) {
+	if !d.requireSync(w) {
+		return
+	}
+	d.Sync.CancelLogin()
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (d *Deps) handleGithubBackup(w http.ResponseWriter, _ *http.Request) {
+	if !d.requireSync(w) {
+		return
+	}
+	if !sync.HasToken() {
+		Conflict(w, "connect GitHub first")
+		return
+	}
+	if !d.Sync.TriggerBackup() {
+		Conflict(w, "a backup is already running")
+		return
+	}
+	w.WriteHeader(http.StatusAccepted)
+}
+
+// handleGithubRestore previews (dry_run=1) or applies the GitHub backup,
+// returning the same report as a manual .zip restore.
+func (d *Deps) handleGithubRestore(w http.ResponseWriter, r *http.Request) {
+	if !d.requireSync(w) {
+		return
+	}
+	rep, err := d.Sync.Restore(r.Context(), r.URL.Query().Get("dry_run") == "1")
+	switch {
+	case errors.Is(err, sync.ErrNoToken):
+		Conflict(w, "connect GitHub first")
+	case errors.Is(err, sync.ErrNoBackup):
+		NotFound(w, err.Error())
+	case err != nil:
+		slog.ErrorContext(r.Context(), "github restore", "err", err)
+		BadGateway(w, err.Error())
+	default:
+		WriteJSON(w, http.StatusOK, rep)
+	}
 }

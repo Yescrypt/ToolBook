@@ -6,7 +6,6 @@ package api_test
 import (
 	"testing"
 
-	"github.com/Yescrypt/ToolBook/internal/sync"
 	"github.com/zalando/go-keyring"
 )
 
@@ -18,7 +17,7 @@ func TestSyncSettingsAPI(t *testing.T) {
 	if code, _ := e.do("GET", "/api/v1/settings/sync", nil, &got); code != 200 {
 		t.Fatalf("get = %d %v", code, got)
 	}
-	if got["remote"] != "origin" || got["base"] != "main" || got["branch"] != "data-sync" || got["enabled"] != false {
+	if got["base"] != "main" || got["branch"] != "data-sync" || got["enabled"] != false {
 		t.Fatalf("defaults = %v", got)
 	}
 
@@ -27,10 +26,10 @@ func TestSyncSettingsAPI(t *testing.T) {
 		body string
 		want int
 	}{
-		{"ok", `{"enabled":true,"repo_path":"/home/user/ToolBook","time":"22:30"}`, 200},
+		{"ok", `{"enabled":true,"time":"22:30"}`, 200},
 		{"bad time", `{"time":"25:99"}`, 422},
 		{"bad upstream", `{"upstream":"not-owner-slash-repo"}`, 422},
-		{"empty remote", `{"remote":""}`, 422},
+		{"empty branch", `{"branch":""}`, 422},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -41,14 +40,13 @@ func TestSyncSettingsAPI(t *testing.T) {
 	}
 
 	e.do("GET", "/api/v1/settings/sync", nil, &got)
-	if got["repo_path"] != "/home/user/ToolBook" || got["time"] != "22:30" || got["enabled"] != true {
+	if got["time"] != "22:30" || got["enabled"] != true {
 		t.Fatalf("not persisted: %v", got)
 	}
 }
 
 func TestGithubTokenAPI(t *testing.T) {
 	keyring.MockInit() // never touch the real OS keyring in tests
-	t.Cleanup(sync.DisableGHFallbackForTest())
 	e := newEnv(t)
 
 	if code, _ := e.do("PUT", "/api/v1/settings/github-token", `{"token":""}`, nil); code != 422 {

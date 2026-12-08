@@ -6,9 +6,9 @@ package sync
 import (
 	"context"
 	"errors"
-	"os/exec"
+	"os"
+	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/zalando/go-keyring"
 )
@@ -18,34 +18,48 @@ const (
 	keyringUser    = "github-token"
 )
 
-// ghBinary is the `gh` fallback's command name; tests point it at a name
-// that can't resolve to force the keyring-only path.
-var ghBinary = "gh"
-
-// DisableGHFallbackForTest points the `gh` fallback at a binary that can't
-// exist, so GetToken/HasToken reflect the keyring only — for tests run on a
-// machine where `gh auth login` is already active (this package's own and
-// internal/api's). Restore with the returned func.
-func DisableGHFallbackForTest() (restore func()) {
-	old := ghBinary
-	ghBinary = "toolbook-gh-does-not-exist"
-	return func() { ghBinary = old }
-}
-
-// ErrNoToken means no GitHub token is available from the keyring or `gh`.
+// ErrNoToken means no GitHub token is stored (not connected).
 var ErrNoToken = errors.New("sync: no GitHub token configured")
 
-// SetToken stores tok in the OS keyring (SPEC §12.6 — never in the DB, a
-// log, or a backup).
-func SetToken(tok string) error {
-	if err := keyring.Set(keyringService, keyringUser, tok); err != nil {
-		return err
+// TokenDir is the data directory used for the token-file fallback when no OS
+// keyring exists (headless Linux, containers, minimal WMs). Set once at
+// startup; empty disables the fallback.
+var TokenDir string
+
+const tokenFileName = "github-token"
+
+func tokenFile() string {
+	if TokenDir == "" {
+		return ""
 	}
-	return nil
+	return filepath.Join(TokenDir, tokenFileName)
+}
+
+// SetToken stores tok in the OS keyring (SPEC §12.6 — never in the DB, a
+// log, or a backup). Without a usable keyring it falls back to an owner-only
+// (0600) file in the data dir, the same trade-off `gh` makes.
+func SetToken(tok string) error {
+	kerr := keyring.Set(keyringService, keyringUser, tok)
+	if kerr == nil {
+		if f := tokenFile(); f != "" {
+			_ = os.Remove(f) // keyring now holds it; drop any older plain copy
+		}
+		return nil
+	}
+	f := tokenFile()
+	if f == "" {
+		return kerr
+	}
+	return os.WriteFile(f, []byte(tok), 0o600)
 }
 
 // ClearToken removes any stored token.
 func ClearToken() error {
+	if f := tokenFile(); f != "" {
+		if err := os.Remove(f); err != nil && !os.IsNotExist(err) {
+			return err
+		}
+	}
 	err := keyring.Delete(keyringService, keyringUser)
 	if errors.Is(err, keyring.ErrNotFound) {
 		return nil
@@ -59,22 +73,16 @@ func HasToken() bool {
 	return err == nil
 }
 
-// GetToken resolves the GitHub token: the OS keyring first, then `gh auth
-// token` (a fixed, argument-less CLI invocation, no shell) when the `gh`
-// CLI is installed and logged in (SPEC §12.6).
-func GetToken(ctx context.Context) (string, error) {
+// GetToken returns the stored GitHub token: the OS keyring first, then the
+// owner-only token file fallback.
+func GetToken(_ context.Context) (string, error) {
 	if v, err := keyring.Get(keyringService, keyringUser); err == nil && v != "" {
 		return v, nil
 	}
-	cctx, cancel := context.WithTimeout(ctx, 5*time.Second)
-	defer cancel()
-	out, err := exec.CommandContext(cctx, ghBinary, "auth", "token").Output()
-	if err != nil {
-		return "", ErrNoToken
+	if f := tokenFile(); f != "" {
+		if b, err := os.ReadFile(f); err == nil && strings.TrimSpace(string(b)) != "" {
+			return strings.TrimSpace(string(b)), nil
+		}
 	}
-	tok := strings.TrimSpace(string(out))
-	if tok == "" {
-		return "", ErrNoToken
-	}
-	return tok, nil
+	return "", ErrNoToken
 }

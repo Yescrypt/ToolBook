@@ -106,13 +106,13 @@ func TestSyncSettings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if def.Enabled || def.Remote != "origin" || def.Base != "main" || def.Branch != "data-sync" ||
-		def.Upstream != "Yescrypt/ToolBook" || def.Time != "21:00" || def.RepoPath != "" {
+	if def.Enabled || def.Base != "main" || def.Branch != "data-sync" ||
+		def.Upstream != "Yescrypt/ToolBook" || def.Time != "21:00" {
 		t.Fatalf("defaults = %+v", def)
 	}
 
 	if err := s.SetSyncSettings(ctx, map[string]string{
-		"enabled": "1", "repo_path": "/home/user/ToolBook", "time": "22:30",
+		"enabled": "1", "time": "22:30",
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -120,7 +120,7 @@ func TestSyncSettings(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !got.Enabled || got.RepoPath != "/home/user/ToolBook" || got.Time != "22:30" || got.Remote != "origin" {
+	if !got.Enabled || got.Time != "22:30" || got.Base != "main" {
 		t.Fatalf("after patch = %+v", got)
 	}
 

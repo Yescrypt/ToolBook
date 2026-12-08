@@ -12,7 +12,6 @@ import (
 
 func TestTokenKeyring(t *testing.T) {
 	keyring.MockInit() // never touch the real OS keyring in tests
-	t.Cleanup(DisableGHFallbackForTest())
 
 	if HasToken() {
 		t.Fatal("expected no token before SetToken")

@@ -81,7 +81,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 - **One-click updates.** When a new version is out, update from inside the app and it restarts itself (with apt it shows the command).
 - **Full-text search** across all tools, plus keyboard shortcuts (press `?`).
 - **Your own commands.** Add them with a form, or paste/upload JSON, which an AI assistant can prepare for you.
-- **Your data stays yours.** Everything lives in a local SQLite database, with backup/restore, automatic daily copies and optional GitHub sync.
+- **Your data stays yours.** Everything lives in a local SQLite database, with backup/restore, automatic daily copies and optional one-click backup to your own private GitHub repo (images and notes included).
 
 <p>
   <img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard: tools by section and the active target" width="49%">
@@ -120,7 +120,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 2. Enter a **target** at the top: IP, CIDR, domain, subdomain, URL, or upload a file with one domain per line.
 3. Pick a tool in the sidebar (or press `/` to search), read **Info**, click **Copy** and paste it into your terminal.
 
-Backups, daily GitHub sync, updates and the terminal commands are explained inside the app under **Settings → Help**.
+Backups, GitHub backup and sharing, the security check, updates and the terminal commands are explained inside the app under **Settings → Help**.
 
 ## Add your own commands
 
@@ -134,7 +134,7 @@ Click **+ Add**:
 
 **Does ToolBook run the commands for me?** No. It only copies them.
 
-**Does it work offline?** Yes. Fonts and icons are bundled. The only optional network features are the update check, GitHub sync and downloading an icon from a URL you paste; all can be left unused.
+**Does it work offline?** Yes. Fonts and icons are bundled. The only optional network features are the update check, GitHub backup/share, the security check (sends only package names and versions) and downloading an icon from a URL you paste; all can be left unused.
 
 **Which systems are supported?** Linux and macOS (amd64, arm64) and Windows 10/11 (amd64).
 
@@ -146,7 +146,7 @@ Click **+ Add**:
 
 - Listens on `127.0.0.1` only; it is never exposed to the network.
 - Commands are never executed, only copied.
-- No telemetry, analytics or CDNs. Outgoing requests happen only when you use the update check, GitHub sync or icon-from-URL.
+- No telemetry, analytics or CDNs. Outgoing requests happen only when you use the update check, GitHub backup/share, the security check or icon-from-URL.
 - Strict Content-Security-Policy, CSRF protection and a Host-header check against DNS rebinding.
 - Text and uploaded SVGs are sanitized; target values are validated against shell injection.
 - The GitHub token is stored in your OS keyring.

@@ -1,17 +1,30 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
 
+// Package sync connects ToolBook to the user's GitHub account (device-code
+// login, token in the OS keyring) and does two things with it, through the
+// REST API only — no local git, so it works the same on Windows, macOS and
+// Linux:
+//
+//   - Backup/Restore: everything, local data and uploaded icons included, to
+//     a private repo in the user's own account (cloud.go).
+//   - Share (Run): the tools/workflows the user added or changed, to a fork
+//     of the upstream repo, opened as a pull request — never pushed to the
+//     upstream base branch. Private data never goes there: a fork of a
+//     public repo is always public.
 package sync
 
 import (
 	"context"
 	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/exporter"
+	"github.com/Yescrypt/ToolBook/internal/model"
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/validate"
 	"github.com/Yescrypt/ToolBook/internal/version"
@@ -24,16 +37,14 @@ const (
 	StatusError     = "error"
 )
 
-// Config is everything one sync run needs, resolved by the caller from
-// Settings → Sync and the OS keyring. Never logged or persisted as-is
+// Config is everything one share run needs. Never logged or persisted as-is
 // (Token especially — SPEC §12.6).
 type Config struct {
-	RepoPath string // absolute path to the user's clone
-	Remote   string // default "origin"
-	Base     string // default "main"
-	Branch   string // default "data-sync"
+	Base     string // upstream base branch, default "main"
+	Branch   string // branch in the fork, default "data-sync"
 	Upstream string // "owner/repo", default "Yescrypt/ToolBook"
 	Token    string
+	DataDir  string // for uploaded icons
 
 	// APIBase overrides the GitHub API base URL; tests only.
 	APIBase string
@@ -41,96 +52,104 @@ type Config struct {
 
 // Result is the outcome of one Run.
 type Result struct {
-	Status    string // no_changes|success|error
+	Status    string
 	CommitSHA string
 	PRURL     string
 	Message   string
 	Counts    store.DirtyCounts
 }
 
-// Run executes SPEC §13.2 end to end: export, validate, commit, push, and
-// open (or reuse) a pull request against Upstream. It never pushes to Base
-// directly — only to Branch.
+// Run shares the user's pending tool/workflow changes as a pull request from
+// their fork, creating the fork on first use.
 func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	started := time.Now().UTC()
-
-	dirty, err := st.IsDirty(ctx)
+	dirty, err := st.DirtySlugs(ctx)
 	if err != nil {
 		return Result{}, err
 	}
-	if !dirty {
-		return Result{Status: StatusNoChanges}, nil
+	if len(dirty.Tools)+len(dirty.DeletedTools)+len(dirty.Workflows)+len(dirty.DeletedWorkflows) == 0 {
+		res := Result{Status: StatusNoChanges}
+		_ = st.InsertSyncLog(ctx, logEntry(started, res)) // so the UI can say "nothing new to share"
+		return res, nil
 	}
-
 	fail := func(err error) (Result, error) {
 		res := Result{Status: StatusError, Message: err.Error()}
 		_ = st.InsertSyncLog(ctx, logEntry(started, res))
 		return res, nil
 	}
-
-	if err := validateRepoPath(ctx, cfg.RepoPath); err != nil {
-		return fail(err)
+	if cfg.Base == "" {
+		cfg.Base = "main"
 	}
-
-	upstreamOwner, upstreamRepo, err := splitOwnerRepo(cfg.Upstream)
-	if err != nil {
-		return fail(err)
+	if cfg.Branch == "" {
+		cfg.Branch = "data-sync"
 	}
-
-	if _, err := runGit(ctx, cfg.RepoPath, "fetch", cfg.Remote, cfg.Base); err != nil {
-		return fail(err)
-	}
-	_, _ = runGit(ctx, cfg.RepoPath, "fetch", cfg.Remote, cfg.Branch) // best-effort, branch may not exist yet
-
-	owner, _, err := remoteOwnerRepo(ctx, cfg.RepoPath, cfg.Remote)
+	upOwner, upRepo, err := splitOwnerRepo(cfg.Upstream)
 	if err != nil {
 		return fail(err)
 	}
 
 	gh := newGithubClient(cfg.APIBase, cfg.Token)
-	existingPR, err := gh.findOpenPR(ctx, upstreamOwner, upstreamRepo, owner, cfg.Branch, cfg.Base)
+	fork, err := gh.fork(ctx, upOwner, upRepo)
+	if err != nil {
+		return fail(fmt.Errorf("fork %s: %w", cfg.Upstream, err))
+	}
+	owner, repo := fork.Owner.Login, fork.Name
+	if _, err := waitRef(ctx, gh, owner, repo, cfg.Base); err != nil {
+		return fail(fmt.Errorf("your fork %s/%s is not ready yet, try again in a minute: %w", owner, repo, err))
+	}
+	// Bring the fork's base up to date; best-effort (a fork whose base the
+	// user changed by hand just keeps it — the PR branch starts from upstream).
+	_ = gh.call(ctx, "POST", repoPath(owner, repo)+"/merge-upstream", map[string]string{"branch": cfg.Base}, nil)
+
+	parent, err := gh.refSHA(ctx, upOwner, upRepo, cfg.Base)
 	if err != nil {
 		return fail(err)
 	}
+	existingPR, err := gh.findOpenPR(ctx, upOwner, upRepo, owner, cfg.Branch, cfg.Base)
+	if err != nil {
+		return fail(err)
+	}
+	if existingPR != nil { // stack on the open PR so earlier, unmerged changes stay in it
+		if sha, err := gh.refSHA(ctx, owner, repo, cfg.Branch); err == nil {
+			parent = sha
+		}
+	}
 
-	rebased := false
-	if existingPR != nil && remoteBranchExists(ctx, cfg.RepoPath, cfg.Remote, cfg.Branch) {
-		if _, err := runGit(ctx, cfg.RepoPath, "checkout", "-B", cfg.Branch, cfg.Remote+"/"+cfg.Branch); err != nil {
+	put, err := shareFiles(ctx, st, cfg.DataDir, dirty)
+	if err != nil {
+		return fail(err)
+	}
+	if err := validateShare(ctx, st, put); err != nil {
+		return fail(err)
+	}
+
+	rootTree, err := gh.commitTree(ctx, owner, repo, parent)
+	if err != nil {
+		return fail(err)
+	}
+	listed := map[string]string{}
+	for _, dir := range []string{"data/tools", "data/workflows", "data/icons"} {
+		if err := listDir(ctx, gh, owner, repo, rootTree, dir, listed); err != nil {
 			return fail(err)
 		}
-		if _, err := runGit(ctx, cfg.RepoPath, "rebase", cfg.Remote+"/"+cfg.Base); err != nil {
-			return fail(err)
+	}
+	for p, content := range put {
+		if listed[p] == blobSHA(content) {
+			delete(put, p)
 		}
-		rebased = true
-	} else if _, err := runGit(ctx, cfg.RepoPath, "checkout", "-B", cfg.Branch, cfg.Remote+"/"+cfg.Base); err != nil {
-		return fail(err)
 	}
-
-	dataDir := filepath.Join(cfg.RepoPath, "data")
-	if err := exportData(ctx, st, dataDir); err != nil {
-		return fail(err)
-	}
-
-	opts, err := validate.DefaultOptions()
-	if err != nil {
-		return fail(err)
-	}
-	rep, err := validate.Dir(dataDir, opts)
-	if err != nil {
-		return fail(err)
-	}
-	if rep.HasErrors() {
-		var lines []string
-		for _, f := range rep.Findings {
-			lines = append(lines, f.String())
+	var del []string
+	for _, s := range dirty.DeletedTools {
+		if p := "data/tools/" + s + ".json"; listed[p] != "" {
+			del = append(del, p)
 		}
-		return fail(fmt.Errorf("validation failed:\n%s", strings.Join(lines, "\n")))
 	}
-
-	if _, err := runGit(ctx, cfg.RepoPath, "add", "-A", "data/"); err != nil {
-		return fail(err)
+	for _, s := range dirty.DeletedWorkflows {
+		if p := "data/workflows/" + s + ".json"; listed[p] != "" {
+			del = append(del, p)
+		}
 	}
-	if _, diffErr := runGit(ctx, cfg.RepoPath, "diff", "--cached", "--quiet"); diffErr == nil {
+	if len(put) == 0 && len(del) == 0 {
 		if err := st.ClearDirty(ctx); err != nil {
 			return fail(err)
 		}
@@ -143,19 +162,11 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	if err != nil {
 		return fail(err)
 	}
-	if _, err := runGit(ctx, cfg.RepoPath, "commit", "-m", commitMessage(started, counts)); err != nil {
-		return fail(err)
-	}
-	sha, err := runGit(ctx, cfg.RepoPath, "rev-parse", "HEAD")
+	sha, err := commitChanges(ctx, gh, owner, repo, parent, put, del, commitMessage(started, counts))
 	if err != nil {
 		return fail(err)
 	}
-
-	pushArgs := []string{"push", cfg.Remote, cfg.Branch}
-	if rebased {
-		pushArgs = []string{"push", "--force-with-lease", cfg.Remote, cfg.Branch}
-	}
-	if _, err := runGitAuth(ctx, cfg.RepoPath, cfg.Token, pushArgs...); err != nil {
+	if err := gh.setRef(ctx, owner, repo, cfg.Branch, sha, true); err != nil {
 		return fail(err)
 	}
 
@@ -163,8 +174,8 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	if existingPR != nil {
 		prURL = existingPR.HTMLURL
 	} else {
-		pr, err := gh.createPR(ctx, upstreamOwner, upstreamRepo,
-			fmt.Sprintf("data: daily sync %s", started.Format("2006-01-02")),
+		pr, err := gh.createPR(ctx, upOwner, upRepo,
+			fmt.Sprintf("data: shared from ToolBook %s", started.Format("2006-01-02")),
 			owner+":"+cfg.Branch, cfg.Base, prBody(counts))
 		if err != nil {
 			return fail(err)
@@ -180,6 +191,137 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	return res, nil
 }
 
+// shareFiles renders the changed tools and workflows as repo files. An
+// uploaded icon goes along as data/icons/<slug>.<ext> with the tool pointing
+// at it as a "core" icon — the same shape as the curated icon set.
+func shareFiles(ctx context.Context, st *store.Store, dataDir string, d store.DirtySet) (map[string][]byte, error) {
+	put := map[string][]byte{}
+	want := map[string]bool{}
+	for _, s := range d.Tools {
+		want[s] = true
+	}
+	if len(want) > 0 {
+		tools, err := st.ToolFiles(ctx)
+		if err != nil {
+			return nil, err
+		}
+		for _, tf := range tools {
+			if !want[tf.Tool.Slug] {
+				continue
+			}
+			live, err := st.GetTool(ctx, tf.Tool.Slug)
+			if err != nil {
+				return nil, err
+			}
+			if live.Icon != nil && live.Icon.Type == model.IconUpload && dataDir != "" {
+				name := live.Slug + "." + live.Icon.Value
+				if raw, err := os.ReadFile(filepath.Join(dataDir, "uploads", "icons", name)); err == nil {
+					put["data/icons/"+name] = raw
+					tf.Tool.Icon = &model.Icon{Type: model.IconCore, Value: live.Icon.Value}
+				}
+			}
+			b, err := exporter.Marshal(tf)
+			if err != nil {
+				return nil, err
+			}
+			put["data/tools/"+tf.Tool.Slug+".json"] = b
+		}
+	}
+	if len(d.Workflows) > 0 {
+		wfs, err := st.WorkflowFiles(ctx)
+		if err != nil {
+			return nil, err
+		}
+		wantWf := map[string]bool{}
+		for _, s := range d.Workflows {
+			wantWf[s] = true
+		}
+		for _, w := range wfs {
+			if !wantWf[w.Slug] {
+				continue
+			}
+			b, err := exporter.Marshal(w)
+			if err != nil {
+				return nil, err
+			}
+			put["data/workflows/"+w.Slug+".json"] = b
+		}
+	}
+	return put, nil
+}
+
+// validateShare runs the repo's own data validator over the full library
+// with the shared files laid on top, so a PR never carries a file CI would
+// reject.
+func validateShare(ctx context.Context, st *store.Store, put map[string][]byte) error {
+	tmp, err := os.MkdirTemp("", "toolbook-share-")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = os.RemoveAll(tmp) }()
+	dataDir := filepath.Join(tmp, "data")
+	if err := exporter.Dir(ctx, st, dataDir); err != nil {
+		return err
+	}
+	for p, content := range put {
+		if !strings.HasSuffix(p, ".json") {
+			continue
+		}
+		dst := filepath.Join(tmp, filepath.FromSlash(p))
+		if err := os.WriteFile(dst, content, 0o600); err != nil {
+			return err
+		}
+	}
+	opts, err := validate.DefaultOptions()
+	if err != nil {
+		return err
+	}
+	rep, err := validate.Dir(dataDir, opts)
+	if err != nil {
+		return err
+	}
+	if rep.HasErrors() {
+		var lines []string
+		for _, f := range rep.Findings {
+			lines = append(lines, f.String())
+		}
+		return fmt.Errorf("validation failed:\n%s", strings.Join(lines, "\n"))
+	}
+	return nil
+}
+
+// listDir adds dir's blobs (path → sha) to out, walking down from rootTree
+// one level at a time; a missing dir lists nothing.
+func listDir(ctx context.Context, gh *githubClient, owner, repo, rootTree, dir string, out map[string]string) error {
+	sha := rootTree
+	for _, part := range strings.Split(dir, "/") {
+		entries, err := gh.tree(ctx, owner, repo, sha, false)
+		if err != nil {
+			return err
+		}
+		next := ""
+		for _, e := range entries {
+			if e.Path == part && e.Type == "tree" {
+				next = e.SHA
+			}
+		}
+		if next == "" {
+			return nil
+		}
+		sha = next
+	}
+	entries, err := gh.tree(ctx, owner, repo, sha, false)
+	if err != nil {
+		return err
+	}
+	for _, e := range entries {
+		if e.Type == "blob" {
+			out[path.Join(dir, e.Path)] = e.SHA
+		}
+	}
+	return nil
+}
+
 func logEntry(started time.Time, res Result) store.SyncLogEntry {
 	return store.SyncLogEntry{
 		Started:   started.Format(time.RFC3339),
@@ -192,13 +334,13 @@ func logEntry(started time.Time, res Result) store.SyncLogEntry {
 }
 
 func commitMessage(started time.Time, c store.DirtyCounts) string {
-	return fmt.Sprintf("data: sync %s (+%d commands, ~%d edited, -%d removed)",
+	return fmt.Sprintf("data: share %s (+%d added, ~%d edited, -%d removed)",
 		started.Format("2006-01-02"), c.Added, c.Edited, c.Removed)
 }
 
 func prBody(c store.DirtyCounts) string {
-	return fmt.Sprintf("+%d qo'shildi, ~%d o'zgartirildi, -%d o'chirildi.\n\n---\nGenerated by ToolBook — built by %s\n",
-		c.Added, c.Edited, c.Removed, version.Author)
+	return fmt.Sprintf("+%d qo'shildi, ~%d o'zgartirildi, -%d o'chirildi.\n\n---\nShared from ToolBook %s — built by %s\n",
+		c.Added, c.Edited, c.Removed, version.Version, version.Author)
 }
 
 func splitOwnerRepo(s string) (owner, repo string, err error) {
@@ -207,52 +349,4 @@ func splitOwnerRepo(s string) (owner, repo string, err error) {
 		return "", "", fmt.Errorf("sync: invalid upstream %q, want owner/repo", s)
 	}
 	return parts[0], parts[1], nil
-}
-
-// exportData writes data/tools and data/workflows deterministically and
-// removes any file left over from a previous sync whose tool/workflow no
-// longer exists (tombstones are never exported — SPEC §13.2 step 4).
-func exportData(ctx context.Context, st *store.Store, dataDir string) error {
-	tools, err := st.ToolFiles(ctx)
-	if err != nil {
-		return fmt.Errorf("sync: export: %w", err)
-	}
-	wfs, err := st.WorkflowFiles(ctx)
-	if err != nil {
-		return fmt.Errorf("sync: export: %w", err)
-	}
-	if err := exporter.Dir(ctx, st, dataDir); err != nil {
-		return err
-	}
-	keepTools := make(map[string]bool, len(tools))
-	for _, f := range tools {
-		keepTools[f.Tool.Slug+".json"] = true
-	}
-	keepWfs := make(map[string]bool, len(wfs))
-	for _, f := range wfs {
-		keepWfs[f.Slug+".json"] = true
-	}
-	if err := removeOrphans(filepath.Join(dataDir, "tools"), keepTools); err != nil {
-		return err
-	}
-	return removeOrphans(filepath.Join(dataDir, "workflows"), keepWfs)
-}
-
-func removeOrphans(dir string, keep map[string]bool) error {
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		if os.IsNotExist(err) {
-			return nil
-		}
-		return fmt.Errorf("sync: list %s: %w", dir, err)
-	}
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") || keep[e.Name()] {
-			continue
-		}
-		if err := os.Remove(filepath.Join(dir, e.Name())); err != nil {
-			return fmt.Errorf("sync: remove orphan %s: %w", e.Name(), err)
-		}
-	}
-	return nil
 }

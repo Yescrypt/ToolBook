@@ -21,7 +21,7 @@ dev:
 web:
 	cd web && $(PNPM) build
 	cp web/node_modules/simple-icons/icons/*.svg internal/icons/simpleicons/
-	cd web && node scripts/csp-hashes.mjs
+	cd web && node scripts/csp-hashes.mjs && node scripts/components.mjs
 	mkdir -p internal/app/webout
 	find internal/app/webout -mindepth 1 -not -name README.txt -delete
 	cp -r web/out/. internal/app/webout/

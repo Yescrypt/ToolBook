@@ -62,6 +62,44 @@ func (s *Store) SyncDirtyCounts(ctx context.Context) (DirtyCounts, error) {
 	return c, nil
 }
 
+// DirtySet names what a contribution must write (changed) or remove
+// (tombstoned): a tool counts as changed when the tool row or any of its
+// commands is dirty.
+type DirtySet struct {
+	Tools, DeletedTools, Workflows, DeletedWorkflows []string
+}
+
+// DirtySlugs returns the pending changes by slug.
+func (s *Store) DirtySlugs(ctx context.Context) (DirtySet, error) {
+	var d DirtySet
+	collect := func(q string, live, gone *[]string) error {
+		rows, err := s.db.QueryContext(ctx, q)
+		if err != nil {
+			return fmt.Errorf("store: dirty slugs: %w", err)
+		}
+		defer func() { _ = rows.Close() }()
+		for rows.Next() {
+			var slug string
+			var deleted int
+			if err := rows.Scan(&slug, &deleted); err != nil {
+				return fmt.Errorf("store: dirty slugs: %w", err)
+			}
+			if deleted == 1 {
+				*gone = append(*gone, slug)
+			} else {
+				*live = append(*live, slug)
+			}
+		}
+		return rows.Err()
+	}
+	if err := collect(`SELECT slug, deleted FROM tools WHERE dirty=1 OR (deleted=0 AND slug IN (SELECT tool_slug FROM commands WHERE dirty=1)) ORDER BY slug`,
+		&d.Tools, &d.DeletedTools); err != nil {
+		return d, err
+	}
+	err := collect(`SELECT slug, deleted FROM workflows WHERE dirty=1 ORDER BY slug`, &d.Workflows, &d.DeletedWorkflows)
+	return d, err
+}
+
 // ClearDirty marks every pending row as synced. Call only after a
 // successful commit+push.
 func (s *Store) ClearDirty(ctx context.Context) error {
@@ -114,8 +152,6 @@ func (s *Store) LatestSyncLog(ctx context.Context) (e SyncLogEntry, ok bool, err
 // keyring, never here.
 type SyncSettings struct {
 	Enabled  bool   `json:"enabled"`
-	RepoPath string `json:"repo_path"`
-	Remote   string `json:"remote"`
 	Base     string `json:"base"`
 	Branch   string `json:"branch"`
 	Upstream string `json:"upstream"`
@@ -123,12 +159,12 @@ type SyncSettings struct {
 }
 
 func defaultSyncSettings() SyncSettings {
-	return SyncSettings{Remote: "origin", Base: "main", Branch: "data-sync", Upstream: "Yescrypt/ToolBook", Time: "21:00"}
+	return SyncSettings{Base: "main", Branch: "data-sync", Upstream: "Yescrypt/ToolBook", Time: "21:00"}
 }
 
 func syncSettingFields(d *SyncSettings) map[string]*string {
 	return map[string]*string{
-		"sync.repo_path": &d.RepoPath, "sync.remote": &d.Remote, "sync.base": &d.Base,
+		"sync.base":   &d.Base,
 		"sync.branch": &d.Branch, "sync.upstream": &d.Upstream, "sync.time": &d.Time,
 	}
 }

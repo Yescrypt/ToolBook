@@ -5,57 +5,224 @@ package sync
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"sync"
 	"time"
 
+	"github.com/Yescrypt/ToolBook/internal/backup"
 	"github.com/Yescrypt/ToolBook/internal/store"
 )
 
-// Service runs sync in the background: at most one run at a time, on the
-// user's schedule or on demand from the API/CLI.
-type Service struct {
-	st  *store.Store
-	log *slog.Logger
+// Settings keys for the last cloud backup (shown in Settings → GitHub).
+const (
+	keyBackupAt     = "cloud.last_at"
+	keyBackupStatus = "cloud.last_status"
+	keyBackupError  = "cloud.last_error"
+	keyBackupURL    = "cloud.repo_url"
+	keyLogin        = "github.login"
+)
 
-	mu          sync.Mutex
-	running     bool
-	lastResult  *Result
-	lastRunDate string // "YYYY-MM-DD" local, for the once-a-day scheduler
+// Service runs the GitHub features in the background: login, backup, share.
+// At most one backup and one share run at a time.
+type Service struct {
+	st      *store.Store
+	dataDir string
+	log     *slog.Logger
+	apiBase string // tests only
+
+	mu            sync.Mutex
+	sharing       bool
+	backingUp     bool
+	device        *DeviceCode
+	deviceErr     string
+	cancelDevice  context.CancelFunc
+	lastBackupDay string // "YYYY-MM-DD" local, for the once-a-day scheduler
 }
 
-// NewService wires a Service to st. Call Start to begin the daily scheduler.
-func NewService(st *store.Store, log *slog.Logger) *Service {
+// NewService wires a Service to st and the data dir (for uploaded icons).
+// Call Start to begin the daily scheduler.
+func NewService(st *store.Store, dataDir string, log *slog.Logger) *Service {
 	if log == nil {
 		log = slog.Default()
 	}
-	return &Service{st: st, log: log}
+	return &Service{st: st, dataDir: dataDir, log: log}
+}
+
+// BackupState is the last cloud backup, for the UI.
+type BackupState struct {
+	Running bool   `json:"running"`
+	At      string `json:"at,omitempty"`
+	Status  string `json:"status,omitempty"` // success|no_changes|error
+	Error   string `json:"error,omitempty"`
+	RepoURL string `json:"repo_url,omitempty"`
 }
 
 // Status is what GET /sync/status (and the topbar warning dot) reads.
 type Status struct {
-	Running bool                `json:"running"`
-	Last    *store.SyncLogEntry `json:"last,omitempty"`
+	Running         bool                `json:"running"` // a share run
+	Last            *store.SyncLogEntry `json:"last,omitempty"`
+	LoginConfigured bool                `json:"login_configured"`
+	Connected       bool                `json:"connected"`
+	Login           string              `json:"login,omitempty"`
+	Device          *DeviceCode         `json:"device,omitempty"` // a login waiting for the user
+	DeviceError     string              `json:"device_error,omitempty"`
+	Backup          BackupState         `json:"backup"`
 }
 
-// Status reports whether a run is in progress and the last logged outcome.
+func (svc *Service) setting(ctx context.Context, key string) string {
+	v, _, _ := svc.st.GetSetting(ctx, key)
+	return v
+}
+
+// Status reports login, backup and share state.
 func (svc *Service) Status(ctx context.Context) (Status, error) {
 	svc.mu.Lock()
-	running := svc.running
+	st := Status{Running: svc.sharing, Device: svc.device, DeviceError: svc.deviceErr}
+	st.Backup.Running = svc.backingUp
 	svc.mu.Unlock()
 	last, ok, err := svc.st.LatestSyncLog(ctx)
 	if err != nil {
 		return Status{}, err
 	}
-	st := Status{Running: running}
 	if ok {
 		st.Last = &last
 	}
+	st.LoginConfigured = LoginConfigured()
+	st.Connected = HasToken()
+	if st.Connected {
+		st.Login = svc.setting(ctx, keyLogin)
+	}
+	st.Backup.At = svc.setting(ctx, keyBackupAt)
+	st.Backup.Status = svc.setting(ctx, keyBackupStatus)
+	st.Backup.Error = svc.setting(ctx, keyBackupError)
+	st.Backup.RepoURL = svc.setting(ctx, keyBackupURL)
 	return st, nil
 }
 
-// buildConfig resolves Settings → Sync and the keyring token into a Config.
-func (svc *Service) buildConfig(ctx context.Context) (Config, error) {
+// StartLogin begins a device-code login and returns the code to show. The
+// approval is awaited in the background; Status reports the outcome.
+func (svc *Service) StartLogin(ctx context.Context) (*DeviceCode, error) {
+	dc, err := startDevice(ctx)
+	if err != nil {
+		return nil, err
+	}
+	pctx, cancel := context.WithDeadline(context.Background(), dc.ExpiresAt)
+	svc.mu.Lock()
+	if svc.cancelDevice != nil {
+		svc.cancelDevice()
+	}
+	svc.device, svc.deviceErr, svc.cancelDevice = dc, "", cancel
+	svc.mu.Unlock()
+
+	go func() {
+		defer cancel()
+		tok, err := pollDevice(pctx, dc)
+		if err == nil {
+			err = SetToken(tok)
+		}
+		if err == nil {
+			if login, lerr := newGithubClient(svc.apiBase, tok).user(pctx); lerr == nil {
+				_ = svc.st.SetSetting(context.Background(), keyLogin, login)
+			}
+		}
+		svc.mu.Lock()
+		defer svc.mu.Unlock()
+		if svc.device != dc { // superseded by a newer login attempt
+			return
+		}
+		svc.device = nil
+		if err != nil && !errors.Is(err, context.Canceled) {
+			svc.deviceErr = err.Error()
+		}
+	}()
+	return dc, nil
+}
+
+// CancelLogin abandons a pending device login.
+func (svc *Service) CancelLogin() {
+	svc.mu.Lock()
+	defer svc.mu.Unlock()
+	if svc.cancelDevice != nil {
+		svc.cancelDevice()
+	}
+	svc.device, svc.deviceErr, svc.cancelDevice = nil, "", nil
+}
+
+// Logout forgets the token (the backup repo on GitHub stays).
+func (svc *Service) Logout(ctx context.Context) error {
+	svc.CancelLogin()
+	_ = svc.st.SetSetting(ctx, keyLogin, "")
+	return ClearToken()
+}
+
+func (svc *Service) client(ctx context.Context) (*githubClient, error) {
+	tok, err := GetToken(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return newGithubClient(svc.apiBase, tok), nil
+}
+
+// TriggerBackup runs a cloud backup in the background unless one is
+// already running.
+func (svc *Service) TriggerBackup() bool {
+	svc.mu.Lock()
+	if svc.backingUp {
+		svc.mu.Unlock()
+		return false
+	}
+	svc.backingUp = true
+	svc.mu.Unlock()
+	go func() {
+		defer func() {
+			svc.mu.Lock()
+			svc.backingUp = false
+			svc.mu.Unlock()
+		}()
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+		defer cancel()
+		_, _ = svc.BackupNow(ctx)
+	}()
+	return true
+}
+
+// BackupNow runs one cloud backup synchronously and records the outcome.
+func (svc *Service) BackupNow(ctx context.Context) (BackupResult, error) {
+	res, err := func() (BackupResult, error) {
+		gh, err := svc.client(ctx)
+		if err != nil {
+			return BackupResult{}, err
+		}
+		return Backup(ctx, svc.st, svc.dataDir, gh)
+	}()
+	status, msg := res.Status, ""
+	if err != nil {
+		status, msg = StatusError, err.Error()
+		svc.log.Error("github backup", "error", err)
+	}
+	for k, v := range map[string]string{
+		keyBackupAt: time.Now().UTC().Format(time.RFC3339), keyBackupStatus: status, keyBackupError: msg,
+	} {
+		_ = svc.st.SetSetting(ctx, k, v)
+	}
+	if res.RepoURL != "" {
+		_ = svc.st.SetSetting(ctx, keyBackupURL, res.RepoURL)
+	}
+	return res, err
+}
+
+// Restore imports the cloud backup (dryRun previews it).
+func (svc *Service) Restore(ctx context.Context, dryRun bool) (backup.Report, error) {
+	gh, err := svc.client(ctx)
+	if err != nil {
+		return backup.Report{}, err
+	}
+	return Restore(ctx, svc.st, svc.dataDir, gh, dryRun)
+}
+
+// ShareConfig resolves Settings → Sync and the stored token into a Config.
+func (svc *Service) ShareConfig(ctx context.Context) (Config, error) {
 	s, err := svc.st.GetSyncSettings(ctx)
 	if err != nil {
 		return Config{}, err
@@ -64,33 +231,29 @@ func (svc *Service) buildConfig(ctx context.Context) (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
-	return Config{
-		RepoPath: s.RepoPath, Remote: s.Remote, Base: s.Base,
-		Branch: s.Branch, Upstream: s.Upstream, Token: tok,
-	}, nil
+	return Config{Base: s.Base, Branch: s.Branch, Upstream: s.Upstream, Token: tok, DataDir: svc.dataDir, APIBase: svc.apiBase}, nil
 }
 
-// TriggerNow runs a sync in the background unless one is already running,
-// returning immediately. The actual outcome lands in sync_log and is read
-// back via Status.
+// TriggerNow shares pending tool changes (fork + PR) in the background
+// unless a share is already running. The outcome lands in sync_log.
 func (svc *Service) TriggerNow() bool {
 	svc.mu.Lock()
-	if svc.running {
+	if svc.sharing {
 		svc.mu.Unlock()
 		return false
 	}
-	svc.running = true
+	svc.sharing = true
 	svc.mu.Unlock()
 
 	go func() {
 		defer func() {
 			svc.mu.Lock()
-			svc.running = false
+			svc.sharing = false
 			svc.mu.Unlock()
 		}()
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 		defer cancel()
-		cfg, err := svc.buildConfig(ctx)
+		cfg, err := svc.ShareConfig(ctx)
 		if err != nil {
 			svc.log.Error("sync: config", "error", err)
 			_ = svc.st.InsertSyncLog(ctx, store.SyncLogEntry{
@@ -99,25 +262,27 @@ func (svc *Service) TriggerNow() bool {
 			})
 			return
 		}
-		res, err := Run(ctx, svc.st, cfg)
-		if err != nil {
+		if _, err := Run(ctx, svc.st, cfg); err != nil {
 			svc.log.Error("sync: run", "error", err)
-			return
 		}
-		svc.mu.Lock()
-		svc.lastResult = &res
-		svc.mu.Unlock()
 	}()
 	return true
 }
 
-// Start launches the daily scheduler goroutine: it fires TriggerNow once a
-// day at Settings → Sync's configured local time, and once more two minutes
-// after startup if the last successful sync is more than 24h old (SPEC
-// §13.2). It returns immediately; stop via ctx.
+// Start launches the daily auto-backup: once a day at Settings → Sync's
+// local time, and two minutes after startup if the last backup is more than
+// 24h old (the computer was off at that time). Returns immediately.
 func (svc *Service) Start(ctx context.Context) {
 	go svc.catchUpOnStartup(ctx)
 	go svc.dailyLoop(ctx)
+}
+
+func (svc *Service) autoEnabled(ctx context.Context) (string, bool) {
+	s, err := svc.st.GetSyncSettings(ctx)
+	if err != nil || !s.Enabled || !HasToken() {
+		return "", false
+	}
+	return s.Time, true
 }
 
 func (svc *Service) catchUpOnStartup(ctx context.Context) {
@@ -126,17 +291,13 @@ func (svc *Service) catchUpOnStartup(ctx context.Context) {
 	case <-ctx.Done():
 		return
 	}
-	s, err := svc.st.GetSyncSettings(ctx)
-	if err != nil || !s.Enabled {
+	if _, ok := svc.autoEnabled(ctx); !ok {
 		return
 	}
-	last, ok, err := svc.st.LatestSyncLog(ctx)
-	if err == nil && ok {
-		if finished, err := time.Parse(time.RFC3339, last.Finished); err == nil && time.Since(finished) < 24*time.Hour {
-			return
-		}
+	if at, err := time.Parse(time.RFC3339, svc.setting(ctx, keyBackupAt)); err == nil && time.Since(at) < 24*time.Hour {
+		return
 	}
-	svc.TriggerNow()
+	svc.TriggerBackup()
 }
 
 func (svc *Service) dailyLoop(ctx context.Context) {
@@ -153,22 +314,16 @@ func (svc *Service) dailyLoop(ctx context.Context) {
 }
 
 func (svc *Service) maybeFireDaily(ctx context.Context, now time.Time) {
-	s, err := svc.st.GetSyncSettings(ctx)
-	if err != nil || !s.Enabled || s.Time == "" {
-		return
-	}
-	if now.Format("15:04") != s.Time {
+	at, ok := svc.autoEnabled(ctx)
+	if !ok || at == "" || now.Format("15:04") != at {
 		return
 	}
 	today := now.Format("2006-01-02")
 	svc.mu.Lock()
-	already := svc.lastRunDate == today
-	if !already {
-		svc.lastRunDate = today
-	}
+	already := svc.lastBackupDay == today
+	svc.lastBackupDay = today
 	svc.mu.Unlock()
-	if already {
-		return
+	if !already {
+		svc.TriggerBackup()
 	}
-	svc.TriggerNow()
 }

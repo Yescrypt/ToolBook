@@ -4,6 +4,16 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- **GitHub backup**: Settings → GitHub now connects with a short device code (no token to copy), then backs up *everything* — tools, commands, workflows, uploaded images, notes, targets, history, favorites and settings — to a private `toolbook-backup` repository in your own account, created on first use. Only changed files are sent, it can run automatically every day, and **Restore** brings it all back on another computer, with a preview first. Works through the GitHub API only, so no git install is needed on Windows, macOS or Linux. ToolBook refuses to write to the backup repo if it was made public.
+- **Share with the community**: one button sends just the tools/commands/workflows you added or changed (with their uploaded icons) as a pull request from your fork of ToolBook; the fork is created for you. Private data never goes to the fork, since a fork of a public repo is always public.
+- **Settings → Security**: lists every component built into ToolBook (Go toolchain, Go modules, the web UI's npm packages) with its built-in and latest version, and on request checks them against OSV.dev for known vulnerabilities. Only package names and versions are sent. If something is affected, it points you to the update that fixes it.
+- A weekly GitHub Actions security check (`govulncheck` + `pnpm audit --prod`) opens an issue for the maintainer when a dependency becomes vulnerable between releases.
+
+### Changed
+- `toolbook sync` now backs up to your private GitHub repo; `toolbook sync --share` shares your changes as a pull request. The old local-clone setup (repo path, remote) is gone.
+- Without an OS keyring (headless Linux, containers), the GitHub login is kept in an owner-only file in the data directory instead of failing. The `gh` CLI token is no longer picked up implicitly, so "Disconnect" really disconnects.
+
 ## [0.1.14] - 2026-12-09
 
 ### Added

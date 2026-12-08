@@ -15,7 +15,7 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /api/v1/session", s.handleSession)
 
 	if s.cfg.Store != nil {
-		deps := &api.Deps{Store: s.cfg.Store, DataDir: s.cfg.DataDir, Sync: s.cfg.Sync, Update: s.cfg.Update, IconClient: s.cfg.IconClient, OnUpdated: s.cfg.OnUpdated}
+		deps := &api.Deps{Store: s.cfg.Store, DataDir: s.cfg.DataDir, Sync: s.cfg.Sync, Update: s.cfg.Update, Security: s.cfg.Security, IconClient: s.cfg.IconClient, OnUpdated: s.cfg.OnUpdated}
 		api.RegisterToolRoutes(s.mux, deps)
 		api.RegisterCommandRoutes(s.mux, deps)
 		api.RegisterSearchRoutes(s.mux, deps)
@@ -29,6 +29,7 @@ func (s *Server) routes() {
 		api.RegisterImportRoutes(s.mux, deps)
 		api.RegisterSyncRoutes(s.mux, deps)
 		api.RegisterUpdateRoutes(s.mux, deps)
+		api.RegisterSecurityRoutes(s.mux, deps)
 	}
 
 	s.mountStatic()

@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/Yescrypt/ToolBook/internal/security"
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
 	"github.com/Yescrypt/ToolBook/internal/update"
@@ -44,6 +45,8 @@ type Config struct {
 	Sync *sync.Service
 	// Update checks for new releases (nil disables /update).
 	Update *update.Service
+	// Security lists built-in components and checks them (nil disables /security).
+	Security *security.Service
 	// OnUpdated restarts the app after a one-click update (see api.Deps.OnUpdated).
 	OnUpdated func()
 	// IconClient fetches user-supplied icon URLs (nil = the locked-down default).

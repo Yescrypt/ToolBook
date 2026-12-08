@@ -25,6 +25,7 @@ import (
 	"github.com/Yescrypt/ToolBook/internal/backup"
 	"github.com/Yescrypt/ToolBook/internal/coredata"
 	"github.com/Yescrypt/ToolBook/internal/importer"
+	"github.com/Yescrypt/ToolBook/internal/security"
 	"github.com/Yescrypt/ToolBook/internal/server"
 	"github.com/Yescrypt/ToolBook/internal/store"
 	"github.com/Yescrypt/ToolBook/internal/sync"
@@ -108,7 +109,8 @@ func printHelp() {
 	fmt.Println()
 	fmt.Println("Data:")
 	fmt.Println("  toolbook restore FILE.zip    Restore from a backup")
-	fmt.Println("  toolbook sync                Run one sync pass now")
+	fmt.Println("  toolbook sync                Back up everything to your private GitHub repo now")
+	fmt.Println("  toolbook sync --share        Share your new/changed tools as a pull request")
 	fmt.Println("  toolbook validate data/      Validate tool/workflow JSON files")
 	fmt.Println()
 	fmt.Println("Data directory:")
@@ -187,7 +189,8 @@ func runServe(args []string) int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	syncSvc := sync.NewService(st, log)
+	sync.TokenDir = dir
+	syncSvc := sync.NewService(st, dir, log)
 	syncSvc.Start(ctx)
 
 	updater := update.New(version.Version)
@@ -202,6 +205,7 @@ func runServe(args []string) int {
 		DataDir:      dir,
 		Sync:         syncSvc,
 		Update:       updater,
+		Security:     security.New(assets),
 		OnUpdated:    func() { restartOnNewBinary(*port) },
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()
@@ -288,6 +292,7 @@ func runValidate(args []string) int {
 func runSync(args []string) int {
 	fs := flag.NewFlagSet("sync", flag.ExitOnError)
 	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
+	share := fs.Bool("share", false, "share new/changed tools as a pull request instead of backing up")
 	if err := fs.Parse(args); err != nil {
 		return 1
 	}
@@ -312,37 +317,39 @@ func runSync(args []string) int {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
 
-	settings, err := st.GetSyncSettings(ctx)
+	sync.TokenDir = dir
+	svc := sync.NewService(st, dir, nil)
+	if *share {
+		cfg, err := svc.ShareConfig(ctx)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "sync:", err)
+			return 1
+		}
+		res, err := sync.Run(ctx, st, cfg)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "sync:", err)
+			return 1
+		}
+		switch res.Status {
+		case sync.StatusNoChanges:
+			fmt.Println("sync: nothing new to share")
+		case sync.StatusSuccess:
+			fmt.Printf("sync: shared, PR %s\n", res.PRURL)
+		default:
+			fmt.Fprintln(os.Stderr, "sync: failed:", res.Message)
+			return 1
+		}
+		return 0
+	}
+	res, err := svc.BackupNow(ctx)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "sync: load settings:", err)
+		fmt.Fprintln(os.Stderr, "sync: backup failed:", err)
 		return 1
 	}
-	if settings.RepoPath == "" {
-		fmt.Fprintln(os.Stderr, "sync: Settings → Sync has no repo_path configured")
-		return 1
-	}
-	token, err := sync.GetToken(ctx)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "sync:", err)
-		return 1
-	}
-
-	res, err := sync.Run(ctx, st, sync.Config{
-		RepoPath: settings.RepoPath, Remote: settings.Remote, Base: settings.Base,
-		Branch: settings.Branch, Upstream: settings.Upstream, Token: token,
-	})
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "sync:", err)
-		return 1
-	}
-	switch res.Status {
-	case sync.StatusNoChanges:
-		fmt.Println("sync: no changes")
-	case sync.StatusSuccess:
-		fmt.Printf("sync: success, commit %s, PR %s\n", res.CommitSHA, res.PRURL)
-	default:
-		fmt.Fprintln(os.Stderr, "sync: failed:", res.Message)
-		return 1
+	if res.Status == sync.StatusNoChanges {
+		fmt.Println("sync: backup is already up to date,", res.RepoURL)
+	} else {
+		fmt.Printf("sync: backed up %d file(s) to %s\n", res.Files, res.RepoURL)
 	}
 	return 0
 }

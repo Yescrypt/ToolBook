@@ -23,7 +23,7 @@ export const SEARCH_INPUT_ID = 'topbar-search';
 function SyncWarningDot() {
   const { t } = useI18n();
   const status = useSyncStatus(true);
-  if (status.data?.last?.status !== 'error') return null;
+  if (status.data?.last?.status !== 'error' && status.data?.backup?.status !== 'error') return null;
   return (
     <Link
       href="/settings"
