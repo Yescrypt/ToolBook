@@ -3,10 +3,10 @@
 
 'use client';
 
-import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { BleedContext } from '@/lib/bleed';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { useServerHealth } from '@/hooks/useServerHealth';
 import { Drawer } from '@/components/ui/Drawer';
@@ -21,8 +21,9 @@ import { KeyboardShortcutsModal } from './KeyboardShortcutsModal';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
-  // the map page uses the whole area under the top bar, edge to edge
-  const bleed = (usePathname() ?? '').replace(/\/$/, '') === '/map';
+  // Some pages (the tool map, the notes graph) want the whole area under
+  // the top bar, edge to edge, no footer — they ask for it via useBleed().
+  const [bleed, setBleed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { shortcutsOpen, setShortcutsOpen } = useKeyboardShortcuts();
   const { unreachable } = useServerHealth();
@@ -65,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               : 'mx-auto w-full max-w-(--content-max-width) flex-1 px-4 py-6 print:max-w-none'
           }
         >
-          {children}
+          <BleedContext.Provider value={setBleed}>{children}</BleedContext.Provider>
         </main>
         {!bleed && (
           <div className="print:hidden">

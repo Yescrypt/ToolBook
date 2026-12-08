@@ -7,6 +7,7 @@ import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { tagDotColor, tagTintStyle } from '@/lib/tagColor';
 
 /**
  * Free-form, creatable tag editor: type a previously used tag or a brand
@@ -52,8 +53,14 @@ export function TagInput({
       {tags.map((tag) => (
         <span
           key={tag}
-          className="inline-flex items-center gap-1 rounded-sm bg-surface-2 px-2 py-0.5 text-xs text-text"
+          style={tagTintStyle(tag)}
+          className="tb-tag-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs text-text"
         >
+          <span
+            className="h-1.5 w-1.5 shrink-0 rounded-full"
+            style={{ backgroundColor: tagDotColor(tag) }}
+            aria-hidden="true"
+          />
           {tag}
           <button
             type="button"
