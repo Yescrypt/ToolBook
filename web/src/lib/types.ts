@@ -163,6 +163,15 @@ export interface Target {
   created: string;
 }
 
+export interface Note {
+  id: number;
+  title: string;
+  body: string;
+  tags: string[];
+  created: string;
+  updated: string;
+}
+
 export interface PlaceholderDefaults {
   port?: string;
   ports?: string;

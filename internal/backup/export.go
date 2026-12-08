@@ -111,8 +111,12 @@ func Export(ctx context.Context, s *store.Store, dataDir string, includeLocalOnl
 		if err != nil {
 			return nil, fmt.Errorf("backup: %w", err)
 		}
+		notes, err := s.AllNotesRaw(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("backup: %w", err)
+		}
 		for name, v := range map[string]any{
-			"favorites": favs, "history": hist, "targets": targets, "settings": settings,
+			"favorites": favs, "history": hist, "targets": targets, "settings": settings, "notes": notes,
 		} {
 			if err := putJSON("local/"+name+".json", v, false); err != nil {
 				return nil, err

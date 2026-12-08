@@ -18,6 +18,7 @@ import {
   PanelLeftOpen,
   Settings,
   Star,
+  StickyNote,
   Waypoints,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -32,6 +33,7 @@ const LIBRARY_NAV = [
   { href: '/map', icon: Waypoints, key: 'nav.map', hue: 38 },
   { href: '/favorites', icon: Star, key: 'nav.favorites', hue: 48 },
   { href: '/history', icon: History, key: 'nav.history', hue: 205 },
+  { href: '/notes', icon: StickyNote, key: 'nav.notes', hue: 265 },
   { href: '/targets', icon: Crosshair, key: 'targets.title', hue: 5 },
   { href: '/settings', icon: Settings, key: 'nav.settings', hue: 220 },
   { href: '/about', icon: Info, key: 'nav.about', hue: 175 },
