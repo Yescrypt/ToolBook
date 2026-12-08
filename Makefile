@@ -28,9 +28,10 @@ web:
 
 coredata:
 	find internal/coredata/files -mindepth 1 -not -name README.txt -delete
-	mkdir -p internal/coredata/files/tools internal/coredata/files/workflows
+	mkdir -p internal/coredata/files/tools internal/coredata/files/workflows internal/coredata/files/icons
 	cp data/tools/*.json internal/coredata/files/tools/
 	-cp data/workflows/*.json internal/coredata/files/workflows/
+	-cp data/icons/* internal/coredata/files/icons/
 
 build: web coredata
 	$(GO) build -trimpath -ldflags "$(LDFLAGS)" -o toolbook ./cmd/toolbook

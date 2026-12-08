@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- 237 tools now ship with a real, curated logo out of the box (previously shown as a letter avatar), plus 10 corrected Simple Icons matches — a new `data/icons/` set embedded directly into the app so every fresh install looks the same, with no setup needed.
+
 ## [0.1.12] - 2026-12-08
 
 ### Fixed

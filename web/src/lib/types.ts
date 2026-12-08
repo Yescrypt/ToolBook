@@ -36,7 +36,7 @@ export interface Install {
 }
 
 export interface Icon {
-  type: 'simpleicons' | 'upload' | 'letter';
+  type: 'simpleicons' | 'upload' | 'letter' | 'core';
   value?: string;
 }
 
