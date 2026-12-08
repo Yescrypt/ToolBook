@@ -140,7 +140,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed right-4 bottom-4 z-50 flex flex-col items-end gap-2 max-sm:right-1/2 max-sm:translate-x-1/2"
+        className="pointer-events-none fixed top-[4.5rem] right-4 z-50 flex flex-col items-end gap-2"
       >
         {items.map((item) => (
           <ToastCard key={item.id} item={item} onDone={done} />

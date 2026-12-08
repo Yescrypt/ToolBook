@@ -11,6 +11,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 - A weekly GitHub Actions security check (`govulncheck` + `pnpm audit --prod`) opens an issue for the maintainer when a dependency becomes vulnerable between releases.
 
 ### Changed
+- Notifications (toasts) now always appear in the top-right corner, just under the top bar, on every screen size; before they were at the bottom.
 - `toolbook sync` now backs up to your private GitHub repo; `toolbook sync --share` shares your changes as a pull request. The old local-clone setup (repo path, remote) is gone.
 - Without an OS keyring (headless Linux, containers), the GitHub login is kept in an owner-only file in the data directory instead of failing. The `gh` CLI token is no longer picked up implicitly, so "Disconnect" really disconnects.
 
