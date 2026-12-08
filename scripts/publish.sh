@@ -45,7 +45,7 @@ ver="${1:-$(awk -F. -v OFS=. '{$NF++; print}' <<<"$last")}"
 git rev-parse -q --verify "refs/tags/$ver" >/dev/null && die "tag $ver already exists"
 
 echo
-git status --short --untracked-files=all -- data | head -40
+git status --short --untracked-files=all -- data | sed -n 1,40p
 echo "... $new new tools/workflows, $icons icon files changed; release $last → $ver"
 if [ "$yes" = 0 ]; then
   read -r -p "Commit, push and release $ver? [y/N] " a
