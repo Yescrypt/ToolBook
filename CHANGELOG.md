@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-08
+
 ### Added
 - New `url` install method, for tools whose "install" is just visiting a website.
 - An install command that's a bare URL shows an "open site" button next to copy, instead of just copy.
