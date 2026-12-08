@@ -3,41 +3,65 @@
 
 'use client';
 
+import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { Tabs } from '@/components/ui/Tabs';
 
-// groups of [command, i18n key of "what it does and when you need it"]
-const GROUPS: { title: string; items: [string, string][] }[] = [
-  {
-    title: 'help.group_run',
-    items: [
-      ['toolbook', 'help.cmd_start'],
-      ['toolbook start --app', 'help.cmd_app'],
-      ['toolbook desktop', 'help.cmd_desktop'],
-      ['toolbook stop', 'help.cmd_stop'],
-      ['toolbook start --port 8080', 'help.cmd_port'],
-    ],
-  },
-  {
-    title: 'help.group_update',
-    items: [
-      ['sudo apt update && sudo apt upgrade', 'help.cmd_upgrade'],
-      ['toolbook version', 'help.cmd_version'],
-    ],
-  },
-  {
-    title: 'help.group_data',
-    items: [
-      ['toolbook restore FILE.zip', 'help.cmd_restore'],
-      ['toolbook sync', 'help.cmd_sync'],
-      ['toolbook validate data/', 'help.cmd_validate'],
-    ],
-  },
+type Os = 'linux' | 'windows';
+
+// toolbook desktop has no Windows equivalent: install.ps1 already creates the
+// Start Menu shortcut, no extra command needed.
+const RUN: Record<Os, [string, string][]> = {
+  linux: [
+    ['toolbook', 'help.cmd_start'],
+    ['toolbook start --app', 'help.cmd_app'],
+    ['toolbook desktop', 'help.cmd_desktop'],
+    ['toolbook stop', 'help.cmd_stop'],
+    ['toolbook start --port 8080', 'help.cmd_port'],
+  ],
+  windows: [
+    ['toolbook', 'help.cmd_start'],
+    ['toolbook start --app', 'help.cmd_app'],
+    ['toolbook stop', 'help.cmd_stop'],
+    ['toolbook start --port 8080', 'help.cmd_port'],
+  ],
+};
+
+const UPDATE: Record<Os, [string, string][]> = {
+  linux: [
+    ['sudo apt update && sudo apt upgrade', 'help.cmd_upgrade'],
+    ['toolbook version', 'help.cmd_version'],
+  ],
+  windows: [
+    ['irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex', 'help.cmd_update_win'],
+    ['toolbook version', 'help.cmd_version'],
+  ],
+};
+
+// Same on every OS, so it is not split per-tab.
+const DATA_GROUP: [string, string][] = [
+  ['toolbook restore FILE.zip', 'help.cmd_restore'],
+  ['toolbook sync', 'help.cmd_sync'],
+  ['toolbook validate data/', 'help.cmd_validate'],
 ];
+
+function detectOs(): Os {
+  if (typeof navigator === 'undefined') return 'linux';
+  return /windows/i.test(navigator.userAgent) ? 'windows' : 'linux';
+}
 
 /** Plain-language cheat-sheet for running, updating and rescuing ToolBook. */
 export function HelpSection() {
   const { t } = useI18n();
+  const [os, setOs] = useState<Os>(detectOs);
+
+  const groups: { title: string; items: [string, string][] }[] = [
+    { title: 'help.group_run', items: RUN[os] },
+    { title: 'help.group_update', items: UPDATE[os] },
+    { title: 'help.group_data', items: DATA_GROUP },
+  ];
+
   return (
     <div className="space-y-6">
       <section className="space-y-5">
@@ -47,7 +71,15 @@ export function HelpSection() {
             {t('help.commands_sub')} {t('help.copy_hint')}
           </p>
         </div>
-        {GROUPS.map((g) => (
+        <Tabs
+          items={[
+            { id: 'linux', label: t('help.os_linux') },
+            { id: 'windows', label: t('help.os_windows') },
+          ]}
+          activeId={os}
+          onChange={(id) => setOs(id as Os)}
+        />
+        {groups.map((g) => (
           <div key={g.title} className="space-y-2">
             <h3 className="tb-eyebrow">{t(g.title)}</h3>
             <ul className="grid gap-3 lg:grid-cols-2">

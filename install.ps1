@@ -48,10 +48,25 @@ function Install-ToolBook {
     Write-Host '[1/4] ' -ForegroundColor Cyan -NoNewline; Write-Host 'Finding the release'
     $tag = $env:TOOLBOOK_VERSION
     if (-not $tag) {
+        # github.com/.../releases/latest just 302-redirects to the tagged release
+        # page - following that costs nothing against GitHub's API rate limit,
+        # unlike api.github.com (60 req/hour per IP, easy to exhaust behind a
+        # shared/NAT connection). Try that first and fall back to the API.
         try {
-            $tag = (Invoke-RestMethod "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'ToolBook-installer' }).tag_name
-        } catch {
-            throw "Could not read the latest release from GitHub ($($_.Exception.Message)). Check your internet connection; if there is no release yet, build from source: https://github.com/$repo#-build-from-source"
+            $req = [Net.HttpWebRequest]::Create("https://github.com/$repo/releases/latest")
+            $req.AllowAutoRedirect = $false
+            $req.UserAgent = 'ToolBook-installer'
+            try { $resp = $req.GetResponse() } catch [Net.WebException] { $resp = $_.Exception.Response }
+            $loc = if ($resp) { $resp.Headers['Location'] } else { $null }
+            if ($resp) { $resp.Close() }
+            if ($loc) { $tag = ($loc.TrimEnd('/') -split '/')[-1] }
+        } catch { }
+        if (-not $tag) {
+            try {
+                $tag = (Invoke-RestMethod "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'ToolBook-installer' }).tag_name
+            } catch {
+                throw "Could not read the latest release from GitHub ($($_.Exception.Message)). Check your internet connection; if there is no release yet, build from source: https://github.com/$repo#-build-from-source"
+            }
         }
     }
     $version = $tag.TrimStart('v')

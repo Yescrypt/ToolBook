@@ -6,6 +6,12 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ### Fixed
 - `<html>` now has `suppressHydrationWarning`, so the dev-only theme/sidebar-state script no longer trips Next.js's hydration-mismatch overlay.
+- `install.ps1` no longer fails with a 403 when finding the latest release: it now follows the `github.com/.../releases/latest` redirect first (not rate-limited) and only falls back to `api.github.com` (60 req/hour per IP) if that fails.
+
+- The Windows binary had no icon (blank default `.exe` icon in Explorer, the taskbar and its Start Menu shortcut) because nothing embedded one; it now ships with the ToolBook icon via a `go-winres`-generated resource, built into the release workflow.
+
+### Added
+- Settings → Help now has Linux/Windows tabs (defaulting to the detected OS) with separate run/update commands per OS, including the Windows update command (re-run `install.ps1`), which was missing entirely before.
 
 ### Changed
 - README tool/command/section counts and screenshots/demo GIF refreshed to match the current library (495 tools, 8,000+ commands, 17 sections).
