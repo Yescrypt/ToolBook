@@ -1,3 +1,6 @@
+-- ToolBook — https://github.com/Yescrypt/ToolBook
+-- Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+
 -- Notes: a free-form personal knowledge base (snippets, findings, ideas) —
 -- local-only, like favorites/history/targets (never synced, only ever
 -- backed up when the user opts into including local-only data).
