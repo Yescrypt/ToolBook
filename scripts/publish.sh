@@ -36,10 +36,13 @@ go run ./cmd/toolbook export --data-dir "$tmp" data
 go run ./cmd/toolbook validate data
 
 changes="$(git status --porcelain --untracked-files=all -- data)"
-if [ -z "$changes" ]; then echo "Nothing new in the app to publish."; exit 0; fi
 new="$(grep -c '^?? data/\(tools\|workflows\)/' <<<"$changes" || true)"
 icons="$(grep -c ' data/icons/' <<<"$changes" || true)"
 last="$(git tag -l 'v*' --sort=-v:refname | head -1)"
+# Nothing new from the app and no commits since the last release: nothing to do.
+if [ -z "$changes" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse "$last^{commit}")" ]; then
+  echo "Nothing new to publish (no app changes, no commits since $last)."; exit 0
+fi
 ver="${1:-$(awk -F. -v OFS=. '{$NF++; print}' <<<"$last")}"
 [[ "$ver" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "version must look like v1.2.3, got $ver"
 git rev-parse -q --verify "refs/tags/$ver" >/dev/null && die "tag $ver already exists"
@@ -58,8 +61,8 @@ import datetime, sys
 ver, new, icons = sys.argv[1][1:], sys.argv[2], sys.argv[3]
 s = open("CHANGELOG.md", encoding="utf-8").read()
 head, rest = s.split("## [Unreleased]\n", 1)
-line = f"- Library: {new} new tools/workflows and {icons} new or updated tool icons."
-s = f"{head}## [Unreleased]\n\n## [{ver}] - {datetime.date.today()}\n\n### Library\n{line}\n{rest}"
+lib = f"\n### Library\n- {new} new tools/workflows and {icons} new or updated tool icons.\n" if new != "0" or icons != "0" else ""
+s = f"{head}## [Unreleased]\n\n## [{ver}] - {datetime.date.today()}\n{lib}{rest}"
 open("CHANGELOG.md", "w", encoding="utf-8").write(s)
 PY
 

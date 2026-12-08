@@ -136,7 +136,7 @@ func runStart(args []string) int {
 		}
 	}
 	if up {
-		fmt.Printf("\n  Already running (%s): %s\n", ver, url)
+		fmt.Printf("\n  %s %s  %s\n", green("✔ Already running:"), bold(url), dim("("+ver+")"))
 	} else {
 		exe, err := os.Executable()
 		if err != nil {
@@ -156,18 +156,28 @@ func runStart(args []string) int {
 			fmt.Fprintln(os.Stderr, "toolbook: could not start:", err)
 			return 1
 		}
-		_ = cmd.Process.Release()
-		for i := 0; i < 150; i++ { // up to ~30 s: the first start after an update imports the built-in data
-			if _, ok := running(*port); ok {
-				break
+		exited := make(chan struct{})
+		go func() { _ = cmd.Wait(); close(exited) }()
+		// The first start after an update re-imports the built-in library, which
+		// can take a while: wait as long as the server process is alive.
+		deadline, slow := time.After(3*time.Minute), time.After(4*time.Second)
+		for ready := false; !ready; {
+			select {
+			case <-exited:
+				fmt.Fprintln(os.Stderr, "\n  "+warn("ToolBook stopped while starting.")+" Last lines of "+logPath(dir)+":")
+				fmt.Fprintln(os.Stderr, logTail(logPath(dir), 8))
+				return 1
+			case <-deadline:
+				fmt.Fprintln(os.Stderr, "\n  "+warn("ToolBook is still starting.")+" Check in a moment with  "+cyan("toolbook status")+"  · log: "+logPath(dir))
+				printQuickCommands()
+				return 1
+			case <-slow:
+				fmt.Println("\n  " + dim("Updating the built-in library (first start after an update) — this can take a minute…"))
+			case <-time.After(200 * time.Millisecond):
+				_, ready = running(*port)
 			}
-			time.Sleep(200 * time.Millisecond)
 		}
-		if _, ok := running(*port); !ok {
-			fmt.Fprintf(os.Stderr, "\n  ToolBook did not answer in time (a first start after an update can take a while). Check: toolbook status · log: %s\n", logPath(dir))
-			return 1
-		}
-		fmt.Printf("\n  Started in the background: %s\n", url)
+		fmt.Printf("\n  %s %s\n", green("✔ Started:"), bold(url))
 	}
 	if !*noOpen {
 		if *appWin {
@@ -176,8 +186,21 @@ func runStart(args []string) int {
 			app.OpenBrowser(url)
 		}
 	}
-	fmt.Println("  Closed the tab? Run  toolbook  again.   Stop:  toolbook stop   ·   Status:  toolbook status   ·   All commands:  toolbook help")
+	printQuickCommands()
 	return 0
+}
+
+// logTail returns the last n lines of the log, indented, for start errors.
+func logTail(path string, n int) string {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return "    (no log)"
+	}
+	lines := strings.Split(strings.TrimRight(string(b), "\n"), "\n")
+	if len(lines) > n {
+		lines = lines[len(lines)-n:]
+	}
+	return "    " + strings.Join(lines, "\n    ")
 }
 
 func runStatus(args []string) int {
