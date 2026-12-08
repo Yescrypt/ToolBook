@@ -13,11 +13,14 @@ import { IconButton } from './IconButton';
 export function CodeBlock({
   code,
   copyText,
+  openUrl,
   className,
 }: {
   code: string;
   /** What the copy button puts on the clipboard, if different from the displayed `code`. */
   copyText?: string;
+  /** When the command is itself a link (e.g. a reference-only web tool), shows an "open site" button for it. */
+  openUrl?: string;
   className?: string;
 }) {
   const { t } = useI18n();
@@ -54,6 +57,11 @@ export function CodeBlock({
       >
         {code}
       </pre>
+      {openUrl && (
+        <IconButton aria-label={t('code.open_site')} onClick={() => window.open(openUrl, '_blank', 'noopener,noreferrer')}>
+          ↗
+        </IconButton>
+      )}
       <IconButton
         aria-label={
           state === 'idle'

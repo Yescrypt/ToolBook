@@ -79,6 +79,7 @@ const (
 	InstallWinget InstallMethod = "winget"
 	InstallBinary InstallMethod = "binary"
 	InstallSource InstallMethod = "source"
+	InstallURL    InstallMethod = "url"
 )
 
 // ValidInstallMethod reports whether m is one of the fixed InstallMethod values.
@@ -86,7 +87,7 @@ func ValidInstallMethod(m InstallMethod) bool {
 	switch m {
 	case InstallApt, InstallBrew, InstallGo, InstallPip, InstallPipx, InstallCargo,
 		InstallNpm, InstallDocker, InstallChoco, InstallScoop, InstallWinget,
-		InstallBinary, InstallSource:
+		InstallBinary, InstallSource, InstallURL:
 		return true
 	default:
 		return false

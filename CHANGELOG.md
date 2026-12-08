@@ -4,6 +4,10 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- New `url` install method, for tools whose "install" is just visiting a website.
+- An install command that's a bare URL shows an "open site" button next to copy, instead of just copy.
+
 ### Fixed
 - A multi-step install command (clone, cd, venv, install) now shows one step per line everywhere — on the tool page and in the edit form — instead of collapsing back into one scrolling line after you click away; the copy button still copies the exact stored `&&`-chained command.
 
