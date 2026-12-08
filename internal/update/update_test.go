@@ -147,6 +147,21 @@ func TestFetchFallsBackToAPIWhenRedirectFails(t *testing.T) {
 	}
 }
 
+func TestStandaloneActionOnWindowsGetsACommandNotApply(t *testing.T) {
+	pub, _, _ := ed25519.GenerateKey(nil)
+	cmd, canApply := standaloneAction("windows", pub)
+	if cmd == "" || canApply {
+		t.Fatalf("windows standalone must offer a command and never one-click apply, got cmd=%q canApply=%v", cmd, canApply)
+	}
+	cmd, canApply = standaloneAction("linux", pub)
+	if cmd != "" || !canApply {
+		t.Fatalf("linux standalone with a signing key must allow apply and need no command, got cmd=%q canApply=%v", cmd, canApply)
+	}
+	if _, canApply := standaloneAction("linux", nil); canApply {
+		t.Fatal("standalone without an embedded signing key must never allow apply")
+	}
+}
+
 func TestOneClickNeedsASigningKey(t *testing.T) {
 	bin := []byte("x")
 	h := sha256.Sum256(bin)

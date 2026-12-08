@@ -154,7 +154,7 @@ function Install-ToolBook {
     Write-Host '  Stop it:         close its window, or press Ctrl+C in it'
     Write-Host '  Update later:    run the same install command again' -NoNewline; Write-Host '   (your data is kept)' -ForegroundColor DarkGray
     Write-Host '  Your data:       %AppData%\ToolBook'
-    Write-Host '  Help & commands: inside the app -> Settings -> Help'
+    Write-Host '  All commands:    ' -NoNewline; Write-Host 'toolbook help' -ForegroundColor Green -NoNewline; Write-Host '   (or inside the app -> Settings -> Help)' -ForegroundColor DarkGray
     Write-Host $line -ForegroundColor DarkGray
     Write-Host ''
 

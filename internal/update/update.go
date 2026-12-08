@@ -34,8 +34,12 @@ const (
 	defaultAssetBase = "https://github.com/Yescrypt/ToolBook/releases/download/"
 	aptCommand       = "sudo apt update && sudo apt install --only-upgrade toolbook"
 	dockerCommand    = "docker pull ghcr.io/yescrypt/toolbook:latest"
-	maxBinary        = 200 << 20
-	cacheTTL         = 24 * time.Hour
+	// windowsCommand matches Settings -> Help's cmd_update_win: Windows
+	// standalone installs have no one-click apply (an exe can't overwrite
+	// itself while running), so this is the only actionable thing to offer.
+	windowsCommand = "irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex"
+	maxBinary      = 200 << 20
+	cacheTTL       = 24 * time.Hour
 )
 
 // buildTargets mirrors the GOOS/GOARCH matrix .github/workflows/release.yml
@@ -179,6 +183,16 @@ func (s *Service) method() string {
 	return "standalone"
 }
 
+// standaloneAction decides what a standalone install can do about an
+// available update: a Windows .exe can't overwrite itself while running, so
+// it gets a copyable reinstall command instead of the one-click apply flow.
+func standaloneAction(goos string, pub ed25519.PublicKey) (command string, canApply bool) {
+	if goos == "windows" {
+		return windowsCommand, false
+	}
+	return "", pub != nil
+}
+
 // Check returns the update status. With force it ignores the cache.
 func (s *Service) Check(ctx context.Context, force bool) Info {
 	info := Info{Current: s.Current, Method: s.method()}
@@ -210,7 +224,7 @@ func (s *Service) Check(ctx context.Context, force bool) Info {
 		case "docker":
 			info.Command = dockerCommand
 		case "standalone":
-			info.CanApply = runtime.GOOS != "windows" && s.pub != nil
+			info.Command, info.CanApply = standaloneAction(runtime.GOOS, s.pub)
 		}
 	}
 	return info

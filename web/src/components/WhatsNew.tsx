@@ -26,7 +26,7 @@ function readSeen(): { v?: string; tools?: number } | null {
  */
 export function WhatsNew() {
   const { t } = useI18n();
-  const { news } = useToast();
+  const { news, info } = useToast();
   const version = useAppVersion();
   const sections = useSections();
   const done = useRef(false);
@@ -54,6 +54,30 @@ export function WhatsNew() {
       news(t('whatsnew.updated').replace('{v}', version), { title: t('whatsnew.title') });
     }
   }, [tools, version, news, t]);
+
+  // A background/CLI restart onto a new build (manual stop+start, apt
+  // upgrade, the one-click apply flow, …) doesn't touch this already-open
+  // tab's JS; the health poll (useServerHealth, every 15s) is the only way
+  // it finds out. First observed value is the baseline, not a change: it was
+  // served by the very build this bundle came from, so it only ever differs
+  // from a later poll once the running server has actually been replaced.
+  const sessionVersion = useRef<string | null>(null);
+  const reloadAnnounced = useRef(false);
+  useEffect(() => {
+    if (!version) return;
+    if (sessionVersion.current === null) {
+      sessionVersion.current = version;
+      return;
+    }
+    if (version !== sessionVersion.current && !reloadAnnounced.current) {
+      reloadAnnounced.current = true;
+      info(t('whatsnew.reload_body').replace('{v}', version), {
+        title: t('whatsnew.reload_title'),
+        action: { label: t('whatsnew.reload_action'), onClick: () => window.location.reload() },
+        duration: 20_000,
+      });
+    }
+  }, [version, info, t]);
 
   return null;
 }
