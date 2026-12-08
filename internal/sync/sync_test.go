@@ -454,3 +454,25 @@ func TestDevicePollReturnsTokenAfterPending(t *testing.T) {
 		t.Fatalf("pollDevice = %q, %v", tok, err)
 	}
 }
+
+func TestShareAsUpstreamOwnerUsesBranchInSameRepo(t *testing.T) {
+	ctx := context.Background()
+	st, dataDir := testStore(t)
+	g := newFakeGit("Yescrypt")
+	g.addRepo("Yescrypt/ToolBook", false, map[string]string{"data/tools/git.json": "{}\n"})
+	srv := g.server(t)
+	if err := st.ClearDirty(ctx); err != nil {
+		t.Fatal(err)
+	}
+	editTool(t, st, "git", "Owner edit.")
+	res, err := Run(ctx, st, Config{Upstream: "Yescrypt/ToolBook", Token: "tok", DataDir: dataDir, APIBase: srv.URL})
+	if err != nil || res.Status != StatusSuccess {
+		t.Fatalf("owner share: %+v, %v", res, err)
+	}
+	if !strings.Contains(g.files("Yescrypt/ToolBook", "data-sync")["data/tools/git.json"], "Owner edit.") {
+		t.Error("owner's change did not land on the data-sync branch of the upstream repo")
+	}
+	if g.files("Yescrypt/ToolBook", "main")["data/tools/git.json"] != "{}\n" {
+		t.Error("main must never be written directly")
+	}
+}

@@ -427,3 +427,25 @@ func dateOnly(s string) string {
 	}
 	return s
 }
+
+// UploadedIcons maps slug → file extension for every live tool whose icon the
+// user uploaded (all sections, linux included).
+func (s *Store) UploadedIcons(ctx context.Context) (map[string]string, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT slug, icon_value FROM tools WHERE deleted=0 AND icon_type=?`, string(model.IconUpload))
+	if err != nil {
+		return nil, fmt.Errorf("store: uploaded icons: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+	out := map[string]string{}
+	for rows.Next() {
+		var slug string
+		var ext sql.NullString
+		if err := rows.Scan(&slug, &ext); err != nil {
+			return nil, fmt.Errorf("store: uploaded icons: %w", err)
+		}
+		if ext.String != "" {
+			out[slug] = ext.String
+		}
+	}
+	return out, rows.Err()
+}

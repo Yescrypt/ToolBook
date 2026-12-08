@@ -89,17 +89,26 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	}
 
 	gh := newGithubClient(cfg.APIBase, cfg.Token)
-	fork, err := gh.fork(ctx, upOwner, upRepo)
+	login, err := gh.user(ctx)
 	if err != nil {
-		return fail(fmt.Errorf("fork %s: %w", cfg.Upstream, err))
+		return fail(err)
 	}
-	owner, repo := fork.Owner.Login, fork.Name
-	if _, err := waitRef(ctx, gh, owner, repo, cfg.Base); err != nil {
-		return fail(fmt.Errorf("your fork %s/%s is not ready yet, try again in a minute: %w", owner, repo, err))
+	// The upstream owner can't fork their own repo: the branch goes straight
+	// into it instead (still a PR, never a push to the base branch).
+	owner, repo := upOwner, upRepo
+	if !strings.EqualFold(login, upOwner) {
+		fork, err := gh.fork(ctx, upOwner, upRepo)
+		if err != nil {
+			return fail(fmt.Errorf("fork %s: %w", cfg.Upstream, err))
+		}
+		owner, repo = fork.Owner.Login, fork.Name
+		if _, err := waitRef(ctx, gh, owner, repo, cfg.Base); err != nil {
+			return fail(fmt.Errorf("your fork %s/%s is not ready yet, try again in a minute: %w", owner, repo, err))
+		}
+		// Bring the fork's base up to date; best-effort (a fork whose base the
+		// user changed by hand just keeps it — the PR branch starts from upstream).
+		_ = gh.call(ctx, "POST", repoPath(owner, repo)+"/merge-upstream", map[string]string{"branch": cfg.Base}, nil)
 	}
-	// Bring the fork's base up to date; best-effort (a fork whose base the
-	// user changed by hand just keeps it — the PR branch starts from upstream).
-	_ = gh.call(ctx, "POST", repoPath(owner, repo)+"/merge-upstream", map[string]string{"branch": cfg.Base}, nil)
 
 	parent, err := gh.refSHA(ctx, upOwner, upRepo, cfg.Base)
 	if err != nil {
@@ -201,7 +210,7 @@ func shareFiles(ctx context.Context, st *store.Store, dataDir string, d store.Di
 		want[s] = true
 	}
 	if len(want) > 0 {
-		tools, err := st.ToolFiles(ctx)
+		tools, icons, err := exporter.ToolFilesWithUploads(ctx, st, dataDir)
 		if err != nil {
 			return nil, err
 		}
@@ -209,15 +218,9 @@ func shareFiles(ctx context.Context, st *store.Store, dataDir string, d store.Di
 			if !want[tf.Tool.Slug] {
 				continue
 			}
-			live, err := st.GetTool(ctx, tf.Tool.Slug)
-			if err != nil {
-				return nil, err
-			}
-			if live.Icon != nil && live.Icon.Type == model.IconUpload && dataDir != "" {
-				name := live.Slug + "." + live.Icon.Value
-				if raw, err := os.ReadFile(filepath.Join(dataDir, "uploads", "icons", name)); err == nil {
-					put["data/icons/"+name] = raw
-					tf.Tool.Icon = &model.Icon{Type: model.IconCore, Value: live.Icon.Value}
+			if tf.Tool.Icon != nil && tf.Tool.Icon.Type == model.IconCore {
+				if raw, ok := icons[tf.Tool.Slug+"."+tf.Tool.Icon.Value]; ok {
+					put["data/icons/"+tf.Tool.Slug+"."+tf.Tool.Icon.Value] = raw
 				}
 			}
 			b, err := exporter.Marshal(tf)

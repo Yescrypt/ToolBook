@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# ToolBook — https://github.com/Yescrypt/ToolBook
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+#
+# One command after adding tools or icons in the app:
+#   app data → repo data/ → validate → commit → CI (clean clone) → push → release.
+#
+# Only NEW tools/workflows and new or changed uploaded icons are taken; the
+# repo's existing tool JSON is never overwritten (edit those files directly).
+# Works on a copy of the app's database, so the running app is not touched.
+#
+# Usage: scripts/publish.sh [-y] [vX.Y.Z]   (default: next patch version, asks once before pushing)
+#   TOOLBOOK_DATA_DIR=...  app data dir (default: ~/.config/ToolBook)
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+yes=0
+if [ "${1:-}" = "-y" ]; then yes=1; shift; fi
+SRC="${TOOLBOOK_DATA_DIR:-$HOME/.config/ToolBook}"
+
+die() { echo "publish: $*" >&2; exit 1; }
+[ -f "$SRC/toolbook.db" ] || die "no ToolBook data in $SRC (set TOOLBOOK_DATA_DIR)"
+command -v sqlite3 >/dev/null || die "sqlite3 is needed (sudo apt install sqlite3)"
+[ "$(git branch --show-current)" = main ] || die "switch to the main branch first"
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { git status --short --untracked-files=no; die "commit or stash the changes above first"; }
+
+echo "==> pulling main"
+git pull -q --ff-only origin main
+
+echo "==> exporting from $SRC"
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/toolbook-publish.XXXXXX")"
+trap 'rm -rf "$tmp"' EXIT
+sqlite3 "$SRC/toolbook.db" ".backup '$tmp/toolbook.db'"   # consistent copy even while the app runs
+if [ -d "$SRC/uploads" ]; then cp -r "$SRC/uploads" "$tmp/"; fi
+go run ./cmd/toolbook export --data-dir "$tmp" data
+go run ./cmd/toolbook validate data
+
+changes="$(git status --porcelain --untracked-files=all -- data)"
+if [ -z "$changes" ]; then echo "Nothing new in the app to publish."; exit 0; fi
+new="$(grep -c '^?? data/\(tools\|workflows\)/' <<<"$changes" || true)"
+icons="$(grep -c ' data/icons/' <<<"$changes" || true)"
+last="$(git tag -l 'v*' --sort=-v:refname | head -1)"
+ver="${1:-$(awk -F. -v OFS=. '{$NF++; print}' <<<"$last")}"
+[[ "$ver" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "version must look like v1.2.3, got $ver"
+git rev-parse -q --verify "refs/tags/$ver" >/dev/null && die "tag $ver already exists"
+
+echo
+git status --short --untracked-files=all -- data | head -40
+echo "... $new new tools/workflows, $icons icon files changed; release $last → $ver"
+if [ "$yes" = 0 ]; then
+  read -r -p "Commit, push and release $ver? [y/N] " a
+  [[ "$a" =~ ^[Yy]$ ]] || { echo "Stopped. data/ changes are left for you to review (git checkout -- data && git clean -fd data to drop)."; exit 1; }
+fi
+
+# CHANGELOG: everything under [Unreleased] plus a library line becomes $ver.
+python3 - "$ver" "$new" "$icons" <<'PY'
+import datetime, sys
+ver, new, icons = sys.argv[1][1:], sys.argv[2], sys.argv[3]
+s = open("CHANGELOG.md", encoding="utf-8").read()
+head, rest = s.split("## [Unreleased]\n", 1)
+line = f"- Library: {new} new tools/workflows and {icons} new or updated tool icons."
+s = f"{head}## [Unreleased]\n\n## [{ver}] - {datetime.date.today()}\n\n### Library\n{line}\n{rest}"
+open("CHANGELOG.md", "w", encoding="utf-8").write(s)
+PY
+
+git add -A data CHANGELOG.md
+git commit -q -m "chore: release $ver ($new new tools/workflows, $icons icons)"
+
+echo "==> CI checks on a clean clone"
+if ! scripts/ci-local.sh; then
+  git reset -q --soft HEAD~1
+  die "CI failed — release commit undone (changes are still staged); fix and run again"
+fi
+
+git tag "$ver"
+git push -q origin main
+git push -q origin "$ver"
+echo
+echo "✔ Released $ver — the build runs at https://github.com/Yescrypt/ToolBook/actions"

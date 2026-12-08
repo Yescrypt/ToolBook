@@ -8,7 +8,12 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 - **GitHub backup**: Settings → GitHub now connects with a short device code (no token to copy), then backs up *everything* — tools, commands, workflows, uploaded images, notes, targets, history, favorites and settings — to a private `toolbook-backup` repository in your own account, created on first use. Only changed files are sent, it can run automatically every day, and **Restore** brings it all back on another computer, with a preview first. Works through the GitHub API only, so no git install is needed on Windows, macOS or Linux. ToolBook refuses to write to the backup repo if it was made public.
 - **Share with the community**: one button sends just the tools/commands/workflows you added or changed (with their uploaded icons) as a pull request from your fork of ToolBook; the fork is created for you. Private data never goes to the fork, since a fork of a public repo is always public.
 - **Settings → Security**: lists every component built into ToolBook (Go toolchain, Go modules, the web UI's npm packages) with its built-in and latest version, and on request checks them against OSV.dev for known vulnerabilities. Only package names and versions are sent. If something is affected, it points you to the update that fixes it.
+- `toolbook export data/` and `scripts/publish.sh` (maintainers): one command takes the tools, workflows and uploaded icons you added in the app into the repo, validates them, commits, runs the CI checks, pushes and tags the next release. Existing tool files in the repo are never overwritten, only their icon is updated.
 - A weekly GitHub Actions security check (`govulncheck` + `pnpm audit --prod`) opens an issue for the maintainer when a dependency becomes vulnerable between releases.
+
+### Fixed
+- Sharing tools sent a letter instead of the uploaded icon for tools in the Linux section.
+- Sharing from the account that owns the ToolBook repo no longer tries to fork it; the pull request comes from a branch in the same repo.
 
 ### Changed
 - Notifications (toasts) now always appear in the top-right corner, just under the top bar, on every screen size; before they were at the bottom.

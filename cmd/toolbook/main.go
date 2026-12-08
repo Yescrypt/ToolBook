@@ -24,6 +24,7 @@ import (
 	"github.com/Yescrypt/ToolBook/internal/app"
 	"github.com/Yescrypt/ToolBook/internal/backup"
 	"github.com/Yescrypt/ToolBook/internal/coredata"
+	"github.com/Yescrypt/ToolBook/internal/exporter"
 	"github.com/Yescrypt/ToolBook/internal/importer"
 	"github.com/Yescrypt/ToolBook/internal/security"
 	"github.com/Yescrypt/ToolBook/internal/server"
@@ -64,6 +65,8 @@ func main() {
 		os.Exit(runValidate(os.Args[2:]))
 	case "restore":
 		os.Exit(runRestore(os.Args[2:]))
+	case "export":
+		os.Exit(runExport(os.Args[2:]))
 	case "sync":
 		os.Exit(runSync(os.Args[2:]))
 	case "new-id":
@@ -80,7 +83,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|restore|validate|sync|new-id|version|help> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|restore|export|validate|sync|new-id|version|help> [flags]")
 }
 
 // printHelp mirrors the OS-aware cheat-sheet in Settings → Help
@@ -111,6 +114,7 @@ func printHelp() {
 	fmt.Println("  toolbook restore FILE.zip    Restore from a backup")
 	fmt.Println("  toolbook sync                Back up everything to your private GitHub repo now")
 	fmt.Println("  toolbook sync --share        Share your new/changed tools as a pull request")
+	fmt.Println("  toolbook export data/        Add your new tools/workflows and uploaded icons to repo files")
 	fmt.Println("  toolbook validate data/      Validate tool/workflow JSON files")
 	fmt.Println()
 	fmt.Println("Data directory:")
@@ -284,6 +288,39 @@ func runValidate(args []string) int {
 	if failed {
 		return 1
 	}
+	return 0
+}
+
+// runExport merges the local library into a repo data/ dir: new tools and
+// workflows, plus uploaded icons (scripts/publish.sh runs it before a release).
+func runExport(args []string) int {
+	fs := flag.NewFlagSet("export", flag.ExitOnError)
+	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
+	if err := fs.Parse(args); err != nil || fs.NArg() != 1 {
+		fmt.Fprintln(os.Stderr, "Usage: toolbook export [--data-dir DIR] OUT_DIR   (e.g. toolbook export ./data)")
+		return 2
+	}
+	dir := *dataDir
+	if dir == "" {
+		d, err := app.DefaultDataDir()
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "export: resolve data dir:", err)
+			return 1
+		}
+		dir = d
+	}
+	st, err := store.Open(filepath.Join(dir, "toolbook.db"))
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "export: open store:", err)
+		return 1
+	}
+	defer func() { _ = st.Close() }()
+	r, err := exporter.Merge(context.Background(), st, dir, fs.Arg(0))
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "export:", err)
+		return 1
+	}
+	fmt.Printf("export: %d new tools, %d new workflows, %d icons written to %s\n", r.NewTools, r.NewWorkflows, r.Icons, fs.Arg(0))
 	return 0
 }
 
