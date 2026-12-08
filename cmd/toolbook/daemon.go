@@ -176,7 +176,7 @@ func runStart(args []string) int {
 			app.OpenBrowser(url)
 		}
 	}
-	fmt.Println("  Closed the tab? Run  toolbook  again.   Stop:  toolbook stop   ·   Status:  toolbook status")
+	fmt.Println("  Closed the tab? Run  toolbook  again.   Stop:  toolbook stop   ·   Status:  toolbook status   ·   All commands:  toolbook help")
 	return 0
 }
 

@@ -154,7 +154,7 @@ printf '  %sThen open:%s           %s%s%s   %s(it opens by itself)%s\n' "$B" "$R
 printf '  %sDifferent port:%s      toolbook serve --port 8080\n' "$B" "$R"
 printf '  %sUpdate later:%s        git pull && ./install.sh   %s(or sudo apt update, if you use the apt repo)%s\n' "$B" "$R" "$D" "$R"
 printf '  %sYour data:%s           ~/.config/ToolBook   %s(kept on every update; daily copies in backups/)%s\n' "$B" "$R" "$D" "$R"
-printf '  %sHelp & commands:%s     inside the app → Settings → Help\n' "$B" "$R"
+printf '  %sAll commands:%s        %stoolbook help%s   %s(or inside the app → Settings → Help)%s\n' "$B" "$R" "$GRN" "$R" "$D" "$R"
 printf '%s\n\n' "$line"
 
 if [ "$RUN_AFTER" -eq 1 ]; then

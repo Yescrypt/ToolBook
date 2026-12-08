@@ -24,15 +24,27 @@ export function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={clsx(
-        'relative h-6 w-11 shrink-0 rounded-full border border-border transition-colors duration-150',
-        checked ? 'bg-primary' : 'bg-surface-2',
+        // Track changes color between states (on = green, off = red — the same
+        // risk-passive/risk-attack tokens already used for badges elsewhere)
+        // and spells out ON/OFF next to the knob, so the state never relies on
+        // color or position alone.
+        'relative h-6 w-16 shrink-0 rounded-full border transition-colors duration-150',
+        checked ? 'border-risk-passive bg-risk-passive' : 'border-risk-attack bg-risk-attack',
         className,
       )}
     >
       <span
         className={clsx(
-          'absolute top-0.5 h-4.5 w-4.5 rounded-full bg-surface transition-transform duration-150',
-          checked ? 'translate-x-6' : 'translate-x-0.5',
+          'absolute inset-0 flex items-center text-[10px] font-bold tracking-wide text-white',
+          checked ? 'justify-start pl-2' : 'justify-end pr-2',
+        )}
+      >
+        {checked ? 'ON' : 'OFF'}
+      </span>
+      <span
+        className={clsx(
+          'absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-150',
+          checked ? 'translate-x-10' : 'translate-x-0',
         )}
       />
     </button>

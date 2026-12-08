@@ -4,8 +4,14 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- If the running server gets replaced while a tab is still open (manual `stop`/start, `sudo apt upgrade`, the one-click apply flow, …), that tab now gets a "reload to switch to the new version" toast instead of silently sitting on the stale build.
+- `toolbook help` prints a full, OS-aware command reference from the terminal; the post-start banner and the install scripts (`install.sh`, `install.ps1`, `get-toolbook.sh`) now point to it.
+
 ### Fixed
 - Settings → Updates could fail with "Tekshirib bo'lmadi (internet yoki GitHub)" even with a working connection: the in-app update checker called `api.github.com` directly (60 req/hour per IP, easy to exhaust behind a shared/NAT connection). It now resolves the latest release through the unthrottled `github.com/.../releases/latest` redirect first, like `install.ps1` already did, and only falls back to the API if that fails.
+- A standalone Windows install had no update path at all: the update checker never set a `Command` for it, so Settings → Updates had nothing to offer besides "available" with no way to act on it. It now shows the same reinstall one-liner `install.ps1` uses.
+- The ON/OFF switch control (Settings, filters, dev showcase — one shared component) only changed the knob's position between states, which read as nearly identical at a glance; both the track and the knob now change color too.
 
 ## [0.1.13] - 2026-12-08
 

@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strconv"
 	"syscall"
@@ -68,6 +69,8 @@ func main() {
 		fmt.Println(ulid.MustNew(ulid.Timestamp(time.Now()), ulid.Monotonic(rand.Reader, 0)).String())
 	case "version", "--version":
 		fmt.Println(version.Banner())
+	case "help", "-h", "--help":
+		printHelp()
 	default:
 		usage()
 		os.Exit(1)
@@ -76,7 +79,42 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|restore|validate|sync|new-id|version> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|restore|validate|sync|new-id|version|help> [flags]")
+}
+
+// printHelp mirrors the OS-aware cheat-sheet in Settings → Help
+// (web/src/app/settings/HelpSection.tsx), for anyone working from a terminal.
+func printHelp() {
+	fmt.Println("ToolBook — " + version.Author)
+	fmt.Println()
+	fmt.Println("Run:")
+	fmt.Println("  toolbook                     Start in the background and open the browser")
+	fmt.Println("  toolbook start --app         Start and open as a standalone app window")
+	if runtime.GOOS != "windows" {
+		fmt.Println("  toolbook desktop             Add a shortcut to the application menu")
+	}
+	fmt.Println("  toolbook stop                Stop the background server")
+	fmt.Println("  toolbook status              Check whether it's running")
+	fmt.Println("  toolbook start --port 8080   Use a different port")
+	fmt.Println()
+	fmt.Println("Update:")
+	if runtime.GOOS == "windows" {
+		fmt.Println("  irm https://raw.githubusercontent.com/Yescrypt/ToolBook/main/install.ps1 | iex")
+		fmt.Println("                                Reinstall with the latest version")
+	} else {
+		fmt.Println("  sudo apt update && sudo apt upgrade   Update via the apt repo")
+	}
+	fmt.Println("  toolbook version             Show the installed version")
+	fmt.Println()
+	fmt.Println("Data:")
+	fmt.Println("  toolbook restore FILE.zip    Restore from a backup")
+	fmt.Println("  toolbook sync                Run one sync pass now")
+	fmt.Println("  toolbook validate data/      Validate tool/workflow JSON files")
+	fmt.Println()
+	fmt.Println("Data directory:")
+	fmt.Println("  Linux:   ~/.config/ToolBook/")
+	fmt.Println("  macOS:   ~/Library/Application Support/ToolBook/")
+	fmt.Println("  Windows: %AppData%\\ToolBook\\")
 }
 
 func runServe(args []string) int {
