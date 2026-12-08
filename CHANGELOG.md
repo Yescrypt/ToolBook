@@ -4,6 +4,12 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Fixed
+- `<html>` now has `suppressHydrationWarning`, so the dev-only theme/sidebar-state script no longer trips Next.js's hydration-mismatch overlay.
+
+### Changed
+- README tool/command/section counts and screenshots/demo GIF refreshed to match the current library (495 tools, 8,000+ commands, 17 sections).
+
 ## [0.1.10] - 2026-12-08
 
 ### Added
