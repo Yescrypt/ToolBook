@@ -5,6 +5,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import clsx from 'clsx';
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -13,11 +14,15 @@ export function Drawer({
   open,
   onClose,
   title,
+  side = 'left',
+  widthClassName = 'w-72 max-w-[85vw] p-4',
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
+  side?: 'left' | 'right';
+  widthClassName?: string;
   children: ReactNode;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -36,7 +41,11 @@ export function Drawer({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex" onClick={onClose} onKeyDown={handleKeyDown}>
+    <div
+      className={clsx('fixed inset-0 z-50 flex', side === 'right' && 'justify-end')}
+      onClick={onClose}
+      onKeyDown={handleKeyDown}
+    >
       <div className="absolute inset-0 bg-scrim backdrop-blur-sm" />
       <div
         ref={panelRef}
@@ -44,7 +53,13 @@ export function Drawer({
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="relative h-full w-72 max-w-[85vw] overflow-y-auto border-r border-border bg-surface p-4 text-text"
+        className={clsx(
+          'relative h-full overflow-y-auto bg-surface text-text',
+          side === 'right'
+            ? 'tb-drawer-panel-right border-l border-border'
+            : 'tb-drawer-panel-left border-r border-border',
+          widthClassName,
+        )}
       >
         {children}
       </div>

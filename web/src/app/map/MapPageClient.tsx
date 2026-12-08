@@ -28,6 +28,7 @@ import { useSections, useTools } from '@/hooks/useTools';
 import { useActiveTarget } from '@/hooks/useTargets';
 import { usePlaceholderDefaults } from '@/hooks/useSettings';
 import { apiGet, toQuery } from '@/lib/api';
+import { useBleed } from '@/lib/bleed';
 import { useI18n } from '@/lib/i18n';
 import { langText } from '@/lib/labels';
 import { fillCommand, valuesFor } from '@/lib/placeholders';
@@ -52,6 +53,7 @@ function mk(partial: Partial<TNode> & Pick<TNode, 'id' | 'kind' | 'label' | 'hue
 }
 
 export function MapPageClient() {
+  useBleed(true);
   const { t, lang } = useI18n();
   const { show, error } = useToast();
   const qc = useQueryClient();
