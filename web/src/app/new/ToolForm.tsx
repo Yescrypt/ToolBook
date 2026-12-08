@@ -46,6 +46,7 @@ const INSTALL_METHODS: readonly string[] = [
   'winget',
   'binary',
   'source',
+  'url',
 ];
 
 function slugify(name: string): string {

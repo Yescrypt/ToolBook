@@ -8,10 +8,14 @@ import { Tabs } from '@/components/ui/Tabs';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import type { Install } from '@/lib/types';
 
+// A reference-only web tool's install command is just its own URL (no shell syntax).
+const BARE_URL = /^https?:\/\/\S+$/;
+
 export function InstallTabs({ install }: { install: Install[] }) {
   const [active, setActive] = useState(install[0]?.method ?? '');
   if (install.length === 0) return null;
   const current = install.find((i) => i.method === active) ?? install[0]!;
+  const isUrl = BARE_URL.test(current.command.trim());
   return (
     <div>
       <Tabs
@@ -22,6 +26,7 @@ export function InstallTabs({ install }: { install: Install[] }) {
       <CodeBlock
         code={current.command.split(' && ').join(' &&\n')}
         copyText={current.command}
+        openUrl={isUrl ? current.command.trim() : undefined}
         className="mt-2"
       />
     </div>
