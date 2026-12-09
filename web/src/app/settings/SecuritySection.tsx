@@ -25,7 +25,7 @@ function Summary({ report }: { report: SecurityReport }) {
     return (
       <p className="flex items-center gap-2 text-sm text-text-muted">
         <ShieldQuestion size={20} aria-hidden="true" />
-        {t('sec.never_checked')}
+        {report.checking ? t('sec.checking') : t('sec.never_checked')}
       </p>
     );
   }
@@ -54,7 +54,7 @@ function Summary({ report }: { report: SecurityReport }) {
         {bad ? `${report.vulns.length} ${t('sec.vulns_found')}` : t('sec.no_vulns')}
       </p>
       {outdated > 0 && (
-        <p className="text-sm text-text-muted">
+        <p className="text-sm font-medium text-risk-attack">
           {outdated} {t('sec.outdated_count')}
         </p>
       )}
@@ -62,15 +62,27 @@ function Summary({ report }: { report: SecurityReport }) {
   );
 }
 
+/** A row needs attention: a newer version exists or a known vulnerability. */
+const isBad = (c: SecurityComponent) => c.outdated || Boolean(c.vulns?.length);
+
 function StatusBadge({ c, checked }: { c: SecurityComponent; checked: boolean }) {
   const { t } = useI18n();
-  if (!checked) return <span className="text-text-muted">—</span>;
+  if (!checked) return <span className="text-xs text-text-muted">{t('sec.status_pending')}</span>;
   const [label, cls] = c.vulns?.length
-    ? [t('sec.status_vulnerable'), 'border-risk-attack/40 bg-risk-attack/10 text-risk-attack']
+    ? [
+        t('sec.status_vulnerable'),
+        'border-risk-attack bg-risk-attack/20 text-risk-attack font-semibold',
+      ]
     : c.outdated
-      ? [t('sec.status_outdated'), 'border-risk-noisy/40 bg-risk-noisy/10 text-risk-noisy']
-      : [t('sec.status_ok'), 'border-risk-passive/40 bg-risk-passive/10 text-risk-passive'];
-  return <span className={clsx('rounded-sm border px-2 py-0.5 text-xs', cls)}>{label}</span>;
+      ? [t('sec.status_outdated'), 'border-risk-attack/60 bg-risk-attack/10 text-risk-attack']
+      : c.latest
+        ? [t('sec.status_ok'), 'border-risk-passive/40 bg-risk-passive/10 text-risk-passive']
+        : [t('sec.status_unknown'), 'border-border text-text-muted'];
+  return (
+    <span className={clsx('rounded-sm border px-2 py-0.5 text-xs whitespace-nowrap', cls)}>
+      {label}
+    </span>
+  );
 }
 
 export function SecuritySection({ onOpenUpdates }: { onOpenUpdates: () => void }) {
@@ -93,14 +105,15 @@ export function SecuritySection({ onOpenUpdates }: { onOpenUpdates: () => void }
             onClick={() =>
               check.mutate(undefined, { onError: () => error(t('error.load_failed')) })
             }
-            disabled={check.isPending}
+            disabled={check.isPending || report.checking}
           >
-            {check.isPending ? t('sec.checking') : t('sec.check_now')}
+            {check.isPending || report.checking ? t('sec.checking') : t('sec.check_now')}
           </Button>
         </div>
         {checked && (
           <p className="text-xs text-text-muted">
-            {t('sec.checked_at')} {new Date(report.checked_at!).toLocaleString()}
+            {t('sec.checked_at')} {new Date(report.checked_at!).toLocaleString()} ·{' '}
+            {t('sec.auto_daily')}
           </p>
         )}
         {update && (
@@ -157,13 +170,25 @@ export function SecuritySection({ onOpenUpdates }: { onOpenUpdates: () => void }
       {KINDS.map(({ kind, key }) => {
         const rows = report.components.filter((c) => c.kind === kind);
         if (rows.length === 0) return null;
+        const bad = rows.filter(isBad).length;
         return (
           <section
             key={kind}
-            className="overflow-x-auto rounded-lg border border-border bg-surface"
+            className={clsx(
+              'overflow-x-auto rounded-lg border bg-surface',
+              bad > 0 ? 'border-risk-attack/60' : 'border-border',
+            )}
           >
-            <table className="w-full text-sm">
-              <caption className="px-4 pt-3 pb-1 text-left font-medium text-text">{t(key)}</caption>
+            <table className="w-full border-separate border-spacing-y-0 text-sm">
+              <caption className="px-4 pt-3 pb-1 text-left font-medium text-text">
+                {t(key)}{' '}
+                <span className="text-xs font-normal text-text-muted">({rows.length})</span>
+                {bad > 0 && (
+                  <span className="ml-2 rounded-sm border border-risk-attack/60 bg-risk-attack/10 px-1.5 py-0.5 text-xs font-normal text-risk-attack">
+                    {bad} {t('sec.status_outdated').toLowerCase()}
+                  </span>
+                )}
+              </caption>
               <thead>
                 <tr className="text-left text-xs text-text-muted">
                   <th className="px-4 py-2 font-normal">{t('sec.col_name')}</th>
@@ -173,18 +198,50 @@ export function SecuritySection({ onOpenUpdates }: { onOpenUpdates: () => void }
                 </tr>
               </thead>
               <tbody>
-                {rows.map((c) => (
-                  <tr key={c.name} className="border-t border-border">
-                    <td className="px-4 py-1.5 font-mono text-xs break-all text-text">{c.name}</td>
-                    <td className="px-4 py-1.5 font-mono text-xs text-text">{c.version}</td>
-                    <td className="px-4 py-1.5 font-mono text-xs text-text-muted">
-                      {c.latest ?? '—'}
-                    </td>
-                    <td className="px-4 py-1.5">
-                      <StatusBadge c={c} checked={checked} />
-                    </td>
-                  </tr>
-                ))}
+                {rows.map((c) => {
+                  const red = checked && isBad(c);
+                  // the red frame is drawn on the cells: a <tr> can't carry a border here
+                  const cell = clsx(
+                    'px-4 py-1.5 border-t',
+                    red ? 'border-y-2 border-risk-attack bg-risk-attack/5' : 'border-border',
+                  );
+                  return (
+                    <tr key={c.name}>
+                      <td
+                        className={clsx(
+                          cell,
+                          'font-mono text-xs [overflow-wrap:anywhere] text-text',
+                          red && 'border-l-2 rounded-l-md',
+                        )}
+                      >
+                        {/* wrap long module paths after a "/", not mid-word */}
+                        {c.name.split('/').map((part, i) => (
+                          <span key={i}>
+                            {i > 0 && (
+                              <>
+                                /<wbr />
+                              </>
+                            )}
+                            {part}
+                          </span>
+                        ))}
+                      </td>
+                      <td className={clsx(cell, 'font-mono text-xs text-text')}>{c.version}</td>
+                      <td
+                        className={clsx(
+                          cell,
+                          'font-mono text-xs',
+                          red ? 'font-semibold text-risk-attack' : 'text-text-muted',
+                        )}
+                      >
+                        {c.latest ?? (checked ? '?' : '…')}
+                      </td>
+                      <td className={clsx(cell, red && 'border-r-2 rounded-r-md')}>
+                        <StatusBadge c={c} checked={checked} />
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </section>

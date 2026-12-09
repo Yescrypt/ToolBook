@@ -200,6 +200,8 @@ func runServe(args []string) int {
 	updater := update.New(version.Version)
 	assets := app.WebAssets()
 	hashes := server.LoadHashes(assets)
+	secSvc := security.New(assets)
+	secSvc.Start(ctx, dir)
 	srv := server.New(server.Config{
 		Addr:         addr,
 		AllowedHosts: app.AllowedHosts(*port),
@@ -209,7 +211,7 @@ func runServe(args []string) int {
 		DataDir:      dir,
 		Sync:         syncSvc,
 		Update:       updater,
-		Security:     security.New(assets),
+		Security:     secSvc,
 		OnUpdated:    func() { restartOnNewBinary(*port) },
 	}, assets, hashes, log)
 	httpSrv := srv.HTTPServer()

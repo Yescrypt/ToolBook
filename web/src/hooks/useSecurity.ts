@@ -28,13 +28,21 @@ export interface SecurityReport {
   vulns: SecurityVuln[];
   checked_at?: string;
   error?: string;
+  /** a check is running right now (the server checks by itself daily) */
+  checking: boolean;
 }
 
 const KEY = ['security'];
 
-/** The component list and the last check — never goes online by itself. */
+/** The component list and the last check. The server re-checks daily on its
+ *  own; while a check runs (or none has finished yet) this polls for the result. */
 export function useSecurityReport() {
-  return useQuery({ queryKey: KEY, queryFn: () => apiGet<SecurityReport>('/security') });
+  return useQuery({
+    queryKey: KEY,
+    queryFn: () => apiGet<SecurityReport>('/security'),
+    refetchInterval: (q) =>
+      q.state.data && !q.state.data.checking && q.state.data.checked_at ? false : 4000,
+  });
 }
 
 /** Checks OSV.dev and the package registries (sends only package names + versions). */

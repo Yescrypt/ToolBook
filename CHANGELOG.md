@@ -5,6 +5,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 ## [Unreleased]
 
 ### Changed
+- Settings → Security now fills in every component's latest version and status on its own: ToolBook checks a few seconds after it starts and then once a day, and keeps the last result across restarts, so the "Latest" and "Status" columns are no longer empty until someone presses "Check now". Outdated or vulnerable components get a red frame and a red latest version, and each table shows how many are out of date.
 - Starting ToolBook (`toolbook` / `tbook`) now ends with a short, colored list of the commands you need (open again, stop, status, update, help), and `toolbook help` is colored too. Colors are off with `NO_COLOR` or when the output isn't a terminal.
 - The first start after an update no longer gives up after 30 seconds while the built-in library is being updated: it says what is happening and waits as long as the server is alive (up to 3 minutes). If the server stops while starting, the last lines of its log are shown.
 

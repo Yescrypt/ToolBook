@@ -8,9 +8,12 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 )
 
 func TestNewer(t *testing.T) {
@@ -125,5 +128,31 @@ func TestCheckMarksVulnerableAndOutdated(t *testing.T) {
 	}
 	if s.Current().CheckedAt == "" {
 		t.Error("check result was not kept")
+	}
+}
+
+// A saved report survives a restart, but only for the same build's components.
+func TestStartLoadsSavedReportForSameBuild(t *testing.T) {
+	dir := t.TempDir()
+	comps := []Component{{Name: "react", Ecosystem: EcoNPM, Kind: "web", Version: "19.3.1"}}
+	saved := Report{Components: []Component{{Name: "react", Ecosystem: EcoNPM, Kind: "web", Version: "19.3.1", Latest: "19.4.0", Outdated: true}},
+		Vulns: []Vuln{}, CheckedAt: time.Now().UTC().Format(time.RFC3339), Checking: true}
+	b, _ := json.Marshal(saved)
+	if err := os.WriteFile(filepath.Join(dir, "security-report.json"), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel() // no background check in a unit test
+
+	s := &Service{components: comps}
+	s.Start(ctx, dir)
+	if r := s.Current(); r.CheckedAt == "" || r.Components[0].Latest != "19.4.0" || r.Checking || s.due() {
+		t.Fatalf("saved report not loaded: %+v", r)
+	}
+
+	other := &Service{components: []Component{{Name: "react", Ecosystem: EcoNPM, Kind: "web", Version: "19.4.0"}}}
+	other.Start(ctx, dir)
+	if r := other.Current(); r.CheckedAt != "" || !other.due() {
+		t.Fatalf("report of another build was used: %+v", r)
 	}
 }

@@ -20,6 +20,8 @@ import (
 	"io/fs"
 	"net/http"
 	"net/url"
+	"os"
+	"path/filepath"
 	"runtime"
 	"runtime/debug"
 	"sort"
@@ -62,6 +64,7 @@ type Report struct {
 	Vulns      []Vuln      `json:"vulns"`
 	CheckedAt  string      `json:"checked_at,omitempty"` // empty: never checked
 	Error      string      `json:"error,omitempty"`      // the check could not finish
+	Checking   bool        `json:"checking"`             // a check is running right now
 }
 
 // Endpoints; tests point them at an httptest server.
@@ -74,6 +77,7 @@ var (
 
 const (
 	cacheTTL     = 12 * time.Hour
+	autoEvery    = 24 * time.Hour // Start re-checks once a day
 	maxVulnFetch = 30
 	parallel     = 8
 )
@@ -83,8 +87,10 @@ type Service struct {
 	components []Component
 	hc         *http.Client
 
-	mu   stdsync.Mutex
-	last *Report
+	mu        stdsync.Mutex
+	last      *Report
+	checking  bool
+	cacheFile string // where the last report is kept between restarts ("" = memory only)
 }
 
 // New lists the components: the Go side from the binary's own build info,
@@ -136,10 +142,67 @@ func kindOrder(k string) int {
 func (s *Service) Current() Report {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	r := Report{Components: append([]Component(nil), s.components...), Vulns: []Vuln{}}
 	if s.last != nil {
-		return *s.last
+		r = *s.last
 	}
-	return Report{Components: append([]Component(nil), s.components...), Vulns: []Vuln{}}
+	r.Checking = s.checking
+	return r
+}
+
+// Start loads the last report saved in dataDir and keeps it fresh: a check
+// shortly after start when the saved one is missing, stale or from another
+// build, then once a day — new versions and advisories appear all the time.
+// It sends only the public package names and versions, never user data.
+func (s *Service) Start(ctx context.Context, dataDir string) {
+	s.mu.Lock()
+	s.cacheFile = filepath.Join(dataDir, "security-report.json")
+	if b, err := os.ReadFile(s.cacheFile); err == nil {
+		var r Report
+		if json.Unmarshal(b, &r) == nil && sameComponents(r.Components, s.components) {
+			r.Checking = false
+			s.last = &r
+		}
+	}
+	s.mu.Unlock()
+	go func() {
+		wait := 5 * time.Second
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(wait):
+			}
+			if s.due() {
+				s.Check(ctx, true)
+			}
+			wait = time.Hour // cheap re-evaluation; due() decides when a day has passed
+		}
+	}()
+}
+
+// due reports whether the last check is missing, failed or a day old.
+func (s *Service) due() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.last == nil || s.last.Error != "" {
+		return true
+	}
+	at, err := time.Parse(time.RFC3339, s.last.CheckedAt)
+	return err != nil || time.Since(at) >= autoEvery
+}
+
+// sameComponents: a saved report only applies to the same build's components.
+func sameComponents(a, b []Component) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i].Name != b[i].Name || a[i].Version != b[i].Version {
+			return false
+		}
+	}
+	return true
 }
 
 // Check queries OSV and the registries, reusing a recent result unless force.
@@ -152,7 +215,13 @@ func (s *Service) Check(ctx context.Context, force bool) Report {
 			return r
 		}
 	}
+	s.checking = true
 	s.mu.Unlock()
+	defer func() {
+		s.mu.Lock()
+		s.checking = false
+		s.mu.Unlock()
+	}()
 
 	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
 	defer cancel()
@@ -181,7 +250,13 @@ func (s *Service) Check(ctx context.Context, force bool) Report {
 
 	s.mu.Lock()
 	s.last = &rep
+	file := s.cacheFile
 	s.mu.Unlock()
+	if file != "" {
+		if b, err := json.Marshal(rep); err == nil {
+			_ = os.WriteFile(file, b, 0o600) // best-effort: a lost cache only means one more check
+		}
+	}
 	return rep
 }
 

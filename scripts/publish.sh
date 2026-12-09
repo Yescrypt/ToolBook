@@ -9,23 +9,52 @@
 # repo's existing tool JSON is never overwritten (edit those files directly).
 # Works on a copy of the app's database, so the running app is not touched.
 #
-# Usage: scripts/publish.sh [-y] [vX.Y.Z]   (default: next patch version, asks once before pushing)
+# Uncommitted code changes are committed first (you are asked for a message,
+# or pass -m "..."). web/AGENTS.md (written by `next dev`) is never committed.
+#
+# Usage: scripts/publish.sh [-y] [-m "commit message"] [vX.Y.Z]
+#   -y  don't ask before pushing   (default version: next patch)
 #   TOOLBOOK_DATA_DIR=...  app data dir (default: ~/.config/ToolBook)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 yes=0
-if [ "${1:-}" = "-y" ]; then yes=1; shift; fi
+msg=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -y) yes=1; shift ;;
+    -m) msg="${2:-}"; shift 2 ;;
+    *) break ;;
+  esac
+done
 SRC="${TOOLBOOK_DATA_DIR:-$HOME/.config/ToolBook}"
 
 die() { echo "publish: $*" >&2; exit 1; }
 [ -f "$SRC/toolbook.db" ] || die "no ToolBook data in $SRC (set TOOLBOOK_DATA_DIR)"
 command -v sqlite3 >/dev/null || die "sqlite3 is needed (sudo apt install sqlite3)"
 [ "$(git branch --show-current)" = main ] || die "switch to the main branch first"
-[ -z "$(git status --porcelain --untracked-files=no)" ] || { git status --short --untracked-files=no; die "commit or stash the changes above first"; }
+# Uncommitted code: tracked changes plus new files in the source folders.
+pending="$(
+  git status --porcelain --untracked-files=no -- . ':!data'
+  git status --porcelain --untracked-files=all -- cmd internal web/src scripts schema ci | grep '^??' || true
+)"
+if [ -n "$pending" ]; then
+  echo "==> uncommitted changes:"
+  printf '%s\n' "$pending" | sed -n 1,40p
+  if [ -z "$msg" ]; then
+    [ "$yes" = 1 ] && die 'with -y, give a commit message: -m "..."'
+    read -r -p "Commit message for these changes: " msg
+    [ -n "$msg" ] || die "no commit message, stopped"
+  fi
+  git add -u -- . ':!data'
+  git add -- cmd internal web/src scripts schema ci 2>/dev/null || true
+  git reset -q -- web/AGENTS.md 2>/dev/null || true
+  git commit -q -m "$msg"
+  echo "    committed: $msg"
+fi
 
 echo "==> pulling main"
-git pull -q --ff-only origin main
+git pull -q --rebase origin main
 
 echo "==> exporting from $SRC"
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/toolbook-publish.XXXXXX")"

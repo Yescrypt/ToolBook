@@ -14,7 +14,7 @@ func RegisterSecurityRoutes(mux *http.ServeMux, deps *Deps) {
 	mux.HandleFunc("GET /api/v1/security", func(w http.ResponseWriter, _ *http.Request) {
 		WriteJSON(w, http.StatusOK, deps.Security.Current())
 	})
-	// POST runs the check (OSV.dev + registries) — only on the user's click.
+	// POST runs the check now (OSV.dev + registries); the server also checks daily.
 	mux.HandleFunc("POST /api/v1/security/check", func(w http.ResponseWriter, r *http.Request) {
 		WriteJSON(w, http.StatusOK, deps.Security.Check(r.Context(), r.URL.Query().Get("force") == "1"))
 	})
