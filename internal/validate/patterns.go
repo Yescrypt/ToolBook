@@ -114,7 +114,7 @@ func init() {
 		// capture, profile, wordlist and tool-specific data files (none of these are TLDs)
 		"cap", "pcap", "pcapng", "prof", "pprof", "raw", "jsonl", "ndjson", "side", "wl", "sig",
 		"apk", "aab", "dex", "odex", "smali", "arsc", "keystore", "jks", "ipa", "plist", "p12", "pfx", "der", "csr", "cer", "elf", "img", "iso", "ko", "py3", "yar", "yara", "yarc",
-		"lst", "dic", "rule", "rules", "deb", "rpm", "patch", "diff", "hccapx", "hccap", "pot", "potfile", "hash", "dat", "tmp", "har", "ovpn",
+		"lst", "dic", "rule", "rules", "deb", "rpm", "xz", "bz2", "zst", "patch", "diff", "hccapx", "hccap", "pot", "potfile", "hash", "dat", "tmp", "har", "ovpn",
 	} {
 		commonFileExtensions[ext] = true
 	}

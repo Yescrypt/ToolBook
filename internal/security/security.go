@@ -45,7 +45,17 @@ type Component struct {
 	Kind      string   `json:"kind"` // toolchain | server | web
 	Latest    string   `json:"latest,omitempty"`
 	Outdated  bool     `json:"outdated"`
-	Vulns     []string `json:"vulns,omitempty"` // OSV ids
+	PinnedBy  string   `json:"pinned_by,omitempty"` // its version is set by this other module
+	Vulns     []string `json:"vulns,omitempty"`     // OSV ids
+}
+
+// pinnedBy lists modules whose exact version another dependency requires:
+// modernc.org/sqlite is built against one libc/memory release, and updating
+// those alone can break the database. They follow sqlite's updates instead,
+// so a newer release of them is not reported as outdated.
+var pinnedBy = map[string]string{
+	"modernc.org/libc":   "modernc.org/sqlite",
+	"modernc.org/memory": "modernc.org/sqlite",
 }
 
 // Vuln is one known vulnerability affecting a component of this build.
@@ -106,7 +116,7 @@ func New(webAssets fs.FS) *Service {
 			if m.Replace != nil {
 				m = m.Replace
 			}
-			comps = append(comps, Component{Name: m.Path, Ecosystem: EcoGo, Kind: "server", Version: m.Version})
+			comps = append(comps, Component{Name: m.Path, Ecosystem: EcoGo, Kind: "server", Version: m.Version, PinnedBy: pinnedBy[m.Path]})
 		}
 	}
 	if webAssets != nil {
@@ -238,7 +248,7 @@ func (s *Service) Check(ctx context.Context, force bool) Report {
 	for i, v := range <-latest {
 		if v != "" {
 			rep.Components[i].Latest = v
-			rep.Components[i].Outdated = newer(v, rep.Components[i].Version)
+			rep.Components[i].Outdated = rep.Components[i].PinnedBy == "" && newer(v, rep.Components[i].Version)
 		}
 	}
 	if err != nil {

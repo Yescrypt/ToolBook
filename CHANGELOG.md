@@ -4,6 +4,20 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- 15 new tools: Trivy, Grype, Syft, OSV-Scanner, Checkov and kube-bench (vulnerability, SBOM and IaC scanning), Semgrep (static code analysis), Chainsaw, capa and FLOSS (Windows log hunting and malware analysis), gowitness and alterx (recon), and garak, promptfoo and Ollama (testing LLMs and running them locally).
+- 33 everyday Linux commands that were missing: pkill, screen, umount, blkid, unzip, xz, 7z, usermod, userdel, getent, groups, last, w, timedatectl, hostnamectl, nmcli, nft, md5sum, hexdump, lsusb, lspci, ldd, strace, ltrace, sysctl, modprobe, setfacl, gpg, ssh-keygen, ssh-copy-id, sshfs, rclone and inotifywait.
+- More commands for strong tools that had only a few: rsync, tcpdump, tshark, openssl, radare2, Hayabusa, osquery, dig, journalctl, lsof, ss and ufw (131 new commands in all).
+
+### Changed
+- Dependencies updated: Go 1.27.5, golang.org/x/net, godbus/dbus, Next.js 16.5, React Query, lucide-react, simple-icons and Fontsource.
+- Settings → Security marks modernc.org/libc and modernc.org/memory as "Pinned" instead of outdated: their version is set by modernc.org/sqlite and updates together with it.
+
+### Fixed
+- Commands in dig, nslookup, whois, ping, traceroute, scp, mount, ftp and 9 other Linux tools used `{IP}`/`{DOMAIN}` instead of `{{IP}}`/`{{DOMAIN}}`, so the selected target was never filled in. Two legba commands mixed `{{PASSWORD}}` into legba's own `{PASSWORD}` syntax. Nuclei's apt install command had a typo in the package name.
+- Library clean-up: 21 web services no longer show a sentence ("Open the site's homepage and…") as if it were a command — they get a real command that opens the site, and their install field is the site address. 17 documentation and awesome-list repos (HackTricks, GTFOBins, WhatsMyName, awesome-*, …) now have commands for cloning, updating, searching and listing them, plus extras such as matching local SUID binaries against GTFOBins or checking a username against WhatsMyName. Cutter, CyberChef, Detect It Easy, exif-link, ImHex, MISP, MobSF, OpenCTI, Osintgram, SearchPhone, Shuffle, Snoop, TheHive, Web-Check, x64dbg, Zeek and security-audit-skill got real usage commands taken from their own documentation, replacing install lines that were listed as commands. Install fields that held a sentence now hold a command or the download page.
+- The data check now allows a tool's own homepage host in that tool's own commands, as `ci/allowed-domains.txt` already said it did.
+
 ## [0.1.17] - 2026-12-09
 
 ### Changed

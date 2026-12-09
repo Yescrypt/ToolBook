@@ -11,6 +11,8 @@ export interface SecurityComponent {
   kind: 'toolchain' | 'server' | 'web';
   latest?: string;
   outdated: boolean;
+  /** its version is set by this other module (updated together with it) */
+  pinned_by?: string;
   vulns?: string[];
 }
 

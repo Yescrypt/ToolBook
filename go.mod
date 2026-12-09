@@ -1,6 +1,6 @@
 module github.com/Yescrypt/ToolBook
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/mattn/go-isatty v0.0.24
@@ -8,7 +8,7 @@ require (
 	github.com/oklog/ulid/v2 v2.1.2
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/zalando/go-keyring v0.2.8
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 	modernc.org/sqlite v1.64.0
 )
 
@@ -17,7 +17,7 @@ require (
 	github.com/cpuguy83/go-md2man/v2 v2.0.2 // indirect
 	github.com/danieljoos/wincred v1.2.3 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/godbus/dbus/v5 v5.2.2 // indirect
+	github.com/godbus/dbus/v5 v5.2.4 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/gorilla/css v1.0.1 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect

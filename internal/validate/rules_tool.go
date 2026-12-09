@@ -6,6 +6,7 @@ package validate
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"strings"
 
 	"github.com/oklog/ulid/v2"
@@ -69,6 +70,7 @@ func ValidateToolFile(filename string, raw []byte, opts Options) (*model.ToolFil
 		catSlugs[c.Slug] = true
 	}
 
+	opts = withOwnHosts(opts, file.Tool)
 	seenNormHash := map[string]string{}  // norm_hash -> first command id
 	seenTokenHash := map[string]string{} // sorted-token hash -> first command id
 
@@ -269,4 +271,21 @@ func ValidateCategory(cat model.Category, existingSlugs map[string]bool) []Findi
 		return []Finding{newFinding("api", "/category", ECategory, "kategoriya %q allaqachon mavjud", cat.Slug)}
 	}
 	return nil
+}
+
+// withOwnHosts adds the tool's own homepage/repo host to the allowed domains,
+// as ci/allowed-domains.txt promises: a web service's commands may open its
+// own site. The caller's map is not modified.
+func withOwnHosts(opts Options, tool model.Tool) Options {
+	extra := make(map[string]bool, len(opts.AllowedDomains)+2)
+	for d := range opts.AllowedDomains {
+		extra[d] = true
+	}
+	for _, link := range []string{tool.Homepage, tool.Repo} {
+		if u, err := url.Parse(link); err == nil && u.Hostname() != "" {
+			extra[strings.ToLower(u.Hostname())] = true
+		}
+	}
+	opts.AllowedDomains = extra
+	return opts
 }

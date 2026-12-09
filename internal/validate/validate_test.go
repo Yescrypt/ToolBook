@@ -428,3 +428,19 @@ func TestEIDChanged_UnrelatedEditDoesNotFire(t *testing.T) {
 		t.Errorf("findings = %v, did not want E_ID_CHANGED for an ordinary edit", findings)
 	}
 }
+
+// A tool's own homepage host is allowed in its own commands, but nowhere else.
+func TestERealDomain_OwnHomepageAllowed(t *testing.T) {
+	f := baseTool()
+	f.Tool.Homepage = "https://Service.IO"
+	f.Commands[0].Command = "xdg-open https://service.io"
+	_, findings := ValidateToolFile("testtool.json", marshal(t, f), Options{})
+	if hasCode(findings, ERealDomain) {
+		t.Errorf("findings = %v, own homepage host must be allowed", findings)
+	}
+	f.Commands[0].Command = "xdg-open https://other.io"
+	_, findings = ValidateToolFile("testtool.json", marshal(t, f), Options{})
+	if !hasCode(findings, ERealDomain) {
+		t.Errorf("findings = %v, another host must still be flagged", findings)
+	}
+}

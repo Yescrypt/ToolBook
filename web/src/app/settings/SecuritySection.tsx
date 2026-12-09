@@ -75,11 +75,16 @@ function StatusBadge({ c, checked }: { c: SecurityComponent; checked: boolean })
       ]
     : c.outdated
       ? [t('sec.status_outdated'), 'border-risk-attack/60 bg-risk-attack/10 text-risk-attack']
-      : c.latest
-        ? [t('sec.status_ok'), 'border-risk-passive/40 bg-risk-passive/10 text-risk-passive']
-        : [t('sec.status_unknown'), 'border-border text-text-muted'];
+      : c.pinned_by
+        ? [t('sec.status_pinned'), 'border-border text-text-muted']
+        : c.latest
+          ? [t('sec.status_ok'), 'border-risk-passive/40 bg-risk-passive/10 text-risk-passive']
+          : [t('sec.status_unknown'), 'border-border text-text-muted'];
   return (
-    <span className={clsx('rounded-sm border px-2 py-0.5 text-xs whitespace-nowrap', cls)}>
+    <span
+      className={clsx('rounded-sm border px-2 py-0.5 text-xs whitespace-nowrap', cls)}
+      title={c.pinned_by && !c.vulns?.length ? `${t('sec.pinned_hint')} ${c.pinned_by}` : undefined}
+    >
       {label}
     </span>
   );
