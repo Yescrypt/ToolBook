@@ -22,46 +22,128 @@
     "install": [
       {
         "method": "source",
-        "command": "git clone https://github.com/MISP/MISP.git --recursive"
+        "command": "git clone https://github.com/MISP/misp-docker"
+      },
+      {
+        "method": "pip",
+        "command": "pip install pymisp"
       }
     ]
   },
   "categories": [
     {
-      "slug": "basics",
+      "slug": "run",
       "order": 10,
       "name": {
-        "uz": "O'rnatish",
-        "en": "Install"
+        "uz": "Ishga tushirish",
+        "en": "Running"
+      }
+    },
+    {
+      "slug": "api",
+      "order": 20,
+      "name": {
+        "uz": "API",
+        "en": "API"
       }
     }
   ],
   "commands": [
     {
-      "id": "01M998WAD14XR9VYW4GA59Q4C5",
-      "category": "basics",
+      "id": "01M9C34FGF0QZ83ENYSE0FGNSW",
+      "category": "run",
       "title": {
-        "uz": "Manbani submodullar bilan klonlash",
-        "en": "Clone the source with submodules"
+        "uz": "Docker bilan o'rnatish",
+        "en": "Deploy with Docker"
       },
-      "command": "git clone https://github.com/MISP/MISP.git --recursive",
+      "command": "git clone https://github.com/MISP/misp-docker && cd misp-docker && cp template.env .env && docker compose up -d",
       "explanation": {
         "uz": {
-          "summary": "MISP manba kodini barcha kerakli submodullar (shu jumladan PyMISP) bilan birga yuklab oladi.",
-          "notes": "To'liq o'rnatish qo'llanmasi rasmiy hujjatlarda; haqiqiy PyMISP buyruqlari uchun alohida PyMISP repo'siga qarang."
+          "summary": "Rasmiy misp-docker bilan MISP'ni ishga tushiradi; .env faylida BASE_URL va parollarni sozlang."
         },
         "en": {
-          "summary": "Downloads the MISP source along with its required submodules (including PyMISP).",
-          "notes": "The full install guide is in the official docs; see the separate PyMISP repo for real PyMISP usage examples."
+          "summary": "Starts MISP with the official misp-docker; set BASE_URL and passwords in .env."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGGE0P28XXSZ3D31397",
+      "category": "api",
+      "title": {
+        "uz": "Hodisalar ro'yxati",
+        "en": "List events"
+      },
+      "command": "curl -s -H \"Authorization: <API_KEY>\" -H \"Accept: application/json\" -H \"Content-Type: application/json\" {{URL}}/events/index",
+      "explanation": {
+        "uz": {
+          "summary": "MISP REST API orqali hodisalar ro'yxatini oladi (URL — MISP manzili, API kaliti profil sahifasida)."
+        },
+        "en": {
+          "summary": "Lists events through the MISP REST API (URL is your MISP address; the API key is on your profile page)."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGHMYXMJR00FZ7DNXZT",
+      "category": "api",
+      "title": {
+        "uz": "IP bo'yicha atribut qidirish",
+        "en": "Search attributes by IP"
+      },
+      "command": "curl -s -H \"Authorization: <API_KEY>\" -H \"Accept: application/json\" -H \"Content-Type: application/json\" -X POST {{URL}}/attributes/restSearch -d '{\"value\": \"{{IP}}\"}'",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan IP qaysi hodisalarda IOC sifatida qayd etilganini qidiradi."
+        },
+        "en": {
+          "summary": "Searches which events record the IP as an IOC."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGJKBARDNSX4JSHTXA7",
+      "category": "api",
+      "title": {
+        "uz": "Domen bo'yicha atribut qidirish",
+        "en": "Search attributes by domain"
+      },
+      "command": "curl -s -H \"Authorization: <API_KEY>\" -H \"Accept: application/json\" -H \"Content-Type: application/json\" -X POST {{URL}}/attributes/restSearch -d '{\"value\": \"{{DOMAIN}}\"}'",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan domen qaysi hodisalarda IOC sifatida qayd etilganini qidiradi."
+        },
+        "en": {
+          "summary": "Searches which events record the domain as an IOC."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

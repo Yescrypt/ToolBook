@@ -1,0 +1,382 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "trivy",
+    "name": "Trivy",
+    "section": "scanning",
+    "description": {
+      "uz": "Aqua Security'ning hammasi-bir-joyda skaneri: Docker image, papka, git repo, Kubernetes va IaC fayllaridagi zaifliklar (CVE), sirlar va noto'g'ri sozlamalarni topadi, SBOM yaratadi.",
+      "en": "Aqua Security's all-in-one scanner: finds vulnerabilities (CVEs), secrets and misconfigurations in container images, folders, git repos, Kubernetes and IaC files, and generates SBOMs."
+    },
+    "homepage": "https://trivy.dev",
+    "repo": "https://github.com/aquasecurity/trivy",
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt install trivy -y"
+      },
+      {
+        "method": "brew",
+        "command": "brew install trivy"
+      },
+      {
+        "method": "docker",
+        "command": "docker run --rm aquasec/trivy image <IMAGE>"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy ishlatish",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "options",
+      "order": 20,
+      "name": {
+        "uz": "Foydali parametrlar",
+        "en": "Useful options"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 30,
+      "name": {
+        "uz": "Natija va hisobot",
+        "en": "Output and reports"
+      }
+    },
+    {
+      "slug": "ci",
+      "order": 40,
+      "name": {
+        "uz": "CI/CD va avtomatlashtirish",
+        "en": "CI/CD and automation"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9C46SKMJ4TKBZK95E5TXJC5",
+      "category": "basics",
+      "title": {
+        "uz": "Docker image'ni skanerlash",
+        "en": "Scan a container image"
+      },
+      "command": "trivy image <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Image ichidagi OS paketlari va kutubxonalardagi ma'lum zaifliklarni jadval ko'rinishida chiqaradi (masalan <IMAGE> = nginx:latest)."
+        },
+        "en": {
+          "summary": "Lists known vulnerabilities in the image's OS packages and libraries as a table (e.g. <IMAGE> = nginx:latest)."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKN16ETHX82KQD4XDAJ",
+      "category": "basics",
+      "title": {
+        "uz": "Loyiha papkasini skanerlash",
+        "en": "Scan a project folder"
+      },
+      "command": "trivy fs .",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy papkadagi lock-fayllar (package-lock.json, requirements.txt, Go modullari ...) bo'yicha zaif kutubxonalarni topadi."
+        },
+        "en": {
+          "summary": "Finds vulnerable dependencies from lock files (package-lock.json, requirements.txt, Go modules ...) in the current folder."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKP4WNX2056ZF5MXD5E",
+      "category": "options",
+      "title": {
+        "uz": "Faqat jiddiy zaifliklar",
+        "en": "Only serious findings"
+      },
+      "command": "trivy image --severity HIGH,CRITICAL <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat HIGH va CRITICAL darajadagi zaifliklarni ko'rsatadi — shovqinni kamaytiradi."
+        },
+        "en": {
+          "summary": "Shows only HIGH and CRITICAL findings — cuts the noise."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKQD8FTSK3D6GAJW98D",
+      "category": "options",
+      "title": {
+        "uz": "Tuzatilganlarini ko'rsatish",
+        "en": "Only fixable issues"
+      },
+      "command": "trivy image --ignore-unfixed <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Hali yamog'i chiqmagan zaifliklarni yashiradi — faqat yangilash bilan yopiladiganlar qoladi."
+        },
+        "en": {
+          "summary": "Hides vulnerabilities with no fix yet — leaves only those an update will close."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKR0BBBD7H1BXH84B68",
+      "category": "options",
+      "title": {
+        "uz": "Sirlar va sozlamalarni ham tekshirish",
+        "en": "Also check secrets and misconfig"
+      },
+      "command": "trivy fs --scanners vuln,secret,misconfig .",
+      "explanation": {
+        "uz": {
+          "summary": "Zaifliklardan tashqari koddagi API kalitlar/parollar va Dockerfile/Terraform xatolarini ham qidiradi."
+        },
+        "en": {
+          "summary": "Besides CVEs, also looks for API keys/passwords in code and Dockerfile/Terraform mistakes."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKSKFERTTEBK0G3HBHS",
+      "category": "options",
+      "title": {
+        "uz": "IaC fayllarini tekshirish",
+        "en": "Check IaC files"
+      },
+      "command": "trivy config .",
+      "explanation": {
+        "uz": {
+          "summary": "Dockerfile, Kubernetes YAML, Terraform va Helm fayllaridagi xavfli sozlamalarni topadi."
+        },
+        "en": {
+          "summary": "Finds risky settings in Dockerfile, Kubernetes YAML, Terraform and Helm files."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKT8H1G5JTTEJ3S99Z1",
+      "category": "options",
+      "title": {
+        "uz": "Masofadagi git repo",
+        "en": "Remote git repo"
+      },
+      "command": "trivy repo https://github.com/<OWNER>/<REPO>",
+      "explanation": {
+        "uz": {
+          "summary": "Repo'ni klon qilmasdan, uning bog'liqliklari va sirlarini skanerlaydi."
+        },
+        "en": {
+          "summary": "Scans a repository's dependencies and secrets without cloning it yourself."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKVDRSMGZGTSGYX2PNH",
+      "category": "options",
+      "title": {
+        "uz": "Kubernetes klasterini skanerlash",
+        "en": "Scan a Kubernetes cluster"
+      },
+      "command": "trivy k8s --report summary",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy kubectl kontekstidagi klaster resurslari va image'larini skanerlab, qisqa xulosa beradi."
+        },
+        "en": {
+          "summary": "Scans the resources and images of the current kubectl context and prints a summary."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKW12CKTWFEZ7YDMAYF",
+      "category": "output",
+      "title": {
+        "uz": "JSON hisobot",
+        "en": "JSON report"
+      },
+      "command": "trivy image --format json -o {{OUTPUT}} <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani boshqa vositalarda qayta ishlash uchun JSON faylga yozadi."
+        },
+        "en": {
+          "summary": "Writes results to a JSON file for other tools to process."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKXKX63VWFZNEGG3MMY",
+      "category": "output",
+      "title": {
+        "uz": "SBOM yaratish (CycloneDX)",
+        "en": "Generate an SBOM (CycloneDX)"
+      },
+      "command": "trivy image --format cyclonedx -o {{OUTPUT}} <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Image ichidagi barcha komponentlar ro'yxatini (SBOM) standart formatda saqlaydi."
+        },
+        "en": {
+          "summary": "Saves the list of every component in the image (SBOM) in a standard format."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKYM06C2DN7VXW470GZ",
+      "category": "output",
+      "title": {
+        "uz": "SBOM faylni skanerlash",
+        "en": "Scan an SBOM file"
+      },
+      "command": "trivy sbom {{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Oldin yaratilgan SBOM fayl bo'yicha zaifliklarni tekshiradi."
+        },
+        "en": {
+          "summary": "Checks a previously generated SBOM for vulnerabilities."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SKZ03V8E2DD7ZN9ZCVD",
+      "category": "ci",
+      "title": {
+        "uz": "CI'da build'ni to'xtatish",
+        "en": "Fail the CI build"
+      },
+      "command": "trivy image --exit-code 1 --severity CRITICAL <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "CRITICAL zaiflik topilsa 1 kod bilan chiqadi — pipeline xato bilan to'xtaydi."
+        },
+        "en": {
+          "summary": "Exits with code 1 if a CRITICAL issue is found — the pipeline fails."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM0QKTBZ61B9PCCDVA9",
+      "category": "ci",
+      "title": {
+        "uz": "SARIF (GitHub Code Scanning)",
+        "en": "SARIF (GitHub Code Scanning)"
+      },
+      "command": "trivy fs --format sarif -o {{OUTPUT}} .",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani GitHub Security yorlig'iga yuklash mumkin bo'lgan SARIF formatda yozadi."
+        },
+        "en": {
+          "summary": "Writes results as SARIF, ready to upload to GitHub's Security tab."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    }
+  ]
+}

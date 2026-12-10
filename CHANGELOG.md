@@ -4,6 +4,11 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-10
+
+### Library
+- 48 new tools/workflows and 0 new or updated tool icons.
+
 ### Added
 - 15 new tools: Trivy, Grype, Syft, OSV-Scanner, Checkov and kube-bench (vulnerability, SBOM and IaC scanning), Semgrep (static code analysis), Chainsaw, capa and FLOSS (Windows log hunting and malware analysis), gowitness and alterx (recon), and garak, promptfoo and Ollama (testing LLMs and running them locally).
 - 33 everyday Linux commands that were missing: pkill, screen, umount, blkid, unzip, xz, 7z, usermod, userdel, getent, groups, last, w, timedatectl, hostnamectl, nmcli, nft, md5sum, hexdump, lsusb, lspci, ldd, strace, ltrace, sysctl, modprobe, setfacl, gpg, ssh-keygen, ssh-copy-id, sshfs, rclone and inotifywait.

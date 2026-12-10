@@ -9,6 +9,7 @@
       "uz": "Kodlash/dekodlash, shifrlash va ma'lumot tahlili uchun yuzlab operatsiyani birlashtirgan \"kiber shvaytsar pichog'i\". Diqqat: asosan brauzerda ishlaydigan statik veb-ilova — operatsiyalar flag orqali emas, interfeysda sudrab tashlash (drag-and-drop) orqali bajariladi.",
       "en": "The \"Cyber Swiss Army Knife\" combining hundreds of data encoding/decoding, encryption and analysis operations. Note: primarily a browser-based static web app — operations are done by dragging and dropping in the UI, not via flags."
     },
+    "homepage": "https://gchq.github.io/CyberChef/",
     "repo": "https://github.com/gchq/CyberChef",
     "icon": {
       "type": "core",
@@ -22,68 +23,128 @@
     "install": [
       {
         "method": "docker",
-        "command": "docker run -it -p 8080:8080 ghcr.io/gchq/cyberchef:latest"
+        "command": "docker pull ghcr.io/gchq/cyberchef:latest"
+      },
+      {
+        "method": "url",
+        "command": "https://github.com/gchq/CyberChef/releases"
       }
     ]
   },
   "categories": [
     {
-      "slug": "basics",
+      "slug": "run",
       "order": 10,
       "name": {
         "uz": "Ishga tushirish",
-        "en": "Run"
+        "en": "Running"
+      }
+    },
+    {
+      "slug": "analysis",
+      "order": 20,
+      "name": {
+        "uz": "Tahlil",
+        "en": "Analysis"
       }
     }
   ],
   "commands": [
     {
-      "id": "01M998WAB90N8JQ7X0ZFJHG9TB",
-      "category": "basics",
+      "id": "01M9C34FFX1QTKF2D3DETMTBVD",
+      "category": "run",
       "title": {
-        "uz": "Docker orqali ishga tushirish",
-        "en": "Run via Docker"
+        "uz": "Lokal ishga tushirish",
+        "en": "Run locally"
       },
-      "command": "docker run -it -p 8080:8080 ghcr.io/gchq/cyberchef:latest",
+      "command": "docker run -d --name cyberchef -p 127.0.0.1:8080:8080 ghcr.io/gchq/cyberchef:latest",
       "explanation": {
         "uz": {
-          "summary": "CyberChef'ni 8080-portda ishga tushiradi; barcha operatsiyalar brauzerda bajariladi."
+          "summary": "CyberChef'ni faqat shu kompyuterdan ochiladigan qilib fon rejimida ishga tushiradi."
         },
         "en": {
-          "summary": "Starts CyberChef on port 8080; every operation is then performed in the browser."
+          "summary": "Starts CyberChef in the background, reachable only from this computer."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     },
     {
-      "id": "01M998WABW54H3K8TB7EFWVJ1Z",
-      "category": "basics",
+      "id": "01M9C34FFYH768C7HKPB0XSQHM",
+      "category": "run",
       "title": {
-        "uz": "Manbadan mahalliy dev serverni ishga tushirish",
-        "en": "Run a local dev server from source"
+        "uz": "Brauzerda ochish",
+        "en": "Open in the browser"
       },
-      "command": "git clone https://github.com/gchq/CyberChef.git && cd CyberChef && npm install && npm start",
+      "command": "xdg-open http://localhost:8080",
       "explanation": {
         "uz": {
-          "summary": "Loyihani manbadan qurib, 8080-portda mahalliy dasturchi serverini ishga tushiradi."
+          "summary": "Lokal CyberChef'ni ochadi (macOS'da open, Windows'da start)."
         },
         "en": {
-          "summary": "Builds the project from source and runs a local dev server on port 8080."
+          "summary": "Opens the local CyberChef (macOS: open, Windows: start)."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFZF75BN51ZRHZMQB23",
+      "category": "run",
+      "title": {
+        "uz": "To'xtatish va o'chirish",
+        "en": "Stop and remove"
+      },
+      "command": "docker rm -f cyberchef",
+      "explanation": {
+        "uz": {
+          "summary": "CyberChef konteynerini to'xtatib o'chiradi."
+        },
+        "en": {
+          "summary": "Stops and removes the CyberChef container."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FG0XS9KF2SAKHGEKNV9",
+      "category": "analysis",
+      "title": {
+        "uz": "Matnni Magic bilan tahlil qilish",
+        "en": "Analyse text with Magic"
+      },
+      "command": "xdg-open \"https://gchq.github.io/CyberChef/#recipe=Magic(3,false,false,'')&input=$(printf '%s' '<TEXT>' | base64 -w0)\"",
+      "explanation": {
+        "uz": {
+          "summary": "CyberChef'ni Magic retsepti va kiritilgan matn bilan ochadi — kodlash turini (base64, hex, ...) o'zi aniqlaydi. Matn URL'da brauzerga yuboriladi, maxfiy ma'lumot uchun lokal nusxadan foydalaning."
+        },
+        "en": {
+          "summary": "Opens CyberChef with the Magic recipe and your text — it detects the encoding (base64, hex, ...) by itself. The text goes into the URL, so use the local copy for secrets."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

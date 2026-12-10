@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "chainsaw",
+    "name": "Chainsaw",
+    "section": "forensics",
+    "description": {
+      "uz": "WithSecure'ning Windows event log (EVTX) tahlil vositasi: Sigma qoidalari bilan hujum izlarini tez topadi va loglar ichidan qidiradi.",
+      "en": "WithSecure's Windows event log (EVTX) hunting tool: quickly finds attack traces with Sigma rules and searches inside logs."
+    },
+    "repo": "https://github.com/WithSecureLabs/chainsaw",
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "url",
+        "command": "https://github.com/WithSecureLabs/chainsaw/releases"
+      },
+      {
+        "method": "cargo",
+        "command": "cargo install --git https://github.com/WithSecureLabs/chainsaw"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "hunt",
+      "order": 10,
+      "name": {
+        "uz": "Hujum izlarini qidirish",
+        "en": "Threat hunting"
+      }
+    },
+    {
+      "slug": "search",
+      "order": 20,
+      "name": {
+        "uz": "Loglardan qidirish",
+        "en": "Searching logs"
+      }
+    },
+    {
+      "slug": "output",
+      "order": 30,
+      "name": {
+        "uz": "Natija va hisobot",
+        "en": "Output and reports"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9C46SMSN4CXW1K1CVY8Q2C5",
+      "category": "hunt",
+      "title": {
+        "uz": "Sigma qoidalari bilan ov",
+        "en": "Hunt with Sigma rules"
+      },
+      "command": "chainsaw hunt <EVTX_DIR> -s sigma/ --mapping mappings/sigma-event-logs-all.yml",
+      "explanation": {
+        "uz": {
+          "summary": "EVTX papkasini Sigma qoidalari bilan tekshirib, shubhali hodisalarni jadvalda ko'rsatadi."
+        },
+        "en": {
+          "summary": "Checks an EVTX folder with Sigma rules and shows suspicious events in a table."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SMTYHKNW8RY0HXJHQTA",
+      "category": "hunt",
+      "title": {
+        "uz": "Chainsaw'ning o'z qoidalari",
+        "en": "Built-in Chainsaw rules"
+      },
+      "command": "chainsaw hunt <EVTX_DIR> -r rules/",
+      "explanation": {
+        "uz": {
+          "summary": "Chainsaw bilan keladigan qoidalar (log tozalash, RDP, xizmat yaratish ...) bo'yicha ov."
+        },
+        "en": {
+          "summary": "Hunts with the rules shipped with Chainsaw (log clearing, RDP, new services ...)."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SMVQ9P3PWKB58FG6RR4",
+      "category": "search",
+      "title": {
+        "uz": "So'z bo'yicha qidirish",
+        "en": "Search for a keyword"
+      },
+      "command": "chainsaw search mimikatz -i <EVTX_DIR>",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha loglardan katta-kichik harfga qaramay kalit so'zni qidiradi."
+        },
+        "en": {
+          "summary": "Searches every log for a keyword, ignoring case."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SMW0GHKEHGT1V75JR3V",
+      "category": "search",
+      "title": {
+        "uz": "Regex bo'yicha qidirish",
+        "en": "Search with a regex"
+      },
+      "command": "chainsaw search -e \"Invoke-(Expression|WebRequest)\" -i <EVTX_DIR>",
+      "explanation": {
+        "uz": {
+          "summary": "Shubhali PowerShell buyruqlarini muntazam ifoda bilan qidiradi."
+        },
+        "en": {
+          "summary": "Searches for suspicious PowerShell calls with a regular expression."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SMXKK394RC7080FY0CR",
+      "category": "output",
+      "title": {
+        "uz": "CSV hisobot",
+        "en": "CSV report"
+      },
+      "command": "chainsaw hunt <EVTX_DIR> -s sigma/ --mapping mappings/sigma-event-logs-all.yml --csv --output <DIR>",
+      "explanation": {
+        "uz": {
+          "summary": "Topilmalarni papkaga CSV fayllar sifatida yozadi — Excel yoki Timeline'da ochish uchun."
+        },
+        "en": {
+          "summary": "Writes findings as CSV files into a folder — to open in Excel or a timeline tool."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "grype",
+    "name": "Grype",
+    "section": "scanning",
+    "description": {
+      "uz": "Anchore'ning zaiflik skaneri: Docker image, papka yoki SBOM'dagi paketlarni CVE bazasi bilan solishtiradi. Syft bilan juft ishlaydi.",
+      "en": "Anchore's vulnerability scanner: matches packages in container images, folders or SBOMs against CVE data. Pairs with Syft."
+    },
+    "repo": "https://github.com/anchore/grype",
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "brew",
+        "command": "brew install grype"
+      },
+      {
+        "method": "docker",
+        "command": "docker run --rm anchore/grype <IMAGE>"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Asosiy ishlatish",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "options",
+      "order": 20,
+      "name": {
+        "uz": "Foydali parametrlar",
+        "en": "Useful options"
+      }
+    },
+    {
+      "slug": "ci",
+      "order": 30,
+      "name": {
+        "uz": "CI/CD va avtomatlashtirish",
+        "en": "CI/CD and automation"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9C46SM1VTT65A41FRAW1NWM",
+      "category": "basics",
+      "title": {
+        "uz": "Image'ni skanerlash",
+        "en": "Scan an image"
+      },
+      "command": "grype <IMAGE>",
+      "explanation": {
+        "uz": {
+          "summary": "Image ichidagi paketlarning ma'lum zaifliklarini ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows known vulnerabilities in the image's packages."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM2SMWMTBMV58JV5617",
+      "category": "basics",
+      "title": {
+        "uz": "Papkani skanerlash",
+        "en": "Scan a folder"
+      },
+      "command": "grype dir:.",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy papkadagi loyiha bog'liqliklarini tekshiradi."
+        },
+        "en": {
+          "summary": "Checks the dependencies of the project in the current folder."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM39JQE3P7V7KTG98EQ",
+      "category": "options",
+      "title": {
+        "uz": "SBOM bo'yicha",
+        "en": "From an SBOM"
+      },
+      "command": "grype sbom:{{FILE}}",
+      "explanation": {
+        "uz": {
+          "summary": "Syft yoki boshqa vosita yaratgan SBOM faylni skanerlaydi."
+        },
+        "en": {
+          "summary": "Scans an SBOM file made by Syft or another tool."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM4DCV6WB34YB2VW1ES",
+      "category": "options",
+      "title": {
+        "uz": "Faqat tuzatilganlari",
+        "en": "Only fixed issues"
+      },
+      "command": "grype <IMAGE> --only-fixed",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat yangi versiyada yopilgan zaifliklarni ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows only vulnerabilities that a newer version fixes."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM5TVNMDF3SAXG2N6R5",
+      "category": "options",
+      "title": {
+        "uz": "Bazani yangilash",
+        "en": "Update the database"
+      },
+      "command": "grype db update",
+      "explanation": {
+        "uz": {
+          "summary": "Lokal zaifliklar bazasini eng yangisiga yangilaydi."
+        },
+        "en": {
+          "summary": "Updates the local vulnerability database."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM6EBDE1CA7T89CXA3K",
+      "category": "ci",
+      "title": {
+        "uz": "Darajadan oshsa xato berish",
+        "en": "Fail above a severity"
+      },
+      "command": "grype <IMAGE> --fail-on high",
+      "explanation": {
+        "uz": {
+          "summary": "High yoki undan jiddiy zaiflik bo'lsa xato kodi bilan chiqadi — CI uchun."
+        },
+        "en": {
+          "summary": "Exits non-zero if anything high or worse is found — for CI."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C46SM7CKY60SRSC34B29Z3",
+      "category": "ci",
+      "title": {
+        "uz": "JSON hisobot",
+        "en": "JSON report"
+      },
+      "command": "grype <IMAGE> -o json > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Natijani JSON faylga yozadi."
+        },
+        "en": {
+          "summary": "Writes the results to a JSON file."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    }
+  ]
+}

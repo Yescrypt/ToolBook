@@ -24,8 +24,8 @@
     ],
     "install": [
       {
-        "method": "binary",
-        "command": "download the package for your OS from https://osquery.io/downloads (apt/yum/brew/choco repos also documented there)"
+        "method": "url",
+        "command": "https://osquery.io/downloads"
       }
     ]
   },
@@ -36,6 +36,14 @@
       "name": {
         "uz": "Interaktiv qobiq",
         "en": "Interactive shell"
+      }
+    },
+    {
+      "slug": "hunting",
+      "order": 20,
+      "name": {
+        "uz": "Tahdid ovlash",
+        "en": "Threat hunting"
       }
     }
   ],
@@ -183,6 +191,270 @@
       "author": "local",
       "created": "2026-12-08",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9C4D7SX9ZRKK9Z0B84P9JEX",
+      "category": "hunting",
+      "title": {
+        "uz": "JSON natija bilan so'rov",
+        "en": "Query with JSON output"
+      },
+      "command": "osqueryi --json \"SELECT * FROM logged_in_users;\"",
+      "explanation": {
+        "uz": {
+          "summary": "Hozir tizimga kirgan userlarni JSON'da chiqaradi — skriptlar uchun."
+        },
+        "en": {
+          "summary": "Prints currently logged-in users as JSON — for scripts."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7SYTCDWX1YV2NX4YRW1",
+      "category": "hunting",
+      "title": {
+        "uz": "Jadvallar ro'yxati",
+        "en": "List tables"
+      },
+      "command": ".tables",
+      "explanation": {
+        "uz": {
+          "summary": "osqueryi ichida mavjud barcha jadvallarni ko'rsatadi."
+        },
+        "en": {
+          "summary": "Inside osqueryi, lists every available table."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7SZWBGCCQDGZAQARWTA",
+      "category": "hunting",
+      "title": {
+        "uz": "Jadval tuzilishi",
+        "en": "Table schema"
+      },
+      "command": ".schema processes",
+      "explanation": {
+        "uz": {
+          "summary": "Jadval ustunlarini ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows a table's columns."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T0EVSED36G7YZ3HHAZ",
+      "category": "hunting",
+      "title": {
+        "uz": "Eng yangi jarayonlar",
+        "en": "Newest processes"
+      },
+      "command": "SELECT pid, name, path, cmdline FROM processes ORDER BY start_time DESC LIMIT 20;",
+      "explanation": {
+        "uz": {
+          "summary": "Oxirgi ishga tushgan 20 ta jarayon va ularning buyruq qatori."
+        },
+        "en": {
+          "summary": "The 20 most recently started processes with their command lines."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T1ZMJYD86RVAE93TJK",
+      "category": "hunting",
+      "title": {
+        "uz": "Tashqi ulanishlar",
+        "en": "Outbound connections"
+      },
+      "command": "SELECT pid, name, remote_address, remote_port FROM process_open_sockets JOIN processes USING (pid) WHERE remote_port != 0;",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi jarayon qaysi IP va portga ulanganini ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows which process is connected to which IP and port."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T2ZYXBQ5MC19PRAVXT",
+      "category": "hunting",
+      "title": {
+        "uz": "Root huquqli userlar",
+        "en": "Root-level users"
+      },
+      "command": "SELECT username, uid, shell FROM users WHERE uid = 0;",
+      "explanation": {
+        "uz": {
+          "summary": "UID 0 bo'lgan barcha userlar — root'dan boshqasi bo'lsa shubhali."
+        },
+        "en": {
+          "summary": "Every user with UID 0 — anyone besides root is suspicious."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T34DEZZ5KMXY35FR00",
+      "category": "hunting",
+      "title": {
+        "uz": "SSH kalitlar",
+        "en": "SSH authorized keys"
+      },
+      "command": "SELECT username, key_file FROM users JOIN authorized_keys USING (uid);",
+      "explanation": {
+        "uz": {
+          "summary": "Qaysi userlarga qaysi SSH kalitlar bilan kirish mumkinligi."
+        },
+        "en": {
+          "summary": "Which users can be logged into with which SSH keys."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T48JGFQJPC0EHNPCEZ",
+      "category": "hunting",
+      "title": {
+        "uz": "Cron vazifalari",
+        "en": "Cron jobs"
+      },
+      "command": "SELECT * FROM crontab;",
+      "explanation": {
+        "uz": {
+          "summary": "Barcha rejalashtirilgan vazifalar — persistence izlash uchun."
+        },
+        "en": {
+          "summary": "All scheduled jobs — to look for persistence."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T5HXV2WB7MA35NHQF1",
+      "category": "hunting",
+      "title": {
+        "uz": "SUID fayllar",
+        "en": "SUID binaries"
+      },
+      "command": "SELECT * FROM suid_bin;",
+      "explanation": {
+        "uz": {
+          "summary": "SUID/SGID bitli fayllar — imtiyoz oshirish uchun ishlatilishi mumkin."
+        },
+        "en": {
+          "summary": "Files with SUID/SGID bits — possible privilege escalation paths."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T6A0Y9DWG93DNYM25Z",
+      "category": "hunting",
+      "title": {
+        "uz": "Kernel modullari",
+        "en": "Kernel modules"
+      },
+      "command": "SELECT name, size, status FROM kernel_modules;",
+      "explanation": {
+        "uz": {
+          "summary": "Yuklangan kernel modullari — rootkit izlash uchun."
+        },
+        "en": {
+          "summary": "Loaded kernel modules — to look for rootkits."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C4D7T7AX1KVY7SB70N87D8",
+      "category": "hunting",
+      "title": {
+        "uz": "Shell tarixidan qidirish",
+        "en": "Search shell history"
+      },
+      "command": "SELECT username, command FROM users JOIN shell_history USING (uid) WHERE command LIKE '%curl%';",
+      "explanation": {
+        "uz": {
+          "summary": "Userlarning terminal tarixidan curl ishlatilgan buyruqlarni topadi."
+        },
+        "en": {
+          "summary": "Finds commands using curl in users' shell history."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

@@ -22,7 +22,7 @@
     "install": [
       {
         "method": "source",
-        "command": "git clone https://github.com/WebBreacher/WhatsMyName.git"
+        "command": "git clone --depth 1 https://github.com/WebBreacher/WhatsMyName"
       }
     ]
   },
@@ -31,37 +31,147 @@
       "slug": "basics",
       "order": 10,
       "name": {
-        "uz": "Ma'lumotlar bazasi",
-        "en": "Dataset"
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "search",
+      "order": 20,
+      "name": {
+        "uz": "Qidirish",
+        "en": "Search"
+      }
+    },
+    {
+      "slug": "analysis",
+      "order": 30,
+      "name": {
+        "uz": "Tahlil",
+        "en": "Analysis"
       }
     }
   ],
   "commands": [
     {
-      "id": "01M998WAFCEDXMNGSWQY8VA0S8",
+      "id": "01M9C34FFK4JJG8XP1Y1VGNJTK",
       "category": "basics",
       "title": {
-        "uz": "Ma'lumotlar bazasini klonlash",
-        "en": "Clone the dataset"
+        "uz": "Yengil klonlash",
+        "en": "Shallow clone"
       },
-      "command": "git clone https://github.com/WebBreacher/WhatsMyName.git",
+      "command": "git clone --depth 1 https://github.com/WebBreacher/WhatsMyName",
       "explanation": {
         "uz": {
-          "summary": "wmn-data.json saytlar ma'lumotlar bazasini yuklab oladi — bu ma'lumotlardan Blackbird va boshqa username OSINT vositalari foydalanadi.",
-          "notes": "Repo arxivlangan (faqat o'qish uchun); o'zida bajariladigan tekshiruv skripti yo'q."
+          "summary": "Saytlar ro'yxati (wmn-data.json) bilan repo'ni yuklab oladi."
         },
         "en": {
-          "summary": "Downloads the wmn-data.json site database — this data is consumed by Blackbird and other username-OSINT tools.",
-          "notes": "The repo is archived (read-only); it contains no runnable checker script of its own."
+          "summary": "Downloads the repo with its site list (wmn-data.json)."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFM9M124W2NMFA0BXMX",
+      "category": "search",
+      "title": {
+        "uz": "Saytlar soni",
+        "en": "Number of sites"
+      },
+      "command": "jq '.sites | length' WhatsMyName/wmn-data.json",
+      "explanation": {
+        "uz": {
+          "summary": "Ma'lumotlar bazasidagi saytlar sonini chiqaradi."
+        },
+        "en": {
+          "summary": "Prints how many sites the data set covers."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFNKYHG22Y5KKF8DP61",
+      "category": "search",
+      "title": {
+        "uz": "Kategoriyalar",
+        "en": "Categories"
+      },
+      "command": "jq -r '.categories[]' WhatsMyName/wmn-data.json",
+      "explanation": {
+        "uz": {
+          "summary": "Saytlar kategoriyalarini (social, gaming, coding, ...) chiqaradi."
+        },
+        "en": {
+          "summary": "Prints the site categories (social, gaming, coding, ...)."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFPNFZAC27NS7X7N8WQ",
+      "category": "search",
+      "title": {
+        "uz": "Bir kategoriya saytlari",
+        "en": "Sites in one category"
+      },
+      "command": "jq -r '.sites[] | select(.cat==\"social\") | .name' WhatsMyName/wmn-data.json",
+      "explanation": {
+        "uz": {
+          "summary": "Faqat social kategoriyasidagi saytlar nomini chiqaradi (cat qiymatini o'zgartiring)."
+        },
+        "en": {
+          "summary": "Prints the names of sites in the social category (change the cat value)."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFQFNN0DDQAHATF4F2W",
+      "category": "analysis",
+      "title": {
+        "uz": "Username'ni barcha saytlarda tekshirish",
+        "en": "Check a username on every site"
+      },
+      "command": "jq -r '.sites[] | [.name, .uri_check, .e_code] | @tsv' WhatsMyName/wmn-data.json | while IFS=$'\\t' read n u c; do s=$(curl -s -o /dev/null -m 10 -w '%{http_code}' \"${u//\\{account\\}/{{USER}}}\"); [ \"$s\" = \"$c\" ] && echo \"[+] $n\"; done",
+      "explanation": {
+        "uz": {
+          "summary": "Har bir sayt uchun profil manzilini so'raydi va kutilgan HTTP kod qaytsa sayt nomini chiqaradi. Faqat status kodga qaraydi, shuning uchun noto'g'ri natijalar bo'lishi mumkin — topilganlarni qo'lda tekshiring."
+        },
+        "en": {
+          "summary": "Requests the profile URL on each site and prints the site name when the expected HTTP code comes back. It only looks at the status code, so false positives are possible — verify hits by hand."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "noisy",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

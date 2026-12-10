@@ -12,6 +12,7 @@
       "uz": "Noto'g'ri sozlangan tizimlarda mahalliy xavfsizlik cheklovlarini (masalan sudo, SUID) chetlab o'tish uchun ishlatilishi mumkin bo'lgan Unix dasturlari ma'lumotlar bazasi. Diqqat: bu CLI vosita emas — statik ma'lumotnoma sayt/repo, undan qo'lda qidirib foydalaniladi.",
       "en": "A curated database of Unix binaries that can be abused to bypass local security restrictions (e.g. sudo, SUID) on misconfigured systems. Note: this is not a CLI tool — it is a static reference site/repo you search manually."
     },
+    "homepage": "https://gtfobins.github.io",
     "repo": "https://github.com/GTFOBins/GTFOBins.github.io",
     "icon": {
       "type": "core",
@@ -24,8 +25,12 @@
     ],
     "install": [
       {
+        "method": "url",
+        "command": "https://gtfobins.github.io"
+      },
+      {
         "method": "source",
-        "command": "git clone https://github.com/GTFOBins/GTFOBins.github.io"
+        "command": "git clone --depth 1 https://github.com/GTFOBins/GTFOBins.github.io"
       }
     ]
   },
@@ -34,37 +39,147 @@
       "slug": "basics",
       "order": 10,
       "name": {
-        "uz": "Foydalanish",
-        "en": "Usage"
+        "uz": "Asoslar",
+        "en": "Basics"
+      }
+    },
+    {
+      "slug": "search",
+      "order": 20,
+      "name": {
+        "uz": "Qidirish",
+        "en": "Search"
+      }
+    },
+    {
+      "slug": "analysis",
+      "order": 30,
+      "name": {
+        "uz": "Tahlil",
+        "en": "Analysis"
       }
     }
   ],
   "commands": [
     {
-      "id": "01M9973G30MZ005QZ1D5BGDKWV",
+      "id": "01M9C34FFEYXQ61Z5CYDHM3T0V",
       "category": "basics",
       "title": {
-        "uz": "Ma'lumotlar bazasini lokal klonlash",
-        "en": "Clone the database locally"
+        "uz": "Yengil klonlash",
+        "en": "Shallow clone"
       },
-      "command": "git clone https://github.com/GTFOBins/GTFOBins.github.io",
+      "command": "git clone --depth 1 https://github.com/GTFOBins/GTFOBins.github.io",
       "explanation": {
         "uz": {
-          "summary": "Sayt manbasini klonlaydi; dastur nomi bo'yicha qidirib, sudo/SUID/capabilities orqali imtiyoz oshirish texnikasini topish mumkin.",
-          "notes": "Rasmiy CLI topilmadi — bu ma'lumotnoma sayt."
+          "summary": "GTFOBins ma'lumotlarini oflayn foydalanish uchun yuklab oladi."
         },
         "en": {
-          "summary": "Clones the site's source; search by binary name to find privilege-escalation techniques via sudo/SUID/capabilities.",
-          "notes": "No official CLI exists — this is a reference website."
+          "summary": "Downloads the GTFOBins data for offline use."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFFK4QP8A98JQ0JKNJV",
+      "category": "search",
+      "title": {
+        "uz": "Binar bo'yicha yozuv",
+        "en": "Entry for a binary"
+      },
+      "command": "cat GTFOBins.github.io/_gtfobins/<BINARY>",
+      "explanation": {
+        "uz": {
+          "summary": "Berilgan binar (masalan vim, find) uchun shell, file-read, sudo, SUID va boshqa usullarni ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows the shell, file-read, sudo, SUID and other techniques for a binary (e.g. vim, find)."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFGWQ1MPB5KN9ESSS31",
+      "category": "search",
+      "title": {
+        "uz": "SUID bilan ishlaydigan binarlar",
+        "en": "Binaries usable via SUID"
+      },
+      "command": "grep -l \"suid:\" GTFOBins.github.io/_gtfobins/* | xargs -n1 basename",
+      "explanation": {
+        "uz": {
+          "summary": "SUID kontekstida suiiste'mol qilinishi mumkin bo'lgan binarlar ro'yxati."
+        },
+        "en": {
+          "summary": "Lists the binaries that can be abused in a SUID context."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFHKM7XDYSMR8C245BF",
+      "category": "search",
+      "title": {
+        "uz": "sudo bilan ishlaydigan binarlar",
+        "en": "Binaries usable via sudo"
+      },
+      "command": "grep -l \"sudo:\" GTFOBins.github.io/_gtfobins/* | xargs -n1 basename",
+      "explanation": {
+        "uz": {
+          "summary": "sudo orqali ruxsat berilganda imtiyozni oshirishga yarovchi binarlar ro'yxati."
+        },
+        "en": {
+          "summary": "Lists the binaries that allow privilege escalation when permitted via sudo."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FFJZR1F3XYJTK58X9AT",
+      "category": "analysis",
+      "title": {
+        "uz": "Lokal SUID binarlarni GTFOBins bilan solishtirish",
+        "en": "Match local SUID binaries against GTFOBins"
+      },
+      "command": "find / -perm -4000 -type f 2>/dev/null | xargs -n1 basename | sort -u | while read b; do [ -f \"GTFOBins.github.io/_gtfobins/$b\" ] && echo \"$b\"; done",
+      "explanation": {
+        "uz": {
+          "summary": "Tizimdagi SUID binarlarni topib, GTFOBins'da yozuvi borlarini chiqaradi — privesc nomzodlari."
+        },
+        "en": {
+          "summary": "Finds the SUID binaries on this system and prints those that have a GTFOBins entry — privesc candidates."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

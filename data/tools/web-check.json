@@ -22,72 +22,196 @@
     "install": [
       {
         "method": "docker",
-        "command": "docker run -p 3000:3000 lissy93/web-check"
+        "command": "docker pull lissy93/web-check"
       }
     ]
   },
   "categories": [
     {
-      "slug": "basics",
+      "slug": "run",
       "order": 10,
       "name": {
         "uz": "Ishga tushirish",
-        "en": "Run"
+        "en": "Running"
+      }
+    },
+    {
+      "slug": "api",
+      "order": 20,
+      "name": {
+        "uz": "API",
+        "en": "API"
       }
     }
   ],
   "commands": [
     {
-      "id": "01M9973GWZJRA16V6C149B934R",
-      "category": "basics",
+      "id": "01M9C34FHPBK94ZRV73N3R6AWF",
+      "category": "run",
       "title": {
-        "uz": "Docker orqali ishga tushirish",
-        "en": "Run via Docker"
+        "uz": "Lokal ishga tushirish",
+        "en": "Run locally"
       },
-      "command": "docker run -p 3000:3000 lissy93/web-check",
+      "command": "docker run -d --name web-check -p 127.0.0.1:3000:3000 lissy93/web-check",
       "explanation": {
         "uz": {
-          "summary": "Dashboardni 3000-portda ishga tushiradi; keyingi barcha tekshiruvlar http://localhost:3000 veb interfeysida amalga oshiriladi.",
-          "notes": "CLI skanerlash rejimi mavjud emas — bu to'liq veb ilova."
+          "summary": "Web-Check'ni fon rejimida, faqat shu kompyuterdan ochiladigan qilib ishga tushiradi."
         },
         "en": {
-          "summary": "Starts the dashboard on port 3000; every actual check is then performed through the web UI at http://localhost:3000, not the terminal.",
-          "notes": "No CLI scan mode exists — this is a fully browser-based app."
+          "summary": "Starts Web-Check in the background, reachable only from this computer."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     },
     {
-      "id": "01M9973GXJNVD3FB3FCHWK6DF5",
-      "category": "basics",
+      "id": "01M9C34FHQMG0P9PJX4PB1HAZS",
+      "category": "run",
       "title": {
-        "uz": "Manbadan qurib ishga tushirish",
-        "en": "Build and run from source"
+        "uz": "Brauzerda ochish",
+        "en": "Open in the browser"
       },
-      "command": "git clone https://github.com/Lissy93/web-check.git && cd web-check && yarn install && yarn build && yarn start",
+      "command": "xdg-open http://localhost:3000",
       "explanation": {
         "uz": {
-          "summary": "Loyihani manba kodidan qurib, mahalliy serverni ishga tushiradi.",
-          "notes": "Shodan, Google, Cloudmersive kabi xizmatlar uchun ixtiyoriy API kalitlar `.env` faylida sozlanadi."
+          "summary": "Interfeysni ochadi — manzilni kiritib to'liq tahlilni ko'rasiz."
         },
         "en": {
-          "summary": "Builds the project from source and starts a local server.",
-          "notes": "Optional API keys for services like Shodan, Google, Cloudmersive are configured via `.env`."
+          "summary": "Opens the UI — enter an address to see the full analysis."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FHRTA6NZE7EDV8N2D2F",
+      "category": "api",
+      "title": {
+        "uz": "HTTP sarlavhalari",
+        "en": "HTTP headers"
+      },
+      "command": "curl -s \"http://localhost:3000/api/headers?url={{URL}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sayt qaytaradigan HTTP sarlavhalarini JSON ko'rinishida oladi."
+        },
+        "en": {
+          "summary": "Gets the site's HTTP response headers as JSON."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FHS2KS64S2FABQYZ8C3",
+      "category": "api",
+      "title": {
+        "uz": "SSL sertifikati",
+        "en": "SSL certificate"
+      },
+      "command": "curl -s \"http://localhost:3000/api/ssl?url={{URL}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sertifikat egasi, muddati va zanjirini ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows the certificate's subject, validity and chain."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FHTFDB1AM4CJKDV1GN0",
+      "category": "api",
+      "title": {
+        "uz": "DNS yozuvlari",
+        "en": "DNS records"
+      },
+      "command": "curl -s \"http://localhost:3000/api/dns?url={{URL}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "A, AAAA, MX, NS, TXT va boshqa DNS yozuvlarini oladi."
+        },
+        "en": {
+          "summary": "Gets the A, AAAA, MX, NS, TXT and other DNS records."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FHV8RA4XQ26B6QAF8VQ",
+      "category": "api",
+      "title": {
+        "uz": "Texnologiyalar",
+        "en": "Tech stack"
+      },
+      "command": "curl -s \"http://localhost:3000/api/tech-stack?url={{URL}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Sayt qaysi texnologiyalarda qurilganini aniqlaydi."
+        },
+        "en": {
+          "summary": "Detects the technologies the site is built with."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FHWTBYCJJ1ZE9E3KVKH",
+      "category": "api",
+      "title": {
+        "uz": "Xavfsizlik sarlavhalari",
+        "en": "Security headers"
+      },
+      "command": "curl -s \"http://localhost:3000/api/http-security?url={{URL}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "HSTS, CSP, X-Frame-Options kabi himoya sarlavhalari borligini tekshiradi."
+        },
+        "en": {
+          "summary": "Checks for protective headers such as HSTS, CSP and X-Frame-Options."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

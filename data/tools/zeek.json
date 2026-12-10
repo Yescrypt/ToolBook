@@ -34,6 +34,22 @@
         "uz": "Asoslar",
         "en": "Basics"
       }
+    },
+    {
+      "slug": "analysis",
+      "order": 20,
+      "name": {
+        "uz": "Tahlil",
+        "en": "Analysis"
+      }
+    },
+    {
+      "slug": "run",
+      "order": 30,
+      "name": {
+        "uz": "Ishga tushirish",
+        "en": "Running"
+      }
     }
   ],
   "commands": [
@@ -111,6 +127,150 @@
       "author": "local",
       "created": "2026-12-08",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "01M9C34FJ2MRCTF3A30HP4MDRT",
+      "category": "analysis",
+      "title": {
+        "uz": "Lokal siyosat bilan pcap tahlili",
+        "en": "Analyse a pcap with the local policy"
+      },
+      "command": "zeek -C -r {{FILE}} local",
+      "explanation": {
+        "uz": {
+          "summary": "pcap'ni site/local.zeek siyosati bilan tahlil qilib, joriy papkaga conn.log, dns.log, http.log va boshqalarni yozadi."
+        },
+        "en": {
+          "summary": "Analyses the pcap with the site/local.zeek policy and writes conn.log, dns.log, http.log and more to the current folder."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FJ34VCJQK7Z0HC6RYDX",
+      "category": "analysis",
+      "title": {
+        "uz": "Eng faol ulanishlar",
+        "en": "Busiest connections"
+      },
+      "command": "zeek-cut id.orig_h id.resp_h id.resp_p proto < conn.log | sort | uniq -c | sort -rn | head -20",
+      "explanation": {
+        "uz": {
+          "summary": "conn.log'dan eng ko'p takrorlangan manba-manzil-port juftliklarini chiqaradi."
+        },
+        "en": {
+          "summary": "Prints the most frequent source-destination-port tuples from conn.log."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FJ4M9ZDBF1MXGN3T990",
+      "category": "analysis",
+      "title": {
+        "uz": "DNS so'rovlari",
+        "en": "DNS queries"
+      },
+      "command": "zeek-cut ts id.orig_h query qtype_name answers < dns.log",
+      "explanation": {
+        "uz": {
+          "summary": "Kim qaysi domenni so'raganini va javoblarni ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows who queried which domain and the answers."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FJ5E81AVP9G9H8FXQYF",
+      "category": "analysis",
+      "title": {
+        "uz": "HTTP so'rovlari",
+        "en": "HTTP requests"
+      },
+      "command": "zeek-cut id.orig_h method host uri user_agent < http.log",
+      "explanation": {
+        "uz": {
+          "summary": "HTTP so'rovlarining manbai, metodi, xost, URI va User-Agent'ini chiqaradi."
+        },
+        "en": {
+          "summary": "Prints each HTTP request's source, method, host, URI and User-Agent."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FJ6N6DR8A0BXAGBWM0T",
+      "category": "analysis",
+      "title": {
+        "uz": "TLS server nomlari",
+        "en": "TLS server names"
+      },
+      "command": "zeek-cut id.orig_h id.resp_h server_name < ssl.log | sort -u",
+      "explanation": {
+        "uz": {
+          "summary": "Shifrlangan ulanishlarda so'ralgan server nomlarini (SNI) chiqaradi."
+        },
+        "en": {
+          "summary": "Prints the server names (SNI) requested in encrypted connections."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FJ74H60ZR23Q6AJSX1T",
+      "category": "run",
+      "title": {
+        "uz": "Klaster holati",
+        "en": "Cluster status"
+      },
+      "command": "zeekctl status",
+      "explanation": {
+        "uz": {
+          "summary": "zeekctl bilan boshqariladigan Zeek jarayonlari holatini ko'rsatadi."
+        },
+        "en": {
+          "summary": "Shows the state of the Zeek processes managed by zeekctl."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }

@@ -28,40 +28,142 @@
   },
   "categories": [
     {
-      "slug": "basics",
+      "slug": "run",
       "order": 10,
       "name": {
         "uz": "Ishga tushirish",
-        "en": "Run"
+        "en": "Running"
+      }
+    },
+    {
+      "slug": "api",
+      "order": 20,
+      "name": {
+        "uz": "API",
+        "en": "API"
       }
     }
   ],
   "commands": [
     {
-      "id": "01M9973HXZNSX0FJPVZK448DQP",
-      "category": "basics",
+      "id": "01M9C34FGKWGN18PZ4QQPQ3RFX",
+      "category": "run",
       "title": {
-        "uz": "Konteynerni ishga tushirish",
-        "en": "Run the container"
+        "uz": "Ishga tushirish",
+        "en": "Run"
       },
-      "command": "docker run -it --rm -p 8000:8000 opensecurity/mobile-security-framework-mobsf:latest",
+      "command": "docker run -it --rm -p 127.0.0.1:8000:8000 opensecurity/mobile-security-framework-mobsf:latest",
       "explanation": {
         "uz": {
-          "summary": "MobSF veb serverini 8000-portda ishga tushiradi; ilova fayllarini (APK/IPA) shu veb interfeys orqali yuklab tahlil qilish mumkin.",
-          "notes": "Standart login: mobsf / mobsf. Bu flag-asosli CLI emas, veb server — fayl yuklash va tahlil veb interfeys orqali bajariladi."
+          "summary": "MobSF'ni lokal ishga tushiradi; veb-interfeys http://localhost:8000 da, REST API kaliti ishga tushganda logda chiqadi."
         },
         "en": {
-          "summary": "Starts the MobSF web server on port 8000; app files (APK/IPA) are uploaded and analyzed through this web UI.",
-          "notes": "Default login: mobsf / mobsf. This is a web server, not a flag-based CLI — file upload and analysis happen through the web UI."
+          "summary": "Runs MobSF locally; the web UI is at http://localhost:8000 and the REST API key is printed in the log at start-up."
         }
       },
       "tags": [
         "real"
       ],
       "risk": "passive",
-      "author": "local",
-      "created": "2026-12-08",
-      "updated": "2026-12-08"
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGMV6X6GEQ9865FFA2F",
+      "category": "api",
+      "title": {
+        "uz": "Ilovani yuklash",
+        "en": "Upload an app"
+      },
+      "command": "curl -s -F \"file=@{{FILE}}\" -H \"Authorization: <API_KEY>\" http://localhost:8000/api/v1/upload",
+      "explanation": {
+        "uz": {
+          "summary": "APK/IPA faylni yuklaydi va hash qaytaradi — keyingi buyruqlarda shu hash ishlatiladi."
+        },
+        "en": {
+          "summary": "Uploads an APK/IPA and returns its hash — the next commands use that hash."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGNQFSTFV26E9R41WY9",
+      "category": "api",
+      "title": {
+        "uz": "Skanerlash",
+        "en": "Scan"
+      },
+      "command": "curl -s -X POST -H \"Authorization: <API_KEY>\" --data \"hash={{HASH}}\" http://localhost:8000/api/v1/scan",
+      "explanation": {
+        "uz": {
+          "summary": "Yuklangan ilovani statik tahlil qiladi."
+        },
+        "en": {
+          "summary": "Runs the static analysis of the uploaded app."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGPFHNMBRBQN6ZV44QE",
+      "category": "api",
+      "title": {
+        "uz": "JSON hisobot",
+        "en": "JSON report"
+      },
+      "command": "curl -s -X POST -H \"Authorization: <API_KEY>\" --data \"hash={{HASH}}\" http://localhost:8000/api/v1/report_json > {{OUTPUT}}",
+      "explanation": {
+        "uz": {
+          "summary": "Tahlil natijasini JSON faylga saqlaydi."
+        },
+        "en": {
+          "summary": "Saves the analysis result to a JSON file."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
+    },
+    {
+      "id": "01M9C34FGQ9WHQD3K45BDPQ7BJ",
+      "category": "api",
+      "title": {
+        "uz": "PDF hisobot",
+        "en": "PDF report"
+      },
+      "command": "curl -s -X POST -H \"Authorization: <API_KEY>\" --data \"hash={{HASH}}\" http://localhost:8000/api/v1/download_pdf -o report.pdf",
+      "explanation": {
+        "uz": {
+          "summary": "Hisobotni PDF ko'rinishida yuklab oladi."
+        },
+        "en": {
+          "summary": "Downloads the report as a PDF."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ]
 }
