@@ -196,4 +196,4 @@ See also [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ---
 
-Author: **oultris** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/oultris) · [Telegram](https://t.me/Altroon_agent) · [Telegram channel](https://t.me/CyberSecurityVakansiya)
+Author: **oultris** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/oultris) · [Telegram](https://t.me/oultris_agent) · [Telegram channel](https://t.me/CyberSecurityVakansiya)
