@@ -1,0 +1,334 @@
+{
+  "$schema": "../../schema/tool.v1.json",
+  "schema_version": 1,
+  "tool": {
+    "slug": "clamav",
+    "name": "ClamAV",
+    "section": "forensics",
+    "description": {
+      "uz": "Fayllar va arxivlarni zararli dastur imzolari asosida tekshiradi.",
+      "en": "Scans files and archives using malware signatures."
+    },
+    "homepage": "https://www.clamav.net/",
+    "repo": "https://github.com/Cisco-Talos/clamav",
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "install": [
+      {
+        "method": "apt",
+        "command": "sudo apt update && sudo apt install clamav clamav-freshclam"
+      },
+      {
+        "method": "brew",
+        "command": "brew install clamav"
+      },
+      {
+        "method": "url",
+        "command": "https://www.clamav.net/downloads"
+      },
+      {
+        "method": "url",
+        "command": "https://docs.clamav.net/manual/Usage/Configuration.html"
+      }
+    ],
+    "icon": {
+      "type": "core",
+      "value": "png"
+    }
+  },
+  "categories": [
+    {
+      "slug": "basics",
+      "order": 10,
+      "name": {
+        "uz": "Skanerlash",
+        "en": "Scanning"
+      }
+    },
+    {
+      "slug": "reports",
+      "order": 20,
+      "name": {
+        "uz": "Hisobot va sozlash",
+        "en": "Reporting and tuning"
+      }
+    },
+    {
+      "slug": "signatures",
+      "order": 30,
+      "name": {
+        "uz": "Imzolar bazasi",
+        "en": "Signatures"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "id": "01M9GHVT820ZVNFSS6PT8507AG",
+      "category": "basics",
+      "title": {
+        "uz": "Bitta faylni tekshirish",
+        "en": "Scan one file"
+      },
+      "command": "clamscan \"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Yangilangan ClamAV imzolari bilan tanlangan faylni tekshiradi."
+        },
+        "en": {
+          "summary": "Tests the selected file against installed, up-to-date signatures."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT827BWS2F1VDJ7WHBZA",
+      "category": "basics",
+      "title": {
+        "uz": "Joriy papkani tekshirish",
+        "en": "Scan the current directory"
+      },
+      "command": "clamscan --recursive .",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy papka va ichki papkalardagi fayllarni tekshiradi."
+        },
+        "en": {
+          "summary": "Scans the current directory and its subdirectories."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT82AA74MCEA2VTPPMPN",
+      "category": "basics",
+      "title": {
+        "uz": "Ro‘yxatdagi fayllarni tekshirish",
+        "en": "Scan paths from a list"
+      },
+      "command": "clamscan --file-list=\"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Har satrda bitta fayl yo‘li berilgan matnli ro‘yxatni o‘qiydi."
+        },
+        "en": {
+          "summary": "Reads a text list containing one file path per line."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT82QMK8DPED9DV4RSHV",
+      "category": "basics",
+      "title": {
+        "uz": "Arxiv ichini ko‘rish",
+        "en": "Show archive member names"
+      },
+      "command": "clamscan --archive-verbose \"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv davomida arxiv ichidagi fayllar nomini chiqaradi."
+        },
+        "en": {
+          "summary": "Prints member names while scanning a supported archive."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT82SBV5A98JBDYREKSE",
+      "category": "reports",
+      "title": {
+        "uz": "Faqat topilmalarni ko‘rish",
+        "en": "Focus on detections"
+      },
+      "command": "clamscan --recursive --infected .",
+      "explanation": {
+        "uz": {
+          "summary": "Scan vaqtida topilma aniqlangan fayllarni chiqaradi, yakunda umumiy hisobotni ko‘rsatadi."
+        },
+        "en": {
+          "summary": "Shows detected files during the scan and a summary at the end."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT826KN05XAFXG6NEYSY",
+      "category": "reports",
+      "title": {
+        "uz": "Hisobotni faylga yozish",
+        "en": "Write a scan log"
+      },
+      "command": "clamscan --recursive --log=\"{{OUTPUT}}\" .",
+      "explanation": {
+        "uz": {
+          "summary": "Tekshiruv natijasini ko‘rsatilgan jurnal fayliga yozadi."
+        },
+        "en": {
+          "summary": "Writes scan output to the selected log file."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT828X06W9NDV1WVVZQS",
+      "category": "reports",
+      "title": {
+        "uz": "Git metadata papkasini o‘tkazish",
+        "en": "Exclude Git metadata"
+      },
+      "command": "clamscan --recursive --exclude-dir='/[.]git$' .",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy loyiha ichidagi .git papkalarini tekshiruvdan chiqaradi."
+        },
+        "en": {
+          "summary": "Skips .git directories while scanning the current project."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT82P5SV9GNHBZS1NZPD",
+      "category": "reports",
+      "title": {
+        "uz": "Skanerlash hajmini cheklash",
+        "en": "Bound scan sizes"
+      },
+      "command": "clamscan --max-filesize=50M --max-scansize=150M --alert-exceeds-max \"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Bitta fayl va umumiy ochiladigan ma’lumotga chegara qo‘yadi. Limitdan oshish alohida ogohlantirish beradi."
+        },
+        "en": {
+          "summary": "Caps per-file size and expanded scan data. Exceeding a limit produces a separate alert."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT82CVW9R5YV74JXFN3T",
+      "category": "signatures",
+      "title": {
+        "uz": "Versiya va baza holati",
+        "en": "Show engine and database version"
+      },
+      "command": "clamscan --version",
+      "explanation": {
+        "uz": {
+          "summary": "O‘rnatilgan ClamAV hamda mavjud imzolar bazasining versiyasini chiqaradi."
+        },
+        "en": {
+          "summary": "Reports the installed scanner version and the available signature database version."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT82NH8D4HD0ABT6RDYR",
+      "category": "signatures",
+      "title": {
+        "uz": "Avtomatik yangilanish holati",
+        "en": "Check the automatic updater"
+      },
+      "command": "systemctl status clamav-freshclam --no-pager",
+      "explanation": {
+        "uz": {
+          "summary": "Debian yoki Kali tizimida imzolarni yangilovchi xizmat holatini ko‘rsatadi."
+        },
+        "en": {
+          "summary": "Shows updater service status on Debian or Kali with the freshclam package."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT829P1Q362BPQB6P91P",
+      "category": "signatures",
+      "title": {
+        "uz": "Imzolarni qo‘lda yangilash",
+        "en": "Update signatures manually"
+      },
+      "command": "sudo freshclam",
+      "explanation": {
+        "uz": {
+          "summary": "Sozlangan Linux tizimida imzolarni yuklaydi. Qo‘lda yangilash usulidan xizmat ishlamayotganida foydalaning."
+        },
+        "en": {
+          "summary": "Downloads signatures on a configured Linux system. Use manual updating when the updater service is stopped."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    }
+  ]
+}

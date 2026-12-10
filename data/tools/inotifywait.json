@@ -17,7 +17,11 @@
         "method": "apt",
         "command": "sudo apt install inotify-tools -y"
       }
-    ]
+    ],
+    "icon": {
+      "type": "simpleicons",
+      "value": "linux"
+    }
   },
   "categories": [
     {
@@ -35,6 +39,14 @@
         "uz": "Amaliy misollar",
         "en": "Real-world examples"
       }
+    },
+    {
+      "slug": "output",
+      "order": 30,
+      "name": {
+        "uz": "Hodisa filtrlari va jurnal",
+        "en": "Event filters and logs"
+      }
     }
   ],
   "commands": [
@@ -42,16 +54,16 @@
       "id": "01M9C3XVB9TM60DFSV6A6A9DVS",
       "category": "basics",
       "title": {
-        "uz": "Papkani kuzatish",
-        "en": "Watch a folder"
+        "uz": "Joriy papkani kuzatish",
+        "en": "Watch the current directory"
       },
-      "command": "inotifywait -m <DIR>",
+      "command": "inotifywait -m .",
       "explanation": {
         "uz": {
-          "summary": "Papkadagi har bir hodisani jonli chiqaradi."
+          "summary": "Joriy papkadagi hodisalarni jonli chiqaradi."
         },
         "en": {
-          "summary": "Prints every event in the folder live."
+          "summary": "Streams events from the current directory."
         }
       },
       "tags": [
@@ -60,22 +72,22 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C3XVBA9PBEM5MFD3TSD2T4",
       "category": "practice",
       "title": {
-        "uz": "Rekursiv, tanlangan hodisalar",
-        "en": "Recursive, chosen events"
+        "uz": "Rekursiv kuzatish",
+        "en": "Watch subdirectories recursively"
       },
-      "command": "inotifywait -m -r -e create,modify,delete <DIR>",
+      "command": "inotifywait -m -r -e create,modify,delete .",
       "explanation": {
         "uz": {
-          "summary": "Ichki papkalar bilan faqat yaratish/o'zgartirish/o'chirishni ko'rsatadi — cron yoki boshqa jarayon qaysi faylni yozayotganini aniqlash uchun."
+          "summary": "Ichki papkalardagi yaratish, o‘zgartirish va o‘chirish hodisalarini ham kuzatadi."
         },
         "en": {
-          "summary": "Only create/modify/delete, including subfolders — to see which files cron or another process writes."
+          "summary": "Watches create, modify and delete events in subdirectories too."
         }
       },
       "tags": [
@@ -84,22 +96,22 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C3XVBBS47RNS560G115PBP",
       "category": "practice",
       "title": {
-        "uz": "Saqlanganda buyruq bajarish",
-        "en": "Run a command on save"
+        "uz": "Faylga yozish tugaganini kuzatish",
+        "en": "Watch for completed writes"
       },
-      "command": "while inotifywait -e close_write {{FILE}}; do <COMMAND>; done",
+      "command": "inotifywait -m -e close_write -- \"{{FILE}}\"",
       "explanation": {
         "uz": {
-          "summary": "Fayl har saqlanganda buyruqni qayta ishga tushiradi."
+          "summary": "Tanlangan fayl yozishdan keyin yopilganda hodisa chiqaradi."
         },
         "en": {
-          "summary": "Re-runs the command each time the file is saved."
+          "summary": "Reports when the selected file is closed after a write."
         }
       },
       "tags": [
@@ -108,7 +120,175 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT86FM5FTJ72FW68TDGZ",
+      "category": "practice",
+      "title": {
+        "uz": "Yangi yoki ko‘chirilgan fayllar",
+        "en": "Watch incoming files"
+      },
+      "command": "inotifywait -m -e create,moved_to .",
+      "explanation": {
+        "uz": {
+          "summary": "Papka ichida paydo bo‘lgan yangi va ko‘chirilgan fayllarni ko‘rsatadi."
+        },
+        "en": {
+          "summary": "Reports files created in or moved into the directory."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT86T6G1QCHYXCRJSE33",
+      "category": "practice",
+      "title": {
+        "uz": "Ruxsat va metadata o‘zgarishlari",
+        "en": "Watch permission and metadata changes"
+      },
+      "command": "inotifywait -m -e attrib -- \"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan faylning ruxsat, egasi yoki boshqa atributlari o‘zgarganini bildiradi."
+        },
+        "en": {
+          "summary": "Reports attribute changes such as permissions or ownership."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT86W9CPX77806QBXQC2",
+      "category": "practice",
+      "title": {
+        "uz": "O‘zgartirishni vaqt bilan kutish",
+        "en": "Wait for a modification with a timeout"
+      },
+      "command": "inotifywait -t 10 -e modify .",
+      "explanation": {
+        "uz": {
+          "summary": "Birinchi modify hodisasini 10 soniyagacha kutadi. Vaqt tugasa chiqish kodi 2."
+        },
+        "en": {
+          "summary": "Waits up to 10 seconds for the first modification. A timeout exits with code 2."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT86HZZZ6G7YMGP2NHAS",
+      "category": "practice",
+      "title": {
+        "uz": "Git hodisalarini filtrlash",
+        "en": "Filter Git metadata events"
+      },
+      "command": "inotifywait -m -r --exclude \"(^|/)[.]git(/|$)\" -e modify .",
+      "explanation": {
+        "uz": {
+          "summary": "Rekursiv kuzatishda .git katalogining yo‘llarini natijadan filtrlaydi."
+        },
+        "en": {
+          "summary": "Filters event paths under .git out of recursive monitoring output."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT868XNPFWZZF8D29ZY5",
+      "category": "output",
+      "title": {
+        "uz": "CSV formatida kuzatish",
+        "en": "Emit CSV events"
+      },
+      "command": "inotifywait -m --csv -e create,delete .",
+      "explanation": {
+        "uz": {
+          "summary": "Yaratish va o‘chirish hodisalarini jadvalga import qilishga mos CSV formatida chiqaradi."
+        },
+        "en": {
+          "summary": "Outputs creation and deletion events as CSV for later processing."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT86D83FRQ8QFCMFTC9R",
+      "category": "output",
+      "title": {
+        "uz": "Vaqt va fayl yo‘li bilan chiqarish",
+        "en": "Include timestamps and paths"
+      },
+      "command": "inotifywait -m -e close_write --timefmt \"%F %T\" --format \"%T %e %w%f\" .",
+      "explanation": {
+        "uz": {
+          "summary": "Hodisaga sana, vaqt, turi va fayl yo‘lini yozadi."
+        },
+        "en": {
+          "summary": "Includes time, event type and file path in each record."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVT86V8GTGMRDMFKZPFP1",
+      "category": "output",
+      "title": {
+        "uz": "Ro‘yxatdagi yo‘llarni kuzatish",
+        "en": "Watch paths from a file"
+      },
+      "command": "inotifywait -m -e close_write --fromfile \"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan ro‘yxatning har bir satridagi yo‘lni kuzatadi."
+        },
+        "en": {
+          "summary": "Watches the path on each line of the input list."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
     }
   ]
 }

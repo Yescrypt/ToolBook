@@ -22,9 +22,17 @@
       },
       {
         "method": "docker",
-        "command": "docker run --rm anchore/syft <IMAGE>"
+        "command": "docker run --rm anchore/syft version"
+      },
+      {
+        "method": "url",
+        "command": "https://github.com/anchore/syft/releases"
       }
-    ]
+    ],
+    "icon": {
+      "type": "core",
+      "value": "svg"
+    }
   },
   "categories": [
     {
@@ -52,7 +60,7 @@
         "uz": "Image tarkibi",
         "en": "Image contents"
       },
-      "command": "syft <IMAGE>",
+      "command": "syft scan registry:docker.io/library/alpine:3",
       "explanation": {
         "uz": {
           "summary": "Image ichidagi paketlar nomi, versiyasi va turini jadvalda chiqaradi."
@@ -67,7 +75,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SM9CHNG83AB9RD8ZPX5",
@@ -76,7 +84,7 @@
         "uz": "Papka tarkibi",
         "en": "Folder contents"
       },
-      "command": "syft dir:.",
+      "command": "syft scan dir:.",
       "explanation": {
         "uz": {
           "summary": "Joriy loyihadagi bog'liqliklar ro'yxati."
@@ -91,7 +99,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SMA35NHW6A33XTT3DC1",
@@ -100,7 +108,7 @@
         "uz": "SPDX formatda saqlash",
         "en": "Save as SPDX"
       },
-      "command": "syft <IMAGE> -o spdx-json={{OUTPUT}}",
+      "command": "syft scan registry:docker.io/library/alpine:3 -o spdx-json=\"{{OUTPUT}}\"",
       "explanation": {
         "uz": {
           "summary": "SBOM'ni SPDX JSON standartida faylga yozadi."
@@ -115,7 +123,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SMBM5VM7JWYBQQ58B8V",
@@ -124,7 +132,7 @@
         "uz": "CycloneDX formatda saqlash",
         "en": "Save as CycloneDX"
       },
-      "command": "syft <IMAGE> -o cyclonedx-json={{OUTPUT}}",
+      "command": "syft scan registry:docker.io/library/alpine:3 -o cyclonedx-json=\"{{OUTPUT}}\"",
       "explanation": {
         "uz": {
           "summary": "SBOM'ni CycloneDX JSON formatida saqlaydi."
@@ -139,7 +147,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SMC69XS8CYYYJ23XKGH",
@@ -148,7 +156,7 @@
         "uz": "Grype'ga uzatish",
         "en": "Pipe into Grype"
       },
-      "command": "syft <IMAGE> -o json | grype",
+      "command": "syft scan registry:docker.io/library/alpine:3 -o syft-json | grype",
       "explanation": {
         "uz": {
           "summary": "SBOM'ni darhol Grype'ga berib zaifliklarni tekshiradi."
@@ -163,7 +171,151 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVVY3JT4NNAZ00AHAVMN",
+      "category": "basics",
+      "title": {
+        "uz": "Docker arxivini inventarlash",
+        "en": "Inventory a Docker archive"
+      },
+      "command": "syft scan \"docker-archive:{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "docker save orqali olingan lokal arxivdan paketlar inventarini chiqaradi."
+        },
+        "en": {
+          "summary": "Builds a package inventory from a local docker save archive."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVVYSMEDGBZES15V2WWS",
+      "category": "basics",
+      "title": {
+        "uz": "ARM64 image inventari",
+        "en": "Inventory an ARM64 image"
+      },
+      "command": "syft scan registry:docker.io/library/alpine:3 --platform linux/arm64",
+      "explanation": {
+        "uz": {
+          "summary": "Ko‘p platformali tegdan Linux ARM64 variantini tanlaydi."
+        },
+        "en": {
+          "summary": "Selects the Linux ARM64 variant of a multi-platform tag."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVVYA08X0NENQZ474CW5",
+      "category": "basics",
+      "title": {
+        "uz": "Paket aniqlovchilarni ko‘rish",
+        "en": "List package catalogers"
+      },
+      "command": "syft cataloger list",
+      "explanation": {
+        "uz": {
+          "summary": "Syft mavjud kataloglash modullari va ularning teglarini chiqaradi."
+        },
+        "en": {
+          "summary": "Lists the available catalogers and their selectors."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVVY350JEFK2HRJFYYHD",
+      "category": "output",
+      "title": {
+        "uz": "Syft JSON hisobot saqlash",
+        "en": "Save a native Syft SBOM"
+      },
+      "command": "syft scan dir:. -o syft-json=\"{{OUTPUT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Joriy katalog inventarini Syft yoki Grype qayta o‘qiy oladigan formatda yozadi."
+        },
+        "en": {
+          "summary": "Writes the current directory inventory in a format Syft and Grype can read."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVVZ3Z2R3KEQMB0P2Q3Y",
+      "category": "output",
+      "title": {
+        "uz": "Mavjud SBOM formatini aylantirish",
+        "en": "Convert an existing SBOM"
+      },
+      "command": "syft convert \"{{FILE}}\" -o cyclonedx-json=\"{{OUTPUT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud SBOM’ni CycloneDX JSON’ga aylantiradi. Formatlar o‘rtasida ayrim maydonlar yo‘qolishi mumkin."
+        },
+        "en": {
+          "summary": "Converts an existing SBOM to CycloneDX JSON. Some fields may be lost in format conversion."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVVZNEZEDFR6ETEM6P3S",
+      "category": "output",
+      "title": {
+        "uz": "Barcha qatlamlarni tahlil qilish",
+        "en": "Catalog all image layers"
+      },
+      "command": "syft scan registry:docker.io/library/alpine:3 --scope all-layers",
+      "explanation": {
+        "uz": {
+          "summary": "Yakuniy fayl tizimidan olib tashlangan, avvalgi qatlamlardagi paket izlarini ham tekshiradi."
+        },
+        "en": {
+          "summary": "Includes package evidence in earlier layers that may be absent from the final filesystem."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
     }
   ]
 }

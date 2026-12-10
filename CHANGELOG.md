@@ -4,6 +4,11 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.19] - 2026-12-11
+
+### Library
+- 3 new tools/workflows and 17 new or updated tool icons.
+
 ### Added
 - ClamAV for file scanning, ShellCheck for static shell analysis, and Skopeo for container image inspection. Each includes installation options and practical commands.
 - Expanded the Syft, Grype, OSV-Scanner, inotifywait and hostnamectl command references.

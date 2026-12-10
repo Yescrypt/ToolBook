@@ -24,8 +24,20 @@
       {
         "method": "brew",
         "command": "brew install osv-scanner"
+      },
+      {
+        "method": "winget",
+        "command": "winget install Google.OSVScanner"
+      },
+      {
+        "method": "url",
+        "command": "https://github.com/google/osv-scanner/releases"
       }
-    ]
+    ],
+    "icon": {
+      "type": "core",
+      "value": "png"
+    }
   },
   "categories": [
     {
@@ -77,7 +89,7 @@
         "uz": "Bitta lock-fayl",
         "en": "A single lock file"
       },
-      "command": "osv-scanner scan source -L {{FILE}}",
+      "command": "osv-scanner scan source -L \"{{FILE}}\"",
       "explanation": {
         "uz": {
           "summary": "Faqat berilgan lock-faylni (masalan package-lock.json) tekshiradi."
@@ -92,7 +104,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SMQ99Y4V8KJA89Z89Q2",
@@ -101,7 +113,7 @@
         "uz": "Container image",
         "en": "Container image"
       },
-      "command": "osv-scanner scan image <IMAGE>",
+      "command": "osv-scanner scan image alpine:3",
       "explanation": {
         "uz": {
           "summary": "Image ichidagi paketlarni OSV bazasi bilan solishtiradi."
@@ -116,7 +128,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SMR0MGJ0F3W0JBBC8XY",
@@ -125,7 +137,7 @@
         "uz": "JSON natija",
         "en": "JSON output"
       },
-      "command": "osv-scanner scan source --format json -r . > {{OUTPUT}}",
+      "command": "osv-scanner scan source -r . --format json --output-file \"{{OUTPUT}}\"",
       "explanation": {
         "uz": {
           "summary": "Natijani JSON faylga yozadi."
@@ -140,7 +152,175 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW7KA2AYHKR7NP03S83",
+      "category": "basics",
+      "title": {
+        "uz": "O‘rnatilgan versiyani ko‘rish",
+        "en": "Check the installed version"
+      },
+      "command": "osv-scanner --version",
+      "explanation": {
+        "uz": {
+          "summary": "scan source va scan image misollari uchun 2.x versiya o‘rnatilganini tekshiring."
+        },
+        "en": {
+          "summary": "Check that the installed release is 2.x for the scan source and scan image examples."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW7A0A2WEZWNVZEJ2B0",
+      "category": "basics",
+      "title": {
+        "uz": "Faqat lockfile’dagi bog‘liqliklarni tekshirish",
+        "en": "Scan a lockfile without dependency resolution"
+      },
+      "command": "osv-scanner scan source -L \"{{FILE}}\" --no-resolve",
+      "explanation": {
+        "uz": {
+          "summary": "Tranzitiv bog‘liqliklarni tashqi registrlar orqali qo‘shimcha aniqlashni o‘chiradi. Zaifliklarni OSV orqali qidirish ishlashda davom etadi."
+        },
+        "en": {
+          "summary": "Disables additional transitive dependency resolution. Vulnerability lookups can still use the OSV service."
+        }
+      },
+      "tags": [
+        "beginner"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW7351G3382DY9RJNNT",
+      "category": "options",
+      "title": {
+        "uz": "CI uchun SARIF hisobot",
+        "en": "Export a SARIF report"
+      },
+      "command": "osv-scanner scan source -r . --format sarif --output-file \"{{OUTPUT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Topilmalarni SARIF tushunadigan kod xavfsizligi tizimlari uchun yozadi."
+        },
+        "en": {
+          "summary": "Writes findings for code security systems that accept SARIF."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW7A11TZQJSXMNWNPNJ",
+      "category": "options",
+      "title": {
+        "uz": "Barcha paketlarni JSON’da chiqarish",
+        "en": "Include all packages in JSON output"
+      },
+      "command": "osv-scanner scan source -L \"{{FILE}}\" --all-packages --format json",
+      "explanation": {
+        "uz": {
+          "summary": "Zaiflik topilgan paketlar bilan birga tekshirilgan boshqa paketlarni ham chiqaradi."
+        },
+        "en": {
+          "summary": "Includes other scanned packages alongside those with known vulnerabilities."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW7ZJHG4VJF3PSXDDVD",
+      "category": "options",
+      "title": {
+        "uz": "Kutubxona litsenziyalarini ko‘rish",
+        "en": "Summarize dependency licenses"
+      },
+      "command": "osv-scanner scan source -r . --licenses",
+      "explanation": {
+        "uz": {
+          "summary": "Bog‘liqliklar litsenziyalari bo‘yicha umumiy hisobot chiqaradi."
+        },
+        "en": {
+          "summary": "Includes a summary of licenses for discovered dependencies."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW8YWR08AS2ZJMNJE7Z",
+      "category": "options",
+      "title": {
+        "uz": "Loyiha konfiguratsiyasini qo‘llash",
+        "en": "Apply a project scan configuration"
+      },
+      "command": "osv-scanner scan source -r . --config \"{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Tanlangan OSV Scanner TOML faylidagi sozlamalar bilan tekshiradi."
+        },
+        "en": {
+          "summary": "Uses settings from the selected OSV-Scanner TOML configuration."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW8W8S0B388AFM7SRFV",
+      "category": "options",
+      "title": {
+        "uz": "Skanerlash jarayonini kuzatish",
+        "en": "Show informational scan progress"
+      },
+      "command": "osv-scanner scan source -L \"{{FILE}}\" --verbosity info",
+      "explanation": {
+        "uz": {
+          "summary": "Paketlar aniqlanishi va tahlil jarayoni haqida ko‘proq ma’lumot chiqaradi."
+        },
+        "en": {
+          "summary": "Shows informational progress about package extraction and scanning."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
     }
   ]
 }

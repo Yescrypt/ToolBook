@@ -22,9 +22,17 @@
       },
       {
         "method": "docker",
-        "command": "docker run --rm anchore/grype <IMAGE>"
+        "command": "docker run --rm anchore/grype version"
+      },
+      {
+        "method": "url",
+        "command": "https://github.com/anchore/grype/releases"
       }
-    ]
+    ],
+    "icon": {
+      "type": "core",
+      "value": "webp"
+    }
   },
   "categories": [
     {
@@ -60,7 +68,7 @@
         "uz": "Image'ni skanerlash",
         "en": "Scan an image"
       },
-      "command": "grype <IMAGE>",
+      "command": "grype registry:docker.io/library/alpine:3",
       "explanation": {
         "uz": {
           "summary": "Image ichidagi paketlarning ma'lum zaifliklarini ko'rsatadi."
@@ -75,7 +83,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SM2SMWMTBMV58JV5617",
@@ -99,7 +107,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SM39JQE3P7V7KTG98EQ",
@@ -108,7 +116,7 @@
         "uz": "SBOM bo'yicha",
         "en": "From an SBOM"
       },
-      "command": "grype sbom:{{FILE}}",
+      "command": "grype \"sbom:{{FILE}}\"",
       "explanation": {
         "uz": {
           "summary": "Syft yoki boshqa vosita yaratgan SBOM faylni skanerlaydi."
@@ -123,7 +131,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SM4DCV6WB34YB2VW1ES",
@@ -132,7 +140,7 @@
         "uz": "Faqat tuzatilganlari",
         "en": "Only fixed issues"
       },
-      "command": "grype <IMAGE> --only-fixed",
+      "command": "grype registry:docker.io/library/alpine:3 --only-fixed",
       "explanation": {
         "uz": {
           "summary": "Faqat yangi versiyada yopilgan zaifliklarni ko'rsatadi."
@@ -147,7 +155,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SM5TVNMDF3SAXG2N6R5",
@@ -180,7 +188,7 @@
         "uz": "Darajadan oshsa xato berish",
         "en": "Fail above a severity"
       },
-      "command": "grype <IMAGE> --fail-on high",
+      "command": "grype registry:docker.io/library/alpine:3 --fail-on high",
       "explanation": {
         "uz": {
           "summary": "High yoki undan jiddiy zaiflik bo'lsa xato kodi bilan chiqadi — CI uchun."
@@ -195,7 +203,7 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
     },
     {
       "id": "01M9C46SM7CKY60SRSC34B29Z3",
@@ -204,7 +212,7 @@
         "uz": "JSON hisobot",
         "en": "JSON report"
       },
-      "command": "grype <IMAGE> -o json > {{OUTPUT}}",
+      "command": "grype registry:docker.io/library/alpine:3 -o json > \"{{OUTPUT}}\"",
       "explanation": {
         "uz": {
           "summary": "Natijani JSON faylga yozadi."
@@ -219,7 +227,127 @@
       "risk": "passive",
       "author": "Omadbek Xusanboyev",
       "created": "2026-12-09",
-      "updated": "2026-12-09"
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW312KBN0WNKFF2E6EF",
+      "category": "options",
+      "title": {
+        "uz": "Zaifliklar bazasining holati",
+        "en": "Check vulnerability database status"
+      },
+      "command": "grype db status",
+      "explanation": {
+        "uz": {
+          "summary": "Mahalliy bazaning versiyasi, yoshi va joylashuvini ko‘rsatadi."
+        },
+        "en": {
+          "summary": "Reports the installed vulnerability database version, age and location."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW3EWPCJBXAK3N85FBG",
+      "category": "options",
+      "title": {
+        "uz": "Mahalliy Docker arxivini tekshirish",
+        "en": "Scan a local Docker archive"
+      },
+      "command": "grype \"docker-archive:{{FILE}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "Image’ni ishga tushirmasdan docker save arxividagi paketlarni baholaydi."
+        },
+        "en": {
+          "summary": "Checks packages in a docker save archive through static scanning."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW3X98XGZJPJMX78WKG",
+      "category": "options",
+      "title": {
+        "uz": "Hali tuzatish chiqmagan topilmalar",
+        "en": "Show findings without available fixes"
+      },
+      "command": "grype \"sbom:{{FILE}}\" --only-notfixed",
+      "explanation": {
+        "uz": {
+          "summary": "Mavjud SBOM bo‘yicha tuzatishsiz topilmalarni ajratadi."
+        },
+        "en": {
+          "summary": "Filters an existing SBOM scan to matches without a published fix."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW352BEFREGVBP60RXY",
+      "category": "ci",
+      "title": {
+        "uz": "SARIF hisobot saqlash",
+        "en": "Save a SARIF report"
+      },
+      "command": "grype \"sbom:{{FILE}}\" -o sarif > \"{{OUTPUT}}\"",
+      "explanation": {
+        "uz": {
+          "summary": "SBOM tahlilini SARIF tushunadigan CI tizimlari uchun yozadi."
+        },
+        "en": {
+          "summary": "Writes the SBOM scan in SARIF for compatible CI systems."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "01M9GHVVW35NEZZHRZVXZV7JS9",
+      "category": "ci",
+      "title": {
+        "uz": "Tuzatiladigan yuqori xavf uchun CI chegarasi",
+        "en": "Gate CI on fixable high severity findings"
+      },
+      "command": "grype \"sbom:{{FILE}}\" --only-fixed --fail-on high",
+      "explanation": {
+        "uz": {
+          "summary": "Tuzatish mavjud high yoki critical topilma aniqlansa, muvaffaqiyatsiz exit kodi qaytaradi."
+        },
+        "en": {
+          "summary": "Returns a failing exit status when a fixable high or critical match is found."
+        }
+      },
+      "tags": [
+        "real"
+      ],
+      "risk": "passive",
+      "author": "Omadbek Xusanboyev",
+      "created": "2026-12-10",
+      "updated": "2026-12-10"
     }
   ]
 }
