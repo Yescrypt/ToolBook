@@ -4,6 +4,11 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.20] - 2026-12-11
+
+### Library
+- 0 new tools/workflows and 2 new or updated tool icons.
+
 ### Added
 - Seven ImHex examples for inspecting local files and saving inspection reports.
 - Use `--include-added-commands` to append new app-created commands to existing catalogue tools during export and publication.
