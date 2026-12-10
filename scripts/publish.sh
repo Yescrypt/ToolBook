@@ -35,7 +35,7 @@ command -v sqlite3 >/dev/null || die "sqlite3 is needed (sudo apt install sqlite
 [ "$(git branch --show-current)" = main ] || die "switch to the main branch first"
 # Uncommitted code: tracked changes plus new files in the source folders.
 pending="$(
-  git status --porcelain --untracked-files=no -- . ':!data'
+  git status --porcelain --untracked-files=no -- . ':!data' ':!web/AGENTS.md'
   git status --porcelain --untracked-files=all -- cmd internal web/src scripts schema ci | grep '^??' || true
 )"
 if [ -n "$pending" ]; then
@@ -46,15 +46,15 @@ if [ -n "$pending" ]; then
     read -r -p "Commit message for these changes: " msg
     [ -n "$msg" ] || die "no commit message, stopped"
   fi
-  git add -u -- . ':!data'
-  git add -- cmd internal web/src scripts schema ci 2>/dev/null || true
-  git reset -q -- web/AGENTS.md 2>/dev/null || true
-  git commit -q -m "$msg"
+  git add -- cmd internal web/src scripts schema ci
+  git commit -q -m "$msg" -- . ':!data' ':!web/AGENTS.md'
   echo "    committed: $msg"
 fi
 
 echo "==> pulling main"
-git pull -q --rebase origin main
+# Keep local data edits for the release commit, including edits to tracked files.
+git pull -q --rebase --autostash origin main
+[ -z "$(git diff --name-only --diff-filter=U)" ] || die "resolve conflicts in the restored changes before publishing"
 
 echo "==> exporting from $SRC"
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/toolbook-publish.XXXXXX")"
@@ -65,7 +65,7 @@ go run ./cmd/toolbook export --data-dir "$tmp" data
 go run ./cmd/toolbook validate data
 
 changes="$(git status --porcelain --untracked-files=all -- data)"
-new="$(grep -c '^?? data/\(tools\|workflows\)/' <<<"$changes" || true)"
+new="$(grep -cE '^(\?\?|A.) data/(tools|workflows)/' <<<"$changes" || true)"
 icons="$(grep -c ' data/icons/' <<<"$changes" || true)"
 last="$(git tag -l 'v*' --sort=-v:refname | head -1)"
 # Nothing new from the app and no commits since the last release: nothing to do.
@@ -81,10 +81,11 @@ git status --short --untracked-files=all -- data | sed -n 1,40p
 echo "... $new new tools/workflows, $icons icon files changed; release $last → $ver"
 if [ "$yes" = 0 ]; then
   read -r -p "Commit, push and release $ver? [y/N] " a
-  [[ "$a" =~ ^[Yy]$ ]] || { echo "Stopped. data/ changes are left for you to review (git checkout -- data && git clean -fd data to drop)."; exit 1; }
+  [[ "$a" =~ ^[Yy]$ ]] || { echo "Stopped. data/ changes are left for you to review."; exit 1; }
 fi
 
 # CHANGELOG: everything under [Unreleased] plus a library line becomes $ver.
+cp CHANGELOG.md "$tmp/CHANGELOG.md"
 python3 - "$ver" "$new" "$icons" <<'PY'
 import datetime, sys
 ver, new, icons = sys.argv[1][1:], sys.argv[2], sys.argv[3]
@@ -96,11 +97,13 @@ open("CHANGELOG.md", "w", encoding="utf-8").write(s)
 PY
 
 git add -A data CHANGELOG.md
-git commit -q -m "chore: release $ver ($new new tools/workflows, $icons icons)"
+git commit -q -m "chore: release $ver ($new new tools/workflows, $icons icons)" -- data CHANGELOG.md
 
 echo "==> CI checks on a clean clone"
 if ! scripts/ci-local.sh; then
   git reset -q --soft HEAD~1
+  cp "$tmp/CHANGELOG.md" CHANGELOG.md
+  git add -- CHANGELOG.md
   die "CI failed — release commit undone (changes are still staged); fix and run again"
 fi
 
