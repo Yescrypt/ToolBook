@@ -5,7 +5,7 @@
 # Run:    docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data toolbook
 # Publish the port on 127.0.0.1 only — ToolBook must never face the network.
 
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 
 FROM node:22-slim AS web
 WORKDIR /src
