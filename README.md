@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 -->
 <img src="assets/banner.png" alt="ToolBook: offline command reference for pentest, bug bounty and CLI" width="100%">
 
@@ -192,8 +192,8 @@ See also [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 
-[MIT](LICENSE) © 2026/2027 Omadbek Xusanboyev (Yescrypt). Simple Icons are CC0; brand marks belong to their owners.
+[MIT](LICENSE) © 2026/2027 Omadbek Xusanboyev (oultris). Simple Icons are CC0; brand marks belong to their owners.
 
 ---
 
-Author: **Yescrypt** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/yescrypt) · [Telegram](https://t.me/Altroon_agent) · [Telegram channel](https://t.me/CyberSecurityVakansiya)
+Author: **oultris** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/oultris) · [Telegram](https://t.me/Altroon_agent) · [Telegram channel](https://t.me/CyberSecurityVakansiya)

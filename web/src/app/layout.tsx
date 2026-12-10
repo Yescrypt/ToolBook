@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -13,13 +13,14 @@ import '@fontsource/jetbrains-mono/600.css';
 import '@/styles/globals.css';
 
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
+import { AUTHOR } from '@/lib/version';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
   title: 'ToolBook',
   description:
     "ToolBook — pentest / bug bounty / kundalik CLI vositalar uchun lokal, faqat-nusxalash buyruqlar ma'lumotnomasi.",
-  other: { author: 'Omadbek Xusanboyev / Yescrypt' },
+  other: { author: AUTHOR },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

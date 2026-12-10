@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 -->
 
 # Contributor Covenant Code of Conduct
@@ -62,7 +62,7 @@ individual is officially representing the community in public spaces.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainer, [@Yescrypt](https://github.com/Yescrypt), via
+reported to the project maintainer, [oultris](https://github.com/Yescrypt), via
 a private GitHub message. All complaints will be reviewed and investigated
 promptly and fairly.
 

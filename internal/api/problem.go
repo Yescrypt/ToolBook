@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 // Package api implements the /api/v1 HTTP handlers (SPEC §8).
 package api

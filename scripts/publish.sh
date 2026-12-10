@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # One command after adding tools or icons in the app:
 #   app data → repo data/ → validate → commit → CI (clean clone) → push → release.
@@ -12,31 +12,93 @@
 # Uncommitted code changes are committed first (you are asked for a message,
 # or pass -m "..."). web/AGENTS.md (written by `next dev`) is never committed.
 #
-# Usage: scripts/publish.sh [-y] [-m "commit message"] [vX.Y.Z]
+# Usage: scripts/publish.sh [-y] [--wait] [-m "commit message"] [vX.Y.Z]
 #   -y  don't ask before pushing   (default version: next patch)
+#   --wait  follow the GitHub release workflow through publication (requires gh)
 #   TOOLBOOK_DATA_DIR=...  app data dir (default: ~/.config/ToolBook)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 yes=0
+wait_for_release=0
 msg=""
+die() { echo "publish: $*" >&2; exit 1; }
 while [ $# -gt 0 ]; do
   case "$1" in
     -y) yes=1; shift ;;
-    -m) msg="${2:-}"; shift 2 ;;
+    --wait) wait_for_release=1; shift ;;
+    -m) [ $# -ge 2 ] && [ -n "$2" ] || die '-m requires a commit message'; msg="$2"; shift 2 ;;
+    -*) die "unknown option: $1" ;;
     *) break ;;
   esac
 done
+[ $# -le 1 ] || die "expected one release version"
+requested_version="${1:-}"
+version_pattern='^v[0-9]+\.[0-9]+\.[0-9]+$'
+[[ -z "$requested_version" || "$requested_version" =~ $version_pattern ]] || die "version must look like v1.2.3, got $requested_version"
 SRC="${TOOLBOOK_DATA_DIR:-$HOME/.config/ToolBook}"
 
-die() { echo "publish: $*" >&2; exit 1; }
 [ -f "$SRC/toolbook.db" ] || die "no ToolBook data in $SRC (set TOOLBOOK_DATA_DIR)"
 command -v sqlite3 >/dev/null || die "sqlite3 is needed (sudo apt install sqlite3)"
 [ "$(git branch --show-current)" = main ] || die "switch to the main branch first"
+
+repo="$(git remote get-url --push origin)"
+case "$repo" in
+  https://github.com/*) repo="${repo#https://github.com/}" ;;
+  git@github.com:*) repo="${repo#git@github.com:}" ;;
+  ssh://git@github.com/*) repo="${repo#ssh://git@github.com/}" ;;
+  *) repo="" ;;
+esac
+repo="${repo%.git}"
+if [ "$wait_for_release" = 1 ]; then
+  [ -n "$repo" ] || die "--wait requires a GitHub origin"
+  command -v gh >/dev/null || die "install GitHub CLI to use --wait"
+  gh repo view "$repo" --json nameWithOwner >/dev/null || die "connect GitHub CLI with gh auth login"
+fi
+
+wait_for_github() {
+  local version="$1" commit="$2" run_id="" release_url=""
+  echo "==> waiting for the GitHub release workflow for $version"
+  for ((attempt=0; attempt<36; attempt++)); do
+    if run_id=$(gh run list --repo "$repo" --workflow release.yml --event push --commit "$commit" \
+      --json databaseId,headBranch --jq ".[] | select(.headBranch == \"$version\") | .databaseId" | sed -n '1p') \
+      && [ -n "$run_id" ]; then
+      break
+    fi
+    sleep 5
+  done
+  [ -n "$run_id" ] || die "tag $version is on GitHub but its release workflow has not appeared"
+  gh run watch "$run_id" --repo "$repo" --exit-status || die "release workflow failed: https://github.com/$repo/actions/runs/$run_id"
+  release_url=$(gh release view "$version" --repo "$repo" --json url,isDraft --jq 'select(.isDraft | not) | .url')
+  [ -n "$release_url" ] || die "GitHub does not report a published release for $version"
+  echo "✔ Released $version — $release_url"
+}
+
+# Only the script's own release commit can be rolled back. Keep the staged
+# catalogue so the next attempt can include it and any further edits.
+undo_release() {
+  local commit="$1"
+  [ "$(git branch --show-current)" = main ] || die "switch back to main before retrying the release"
+  git diff --quiet "$commit" -- CHANGELOG.md && git diff --cached --quiet "$commit" -- CHANGELOG.md \
+    || die "CHANGELOG.md changed after preparing the release; preserve those edits before retrying"
+  git update-ref -m 'publish: reopen unpublished release' refs/heads/main "$(git rev-parse "$commit^1")" "$commit" \
+    || die "main moved since the release was prepared"
+  git restore --source=HEAD --staged --worktree -- CHANGELOG.md
+}
+
+echo "==> fetching main and tags"
+git fetch -q --tags origin main
+prepared_version="$(git log -1 --format='%(trailers:key=ToolBook-Release,valueonly)' HEAD)"
+if [[ "$prepared_version" =~ $version_pattern ]] && ! git merge-base --is-ancestor HEAD origin/main; then
+  echo "==> reopening the unpublished $prepared_version release"
+  undo_release "$(git rev-parse HEAD)"
+fi
+
 # Uncommitted code: tracked changes plus new files in the source folders.
+source_dirs=(.github assets ci cmd docs internal scripts schema web/e2e web/scripts web/src)
 pending="$(
   git status --porcelain --untracked-files=no -- . ':!data' ':!web/AGENTS.md'
-  git status --porcelain --untracked-files=all -- cmd internal web/src scripts schema ci | grep '^??' || true
+  git status --porcelain --untracked-files=all -- "${source_dirs[@]}" | grep '^??' || true
 )"
 if [ -n "$pending" ]; then
   echo "==> uncommitted changes:"
@@ -46,14 +108,14 @@ if [ -n "$pending" ]; then
     read -r -p "Commit message for these changes: " msg
     [ -n "$msg" ] || die "no commit message, stopped"
   fi
-  git add -- cmd internal web/src scripts schema ci
+  git add -- "${source_dirs[@]}"
   git commit -q -m "$msg" -- . ':!data' ':!web/AGENTS.md'
   echo "    committed: $msg"
 fi
 
-echo "==> pulling main"
+echo "==> rebasing on origin/main"
 # Keep local data edits for the release commit, including edits to tracked files.
-git pull -q --rebase --autostash origin main
+git rebase -q --autostash origin/main
 [ -z "$(git diff --name-only --diff-filter=U)" ] || die "resolve conflicts in the restored changes before publishing"
 
 echo "==> exporting from $SRC"
@@ -65,19 +127,33 @@ go run ./cmd/toolbook export --data-dir "$tmp" data
 go run ./cmd/toolbook validate data
 
 changes="$(git status --porcelain --untracked-files=all -- data)"
-new="$(grep -cE '^(\?\?|A.) data/(tools|workflows)/' <<<"$changes" || true)"
-icons="$(grep -c ' data/icons/' <<<"$changes" || true)"
-last="$(git tag -l 'v*' --sort=-v:refname | head -1)"
+last="$(git tag --merged origin/main --list 'v*' --sort=-v:refname | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found {print; found=1}')"
+[ -n "$last" ] || die "no previous release tag on origin/main"
 # Nothing new from the app and no commits since the last release: nothing to do.
-if [ -z "$changes" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse "$last^{commit}")" ]; then
+if [ -z "$changes" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse "$last^{commit}")" ] \
+  && [[ -z "$requested_version" || "$requested_version" = "$last" ]]; then
+  if [ "$wait_for_release" = 1 ]; then
+    wait_for_github "$last" "$(git rev-parse HEAD)"
+    exit 0
+  fi
   echo "Nothing new to publish (no app changes, no commits since $last)."; exit 0
 fi
-ver="${1:-$(awk -F. -v OFS=. '{$NF++; print}' <<<"$last")}"
-[[ "$ver" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "version must look like v1.2.3, got $ver"
+ver="${requested_version:-$(awk -F. -v OFS=. '{$NF++; print}' <<<"$last")}"
 git rev-parse -q --verify "refs/tags/$ver" >/dev/null && die "tag $ver already exists"
+new="$(
+  git diff --name-only --no-renames --diff-filter=A "$last" -- data/tools data/workflows
+  git ls-files --others --exclude-standard -- data/tools data/workflows
+)"
+icons="$(
+  git diff --name-only --no-renames "$last" -- data/icons
+  git ls-files --others --exclude-standard -- data/icons
+)"
+new="$(awk 'NF {n++} END {print n+0}' <<<"$new")"
+icons="$(awk 'NF {n++} END {print n+0}' <<<"$icons")"
 
 echo
-git status --short --untracked-files=all -- data | sed -n 1,40p
+git log --oneline origin/main..HEAD
+git status --short --untracked-files=all -- data
 echo "... $new new tools/workflows, $icons icon files changed; release $last → $ver"
 if [ "$yes" = 0 ]; then
   read -r -p "Commit, push and release $ver? [y/N] " a
@@ -97,18 +173,34 @@ open("CHANGELOG.md", "w", encoding="utf-8").write(s)
 PY
 
 git add -A data CHANGELOG.md
-git commit -q -m "chore: release $ver ($new new tools/workflows, $icons icons)" -- data CHANGELOG.md
-
-echo "==> CI checks on a clean clone"
-if ! scripts/ci-local.sh; then
-  git reset -q --soft HEAD~1
+if ! git commit -q -m "chore: release $ver ($new new tools/workflows, $icons icons)" \
+  -m "ToolBook-Release: $ver" -- data CHANGELOG.md; then
   cp "$tmp/CHANGELOG.md" CHANGELOG.md
   git add -- CHANGELOG.md
+  die "could not create the release commit"
+fi
+release_commit="$(git rev-parse HEAD)"
+
+echo "==> CI checks on a clean clone"
+if ! scripts/ci-local.sh "$release_commit"; then
+  undo_release "$release_commit"
   die "CI failed — release commit undone (changes are still staged); fix and run again"
 fi
 
-git tag "$ver"
-git push -q origin main
-git push -q origin "$ver"
+echo "==> pushing main and $ver together"
+if ! git push -q --atomic origin "$release_commit:refs/heads/main" "$release_commit:refs/tags/$ver"; then
+  if ! remote_tag="$(git ls-remote --refs origin "refs/tags/$ver" | awk '{print $1}')"; then
+    die "could not verify the push; run this command again after reconnecting"
+  fi
+  if [ "$remote_tag" != "$release_commit" ]; then
+    undo_release "$release_commit"
+    die "push rejected — release commit undone (changes are still staged); run again after fixing the push error"
+  fi
+fi
+git tag "$ver" "$release_commit"
 echo
-echo "✔ Released $ver — the build runs at https://github.com/Yescrypt/ToolBook/actions"
+if [ "$wait_for_release" = 1 ]; then
+  wait_for_github "$ver" "$release_commit"
+else
+  echo "✔ Pushed $ver — the GitHub release workflow builds the packages"
+fi

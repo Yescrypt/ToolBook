@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # Builds toolbook_<version>_<arch>.deb from an already built binary.
 # Usage: scripts/build-deb.sh <version> <arch: amd64|arm64> <binary> <outdir>
@@ -32,7 +32,7 @@ Version: ${VERSION}
 Section: utils
 Priority: optional
 Architecture: ${ARCH}
-Maintainer: Omadbek Xusanboyev (Yescrypt) <noreply@users.noreply.github.com>
+Maintainer: Omadbek Xusanboyev (oultris) <noreply@users.noreply.github.com>
 Homepage: https://github.com/Yescrypt/ToolBook
 Description: local, copy-only command reference for pentest and CLI tools
  ToolBook serves a searchable cheat-sheet of tool commands on 127.0.0.1.

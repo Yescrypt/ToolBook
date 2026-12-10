@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
@@ -43,6 +43,7 @@ interface View {
 
 const MIN_K = 0.25;
 const MAX_K = 2;
+const OVERVIEW_MAX_K = 1.08;
 
 function hueOf(i: number): number {
   return (i * 47 + 28) % 360;
@@ -71,9 +72,10 @@ export function MapPageClient() {
   const [q, setQ] = useState('');
   const [info, setInfo] = useState<Command | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const anchor = useRef<{ id: string; sx: number; sy: number } | null>(null);
   const focusId = useRef<string | null>(null);
-  const fitNext = useRef(true);
+  const autoFit = useRef(true);
   const viewRef = useRef(view);
   useEffect(() => {
     viewRef.current = view;
@@ -185,26 +187,43 @@ export function MapPageClient() {
 
   const fit = useCallback(() => {
     const box = boxRef.current;
-    if (!box) return;
-    const pad = 60;
+    const toolbar = toolbarRef.current;
+    if (!box || !toolbar || !box.clientWidth || !box.clientHeight) return;
+    const pad = 24;
+    const left = Math.min(128, Math.max(pad, box.clientWidth * 0.08));
+    const top = toolbar.offsetTop + toolbar.offsetHeight + 20;
+    const width = box.clientWidth - left - pad;
+    const height = box.clientHeight - top - pad;
     const k = Math.min(
-      1,
-      (box.clientWidth - pad) / lay.width,
-      (box.clientHeight - pad) / lay.height,
+      OVERVIEW_MAX_K,
+      Math.max(MIN_K, Math.min(width / lay.width, height / lay.height)),
     );
     setView({
-      k: Math.max(MIN_K, k),
-      x: pad / 2,
-      y: Math.max(90, (box.clientHeight - lay.height * k) / 2),
+      k,
+      x: left,
+      y: top + Math.max(0, (height - lay.height * k) / 2),
     });
   }, [lay.width, lay.height]);
+
+  // Cached sections can render before AppShell expands the canvas to full height.
+  // Refit when its size settles, until the user takes control of the view.
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const toolbar = toolbarRef.current;
+    if (!box || !toolbar) return;
+    const observer = new ResizeObserver(() => {
+      if (autoFit.current) fit();
+    });
+    observer.observe(box);
+    observer.observe(toolbar);
+    return () => observer.disconnect();
+  }, [fit]);
 
   // keep the clicked node where it was on screen, or center a searched node
   useLayoutEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    if (fitNext.current && lay.nodes.length > 1) {
-      fitNext.current = false;
+    if (autoFit.current) {
       fit();
       return;
     }
@@ -235,6 +254,7 @@ export function MapPageClient() {
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
+      autoFit.current = false;
       const rect = el.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
@@ -251,6 +271,7 @@ export function MapPageClient() {
   const zoomBy = (f: number) => {
     const box = boxRef.current;
     if (!box) return;
+    autoFit.current = false;
     const px = box.clientWidth / 2;
     const py = box.clientHeight / 2;
     setView((v) => {
@@ -269,7 +290,9 @@ export function MapPageClient() {
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const d = drag.current;
-    if (d) setView((v) => ({ ...v, x: d.vx + e.clientX - d.x, y: d.vy + e.clientY - d.y }));
+    if (!d) return;
+    autoFit.current = false;
+    setView((v) => ({ ...v, x: d.vx + e.clientX - d.x, y: d.vy + e.clientY - d.y }));
   };
   const onPointerUp = () => {
     drag.current = null;
@@ -326,6 +349,7 @@ export function MapPageClient() {
   );
 
   const toggle = (n: TNode) => {
+    autoFit.current = false;
     const v = viewRef.current;
     anchor.current = { id: n.id, sx: n.x * v.k + v.x, sy: n.y * v.k + v.y };
     setOpen((s) => {
@@ -340,6 +364,7 @@ export function MapPageClient() {
   };
 
   const reveal = async (tl: ToolListItem) => {
+    autoFit.current = false;
     setQ('');
     await Promise.all([
       toolsBySection[tl.section] ? null : loadSection(tl.section),
@@ -350,8 +375,8 @@ export function MapPageClient() {
   };
 
   const collapseAll = () => {
+    autoFit.current = true;
     setOpen(new Set());
-    fitNext.current = true;
   };
 
   async function copy(n: TNode) {
@@ -369,7 +394,10 @@ export function MapPageClient() {
 
   return (
     <div className="relative min-h-[420px] flex-1">
-      <div className="pointer-events-none absolute left-3 right-3 top-3 z-20 flex flex-wrap items-start gap-3">
+      <div
+        ref={toolbarRef}
+        className="pointer-events-none absolute left-3 right-3 top-3 z-20 flex flex-wrap items-start gap-3"
+      >
         <div className="pointer-events-auto min-w-0 rounded-xl border border-border bg-surface/80 px-3 py-2 backdrop-blur-md">
           <h1 className="text-base font-semibold leading-tight">{t('map.title')}</h1>
           <p className="max-w-md text-xs text-text-muted">{t('map.hint')}</p>
@@ -489,7 +517,10 @@ export function MapPageClient() {
           </aside>
         )}
 
-        <div className="absolute bottom-4 right-4 z-10 flex flex-col gap-1 rounded-lg border border-border bg-surface/90 p-1 backdrop-blur">
+        <div
+          data-node
+          className="absolute bottom-4 right-4 z-10 flex flex-col gap-1 rounded-lg border border-border bg-surface/90 p-1 backdrop-blur"
+        >
           <CtlBtn label={t('map.zoom_in')} onClick={() => zoomBy(1.25)} icon={<Plus size={15} />} />
           <CtlBtn
             label={t('map.zoom_out')}

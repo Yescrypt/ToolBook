@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 // Package version holds build-time version metadata and the authorship banner.
 package version
@@ -17,10 +17,10 @@ var (
 )
 
 // Author is the fixed authorship string required everywhere (SPEC §19).
-const Author = "Omadbek Xusanboyev / Yescrypt"
+const Author = "Omadbek Xusanboyev / oultris"
 
 // Banner returns the full version line, e.g.:
-// "ToolBook v0.1.0 (abc1234, 2026-11-30) — built by Omadbek Xusanboyev / Yescrypt".
+// "ToolBook v0.1.0 (abc1234, 2026-11-30) — built by Omadbek Xusanboyev / oultris".
 func Banner() string {
 	return fmt.Sprintf("ToolBook v%s (%s, %s) — built by %s", strings.TrimPrefix(Version, "v"), Commit, Date, Author)
 }

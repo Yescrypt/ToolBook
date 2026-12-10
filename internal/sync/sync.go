@@ -1,17 +1,16 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 // Package sync connects ToolBook to the user's GitHub account (device-code
-// login, token in the OS keyring) and does two things with it, through the
-// REST API only — no local git, so it works the same on Windows, macOS and
-// Linux:
+// login, token in the OS keyring). It uses the REST API so it works the same
+// on Windows, macOS and Linux:
 //
 //   - Backup/Restore: everything, local data and uploaded icons included, to
 //     a private repo in the user's own account (cloud.go).
 //   - Share (Run): the tools/workflows the user added or changed, to a fork
 //     of the upstream repo, opened as a pull request — never pushed to the
-//     upstream base branch. Private data never goes there: a fork of a
-//     public repo is always public.
+//     upstream base branch.
+//   - Note sharing: a single reviewed note on a separate pull request branch.
 package sync
 
 import (
@@ -83,30 +82,21 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	if cfg.Branch == "" {
 		cfg.Branch = "data-sync"
 	}
+	if cfg.Branch == cfg.Base || noteShareBranch(cfg.Branch) || noteShareBranch(cfg.Base) {
+		return fail(fmt.Errorf("choose a tools branch separate from the base and note branches"))
+	}
 	upOwner, upRepo, err := splitOwnerRepo(cfg.Upstream)
 	if err != nil {
 		return fail(err)
 	}
 
 	gh := newGithubClient(cfg.APIBase, cfg.Token)
-	login, err := gh.user(ctx)
+	owner, repo, err := shareHeadRepo(ctx, gh, upOwner, upRepo, cfg.Base)
 	if err != nil {
 		return fail(err)
 	}
-	// The upstream owner can't fork their own repo: the branch goes straight
-	// into it instead (still a PR, never a push to the base branch).
-	owner, repo := upOwner, upRepo
-	if !strings.EqualFold(login, upOwner) {
-		fork, err := gh.fork(ctx, upOwner, upRepo)
-		if err != nil {
-			return fail(fmt.Errorf("fork %s: %w", cfg.Upstream, err))
-		}
-		owner, repo = fork.Owner.Login, fork.Name
-		if _, err := waitRef(ctx, gh, owner, repo, cfg.Base); err != nil {
-			return fail(fmt.Errorf("your fork %s/%s is not ready yet, try again in a minute: %w", owner, repo, err))
-		}
-		// Bring the fork's base up to date; best-effort (a fork whose base the
-		// user changed by hand just keeps it — the PR branch starts from upstream).
+	if !strings.EqualFold(owner, upOwner) {
+		// Keep the fork's base up to date when GitHub can merge it cleanly.
 		_ = gh.call(ctx, "POST", repoPath(owner, repo)+"/merge-upstream", map[string]string{"branch": cfg.Base}, nil)
 	}
 
@@ -198,6 +188,25 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	res := Result{Status: StatusSuccess, CommitSHA: sha, PRURL: prURL, Counts: counts}
 	_ = st.InsertSyncLog(ctx, logEntry(started, res))
 	return res, nil
+}
+
+func shareHeadRepo(ctx context.Context, gh *githubClient, upOwner, upRepo, base string) (string, string, error) {
+	login, err := gh.user(ctx)
+	if err != nil {
+		return "", "", err
+	}
+	if strings.EqualFold(login, upOwner) {
+		return upOwner, upRepo, nil
+	}
+	fork, err := gh.fork(ctx, upOwner, upRepo)
+	if err != nil {
+		return "", "", fmt.Errorf("fork %s/%s: %w", upOwner, upRepo, err)
+	}
+	owner, repo := fork.Owner.Login, fork.Name
+	if _, err := waitRef(ctx, gh, owner, repo, base); err != nil {
+		return "", "", fmt.Errorf("your fork %s/%s is not ready yet, try again in a minute: %w", owner, repo, err)
+	}
+	return owner, repo, nil
 }
 
 // shareFiles renders the changed tools and workflows as repo files. An

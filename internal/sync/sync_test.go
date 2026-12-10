@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 package sync
 
@@ -30,14 +30,15 @@ import (
 // forks, refs, commits, trees, blobs, pulls, zipball) for Backup, Restore and
 // Run, with git's real blob ids so the "skip unchanged" logic is exercised.
 type fakeGit struct {
-	mu      stdsync.Mutex
-	login   string
-	repos   map[string]*fakeRepo // "owner/name"
-	blobs   map[string][]byte
-	trees   map[string]map[string]string // tree id → flat path → blob sha
-	commits map[string][2]string         // commit sha → {tree, parent}
-	pulls   []map[string]any
-	n       int
+	mu         stdsync.Mutex
+	login      string
+	repos      map[string]*fakeRepo // "owner/name"
+	blobs      map[string][]byte
+	trees      map[string]map[string]string // tree id → flat path → blob sha
+	commits    map[string][2]string         // commit sha → {tree, parent}
+	pulls      []map[string]any
+	failNextPR bool
+	n          int
 }
 
 type fakeRepo struct {
@@ -160,7 +161,12 @@ func (g *fakeGit) handle(w http.ResponseWriter, r *http.Request) {
 		rp.refs[name] = body["sha"].(string)
 		writeJSON(w, 200, map[string]string{})
 	case rest == "git/refs" && r.Method == http.MethodPost:
-		rp.refs[strings.TrimPrefix(body["ref"].(string), "refs/heads/")] = body["sha"].(string)
+		branch := strings.TrimPrefix(body["ref"].(string), "refs/heads/")
+		if rp.refs[branch] != "" {
+			writeJSON(w, 422, map[string]string{"message": "Reference already exists"})
+			return
+		}
+		rp.refs[branch] = body["sha"].(string)
 		writeJSON(w, 201, map[string]string{})
 	case strings.HasPrefix(rest, "git/commits/"):
 		c := g.commits[strings.TrimPrefix(rest, "git/commits/")]
@@ -213,10 +219,43 @@ func (g *fakeGit) handle(w http.ResponseWriter, r *http.Request) {
 		}
 		writeJSON(w, 200, open)
 	case rest == "pulls" && r.Method == http.MethodPost:
+		if g.failNextPR {
+			g.failNextPR = false
+			writeJSON(w, 502, map[string]string{"message": "temporary failure"})
+			return
+		}
 		pr := map[string]any{"number": len(g.pulls) + 1, "html_url": fmt.Sprintf("https://github.test/%s/pull/%d", full, len(g.pulls)+1),
 			"state": "open", "head": body["head"]}
 		g.pulls = append(g.pulls, pr)
 		writeJSON(w, 201, pr)
+	case strings.HasPrefix(rest, "compare/"):
+		base, head, _ := strings.Cut(strings.TrimPrefix(rest, "compare/"), "...")
+		forkOwner, branch, _ := strings.Cut(head, ":")
+		baseCommit := rp.refs[base]
+		headCommit := g.repos[forkOwner+"/"+parts[2]].refs[branch]
+		baseFiles := g.trees[g.commits[baseCommit][0]]
+		headFiles := g.trees[g.commits[headCommit][0]]
+		files := []map[string]string{}
+		for p, sha := range headFiles {
+			if baseFiles[p] == sha {
+				continue
+			}
+			status := "added"
+			if baseFiles[p] != "" {
+				status = "modified"
+			}
+			files = append(files, map[string]string{"filename": p, "sha": sha, "status": status})
+		}
+		for p := range baseFiles {
+			if headFiles[p] == "" {
+				files = append(files, map[string]string{"filename": p, "status": "removed"})
+			}
+		}
+		commits := 0
+		for commit := headCommit; commit != "" && commit != baseCommit; commit = g.commits[commit][1] {
+			commits++
+		}
+		writeJSON(w, 200, map[string]any{"total_commits": commits, "files": files})
 	case strings.HasPrefix(rest, "zipball/"):
 		var buf bytes.Buffer
 		zw := zip.NewWriter(&buf)

@@ -1,6 +1,6 @@
 #!/bin/sh
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # One-line installer for Linux and macOS:
 #
@@ -43,7 +43,7 @@ cat <<'ART'
 ART
 printf '%s' "$R"
 printf '  %sLocal, copy-only command reference for pentest & CLI tools%s\n' "$D" "$R"
-printf '  %sby Omadbek Xusanboyev / Yescrypt  ·  MIT  ·  authorized use only%s\n\n' "$D" "$R"
+printf '  %sby Omadbek Xusanboyev / oultris  ·  MIT  ·  authorized use only%s\n\n' "$D" "$R"
 
 case "$(uname -s)" in
   Linux)  OS=linux ;;

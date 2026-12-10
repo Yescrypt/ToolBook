@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
@@ -15,7 +15,7 @@ import {
 import { useI18n } from '@/lib/i18n';
 import { useAppVersion } from '@/hooks/useServerHealth';
 import { useSections } from '@/hooks/useTools';
-import { REPO_URL } from '@/lib/version';
+import { AUTHOR, REPO_URL } from '@/lib/version';
 import { Logo } from '@/components/Logo';
 import { CountUp } from '@/components/CountUp';
 import { SOCIAL_LINKS } from '@/components/SocialLinks';
@@ -134,7 +134,7 @@ export default function AboutPage() {
       <div className="mt-14 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <section className="rounded-xl border border-border bg-surface/60 p-5">
           <h2 className="tb-eyebrow">{t('about.made_by')}</h2>
-          <p className="mt-3 text-lg font-medium text-text">Omadbek Xusanboyev / Yescrypt</p>
+          <p className="mt-3 text-lg font-medium text-text">{AUTHOR}</p>
           <p className="mt-1 text-sm text-text-muted">{t('about.author_note')}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {SOCIAL_LINKS.map((l) => (

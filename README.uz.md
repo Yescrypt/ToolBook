@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 -->
 
 <img src="assets/banner.png" alt="ToolBook: pentest, bug bounty va CLI uchun oflayn buyruqlar kitobi" width="100%">
@@ -193,10 +193,10 @@ Yana: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Litsenziya
 
-[MIT](LICENSE) © 2026/2027 Omadbek Xusanboyev (Yescrypt). Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli.
+[MIT](LICENSE) © 2026/2027 Omadbek Xusanboyev (oultris). Simple Icons ikonlari CC0 litsenziyasida; brend belgilari o'z egalariga tegishli.
 
 ---
 
-Muallif: **Yescrypt** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/yescrypt) · [Telegram](https://t.me/Altroon_agent) · [Telegram kanal](https://t.me/CyberSecurityVakansiya)
+Muallif: **oultris** · [GitHub](https://github.com/Yescrypt) · [LinkedIn](https://www.linkedin.com/in/oultris) · [Telegram](https://t.me/Altroon_agent) · [Telegram kanal](https://t.me/CyberSecurityVakansiya)
 
 *Yorqin fikr, yorqin jamiyat.*

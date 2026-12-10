@@ -1,10 +1,15 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 package api_test
 
 import (
+	"net/http"
+	"strings"
 	"testing"
+
+	"github.com/Yescrypt/ToolBook/internal/server"
+	githubsync "github.com/Yescrypt/ToolBook/internal/sync"
 )
 
 func TestNotes(t *testing.T) {
@@ -93,5 +98,40 @@ func TestNotes(t *testing.T) {
 	}
 	if p := e.list("/api/v1/notes"); p.Total != 0 {
 		t.Errorf("after delete: total = %d", p.Total)
+	}
+}
+
+func TestNoteShareRequiresTheCurrentPublicPreview(t *testing.T) {
+	t.Parallel()
+	e := newEnvWith(t, func(cfg *server.Config) {
+		cfg.Sync = githubsync.NewService(cfg.Store, cfg.DataDir, nil)
+	})
+	note := map[string]any{"title": "Learning log", "body": "Reviewed text", "tags": []string{"private-tag"}}
+	var saved struct {
+		ID int64 `json:"id"`
+	}
+	if code, _ := e.do(http.MethodPost, "/api/v1/notes", note, &saved); code != http.StatusCreated || saved.ID != 1 {
+		t.Fatalf("create note: %d %+v", code, saved)
+	}
+	const shareURL = "/api/v1/notes/1/share"
+	var preview githubsync.NoteSharePreview
+	if code, _ := e.do(http.MethodGet, shareURL, nil, &preview); code != http.StatusOK {
+		t.Fatalf("preview status = %d", code)
+	}
+	if preview.Markdown != "# Learning log\n\nReviewed text\n" || strings.Contains(preview.Markdown, "private-tag") || preview.Revision == "" {
+		t.Fatalf("preview = %+v", preview)
+	}
+	if code, _ := e.do(http.MethodPost, shareURL, map[string]any{"revision": preview.Revision}, nil); code != http.StatusUnprocessableEntity {
+		t.Fatalf("request without public confirmation = %d", code)
+	}
+	note["body"] = "Edited after preview"
+	if code, _ := e.do(http.MethodPut, "/api/v1/notes/1", note, nil); code != http.StatusOK {
+		t.Fatalf("edit note: %d", code)
+	}
+	if code, _ := e.do(http.MethodPost, shareURL, map[string]any{"revision": preview.Revision, "confirm_public": true}, nil); code != http.StatusConflict {
+		t.Fatalf("request with stale preview = %d", code)
+	}
+	if code, _ := e.do(http.MethodGet, "/api/v1/notes/99999/share", nil, nil); code != http.StatusNotFound {
+		t.Fatalf("missing note preview = %d", code)
 	}
 }

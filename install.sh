@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # Builds ToolBook from source and installs the `toolbook` command.
 # Nothing is started unless you pass --run. Your data (~/.config/ToolBook) is never touched.
@@ -50,7 +50,7 @@ banner() {
 ART
   printf '%s' "$R"
   printf '  %sLocal, copy-only command reference for pentest & CLI tools%s\n' "$D" "$R"
-  printf '  %sby Omadbek Xusanboyev / Yescrypt  ·  MIT  ·  authorized use only%s\n\n' "$D" "$R"
+  printf '  %sby Omadbek Xusanboyev / oultris  ·  MIT  ·  authorized use only%s\n\n' "$D" "$R"
 }
 
 LOG="$(mktemp "${TMPDIR:-/tmp}/toolbook-install.XXXXXX")"

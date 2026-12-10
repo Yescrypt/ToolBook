@@ -1,5 +1,5 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # On a v* tag: build linux/macOS/windows binaries, a .deb per arch, a GitHub
 # Release with checksums, and publish the signed apt repository to gh-pages.
@@ -66,7 +66,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/* --generate-notes
+        run: |
+          publish_release() {
+            local state asset
+            if state=$(gh release view "$TAG" --json isDraft,assets \
+              --jq '(if .isDraft then "draft" else "published" end), .assets[].name' 2>/dev/null); then
+              if [ "${state%%$'\n'*}" = draft ]; then
+                gh release upload "$TAG" dist/* --clobber && gh release edit "$TAG" --draft=false
+                return
+              fi
+              for asset in dist/*; do
+                grep -Fxq -- "${asset##*/}" <<< "$state" || { echo "Published release is missing ${asset##*/}" >&2; return 1; }
+              done
+              return 0
+            fi
+            gh release create "$TAG" dist/* --verify-tag --generate-notes
+          }
+          for attempt in 1 2 3; do
+            if publish_release; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 5))"; fi
+          done
+          exit 1
       - name: Tools for the apt repository
         run: sudo apt-get update -qq && sudo apt-get install -y -qq apt-utils dpkg-dev
       - name: Publish apt repository (gh-pages)
@@ -84,7 +104,11 @@ jobs:
           bash scripts/make-apt-repo.sh pages/apt-in pages/apt "$APT_GPG_KEY_ID"
           cd pages
           git config user.name "toolbook-release"; git config user.email "noreply@users.noreply.github.com"
-          git add -A && git commit -m "apt: $TAG" && git push origin gh-pages
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "apt: $TAG"
+            git push origin gh-pages
+          fi
   docker:
     needs: release
     if: ${{ !cancelled() && (needs.release.result == 'success' || github.event_name == 'workflow_dispatch') }}

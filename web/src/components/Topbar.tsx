@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
@@ -7,7 +7,7 @@ import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Menu, Search } from 'lucide-react';
+import { Menu, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useSyncStatus } from '@/hooks/useSync';
 import { Input } from '@/components/ui/Input';
@@ -34,10 +34,21 @@ function SyncWarningDot() {
   );
 }
 
-export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
+export function Topbar({
+  drawerOpen,
+  onMenuClick,
+  sidebarCollapsed,
+  onSidebarToggle,
+}: {
+  drawerOpen: boolean;
+  onMenuClick: () => void;
+  sidebarCollapsed: boolean;
+  onSidebarToggle: () => void;
+}) {
   const { t } = useI18n();
   const router = useRouter();
   const [value, setValue] = useState('');
+  const SidebarIcon = sidebarCollapsed ? PanelLeftOpen : PanelLeftClose;
 
   function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter' && value.trim() !== '') {
@@ -49,9 +60,28 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
 
   return (
     <header className="flex h-(--topbar-height) items-center gap-2 border-b border-border bg-bg/75 px-3 backdrop-blur-md sm:gap-3 sm:px-5">
-      <IconButton aria-label={t('sidebar.toggle_open')} onClick={onMenuClick} className="lg:hidden">
-        <Menu size={20} />
-      </IconButton>
+      <div className="shrink-0 lg:hidden">
+        <IconButton
+          type="button"
+          aria-label={t('sidebar.toggle_open')}
+          aria-expanded={drawerOpen}
+          onClick={onMenuClick}
+        >
+          <Menu size={20} aria-hidden="true" />
+        </IconButton>
+      </div>
+      <div className="hidden shrink-0 lg:block">
+        <IconButton
+          type="button"
+          size="sm"
+          aria-label={t(sidebarCollapsed ? 'sidebar.expand' : 'sidebar.collapse')}
+          aria-controls="desktop-sidebar"
+          aria-expanded={!sidebarCollapsed}
+          onClick={onSidebarToggle}
+        >
+          <SidebarIcon size={18} aria-hidden="true" />
+        </IconButton>
+      </div>
       <div className="relative min-w-0 flex-1">
         <Search
           size={16}

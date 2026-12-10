@@ -4,6 +4,18 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- ClamAV for file scanning, ShellCheck for static shell analysis, and Skopeo for container image inspection. Each includes installation options and practical commands.
+- Expanded the Syft, Grype, OSV-Scanner, inotifywait and hostnamectl command references.
+- Saved notes stay local by default. A reviewed note can be shared as its own public GitHub pull request. Settings → Help explains note and tool contributions.
+- Added a top-bar sidebar toggle and a draggable sidebar edge. The selected sidebar width is restored on reload.
+
+### Fixed
+- Included the missing icons for the 0.1.18 tools and bundled the library icons in Docker builds.
+- Updated the author alias and LinkedIn profile to oultris.
+- The map fits the available canvas when it opens and preserves a manually adjusted view.
+- The publisher includes new browser tests, pushes `main` and the release tag atomically and can wait for GitHub to publish the packages.
+
 ## [0.1.18] - 2026-12-10
 
 ### Library
@@ -134,7 +146,7 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 - Sidebar section order: Essentials first, then Recon & OSINT, Scanning & Web, Attack & passwords, Network & Windows, Analysis & AI; "All tools" moved to the bottom of the list.
 
 ### Changed
-- Author name is now Omadbek Xusanboyev (Yescrypt) everywhere: source headers, LICENSE, the app footer and About page, installers, the .deb maintainer field and the built-in commands.
+- Author name is now Omadbek Xusanboyev (oultris) everywhere: source headers, LICENSE, the app footer and About page, installers, the .deb maintainer field and the built-in commands.
 - README: a one-line hook at the top, and the numbers and contents table now include the Linux section (389 tools, 7,700+ commands, 16 sections).
 - The intro is now a ~6-second motion piece with no buttons, played each time ToolBook opens (once per tab session): a counting loader, the pentest phases in giant type over streaming commands, the logo and name with the authorized-use line, then a curtain split into the app. Click or any key skips it; reduced motion turns it off. The language is chosen in the header toggle.
 

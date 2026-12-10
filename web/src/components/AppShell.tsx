@@ -1,12 +1,13 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { BleedContext } from '@/lib/bleed';
+import { SIDEBAR_STORAGE_KEY } from '@/lib/theme';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
 import { useServerHealth } from '@/hooks/useServerHealth';
 import { Drawer } from '@/components/ui/Drawer';
@@ -25,19 +26,37 @@ export function AppShell({ children }: { children: ReactNode }) {
   // the top bar, edge to edge, no footer — they ask for it via useBleed().
   const [bleed, setBleed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const { shortcutsOpen, setShortcutsOpen } = useKeyboardShortcuts();
   const { unreachable } = useServerHealth();
+
+  useEffect(() => {
+    // The theme script restores the saved sidebar width before hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSidebarCollapsed(document.documentElement.dataset.sidebar === 'collapsed');
+  }, []);
+
+  function changeSidebar(collapsed: boolean) {
+    setSidebarCollapsed(collapsed);
+    if (collapsed) document.documentElement.dataset.sidebar = 'collapsed';
+    else delete document.documentElement.dataset.sidebar;
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? 'collapsed' : 'expanded');
+    } catch {
+      // Keep the in-page controls usable when storage is unavailable.
+    }
+  }
 
   return (
     <div className="relative flex min-h-screen">
       <WhatsNew />
       <div className="tb-glow print:hidden" aria-hidden="true" />
       <div className="contents print:hidden">
-        <Sidebar />
+        <Sidebar collapsed={sidebarCollapsed} onCollapsedChange={changeSidebar} />
       </div>
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title={t('app.name')}>
         <div className="flex h-full flex-col">
-          <SidebarContent />
+          <SidebarContent onNavigate={() => setDrawerOpen(false)} />
           <div className="mt-3 border-t border-border pt-3 sm:hidden">
             <LangToggle />
           </div>
@@ -47,7 +66,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           inside their own box instead of pushing the whole page sideways. */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col overflow-x-clip">
         <div className="sticky top-0 z-30 print:hidden">
-          <Topbar onMenuClick={() => setDrawerOpen(true)} />
+          <Topbar
+            drawerOpen={drawerOpen}
+            onMenuClick={() => setDrawerOpen(!drawerOpen)}
+            sidebarCollapsed={sidebarCollapsed}
+            onSidebarToggle={() => changeSidebar(!sidebarCollapsed)}
+          />
         </div>
         <UpdateBanner />
         <BackupReminder />

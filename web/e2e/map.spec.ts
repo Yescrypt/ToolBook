@@ -1,0 +1,42 @@
+// ToolBook — https://github.com/Yescrypt/ToolBook
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
+
+import { expect, test } from './fixtures';
+
+test.use({ reducedMotion: 'reduce' });
+
+test('map fits the full canvas when navigating from the dashboard', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 960 });
+  await page.goto('/');
+  // The dashboard has already fetched the sections before the map mounts.
+  await expect(page.locator('a[href^="/section"]').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Map', exact: true }).click();
+
+  const canvas = page.locator('.tb-map');
+  const sections = canvas.locator('[role="button"][data-node]').filter({
+    hasNotText: /^ToolBook$/,
+  });
+  const sectionWidth = async () => (await sections.first().boundingBox())?.width ?? 0;
+  const afterLayout = () => page.evaluate(() => new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+  await expect(sections.first()).toBeVisible();
+  await afterLayout();
+  await expect.poll(sectionWidth).toBeGreaterThan(220);
+
+  await page.setViewportSize({ width: 430, height: 820 });
+  await expect.poll(sectionWidth).toBeLessThan(205);
+  await expect.poll(async () => {
+    const bounds = await canvas.boundingBox();
+    const last = await sections.last().boundingBox();
+    return !!bounds && !!last && last.y + last.height <= bounds.y + bounds.height;
+  }).toBe(true);
+
+  const compactWidth = await sectionWidth();
+  await canvas.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  await expect.poll(sectionWidth).toBeCloseTo(compactWidth * 1.25, 0);
+
+  await page.setViewportSize({ width: 1920, height: 960 });
+  await afterLayout();
+  await expect.poll(sectionWidth).toBeCloseTo(compactWidth * 1.25, 0);
+});

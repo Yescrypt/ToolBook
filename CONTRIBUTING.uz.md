@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 -->
 
 # ToolBook'ga hissa qo'shish
@@ -25,7 +25,7 @@ uchun bu hujjat avval shu haqida.
    oldin har bir xatoni tuzating — xuddi shu tekshiruv CI'da ham ishlaydi va merge'ni to'xtatadi.
 4. **Pull Request** oching (`main`'ga) va shablondagi checklist'ni to'ldiring.
 5. CI (`data-validate.yml`) validatorni qayta ishga tushiradi va har bir muammoni diff'ning o'zida
-   annotation sifatida ko'rsatadi. Repo egasi ([@Yescrypt](https://github.com/Yescrypt)) ko'rib
+   annotation sifatida ko'rsatadi. Repo egasi ([oultris](https://github.com/Yescrypt)) ko'rib
    chiqadi va qo'lda merge qiladi — `main`'ga hech narsa avtomatik tushmaydi.
 
 ## Format

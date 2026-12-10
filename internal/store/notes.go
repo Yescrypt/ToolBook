@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 package store
 
@@ -18,7 +18,7 @@ const tagSep = "\x1e"
 
 // NoteRow is one saved note: a free-form personal knowledge base entry
 // (snippet, finding, idea) kept for later retrieval, optionally tagged.
-// Local-only — see migrations/0002_notes.sql.
+// Saved locally. Public sharing exports only the selected title and body.
 type NoteRow struct {
 	ID      int64    `json:"id"`
 	Title   string   `json:"title"`

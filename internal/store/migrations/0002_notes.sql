@@ -1,5 +1,5 @@
 -- ToolBook — https://github.com/Yescrypt/ToolBook
--- Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+-- Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 -- Notes: a free-form personal knowledge base (snippets, findings, ideas) —
 -- local-only, like favorites/history/targets (never synced, only ever

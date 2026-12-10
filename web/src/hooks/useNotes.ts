@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiDelete, apiGet, apiPost, apiPut, toQuery } from '@/lib/api';
@@ -14,6 +14,18 @@ export interface NoteInput {
   title: string;
   body: string;
   tags: string[];
+}
+
+interface NoteSharePreview {
+  markdown: string;
+  upstream: string;
+  base: string;
+  revision: string;
+}
+
+interface NoteShareResult {
+  pr_url?: string;
+  already_published: boolean;
 }
 
 function notesKey(filters: NoteFilters) {
@@ -72,5 +84,21 @@ export function useDeleteNote() {
   return useMutation({
     mutationFn: (id: number) => apiDelete(`/notes/${id}`),
     onSuccess: () => invalidateNoteQueries(qc),
+  });
+}
+
+export function useNoteSharePreview(id: number) {
+  return useQuery({
+    queryKey: ['note-share-preview', id],
+    queryFn: () => apiGet<NoteSharePreview>(`/notes/${id}/share`),
+    gcTime: 0,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export function useShareNote(id: number) {
+  return useMutation({
+    mutationFn: (revision: string) =>
+      apiPost<NoteShareResult>(`/notes/${id}/share`, { revision, confirm_public: true }),
   });
 }

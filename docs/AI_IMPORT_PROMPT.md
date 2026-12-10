@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 -->
 
 # AI uchun import prompti / AI import prompt
@@ -142,4 +142,4 @@ FORMAT:
 
 Wireshark filtrlari rasmidan shu prompt bilan olingan natija: [`data/tools/wireshark.json`](../data/tools/wireshark.json).
 
-*ToolBook — built by Omadbek Xusanboyev / Yescrypt. MIT License.*
+*ToolBook — built by Omadbek Xusanboyev / oultris. MIT License.*

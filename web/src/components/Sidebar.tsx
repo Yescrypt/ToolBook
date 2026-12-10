@@ -1,9 +1,9 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Logo } from './Logo';
@@ -25,7 +25,6 @@ import type { LucideIcon } from 'lucide-react';
 import { DownloadLinks } from './DownloadLinks';
 import { SocialLinks } from './SocialLinks';
 import { useI18n } from '@/lib/i18n';
-import { SIDEBAR_STORAGE_KEY } from '@/lib/theme';
 import { useSections, useTools } from '@/hooks/useTools';
 import { SECTION_ICONS, groupSections, sectionHref } from './sectionIcons';
 
@@ -40,11 +39,6 @@ const LIBRARY_NAV = [
 ] as const;
 
 const tint = (hue: number) => `hsl(${hue} 72% 64%)`;
-
-/** The desktop sidebar is collapsed to the icon rail (attribute set on <html>). */
-function railMode(): boolean {
-  return document.documentElement.getAttribute('data-sidebar') === 'collapsed';
-}
 
 function stripSlash(p: string): string {
   return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
@@ -83,22 +77,22 @@ function NavItem({
         href={href}
         title={label}
         data-tip={label}
-        onClick={onNavigate}
+        onNavigate={onNavigate}
         aria-current={active ? 'page' : undefined}
         className={clsx(
           'tb-sidebar-item group relative flex items-center gap-3 rounded-full border text-sm transition-colors duration-200',
           branch ? 'px-3 py-1.5' : 'px-3 py-2',
           active
-            ? 'border-border bg-surface-2/90 text-text shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent),0_0_18px_-6px_var(--item-glow,transparent)]'
+            ? 'bg-surface-2/90 text-text'
             : 'border-transparent text-text-muted hover:bg-surface-2/60 hover:text-text',
         )}
-        style={{ ['--item-glow' as string]: color }}
+        style={{ ['--item-accent' as string]: color }}
       >
         {branch ? (
           <span
             aria-hidden="true"
             className="h-2 w-2 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-125"
-            style={{ background: color, boxShadow: active ? `0 0 8px ${color}` : undefined }}
+            style={{ background: color }}
           />
         ) : (
           Icon && (
@@ -192,7 +186,14 @@ function SidebarGroup({
   );
 }
 
-function NavList({ path, section }: { path: string; section: string | null }) {
+type SidebarNavigation = { collapsed?: boolean; onNavigate?: () => void };
+
+function NavList({
+  path,
+  section,
+  collapsed = false,
+  onNavigate,
+}: SidebarNavigation & { path: string; section: string | null }) {
   const { t, lang } = useI18n();
   const { data: sections } = useSections();
   const { data: all } = useTools('', '', 1);
@@ -204,17 +205,18 @@ function NavList({ path, section }: { path: string; section: string | null }) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   useEffect(() => {
     // in the collapsed rail an open group is a flyout, so it must not pop open on its own
-    if (activeGroup && !railMode())
+    if (collapsed || activeGroup)
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setOpenGroup(activeGroup);
-  }, [activeGroup]);
+      setOpenGroup(collapsed ? null : activeGroup);
+  }, [activeGroup, collapsed]);
   useEffect(() => {
+    if (!collapsed) return;
     // rail flyouts close on a click outside them or on Escape
     function onDown(e: MouseEvent) {
-      if (railMode() && !(e.target as Element).closest?.('.tb-group')) setOpenGroup(null);
+      if (!(e.target as Element).closest?.('.tb-sidebar .tb-group')) setOpenGroup(null);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape' && railMode()) setOpenGroup(null);
+      if (e.key === 'Escape') setOpenGroup(null);
     }
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);
@@ -222,12 +224,18 @@ function NavList({ path, section }: { path: string; section: string | null }) {
       document.removeEventListener('mousedown', onDown);
       document.removeEventListener('keydown', onKey);
     };
-  }, []);
+  }, [collapsed]);
+
+  function navigate() {
+    if (collapsed) setOpenGroup(null);
+    onNavigate?.();
+  }
 
   return (
     <>
       <p className="tb-sidebar-label tb-eyebrow mt-2 mb-1 px-3">{t('sidebar.sections')}</p>
       <NavItem
+        onNavigate={navigate}
         href={sectionHref('all')}
         icon={LayoutGrid}
         label={t('sidebar.all')}
@@ -250,7 +258,7 @@ function NavList({ path, section }: { path: string; section: string | null }) {
         >
           {items.map((s, i) => (
             <NavItem
-              onNavigate={() => railMode() && setOpenGroup(null)}
+              onNavigate={navigate}
               key={s.slug}
               href={sectionHref(s.slug)}
               label={lang === 'en' ? s.en : s.uz}
@@ -265,6 +273,7 @@ function NavList({ path, section }: { path: string; section: string | null }) {
       <p className="tb-sidebar-label tb-eyebrow mt-5 mb-1 px-3">{t('sidebar.library')}</p>
       {LIBRARY_NAV.map(({ href, icon, key, hue }) => (
         <NavItem
+          onNavigate={navigate}
           key={href}
           href={href}
           icon={icon}
@@ -277,17 +286,18 @@ function NavList({ path, section }: { path: string; section: string | null }) {
   );
 }
 
-function NavListWithParams() {
+function NavListWithParams(props: SidebarNavigation) {
   const path = stripSlash(usePathname() ?? '/');
   const section = useSearchParams()?.get('s') ?? null;
-  return <NavList path={path} section={section} />;
+  return <NavList path={path} section={section} {...props} />;
 }
 
-function Brand() {
+function Brand({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useI18n();
   return (
     <Link
       href="/"
+      onNavigate={onNavigate}
       title={t('app.name')}
       className="tb-sidebar-item mb-4 flex items-center gap-3 px-3 py-1"
     >
@@ -300,7 +310,7 @@ function Brand() {
   );
 }
 
-export function SidebarContent() {
+export function SidebarContent(props: SidebarNavigation) {
   const { t } = useI18n();
   const path = stripSlash(usePathname() ?? '/');
   return (
@@ -308,63 +318,80 @@ export function SidebarContent() {
       aria-label={t('app.name')}
       className="tb-scroll flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden"
     >
-      <Brand />
-      <Suspense fallback={<NavList path={path} section={null} />}>
-        <NavListWithParams />
+      <Brand onNavigate={props.onNavigate} />
+      <Suspense fallback={<NavList path={path} section={null} {...props} />}>
+        <NavListWithParams {...props} />
       </Suspense>
     </nav>
   );
 }
 
-function CollapseToggle() {
+type SidebarControls = { collapsed: boolean; onCollapsedChange: (collapsed: boolean) => void };
+
+function SidebarEdge({ collapsed, onCollapsedChange }: SidebarControls) {
   const { t } = useI18n();
-  const [collapsed, setCollapsed] = useState(false);
-
-  useEffect(() => {
-    // Syncs with the attribute the inline init script already applied.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCollapsed(document.documentElement.getAttribute('data-sidebar') === 'collapsed');
-  }, []);
-
-  function toggle() {
-    const next = !collapsed;
-    setCollapsed(next);
-    const root = document.documentElement;
-    if (next) root.setAttribute('data-sidebar', 'collapsed');
-    else root.removeAttribute('data-sidebar');
-    try {
-      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, next ? 'collapsed' : 'expanded');
-    } catch {
-      // storage unavailable (private mode) — the toggle still works for this page
-    }
-  }
-
+  const start = useRef<number | null>(null);
+  const dragged = useRef(false);
   const label = t(collapsed ? 'sidebar.expand' : 'sidebar.collapse');
-  const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
   return (
     <button
       type="button"
-      onClick={toggle}
+      className="tb-sidebar-edge"
+      aria-controls="desktop-sidebar"
       aria-expanded={!collapsed}
       aria-label={label}
       title={label}
-      className="tb-sidebar-item mt-2 flex items-center gap-3 rounded-md px-3 py-2 text-sm text-text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
-    >
-      <Icon size={18} aria-hidden="true" className="shrink-0" />
-      <span className="tb-sidebar-label">{label}</span>
-    </button>
+      onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        start.current = event.clientX;
+        dragged.current = false;
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onPointerUp={(event) => {
+        if (!event.isPrimary || start.current === null) return;
+        const distance = event.clientX - start.current;
+        start.current = null;
+        dragged.current = Math.abs(distance) >= 32;
+        if (collapsed ? distance >= 32 : distance <= -32) onCollapsedChange(!collapsed);
+      }}
+      onPointerCancel={() => {
+        start.current = null;
+      }}
+      onClick={(event) => {
+        if (event.detail === 0 || !dragged.current) onCollapsedChange(!collapsed);
+        dragged.current = false;
+      }}
+    />
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ collapsed, onCollapsedChange }: SidebarControls) {
+  const { t } = useI18n();
+  const label = t(collapsed ? 'sidebar.expand' : 'sidebar.collapse');
+  const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
   return (
-    <aside className="tb-sidebar tb-slide-in tb-card sticky top-0 z-20 hidden h-screen shrink-0 flex-col border-r border-border bg-surface/80 p-3 backdrop-blur-md lg:flex">
-      <SidebarContent />
+    <aside
+      id="desktop-sidebar"
+      className="tb-sidebar tb-slide-in sticky top-0 z-40 hidden h-screen shrink-0 flex-col border-r border-border bg-surface p-3 lg:flex"
+    >
+      <SidebarContent collapsed={collapsed} />
       <div className="border-t border-border pt-1">
         <DownloadLinks />
         <SocialLinks />
-        <CollapseToggle />
+        <button
+          type="button"
+          onClick={() => onCollapsedChange(!collapsed)}
+          aria-controls="desktop-sidebar"
+          aria-expanded={!collapsed}
+          aria-label={label}
+          title={label}
+          className="tb-sidebar-item mt-2 flex items-center gap-3 rounded-md px-3 py-2 text-sm text-text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+        >
+          <Icon size={18} aria-hidden="true" className="shrink-0" />
+          <span className="tb-sidebar-label">{label}</span>
+        </button>
       </div>
+      <SidebarEdge collapsed={collapsed} onCollapsedChange={onCollapsedChange} />
     </aside>
   );
 }

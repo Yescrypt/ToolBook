@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 package sync
 
@@ -33,6 +33,7 @@ type Service struct {
 
 	mu            sync.Mutex
 	sharing       bool
+	sharingNote   bool
 	backingUp     bool
 	device        *DeviceCode
 	deviceErr     string

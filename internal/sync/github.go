@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 package sync
 
@@ -181,10 +181,14 @@ func (c *githubClient) setRef(ctx context.Context, owner, repo, branch, sha stri
 	err := c.call(ctx, http.MethodPatch, repoPath(owner, repo)+"/git/refs/heads/"+url.PathEscape(branch),
 		map[string]any{"sha": sha, "force": force}, nil)
 	if errors.Is(err, errNotFound) || (err != nil && isUnprocessable(err)) {
-		return c.call(ctx, http.MethodPost, repoPath(owner, repo)+"/git/refs",
-			map[string]any{"ref": "refs/heads/" + branch, "sha": sha}, nil)
+		return c.createRef(ctx, owner, repo, branch, sha)
 	}
 	return err
+}
+
+func (c *githubClient) createRef(ctx context.Context, owner, repo, branch, sha string) error {
+	return c.call(ctx, http.MethodPost, repoPath(owner, repo)+"/git/refs",
+		map[string]any{"ref": "refs/heads/" + branch, "sha": sha}, nil)
 }
 
 func isUnprocessable(err error) bool {

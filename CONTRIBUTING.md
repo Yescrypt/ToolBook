@@ -1,6 +1,6 @@
 <!--
   ToolBook — https://github.com/Yescrypt/ToolBook
-  Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+  Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 -->
 
 # Contributing to ToolBook
@@ -24,7 +24,7 @@ since that's most people's path in.
    it reports before opening the PR — the same checks run in CI and block merges.
 4. Open a **Pull Request** against `main` and fill in the template's checklist.
 5. CI (`data-validate.yml`) re-runs the validator and annotates any problem directly on the diff.
-   The repo owner ([@Yescrypt](https://github.com/Yescrypt)) reviews and merges by hand — nothing
+   The repo owner ([oultris](https://github.com/Yescrypt)) reviews and merges by hand — nothing
    merges into `main` automatically.
 
 ## Format

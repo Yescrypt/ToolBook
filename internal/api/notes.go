@@ -1,20 +1,22 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 package api
 
 import (
+	"context"
 	"errors"
 	"log/slog"
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/store"
+	"github.com/Yescrypt/ToolBook/internal/sync"
 )
 
-// RegisterNoteRoutes registers the Notes endpoints: a free-form personal
-// knowledge base, local-only like favorites/history/targets.
+// RegisterNoteRoutes registers local Notes and the explicit, per-note share action.
 func RegisterNoteRoutes(mux *http.ServeMux, deps *Deps) {
 	mux.HandleFunc("GET /api/v1/notes", deps.handleListNotes)
 	mux.HandleFunc("POST /api/v1/notes", deps.handleCreateNote)
@@ -22,6 +24,64 @@ func RegisterNoteRoutes(mux *http.ServeMux, deps *Deps) {
 	mux.HandleFunc("GET /api/v1/notes/{id}", deps.handleGetNote)
 	mux.HandleFunc("PUT /api/v1/notes/{id}", deps.handleUpdateNote)
 	mux.HandleFunc("DELETE /api/v1/notes/{id}", deps.handleDeleteNote)
+	mux.HandleFunc("GET /api/v1/notes/{id}/share", deps.handleNoteSharePreview)
+	mux.HandleFunc("POST /api/v1/notes/{id}/share", deps.handleShareNote)
+}
+
+func (d *Deps) handleNoteSharePreview(w http.ResponseWriter, r *http.Request) {
+	id, ok := noteID(r)
+	if !ok {
+		BadRequest(w, "invalid note id")
+		return
+	}
+	if !d.requireSync(w) {
+		return
+	}
+	preview, err := d.Sync.PreviewNoteShare(r.Context(), id)
+	if err != nil {
+		noteFail(w, r, err)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	WriteJSON(w, http.StatusOK, preview)
+}
+
+func (d *Deps) handleShareNote(w http.ResponseWriter, r *http.Request) {
+	id, ok := noteID(r)
+	if !ok {
+		BadRequest(w, "invalid note id")
+		return
+	}
+	var req struct {
+		Revision      string `json:"revision"`
+		ConfirmPublic bool   `json:"confirm_public"`
+	}
+	if !DecodeJSON(w, r, &req) {
+		return
+	}
+	if !req.ConfirmPublic || req.Revision == "" {
+		ValidationFailed(w, FieldError{Field: "confirm_public", Code: "required", Message: "review the note and confirm public sharing"})
+		return
+	}
+	if !d.requireSync(w) {
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 45*time.Second)
+	defer cancel()
+	result, err := d.Sync.ShareNote(ctx, id, req.Revision)
+	switch {
+	case err == nil:
+		WriteJSON(w, http.StatusOK, result)
+	case errors.Is(err, store.ErrNotFound):
+		NotFound(w, "note not found")
+	case errors.Is(err, sync.ErrNotePreviewChanged), errors.Is(err, sync.ErrNoteShareBusy), errors.Is(err, sync.ErrNoteShareBase):
+		Conflict(w, err.Error())
+	case errors.Is(err, sync.ErrNoToken), errors.Is(err, sync.ErrUnauthorized):
+		Conflict(w, "connect GitHub in Settings first")
+	default:
+		slog.ErrorContext(r.Context(), "github note share", "err", err)
+		BadGateway(w, "GitHub could not finish sharing this note. Try the same preview again to resume.")
+	}
 }
 
 func noteFail(w http.ResponseWriter, r *http.Request, err error) {

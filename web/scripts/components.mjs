@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 // Writes web/out/components.json: { "<npm package>": "<installed version>" }
 // for the runtime dependencies that ship inside the UI (devDependencies don't).

@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 import Link from 'next/link';
 import { ExternalLink, FileJson, FolderGit2, Pencil, Plus, Printer } from 'lucide-react';

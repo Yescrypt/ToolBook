@@ -1,11 +1,11 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { List, Network, Search, StickyNote, Pencil, Trash2 } from 'lucide-react';
+import { GitPullRequest, List, Network, Search, StickyNote, Pencil, Trash2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import {
   useNotes,
@@ -29,6 +29,7 @@ import { TagChip } from '@/components/ui/TagChip';
 import { Modal } from '@/components/ui/Modal';
 import { Drawer } from '@/components/ui/Drawer';
 import { NotesGraph } from './NotesGraph';
+import { NoteShareDialog } from './NoteShareDialog';
 
 type Draft = { id: number | null; title: string; body: string; tags: string[] };
 type ViewMode = 'list' | 'graph';
@@ -42,6 +43,7 @@ export function NotesPageClient() {
   const [activeTag, setActiveTag] = useState<string | undefined>(undefined);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [toDelete, setToDelete] = useState<Note | null>(null);
+  const [toShare, setToShare] = useState<number | null>(null);
   const [view, setView] = useState<ViewMode>('list');
 
   // Reads after mount, deliberately: unknown at prerender time (SPEC's
@@ -261,9 +263,16 @@ export function NotesPageClient() {
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="min-w-0 truncate font-medium text-text">{n.title}</h3>
-                <div className="flex shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                <div className="flex shrink-0 gap-1 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
                   <IconButton aria-label={t('notes.edit')} size="sm" onClick={() => openEdit(n)}>
                     <Pencil size={14} />
+                  </IconButton>
+                  <IconButton
+                    aria-label={t('notes.share')}
+                    size="sm"
+                    onClick={() => setToShare(n.id)}
+                  >
+                    <GitPullRequest size={14} aria-hidden="true" />
                   </IconButton>
                   <IconButton
                     aria-label={t('notes.delete')}
@@ -360,6 +369,10 @@ export function NotesPageClient() {
           </div>
         )}
       </Drawer>
+
+      {toShare !== null && (
+        <NoteShareDialog id={toShare} onClose={() => setToShare(null)} />
+      )}
 
       <Modal
         open={toDelete !== null}

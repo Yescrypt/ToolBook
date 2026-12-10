@@ -1,5 +1,5 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # One-line installer for Windows (PowerShell 5.1 or 7):
 #
@@ -37,7 +37,7 @@ function Install-ToolBook {
     Write-Host '  | | (_) | (_) | | |_) | (_) | (_) |   < ' -ForegroundColor Magenta
     Write-Host '  |_|\___/ \___/|_|____/ \___/ \___/|_|\_\' -ForegroundColor Magenta
     Write-Host '  Local, copy-only command reference for pentest & CLI tools' -ForegroundColor DarkGray
-    Write-Host '  by Omadbek Xusanboyev / Yescrypt  -  MIT  -  authorized use only' -ForegroundColor DarkGray
+    Write-Host '  by Omadbek Xusanboyev / oultris  -  MIT  -  authorized use only' -ForegroundColor DarkGray
     Write-Host ''
 
     if ($isExe -and -not [Environment]::Is64BitOperatingSystem) {

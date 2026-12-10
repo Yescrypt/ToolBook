@@ -1,5 +1,5 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
-# Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+# Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
 # Build:  docker build -t toolbook .
 # Run:    docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data toolbook
@@ -24,8 +24,9 @@ RUN go mod download
 COPY . .
 COPY --from=web /src/web/out/ internal/app/webout/
 COPY --from=web /src/internal/icons/simpleicons/ internal/icons/simpleicons/
-RUN mkdir -p internal/coredata/files/tools internal/coredata/files/workflows \
+RUN mkdir -p internal/coredata/files/tools internal/coredata/files/workflows internal/coredata/files/icons \
  && cp data/tools/*.json internal/coredata/files/tools/ \
+ && cp data/icons/* internal/coredata/files/icons/ \
  && (cp data/workflows/*.json internal/coredata/files/workflows/ 2>/dev/null || true)
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /toolbook ./cmd/toolbook
 

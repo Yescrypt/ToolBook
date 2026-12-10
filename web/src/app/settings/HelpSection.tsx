@@ -1,5 +1,5 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
-// Copyright (c) 2026/2027 Omadbek Xusanboyev (Yescrypt). MIT License.
+// Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 'use client';
 
@@ -64,6 +64,28 @@ export function HelpSection() {
 
   return (
     <div className="space-y-6">
+      <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
+        <h2 className="text-lg font-medium text-text">{t('help.share_title')}</h2>
+        <p className="text-sm text-text-muted">{t('help.share_local')}</p>
+        <p className="text-sm text-text-muted">{t('help.share_connect')}</p>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="space-y-2">
+            <h3 className="font-medium text-text">{t('help.share_tools')}</h3>
+            <ol className="list-decimal space-y-1 pl-5 text-sm text-text-muted">
+              <li>{t('help.share_tools_1')}</li>
+              <li>{t('help.share_tools_2')}</li>
+            </ol>
+          </div>
+          <div className="space-y-2">
+            <h3 className="font-medium text-text">{t('help.share_note')}</h3>
+            <ol className="list-decimal space-y-1 pl-5 text-sm text-text-muted">
+              <li>{t('help.share_note_1')}</li>
+              <li>{t('help.share_note_2')}</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
       <section className="space-y-5">
         <div>
           <h2 className="text-lg font-medium text-text">{t('help.commands_title')}</h2>
