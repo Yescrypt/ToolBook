@@ -1,7 +1,7 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiDelete, apiGet, apiPost, apiPut, toQuery } from '@/lib/api';
 import type { Note, Page } from '@/lib/types';
 
@@ -32,10 +32,35 @@ function notesKey(filters: NoteFilters) {
   return ['notes', filters.tag ?? '', filters.q ?? ''] as const;
 }
 
-export function useNotes(filters: NoteFilters = {}) {
-  return useQuery({
+function loadNotes(page: number, filters: NoteFilters = {}) {
+  return apiGet<Page<Note>>(`/notes${toQuery({ page, tag: filters.tag, q: filters.q })}`);
+}
+
+export function useNotes(filters: NoteFilters, enabled: boolean) {
+  return useInfiniteQuery({
     queryKey: notesKey(filters),
-    queryFn: () => apiGet<Page<Note>>(`/notes${toQuery({ tag: filters.tag, q: filters.q })}`),
+    enabled,
+    initialPageParam: 1,
+    queryFn: ({ pageParam }) => loadNotes(pageParam, filters),
+    getNextPageParam: (page) => page.page < page.pages ? page.page + 1 : undefined,
+    staleTime: 10_000,
+  });
+}
+
+export function useNotesGraph(enabled: boolean) {
+  return useQuery({
+    queryKey: ['notes', 'graph'],
+    enabled,
+    queryFn: async ({ signal }) => {
+      const first = await loadNotes(1);
+      const notes = new Map(first.items.map((note) => [note.id, note]));
+      for (let page = 2; page <= first.pages; page++) {
+        signal.throwIfAborted();
+        const next = await loadNotes(page);
+        for (const note of next.items) notes.set(note.id, note);
+      }
+      return [...notes.values()];
+    },
     staleTime: 10_000,
   });
 }

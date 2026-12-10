@@ -45,9 +45,9 @@ export const SECTION_ICONS: Record<string, LucideIcon> = {
   linux: SquareTerminal,
 };
 
-/** Workflows and Linux commands have their own pages; other sections use the section list. */
+/** Linux has its own reference page. Legacy workflow categories lead to the catalogue. */
 export function sectionHref(slug: string): string {
-  if (slug === 'workflows') return '/workflows';
+  if (slug === 'workflows') return '/section/?s=all';
   if (slug === 'linux') return '/linux';
   return `/section?s=${slug}`;
 }

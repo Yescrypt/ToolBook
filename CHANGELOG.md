@@ -4,6 +4,24 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- Seven ImHex examples for inspecting local files and saving inspection reports.
+- Use `--include-added-commands` to append new app-created commands to existing catalogue tools during export and publication.
+- Notes has a redesigned list and a color-coded graph. The editor previews Markdown and asks before discarding unsaved changes.
+- Tool cards show consistent icons, section colors, platform labels and command counts across the catalogue, global search and Linux reference.
+
+### Fixed
+- Notes can load more than 100 entries, and the graph reads every page.
+- Failed map branches show a retry button.
+- The Linux reference includes every page of commands, and installation tabs show every alternative for each method.
+- JSON import discards outdated previews, and the Targets form loads saved defaults before accepting changes.
+- Restoring a ZIP backup refreshes cached views. Updates can also be applied from Settings.
+
+### Removed
+- The Workflows section from app navigation. Old workflow URLs open the tool catalogue.
+- Release builds pass version metadata into the Docker binary.
+- The publisher runs frontend and browser tests before pushing the release tag.
+
 ## [0.1.19] - 2026-12-11
 
 ### Library

@@ -197,9 +197,9 @@ function NavList({
   const { t, lang } = useI18n();
   const { data: sections } = useSections();
   const { data: all } = useTools('', '', 1);
-  const groups = groupSections(sections ?? []);
+  const groups = groupSections((sections ?? []).filter((item) => item.slug !== 'workflows'));
   const isActive = (slug: string) =>
-    slug === 'workflows' ? path.startsWith('/workflow') : path === '/section' && section === slug;
+    (slug === 'linux' && path === '/linux') || (path === '/section' && section === slug);
   const activeGroup = groups.find((g) => g.items.some((s) => isActive(s.slug)))?.group.key ?? null;
   // accordion: opening one group closes the others; following a link opens its group
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -248,10 +248,7 @@ function NavList({
           key={group.key}
           group={group}
           label={lang === 'en' ? group.en : group.uz}
-          count={items.reduce(
-            (n, s) => n + (s.slug === 'workflows' || s.slug === 'linux' ? 0 : s.tool_count),
-            0,
-          )}
+          count={items.reduce((n, s) => n + (s.slug === 'linux' ? 0 : s.tool_count), 0)}
           open={openGroup === group.key}
           active={group.key === activeGroup}
           onToggle={() => setOpenGroup((g) => (g === group.key ? null : group.key))}
@@ -263,7 +260,7 @@ function NavList({
               href={sectionHref(s.slug)}
               label={lang === 'en' ? s.en : s.uz}
               active={isActive(s.slug)}
-              count={s.slug === 'workflows' ? undefined : s.tool_count}
+              count={s.tool_count}
               hue={group.hue + i * 14}
               branch
             />

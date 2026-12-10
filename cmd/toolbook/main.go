@@ -298,8 +298,9 @@ func runValidate(args []string) int {
 func runExport(args []string) int {
 	fs := flag.NewFlagSet("export", flag.ExitOnError)
 	dataDir := fs.String("data-dir", "", "data directory (default: OS config dir)")
+	includeAddedCommands := fs.Bool("include-added-commands", false, "append locally created commands to existing catalogue tools")
 	if err := fs.Parse(args); err != nil || fs.NArg() != 1 {
-		fmt.Fprintln(os.Stderr, "Usage: toolbook export [--data-dir DIR] OUT_DIR   (e.g. toolbook export ./data)")
+		fmt.Fprintln(os.Stderr, "Usage: toolbook export [--data-dir DIR] [--include-added-commands] OUT_DIR")
 		return 2
 	}
 	dir := *dataDir
@@ -317,12 +318,12 @@ func runExport(args []string) int {
 		return 1
 	}
 	defer func() { _ = st.Close() }()
-	r, err := exporter.Merge(context.Background(), st, dir, fs.Arg(0))
+	r, err := exporter.Merge(context.Background(), st, dir, fs.Arg(0), *includeAddedCommands)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "export:", err)
 		return 1
 	}
-	fmt.Printf("export: %d new tools, %d new workflows, %d icons written to %s\n", r.NewTools, r.NewWorkflows, r.Icons, fs.Arg(0))
+	fmt.Printf("export: %d new tools, %d new workflows, %d icons, %d commands added to existing tools in %s\n", r.NewTools, r.NewWorkflows, r.Icons, r.AddedCommands, fs.Arg(0))
 	return 0
 }
 

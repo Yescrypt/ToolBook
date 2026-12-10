@@ -4,8 +4,9 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Maximize2, Minus, Plus } from 'lucide-react';
+import { Hash, Maximize2, Minus, Plus, StickyNote } from 'lucide-react';
 import type { Note } from '@/lib/types';
+import { tagDotColor } from '@/lib/tagColor';
 import { useI18n } from '@/lib/i18n';
 import {
   buildGraph,
@@ -26,11 +27,8 @@ interface View {
 
 const MIN_K = 0.3;
 const MAX_K = 4;
-// Auto-fit stops well short of MAX_K so a 2-3 node graph reads as a graph,
-// not as a couple of giant circles; manual zoom can still go further.
 const FIT_MAX_K = 1.8;
-// Room left for the floating header card over the canvas' top edge.
-const FIT_PAD_TOP = 96;
+const FIT_PAD_TOP = 26;
 const FIT_PAD = 40;
 const CLICK_SLOP = 4; // px of pointer movement still counted as a click, not a drag
 
@@ -57,9 +55,11 @@ export function NotesGraph({
       note.title.toLowerCase().includes(needle) ||
       note.body.toLowerCase().includes(needle) ||
       note.tags.some((tag) => tag.toLowerCase().includes(needle)));
+  const hasNotes = notes.length > 0;
   const boxRef = useRef<HTMLDivElement>(null);
   const nodeEls = useRef(new Map<string, HTMLButtonElement>());
   const lineEls = useRef(new Map<string, SVGLineElement>());
+  const [focused, setFocused] = useState<string | null>(null);
   const [view, setView] = useState<View>({ x: 0, y: 0, k: 1 });
   // Once the user takes the camera into their own hands (wheel zoom, +/-
   // buttons, or dragging the background), the live auto-fit below backs off
@@ -69,37 +69,13 @@ export function NotesGraph({
     null,
   );
 
-  // react-query hands back a brand-new `notes` array reference on every
-  // background refetch (window focus, remount, staleTime elapsing) even when
-  // the content is identical. Rebuilding the graph on that reference change
-  // would hand out all-new node objects while a drag (or the running
-  // simulation) still points at the old ones — the old objects keep
-  // animating invisibly while new DOM clicks/drags mutate orphaned objects
-  // nothing reads, which looks exactly like "dragging does nothing". Keying
-  // the rebuild off the actual content instead of the array reference keeps
-  // node identity (and any in-progress drag/animation) stable across
-  // no-op refetches, and only perturbs the graph when notes truly changed.
-  const notesKey = useMemo(
-    () =>
-      notes
-        .map((n) => `${n.id}:${n.title}:${n.tags.join(',')}`)
-        .sort()
-        .join('|'),
-    [notes],
-  );
-  const { nodes, edges } = useMemo(
-    () => buildGraph(notes),
-    // Recompute only when the content actually changed, not merely when
-    // react-query hands back a new (but equal) array reference.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [notesKey],
-  );
+  const { nodes, edges } = useMemo(() => buildGraph(notes), [notes]);
   const size = useMemo(() => estimateCanvasSize(nodes.length), [nodes.length]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const index = useMemo(() => new Map(nodes.map((n, i) => [n.id, i])), [nodes]);
 
   const alphaRef = useRef(1);
-  const runningRef = useRef(false);
+  const frameRef = useRef<number | null>(null);
   // Last known position per node id, kept across rebuilds so a genuinely new
   // note (one more node) doesn't reshuffle everyone else's spot — only the
   // new node gets freshly seeded.
@@ -109,7 +85,7 @@ export function NotesGraph({
     for (const n of nodes) {
       posCache.current.set(n.id, { x: n.x, y: n.y, vx: n.vx, vy: n.vy });
       const el = nodeEls.current.get(n.id);
-      if (el) el.style.transform = `translate(${n.x - n.r}px, ${n.y - n.r}px)`;
+      if (el) el.style.transform = `translate(${n.x}px, ${n.y}px) translate(-50%, -50%)`;
     }
     for (const e of edges) {
       const line = lineEls.current.get(`${e.a}>${e.b}`);
@@ -125,26 +101,30 @@ export function NotesGraph({
   };
 
   const ensureRunning = () => {
-    if (runningRef.current) return;
-    runningRef.current = true;
-    const tick = () => {
-      if (alphaRef.current > 0.002) {
-        stepSimulation(nodes, edges, index, size.width, size.height, alphaRef.current);
-        alphaRef.current *= 0.985;
+    if (frameRef.current !== null) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (dragging.current) {
+        const node = dragging.current.node;
+        node.x = node.fx ?? node.x;
+        node.y = node.fy ?? node.y;
         writeDom();
-        // Keep the camera framed to the layout while it's still settling —
-        // seed-time positions are a rough circle that the physics then
-        // contracts/rearranges, so a one-time fit at seed time would target
-        // a shape the nodes no longer match a few frames later.
-        // Paused mid-drag: re-zooming under the pointer would move the very
-        // node being held and send it flying off-screen.
-        if (!userAdjustedView.current && !dragging.current) fit();
-        requestAnimationFrame(tick);
-      } else {
-        runningRef.current = false;
       }
+      return;
+    }
+    let frame = 0;
+    const tick = () => {
+      if (alphaRef.current <= 0.002) {
+        frameRef.current = null;
+        if (!userAdjustedView.current && !dragging.current) fit();
+        return;
+      }
+      stepSimulation(nodes, edges, index, size.width, size.height, alphaRef.current);
+      alphaRef.current *= 0.975;
+      writeDom();
+      if (++frame % 4 === 0 && !userAdjustedView.current && !dragging.current) fit();
+      frameRef.current = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    frameRef.current = requestAnimationFrame(tick);
   };
 
   const reheat = (amount = 0.6) => {
@@ -191,6 +171,16 @@ export function NotesGraph({
     writeDom();
     if (!userAdjustedView.current) fit();
     ensureRunning();
+    const resize = new ResizeObserver(() => {
+      if (!userAdjustedView.current) fit();
+    });
+    if (boxRef.current) resize.observe(boxRef.current);
+    return () => {
+      resize.disconnect();
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+      dragging.current = null;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes, edges, size]);
 
@@ -211,7 +201,7 @@ export function NotesGraph({
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
-  }, []);
+  }, [hasNotes]);
 
   const zoomBy = (f: number) => {
     const box = boxRef.current;
@@ -252,6 +242,7 @@ export function NotesGraph({
   };
   const onNodePointerDown = (e: React.PointerEvent, n: GNode) => {
     e.stopPropagation();
+    if (e.button !== 0) return;
     const { x, y } = toGraphCoords(e.clientX, e.clientY);
     n.fx = x;
     n.fy = y;
@@ -273,30 +264,31 @@ export function NotesGraph({
     n.fy = y;
     reheat(0.3);
   };
+  const activate = (node: GNode) => {
+    if (node.kind === 'tag') onToggleTag(node.label);
+    else if (node.note) onOpenNote(node.note);
+  };
+
   const onNodePointerUp = (e: React.PointerEvent, n: GNode) => {
     const d = dragging.current;
     dragging.current = null;
     n.fx = null;
     n.fy = null;
     reheat();
-    if (d && !d.moved) {
-      if (n.kind === 'tag') onToggleTag(n.label);
-      else if (n.note) onOpenNote(n.note);
-    }
+    if (e.type !== 'pointercancel' && d && !d.moved) activate(n);
     e.stopPropagation();
   };
 
-  const tagCount = nodes.filter((n) => n.kind === 'tag').length;
-  if (notes.length === 0 || tagCount === 0) {
+  if (!hasNotes) {
     return (
-      <div className="tb-map absolute inset-0 flex items-center justify-center text-sm text-text-muted">
+      <div className="tb-map flex min-h-72 flex-1 items-center justify-center rounded-2xl border border-border text-sm text-text-muted">
         {t('notes.graph_empty')}
       </div>
     );
   }
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="relative min-h-72 flex-1 overflow-hidden rounded-2xl border border-border">
       <div
         ref={boxRef}
         onPointerDown={onPointerDown}
@@ -322,6 +314,8 @@ export function NotesGraph({
               const dim =
                 (a?.note && !matches(a.note)) ||
                 (activeTag && b && b.label !== activeTag && b.kind === 'tag');
+              const lit =
+                (focused && (e.a === focused || e.b === focused)) || b?.label === activeTag;
               return (
                 <line
                   key={`${e.a}>${e.b}`}
@@ -330,9 +324,9 @@ export function NotesGraph({
                     else lineEls.current.delete(`${e.a}>${e.b}`);
                   }}
                   className="tb-graph-link"
-                  stroke={b ? `hsl(${b.hue} 65% 58%)` : undefined}
-                  strokeOpacity={dim ? 0.1 : 0.45}
-                  strokeWidth={1.5}
+                  stroke={b ? tagDotColor(b.label) : undefined}
+                  strokeOpacity={dim ? 0.08 : lit ? 0.92 : 0.46}
+                  strokeWidth={lit && !dim ? 2.8 : 1.6}
                 />
               );
             })}
@@ -347,6 +341,8 @@ export function NotesGraph({
               }}
               dimmed={n.kind === 'note' && !!n.note && !matches(n.note)}
               active={n.kind === 'tag' && n.label === activeTag}
+              onActivate={() => activate(n)}
+              onHighlight={(highlight) => setFocused(highlight ? n.id : null)}
               onPointerDown={(e) => onNodePointerDown(e, n)}
               onPointerMove={(e) => onNodePointerMove(e, n)}
               onPointerUp={(e) => onNodePointerUp(e, n)}
@@ -362,7 +358,14 @@ export function NotesGraph({
           onClick={() => zoomBy(0.8)}
           icon={<Minus size={15} />}
         />
-        <GraphCtl label={t('map.fit')} onClick={fit} icon={<Maximize2 size={15} />} />
+        <GraphCtl
+          label={t('map.fit')}
+          onClick={() => {
+            userAdjustedView.current = false;
+            fit();
+          }}
+          icon={<Maximize2 size={15} />}
+        />
       </div>
     </div>
   );
@@ -395,6 +398,8 @@ function GraphNode({
   elRef,
   dimmed,
   active,
+  onActivate,
+  onHighlight,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -403,40 +408,52 @@ function GraphNode({
   elRef: (el: HTMLButtonElement | null) => void;
   dimmed: boolean;
   active: boolean;
+  onActivate: () => void;
+  onHighlight: (highlight: boolean) => void;
   onPointerDown: (e: React.PointerEvent) => void;
   onPointerMove: (e: React.PointerEvent) => void;
   onPointerUp: (e: React.PointerEvent) => void;
 }) {
-  const color = `hsl(${n.hue} 65% 58%)`;
-  const size = n.r * 2;
+  const accent = n.note?.tags.length === 0 ? 'var(--color-text-muted)' : `hsl(${n.hue} 70% 55%)`;
   const isTag = n.kind === 'tag';
+  const Icon = isTag ? Hash : StickyNote;
   return (
     <button
       type="button"
       ref={elRef}
-      data-node
+      data-node={n.kind}
+      aria-label={n.label}
+      aria-pressed={isTag ? active : undefined}
+      title={n.label}
+      onClick={(event) => {
+        if (event.detail === 0) onActivate();
+      }}
+      onFocus={() => onHighlight(true)}
+      onBlur={() => onHighlight(false)}
+      onPointerEnter={() => onHighlight(true)}
+      onPointerLeave={() => onHighlight(false)}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       style={{
-        width: size,
-        height: size,
-        touchAction: 'none',
-        borderColor: color,
-        background: isTag
-          ? `hsl(${n.hue} 65% 58% / ${active ? 0.3 : 0.14})`
-          : 'var(--color-surface)',
-        opacity: dimmed ? 0.25 : 1,
+        width: n.r * 2,
+        borderColor: accent,
+        background: `color-mix(in srgb, ${accent} ${active ? 27 : isTag ? 17 : 7}%, var(--color-surface))`,
+        boxShadow: isTag ? `0 0 24px color-mix(in srgb, ${accent} 20%, transparent)` : undefined,
+        opacity: dimmed ? 0.26 : 1,
       }}
-      className="tb-graph-node absolute left-0 top-0 flex cursor-grab select-none flex-col items-center justify-center gap-0.5 rounded-full border-2 px-1 text-center shadow-sm transition-[opacity,background-color] duration-200 hover:z-10 active:cursor-grabbing"
+      className={`tb-graph-node absolute left-0 top-0 flex min-h-10 cursor-grab touch-none select-none items-center gap-1.5 border px-2.5 py-1.5 text-left text-text shadow-sm transition-[opacity,background-color] hover:z-10 focus-visible:z-10 active:cursor-grabbing ${isTag ? 'rounded-full font-semibold' : 'rounded-xl border-l-[3px]'}`}
     >
-      <span
-        className={`line-clamp-2 break-words leading-tight ${isTag ? 'text-xs font-semibold' : 'text-[10px]'}`}
-      >
+      <Icon size={14} style={{ color: accent }} className="shrink-0" aria-hidden="true" />
+      <span className={`min-w-0 flex-1 text-xs leading-tight ${isTag ? 'truncate' : 'line-clamp-2 break-words'}`}>
         {n.label}
       </span>
-      {isTag && n.count ? <span className="text-[10px] text-text-muted">{n.count}</span> : null}
+      {isTag && n.count ? (
+        <span aria-hidden="true" className="shrink-0 text-[10px] tabular-nums text-text-muted">
+          {n.count}
+        </span>
+      ) : null}
     </button>
   );
 }

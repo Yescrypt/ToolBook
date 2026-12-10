@@ -67,6 +67,7 @@ export function MapPageClient() {
   const [toolsBySection, setToolsBySection] = useState<Record<string, ToolListItem[]>>({});
   const [details, setDetails] = useState<Record<string, ToolDetail>>({});
   const [cmds, setCmds] = useState<Record<string, Page<Command>>>({});
+  const [failedNodes, setFailedNodes] = useState<Record<string, boolean>>({});
   const [view, setView] = useState<View>({ x: 40, y: 40, k: 1 });
   const [copied, setCopied] = useState('');
   const [q, setQ] = useState('');
@@ -110,7 +111,7 @@ export function MapPageClient() {
       if (!sOpen) return sec;
       const tools = toolsBySection[s.slug];
       if (!tools) {
-        sec.children = [mk({ id: `w:${sid}`, kind: 'wait', label: '…', hue })];
+        sec.children = [mk({ id: `w:${sid}`, kind: failedNodes[sid] ? 'retry' : 'wait', label: failedNodes[sid] ? t('error.retry') : '…', hue })];
         return sec;
       }
       sec.children = tools.map((tl) => {
@@ -129,7 +130,7 @@ export function MapPageClient() {
         if (!tOpen) return tn;
         const d = details[tl.slug];
         if (!d) {
-          tn.children = [mk({ id: `w:${tid}`, kind: 'wait', label: '…', hue })];
+          tn.children = [mk({ id: `w:${tid}`, kind: failedNodes[tid] ? 'retry' : 'wait', label: failedNodes[tid] ? t('error.retry') : '…', hue })];
           return tn;
         }
         tn.children = d.categories.map((c) => {
@@ -148,7 +149,7 @@ export function MapPageClient() {
           if (!cOpen) return cn;
           const page = cmds[`${tl.slug}:${c.slug}`];
           if (!page) {
-            cn.children = [mk({ id: `w:${cid}`, kind: 'wait', label: '…', hue })];
+            cn.children = [mk({ id: `w:${cid}`, kind: failedNodes[cid] ? 'retry' : 'wait', label: failedNodes[cid] ? t('error.retry') : '…', hue })];
             return cn;
           }
           cn.children = page.items.map((cm) =>
@@ -181,7 +182,7 @@ export function MapPageClient() {
       return sec;
     });
     return r;
-  }, [sections.data, open, toolsBySection, details, cmds, lang, values]);
+  }, [sections.data, open, toolsBySection, details, cmds, lang, values, failedNodes, t]);
 
   const lay = useMemo(() => layout(root), [root]);
 
@@ -335,41 +336,44 @@ export function MapPageClient() {
     [qc],
   );
 
-  const ensure = useCallback(
-    (id: string) => {
-      const parts = id.split(':');
-      const kind = parts[0];
-      const a = parts[1] ?? '';
-      const b = parts[2] ?? '';
-      if (kind === 's' && !toolsBySection[a]) void loadSection(a);
-      if (kind === 't' && !details[a]) void loadTool(a);
-      if (kind === 'c' && !cmds[`${a}:${b}`]) void loadCmds(a, b);
-    },
-    [toolsBySection, details, cmds, loadSection, loadTool, loadCmds],
-  );
+  const ensure = async (id: string) => {
+    const [kind, slug = '', category = ''] = id.split(':');
+    setFailedNodes((nodes) => ({ ...nodes, [id]: false }));
+    try {
+      if (kind === 's' && !toolsBySection[slug]) await loadSection(slug);
+      if (kind === 't' && !details[slug]) await loadTool(slug);
+      if (kind === 'c' && !cmds[`${slug}:${category}`]) await loadCmds(slug, category);
+    } catch {
+      setFailedNodes((nodes) => ({ ...nodes, [id]: true }));
+      error(t('error.load_failed'));
+    }
+  };
 
   const toggle = (n: TNode) => {
     autoFit.current = false;
     const v = viewRef.current;
     anchor.current = { id: n.id, sx: n.x * v.k + v.x, sy: n.y * v.k + v.y };
-    setOpen((s) => {
-      const next = new Set(s);
+    setOpen((previous) => {
+      const next = new Set(previous);
       if (next.has(n.id)) next.delete(n.id);
-      else {
-        next.add(n.id);
-        ensure(n.id);
-      }
+      else next.add(n.id);
       return next;
     });
+    if (!open.has(n.id)) void ensure(n.id);
   };
 
   const reveal = async (tl: ToolListItem) => {
+    try {
+      await Promise.all([
+        toolsBySection[tl.section] ? null : loadSection(tl.section),
+        details[tl.slug] ? null : loadTool(tl.slug),
+      ]);
+    } catch {
+      error(t('error.load_failed'));
+      return;
+    }
     autoFit.current = false;
     setQ('');
-    await Promise.all([
-      toolsBySection[tl.section] ? null : loadSection(tl.section),
-      details[tl.slug] ? null : loadTool(tl.slug),
-    ]);
     focusId.current = `t:${tl.slug}`;
     setOpen((s) => new Set(s).add(`s:${tl.section}`).add(`t:${tl.slug}`));
   };
@@ -479,6 +483,7 @@ export function MapPageClient() {
               n={n}
               copied={copied === n.id}
               onToggle={toggle}
+              onRetry={(id) => void ensure(id.slice(2))}
               onCopy={copy}
               onInfo={(c) => setInfo(c)}
               labels={{ open: t('map.open_tool'), info: t('map.info'), copy: t('map.copy') }}
@@ -561,6 +566,7 @@ function MapNode({
   n,
   copied,
   onToggle,
+  onRetry,
   onCopy,
   onInfo,
   labels,
@@ -568,6 +574,7 @@ function MapNode({
   n: TNode;
   copied: boolean;
   onToggle: (n: TNode) => void;
+  onRetry: (id: string) => void;
   onCopy: (n: TNode) => void;
   onInfo: (c: Command) => void;
   labels: { open: string; info: string; copy: string };
@@ -582,6 +589,13 @@ function MapNode({
   };
   const base =
     'tb-map-node absolute left-0 top-0 flex items-center gap-2 rounded-lg border border-border border-l-[3px] bg-surface/95 px-2.5 text-sm shadow-sm transition-[transform,background-color,border-color] duration-300 ease-out hover:border-primary';
+  if (n.kind === 'retry') {
+    return (
+      <button type="button" data-node style={style} className={`${base} text-risk-attack`} onClick={() => onRetry(n.id)}>
+        {n.label}
+      </button>
+    );
+  }
   if (n.kind === 'wait') {
     return (
       <div data-node style={style} className={`${base} text-text-muted`}>

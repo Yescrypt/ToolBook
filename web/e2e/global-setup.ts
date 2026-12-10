@@ -2,7 +2,7 @@
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 // Seeds a tool with 105 commands so pagination (100 per page) has a page 2.
-const BASE = 'http://127.0.0.1:7799/api/v1';
+const BASE = `http://127.0.0.1:${process.env.TOOLBOOK_E2E_PORT ?? '7799'}/api/v1`;
 
 export default async function globalSetup(): Promise<void> {
   const { csrf } = (await (await fetch(`${BASE}/session`)).json()) as { csrf: string };

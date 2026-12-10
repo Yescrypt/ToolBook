@@ -4,12 +4,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Search as SearchIcon, SquareTerminal } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText } from '@/lib/labels';
 import { groupByTopic } from '@/lib/linuxTopics';
-import { useTools } from '@/hooks/useTools';
+import { toolListQueryOptions } from '@/hooks/useTools';
+import { ToolCard } from '@/components/ToolCard';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Input } from '@/components/ui/Input';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -19,8 +20,26 @@ import { Button } from '@/components/ui/Button';
 export function LinuxPageClient() {
   const { t, lang } = useI18n();
   const [q, setQ] = useState('');
-  const { data, isLoading, isError, refetch } = useTools('linux', '', 1);
-  const tools = useMemo(() => data?.items ?? [], [data]);
+  const queryClient = useQueryClient();
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ['tools', 'linux-topics'],
+    queryFn: async ({ signal }) => {
+      const load = (page: number) =>
+        queryClient.fetchQuery({
+          ...toolListQueryOptions('linux', '', page),
+          staleTime: 0,
+        });
+      const first = await load(1);
+      const tools = [...first.items];
+      for (let page = 2; page <= first.pages; page++) {
+        signal.throwIfAborted();
+        tools.push(...(await load(page)).items);
+      }
+      return tools;
+    },
+    staleTime: 30_000,
+  });
+  const tools = useMemo(() => data ?? [], [data]);
   const examples = tools.reduce((n, tool) => n + tool.command_count, 0);
 
   const groups = useMemo(() => {
@@ -44,7 +63,7 @@ export function LinuxPageClient() {
       />
 
       <div className="flex flex-wrap items-center gap-4">
-        <div className="relative min-w-[16rem] flex-1">
+        <div className="relative min-w-0 flex-1 basis-56">
           <SearchIcon
             size={18}
             aria-hidden="true"
@@ -124,22 +143,7 @@ export function LinuxPageClient() {
             </h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {items.map((tool) => (
-                <Link
-                  key={tool.slug}
-                  href={`/tool?slug=${encodeURIComponent(tool.slug)}`}
-                  className="group flex flex-col rounded-xl border border-border bg-surface p-4 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-primary/60"
-                >
-                  <span className="font-mono text-lg text-text">
-                    <span className="text-primary">$ </span>
-                    {tool.name}
-                  </span>
-                  <span className="mt-2 line-clamp-2 flex-1 text-sm text-text-muted">
-                    {langText(tool.description, lang)}
-                  </span>
-                  <span className="mt-3 text-xs text-text-muted group-hover:text-primary">
-                    {tool.command_count} {t('linux.stat_examples')} →
-                  </span>
-                </Link>
+                <ToolCard key={tool.slug} tool={tool} terminal />
               ))}
             </div>
           </section>

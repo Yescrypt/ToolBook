@@ -1,14 +1,26 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
-import { Suspense } from 'react';
-import { Skeleton } from '@/components/ui/Skeleton';
-import { WorkflowsPageClient } from './WorkflowsPageClient';
+'use client';
 
-export default function WorkflowsPage() {
+import { useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useI18n } from '@/lib/i18n';
+
+const CATALOGUE = '/section/?s=all';
+
+export default function LegacyWorkflowPage() {
+  const router = useRouter();
+  const { t } = useI18n();
+
+  useEffect(() => {
+    router.replace(CATALOGUE);
+  }, [router]);
+
   return (
-    <Suspense fallback={<Skeleton className="h-32 w-full" />}>
-      <WorkflowsPageClient />
-    </Suspense>
+    <Link href={CATALOGUE} className="text-secondary underline">
+      {t('sidebar.all')}
+    </Link>
   );
 }

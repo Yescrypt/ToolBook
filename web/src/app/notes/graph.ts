@@ -27,8 +27,8 @@ export interface GEdge {
   b: string; // tag id
 }
 
-const TAG_R = 30;
-const NOTE_R = 22;
+const TAG_R = 64;
+const NOTE_R = 68;
 const NEUTRAL_HUE = 222;
 
 /** One hub node per tag, one satellite node per note, an edge per (note, tag) pair. */
@@ -149,8 +149,8 @@ export function seedPositions(nodes: GNode[], width: number, height: number) {
 
 const REPEL = 2600;
 const SPRING = 0.08;
-const SPRING_LEN = 130;
-const CENTER = 0.02;
+const SPRING_LEN = 188;
+const CENTER = 0.008;
 const DAMP = 0.86;
 
 /**
@@ -178,7 +178,9 @@ export function stepSimulation(
       let dy = ni.y - nj.y;
       const d2 = dx * dx + dy * dy || 0.01;
       const d = Math.sqrt(d2);
-      const f = (REPEL * alpha) / d2;
+      const separation = ni.r + nj.r + 18;
+      const collision = Math.max(0, separation - d) * 0.14;
+      const f = (REPEL / d2 + collision) * alpha;
       dx /= d;
       dy /= d;
       ni.vx += dx * f;

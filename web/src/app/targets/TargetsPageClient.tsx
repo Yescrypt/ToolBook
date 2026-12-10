@@ -7,7 +7,7 @@ import { useRef, useState } from 'react';
 import { FileText, Globe, Network, Trash2, Upload } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { targetKey } from '@/lib/labels';
-import { validateSetting } from '@/lib/placeholders';
+import { defaultSettings, validateSetting } from '@/lib/placeholders';
 import { useTargetEntry } from '@/hooks/useTargetEntry';
 import type { KindChoice } from '@/hooks/useTargetEntry';
 import {
@@ -16,7 +16,7 @@ import {
   useTargets,
   useUploadDomainsFile,
 } from '@/hooks/useTargets';
-import { usePlaceholderDefaults, useUpdateSettings } from '@/hooks/useSettings';
+import { useSettings, useUpdateSettings } from '@/hooks/useSettings';
 import { useToast } from '@/components/ui/Toast';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -193,21 +193,29 @@ function UploadDomainsFile() {
 function PlaceholderDefaultsForm() {
   const { t } = useI18n();
   const { show, error } = useToast();
-  const defaults = usePlaceholderDefaults();
+  const settings = useSettings();
   const update = useUpdateSettings();
-  const [values, setValues] = useState<PlaceholderDefaults>(defaults);
+  const [edits, setEdits] = useState<Partial<PlaceholderDefaults>>({});
+  const values = { ...defaultSettings(), ...settings.data, ...edits };
   const [errors, setErrors] = useState<Partial<Record<keyof PlaceholderDefaults, string>>>({});
 
   function handleSave() {
+    if (!settings.data || update.isPending) return;
     const nextErrors: Partial<Record<keyof PlaceholderDefaults, string>> = {};
     for (const { key } of DEFAULT_FIELDS) {
-      const v = values[key] ?? '';
+      const v = edits[key] ?? '';
       const err = v ? validateSetting(v) : null;
       if (err) nextErrors[key] = err;
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-    update.mutate(values, { onSuccess: () => show(t('targets.saved')) });
+    update.mutate(edits, {
+      onSuccess: () => {
+        setEdits({});
+        show(t('targets.saved'));
+      },
+      onError: () => error(t('error.load_failed')),
+    });
   }
 
   return (
@@ -216,25 +224,40 @@ function PlaceholderDefaultsForm() {
         <h2 className="font-medium text-text">{t('targets.defaults_title')}</h2>
         <p className="text-sm text-text-muted">{t('targets.defaults_hint')}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {DEFAULT_FIELDS.map(({ key, labelKey }) => (
-          <div key={key}>
-            <label
-              className="mb-1.5 block font-mono text-xs text-text-muted"
-              htmlFor={`default-${key}`}
-            >
-              {t(labelKey)}
-            </label>
-            <Input
-              id={`default-${key}`}
-              value={values[key] ?? ''}
-              onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
-            />
-            {errors[key] && <p className="mt-1 text-xs text-risk-attack">{errors[key]}</p>}
-          </div>
-        ))}
-      </div>
-      <Button onClick={handleSave}>{t('targets.save')}</Button>
+      {settings.isPending && <Skeleton className="h-24 w-full" />}
+      {settings.isError && (
+        <EmptyState
+          title={t('error.load_failed')}
+          action={<Button onClick={() => void settings.refetch()}>{t('error.retry')}</Button>}
+        />
+      )}
+      {settings.data && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {DEFAULT_FIELDS.map(({ key, labelKey }) => (
+            <div key={key}>
+              <label
+                className="mb-1.5 block font-mono text-xs text-text-muted"
+                htmlFor={`default-${key}`}
+              >
+                {t(labelKey)}
+              </label>
+              <Input
+                id={`default-${key}`}
+                value={values[key] ?? ''}
+                disabled={update.isPending}
+                onChange={(e) => setEdits((v) => ({ ...v, [key]: e.target.value }))}
+              />
+              {errors[key] && <p className="mt-1 text-xs text-risk-attack">{errors[key]}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+      <Button
+        onClick={handleSave}
+        disabled={!settings.data || update.isPending || Object.keys(edits).length === 0}
+      >
+        {t('targets.save')}
+      </Button>
     </div>
   );
 }

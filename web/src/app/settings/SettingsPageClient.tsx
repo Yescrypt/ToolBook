@@ -18,10 +18,11 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { API_BASE } from '@/lib/api';
+import { API_BASE, ApiError } from '@/lib/api';
 import { useImportBackup } from '@/hooks/useBackup';
 import type { ImportReport } from '@/hooks/useBackup';
 import { Button } from '@/components/ui/Button';
+import { CodeBlock } from '@/components/ui/CodeBlock';
 import { HelpSection } from './HelpSection';
 import { GithubSection } from './GithubSection';
 import { SecuritySection } from './SecuritySection';
@@ -29,7 +30,12 @@ import { ReportSummary } from './ReportSummary';
 import { Checkbox } from '@/components/ui/Checkbox';
 import { Switch } from '@/components/ui/Switch';
 import { useToast } from '@/components/ui/Toast';
-import { useCheckUpdateNow, useSetUpdateCheck, useUpdateInfo } from '@/hooks/useUpdate';
+import {
+  useApplyUpdate,
+  useCheckUpdateNow,
+  useSetUpdateCheck,
+  useUpdateInfo,
+} from '@/hooks/useUpdate';
 
 function BackupExport() {
   const { t } = useI18n();
@@ -66,7 +72,7 @@ function BackupImport() {
   const importBackup = useImportBackup();
 
   function handleFile(f: File | undefined) {
-    if (!f) return;
+    if (!f || importBackup.isPending) return;
     setFile(f);
     setPreview(null);
     importBackup.mutate(
@@ -76,7 +82,7 @@ function BackupImport() {
   }
 
   function handleApply() {
-    if (!file) return;
+    if (!file || !preview || importBackup.isPending) return;
     importBackup.mutate(
       { file, dryRun: false },
       {
@@ -93,7 +99,12 @@ function BackupImport() {
   return (
     <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
       <h2 className="font-medium text-text">{t('settings.backup_import_title')}</h2>
-      <Button type="button" variant="secondary" onClick={() => fileRef.current?.click()}>
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() => fileRef.current?.click()}
+        disabled={importBackup.isPending}
+      >
         <Upload size={16} aria-hidden="true" />
         {t('settings.choose_backup_file')}
       </Button>
@@ -102,7 +113,11 @@ function BackupImport() {
         type="file"
         accept=".zip"
         className="hidden"
-        onChange={(e) => handleFile(e.target.files?.[0])}
+        onChange={(event) => {
+          const chosen = event.target.files?.[0];
+          event.target.value = '';
+          handleFile(chosen);
+        }}
       />
       {preview && (
         <div className="space-y-2">
@@ -122,7 +137,8 @@ function UpdateSection() {
   const { data } = useUpdateInfo();
   const setCheck = useSetUpdateCheck();
   const checkNow = useCheckUpdateNow();
-  const info = checkNow.data ?? data;
+  const apply = useApplyUpdate();
+  const info = data;
   return (
     <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
       <h2 className="font-medium text-text">{t('update.title')}</h2>
@@ -160,6 +176,42 @@ function UpdateSection() {
           </span>
         )}
       </div>
+      {info?.available && (
+        <div className="space-y-3 border-t border-border pt-3">
+          {info.command && <CodeBlock code={info.command} />}
+          <div className="flex flex-wrap items-center gap-3">
+            {info.can_apply && (
+              <Button
+                size="sm"
+                disabled={apply.isPending || apply.isSuccess}
+                onClick={() =>
+                  apply.mutate(undefined, {
+                    onError: (err) =>
+                      error(err instanceof ApiError ? err.message : t('error.load_failed')),
+                  })
+                }
+              >
+                {t(apply.isPending ? 'update.updating' : 'update.apply')}
+              </Button>
+            )}
+            {info.release_url && (
+              <a
+                href={info.release_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-secondary hover:underline"
+              >
+                {t('update.whats_new')}
+              </a>
+            )}
+          </div>
+          {apply.isSuccess && (
+            <p role="status" className="text-sm text-text-muted">
+              {t('update.done')}
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 }

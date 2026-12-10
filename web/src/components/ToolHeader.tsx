@@ -2,13 +2,13 @@
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 import Link from 'next/link';
-import { ExternalLink, FileJson, FolderGit2, Pencil, Plus, Printer } from 'lucide-react';
+import { ArrowLeft, ExternalLink, FileJson, FolderGit2, Pencil, Plus, Printer } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText, osKey } from '@/lib/labels';
 import { useSections } from '@/hooks/useTools';
+import { sectionHref } from './sectionIcons';
 import { ToolIcon } from './ToolIcon';
 import { InstallTabs } from './InstallTabs';
-import { Badge } from '@/components/ui/Badge';
 import { Tooltip } from '@/components/ui/Tooltip';
 import type { ToolDetail } from '@/lib/types';
 
@@ -24,15 +24,31 @@ export function ToolHeader({ tool }: { tool: ToolDetail }) {
   const iconAction =
     'inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface-2 text-text-muted transition-colors hover:border-primary hover:text-text';
   return (
-    <div className="space-y-5 border-b border-border pb-6">
-      <div className="tb-card flex flex-col gap-6 rounded-xl border border-border bg-surface p-5 sm:flex-row sm:p-6">
-        <ToolIcon slug={tool.slug} name={tool.name} size={112} className="self-start" />
+    <div className="space-y-3">
+      <Link
+        href={sectionHref(tool.section)}
+        className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-primary print:hidden"
+      >
+        <ArrowLeft size={15} aria-hidden="true" /> {sectionLabel}
+      </Link>
+      <div className="tb-card flex items-start gap-3 rounded-xl border border-border bg-surface p-4 sm:gap-5 sm:p-6">
+        <ToolIcon
+          slug={tool.slug}
+          name={tool.name}
+          size={76}
+          className="size-12 rounded-xl object-contain sm:size-[76px]"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-3xl font-semibold text-text">{tool.name}</h1>
-            <Badge>{sectionLabel}</Badge>
+            <h1 className="wrap-anywhere text-2xl font-semibold text-text sm:text-3xl">
+              {tool.name}
+            </h1>
           </div>
-          {description && <p className="mt-2 max-w-3xl text-base text-text-muted">{description}</p>}
+          {description && (
+            <p className="mt-2 max-w-3xl wrap-anywhere text-sm sm:text-base text-text-muted">
+              {description}
+            </p>
+          )}
           <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-text-muted">
             <div className="flex gap-1.5">
               <dt>{t('tool.stat_commands')}:</dt>
@@ -42,12 +58,14 @@ export function ToolHeader({ tool }: { tool: ToolDetail }) {
               <dt>{t('tool.stat_categories')}:</dt>
               <dd className="font-medium text-text">{tool.categories.length}</dd>
             </div>
-            <div className="flex gap-1.5">
-              <dt>{t('form.os')}:</dt>
-              <dd className="font-medium text-text">
-                {tool.os.map((o) => t(osKey(o))).join(', ')}
-              </dd>
-            </div>
+            {tool.os.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                <dt>{t('form.os')}:</dt>
+                <dd className="font-medium text-text">
+                  {tool.os.map((o) => t(osKey(o))).join(' · ')}
+                </dd>
+              </div>
+            )}
           </dl>
           <div className="mt-4 flex flex-wrap items-center gap-2 print:hidden">
             <Link
@@ -105,7 +123,9 @@ export function ToolHeader({ tool }: { tool: ToolDetail }) {
           </div>
         </div>
       </div>
-      {tool.install && tool.install.length > 0 && <InstallTabs install={tool.install} />}
+      {tool.install && tool.install.length > 0 && (
+        <InstallTabs key={tool.slug} install={tool.install} />
+      )}
     </div>
   );
 }

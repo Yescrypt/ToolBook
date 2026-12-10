@@ -74,7 +74,6 @@ export function UpdateBanner() {
             apply.mutate(undefined, {
               onSuccess: () => {
                 setDone(true);
-                reloadWhenRestarted(data.current);
               },
               onError: (e) => show(e instanceof ApiError ? e.message : t('error.load_failed')),
             })
@@ -104,24 +103,4 @@ export function UpdateBanner() {
       </button>
     </div>
   );
-}
-
-/** After a one-click update the server restarts itself; reload once the new version answers. */
-function reloadWhenRestarted(oldVersion: string | undefined) {
-  const started = Date.now();
-  const timer = window.setInterval(() => {
-    if (Date.now() - started > 90_000) {
-      window.clearInterval(timer); // give up: the banner already says how to restart by hand
-      return;
-    }
-    fetch('/api/v1/health')
-      .then((r) => (r.ok ? (r.json() as Promise<{ version?: string }>) : null))
-      .then((h) => {
-        if (h?.version && h.version !== oldVersion) {
-          window.clearInterval(timer);
-          window.location.reload();
-        }
-      })
-      .catch(() => undefined); // server is between versions
-  }, 1500);
 }

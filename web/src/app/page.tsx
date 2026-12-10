@@ -29,7 +29,9 @@ export default function HomePage() {
   const { data: history, isError: historyError, refetch: refetchHistory } = useHistory(1);
   const favoriteIds = useFavoriteIds();
 
-  const toolCount = sections?.reduce((sum, s) => sum + s.tool_count, 0) ?? 0;
+  const toolCount =
+    sections?.reduce((sum, s) => sum + (s.slug === 'linux' ? 0 : s.tool_count), 0) ?? 0;
+  const visibleSections = sections?.filter((section) => section.slug !== 'workflows');
   const recentFavorites = favorites?.items.slice(0, 8) ?? [];
   const recentHistory = history?.items.slice(0, 10) ?? [];
 
@@ -45,7 +47,7 @@ export default function HomePage() {
               label: t('dashboard.stats_tools'),
               icon: Wrench,
               value: toolCount,
-              href: '/section?s=recon',
+              href: '/section/?s=all',
             },
             {
               label: t('dashboard.stats_favorites'),
@@ -79,13 +81,13 @@ export default function HomePage() {
         </div>
       </header>
 
-      {sections && sections.length > 0 && (
+      {visibleSections && visibleSections.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <div
             className="tb-card tb-rise rounded-lg border border-border bg-surface p-5"
             style={{ animationDelay: '250ms' }}
           >
-            <SectionBars sections={sections} />
+            <SectionBars sections={visibleSections} />
           </div>
           <div
             className="tb-card tb-rise rounded-lg border border-border bg-surface p-5"
@@ -110,7 +112,7 @@ export default function HomePage() {
           />
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {sections?.map((section, i) => (
+            {visibleSections?.map((section, i) => (
               <SectionCard
                 key={section.slug}
                 section={section}

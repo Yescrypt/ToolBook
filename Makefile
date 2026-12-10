@@ -1,7 +1,7 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
 # Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
-.PHONY: ci-local dev web build test lint validate release-snapshot clean
+.PHONY: ci-local dev web build toolbook test lint validate release-snapshot clean
 
 GO ?= go
 PNPM ?= pnpm
@@ -34,6 +34,9 @@ coredata:
 	-cp data/icons/* internal/coredata/files/icons/
 
 build: web coredata
+	$(MAKE) toolbook VERSION="$(VERSION)" COMMIT="$(COMMIT)" DATE="$(DATE)"
+
+toolbook:
 	$(GO) build -trimpath -ldflags "$(LDFLAGS)" -o toolbook ./cmd/toolbook
 
 test:

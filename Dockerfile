@@ -18,6 +18,9 @@ RUN cd web && pnpm build \
  && node scripts/csp-hashes.mjs
 
 FROM golang:${GO_VERSION} AS build
+ARG TOOLBOOK_VERSION=dev
+ARG TOOLBOOK_COMMIT=none
+ARG TOOLBOOK_DATE=unknown
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -28,7 +31,8 @@ RUN mkdir -p internal/coredata/files/tools internal/coredata/files/workflows int
  && cp data/tools/*.json internal/coredata/files/tools/ \
  && cp data/icons/* internal/coredata/files/icons/ \
  && (cp data/workflows/*.json internal/coredata/files/workflows/ 2>/dev/null || true)
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /toolbook ./cmd/toolbook
+RUN make toolbook GO="CGO_ENABLED=0 go" VERSION="$TOOLBOOK_VERSION" COMMIT="$TOOLBOOK_COMMIT" DATE="$TOOLBOOK_DATE" \
+ && mv toolbook /toolbook
 
 FROM gcr.io/distroless/static-debian12:nonroot
 ENV TOOLBOOK_IN_DOCKER=1

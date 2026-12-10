@@ -8,8 +8,6 @@ import clsx from 'clsx';
 import { Upload } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 
-const MAX_BYTES = 5 * 1024 * 1024;
-
 /**
  * Plain textarea with a line-number gutter (kept in sync on scroll), an
  * error-line marker and drag-and-drop file loading — deliberately not a
@@ -19,26 +17,17 @@ export function JsonEditor({
   value,
   onChange,
   errorLine,
-  onError,
+  onFile,
 }: {
   value: string;
   onChange: (text: string) => void;
   errorLine?: number | null;
-  onError: (message: string) => void;
+  onFile: (file: File | undefined) => void;
 }) {
   const { t } = useI18n();
   const gutterRef = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const lines = Math.max(1, value.split('\n').length);
-
-  async function loadFile(file: File | undefined) {
-    if (!file) return;
-    if (file.size > MAX_BYTES) {
-      onError(t('import.file_too_big'));
-      return;
-    }
-    onChange(await file.text());
-  }
 
   return (
     <div
@@ -50,7 +39,7 @@ export function JsonEditor({
       onDrop={(e) => {
         e.preventDefault();
         setDragging(false);
-        void loadFile(e.dataTransfer.files[0]);
+        onFile(e.dataTransfer.files[0]);
       }}
       className={clsx(
         'relative flex h-96 overflow-hidden rounded-md border bg-surface-2 font-mono text-sm transition-colors',

@@ -5,14 +5,14 @@
 # One command after adding tools or icons in the app:
 #   app data → repo data/ → validate → commit → CI (clean clone) → push → release.
 #
-# Only NEW tools/workflows and new or changed uploaded icons are taken; the
-# repo's existing tool JSON is never overwritten (edit those files directly).
+# New tools/workflows and uploaded icons are taken by default.
+# --include-added-commands also appends app-created commands to existing tools.
 # Works on a copy of the app's database, so the running app is not touched.
 #
 # Uncommitted code changes are committed first (you are asked for a message,
 # or pass -m "..."). web/AGENTS.md (written by `next dev`) is never committed.
 #
-# Usage: scripts/publish.sh [-y] [--wait] [-m "commit message"] [vX.Y.Z]
+# Usage: scripts/publish.sh [-y] [--wait] [--include-added-commands] [-m "commit message"] [vX.Y.Z]
 #   -y  don't ask before pushing   (default version: next patch)
 #   --wait  follow the GitHub release workflow through publication (requires gh)
 #   TOOLBOOK_DATA_DIR=...  app data dir (default: ~/.config/ToolBook)
@@ -21,12 +21,14 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 yes=0
 wait_for_release=0
+include_added_commands=0
 msg=""
 die() { echo "publish: $*" >&2; exit 1; }
 while [ $# -gt 0 ]; do
   case "$1" in
     -y) yes=1; shift ;;
     --wait) wait_for_release=1; shift ;;
+    --include-added-commands) include_added_commands=1; shift ;;
     -m) [ $# -ge 2 ] && [ -n "$2" ] || die '-m requires a commit message'; msg="$2"; shift 2 ;;
     -*) die "unknown option: $1" ;;
     *) break ;;
@@ -123,7 +125,9 @@ tmp="$(mktemp -d "${TMPDIR:-/tmp}/toolbook-publish.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 sqlite3 "$SRC/toolbook.db" ".backup '$tmp/toolbook.db'"   # consistent copy even while the app runs
 if [ -d "$SRC/uploads" ]; then cp -r "$SRC/uploads" "$tmp/"; fi
-go run ./cmd/toolbook export --data-dir "$tmp" data
+export_args=(--data-dir "$tmp")
+if [ "$include_added_commands" = 1 ]; then export_args+=(--include-added-commands); fi
+go run ./cmd/toolbook export "${export_args[@]}" data
 go run ./cmd/toolbook validate data
 
 changes="$(git status --porcelain --untracked-files=all -- data)"
@@ -154,6 +158,7 @@ icons="$(awk 'NF {n++} END {print n+0}' <<<"$icons")"
 echo
 git log --oneline origin/main..HEAD
 git status --short --untracked-files=all -- data
+if [ "$include_added_commands" = 1 ]; then git --no-pager diff HEAD -- data/tools; fi
 echo "... $new new tools/workflows, $icons icon files changed; release $last → $ver"
 if [ "$yes" = 0 ]; then
   read -r -p "Commit, push and release $ver? [y/N] " a

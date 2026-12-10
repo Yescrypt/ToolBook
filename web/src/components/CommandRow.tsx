@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { ToolIcon } from './ToolIcon';
 import { Info, Star } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { langText, needsTranslation, riskKey, tagKey } from '@/lib/labels';
@@ -169,13 +170,14 @@ export function CommandRow({
           <RiskBadge risk={command.risk} label={t(riskKey(command.risk))} />
           {toolContext && (
             <Link
-              href={`/tool?slug=${toolContext.slug}`}
-              className="text-sm text-secondary hover:underline"
+              href={`/tool/?slug=${encodeURIComponent(toolContext.slug)}`}
+              className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md border border-border bg-surface-2 px-2 py-1 text-xs font-medium text-text hover:text-primary"
             >
-              {toolContext.name}
+              <ToolIcon slug={toolContext.slug} name={toolContext.name} lazy size={16} />
+              <span className="truncate">{toolContext.name}</span>
             </Link>
           )}
-          <span className="font-medium text-text">{title}</span>
+          <span className="min-w-0 wrap-anywhere font-medium text-text">{title}</span>
           {translationNeeded && (
             <TagChip className="text-text-muted">{t('translation.needed')}</TagChip>
           )}

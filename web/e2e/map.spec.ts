@@ -5,6 +5,20 @@ import { expect, test } from './fixtures';
 
 test.use({ reducedMotion: 'reduce' });
 
+test('a map branch can be retried after a loading error', async ({ page }) => {
+  let unavailable = true;
+  await page.route((url) => url.pathname === '/api/v1/tools' && url.searchParams.get('section') === 'basic',
+    (route) => unavailable ? route.fulfill({ status: 503 }) : route.continue());
+  await page.goto('/map/');
+  const canvas = page.locator('.tb-map');
+  await canvas.getByRole('button', { name: /Basic tools/i }).click();
+  const retry = canvas.getByRole('button', { name: /retry|try again/i });
+  await expect(retry).toBeVisible();
+  unavailable = false;
+  await retry.click();
+  await expect(canvas.getByRole('button', { name: /E2E Pagination/i })).toBeVisible();
+});
+
 test('map fits the full canvas when navigating from the dashboard', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 960 });
   await page.goto('/');

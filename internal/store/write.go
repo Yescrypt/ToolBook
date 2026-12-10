@@ -381,6 +381,24 @@ func (s *Store) ToolFiles(ctx context.Context) ([]model.ToolFile, error) {
 	return files, nil
 }
 
+// LocalCommandIDs identifies commands created in the app, including ones already backed up.
+func (s *Store) LocalCommandIDs(ctx context.Context) (map[string]bool, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT id FROM commands WHERE source='local' AND deleted=0")
+	if err != nil {
+		return nil, fmt.Errorf("store: list local command IDs: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+	ids := make(map[string]bool)
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		ids[id] = true
+	}
+	return ids, rows.Err()
+}
+
 // WorkflowFiles returns every non-deleted workflow ordered by slug.
 func (s *Store) WorkflowFiles(ctx context.Context) ([]model.WorkflowFile, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT slug,title_uz,title_en,desc_uz,desc_en,targets,risk,tags,steps,author,created,updated FROM workflows WHERE deleted=0 ORDER BY slug`)

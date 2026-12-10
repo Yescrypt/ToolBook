@@ -9,9 +9,9 @@
 <p align="center"><b>English</b> · <a href="README.uz.md">O'zbekcha</a></p>
 
 <p align="center">
-  <b>Stop googling the same nmap flags.</b> Type your target once, and 8,000+ commands fill themselves in. Copy, paste, done.<br><br>
+  <b>Stop googling the same nmap flags.</b> Enter your target once to fill in matching placeholders. Copy, paste, done.<br><br>
   Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.<br>
-  8,000+ commands · readable explanations · one-click copy · everything on your own machine.
+  8,655 commands · readable explanations · one-click copy · everything on your own machine.
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 
 ---
 
-**ToolBook** is a self-hosted, offline web app with **8,000+ ready-to-copy commands** for `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit and 490+ other security and command-line tools. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
+**ToolBook** is a self-hosted, offline web app with **8,655 ready-to-copy commands** across **542 catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo: enter a target once, open a tool, read Info and copy a command, search every tool, explore the map and the collapsed sidebar" width="860">
@@ -75,7 +75,6 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 - **Target auto-fill.** Enter an IP, CIDR, domain, subdomain, URL or a file of domains; `{{IP}}`, `{{DOMAIN}}` and the other placeholders fill themselves in, and matching commands move to the top.
 - **Explained commands.** What it does, what each flag means, an example, in English and Uzbek (`UZ / EN` switch).
 - **Risk labels.** Each command is `passive`, `noisy` or `attack`, so you know how loud it is before you run it.
-- **Workflows.** Ready-made chains such as subdomains, then live hosts, then ports.
 - **Map.** `/map` shows the whole library as an interactive tree (section → tool → category → command); click a command to copy it, **Info** explains it.
 - **App window.** `toolbook start --app` opens a standalone window without browser tabs; the .deb adds ToolBook to the Linux application menu (`toolbook desktop` does it for user installs).
 - **One-click updates.** When a new version is out, update from inside the app and it restarts itself (with apt it shows the command).
@@ -92,27 +91,27 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 
 ## What is included
 
-495 tools and 8,000+ commands in 17 sections. 48 tools are covered in depth (50+ commands each); the rest are starter entries with an install command and a first useful command, ready to extend.
+542 catalog entries and 8,655 commands in 17 sections. 48 tools have at least 50 commands each.
 
 | Section | Tools |
 |---|---|
-| Recon (29) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
-| OSINT (55) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
-| Scanning (33) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
-| Web (57) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
+| Recon (31) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
+| OSINT (51) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
+| Scanning (39) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
+| Web (58) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
 | Exploitation (23) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
 | Active Directory (20) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
 | Passwords (15) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
 | Wireless (15) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
 | Network / MITM / tunnels (29) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
 | Social engineering (5) | GoPhish, SET, Evilginx2, Wifiphisher, Keybase |
-| Forensics & reverse (40) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
-| AI tools (8) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
+| Forensics & reverse (45) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
+| AI tools (11) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
 | Bug bounty (19) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
-| Basic tools (24) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
-| Linux commands (109) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … every one with an options reference, grouped by topic on `/linux` |
+| Basic tools (25) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Linux commands (142) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … every one with an options reference, grouped by topic on `/linux` |
 | Wordlists (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
-| Workflows (6) | Subdomains to live hosts, fast port scan then Nmap, content discovery, passive OSINT, wayback endpoints, service triage |
+| Workflows (6 recipes) | Subdomains to live hosts, fast port scan then Nmap, content discovery, passive OSINT, wayback endpoints, service triage |
 
 ## Usage
 

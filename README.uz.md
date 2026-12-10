@@ -10,9 +10,9 @@
 <p align="center"><a href="README.md">English</a> · <b>O'zbekcha</b></p>
 
 <p align="center">
-  <b>Bitta nmap flagini har safar Google'dan qidirishni bas qiling.</b> Targetni bir marta kiriting, 8000+ buyruq o'zi to'ldiriladi. Nusxalang, joylang, tamom.<br><br>
+  <b>Bitta nmap flagini har safar Google'dan qidirishni bas qiling.</b> Targetni bir marta kiriting, mos o'rinbosarlar avtomatik to'ldiriladi. Nusxalang, joylang, tamom.<br><br>
   Pentest, bug bounty va kundalik CLI vositalari uchun oflayn buyruqlar shpargalkasi.<br>
-  8000+ buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
+  8 655 ta buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
 </p>
 
 <p align="center">
@@ -43,7 +43,7 @@
 
 ---
 
-**ToolBook** — o'z kompyuteringizda ishlaydigan, oflayn veb-ilova: `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra`, Metasploit va yana 490 dan ortiq xavfsizlik va buyruq qatori vositalari uchun **8000 dan ortiq tayyor buyruq**. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
+**ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **542 ta yozuvda 8 655 ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
 
 <p align="center">
   <img src="assets/demo.gif" alt="Demo: targetni bir marta kiriting, tool'ni oching, Info'ni o'qing va buyruqni nusxalang, hamma tool'lar bo'ylab qidiring, xarita va yig'ilgan menyuni ko'ring" width="860">
@@ -76,7 +76,6 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 - **Target avto-to'ldirish.** IP, CIDR, domen, subdomen, URL yoki domenlar faylini kiriting; `{{IP}}`, `{{DOMAIN}}` va boshqa o'rinbosarlar o'zi to'ldiriladi, mos buyruqlar tepaga chiqadi.
 - **Tushuntirilgan buyruqlar.** Nima qiladi, har bir flag nimani bildiradi, misol, o'zbekcha va inglizcha (`UZ / EN` tugmasi).
 - **Risk belgilari.** Har bir buyruq `passive`, `noisy` yoki `attack`: ishga tushirishdan oldin qanchalik "shovqinli" ekanini bilasiz.
-- **Workflow'lar.** Tayyor zanjirlar: subdomenlar, keyin jonli hostlar, keyin portlar.
 - **Xarita.** `/map`: butun kutubxona interaktiv daraxt ko'rinishida (bo'lim → tool → kategoriya → buyruq); buyruqni bosib nusxalaysiz, **Info** nima qilishini ko'rsatadi.
 - **Ilova oynasi.** `toolbook start --app` brauzer tabisiz alohida oynada ochadi; Linux'da .deb ilovalar menyusiga qo'shadi (qo'lda: `toolbook desktop`).
 - **Bir bosishda yangilash.** Yangi versiya chiqsa, ilovaning o'zida yangilanadi va qayta ishga tushadi (apt'da buyruq ko'rsatiladi).
@@ -93,27 +92,27 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 
 ## Tarkibida nima bor
 
-495 ta tool va 8000 dan ortiq buyruq, 17 ta bo'limda. 48 ta tool chuqur yoritilgan (har birida 50+ buyruq); qolganlari boshlang'ich yozuvlar: o'rnatish buyrug'i va birinchi foydali buyruq, kengaytirishga tayyor.
+17 ta bo'limda 542 ta katalog yozuvi va 8 655 ta buyruq bor. 48 ta toolning har birida kamida 50 ta buyruq bor.
 
 | Bo'lim | Tool'lar |
 |---|---|
-| Recon (29) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
-| OSINT (55) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
-| Scanning (33) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
-| Web (57) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
+| Recon (31) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
+| OSINT (51) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
+| Scanning (39) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
+| Web (58) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
 | Exploitation (23) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
 | Active Directory (20) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
 | Parollar (15) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
 | Wireless (15) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
 | Tarmoq / MITM / tunnel (29) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
 | Social engineering (5) | GoPhish, SET, Evilginx2, Wifiphisher, Keybase |
-| Forensics va reverse (40) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
-| AI vositalari (8) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
+| Forensics va reverse (45) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
+| AI vositalari (11) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
 | Bug bounty (19) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
-| Asosiy tool'lar (24) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
-| Linux buyruqlari (109) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … har birida parametrlar ma'lumotnomasi, `/linux` sahifasida mavzular bo'yicha |
+| Asosiy tool'lar (25) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Linux buyruqlari (142) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … har birida parametrlar ma'lumotnomasi, `/linux` sahifasida mavzular bo'yicha |
 | Wordlist'lar (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
-| Workflow'lar (6) | Subdomenlardan jonli hostlargacha, tez port skaner va Nmap, kontent topish, passiv OSINT, wayback endpoint'lar, xizmat triaji |
+| Workflow'lar (6 ta ish jarayoni) | Subdomenlardan jonli hostlargacha, tez port skaner va Nmap, kontent topish, passiv OSINT, wayback endpoint'lar, xizmat triaji |
 
 ## Foydalanish
 

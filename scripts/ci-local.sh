@@ -2,7 +2,7 @@
 # ToolBook — https://github.com/Yescrypt/ToolBook
 # Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 #
-# Runs the Go side of CI exactly as GitHub does: on a fresh clone of the last
+# Runs the Go and web checks on a fresh clone of the last
 # COMMIT, so anything that only works because of untracked or generated files
 # on your machine (e.g. internal/icons/simpleicons, internal/coredata/files)
 # fails here, before the push, instead of in CI.
@@ -31,4 +31,18 @@ step "go build";  go build ./...
 step "go test -race"; go test -race -short ./...
 step "go test (whole-data)"; go test -run 'TestRealDataRoundTrips' ./internal/importer
 step "validate data"; go run ./cmd/toolbook validate data
-printf '\n✔ CI-equivalent Go checks passed on a clean clone of %s\n' "$(git rev-parse --short HEAD)"
+(
+  cd web
+  step "install web dependencies"; pnpm install --frozen-lockfile
+  step "lint and typecheck"; pnpm lint; pnpm typecheck
+  step "web unit tests"; pnpm test
+  if [ -z "${TOOLBOOK_E2E_CHROMIUM:-}" ]; then
+    if browser=$(command -v chromium); then
+      export TOOLBOOK_E2E_CHROMIUM="$browser"
+    else
+      step "install Chromium"; pnpm exec playwright install chromium
+    fi
+  fi
+  step "browser tests"; CI=1 pnpm e2e
+)
+printf '\n✔ Go, catalogue and web checks passed on a clean clone of %s\n' "$(git rev-parse --short HEAD)"

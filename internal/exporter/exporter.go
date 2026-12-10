@@ -17,6 +17,7 @@ import (
 
 	"github.com/Yescrypt/ToolBook/internal/model"
 	"github.com/Yescrypt/ToolBook/internal/store"
+	"github.com/Yescrypt/ToolBook/internal/validate"
 )
 
 // Marshal renders v with 2-space indent, no HTML escaping and exactly one
@@ -101,14 +102,15 @@ func ToolFilesWithUploads(ctx context.Context, s *store.Store, dataDir string) (
 }
 
 // MergeResult counts what Merge changed.
-type MergeResult struct{ NewTools, NewWorkflows, Icons int }
+type MergeResult struct{ NewTools, NewWorkflows, Icons, AddedCommands int }
 
 // Merge brings the local library into a repo data/ dir without overwriting
 // the repo's curated JSON: tools and workflows the repo lacks are written
 // whole, and for tools it already has only a new or changed uploaded icon is
-// taken (the file in <out>/icons plus the tool's "icon" field). It is the
+// taken by default. includeAddedCommands appends new local commands and the
+// categories they require, keeping curated metadata and existing commands. It is the
 // maintainer's "app → repo" step: `toolbook export data/`.
-func Merge(ctx context.Context, s *store.Store, dataDir, out string) (MergeResult, error) {
+func Merge(ctx context.Context, s *store.Store, dataDir, out string, includeAddedCommands bool) (MergeResult, error) {
 	var r MergeResult
 	files, raw, err := ToolFilesWithUploads(ctx, s, dataDir)
 	if err != nil {
@@ -117,6 +119,13 @@ func Merge(ctx context.Context, s *store.Store, dataDir, out string) (MergeResul
 	wfs, err := s.WorkflowFiles(ctx)
 	if err != nil {
 		return r, fmt.Errorf("exporter: %w", err)
+	}
+	var localIDs map[string]bool
+	if includeAddedCommands {
+		localIDs, err = s.LocalCommandIDs(ctx)
+		if err != nil {
+			return r, fmt.Errorf("exporter: %w", err)
+		}
 	}
 	iconDir := filepath.Join(out, "icons")
 	for _, dir := range []string{iconDir, filepath.Join(out, "tools"), filepath.Join(out, "workflows")} {
@@ -169,19 +178,26 @@ func Merge(ctx context.Context, s *store.Store, dataDir, out string) (MergeResul
 			r.NewTools++
 			continue
 		}
-		if b == nil {
+		if b == nil && len(localIDs) == 0 {
 			continue // repo JSON stays the source of truth
 		}
 		var repo model.ToolFile
 		if err := json.Unmarshal(cur, &repo); err != nil {
 			return r, fmt.Errorf("exporter: %s: %w", path, err)
 		}
-		if repo.Tool.Icon != nil && *repo.Tool.Icon == *f.Tool.Icon {
-			continue
+		iconChanged := b != nil && (repo.Tool.Icon == nil || *repo.Tool.Icon != *f.Tool.Icon)
+		if iconChanged {
+			repo.Tool.Icon = f.Tool.Icon
 		}
-		repo.Tool.Icon = f.Tool.Icon
-		if err := writeJSON(path, repo); err != nil {
-			return r, err
+		added := 0
+		if len(localIDs) > 0 {
+			added = appendLocalCommands(&repo, f, localIDs)
+		}
+		if iconChanged || added > 0 {
+			if err := writeJSON(path, repo); err != nil {
+				return r, err
+			}
+			r.AddedCommands += added
 		}
 	}
 	for _, w := range wfs {
@@ -195,4 +211,42 @@ func Merge(ctx context.Context, s *store.Store, dataDir, out string) (MergeResul
 		r.NewWorkflows++
 	}
 	return r, nil
+}
+
+func appendLocalCommands(repo *model.ToolFile, local model.ToolFile, localIDs map[string]bool) int {
+	ids, hashes, categories := make(map[string]bool), make(map[string]bool), make(map[string]bool)
+	for _, command := range repo.Commands {
+		ids[command.ID] = true
+		hashes[validate.NormHash(command.Command)] = true
+	}
+	for _, category := range repo.Categories {
+		categories[category.Slug] = true
+	}
+	localCategories := make(map[string]model.Category, len(local.Categories))
+	for _, category := range local.Categories {
+		localCategories[category.Slug] = category
+	}
+	added := 0
+	for _, command := range local.Commands {
+		if !localIDs[command.ID] || ids[command.ID] {
+			continue
+		}
+		hash := validate.NormHash(command.Command)
+		if hashes[hash] {
+			continue
+		}
+		if !categories[command.Category] {
+			category, ok := localCategories[command.Category]
+			if !ok {
+				continue
+			}
+			repo.Categories = append(repo.Categories, category)
+			categories[category.Slug] = true
+		}
+		repo.Commands = append(repo.Commands, command)
+		ids[command.ID] = true
+		hashes[hash] = true
+		added++
+	}
+	return added
 }

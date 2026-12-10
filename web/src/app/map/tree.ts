@@ -3,7 +3,7 @@
 
 import type { Command } from '@/lib/types';
 
-export type Kind = 'root' | 'section' | 'tool' | 'cat' | 'cmd' | 'more' | 'wait';
+export type Kind = 'root' | 'section' | 'tool' | 'cat' | 'cmd' | 'more' | 'wait' | 'retry';
 
 export interface TNode {
   id: string;
@@ -34,6 +34,7 @@ export const WIDTHS: Record<Kind, number> = {
   cmd: 480,
   more: 220,
   wait: 120,
+  retry: 120,
 };
 
 /**

@@ -1,11 +1,10 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
-import { dismissDisclaimer, expect, test } from './fixtures';
+import { expect, test } from './fixtures';
 
 test('pagination moves to page 2 with different rows', async ({ page }) => {
   await page.goto('/tool/?slug=e2e-pagination&page=1', { waitUntil: 'networkidle' });
-  await dismissDisclaimer(page);
 
   const nav = page.getByRole('navigation', { name: 'Pagination' });
   await expect(nav).toBeVisible();

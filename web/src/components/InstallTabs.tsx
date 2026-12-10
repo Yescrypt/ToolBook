@@ -6,29 +6,45 @@
 import { useState } from 'react';
 import { Tabs } from '@/components/ui/Tabs';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { useI18n } from '@/lib/i18n';
 import type { Install } from '@/lib/types';
 
 // A reference-only web tool's install command is just its own URL (no shell syntax).
 const BARE_URL = /^https?:\/\/\S+$/;
 
 export function InstallTabs({ install }: { install: Install[] }) {
+  const { t } = useI18n();
   const [active, setActive] = useState(install[0]?.method ?? '');
-  if (install.length === 0) return null;
-  const current = install.find((i) => i.method === active) ?? install[0]!;
-  const isUrl = BARE_URL.test(current.command.trim());
+  const methods = [...new Set(install.map((entry) => entry.method))];
+  const firstMethod = methods[0];
+  if (firstMethod === undefined) return null;
+  const current = methods.includes(active) ? active : firstMethod;
+  const commands = [
+    ...new Set(install.filter((entry) => entry.method === current).map((entry) => entry.command)),
+  ];
   return (
-    <div>
+    <section
+      aria-labelledby="tool-install-heading"
+      className="rounded-xl border border-border bg-surface p-4 sm:p-5"
+    >
+      <h2 id="tool-install-heading" className="mb-2 text-base font-semibold text-text">
+        {t('form.install')}
+      </h2>
       <Tabs
-        items={install.map((i) => ({ id: i.method, label: i.method }))}
-        activeId={active || current.method}
+        items={methods.map((method) => ({ id: method, label: method }))}
+        activeId={current}
         onChange={setActive}
       />
-      <CodeBlock
-        code={current.command.split(' && ').join(' &&\n')}
-        copyText={current.command}
-        openUrl={isUrl ? current.command.trim() : undefined}
-        className="mt-2"
-      />
-    </div>
+      <div className="mt-3 space-y-2">
+        {commands.map((command) => (
+          <CodeBlock
+            key={command}
+            code={command.split(' && ').join(' &&\n')}
+            copyText={command}
+            openUrl={BARE_URL.test(command.trim()) ? command.trim() : undefined}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

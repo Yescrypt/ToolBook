@@ -25,13 +25,16 @@ export function useSections() {
   });
 }
 
-export function useTools(section: string, q: string, page: number, enabled = true) {
-  return useQuery({
+export function toolListQueryOptions(section: string, q: string, page: number) {
+  return {
     queryKey: ['tools', section, q, page],
     queryFn: () => apiGet<Page<ToolListItem>>(`/tools${toQuery({ section, q, page })}`),
-    enabled,
     staleTime: 30_000,
-  });
+  };
+}
+
+export function useTools(section: string, q: string, page: number, enabled = true) {
+  return useQuery({ ...toolListQueryOptions(section, q, page), enabled });
 }
 
 export function useTool(slug: string) {

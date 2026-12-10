@@ -4,11 +4,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { Search as SearchIcon } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useSearch, searchQueryOptions } from '@/hooks/useCommands';
+import { useSections, useTools } from '@/hooks/useTools';
+import { ToolCard } from '@/components/ToolCard';
 import { useFavoriteIds } from '@/hooks/useFavorites';
 import { useActiveTarget } from '@/hooks/useTargets';
 import { usePageShortcuts } from '@/components/CommandList';
@@ -21,7 +24,7 @@ import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 
 export function SearchPageClient() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
   const q = searchParams.get('q') ?? '';
@@ -34,6 +37,10 @@ export function SearchPageClient() {
   const searchFilters = { target: activeTarget?.kind };
   const { data, isLoading, isError, refetch } = useSearch(q, searchFilters, page);
   const favoriteIds = useFavoriteIds();
+  const sections = useSections();
+  const tools = useTools('', q.trim(), 1, q.trim() !== '');
+  const toolMatches = q.trim() ? (tools.data?.items.slice(0, 6) ?? []) : [];
+  const noMatches = q.trim() && data?.items.length === 0 && tools.data?.items.length === 0;
 
   // Keep the input in sync when `q` changes from outside this component
   // (e.g. a new Topbar search while already on /search).
@@ -122,7 +129,43 @@ export function SearchPageClient() {
         />
       )}
 
-      {data && data.items.length === 0 && (
+      {toolMatches.length > 0 && (
+        <section aria-labelledby="search-tool-heading" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="search-tool-heading" className="text-lg font-semibold text-text">
+              {t('search.tools')}
+            </h2>
+            {tools.data && tools.data.total > toolMatches.length && (
+              <Link
+                href={`/section/?s=all&q=${encodeURIComponent(q.trim())}`}
+                className="text-sm text-secondary hover:underline"
+              >
+                {t('search.all_tools')}
+              </Link>
+            )}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {toolMatches.map((tool) => (
+              <ToolCard
+                key={tool.slug}
+                tool={tool}
+                sectionLabel={
+                  sections.data?.find((section) => section.slug === tool.section)?.[lang]
+                }
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {q.trim() && tools.isError && (
+        <EmptyState
+          title={t('search.tools_failed')}
+          action={<Button onClick={() => void tools.refetch()}>{t('error.retry')}</Button>}
+        />
+      )}
+
+      {noMatches && (
         <EmptyState
           icon={<SearchIcon size={32} />}
           title={t('search.empty')}
@@ -131,7 +174,10 @@ export function SearchPageClient() {
       )}
 
       {data && data.items.length > 0 && (
-        <div className="space-y-4">
+        <section aria-labelledby="search-command-heading" className="space-y-4">
+          <h2 id="search-command-heading" className="text-lg font-semibold text-text">
+            {t('search.commands')}
+          </h2>
           <p className="text-sm text-text-muted">
             {t('search.count').replace('{n}', String(data.total))}
             {data.truncated && ` · ${t('search.truncated')}`}
@@ -148,7 +194,7 @@ export function SearchPageClient() {
             ))}
           </div>
           <Pagination page={data.page} totalPages={data.pages} onPageChange={handlePageChange} />
-        </div>
+        </section>
       )}
     </div>
   );

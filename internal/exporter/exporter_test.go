@@ -6,6 +6,7 @@ package exporter_test
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
@@ -105,7 +106,7 @@ func TestMergeTakesIconsAndNewToolsOnly(t *testing.T) {
 	mustWrite(filepath.Join(repo, "tools", "alias.json"), curated)
 	mustWrite(filepath.Join(repo, "icons", "alias.svg"), "old")
 
-	r, err := exporter.Merge(ctx, s, dataDir, repo)
+	r, err := exporter.Merge(ctx, s, dataDir, repo, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -126,7 +127,65 @@ func TestMergeTakesIconsAndNewToolsOnly(t *testing.T) {
 		t.Fatal("new tool not written")
 	}
 	// A second run changes nothing.
-	if r, err := exporter.Merge(ctx, s, dataDir, repo); err != nil || r != (exporter.MergeResult{}) {
+	if r, err := exporter.Merge(ctx, s, dataDir, repo, false); err != nil || r != (exporter.MergeResult{}) {
 		t.Fatalf("second merge = %+v, %v", r, err)
+	}
+}
+
+func TestMergeAppendsOnlyNewLocalCommandsWhenRequested(t *testing.T) {
+	ctx := context.Background()
+	out := t.TempDir()
+	toolPath := filepath.Join(out, "tools", "nmap.json")
+	if err := os.MkdirAll(filepath.Dir(toolPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(toolPath, []byte(fixture), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	dataDir := t.TempDir()
+	s, err := store.Open(filepath.Join(dataDir, "toolbook.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = s.Close() }()
+	if err := importer.Dir(ctx, s, out); err != nil {
+		t.Fatal(err)
+	}
+	var original model.ToolFile
+	if err := json.Unmarshal([]byte(fixture), &original); err != nil {
+		t.Fatal(err)
+	}
+	category := model.Category{Slug: "info", Order: 3, Name: model.LangText{EN: "Info"}}
+	if err := s.CreateCategory(ctx, "nmap", category); err != nil {
+		t.Fatal(err)
+	}
+	command := original.Commands[0]
+	command.ID = "01JDZ8Q8K2V9X3T6N4M7P5R2CC"
+	command.Category = category.Slug
+	command.Command = "nmap --version"
+	if err := s.CreateCommand(ctx, "nmap", command); err != nil {
+		t.Fatal(err)
+	}
+	for _, trial := range []struct {
+		optIn bool
+		added int
+	}{{false, 0}, {true, 1}, {true, 0}} {
+		result, err := exporter.Merge(ctx, s, dataDir, out, trial.optIn)
+		if err != nil || result.AddedCommands != trial.added {
+			t.Fatalf("Merge with opt-in %v = %+v, %v", trial.optIn, result, err)
+		}
+	}
+	got, err := os.ReadFile(toolPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var exported model.ToolFile
+	if err := json.Unmarshal(got, &exported); err != nil {
+		t.Fatal(err)
+	}
+	if exported.Tool.Description != original.Tool.Description || len(exported.Commands) != 2 ||
+		exported.Commands[0].Command != original.Commands[0].Command || exported.Commands[1].ID != command.ID ||
+		len(exported.Categories) != 3 || exported.Categories[2].Slug != category.Slug {
+		t.Fatalf("unexpected merged tool: %+v", exported)
 	}
 }

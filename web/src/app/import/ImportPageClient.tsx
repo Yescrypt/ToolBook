@@ -201,6 +201,7 @@ export function ImportPageClient() {
   const { show, error } = useToast();
   const searchParams = useSearchParams();
   const fileRef = useRef<HTMLInputElement>(null);
+  const previewRequest = useRef(0);
 
   const [text, setText] = useState('');
   const [toolChoice, setToolChoice] = useState(searchParams.get('tool') ?? '');
@@ -230,6 +231,7 @@ export function ImportPageClient() {
   const lineCount = text === '' ? 0 : text.split('\n').length;
 
   function resetPreview() {
+    previewRequest.current++;
     setParsed(null);
     setParseError(null);
     setResult(null);
@@ -237,7 +239,23 @@ export function ImportPageClient() {
 
   function changeText(next: string) {
     setText(next);
-    if (parsed || parseError || result) resetPreview();
+    resetPreview();
+  }
+
+  async function loadFile(file: File | undefined) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      error(t('import.file_too_big'));
+      return;
+    }
+    resetPreview();
+    const request = previewRequest.current;
+    try {
+      const next = await file.text();
+      if (request === previewRequest.current) changeText(next);
+    } catch (err) {
+      if (request === previewRequest.current) handleProblem(err);
+    }
   }
 
   function handleProblem(err: unknown): void {
@@ -255,8 +273,10 @@ export function ImportPageClient() {
   }
 
   function handleFormat() {
+    const request = ++previewRequest.current;
     format.mutate(text, {
       onSuccess: (res) => {
+        if (request !== previewRequest.current) return;
         setParseError(null);
         if (res.formatted_text.trim() !== text.trim()) {
           setText(res.formatted_text);
@@ -270,13 +290,15 @@ export function ImportPageClient() {
         }
         resetPreview();
       },
-      onError: handleProblem,
+      onError: (err) => {
+        if (request === previewRequest.current) handleProblem(err);
+      },
     });
   }
 
   function handleCheck() {
-    setResult(null);
-    setParseError(null);
+    resetPreview();
+    const request = previewRequest.current;
     parse.mutate(
       {
         text,
@@ -286,6 +308,7 @@ export function ImportPageClient() {
       },
       {
         onSuccess: (res) => {
+          if (request !== previewRequest.current) return;
           setParsed(res);
           setToolName(res.tool_info?.name ?? '');
           setToolSection(res.tool_info?.section ?? '');
@@ -296,7 +319,9 @@ export function ImportPageClient() {
           );
           setFilter('all');
         },
-        onError: handleProblem,
+        onError: (err) => {
+          if (request === previewRequest.current) handleProblem(err);
+        },
       },
     );
   }
@@ -312,8 +337,9 @@ export function ImportPageClient() {
   }
 
   function handleSave() {
-    if (!parsed) return;
+    if (!parsed || parse.isPending || format.isPending || commit.isPending) return;
     const tool = parsed.tool || toolChoice;
+    const request = previewRequest.current;
     commit.mutate(
       {
         tool,
@@ -333,7 +359,7 @@ export function ImportPageClient() {
       },
       {
         onSuccess: (res) => {
-          setResult(res);
+          if (request === previewRequest.current) setResult(res);
           show(
             `${res.added} ${t('import.result_added')}${res.skipped ? ` · ${res.skipped} ${t('import.result_skipped')}` : ''}`,
             {
@@ -477,7 +503,10 @@ export function ImportPageClient() {
                   {t('import.category')}
                   <Select
                     value={category}
-                    onChange={(e) => setCategory(e.target.value)}
+                    onChange={(e) => {
+                      setCategory(e.target.value);
+                      resetPreview();
+                    }}
                     disabled={!toolChoice}
                     className="mt-1"
                   >
@@ -494,7 +523,10 @@ export function ImportPageClient() {
                   {t('import.risk')}
                   <Select
                     value={risk}
-                    onChange={(e) => setRisk(e.target.value as Risk | '')}
+                    onChange={(e) => {
+                      setRisk(e.target.value as Risk | '');
+                      resetPreview();
+                    }}
                     className="mt-1"
                   >
                     <option value="">{t('import.risk_none')}</option>
@@ -532,10 +564,10 @@ export function ImportPageClient() {
                   type="file"
                   accept=".json,application/json,.txt"
                   className="hidden"
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0];
-                    if (f) changeText(await f.text());
-                    e.target.value = '';
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = '';
+                    void loadFile(file);
                   }}
                 />
                 <Button variant="ghost" size="sm" onClick={() => changeText(EXAMPLE)}>
@@ -545,7 +577,7 @@ export function ImportPageClient() {
                   variant="secondary"
                   size="sm"
                   onClick={handleFormat}
-                  disabled={!text.trim() || format.isPending}
+                  disabled={!text.trim() || format.isPending || parse.isPending || commit.isPending}
                 >
                   <Wand2 size={14} aria-hidden="true" />
                   {t('import.format')}
@@ -563,7 +595,7 @@ export function ImportPageClient() {
               value={text}
               onChange={changeText}
               errorLine={parseError?.line}
-              onError={(m) => error(m)}
+              onFile={(file) => void loadFile(file)}
             />
             {parseError && (
               <div
@@ -580,7 +612,10 @@ export function ImportPageClient() {
               </div>
             )}
             <div className="mt-4 flex items-center gap-3">
-              <Button onClick={handleCheck} disabled={!text.trim() || parse.isPending}>
+              <Button
+                onClick={handleCheck}
+                disabled={!text.trim() || parse.isPending || format.isPending || commit.isPending}
+              >
                 {parse.isPending ? t('import.checking') : t('import.check')}
               </Button>
             </div>
@@ -771,7 +806,10 @@ export function ImportPageClient() {
                     </Select>
                   </label>
                 </div>
-                <Button onClick={handleSave} disabled={!canSave || commit.isPending}>
+                <Button
+                  onClick={handleSave}
+                  disabled={!canSave || commit.isPending || parse.isPending || format.isPending}
+                >
                   {commit.isPending ? t('import.saving') : `${t('import.save')} (${selected.size})`}
                 </Button>
               </div>

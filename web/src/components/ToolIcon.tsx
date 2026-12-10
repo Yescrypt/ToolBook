@@ -20,11 +20,13 @@ export function ToolIcon({
   name,
   size = 40,
   className,
+  lazy = false,
 }: {
   slug: string;
   name: string;
   size?: number;
   className?: string;
+  lazy?: boolean;
 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- icon bytes come from our own API, not a URL next/image's remote loader should fetch
@@ -32,6 +34,7 @@ export function ToolIcon({
       src={`${API_BASE}/tools/${encodeURIComponent(slug)}/icon${iconRev ? `?v=${iconRev}` : ''}`}
       alt=""
       aria-hidden="true"
+      loading={lazy ? 'lazy' : undefined}
       width={size}
       height={size}
       className={clsx('inline-block shrink-0 rounded-full bg-icon-plate', className)}

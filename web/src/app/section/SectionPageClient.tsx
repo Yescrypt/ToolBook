@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { useSections, useTools } from '@/hooks/useTools';
 import { ToolCard } from '@/components/ToolCard';
@@ -26,15 +26,20 @@ export function SectionPageClient() {
   const searchParams = useSearchParams();
   const slug = searchParams.get('s') ?? '';
   const page = Number(searchParams.get('page') ?? '1') || 1;
-  const [inputValue, setInputValue] = useState('');
-  const [q, setQ] = useState('');
+  const q = searchParams.get('q') ?? '';
+  const [inputValue, setInputValue] = useState(q);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setInputValue(q);
+  }, [q, slug]);
 
   useEffect(() => {
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, []);
+  }, [slug, q]);
 
   const { data: sections } = useSections();
   const isAll = slug === 'all';
@@ -53,8 +58,12 @@ export function SectionPageClient() {
     setInputValue(next);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
-      setQ(next);
-      if (page !== 1) handlePageChange(1);
+      const params = new URLSearchParams(searchParams.toString());
+      const term = next.trim();
+      params.delete('page');
+      if (term) params.set('q', term);
+      else params.delete('q');
+      router.replace(`/section/?${params.toString()}`, { scroll: false });
     }, 300);
   }
 
@@ -62,32 +71,48 @@ export function SectionPageClient() {
     return <NotFoundState title={t('section.not_found')} />;
 
   return (
-    <div className="space-y-4">
-      <header className="tb-rise">
-        <p className="tb-eyebrow">{t('sidebar.sections')}</p>
-        <h1 className="mt-1 text-3xl font-semibold text-text">
-          {isAll ? t('sidebar.all') : section ? (lang === 'en' ? section.en : section.uz) : slug}
-        </h1>
+    <div className="space-y-5">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="mt-1 text-3xl font-semibold text-text">
+            {isAll ? t('sidebar.all') : section ? (lang === 'en' ? section.en : section.uz) : slug}
+          </h1>
+          {data && (
+            <p className="mt-1 text-sm text-text-muted">
+              {t('section.catalogue_count').replace('{n}', String(data.total))}
+            </p>
+          )}
+        </div>
+        <div className="relative w-full sm:w-80">
+          <Search
+            size={16}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
+            aria-hidden="true"
+          />
+          <Input
+            value={inputValue}
+            onChange={(e) => handleQChange(e.target.value)}
+            placeholder={t('filter.search_placeholder')}
+            aria-label={t('filter.search_placeholder')}
+            className="h-10 rounded-lg pl-9 pr-10"
+          />
+          {inputValue && (
+            <button
+              type="button"
+              aria-label={t('filter.clear_search')}
+              onClick={() => handleQChange('')}
+              className="absolute inset-y-0 right-0 grid w-9 place-items-center text-text-muted hover:text-text"
+            >
+              <X size={15} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </header>
-      <div className="relative max-w-xs">
-        <Search
-          size={16}
-          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
-          aria-hidden="true"
-        />
-        <Input
-          value={inputValue}
-          onChange={(e) => handleQChange(e.target.value)}
-          placeholder={t('filter.search_placeholder')}
-          aria-label={t('filter.search_placeholder')}
-          className="h-9 pl-9"
-        />
-      </div>
 
       {isLoading && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} className="h-24 w-full" />
+            <Skeleton key={i} className="h-36 w-full" />
           ))}
         </div>
       )}
@@ -101,15 +126,21 @@ export function SectionPageClient() {
 
       {data && data.items.length === 0 && (
         <EmptyState
-          title={t('tools.empty')}
-          description={t('tools.empty_hint')}
+          title={t(q ? 'search.empty' : 'tools.empty')}
+          description={t(q ? 'search.empty_hint' : 'tools.empty_hint')}
           action={
-            <Link
-              href="/new?type=tool"
-              className="mt-2 inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-fg"
-            >
-              {t('tool.new')}
-            </Link>
+            q ? (
+              <Button variant="secondary" onClick={() => handleQChange('')}>
+                {t('filter.clear_search')}
+              </Button>
+            ) : (
+              <Link
+                href="/new?type=tool"
+                className="mt-2 inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-fg"
+              >
+                {t('tool.new')}
+              </Link>
+            )
           }
         />
       )}
@@ -117,9 +148,12 @@ export function SectionPageClient() {
       {data && data.items.length > 0 && (
         <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {data.items.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
+            {data.items.map((tool) => {
+              const group = isAll
+                ? sections?.find((item) => item.slug === tool.section)
+                : undefined;
+              return <ToolCard key={tool.slug} tool={tool} sectionLabel={group?.[lang]} />;
+            })}
           </div>
           <Pagination page={data.page} totalPages={data.pages} onPageChange={handlePageChange} />
         </>

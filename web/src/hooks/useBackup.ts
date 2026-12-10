@@ -1,8 +1,9 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiUpload } from '@/lib/api';
+import { bumpIconRev } from '@/components/ToolIcon';
 
 export interface ImportReport {
   manifest?: {
@@ -22,11 +23,17 @@ export interface ImportReport {
 }
 
 export function useImportBackup() {
+  const client = useQueryClient();
   return useMutation({
     mutationFn: ({ file, dryRun }: { file: File; dryRun: boolean }) => {
       const form = new FormData();
       form.append('file', file);
       return apiUpload<ImportReport>(`/import/backup?dry_run=${dryRun ? '1' : '0'}`, form);
+    },
+    onSuccess: async (report, { dryRun }) => {
+      if (dryRun) return;
+      if (report.icons_restored > 0) bumpIconRev();
+      await client.invalidateQueries();
     },
   });
 }

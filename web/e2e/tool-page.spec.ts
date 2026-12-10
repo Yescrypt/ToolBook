@@ -2,11 +2,43 @@
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 import AxeBuilder from '@axe-core/playwright';
-import { dismissDisclaimer, expect, test } from './fixtures';
+import { expect, test } from './fixtures';
+
+test('catalogue and global search open the same tool card', async ({ page }) => {
+  await page.goto('/section/?s=all&q=E2E%20Pagination');
+  const cards = page.locator('[data-tool-card]');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('105 commands');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page).not.toHaveURL(/[?&]q=/);
+  await expect.poll(() => cards.count()).toBeGreaterThan(1);
+
+  await page.goto('/search/?q=E2E%20Pagination');
+  await expect(page.getByRole('heading', { name: 'Matching tools' })).toBeVisible();
+  await page.locator('[data-tool-card="e2e-pagination"]').click();
+  await expect(page.getByRole('heading', { name: 'E2E Pagination' })).toBeVisible();
+});
+
+test('Linux reference includes tools from later API pages', async ({ page }) => {
+  await page.goto('/linux/');
+  const card = page.locator('[data-tool-card="xargs"]');
+  await expect(card).toContainText('examples');
+});
+
+test('installation methods display all of their alternatives', async ({ page }) => {
+  await page.goto('/tool/?slug=clamav');
+  const install = page.getByRole('region', { name: 'Install' });
+  await install.getByRole('tab', { name: 'url', exact: true }).click();
+  await expect(
+    install.getByText('https://www.clamav.net/downloads', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    install.getByText('https://docs.clamav.net/manual/Usage/Configuration.html', { exact: true }),
+  ).toBeVisible();
+});
 
 test('tool page: view, Info, Copy, axe', async ({ page }) => {
-  await page.goto('/tool/?slug=nmap', { waitUntil: 'networkidle' });
-  await dismissDisclaimer(page);
+  await page.goto('/tool/?slug=e2e-pagination', { waitUntil: 'networkidle' });
 
   const row = page.locator('[data-command-row]').first();
   await expect(row).toBeVisible();
