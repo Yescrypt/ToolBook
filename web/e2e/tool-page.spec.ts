@@ -25,6 +25,18 @@ test('Linux reference includes tools from later API pages', async ({ page }) => 
   await expect(card).toContainText('examples');
 });
 
+test('catalogue, global search and Linux match tool descriptions', async ({ page }) => {
+  const slug = '[data-tool-card="xargs"]';
+  const term = 'argument qilib berish';
+  await page.goto(`/section/?s=all&q=${encodeURIComponent(term)}`);
+  await expect(page.locator(slug)).toBeVisible();
+  await page.goto(`/search/?q=${encodeURIComponent(term)}`);
+  await expect(page.locator(slug)).toBeVisible();
+  await page.goto('/linux/');
+  await page.getByRole('textbox', { name: /Find a command/ }).fill(term);
+  await expect(page.locator(slug)).toBeVisible();
+});
+
 test('installation methods display all of their alternatives', async ({ page }) => {
   await page.goto('/tool/?slug=clamav');
   const install = page.getByRole('region', { name: 'Install' });

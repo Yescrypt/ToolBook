@@ -37,6 +37,28 @@ export function useTools(section: string, q: string, page: number, enabled = tru
   return useQuery({ ...toolListQueryOptions(section, q, page), enabled });
 }
 
+export function useToolDirectory(section = '') {
+  const queryClient = useQueryClient();
+  return useQuery({
+    queryKey: ['tools', 'directory', section],
+    queryFn: async ({ signal }) => {
+      const load = (page: number) =>
+        queryClient.fetchQuery({
+          ...toolListQueryOptions(section, '', page),
+          staleTime: 0,
+        });
+      const first = await load(1);
+      const tools = [...first.items];
+      for (let page = 2; page <= first.pages; page++) {
+        signal.throwIfAborted();
+        tools.push(...(await load(page)).items);
+      }
+      return tools;
+    },
+    staleTime: 30_000,
+  });
+}
+
 export function useTool(slug: string) {
   return useQuery({
     queryKey: ['tool', slug],

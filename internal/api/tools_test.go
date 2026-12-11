@@ -64,18 +64,30 @@ func TestSections(t *testing.T) {
 func TestListTools(t *testing.T) {
 	t.Parallel()
 	e := newEnv(t)
+	linux := map[string]any{
+		"slug": "xargs", "name": "xargs", "section": "linux",
+		"description": map[string]string{"uz": "Argumentlar ro'yxatini tuzadi", "en": "Builds an argument list"},
+	}
+	if code, _ := e.do("POST", "/api/v1/tools", linux, nil); code != http.StatusCreated {
+		t.Fatalf("create Linux entry: status %d", code)
+	}
 	tests := []struct {
 		name  string
 		query string
 		total int
 	}{
-		{"all", "", 2},
+		{"all", "", 3},
 		{"section", "?section=scanning", 1},
+		{"Linux section", "?section=linux", 1},
+		{"all includes Linux matches", "?q=xargs", 1},
+		{"English description", "?q=ARGUMENT%20LIST", 1},
+		{"Uzbek description match", "?q=argumentlar", 1},
+		{"description respects section filter", "?section=web&q=argumentlar", 0},
 		{"unknown section is empty not error", "?section=nope", 0},
 		{"q matches name", "?q=nma", 1},
 		{"q no match", "?q=zzzz", 0},
-		{"page beyond end", "?page=9", 2},
-		{"bad page clamps", "?page=-3", 2},
+		{"page beyond end", "?page=9", 3},
+		{"bad page clamps", "?page=-3", 3},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

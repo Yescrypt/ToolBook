@@ -4,6 +4,12 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Fixed
+- Include Linux reference entries in the dashboard count and the full tool catalogue.
+- Match tool descriptions in catalogue search and clarify which backup downloads include local data.
+- Hide the legacy Workflows category in new-tool and JSON import forms.
+- Add the missing Uzbek and English descriptions for GoldenEye.
+
 ## [0.1.20] - 2026-12-11
 
 ### Library

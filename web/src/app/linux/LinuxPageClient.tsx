@@ -4,12 +4,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Search as SearchIcon, SquareTerminal } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { langText } from '@/lib/labels';
 import { groupByTopic } from '@/lib/linuxTopics';
-import { toolListQueryOptions } from '@/hooks/useTools';
+import { useToolDirectory } from '@/hooks/useTools';
 import { ToolCard } from '@/components/ToolCard';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Input } from '@/components/ui/Input';
@@ -20,25 +18,7 @@ import { Button } from '@/components/ui/Button';
 export function LinuxPageClient() {
   const { t, lang } = useI18n();
   const [q, setQ] = useState('');
-  const queryClient = useQueryClient();
-  const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ['tools', 'linux-topics'],
-    queryFn: async ({ signal }) => {
-      const load = (page: number) =>
-        queryClient.fetchQuery({
-          ...toolListQueryOptions('linux', '', page),
-          staleTime: 0,
-        });
-      const first = await load(1);
-      const tools = [...first.items];
-      for (let page = 2; page <= first.pages; page++) {
-        signal.throwIfAborted();
-        tools.push(...(await load(page)).items);
-      }
-      return tools;
-    },
-    staleTime: 30_000,
-  });
+  const { data, isLoading, isError, refetch } = useToolDirectory('linux');
   const tools = useMemo(() => data ?? [], [data]);
   const examples = tools.reduce((n, tool) => n + tool.command_count, 0);
 
@@ -48,11 +28,12 @@ export function LinuxPageClient() {
       ? tools.filter(
           (tool) =>
             tool.name.toLowerCase().includes(needle) ||
-            langText(tool.description, lang).toLowerCase().includes(needle),
+            tool.description.en?.toLowerCase().includes(needle) ||
+            tool.description.uz?.toLowerCase().includes(needle),
         )
       : tools;
     return groupByTopic(hit);
-  }, [tools, q, lang]);
+  }, [tools, q]);
 
   return (
     <div className="space-y-8">

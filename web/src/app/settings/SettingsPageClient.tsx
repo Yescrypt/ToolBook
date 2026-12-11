@@ -44,6 +44,7 @@ function BackupExport() {
   return (
     <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
       <h2 className="font-medium text-text">{t('settings.backup_export_title')}</h2>
+      <p className="text-sm text-text-muted">{t('backup.catalogue_contents')}</p>
       <Checkbox
         label={t('settings.include_local_only')}
         checked={includeLocalOnly}
@@ -57,7 +58,7 @@ function BackupExport() {
         className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-fg hover:opacity-90"
       >
         <Download size={16} aria-hidden="true" />
-        {t('settings.download_backup')}
+        {t(includeLocalOnly ? 'backup.download_with_local' : 'backup.download_catalogue')}
       </a>
     </div>
   );

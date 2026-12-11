@@ -3,7 +3,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { apiGet, apiPost, toQuery } from '@/lib/api';
-import type { Category, Command, Page, Risk, Tool, ToolListItem } from '@/lib/types';
+import type { Category, Command, Risk, Tool } from '@/lib/types';
 
 export type ImportStatus = 'valid' | 'fixed' | 'duplicate' | 'warning' | 'error';
 
@@ -95,14 +95,5 @@ export function useAiPrompt(tool: string, lang: 'uz' | 'en', enabled: boolean) {
     queryFn: () => apiGet<{ prompt: string }>(`/import/ai-prompt${toQuery({ tool, lang })}`),
     enabled,
     staleTime: 0,
-  });
-}
-
-/** Every tool (first 100), for destination pickers. */
-export function useAllTools() {
-  return useQuery({
-    queryKey: ['tools', 'all'],
-    queryFn: () => apiGet<Page<ToolListItem>>('/tools?page=1'),
-    staleTime: 30_000,
   });
 }

@@ -46,8 +46,15 @@ test('map fits the full canvas when navigating from the dashboard', async ({ pag
     return !!bounds && !!last && last.y + last.height <= bounds.y + bounds.height;
   }).toBe(true);
 
-  const compactWidth = await sectionWidth();
-  await canvas.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  const zoomIn = canvas.getByRole('button', { name: 'Zoom in', exact: true });
+  await expect(zoomIn).toBeEnabled();
+  // The toolbar can refit the canvas after a resize. Read the starting width
+  // and click in the same browser task so the ratio uses the same view.
+  const compactWidth = await sections.first().evaluate((node) => {
+    const width = node.getBoundingClientRect().width;
+    node.closest('.tb-map')?.querySelector<HTMLButtonElement>('button[aria-label="Zoom in"]')?.click();
+    return width;
+  });
   await expect.poll(sectionWidth).toBeCloseTo(compactWidth * 1.25, 0);
 
   await page.setViewportSize({ width: 1920, height: 960 });

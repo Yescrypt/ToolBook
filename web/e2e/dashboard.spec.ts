@@ -4,6 +4,26 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './fixtures';
 
+test('dashboard and full catalogue count Linux entries', async ({ page }) => {
+  const response = await page.request.get('/api/v1/sections');
+  const sections: { slug: string; tool_count: number }[] = await response.json();
+  const total = sections.reduce((sum, section) => sum + section.tool_count, 0);
+  expect(sections.find((section) => section.slug === 'linux')?.tool_count).toBeGreaterThan(0);
+
+  await page.goto('/');
+  const catalogue = page.locator('main a[href="/section/?s=all"]');
+  await expect(catalogue).toContainText(String(total));
+  await expect(page.getByRole('link', { name: `All tools ${total}`, exact: true })).toBeVisible();
+  await catalogue.click();
+  await expect(page.getByText(`${total} tools`, { exact: true })).toBeVisible();
+
+  await page.goto('/section/?s=all&q=xargs');
+  await expect(page.locator('[data-tool-card="xargs"]')).toBeVisible();
+
+  await page.goto('/new/?type=command');
+  await expect(page.locator('select option[value="xargs"]')).toHaveCount(1);
+});
+
 test('dashboard renders section cards and has no serious a11y violations', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.locator('a[href^="/section"]').first()).toBeVisible();

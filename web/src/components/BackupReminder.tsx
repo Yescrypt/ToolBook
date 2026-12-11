@@ -4,6 +4,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { DatabaseBackup, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { API_BASE } from '@/lib/api';
@@ -36,8 +37,11 @@ export function BackupReminder() {
         href={`${API_BASE}/export/backup?include_local_only=0`}
         className="rounded-md bg-primary px-3 py-1 text-xs font-medium text-primary-fg"
       >
-        {t('settings.download_backup')}
+        {t('backup.download_catalogue')}
       </a>
+      <Link href="/settings/" className="text-xs text-secondary hover:underline">
+        {t('backup.local_options')}
+      </Link>
       <button
         type="button"
         aria-label={t('update.dismiss')}

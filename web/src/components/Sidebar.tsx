@@ -26,7 +26,7 @@ import { DownloadLinks } from './DownloadLinks';
 import { SocialLinks } from './SocialLinks';
 import { useI18n } from '@/lib/i18n';
 import { useSections, useTools } from '@/hooks/useTools';
-import { SECTION_ICONS, groupSections, sectionHref } from './sectionIcons';
+import { SECTION_ICONS, groupSections, isVisibleSection, sectionHref } from './sectionIcons';
 
 const LIBRARY_NAV = [
   { href: '/map', icon: Waypoints, key: 'nav.map', hue: 38 },
@@ -197,7 +197,7 @@ function NavList({
   const { t, lang } = useI18n();
   const { data: sections } = useSections();
   const { data: all } = useTools('', '', 1);
-  const groups = groupSections((sections ?? []).filter((item) => item.slug !== 'workflows'));
+  const groups = groupSections((sections ?? []).filter((item) => isVisibleSection(item.slug)));
   const isActive = (slug: string) =>
     (slug === 'linux' && path === '/linux') || (path === '/section' && section === slug);
   const activeGroup = groups.find((g) => g.items.some((s) => isActive(s.slug)))?.group.key ?? null;

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { useAllTools } from '@/hooks/useImport';
+import { useToolDirectory } from '@/hooks/useTools';
 import { useAddOptions } from '@/components/AddMenu';
 import { CommandForm } from '@/components/CommandForm';
 import { Button } from '@/components/ui/Button';
@@ -19,7 +19,7 @@ import { ToolForm } from './ToolForm';
 function ToolPicker() {
   const { t } = useI18n();
   const router = useRouter();
-  const { data } = useAllTools();
+  const { data } = useToolDirectory();
   const [slug, setSlug] = useState('');
   return (
     <div className="tb-card tb-rise max-w-lg space-y-4 rounded-lg border border-border bg-surface p-6">
@@ -28,7 +28,7 @@ function ToolPicker() {
         {t('new.pick_tool')}
         <Select value={slug} onChange={(e) => setSlug(e.target.value)} className="mt-1">
           <option value="">{t('new.pick_tool_placeholder')}</option>
-          {data?.items.map((tool) => (
+          {data?.map((tool) => (
             <option key={tool.slug} value={tool.slug}>
               {tool.name}
             </option>
@@ -36,9 +36,7 @@ function ToolPicker() {
         </Select>
         <span className="mt-1 block text-xs">{t('new.pick_tool_hint')}</span>
       </label>
-      {data && data.items.length === 0 && (
-        <p className="text-sm text-text-muted">{t('new.no_tools')}</p>
-      )}
+      {data && data.length === 0 && <p className="text-sm text-text-muted">{t('new.no_tools')}</p>}
       <p className="text-sm text-text-muted">
         {t('new.tool_missing')}{' '}
         <Link href="/new?type=tool" className="text-primary hover:underline">

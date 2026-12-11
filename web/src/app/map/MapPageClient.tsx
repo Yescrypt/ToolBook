@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { CommandInfo } from '@/components/CommandInfo';
 import { ToolIcon } from '@/components/ToolIcon';
-import { SECTION_ICONS } from '@/components/sectionIcons';
+import { isVisibleSection, SECTION_ICONS } from '@/components/sectionIcons';
 import { useToast } from '@/components/ui/Toast';
 import { commandsQueryOptions } from '@/hooks/useCommands';
 import { useSections, useTools } from '@/hooks/useTools';
@@ -85,7 +85,7 @@ export function MapPageClient() {
   const results = useTools('', q.trim(), 1, q.trim().length > 1);
 
   const root = useMemo<TNode>(() => {
-    const secs = (sections.data ?? []).filter((s) => s.slug !== 'workflows');
+    const secs = (sections.data ?? []).filter((s) => isVisibleSection(s.slug));
     const r = mk({
       id: 'root',
       kind: 'root',

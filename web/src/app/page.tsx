@@ -8,6 +8,7 @@ import { useI18n } from '@/lib/i18n';
 import { useSections } from '@/hooks/useTools';
 import { useFavoriteIds, useFavorites, useHistory } from '@/hooks/useFavorites';
 import { SectionCard } from '@/components/SectionCard';
+import { isVisibleSection } from '@/components/sectionIcons';
 import { CountUp } from '@/components/CountUp';
 import { SectionBars } from '@/components/SectionBars';
 import { TargetOrb } from '@/components/TargetOrb';
@@ -29,9 +30,8 @@ export default function HomePage() {
   const { data: history, isError: historyError, refetch: refetchHistory } = useHistory(1);
   const favoriteIds = useFavoriteIds();
 
-  const toolCount =
-    sections?.reduce((sum, s) => sum + (s.slug === 'linux' ? 0 : s.tool_count), 0) ?? 0;
-  const visibleSections = sections?.filter((section) => section.slug !== 'workflows');
+  const toolCount = sections?.reduce((sum, s) => sum + s.tool_count, 0) ?? 0;
+  const visibleSections = sections?.filter((section) => isVisibleSection(section.slug));
   const recentFavorites = favorites?.items.slice(0, 8) ?? [];
   const recentHistory = history?.items.slice(0, 10) ?? [];
 

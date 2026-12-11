@@ -129,3 +129,50 @@ test('old workflow URLs open the catalogue and navigation hides the section', as
     await expect(page.getByRole('link', { name: 'Workflows', exact: true })).toHaveCount(0);
   }
 });
+
+test('backup shortcuts distinguish catalogue and local data', async ({ page }) => {
+  await page.route('**/api/v1/backup/status', (route) =>
+    route.fulfill({ json: { remind: true, user_tools: 1, user_commands: 0 } }),
+  );
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Download catalogue ZIP' })).toHaveAttribute(
+    'href',
+    '/api/v1/export/backup?include_local_only=0',
+  );
+  await page.getByRole('link', { name: 'Include notes and targets in a backup' }).click();
+  await page.getByRole('checkbox', { name: /Include notes, favorites, history/ }).check();
+  await expect(page.getByRole('link', { name: 'Download ZIP with local data' })).toHaveAttribute(
+    'href',
+    '/api/v1/export/backup?include_local_only=1',
+  );
+});
+
+test('hidden workflow categories cannot be selected for new tools', async ({ page }) => {
+  await page.goto('/new/?type=tool');
+  const newSection = page.locator('#tool-section');
+  await expect(newSection.locator('option[value="basic"]')).toHaveCount(1);
+  await expect(newSection.locator('option[value="workflows"]')).toHaveCount(0);
+
+  await page.route('**/api/v1/import/parse', (route) =>
+    route.fulfill({
+      json: {
+        format: 'bundle',
+        tool: 'example',
+        tool_exists: false,
+        repaired_text: '{}',
+        tool_info: { name: 'Example', section: 'workflows' },
+        fixes: [],
+        new_categories: [],
+        items: [],
+        summary: { total: 0, valid: 0, fixed: 0, duplicate: 0, warning: 0, error: 0 },
+      },
+    }),
+  );
+  await page.goto('/import/');
+  await page.getByRole('textbox', { name: 'JSON', exact: true }).fill('{}');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  const importSection = page.getByRole('combobox', { name: 'Section', exact: true });
+  await expect(importSection.locator('option[value="basic"]')).toHaveCount(1);
+  await expect(importSection.locator('option[value="workflows"]')).toHaveCount(0);
+  await expect(importSection).toHaveValue('');
+});

@@ -20,7 +20,7 @@ import {
   useSetToolIconFromUrl,
 } from '@/hooks/useTools';
 import type { CreateToolInput } from '@/hooks/useTools';
-import { groupSections } from '@/components/sectionIcons';
+import { groupSections, isVisibleSection } from '@/components/sectionIcons';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select } from '@/components/ui/Select';
@@ -280,7 +280,9 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
             onChange={(e) => setSection(e.target.value)}
           >
             <option value="">{t('form.select_placeholder')}</option>
-            {groupSections(sections ?? []).map(({ group, items }) => (
+            {groupSections(
+              (sections ?? []).filter((s) => isVisibleSection(s.slug) || s.slug === tool?.section),
+            ).map(({ group, items }) => (
               <optgroup key={group.key} label={lang === 'en' ? group.en : group.uz}>
                 {items.map((s) => (
                   <option key={s.slug} value={s.slug}>
@@ -345,7 +347,7 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
             <p className="mb-1 text-sm text-text-muted">{t('form.extra_sections')}</p>
             <div className="flex flex-wrap gap-1.5">
               {sections
-                ?.filter((s) => s.slug !== section)
+                ?.filter((s) => s.slug !== section && isVisibleSection(s.slug))
                 .map((s) => (
                   <CheckboxChip
                     key={s.slug}

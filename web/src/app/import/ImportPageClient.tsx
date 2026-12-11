@@ -21,16 +21,10 @@ import {
 import { useI18n } from '@/lib/i18n';
 import { riskKey } from '@/lib/labels';
 import { ApiError } from '@/lib/api';
-import {
-  useAiPrompt,
-  useAllTools,
-  useImportCommit,
-  useImportFormat,
-  useImportParse,
-} from '@/hooks/useImport';
+import { useAiPrompt, useImportCommit, useImportFormat, useImportParse } from '@/hooks/useImport';
 import type { ImportCommitResult, ImportItem, ImportParsed, ImportStatus } from '@/hooks/useImport';
-import { useSections, useTool } from '@/hooks/useTools';
-import { groupSections } from '@/components/sectionIcons';
+import { useSections, useTool, useToolDirectory } from '@/hooks/useTools';
+import { groupSections, isVisibleSection } from '@/components/sectionIcons';
 import { JsonEditor } from '@/components/JsonEditor';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -220,7 +214,7 @@ export function ImportPageClient() {
   const [toolSection, setToolSection] = useState('');
   const [result, setResult] = useState<ImportCommitResult | null>(null);
 
-  const { data: allTools } = useAllTools();
+  const { data: allTools } = useToolDirectory();
   const { data: sections } = useSections();
   const { data: toolDetail } = useTool(toolChoice);
   const parse = useImportParse();
@@ -311,7 +305,8 @@ export function ImportPageClient() {
           if (request !== previewRequest.current) return;
           setParsed(res);
           setToolName(res.tool_info?.name ?? '');
-          setToolSection(res.tool_info?.section ?? '');
+          const section = res.tool_info?.section ?? '';
+          setToolSection(isVisibleSection(section) ? section : '');
           setSelected(
             new Set(
               res.items.filter((i) => DEFAULT_SELECTED.includes(i.status)).map((i) => i.index),
@@ -492,7 +487,7 @@ export function ImportPageClient() {
                     className="mt-1"
                   >
                     <option value="">{t('import.tool_from_json')}</option>
-                    {allTools?.items.map((tool) => (
+                    {allTools?.map((tool) => (
                       <option key={tool.slug} value={tool.slug}>
                         {tool.name}
                       </option>
@@ -687,7 +682,9 @@ export function ImportPageClient() {
                         className="mt-1"
                       >
                         <option value="">—</option>
-                        {groupSections(sections ?? []).map(({ group, items }) => (
+                        {groupSections(
+                          (sections ?? []).filter((s) => isVisibleSection(s.slug)),
+                        ).map(({ group, items }) => (
                           <optgroup key={group.key} label={lang === 'en' ? group.en : group.uz}>
                             {items.map((s) => (
                               <option key={s.slug} value={s.slug}>

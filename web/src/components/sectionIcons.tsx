@@ -45,6 +45,10 @@ export const SECTION_ICONS: Record<string, LucideIcon> = {
   linux: SquareTerminal,
 };
 
+export function isVisibleSection(slug: string): boolean {
+  return slug !== 'workflows';
+}
+
 /** Linux has its own reference page. Legacy workflow categories lead to the catalogue. */
 export function sectionHref(slug: string): string {
   if (slug === 'workflows') return '/section/?s=all';

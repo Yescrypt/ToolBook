@@ -8,6 +8,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/model"
@@ -90,19 +91,23 @@ func scanTool(r scanner, extra ...any) (model.Tool, error) {
 	return t, nil
 }
 
-// ListTools returns one page of non-deleted tools ordered by slug, filtered
-// by exact section and case-insensitive name substring (both optional).
+// ListTools returns one page of live tools, optionally filtered by section and
+// text in the name or either description. Name matches come first.
 func (s *Store) ListTools(ctx context.Context, section, q string, limit, offset int) ([]ToolListItem, int, error) {
-	// The linux section is a separate reference (/linux), so "all tools" leaves it out.
-	where := `deleted=0 AND ((?='' AND section<>'linux') OR section=?) AND (?='' OR instr(lower(name), lower(?))>0)`
-	args := []any{section, section, q, q}
+	q = strings.TrimSpace(q)
+	where := `deleted=0 AND (?='' OR section=?) AND (?='' OR
+ instr(lower(name), lower(?))>0 OR instr(lower(desc_uz), lower(?))>0 OR instr(lower(desc_en), lower(?))>0)`
+	args := []any{section, section, q, q, q, q}
 	var total int
 	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM tools WHERE `+where, args...).Scan(&total); err != nil {
 		return nil, 0, fmt.Errorf("store: count tools: %w", err)
 	}
 	rows, err := s.db.QueryContext(ctx, `SELECT `+toolCols+`,
  (SELECT COUNT(*) FROM commands c WHERE c.tool_slug=tools.slug AND c.deleted=0), source
- FROM tools WHERE `+where+` ORDER BY slug LIMIT ? OFFSET ?`, append(args, limit, offset)...)
+ FROM tools WHERE `+where+`
+ ORDER BY CASE WHEN ?='' OR lower(name)=lower(?) THEN 0
+  WHEN instr(lower(name), lower(?))>0 THEN 1 ELSE 2 END, slug
+ LIMIT ? OFFSET ?`, append(args, q, q, q, limit, offset)...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("store: list tools: %w", err)
 	}
