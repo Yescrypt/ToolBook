@@ -1,7 +1,25 @@
 // ToolBook — https://github.com/Yescrypt/ToolBook
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
+import { copyFileSync, cpSync, mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants.js';
+
 const isDev = process.env.NODE_ENV === 'development';
+
+function preparePdfAssets() {
+  const require = createRequire(import.meta.url);
+  const source = dirname(require.resolve('pdfjs-dist/package.json'));
+  const destination = fileURLToPath(new URL('./public/pdfjs/', import.meta.url));
+  mkdirSync(destination, { recursive: true });
+  copyFileSync(join(source, 'build/pdf.worker.min.mjs'), join(destination, 'pdf.worker.min.mjs'));
+  copyFileSync(join(source, 'LICENSE'), join(destination, 'LICENSE.txt'));
+  for (const directory of ['cmaps', 'standard_fonts', 'iccs', 'wasm']) {
+    cpSync(join(source, directory), join(destination, directory), { recursive: true });
+  }
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -20,4 +38,7 @@ const nextConfig = {
     : {}),
 };
 
-export default nextConfig;
+export default function config(phase) {
+  if (phase === PHASE_DEVELOPMENT_SERVER || phase === PHASE_PRODUCTION_BUILD) preparePdfAssets();
+  return nextConfig;
+}

@@ -10,7 +10,10 @@ import { useRouter } from 'next/navigation';
 import { ArrowDown, ArrowUp, CheckCircle2, Plus, Trash2 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { osKey } from '@/lib/labels';
-import { ApiError } from '@/lib/api';
+import { ApiError, apiGet } from '@/lib/api';
+import { useMutation } from '@tanstack/react-query';
+import { CatalogueReview } from '@/components/CatalogueReview';
+import { qualityChecks } from '@/lib/catalogueQuality';
 import {
   useCreateTool,
   useDeleteTool,
@@ -220,6 +223,36 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
     if (!tool) return;
     remove.mutate(tool.slug, { onSuccess: () => router.push('/') });
   }
+
+  const duplicate = useMutation({
+    mutationFn: async (value: string) => {
+      try {
+        await apiGet(`/tools/${encodeURIComponent(value)}`);
+        return true;
+      } catch (cause) {
+        if (cause instanceof ApiError && cause.status === 404) return false;
+        throw cause;
+      }
+    },
+  });
+  const reviewTool = {
+    slug,
+    name,
+    section,
+    description: { uz: descUz, en: descEn },
+    homepage,
+    repo,
+    os,
+    install,
+    icon,
+  };
+  const duplicateState = isEdit
+    ? 'ok'
+    : duplicate.isSuccess && duplicate.variables === slug.trim()
+      ? duplicate.data
+        ? 'missing'
+        : 'ok'
+      : 'pending';
 
   const pending = create.isPending || patch.isPending;
 
@@ -478,6 +511,41 @@ export function ToolForm({ tool }: { tool?: ToolDetail }) {
         </div>
       </section>
 
+      <CatalogueReview
+        checks={[
+          {
+            label: 'toolbox.quality_translation',
+            state: qualityChecks.translation(reviewTool) ? 'missing' : 'ok',
+          },
+          {
+            label: 'toolbox.quality_sources',
+            state: qualityChecks.sources(reviewTool) ? 'missing' : 'ok',
+          },
+          {
+            label: 'toolbox.quality_install',
+            state: qualityChecks.install(reviewTool) ? 'missing' : 'ok',
+          },
+          { label: 'review.unique_tool', state: duplicateState },
+        ]}
+        action={
+          isEdit ? undefined : (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              disabled={!slug.trim() || duplicate.isPending}
+              onClick={() => duplicate.mutate(slug.trim())}
+            >
+              {t('review.check_duplicate')}
+            </Button>
+          )
+        }
+      />
+      {duplicate.isError && (
+        <p role="alert" className="text-sm text-risk-attack">
+          {t('toolbox.load_error')}
+        </p>
+      )}
       {Object.entries(errors)
         .filter(([k]) => k === '_' || k.startsWith('install') || k === 'icon')
         .map(([k, m]) => (

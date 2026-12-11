@@ -116,8 +116,12 @@ export function apiDelete<T>(path: string): Promise<T> {
   return request<T>(path, { method: 'DELETE' });
 }
 
-export function apiUpload<T>(path: string, form: FormData): Promise<T> {
-  return request<T>(path, { method: 'POST', body: form });
+export function apiUpload<T>(
+  path: string,
+  form: FormData,
+  method: 'POST' | 'PATCH' = 'POST',
+): Promise<T> {
+  return request<T>(path, { method, body: form });
 }
 
 /** Builds a query string from a plain object, skipping empty/undefined values. */

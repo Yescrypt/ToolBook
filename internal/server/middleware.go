@@ -80,8 +80,12 @@ func (s *Server) bodyLimit(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// domains.txt upload and the bulk-import endpoints set their own 5 MB
 		// limit (SPEC §8.3, §14.1.8); a wrapped reader can't raise this one.
+		bookUpload := (r.Method == http.MethodPost && r.URL.Path == "/api/v1/books") ||
+			(r.Method == http.MethodPatch && strings.HasPrefix(r.URL.Path, "/api/v1/books/") &&
+				!strings.Contains(strings.TrimPrefix(r.URL.Path, "/api/v1/books/"), "/"))
 		if strings.HasPrefix(r.URL.Path, "/api/v1/") && r.URL.Path != "/api/v1/targets/file" &&
-			!strings.HasPrefix(r.URL.Path, "/api/v1/import/") {
+			!strings.HasPrefix(r.URL.Path, "/api/v1/import/") &&
+			!bookUpload {
 			r.Body = http.MaxBytesReader(w, r.Body, defaultAPIBodyLimit)
 		}
 		next.ServeHTTP(w, r)

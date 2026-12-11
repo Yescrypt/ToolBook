@@ -25,6 +25,8 @@ import { CheckboxChip } from '@/components/ui/CheckboxChip';
 import { RiskPicker } from '@/components/ui/RiskPicker';
 import { Disclosure } from '@/components/ui/Disclosure';
 import { Button } from '@/components/ui/Button';
+import { CatalogueReview } from '@/components/CatalogueReview';
+import { qualityChecks } from '@/lib/catalogueQuality';
 import { IconButton } from '@/components/ui/IconButton';
 import { Tabs } from '@/components/ui/Tabs';
 import type { Command, ExplanationBody, Flag, OS, Risk, Tag, TargetKind } from '@/lib/types';
@@ -66,13 +68,15 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
   const [os, setOs] = useState<OS[]>(command?.os ?? []);
   const [author, setAuthor] = useState(command?.author ?? '');
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [dupWarning, setDupWarning] = useState<string | null>(null);
 
   const createCategory = useCreateCategory(toolSlug);
   const create = useCreateCommand(toolSlug);
   const patch = usePatchCommand(toolSlug, command?.id ?? '');
   const remove = useDeleteCommand(toolSlug);
   const checkDuplicate = useCheckDuplicate();
+  const checked = checkDuplicate.isSuccess && checkDuplicate.variables.command === commandText;
+  const duplicate =
+    checked && !!checkDuplicate.data.duplicate && checkDuplicate.data.duplicate !== command?.id;
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -83,19 +87,10 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
 
   function handleCommandTextChange(next: string) {
     setCommandText(next);
-    setDupWarning(null);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       if (next.trim() === '') return;
-      checkDuplicate.mutate(
-        { tool: toolSlug, command: next },
-        {
-          onSuccess: (res) => {
-            if (res.duplicate && res.duplicate !== command?.id)
-              setDupWarning(t('form.duplicate_warning'));
-          },
-        },
-      );
+      checkDuplicate.mutate({ tool: toolSlug, command: next });
     }, 400);
   }
 
@@ -295,7 +290,7 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           className="font-mono"
         />
         <p className="text-xs text-text-muted">{t('form.placeholder_hint')}</p>
-        {dupWarning && <p className="text-xs text-risk-noisy">{dupWarning}</p>}
+        {duplicate && <p className="text-xs text-risk-noisy">{t('form.duplicate_warning')}</p>}
         {errors.command && <p className="text-xs text-risk-attack">{errors.command}</p>}
       </section>
 
@@ -318,7 +313,9 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
           />
           <Disclosure
             summary={t('command.more_detail')}
-            defaultOpen={isEdit || !!(activeBody.flags?.length || activeBody.example || activeBody.notes)}
+            defaultOpen={
+              isEdit || !!(activeBody.flags?.length || activeBody.example || activeBody.notes)
+            }
           >
             <div className="space-y-1.5">
               <p className="text-sm text-text-muted">{t('command.flags')}</p>
@@ -421,6 +418,29 @@ export function CommandForm({ toolSlug, command }: { toolSlug: string; command?:
         </div>
       </section>
 
+      <CatalogueReview
+        checks={[
+          {
+            label: 'toolbox.quality_translation',
+            state:
+              titleUz.trim() && titleEn.trim() && bodyUz.summary.trim() && bodyEn.summary.trim()
+                ? 'ok'
+                : 'missing',
+          },
+          {
+            label: 'review.tool_source',
+            state: !tool ? 'pending' : qualityChecks.sources(tool) ? 'missing' : 'ok',
+          },
+          {
+            label: 'toolbox.quality_install',
+            state: !tool ? 'pending' : qualityChecks.install(tool) ? 'missing' : 'ok',
+          },
+          {
+            label: 'review.unique_command',
+            state: !checked ? 'pending' : duplicate ? 'missing' : 'ok',
+          },
+        ]}
+      />
       {errors._ && (
         <p role="alert" className="text-sm text-risk-attack">
           {errors._}

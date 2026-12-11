@@ -80,7 +80,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 - **Bir bosishda yangilash.** Yangi versiya chiqsa, ilovaning o'zida yangilanadi va qayta ishga tushadi (apt'da buyruq ko'rsatiladi).
 - **Hamma tool'lar bo'ylab qidiruv** va klaviatura yorliqlari (`?` ni bosing).
 - **O'z buyruqlaringiz.** Forma orqali yoki JSON joylab/yuklab qo'shing; JSON'ni AI yordamchi tayyorlab berishi mumkin.
-- **Ma'lumotlar sizniki.** Hammasi lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy, bir tugmali GitHub zaxira — o'zingizning yopiq repo'ingizga (rasmlar va qaydlar bilan).
+- **Ma'lumotlar sizniki.** Katalog va qaydlar lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy, bir tugmali GitHub zaxira — o'zingizning yopiq repo'ingizga (rasmlar va qaydlar bilan).
 
 - **Tool markazi.** Vazifaga mos toollarni tanlang, lokal inventarni tekshiring, to‘plam va o‘rnatish rejasini tuzing, relizlar hamda katalogdagi yangiliklarni kuzating.
 
@@ -122,6 +122,14 @@ Katalogning <!-- catalogue:sections -->17<!-- /catalogue --> ta bo'limida <!-- c
 3. Yon paneldan tool tanlang (yoki `/` bilan qidiring), **Info** ni o'qing, **Copy** ni bosib terminalga qo'ying.
 
 Zaxira, GitHub zaxira va ulashish, xavfsizlik tekshiruvi, yangilanishlar va terminal buyruqlari ilovaning ichida tushuntirilgan: **Sozlamalar → Yordam**.
+
+### Kitoblarni saqlash
+
+Har bir PDF **200 MiB** gacha bo‘lishi mumkin. Yangi PDF’lar ToolBook ma’lumot katalogidagi `books/` papkasida saqlanadi. Ilova bilan PDF o‘quvchi keladi. Yuklagan fayllaringiz kutubxona joylashgan diskdan joy oladi. Kitoblar sahifasida PDF’larning umumiy hajmi ko‘rinadi.
+
+Alohida diskdan foydalanish uchun ToolBook’ni yoping, `books/` ichidagi fayllarni o‘sha diskdagi papkaga ko‘chiring va ilovani qayta ochishdan oldin `TOOLBOOK_BOOKS_DIR` ga shu papkaning mutlaq yo‘lini bering. Kutubxonadan foydalanayotganda disk ulangan bo‘lsin. Avval SQLite bazasiga yuklangan PDF’lar ochilaveradi. Eski PDF’ni almashtirsangiz, yangi fayl kitoblar papkasiga yoziladi va avvalgi qaydlar saqlanadi.
+
+To‘liq zaxira uchun ToolBook’ni yopib, ma’lumot katalogini va alohida diskdagi kitoblar papkasini nusxalang. SQLite nusxasidan kutubxonani tiklashda PDF papkasini ham tiklang. Katalog ZIP zaxirasidan foydalansangiz, yuklangan PDF’larni alohida nusxalang.
 
 ## O'z buyruqlaringizni qo'shish
 

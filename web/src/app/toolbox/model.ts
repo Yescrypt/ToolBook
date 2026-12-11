@@ -16,7 +16,21 @@ export type Inventory = {
 export type Device = { id: string; name: string; inventory: Inventory };
 export type Collection = { id: string; name: string; slugs: string[] };
 export type Search = { id: string; name: string; query: string; section: string };
+export const requirementStatuses = ['pending', 'pass', 'fail', 'na'] as const;
+export type Requirement = {
+  id: string;
+  description: string;
+  status: (typeof requirementStatuses)[number];
+  evidence: string;
+};
+export type Project = Collection & {
+  task: keyof typeof tasks | '';
+  os: string;
+  availability: string;
+  requirements: Requirement[];
+};
 export type Preferences = {
+  projects: Project[];
   collections: Collection[];
   searches: Search[];
   watch: string[];
@@ -31,6 +45,7 @@ export type SavePreferences = (next: Partial<Preferences>) => Promise<boolean>;
 export type ToolIndex = ReadonlyMap<string, ToolListItem>;
 
 export const emptyPreferences: Preferences = {
+  projects: [],
   collections: [],
   searches: [],
   watch: [],

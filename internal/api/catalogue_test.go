@@ -70,3 +70,18 @@ func TestToolboxPreviewLeavesNotesInTheirOwnFlow(t *testing.T) {
 		t.Fatalf("preview: %d, %+v", code, preview)
 	}
 }
+
+func TestASVSCsvPreview(t *testing.T) {
+	e := newEnv(t)
+	route := "/api/v1/toolbox/asvs/preview"
+	header := "chapter_id,chapter_name,section_id,section_name,req_id,req_description,L\n"
+	row := "V14,Data Protection,V14.2,General,V14.2.1,\"Keep private data out of URLs, including API keys.\",1\n"
+	var items []catalogue.Requirement
+	if code, _ := e.do("POST", route, map[string]string{"csv": header + row}, &items); code != 200 ||
+		len(items) != 1 || items[0].ID != "V14.2.1" || items[0].Status != "pending" {
+		t.Fatalf("ASVS preview: %d, %+v", code, items)
+	}
+	if code, _ := e.do("POST", route, map[string]string{"csv": header + row + row}, nil); code != 400 {
+		t.Fatalf("duplicate requirement status: %d", code)
+	}
+}

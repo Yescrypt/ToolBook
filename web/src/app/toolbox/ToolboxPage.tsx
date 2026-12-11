@@ -38,6 +38,7 @@ import {
 import { CollectionsPanel, DevicesPanel, InventoryPanel } from './inventory-panels';
 import { VersionsPanel, WatchesPanel } from './versions-panels';
 import { Hint } from './shared';
+import { ProjectsPanel } from './projects-panel';
 import { emptyPreferences } from './model';
 import type { AppPreferences, Inventory, Preferences } from './model';
 
@@ -45,6 +46,7 @@ const navigation = [
   { id: 'choose', icon: Compass },
   { id: 'inventory', icon: ScanLine },
   { id: 'collections', icon: FolderOpen },
+  { id: 'projects', icon: FolderOpen },
   { id: 'devices', icon: Laptop },
   { id: 'versions', icon: ShieldCheck },
   { id: 'watches', icon: BellRing },
@@ -68,6 +70,7 @@ export function ToolboxPage() {
   const router = useRouter();
   const params = useSearchParams();
   const requested = params.get('view');
+  const projectID = params.get('project') ?? '';
   const view = navigation.find(({ id }) => id === requested)?.id ?? 'choose';
   const directory = useToolDirectory();
   const preferences = useQuery({
@@ -95,6 +98,7 @@ export function ToolboxPage() {
   );
   const index = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool])), [tools]);
   const data: Preferences = {
+    projects: preferences.data?.data.projects ?? emptyPreferences.projects,
     collections: preferences.data?.data.collections ?? emptyPreferences.collections,
     searches: preferences.data?.data.searches ?? emptyPreferences.searches,
     watch: preferences.data?.data.watch ?? emptyPreferences.watch,
@@ -121,9 +125,15 @@ export function ToolboxPage() {
     }
   }
 
-  const usesPreferences = ['collections', 'devices', 'versions', 'watches', 'searches'].some(
-    (item) => item === view,
-  );
+  const usesPreferences = [
+    'choose',
+    'projects',
+    'collections',
+    'devices',
+    'versions',
+    'watches',
+    'searches',
+  ].some((item) => item === view);
   const loading = directory.isPending || (usesPreferences && preferences.isPending);
   const error = directory.isError || (usesPreferences && preferences.isError);
   const saving = mutation.isPending;
@@ -186,7 +196,29 @@ export function ToolboxPage() {
         <Skeleton className="h-56 w-full" />
       ) : (
         <>
-          {view === 'choose' && <ChoosePanel tools={index} inventory={inventory} />}
+          {view === 'choose' && (
+            <ChoosePanel
+              key={projectID}
+              tools={index}
+              inventory={inventory}
+              projects={data.projects}
+              projectID={projectID}
+              onProject={(id) =>
+                router.push(id ? `/toolbox/?project=${id}` : '/toolbox/', { scroll: false })
+              }
+              saving={saving}
+              save={save}
+            />
+          )}
+          {view === 'projects' && (
+            <ProjectsPanel
+              projects={data.projects}
+              tools={tools}
+              activeID={projectID}
+              busy={saving}
+              save={save}
+            />
+          )}
           {view === 'inventory' && (
             <InventoryPanel
               tools={tools}

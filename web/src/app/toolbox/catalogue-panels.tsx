@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { apiGet } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
+import { qualityChecks } from '@/lib/catalogueQuality';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
@@ -27,24 +28,62 @@ import {
   tableHeader,
 } from './shared';
 import { githubRepo, minimumFor, safeWebUrl, tasks } from './model';
-import type { Inventory, Preferences, SavePreferences, ToolIndex } from './model';
+import type { Inventory, Preferences, Project, SavePreferences, ToolIndex } from './model';
 
-export function ChoosePanel({ tools, inventory }: { tools: ToolIndex; inventory?: Inventory }) {
-  const { t } = useI18n();
-  const [task, setTask] = useState<keyof typeof tasks>('dependencies');
-  const [os, setOS] = useState('');
-  const matches = tasks[task].flatMap((slug) => {
+export function ChoosePanel({
+  tools,
+  inventory,
+  projects,
+  projectID,
+  onProject,
+  save,
+  saving,
+}: {
+  tools: ToolIndex;
+  inventory?: Inventory;
+  projects: Project[];
+  projectID: string;
+  onProject: (id: string) => void;
+  save: SavePreferences;
+  saving: boolean;
+}) {
+  const { t, lang } = useI18n();
+  const project = projects.find((item) => item.id === projectID);
+  const [task, setTask] = useState<Project['task']>(project?.task ?? 'dependencies');
+  const [os, setOS] = useState(project?.os ?? '');
+  const [availability, setAvailability] = useState(project?.availability ?? '');
+  const slugs = task ? tasks[task] : (project?.slugs ?? []);
+  const known = new Set<string>(Object.values(tasks).flat());
+  const matches = slugs.flatMap((slug) => {
     const tool = tools.get(slug);
-    return tool && (!os || tool.os.some((platform) => platform === os)) ? [tool] : [];
+    if (
+      !tool ||
+      (project && !project.slugs.includes(slug)) ||
+      (os && !tool.os.some((platform) => platform === os))
+    )
+      return [];
+    const status = inventory?.tools[slug]?.status;
+    const installed = status === 'found' || status === 'package';
+    if (
+      (availability === 'installed' && !installed) ||
+      (availability === 'missing' && status !== 'missing') ||
+      (availability === 'unknown' && status !== undefined && status !== 'unavailable')
+    )
+      return [];
+    return [tool];
   });
+  const purpose = (tool: ToolListItem) =>
+    known.has(tool.slug)
+      ? t(`toolbox.use_${tool.slug}`)
+      : tool.description[lang] || tool.description.en || '—';
+  const output = (tool: ToolListItem) =>
+    known.has(tool.slug) ? t(`toolbox.output_${tool.slug}`) : '—';
   return (
     <Panel title={t('toolbox.choose')} text={t('toolbox.choose_hint')}>
       <div className={fieldRow}>
         <Field label={t('toolbox.task')}>
-          <Select
-            value={task}
-            onChange={(event) => setTask(event.target.value as keyof typeof tasks)}
-          >
+          <Select value={task} onChange={(event) => setTask(event.target.value as Project['task'])}>
+            {project && <option value="">{t('projects.all_tasks')}</option>}
             {Object.keys(tasks).map((key) => (
               <option key={key} value={key}>
                 {t(`toolbox.task_${key}`)}
@@ -60,7 +99,46 @@ export function ChoosePanel({ tools, inventory }: { tools: ToolIndex; inventory?
             <option value="windows">Windows</option>
           </Select>
         </Field>
+        <Field label={t('projects.availability')}>
+          <Select value={availability} onChange={(event) => setAvailability(event.target.value)}>
+            <option value="">{t('projects.all_availability')}</option>
+            <option value="installed">{t('projects.installed')}</option>
+            <option value="missing">{t('toolbox.status_missing')}</option>
+            <option value="unknown">{t('toolbox.status_unknown')}</option>
+          </Select>
+        </Field>
+        {projects.length > 0 && (
+          <Field label={t('projects.select')}>
+            <Select value={project?.id ?? ''} onChange={(event) => onProject(event.target.value)}>
+              <option value="">{t('projects.all_projects')}</option>
+              {projects.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </Select>
+          </Field>
+        )}
       </div>
+      {project && (
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={
+            saving ||
+            (project.task === task && project.os === os && project.availability === availability)
+          }
+          onClick={() =>
+            void save({
+              projects: projects.map((item) =>
+                item.id === project.id ? { ...item, task, os, availability } : item,
+              ),
+            })
+          }
+        >
+          {t('projects.save_filters')}
+        </Button>
+      )}
       {!matches.length ? (
         <Hint>{t('toolbox.no_matches')}</Hint>
       ) : (
@@ -72,10 +150,10 @@ export function ChoosePanel({ tools, inventory }: { tools: ToolIndex; inventory?
                   <ToolLink slug={tool.slug} name={tool.name} icon />
                   <StatusLabel detection={inventory?.tools[tool.slug]} />
                 </div>
-                <p className="text-text">{t(`toolbox.use_${tool.slug}`)}</p>
+                <p className="text-text">{purpose(tool)}</p>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-xs">
                   <dt className="text-text-muted">{t('toolbox.output')}</dt>
-                  <dd>{t(`toolbox.output_${tool.slug}`)}</dd>
+                  <dd>{output(tool)}</dd>
                   <dt className="text-text-muted">{t('toolbox.platform')}</dt>
                   <dd>
                     <Platforms os={tool.os} />
@@ -101,8 +179,8 @@ export function ChoosePanel({ tools, inventory }: { tools: ToolIndex; inventory?
                     <td>
                       <ToolLink slug={tool.slug} name={tool.name} icon />
                     </td>
-                    <td>{t(`toolbox.use_${tool.slug}`)}</td>
-                    <td>{t(`toolbox.output_${tool.slug}`)}</td>
+                    <td>{purpose(tool)}</td>
+                    <td>{output(tool)}</td>
                     <td>
                       <Platforms os={tool.os} />
                     </td>
@@ -255,6 +333,12 @@ export function SearchPanel({
             {result.slice(0, limit).map((tool) => (
               <li key={tool.slug}>
                 <ToolLink slug={tool.slug} name={tool.name} icon />
+                <Link
+                  className="ml-2 text-xs text-primary hover:underline"
+                  href={`/edit/?tool=${encodeURIComponent(tool.slug)}`}
+                >
+                  {t('review.edit_tool')}
+                </Link>
               </li>
             ))}
           </ul>
@@ -457,17 +541,6 @@ export function SourcesPanel({
     </div>
   );
 }
-
-const qualityChecks = {
-  sources: (tool: ToolListItem) => !safeWebUrl(tool.homepage) && !safeWebUrl(tool.repo),
-  install: (tool: ToolListItem) =>
-    tool.section !== 'linux' &&
-    !(tool.install ?? []).some(({ method, command }) =>
-      method === 'url' ? !!safeWebUrl(command.trim()) : !!command.trim(),
-    ),
-  icon: (tool: ToolListItem) => !tool.icon || tool.icon.type === 'letter' || !tool.icon.value,
-  translation: (tool: ToolListItem) => !tool.description.uz?.trim() || !tool.description.en?.trim(),
-};
 
 function CatalogueQuality({ tools }: { tools: readonly ToolListItem[] }) {
   const { t } = useI18n();

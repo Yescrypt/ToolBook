@@ -79,7 +79,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 - **One-click updates.** When a new version is out, update from inside the app and it restarts itself (with apt it shows the command).
 - **Full-text search** across all tools, plus keyboard shortcuts (press `?`).
 - **Your own commands.** Add them with a form, or paste/upload JSON, which an AI assistant can prepare for you.
-- **Your data stays yours.** Everything lives in a local SQLite database, with backup/restore, automatic daily copies and optional one-click backup to your own private GitHub repo (images and notes included).
+- **Your data stays yours.** Catalogue data and notes live in a local SQLite database, with backup/restore, automatic daily copies and optional one-click backup to your own private GitHub repo (images and notes included).
 - **Tool Center.** Compare tools by task, save a local inventory, create collections and installation plans, and track upstream releases and catalogue changes.
 
 <p>
@@ -120,6 +120,14 @@ The catalogue includes <!-- catalogue:entries -->542<!-- /catalogue --> entries 
 3. Pick a tool in the sidebar (or press `/` to search), read **Info**, click **Copy** and paste it into your terminal.
 
 Backups, GitHub backup and sharing, the security check, updates and the terminal commands are explained inside the app under **Settings → Help**.
+
+### Book storage
+
+Each PDF can be up to **200 MiB**. New PDFs live in the local data directory under `books/`. The app download includes the reader. Files you upload take up space on the disk that holds your library. The Books page shows the total PDF size.
+
+For a separate drive, close ToolBook, move the contents of `books/` to a folder on that drive, and set `TOOLBOOK_BOOKS_DIR` to its absolute path before starting ToolBook again. Keep the folder available whenever you use the library. PDFs uploaded with the old SQLite storage continue to open. Replacing an old PDF moves the new file into the book folder and keeps its earlier notes.
+
+For a complete backup, close ToolBook and copy its data directory and any external book directory. Copy the book folder alongside a SQLite snapshot when using it to restore the library. The catalogue ZIP does not contain uploaded PDFs.
 
 ## Add your own commands
 

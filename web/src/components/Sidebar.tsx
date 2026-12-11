@@ -9,6 +9,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Logo } from './Logo';
 import clsx from 'clsx';
 import {
+  BookOpen,
   ChevronDown,
   Crosshair,
   History,
@@ -34,6 +35,7 @@ const LIBRARY_NAV = [
   { href: '/toolbox', icon: Toolbox, key: 'toolbox.title', hue: 155 },
   { href: '/favorites', icon: Star, key: 'nav.favorites', hue: 48 },
   { href: '/history', icon: History, key: 'nav.history', hue: 205 },
+  { href: '/books', icon: BookOpen, key: 'books.library', hue: 38 },
   { href: '/notes', icon: StickyNote, key: 'nav.notes', hue: 265 },
   { href: '/targets', icon: Crosshair, key: 'targets.title', hue: 5 },
   { href: '/settings', icon: Settings, key: 'nav.settings', hue: 220 },

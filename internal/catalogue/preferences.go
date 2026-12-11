@@ -28,7 +28,27 @@ type Device struct {
 	Inventory Inventory `json:"inventory"`
 }
 
+type Project struct {
+	ID           string        `json:"id"`
+	Name         string        `json:"name"`
+	Slugs        []string      `json:"slugs"`
+	Task         string        `json:"task"`
+	OS           string        `json:"os"`
+	Availability string        `json:"availability"`
+	Requirements []Requirement `json:"requirements"`
+}
+
+type Requirement struct {
+	ID          string `json:"id"`
+	Description string `json:"description"`
+	Status      string `json:"status"`
+	Evidence    string `json:"evidence"`
+}
+
+var ASVSRequirementID = regexp.MustCompile(`^V[1-9][0-9]?\.[1-9][0-9]?\.[1-9][0-9]?$`)
+
 type Preferences struct {
+	Projects    []Project         `json:"projects"`
 	Collections []Collection      `json:"collections"`
 	Searches    []Search          `json:"searches"`
 	Watch       []string          `json:"watch"`
@@ -46,7 +66,7 @@ func validText(value string, max int) bool {
 
 func (p Preferences) Valid() bool {
 	if len(p.Collections) > 50 || len(p.Searches) > 50 || len(p.Watch) > 500 ||
-		len(p.Versions) > 500 || len(p.Devices) > 8 {
+		len(p.Versions) > 500 || len(p.Devices) > 8 || len(p.Projects) > 50 {
 		return false
 	}
 	ids := make(map[string]bool)
@@ -74,6 +94,12 @@ func (p Preferences) Valid() bool {
 			return false
 		}
 		ids[d.ID] = true
+	}
+	for _, project := range p.Projects {
+		if ids[project.ID] || !project.valid() {
+			return false
+		}
+		ids[project.ID] = true
 	}
 	return uniqueSlugs(p.Watch, 500)
 }
@@ -119,6 +145,40 @@ func (i Inventory) valid() bool {
 		default:
 			return false
 		}
+	}
+	return true
+}
+
+func (p Project) valid() bool {
+	if !identifier.MatchString(p.ID) || !validText(p.Name, 200) || !uniqueSlugs(p.Slugs, 500) || len(p.Requirements) > 400 {
+		return false
+	}
+	switch p.Task {
+	case "", "files", "dependencies", "code", "images", "logs", "backups":
+	default:
+		return false
+	}
+	switch p.OS {
+	case "", "linux", "macos", "windows":
+	default:
+		return false
+	}
+	switch p.Availability {
+	case "", "installed", "missing", "unknown":
+	default:
+		return false
+	}
+	seen := make(map[string]bool)
+	for _, req := range p.Requirements {
+		if !ASVSRequirementID.MatchString(req.ID) || seen[req.ID] || !validText(req.Description, 4000) || len(req.Evidence) > 2000 {
+			return false
+		}
+		switch req.Status {
+		case "pending", "pass", "fail", "na":
+		default:
+			return false
+		}
+		seen[req.ID] = true
 	}
 	return true
 }

@@ -5,6 +5,7 @@ package api
 
 import (
 	"crypto/sha256"
+	"encoding/csv"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -12,6 +13,8 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/catalogue"
@@ -28,6 +31,7 @@ type catalogueState struct {
 }
 
 func RegisterCatalogueRoutes(mux *http.ServeMux, d *Deps) {
+	mux.HandleFunc("POST /api/v1/toolbox/asvs/preview", handleASVSPreview)
 	mux.HandleFunc("GET /api/v1/toolbox/preferences", d.handleCataloguePreferences)
 	mux.HandleFunc("PUT /api/v1/toolbox/preferences", d.handleCataloguePreferences)
 	mux.HandleFunc("GET /api/v1/toolbox/scan", d.handleCatalogueScan)
@@ -238,4 +242,42 @@ func handleCatalogueNews(w http.ResponseWriter, _ *http.Request) {
 		return
 	}
 	WriteJSON(w, http.StatusOK, json.RawMessage(raw))
+}
+
+func handleASVSPreview(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		CSV string `json:"csv"`
+	}
+	if !DecodeJSON(w, r, &body) {
+		return
+	}
+	parser := csv.NewReader(strings.NewReader(strings.TrimPrefix(body.CSV, "\ufeff")))
+	header, err := parser.Read()
+	if err != nil {
+		BadRequest(w, "Choose an OWASP ASVS 5.0 CSV")
+		return
+	}
+	idColumn, textColumn := slices.Index(header, "req_id"), slices.Index(header, "req_description")
+	if idColumn < 0 || textColumn < 0 || !slices.Contains(header, "L") {
+		BadRequest(w, "Missing ASVS 5.0 CSV columns")
+		return
+	}
+	rows, err := parser.ReadAll()
+	if err != nil || len(rows) == 0 || len(rows) > 400 {
+		BadRequest(w, "Invalid ASVS CSV content")
+		return
+	}
+	items := make([]catalogue.Requirement, 0, len(rows))
+	seen := make(map[string]bool)
+	for _, row := range rows {
+		id := strings.TrimSpace(row[idColumn])
+		description := strings.Join(strings.Fields(row[textColumn]), " ")
+		if !catalogue.ASVSRequirementID.MatchString(id) || seen[id] || description == "" || len(description) > 4000 {
+			BadRequest(w, "Invalid or duplicate ASVS requirement")
+			return
+		}
+		seen[id] = true
+		items = append(items, catalogue.Requirement{ID: id, Description: description, Status: "pending"})
+	}
+	WriteJSON(w, http.StatusOK, items)
 }

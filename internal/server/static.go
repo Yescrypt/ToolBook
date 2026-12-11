@@ -71,6 +71,9 @@ func (s *Server) mountStatic() {
 		if strings.HasSuffix(clean, ".html") {
 			w.Header().Set("Content-Security-Policy", htmlCSP(s.hashes[clean]))
 			w.Header().Set("Cache-Control", "no-cache")
+		} else if clean == "pdfjs/pdf.worker.min.mjs" {
+			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+			w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'")
 		} else if strings.HasPrefix(clean, "_next/static/") {
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		}
@@ -106,6 +109,6 @@ func htmlCSP(hashes []string) string {
 		script += " '" + h + "'"
 	}
 	return "default-src 'none'; script-src " + script + "; style-src 'self' 'unsafe-inline'; " +
-		"img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; " +
+		"img-src 'self' data: blob:; font-src 'self' blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; " +
 		"form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 }
