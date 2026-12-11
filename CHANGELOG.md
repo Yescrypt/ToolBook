@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-12
+
 ### Added
 - A local Books library with optional covers, uploader attribution, an in-app PDF reader, and per-book highlights and notes.
 - PDF uploads up to 200 MiB, a separate book directory with optional external-drive storage, and total PDF size in the library.
