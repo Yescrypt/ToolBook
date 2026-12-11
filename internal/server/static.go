@@ -68,13 +68,14 @@ func (s *Server) mountStatic() {
 		}
 		defer func() { _ = f.Close() }()
 
-		if strings.HasSuffix(clean, ".html") {
+		switch {
+		case strings.HasSuffix(clean, ".html"):
 			w.Header().Set("Content-Security-Policy", htmlCSP(s.hashes[clean]))
 			w.Header().Set("Cache-Control", "no-cache")
-		} else if clean == "pdfjs/pdf.worker.min.mjs" {
+		case clean == "pdfjs/pdf.worker.min.mjs":
 			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
 			w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'")
-		} else if strings.HasPrefix(clean, "_next/static/") {
+		case strings.HasPrefix(clean, "_next/static/"):
 			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		}
 		rs, ok := f.(io.ReadSeeker)
