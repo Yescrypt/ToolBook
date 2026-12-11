@@ -12,7 +12,7 @@
 <p align="center">
   <b>Bitta nmap flagini har safar Google'dan qidirishni bas qiling.</b> Targetni bir marta kiriting, mos o'rinbosarlar avtomatik to'ldiriladi. Nusxalang, joylang, tamom.<br><br>
   Pentest, bug bounty va kundalik CLI vositalari uchun oflayn buyruqlar shpargalkasi.<br>
-  8 655 ta buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
+  <!-- catalogue:commands -->8 655<!-- /catalogue --> ta buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
 </p>
 
 <p align="center">
@@ -28,7 +28,6 @@
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-111A2E?style=flat-square">
-  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-111A2E?style=flat-square">
 </p>
 
 <p align="center">
@@ -43,10 +42,10 @@
 
 ---
 
-**ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **542 ta yozuvda 8 655 ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Ilova hech narsani ishga tushirmaydi va hech qayerga ma'lumot yubormaydi.
+**ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **<!-- catalogue:entries -->542<!-- /catalogue --> ta yozuvda <!-- catalogue:commands -->8 655<!-- /catalogue --> ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Buyruq clipboard’ga tayyor matn sifatida nusxalanadi.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Demo: targetni bir marta kiriting, tool'ni oching, Info'ni o'qing va buyruqni nusxalang, hamma tool'lar bo'ylab qidiring, xarita va yig'ilgan menyuni ko'ring" width="860">
+  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="Demo: Barcha toollarni aylantirish, URL target qo‘shish, curl’ga qaytish, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
 </p>
 
 > [!WARNING]
@@ -83,36 +82,38 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 - **O'z buyruqlaringiz.** Forma orqali yoki JSON joylab/yuklab qo'shing; JSON'ni AI yordamchi tayyorlab berishi mumkin.
 - **Ma'lumotlar sizniki.** Hammasi lokal SQLite bazasida: zaxira/tiklash, har kungi avtomatik nusxa va ixtiyoriy, bir tugmali GitHub zaxira — o'zingizning yopiq repo'ingizga (rasmlar va qaydlar bilan).
 
+- **Tool markazi.** Vazifaga mos toollarni tanlang, lokal inventarni tekshiring, to‘plam va o‘rnatish rejasini tuzing, relizlar hamda katalogdagi yangiliklarni kuzating.
+
 <p>
-  <img src="assets/screenshots/home-dark.png" alt="ToolBook bosh sahifasi: bo'limlar bo'yicha tool'lar va faol target" width="49%">
-  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf sahifasi, yorug' mavzu, target to'ldirilgan" width="49%">
-  <img src="assets/screenshots/map-dark.png" alt="ToolBook xaritasi: butun kutubxona interaktiv daraxt" width="49%">
-  <img src="assets/screenshots/about-dark.png" alt="ToolBook: Loyiha haqida sahifasi" width="49%">
+  <a href="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-dark.png" alt="ToolBook bosh sahifasi: katalog statistikasi va bo‘limlar" width="49%"></a>
+  <a href="assets/screenshots/tool-light.png"><img src="assets/screenshots/tool-light.png" alt="ToolBook ShellCheck sahifasi, yorug‘ mavzu" width="49%"></a>
+  <a href="assets/screenshots/map-dark.png"><img src="assets/screenshots/map-dark.png" alt="ToolBook xaritasi: butun kutubxona interaktiv daraxt" width="49%"></a>
+  <a href="assets/screenshots/about-dark.png"><img src="assets/screenshots/about-dark.png" alt="ToolBook: Loyiha haqida sahifasi" width="49%"></a>
 </p>
 
 ## Tarkibida nima bor
 
-17 ta bo'limda 542 ta katalog yozuvi va 8 655 ta buyruq bor. 48 ta toolning har birida kamida 50 ta buyruq bor.
+Katalogning <!-- catalogue:sections -->17<!-- /catalogue --> ta bo'limida <!-- catalogue:entries -->542<!-- /catalogue --> ta katalog yozuvi va <!-- catalogue:commands -->8 655<!-- /catalogue --> ta buyruq bor. <!-- catalogue:large-tools -->48<!-- /catalogue --> ta toolning har birida kamida 50 ta buyruq bor.
 
 | Bo'lim | Tool'lar |
 |---|---|
-| Recon (31) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
-| OSINT (51) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
-| Scanning (39) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
-| Web (58) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
-| Exploitation (23) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
-| Active Directory (20) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
-| Parollar (15) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
-| Wireless (15) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
-| Tarmoq / MITM / tunnel (29) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
-| Social engineering (5) | GoPhish, SET, Evilginx2, Wifiphisher, Keybase |
-| Forensics va reverse (45) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
-| AI vositalari (11) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
-| Bug bounty (19) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
-| Asosiy tool'lar (25) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
-| Linux buyruqlari (142) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … har birida parametrlar ma'lumotnomasi, `/linux` sahifasida mavzular bo'yicha |
-| Wordlist'lar (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
-| Workflow'lar (6 ta ish jarayoni) | Subdomenlardan jonli hostlargacha, tez port skaner va Nmap, kontent topish, passiv OSINT, wayback endpoint'lar, xizmat triaji |
+| Recon (<!-- catalogue:recon -->31<!-- /catalogue -->) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
+| OSINT (<!-- catalogue:osint -->51<!-- /catalogue -->) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
+| Scanning (<!-- catalogue:scanning -->39<!-- /catalogue -->) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
+| Web (<!-- catalogue:web -->58<!-- /catalogue -->) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
+| Exploitation (<!-- catalogue:exploitation -->23<!-- /catalogue -->) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
+| Active Directory (<!-- catalogue:ad -->20<!-- /catalogue -->) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
+| Parollar (<!-- catalogue:passwords -->15<!-- /catalogue -->) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
+| Wireless (<!-- catalogue:wireless -->15<!-- /catalogue -->) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
+| Tarmoq / MITM / tunnel (<!-- catalogue:network -->29<!-- /catalogue -->) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
+| Social engineering (<!-- catalogue:social -->5<!-- /catalogue -->) | GoPhish, SET, Evilginx2, Wifiphisher, Keybase |
+| Forensics va reverse (<!-- catalogue:forensics -->45<!-- /catalogue -->) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
+| AI vositalari (<!-- catalogue:ai -->11<!-- /catalogue -->) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
+| Bug bounty (<!-- catalogue:bugbounty -->19<!-- /catalogue -->) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
+| Asosiy tool'lar (<!-- catalogue:basic -->25<!-- /catalogue -->) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Linux buyruqlari (<!-- catalogue:linux -->142<!-- /catalogue -->) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … har birida parametrlar ma'lumotnomasi, `/linux` sahifasida mavzular bo'yicha |
+| Wordlist'lar (<!-- catalogue:wordlists -->13<!-- /catalogue -->) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
+| Workflow'lar (<!-- catalogue:recipes -->6<!-- /catalogue --> ta ish jarayoni) | Katalogda saqlanadigan oldingi ish jarayonlari. |
 
 ## Foydalanish
 
@@ -134,7 +135,7 @@ Zaxira, GitHub zaxira va ulashish, xavfsizlik tekshiruvi, yangilanishlar va term
 
 **ToolBook buyruqlarni o'zi ishga tushiradimi?** Yo'q. U faqat nusxalaydi.
 
-**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub zaxira/ulashish, xavfsizlik tekshiruvi (faqat paket nomi va versiyasi yuboriladi) va siz qo'ygan URL'dan ikonka yuklash; ularni ishlatmasangiz bo'ladi.
+**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub zaxira/ulashish, Tool markazidagi reliz tekshiruvi, xavfsizlik tekshiruvi (faqat paket nomi va versiyasi yuboriladi) va siz qo'ygan URL'dan ikonka yuklash; ularni ishlatmasangiz bo'ladi.
 
 **Qaysi tizimlar qo'llab-quvvatlanadi?** Linux va macOS (amd64, arm64), Windows 10/11 (amd64).
 
@@ -146,13 +147,17 @@ Zaxira, GitHub zaxira va ulashish, xavfsizlik tekshiruvi, yangilanishlar va term
 
 - Faqat `127.0.0.1` da ishlaydi; tarmoqqa hech qachon ochilmaydi.
 - Buyruqlar hech qachon bajarilmaydi, faqat nusxalanadi.
-- Telemetriya, analitika va CDN yo'q. Tashqariga so'rovlar faqat yangilanishni tekshirish, GitHub zaxira/ulashish, xavfsizlik tekshiruvi yoki URL'dan ikonka yuklashni ishlatganingizda yuboriladi.
+- Analitika va CDN yo'q. Tashqariga so'rovlar faqat yangilanishni tekshirish, GitHub zaxira/ulashish, Tool markazidagi reliz tekshiruvi, xavfsizlik tekshiruvi yoki URL'dan ikonka yuklashni ishlatganingizda yuboriladi.
 - Qat'iy Content-Security-Policy, CSRF himoyasi va DNS rebinding'ga qarshi Host sarlavhasi tekshiruvi.
 - Matnlar va yuklangan SVG'lar tozalanadi; target qiymatlari shell injection'ga qarshi tekshiriladi.
 - GitHub token OT keyring'ida saqlanadi.
 - Release'lar SHA-256 checksum bilan chiqadi; apt repo GPG bilan imzolangan.
 
 Zaiflik topdingizmi? [SECURITY.md](SECURITY.md) ga qarang.
+
+## Relizni ko‘rib chiqish
+
+`scripts/publish.sh --preview` vaqtinchalik nusxaga katalogni eksport qiladi, validatsiyadan o‘tkazadi va keyingi reliz uchun raqamlar hamda fayllar ro‘yxatini chiqaradi. Bazani `TOOLBOOK_DATA_DIR` orqali tanlash mumkin.
 
 ## Boshqa o'rnatish usullari
 

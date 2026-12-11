@@ -71,3 +71,20 @@ func (s *Store) SetPlaceholderDefaults(ctx context.Context, patch map[string]str
 	}
 	return nil
 }
+
+// CompareAndSwapSetting saves value only if the setting still has the expected
+// value. A nil previous means the setting must not exist.
+func (s *Store) CompareAndSwapSetting(ctx context.Context, key string, previous *string, value string) (bool, error) {
+	var result sql.Result
+	var err error
+	if previous == nil {
+		result, err = s.db.ExecContext(ctx, `INSERT INTO settings (key,value) VALUES (?,?) ON CONFLICT(key) DO NOTHING`, key, value)
+	} else {
+		result, err = s.db.ExecContext(ctx, `UPDATE settings SET value=? WHERE key=? AND value=?`, value, key, *previous)
+	}
+	if err != nil {
+		return false, fmt.Errorf("store: update setting: %w", err)
+	}
+	n, err := result.RowsAffected()
+	return n == 1, err
+}

@@ -213,3 +213,32 @@ func (s *Store) SetSyncSettings(ctx context.Context, patch map[string]string) er
 	}
 	return nil
 }
+
+// CatalogueEdit describes local work, whether or not it is still pending sync.
+type CatalogueEdit struct {
+	Slug         string `json:"slug"`
+	Source       string `json:"source"`
+	Commands     int    `json:"commands"`
+	UploadedIcon bool   `json:"uploaded_icon"`
+}
+
+func (s *Store) CatalogueEdits(ctx context.Context) ([]CatalogueEdit, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT t.slug, t.source, t.icon_type='upload',
+		 (SELECT COUNT(*) FROM commands c WHERE c.tool_slug=t.slug AND (c.source!='core' OR c.deleted=1)) AS edits
+		FROM tools t WHERE t.deleted=0 AND (t.source!='core' OR edits>0)
+		ORDER BY t.slug`)
+	if err != nil {
+		return nil, fmt.Errorf("store: catalogue edits: %w", err)
+	}
+	defer func() { _ = rows.Close() }()
+	edits := []CatalogueEdit{}
+	for rows.Next() {
+		var edit CatalogueEdit
+		if err := rows.Scan(&edit.Slug, &edit.Source, &edit.UploadedIcon, &edit.Commands); err != nil {
+			return nil, err
+		}
+		edits = append(edits, edit)
+	}
+	return edits, rows.Err()
+}

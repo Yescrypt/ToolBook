@@ -11,7 +11,7 @@
 <p align="center">
   <b>Stop googling the same nmap flags.</b> Enter your target once to fill in matching placeholders. Copy, paste, done.<br><br>
   Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.<br>
-  8,655 commands · readable explanations · one-click copy · everything on your own machine.
+  <!-- catalogue:commands -->8,655<!-- /catalogue --> commands · readable explanations · one-click copy · everything on your own machine.
 </p>
 
 <p align="center">
@@ -27,7 +27,6 @@
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white">
   <img alt="Offline" src="https://img.shields.io/badge/100%25-offline-111A2E?style=flat-square">
-  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-111A2E?style=flat-square">
 </p>
 
 <p align="center">
@@ -42,10 +41,10 @@
 
 ---
 
-**ToolBook** is a self-hosted, offline web app with **8,655 ready-to-copy commands** across **542 catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. It never runs anything and sends nothing anywhere.
+**ToolBook** is a self-hosted, offline web app with **<!-- catalogue:commands -->8,655<!-- /catalogue --> ready-to-copy commands** across **<!-- catalogue:entries -->542<!-- /catalogue --> catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. ToolBook copies commands to your clipboard for manual use.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Demo: enter a target once, open a tool, read Info and copy a command, search every tool, explore the map and the collapsed sidebar" width="860">
+  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="Demo: scroll through All tools, add a URL target, revisit curl, and open Map, Notes and Tool Center" width="100%"></a>
 </p>
 
 > [!WARNING]
@@ -81,37 +80,38 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 - **Full-text search** across all tools, plus keyboard shortcuts (press `?`).
 - **Your own commands.** Add them with a form, or paste/upload JSON, which an AI assistant can prepare for you.
 - **Your data stays yours.** Everything lives in a local SQLite database, with backup/restore, automatic daily copies and optional one-click backup to your own private GitHub repo (images and notes included).
+- **Tool Center.** Compare tools by task, save a local inventory, create collections and installation plans, and track upstream releases and catalogue changes.
 
 <p>
-  <img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard: tools by section and the active target" width="49%">
-  <img src="assets/screenshots/tool-light.png" alt="ToolBook ffuf page in the light theme, target filled in" width="49%">
-  <img src="assets/screenshots/map-dark.png" alt="ToolBook map: the whole library as an interactive tree" width="49%">
-  <img src="assets/screenshots/about-dark.png" alt="ToolBook About page" width="49%">
+  <a href="assets/screenshots/home-dark.png"><img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard: catalogue statistics and sections" width="49%"></a>
+  <a href="assets/screenshots/tool-light.png"><img src="assets/screenshots/tool-light.png" alt="ToolBook ShellCheck reference in the light theme" width="49%"></a>
+  <a href="assets/screenshots/map-dark.png"><img src="assets/screenshots/map-dark.png" alt="ToolBook map: the whole library as an interactive tree" width="49%"></a>
+  <a href="assets/screenshots/about-dark.png"><img src="assets/screenshots/about-dark.png" alt="ToolBook About page" width="49%"></a>
 </p>
 
 ## What is included
 
-542 catalog entries and 8,655 commands in 17 sections. 48 tools have at least 50 commands each.
+The catalogue includes <!-- catalogue:entries -->542<!-- /catalogue --> entries and <!-- catalogue:commands -->8,655<!-- /catalogue --> commands in <!-- catalogue:sections -->17<!-- /catalogue --> sections. <!-- catalogue:large-tools -->48<!-- /catalogue --> tools have at least 50 commands each.
 
 | Section | Tools |
 |---|---|
-| Recon (31) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
-| OSINT (51) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
-| Scanning (39) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
-| Web (58) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
-| Exploitation (23) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
-| Active Directory (20) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
-| Passwords (15) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
-| Wireless (15) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
-| Network / MITM / tunnels (29) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
-| Social engineering (5) | GoPhish, SET, Evilginx2, Wifiphisher, Keybase |
-| Forensics & reverse (45) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
-| AI tools (11) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
-| Bug bounty (19) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
-| Basic tools (25) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
-| Linux commands (142) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … every one with an options reference, grouped by topic on `/linux` |
-| Wordlists (13) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
-| Workflows (6 recipes) | Subdomains to live hosts, fast port scan then Nmap, content discovery, passive OSINT, wayback endpoints, service triage |
+| Recon (<!-- catalogue:recon -->31<!-- /catalogue -->) | Amass, Subfinder, Assetfinder, dnsx, Katana, GoSpider, httprobe, waybackurls, puredns, tlsx … |
+| OSINT (<!-- catalogue:osint -->51<!-- /catalogue -->) | theHarvester, SpiderFoot, Sherlock, Photon, Metagoofil, Maltego, recon-ng, Shodan CLI … |
+| Scanning (<!-- catalogue:scanning -->39<!-- /catalogue -->) | Nmap, Masscan, RustScan, Naabu, httpx, ZMap, testssl.sh, sslscan, Lynis, onesixtyone … |
+| Web (<!-- catalogue:web -->58<!-- /catalogue -->) | ffuf, Gobuster, Feroxbuster, dirsearch, Nikto, WhatWeb, WPScan, sqlmap, XSStrike, OWASP ZAP, mitmproxy, jwt_tool … |
+| Exploitation (<!-- catalogue:exploitation -->23<!-- /catalogue -->) | Metasploit, searchsploit, msfpc, Villain, Havoc, hoaxshell, LinPEAS, pspy … |
+| Active Directory (<!-- catalogue:ad -->20<!-- /catalogue -->) | BloodHound.py, NetExec, Impacket, Evil-WinRM, kerbrute, Kerberoast, enum4linux-ng, mimikatz, AzureHound … |
+| Passwords (<!-- catalogue:passwords -->15<!-- /catalogue -->) | Hydra, John the Ripper, hashcat, Medusa, Ncrack, Patator, legba, crowbar … |
+| Wireless (<!-- catalogue:wireless -->15<!-- /catalogue -->) | aircrack-ng, wifite, Reaver, pixiewps, bully, Airgeddon, mdk3, cowpatty … |
+| Network / MITM / tunnels (<!-- catalogue:network -->29<!-- /catalogue -->) | Bettercap, ettercap, Responder, tcpdump, tshark, Chisel, ligolo-ng, sshuttle, socat, Netcat … |
+| Social engineering (<!-- catalogue:social -->5<!-- /catalogue -->) | GoPhish, SET, Evilginx2, Wifiphisher, Keybase |
+| Forensics & reverse (<!-- catalogue:forensics -->45<!-- /catalogue -->) | Ghidra, rizin, apktool, binwalk, Volatility 3, ExifTool, steghide, autopsy … |
+| AI tools (<!-- catalogue:ai -->11<!-- /catalogue -->) | Gemini CLI, shell-gpt, HexStrike AI, CyberStrike, PentestGPT, Strix … |
+| Bug bounty (<!-- catalogue:bugbounty -->19<!-- /catalogue -->) | Nuclei, Dalfox, Arjun, gf, qsreplace, interactsh-client, Gitleaks, TruffleHog, subjack … |
+| Basic tools (<!-- catalogue:basic -->25<!-- /catalogue -->) | curl, jq, Git, Docker, tmux, OpenSSH, OpenSSL, wget, rsync, Linux basics … |
+| Linux commands (<!-- catalogue:linux -->142<!-- /catalogue -->) | ls, grep, find, awk, sed, chmod, ps, systemctl, journalctl, ip, ss, tar, vim, apt, iptables, ufw … every one with an options reference, grouped by topic on `/linux` |
+| Wordlists (<!-- catalogue:wordlists -->13<!-- /catalogue -->) | SecLists, rockyou, Assetnote, FuzzDB, PayloadsAllTheThings, CeWL, crunch, CUPP … |
+| Workflows (<!-- catalogue:recipes -->6<!-- /catalogue --> recipes) | Legacy workflows retained in the catalogue. |
 
 ## Usage
 
@@ -133,7 +133,7 @@ Click **+ Add**:
 
 **Does ToolBook run the commands for me?** No. It only copies them.
 
-**Does it work offline?** Yes. Fonts and icons are bundled. The only optional network features are the update check, GitHub backup/share, the security check (sends only package names and versions) and downloading an icon from a URL you paste; all can be left unused.
+**Does it work offline?** Yes. Fonts and icons are bundled. The only optional network features are the update check, GitHub backup/share, Tool Center release checks, the security check (sends only package names and versions) and downloading an icon from a URL you paste; all can be left unused.
 
 **Which systems are supported?** Linux and macOS (amd64, arm64) and Windows 10/11 (amd64).
 
@@ -145,13 +145,17 @@ Click **+ Add**:
 
 - Listens on `127.0.0.1` only; it is never exposed to the network.
 - Commands are never executed, only copied.
-- No telemetry, analytics or CDNs. Outgoing requests happen only when you use the update check, GitHub backup/share, the security check or icon-from-URL.
+- No analytics or CDNs. Outgoing requests happen only when you use the update check, GitHub backup/share, Tool Center release checks, the security check or icon-from-URL.
 - Strict Content-Security-Policy, CSRF protection and a Host-header check against DNS rebinding.
 - Text and uploaded SVGs are sanitized; target values are validated against shell injection.
 - The GitHub token is stored in your OS keyring.
 - Releases ship with SHA-256 checksums; the apt repository is GPG-signed.
 
 Found a vulnerability? See [SECURITY.md](SECURITY.md).
+
+## Preview a release
+
+`scripts/publish.sh --preview` exports and validates a temporary catalogue and reports the candidate counts and changed files. Set `TOOLBOOK_DATA_DIR` to choose the application database.
 
 ## Other installation methods
 

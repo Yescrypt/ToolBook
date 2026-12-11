@@ -12,7 +12,8 @@
 # Uncommitted code changes are committed first (you are asked for a message,
 # or pass -m "..."). web/AGENTS.md (written by `next dev`) is never committed.
 #
-# Usage: scripts/publish.sh [-y] [--wait] [--include-added-commands] [-m "commit message"] [vX.Y.Z]
+# Usage: scripts/publish.sh [--preview] [-y] [--wait] [--include-added-commands] [-m "commit message"] [vX.Y.Z]
+#   --preview  export and validate a temporary copy using locally known tags
 #   -y  don't ask before pushing   (default version: next patch)
 #   --wait  follow the GitHub release workflow through publication (requires gh)
 #   TOOLBOOK_DATA_DIR=...  app data dir (default: ~/.config/ToolBook)
@@ -20,6 +21,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 yes=0
+preview=0
 wait_for_release=0
 include_added_commands=0
 msg=""
@@ -27,6 +29,7 @@ die() { echo "publish: $*" >&2; exit 1; }
 while [ $# -gt 0 ]; do
   case "$1" in
     -y) yes=1; shift ;;
+    --preview) preview=1; shift ;;
     --wait) wait_for_release=1; shift ;;
     --include-added-commands) include_added_commands=1; shift ;;
     -m) [ $# -ge 2 ] && [ -n "$2" ] || die '-m requires a commit message'; msg="$2"; shift 2 ;;
@@ -42,6 +45,49 @@ SRC="${TOOLBOOK_DATA_DIR:-$HOME/.config/ToolBook}"
 
 [ -f "$SRC/toolbook.db" ] || die "no ToolBook data in $SRC (set TOOLBOOK_DATA_DIR)"
 command -v sqlite3 >/dev/null || die "sqlite3 is needed (sudo apt install sqlite3)"
+command -v python3 >/dev/null || die "python3 is needed to generate catalogue release metadata"
+
+latest_release() {
+  git tag --merged "$1" --list 'v*' --sort=-v:refname |
+    awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found {print; found=1}'
+}
+
+export_catalogue() {
+  local destination="$1" export_args=(--data-dir "$tmp/app")
+  mkdir -p "$tmp/app"
+  sqlite3 "$SRC/toolbook.db" ".backup '$tmp/app/toolbook.db'"
+  if [ -d "$SRC/uploads" ]; then cp -r "$SRC/uploads" "$tmp/app/"; fi
+  if [ "$include_added_commands" = 1 ]; then export_args+=(--include-added-commands); fi
+  go run ./cmd/toolbook export "${export_args[@]}" "$destination"
+  go run ./cmd/toolbook validate "$destination"
+}
+
+if [ "$preview" = 1 ]; then
+  [ "$wait_for_release" = 0 ] || die "--wait cannot be used with --preview"
+  base=HEAD
+  if git show-ref --verify --quiet refs/remotes/origin/main; then base=origin/main; fi
+  last="$(latest_release "$base")"
+  [ -n "$last" ] || die "no previous release tag on $base"
+  ver="${requested_version:-$(awk -F. -v OFS=. '{$NF++; print}' <<<"$last")}"
+  git rev-parse -q --verify "refs/tags/$ver" >/dev/null && die "tag $ver already exists"
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/toolbook-preview.XXXXXX")"
+  trap 'rm -rf "$tmp"' EXIT
+  mkdir -p "$tmp/release" "$tmp/baseline"
+  cp -R data "$tmp/release/data"
+  git archive "$last" data | tar -x -C "$tmp/baseline"
+  echo "==> previewing $last → $ver using locally known refs"
+  export_catalogue "$tmp/release/data"
+  python3 scripts/catalogue-changes.py "$last" "$ver" --data "$tmp/release/data"
+  python3 scripts/catalogue-stats.py --data "$tmp/release/data"
+  echo "==> candidate catalogue changes"
+  diff_status=0
+  (cd "$tmp" && diff -qr baseline/data release/data) || diff_status=$?
+  [ "$diff_status" -le 1 ] || die "could not compare release data"
+  echo "==> pending project changes"
+  git status --short -- . ':!data' ':!web/AGENTS.md'
+  exit 0
+fi
+
 [ "$(git branch --show-current)" = main ] || die "switch to the main branch first"
 
 repo="$(git remote get-url --push origin)"
@@ -81,11 +127,12 @@ wait_for_github() {
 undo_release() {
   local commit="$1"
   [ "$(git branch --show-current)" = main ] || die "switch back to main before retrying the release"
-  git diff --quiet "$commit" -- CHANGELOG.md && git diff --cached --quiet "$commit" -- CHANGELOG.md \
-    || die "CHANGELOG.md changed after preparing the release; preserve those edits before retrying"
+  git diff --quiet "$commit" -- CHANGELOG.md README.md README.uz.md \
+    && git diff --cached --quiet "$commit" -- CHANGELOG.md README.md README.uz.md \
+    || die "Release documentation changed after preparing the release; preserve those edits before retrying"
   git update-ref -m 'publish: reopen unpublished release' refs/heads/main "$(git rev-parse "$commit^1")" "$commit" \
     || die "main moved since the release was prepared"
-  git restore --source=HEAD --staged --worktree -- CHANGELOG.md
+  git restore --source=HEAD --staged --worktree -- CHANGELOG.md README.md README.uz.md
 }
 
 echo "==> fetching main and tags"
@@ -123,15 +170,10 @@ git rebase -q --autostash origin/main
 echo "==> exporting from $SRC"
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/toolbook-publish.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
-sqlite3 "$SRC/toolbook.db" ".backup '$tmp/toolbook.db'"   # consistent copy even while the app runs
-if [ -d "$SRC/uploads" ]; then cp -r "$SRC/uploads" "$tmp/"; fi
-export_args=(--data-dir "$tmp")
-if [ "$include_added_commands" = 1 ]; then export_args+=(--include-added-commands); fi
-go run ./cmd/toolbook export "${export_args[@]}" data
-go run ./cmd/toolbook validate data
+export_catalogue data
 
 changes="$(git status --porcelain --untracked-files=all -- data)"
-last="$(git tag --merged origin/main --list 'v*' --sort=-v:refname | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found {print; found=1}')"
+last="$(latest_release origin/main)"
 [ -n "$last" ] || die "no previous release tag on origin/main"
 # Nothing new from the app and no commits since the last release: nothing to do.
 if [ -z "$changes" ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse "$last^{commit}")" ] \
@@ -165,8 +207,14 @@ if [ "$yes" = 0 ]; then
   [[ "$a" =~ ^[Yy]$ ]] || { echo "Stopped. data/ changes are left for you to review."; exit 1; }
 fi
 
+python3 scripts/catalogue-changes.py "$last" "$ver"
+
+# Keep the release documentation recoverable until the release commit exists.
+release_docs=(CHANGELOG.md README.md README.uz.md)
+cp -- "${release_docs[@]}" "$tmp/"
+python3 scripts/catalogue-stats.py --write-readmes
+
 # CHANGELOG: everything under [Unreleased] plus a library line becomes $ver.
-cp CHANGELOG.md "$tmp/CHANGELOG.md"
 python3 - "$ver" "$new" "$icons" <<'PY'
 import datetime, sys
 ver, new, icons = sys.argv[1][1:], sys.argv[2], sys.argv[3]
@@ -177,11 +225,11 @@ s = f"{head}## [Unreleased]\n\n## [{ver}] - {datetime.date.today()}\n{lib}{rest}
 open("CHANGELOG.md", "w", encoding="utf-8").write(s)
 PY
 
-git add -A data CHANGELOG.md
+git add -A data "${release_docs[@]}"
 if ! git commit -q -m "chore: release $ver ($new new tools/workflows, $icons icons)" \
-  -m "ToolBook-Release: $ver" -- data CHANGELOG.md; then
-  cp "$tmp/CHANGELOG.md" CHANGELOG.md
-  git add -- CHANGELOG.md
+  -m "ToolBook-Release: $ver" -- data "${release_docs[@]}"; then
+  for doc in "${release_docs[@]}"; do cp "$tmp/$doc" "$doc"; done
+  git add -- "${release_docs[@]}"
   die "could not create the release commit"
 fi
 release_commit="$(git rev-parse HEAD)"

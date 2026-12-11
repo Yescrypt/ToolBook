@@ -12,7 +12,7 @@ import { InstallTabs } from './InstallTabs';
 import { Tooltip } from '@/components/ui/Tooltip';
 import type { ToolDetail } from '@/lib/types';
 
-export function ToolHeader({ tool }: { tool: ToolDetail }) {
+export function ToolHeader({ tool, installMethod }: { tool: ToolDetail; installMethod?: string }) {
   const { t, lang } = useI18n();
   const description = langText(tool.description, lang);
   const { data: sections } = useSections();
@@ -124,7 +124,11 @@ export function ToolHeader({ tool }: { tool: ToolDetail }) {
         </div>
       </div>
       {tool.install && tool.install.length > 0 && (
-        <InstallTabs key={tool.slug} install={tool.install} />
+        <InstallTabs
+          key={`${tool.slug}:${installMethod ?? ''}`}
+          install={tool.install}
+          initialMethod={installMethod}
+        />
       )}
     </div>
   );

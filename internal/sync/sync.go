@@ -16,9 +16,11 @@ package sync
 import (
 	"context"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -138,13 +140,8 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 		}
 	}
 	var del []string
-	for _, s := range dirty.DeletedTools {
-		if p := "data/tools/" + s + ".json"; listed[p] != "" {
-			del = append(del, p)
-		}
-	}
-	for _, s := range dirty.DeletedWorkflows {
-		if p := "data/workflows/" + s + ".json"; listed[p] != "" {
+	for _, p := range shareRemovals(dirty) {
+		if listed[p] != "" {
 			del = append(del, p)
 		}
 	}
@@ -361,4 +358,41 @@ func splitOwnerRepo(s string) (owner, repo string, err error) {
 		return "", "", fmt.Errorf("sync: invalid upstream %q, want owner/repo", s)
 	}
 	return parts[0], parts[1], nil
+}
+
+// CataloguePreview lists the candidate PR files using the same renderer as Run.
+type CataloguePreview struct {
+	Edits  []store.CatalogueEdit `json:"edits"`
+	Files  []string              `json:"files"`
+	Remove []string              `json:"remove"`
+}
+
+func PreviewCatalogue(ctx context.Context, st *store.Store, dataDir string) (CataloguePreview, error) {
+	var out CataloguePreview
+	dirty, err := st.DirtySlugs(ctx)
+	if err != nil {
+		return out, err
+	}
+	out.Edits, err = st.CatalogueEdits(ctx)
+	if err != nil {
+		return out, err
+	}
+	files, err := shareFiles(ctx, st, dataDir, dirty)
+	if err != nil {
+		return out, err
+	}
+	out.Files = slices.Sorted(maps.Keys(files))
+	out.Remove = shareRemovals(dirty)
+	return out, nil
+}
+
+func shareRemovals(dirty store.DirtySet) []string {
+	var paths []string
+	for _, slug := range dirty.DeletedTools {
+		paths = append(paths, "data/tools/"+slug+".json")
+	}
+	for _, slug := range dirty.DeletedWorkflows {
+		paths = append(paths, "data/workflows/"+slug+".json")
+	}
+	return paths
 }

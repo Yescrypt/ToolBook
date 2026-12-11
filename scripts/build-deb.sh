@@ -36,7 +36,7 @@ Maintainer: Omadbek Xusanboyev (oultris) <noreply@users.noreply.github.com>
 Homepage: https://github.com/Yescrypt/ToolBook
 Description: local, copy-only command reference for pentest and CLI tools
  ToolBook serves a searchable cheat-sheet of tool commands on 127.0.0.1.
- It never executes commands and sends no telemetry. Run: toolbook
+ Copy commands for manual use. Run: toolbook
 CTRL
 dpkg-deb --root-owner-group --build "$root" "$OUT/toolbook_${VERSION}_${ARCH}.deb" >/dev/null
 echo "$OUT/toolbook_${VERSION}_${ARCH}.deb"

@@ -29,6 +29,7 @@ COPY --from=web /src/web/out/ internal/app/webout/
 COPY --from=web /src/internal/icons/simpleicons/ internal/icons/simpleicons/
 RUN mkdir -p internal/coredata/files/tools internal/coredata/files/workflows internal/coredata/files/icons \
  && cp data/tools/*.json internal/coredata/files/tools/ \
+ && cp data/catalogue-changes.json internal/coredata/files/ \
  && cp data/icons/* internal/coredata/files/icons/ \
  && (cp data/workflows/*.json internal/coredata/files/workflows/ 2>/dev/null || true)
 RUN make toolbook GO="CGO_ENABLED=0 go" VERSION="$TOOLBOOK_VERSION" COMMIT="$TOOLBOOK_COMMIT" DATE="$TOOLBOOK_DATE" \

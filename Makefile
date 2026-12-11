@@ -32,6 +32,7 @@ coredata:
 	cp data/tools/*.json internal/coredata/files/tools/
 	-cp data/workflows/*.json internal/coredata/files/workflows/
 	-cp data/icons/* internal/coredata/files/icons/
+	cp data/catalogue-changes.json internal/coredata/files/
 
 build: web coredata
 	$(MAKE) toolbook VERSION="$(VERSION)" COMMIT="$(COMMIT)" DATE="$(DATE)"

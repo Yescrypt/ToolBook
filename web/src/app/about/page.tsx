@@ -82,16 +82,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <dl className="relative grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-surface/70 backdrop-blur sm:grid-cols-4">
+      <dl className="relative grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface/70 backdrop-blur">
         {[
           { v: tools, label: t('about.stat_tools') },
           { v: used.length, label: t('about.stat_sections') },
           { v: 2, label: t('about.stat_langs') },
-          { v: 0, label: t('about.stat_telemetry') },
         ].map((s) => (
           <div
             key={s.label}
-            className="flex flex-col-reverse items-center gap-1 border-border px-4 py-5 sm:[&:not(:last-child)]:border-r"
+            className="flex flex-col-reverse items-center gap-1 border-border px-2 py-5 sm:px-4 [&:not(:last-child)]:border-r"
           >
             <dt className="text-xs tracking-wider text-text-muted uppercase">{s.label}</dt>
             <dd className="text-3xl font-light text-text tabular-nums">

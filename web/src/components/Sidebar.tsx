@@ -19,6 +19,7 @@ import {
   Settings,
   Star,
   StickyNote,
+  Toolbox,
   Waypoints,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -30,6 +31,7 @@ import { SECTION_ICONS, groupSections, isVisibleSection, sectionHref } from './s
 
 const LIBRARY_NAV = [
   { href: '/map', icon: Waypoints, key: 'nav.map', hue: 38 },
+  { href: '/toolbox', icon: Toolbox, key: 'toolbox.title', hue: 155 },
   { href: '/favorites', icon: Star, key: 'nav.favorites', hue: 48 },
   { href: '/history', icon: History, key: 'nav.history', hue: 205 },
   { href: '/notes', icon: StickyNote, key: 'nav.notes', hue: 265 },

@@ -5,6 +5,7 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { PageHeader } from '@/components/ui/PageHeader';
 import clsx from 'clsx';
 import {
@@ -229,7 +230,9 @@ const SETTINGS_TABS: { id: SettingsTab; icon: LucideIcon; key: string }[] = [
 
 export function SettingsPageClient() {
   const { t } = useI18n();
-  const [tab, setTab] = useState<SettingsTab>('backup');
+  const requestedTab = useSearchParams().get('tab');
+  const [selectedTab, setTab] = useState<SettingsTab>();
+  const tab = selectedTab ?? SETTINGS_TABS.find((item) => item.id === requestedTab)?.id ?? 'backup';
   return (
     <div className="space-y-6">
       <PageHeader title={t('nav.settings')} description={t('settings.sub')} />

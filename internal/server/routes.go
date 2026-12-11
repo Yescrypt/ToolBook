@@ -30,6 +30,7 @@ func (s *Server) routes() {
 		api.RegisterSyncRoutes(s.mux, deps)
 		api.RegisterUpdateRoutes(s.mux, deps)
 		api.RegisterSecurityRoutes(s.mux, deps)
+		api.RegisterCatalogueRoutes(s.mux, deps)
 	}
 
 	s.mountStatic()

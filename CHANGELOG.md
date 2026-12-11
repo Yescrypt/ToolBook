@@ -4,6 +4,15 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+- Tool Center with task-based recommendations, local installation inventory, collections and installation plans, device snapshots, version checks, release watches, saved searches, contribution preview, and project sources.
+- Versioned catalogue changelog generated from release tags.
+- Local release preview with candidate catalogue counts and file changes.
+
+### Fixed
+- Restore the last local inventory scan on reload and link to project downloads when a package method is unavailable.
+- Recount the README catalogue metrics during release preparation and refresh screenshots and demo.
+
 ## [0.1.21] - 2026-12-11
 
 ### Fixed

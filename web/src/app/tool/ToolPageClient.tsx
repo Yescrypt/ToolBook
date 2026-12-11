@@ -105,7 +105,7 @@ export function ToolPageClient() {
 
   return (
     <div className="space-y-4">
-      <ToolHeader tool={tool} />
+      <ToolHeader tool={tool} installMethod={searchParams.get('install') ?? undefined} />
       <CategoryTabs
         categories={tool.categories}
         activeCategory={cat}
