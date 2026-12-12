@@ -28,7 +28,7 @@ export function SectionBars({ sections }: { sections: SectionSummary[] }) {
             : t('dashboard.hover_hint')}
         </p>
       </div>
-      <div className="mt-5 flex min-h-44 flex-1 items-end gap-2 sm:gap-3" role="list">
+      <div className="mt-5 flex min-h-44 flex-1 items-end gap-2 sm:gap-3">
         {sections.map((s, i) => {
           const Icon = SECTION_ICONS[s.slug];
           const pct = Math.max(6, (s.tool_count / max) * 100);
@@ -38,7 +38,6 @@ export function SectionBars({ sections }: { sections: SectionSummary[] }) {
             <button
               key={s.slug}
               type="button"
-              role="listitem"
               aria-label={`${name}: ${s.tool_count} ${t('section.tools_label')}`}
               onMouseEnter={() => setActive(s.slug)}
               onMouseLeave={() => setActive(null)}

@@ -440,24 +440,41 @@ export function ChangesPanel({ tools }: { tools: ToolIndex }) {
         {data && !data.edits.length && <Hint>{t('toolbox.no_changes')}</Hint>}
         {!!data?.edits.length && (
           <ul className="divide-y divide-border">
-            {data.edits.map((edit) => (
-              <li
-                key={edit.slug}
-                className="flex flex-wrap justify-between gap-x-3 gap-y-1 py-3 text-sm"
-              >
-                <ToolLink slug={edit.slug} name={tools.get(edit.slug)?.name} />
-                <span className="text-text-muted">
-                  {[
-                    edit.source === 'local' && t('toolbox.local_tool'),
-                    edit.source === 'override' && t('toolbox.edited_tool'),
-                    edit.commands > 0 && `${edit.commands} ${t('toolbox.commands')}`,
-                    edit.uploaded_icon && t('toolbox.uploaded_icon'),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </span>
-              </li>
-            ))}
+            {data.edits.map((edit) => {
+              const tool = tools.get(edit.slug);
+              const missing = tool
+                ? (Object.keys(qualityChecks) as (keyof typeof qualityChecks)[])
+                    .filter((key) => qualityChecks[key](tool))
+                    .map((key) => t(`toolbox.quality_${key}`))
+                : [];
+              return (
+                <li key={edit.slug} className="space-y-1 py-3 text-sm">
+                  <div className="flex flex-wrap justify-between gap-x-3 gap-y-1">
+                    <ToolLink slug={edit.slug} name={tool?.name} />
+                    <span className="text-text-muted">
+                      {[
+                        edit.source === 'local' && t('toolbox.local_tool'),
+                        edit.source === 'override' && t('toolbox.edited_tool'),
+                        edit.commands > 0 && `${edit.commands} ${t('toolbox.commands')}`,
+                        edit.uploaded_icon && t('toolbox.uploaded_icon'),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </div>
+                  {tool && (
+                    <p className="text-xs text-text-muted">
+                      {t('toolbox.platform')} · <Platforms os={tool.os} />
+                    </p>
+                  )}
+                  {missing.length > 0 && (
+                    <p className="text-xs text-risk-noisy">
+                      {t('toolbox.quality_check')} · {missing.join(', ')}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </Panel>

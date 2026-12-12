@@ -44,7 +44,7 @@
 **ToolBook** is a self-hosted, offline web app with **<!-- catalogue:commands -->8,652<!-- /catalogue --> ready-to-copy commands** across **<!-- catalogue:entries -->542<!-- /catalogue --> catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. ToolBook copies commands to your clipboard for manual use.
 
 <p align="center">
-  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="Demo: scroll through All tools, add a URL target, revisit curl, and open Map, Notes and Tool Center" width="100%"></a>
+  <a href="assets/demo.gif"><img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard. Open the demo to see All tools, targets, Map, Notes and Tool Center." width="100%"></a>
 </p>
 
 > [!WARNING]
@@ -127,7 +127,11 @@ Each PDF can be up to **200 MiB**. New PDFs live in the local data directory und
 
 For a separate drive, close ToolBook, move the contents of `books/` to a folder on that drive, and set `TOOLBOOK_BOOKS_DIR` to its absolute path before starting ToolBook again. Keep the folder available whenever you use the library. PDFs uploaded with the old SQLite storage continue to open. Replacing an old PDF moves the new file into the book folder and keeps its earlier notes.
 
-For a complete backup, close ToolBook and copy its data directory and any external book directory. Copy the book folder alongside a SQLite snapshot when using it to restore the library. The catalogue ZIP does not contain uploaded PDFs.
+### Full local backup
+
+Stop ToolBook and run `toolbook backup NEW_DIRECTORY`. Use a new directory on another disk when possible. The copy contains the SQLite database, books (including an external book directory), uploaded icons and target files. Credentials are kept outside the copy. The ZIP and GitHub backups cover catalogue data and local records, with PDFs and uploaded target files kept in the local profile.
+
+After transferring the backup, run `sha256sum -c SHA256SUMS` inside it on Linux, or `shasum -a 256 -c SHA256SUMS` on macOS. To open the copy, move it to your preferred location and run `toolbook serve --data-dir NEW_DIRECTORY --open`. Unset `TOOLBOOK_BOOKS_DIR` first so the copied PDFs are read from the new profile. Keep an untouched copy elsewhere if you intend to edit the restored profile.
 
 ## Add your own commands
 
@@ -141,7 +145,7 @@ Click **+ Add**:
 
 **Does ToolBook run the commands for me?** No. It only copies them.
 
-**Does it work offline?** Yes. Fonts and icons are bundled. The only optional network features are the update check, GitHub backup/share, Tool Center release checks, the security check (sends only package names and versions) and downloading an icon from a URL you paste; all can be left unused.
+**Does it work offline?** Yes. Fonts and icons are bundled. The only optional network features are the update check, GitHub backup/share, Tool Center release checks, the security check (sends only package names and versions) and downloading an icon from a URL you paste. Switch off automatic checks in Settings → Updates and Settings → Security for offline operation.
 
 **Which systems are supported?** Linux and macOS (amd64, arm64) and Windows 10/11 (amd64).
 
@@ -153,7 +157,7 @@ Click **+ Add**:
 
 - Listens on `127.0.0.1` only; it is never exposed to the network.
 - Commands are never executed, only copied.
-- No analytics or CDNs. Outgoing requests happen only when you use the update check, GitHub backup/share, Tool Center release checks, the security check or icon-from-URL.
+- No analytics or CDNs. Update and dependency checks can run automatically and have independent switches. GitHub backup/share, Tool Center release checks and icon URL downloads also require a network connection.
 - Strict Content-Security-Policy, CSRF protection and a Host-header check against DNS rebinding.
 - Text and uploaded SVGs are sanitized; target values are validated against shell injection.
 - The GitHub token is stored in your OS keyring.
@@ -167,7 +171,7 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ## Other installation methods
 
-**Windows without PowerShell.** Download `toolbook_<version>_windows_amd64.exe` from [Releases](https://github.com/Yescrypt/ToolBook/releases) and double-click it. Keep its window open while you use ToolBook. If SmartScreen warns about an unsigned program, choose **More info → Run anyway**.
+**Windows without PowerShell.** Download `toolbook_<version>_windows_amd64.exe` from [Releases](https://github.com/Yescrypt/ToolBook/releases) and double-click it. Keep its window open while you use ToolBook. Verify the asset before running it.
 
 **Debian / Ubuntu / Kali (apt, updates with `sudo apt update`)**
 
@@ -189,7 +193,7 @@ docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data ghcr.io/y
 git clone https://github.com/Yescrypt/ToolBook.git && cd ToolBook && ./install.sh
 ```
 
-**Verify a download:** `sha256sum -c SHA256SUMS --ignore-missing`
+**Verify a download:** `sha256sum -c SHA256SUMS --ignore-missing`. For releases with build provenance, run `gh attestation verify --repo Yescrypt/ToolBook PATH_TO_DOWNLOADED_FILE` to verify the artifact against the repository’s GitHub Actions build.
 
 ## Contributing
 

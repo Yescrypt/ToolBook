@@ -132,9 +132,14 @@ var iconExtMIME = map[string]bool{"png": true, "webp": true, "svg": true}
 // are rejected outright (zip can carry a symlink via its Unix mode bits —
 // archive/zip surfaces this through the entry's FileInfo.Mode()).
 func Import(ctx context.Context, s *store.Store, dataDir string, zipData []byte, dryRun bool) (Report, error) {
+	return ImportFrom(ctx, s, dataDir, bytes.NewReader(zipData), int64(len(zipData)), dryRun)
+}
+
+// ImportFrom reads a ZIP without retaining the archive itself in memory.
+func ImportFrom(ctx context.Context, s *store.Store, dataDir string, source io.ReaderAt, size int64, dryRun bool) (Report, error) {
 	report := Report{DryRun: dryRun, Errors: []FileError{}}
 
-	zr, err := zip.NewReader(bytes.NewReader(zipData), int64(len(zipData)))
+	zr, err := zip.NewReader(source, size)
 	if err != nil {
 		return report, fmt.Errorf("backup: not a valid zip: %w", err)
 	}

@@ -16,7 +16,7 @@ since that's most people's path in.
 
 1. **Fork** the repo and create a branch.
 2. Edit `data/tools/<tool>.json` directly, or run ToolBook locally and add the command/tool
-   through the UI. If you used the UI: either let Settings → Sync open a PR for you
+   through the UI. If you used the UI: either let Settings → GitHub open a PR for you
    (this is the same export the CLI's `toolbook sync` runs), or download a backup
    (Settings → Backup → "Download backup") and copy the relevant `data/tools/<slug>.json` out of
    the zip's `data/` folder into your fork.
@@ -76,3 +76,8 @@ Participation in this project is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUC
 ## Reporting a vulnerability
 
 Please don't open a public issue for a security vulnerability — see [SECURITY.md](SECURITY.md).
+
+
+### Publishing through a protected branch
+
+Use `scripts/publish.sh --pr --wait -m "release changes"` for repositories with required PR checks. Enable merge commits in GitHub. The script waits for the required checks, merges the PR and publishes its merge commit as the tag. If a review is pending, run the same command again after the review.

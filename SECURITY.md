@@ -40,7 +40,6 @@ instead.
 ## What "secure by design" means here
 
 ToolBook never executes a command from its own data — every command shown in the app is only
-ever copied to the clipboard, never run. The server binds to `127.0.0.1` only, checks the `Host`
-header, requires a CSRF token on every mutation, and ships a strict Content-Security-Policy with
-no `unsafe-inline`/`unsafe-eval`. GitHub sync only ever pushes to its own branch and opens a PR —
-it never pushes to `main`.
+ever copied to the clipboard. Native builds bind to loopback. Expose the Docker port on the host loopback interface as shown in the README. The server checks Host headers and CSRF tokens. The Content Security Policy restricts scripts to local assets and approved hashes, allows inline styles for rendering, and gives the PDF worker a separate policy for WebAssembly. GitHub sharing uses a contribution branch and a pull request.
+
+GitHub sign-in requests the `repo` scope for private backups and contributions. For an existing connection that previously granted `workflow`, revoke the ToolBook OAuth authorization in GitHub’s application settings and reconnect to replace the earlier grant.

@@ -145,14 +145,33 @@ func TestStartLoadsSavedReportForSameBuild(t *testing.T) {
 	cancel() // no background check in a unit test
 
 	s := &Service{components: comps}
-	s.Start(ctx, dir)
+	s.Start(ctx, dir, func(context.Context) bool { return true })
 	if r := s.Current(); r.CheckedAt == "" || r.Components[0].Latest != "19.4.0" || r.Checking || s.due() {
 		t.Fatalf("saved report not loaded: %+v", r)
 	}
 
 	other := &Service{components: []Component{{Name: "react", Ecosystem: EcoNPM, Kind: "web", Version: "19.4.0"}}}
-	other.Start(ctx, dir)
+	other.Start(ctx, dir, func(context.Context) bool { return true })
 	if r := other.Current(); r.CheckedAt != "" || !other.due() {
 		t.Fatalf("report of another build was used: %+v", r)
+	}
+}
+
+func TestCheckRejectsIncompleteOSVResults(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/v1/querybatch" {
+			_, _ = w.Write([]byte(`{"results":[]}`))
+			return
+		}
+		http.NotFound(w, r)
+	}))
+	defer server.Close()
+	previousOSV, previousNPM := osvBase, npmRegURL
+	t.Cleanup(func() { osvBase, npmRegURL = previousOSV, previousNPM })
+	osvBase, npmRegURL = server.URL, server.URL
+	s := &Service{hc: server.Client(), components: []Component{{Name: "react", Ecosystem: EcoNPM, Kind: "web", Version: "19.3.1"}}}
+	report := s.Check(context.Background(), true)
+	if !strings.Contains(report.Error, "returned 0 of 1") {
+		t.Fatalf("incomplete result presented as clear: %+v", report)
 	}
 }

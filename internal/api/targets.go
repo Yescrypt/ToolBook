@@ -9,13 +9,13 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/oklog/ulid/v2"
 
+	"github.com/Yescrypt/ToolBook/internal/app"
 	"github.com/Yescrypt/ToolBook/internal/model"
 	"github.com/Yescrypt/ToolBook/internal/placeholder"
 	"github.com/Yescrypt/ToolBook/internal/store"
@@ -49,10 +49,19 @@ func (d *Deps) handleListTargets(w http.ResponseWriter, r *http.Request) {
 		targetFail(w, r, err)
 		return
 	}
+	for i := range items {
+		d.resolveTargetFile(&items[i])
+	}
 	if items == nil {
 		items = []store.TargetRow{}
 	}
 	WriteJSON(w, http.StatusOK, items)
+}
+
+func (d *Deps) resolveTargetFile(row *store.TargetRow) {
+	if row.Kind == model.TargetFile {
+		row.Value = app.TargetFilePath(d.DataDir, row.Value)
+	}
 }
 
 type addTargetRequest struct {
@@ -101,6 +110,7 @@ func (d *Deps) handleActivateTarget(w http.ResponseWriter, r *http.Request) {
 		targetFail(w, r, err)
 		return
 	}
+	d.resolveTargetFile(&row)
 	WriteJSON(w, http.StatusOK, row)
 }
 
@@ -139,17 +149,19 @@ func (d *Deps) handleUploadTargetFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := ulid.MustNew(ulid.Timestamp(time.Now()), ulid.Monotonic(rand.Reader, 0)).String()
-	path := filepath.Join(d.DataDir, "targets", id+".txt")
+	reference := "targets/" + id + ".txt"
+	path := app.TargetFilePath(d.DataDir, reference)
 	if err := os.WriteFile(path, []byte(strings.Join(accepted, "\n")), 0o600); err != nil {
 		slog.ErrorContext(r.Context(), "write target file", "err", err)
 		InternalError(w, "internal error")
 		return
 	}
-	row, err := d.Store.AddTarget(r.Context(), model.TargetFile, path, "domains.txt")
+	row, err := d.Store.AddTarget(r.Context(), model.TargetFile, reference, "domains.txt")
 	if err != nil {
 		_ = os.Remove(path)
 		targetFail(w, r, err)
 		return
 	}
+	d.resolveTargetFile(&row)
 	WriteJSON(w, http.StatusCreated, map[string]any{"accepted": len(accepted), "rejected": rejected, "target": row})
 }

@@ -23,6 +23,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/Yescrypt/ToolBook/internal/app"
 	"github.com/Yescrypt/ToolBook/internal/store"
 )
 
@@ -188,10 +189,7 @@ func bookUploadError(w http.ResponseWriter, r *http.Request, err error) {
 }
 
 func (d *Deps) bookDirectory() string {
-	if dir := os.Getenv("TOOLBOOK_BOOKS_DIR"); filepath.IsAbs(dir) {
-		return dir
-	}
-	return filepath.Join(d.DataDir, "books")
+	return app.BooksDir(d.DataDir)
 }
 
 func (d *Deps) writeBookPDF(part *multipart.Part) (string, int64, error) {

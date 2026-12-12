@@ -145,6 +145,10 @@ func publishNote(ctx context.Context, gh *githubClient, note NoteSharePreview) (
 	_, err = gh.refSHA(ctx, owner, repo, branch)
 	switch {
 	case errors.Is(err, errNotFound):
+		parent, err := shareParent(ctx, gh, upOwner, upRepo, owner, repo, note.Base)
+		if err != nil {
+			return NoteShareResult{}, err
+		}
 		sha, err := commitChanges(ctx, gh, owner, repo, parent, map[string][]byte{filename: content}, nil, "docs: contribute a ToolBook note")
 		if err != nil {
 			return NoteShareResult{}, err
