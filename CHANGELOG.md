@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.24] - 2026-12-12
+
 ### Changed
 - Expanded local file and text examples for awk, base64, sha256sum, sort, and strings.
 - Updated the Go networking, system, and text modules, TanStack React Query, and Lucide.

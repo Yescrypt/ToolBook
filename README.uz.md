@@ -12,7 +12,7 @@
 <p align="center">
   <b>Bitta nmap flagini har safar Google'dan qidirishni bas qiling.</b> Targetni bir marta kiriting, mos o'rinbosarlar avtomatik to'ldiriladi. Nusxalang, joylang, tamom.<br><br>
   Pentest, bug bounty va kundalik CLI vositalari uchun oflayn buyruqlar shpargalkasi.<br>
-  <!-- catalogue:commands -->8 655<!-- /catalogue --> ta buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
+  <!-- catalogue:commands -->8 652<!-- /catalogue --> ta buyruq · tushunarli izohlar · bir bosishda nusxalash · hammasi o'z kompyuteringizda.
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 
 ---
 
-**ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **<!-- catalogue:entries -->542<!-- /catalogue --> ta yozuvda <!-- catalogue:commands -->8 655<!-- /catalogue --> ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Buyruq clipboard’ga tayyor matn sifatida nusxalanadi.
+**ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **<!-- catalogue:entries -->542<!-- /catalogue --> ta yozuvda <!-- catalogue:commands -->8 652<!-- /catalogue --> ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Buyruq clipboard’ga tayyor matn sifatida nusxalanadi.
 
 <p align="center">
   <a href="assets/demo.gif"><img src="assets/demo.gif" alt="Demo: Barcha toollarni aylantirish, URL target qo‘shish, curl’ga qaytish, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
@@ -93,7 +93,7 @@ Boshqa yo'l kerakmi? PowerShell'siz Windows (`.exe` ni ikki marta bosish), apt, 
 
 ## Tarkibida nima bor
 
-Katalogning <!-- catalogue:sections -->17<!-- /catalogue --> ta bo'limida <!-- catalogue:entries -->542<!-- /catalogue --> ta katalog yozuvi va <!-- catalogue:commands -->8 655<!-- /catalogue --> ta buyruq bor. <!-- catalogue:large-tools -->48<!-- /catalogue --> ta toolning har birida kamida 50 ta buyruq bor.
+Katalogning <!-- catalogue:sections -->17<!-- /catalogue --> ta bo'limida <!-- catalogue:entries -->542<!-- /catalogue --> ta katalog yozuvi va <!-- catalogue:commands -->8 652<!-- /catalogue --> ta buyruq bor. <!-- catalogue:large-tools -->47<!-- /catalogue --> ta toolning har birida kamida 50 ta buyruq bor.
 
 | Bo'lim | Tool'lar |
 |---|---|

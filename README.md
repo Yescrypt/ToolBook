@@ -11,7 +11,7 @@
 <p align="center">
   <b>Stop googling the same nmap flags.</b> Enter your target once to fill in matching placeholders. Copy, paste, done.<br><br>
   Offline command cheat sheet for pentest, bug bounty and everyday CLI tools.<br>
-  <!-- catalogue:commands -->8,655<!-- /catalogue --> commands · readable explanations · one-click copy · everything on your own machine.
+  <!-- catalogue:commands -->8,652<!-- /catalogue --> commands · readable explanations · one-click copy · everything on your own machine.
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 
 ---
 
-**ToolBook** is a self-hosted, offline web app with **<!-- catalogue:commands -->8,655<!-- /catalogue --> ready-to-copy commands** across **<!-- catalogue:entries -->542<!-- /catalogue --> catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. ToolBook copies commands to your clipboard for manual use.
+**ToolBook** is a self-hosted, offline web app with **<!-- catalogue:commands -->8,652<!-- /catalogue --> ready-to-copy commands** across **<!-- catalogue:entries -->542<!-- /catalogue --> catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. ToolBook copies commands to your clipboard for manual use.
 
 <p align="center">
   <a href="assets/demo.gif"><img src="assets/demo.gif" alt="Demo: scroll through All tools, add a URL target, revisit curl, and open Map, Notes and Tool Center" width="100%"></a>
@@ -91,7 +91,7 @@ Prefer a different way? Windows without PowerShell (double-click the `.exe`), ap
 
 ## What is included
 
-The catalogue includes <!-- catalogue:entries -->542<!-- /catalogue --> entries and <!-- catalogue:commands -->8,655<!-- /catalogue --> commands in <!-- catalogue:sections -->17<!-- /catalogue --> sections. <!-- catalogue:large-tools -->48<!-- /catalogue --> tools have at least 50 commands each.
+The catalogue includes <!-- catalogue:entries -->542<!-- /catalogue --> entries and <!-- catalogue:commands -->8,652<!-- /catalogue --> commands in <!-- catalogue:sections -->17<!-- /catalogue --> sections. <!-- catalogue:large-tools -->47<!-- /catalogue --> tools have at least 50 commands each.
 
 | Section | Tools |
 |---|---|
