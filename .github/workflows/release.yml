@@ -11,9 +11,13 @@ on:
   workflow_dispatch:
     inputs:
       docker_tag:
-        description: Published release tag to build and push to GHCR
+        description: Published tag to distribute
         required: true
         type: string
+      retry_apt:
+        description: Publish the existing APT packages and refresh GitHub Pages
+        type: boolean
+        default: false
 permissions:
   contents: write
   packages: write
@@ -25,7 +29,6 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-      pages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
@@ -97,6 +100,34 @@ jobs:
             if [ "$attempt" -lt 3 ]; then sleep "$((attempt * 5))"; fi
           done
           exit 1
+  apt:
+    needs: release
+    if: ${{ !cancelled() && (needs.release.result == 'success' || inputs.retry_apt) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    env:
+      TAG: ${{ inputs.docker_tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: refs/tags/${{ env.TAG }}
+      - name: Download the published APT packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          [ "$latest" = "$TAG" ] || { echo "APT publishing requires the latest release ($latest)" >&2; exit 1; }
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir debs \
+            --pattern 'toolbook_*.deb' --pattern SHA256SUMS
+          for arch in amd64 arm64; do
+            test -f "debs/toolbook_${TAG#v}_${arch}.deb"
+          done
+          (cd debs && sha256sum -c SHA256SUMS --ignore-missing)
       - name: Tools for the apt repository
         run: sudo apt-get update -qq && sudo apt-get install -y -qq apt-utils dpkg-dev
       - name: Publish apt repository (gh-pages)
@@ -144,7 +175,7 @@ jobs:
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
   docker:
     needs: release
-    if: ${{ !cancelled() && (needs.release.result == 'success' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && (needs.release.result == 'success' || (github.event_name == 'workflow_dispatch' && !inputs.retry_apt)) }}
     runs-on: ubuntu-latest
     env:
       TAG: ${{ inputs.docker_tag || github.ref_name }}
