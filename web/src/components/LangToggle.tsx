@@ -22,7 +22,9 @@ export function LangToggle() {
           onClick={() => setLang(candidate)}
           className={clsx(
             'rounded-sm px-2 py-1',
-            lang === candidate ? 'bg-primary text-primary-fg' : 'text-text-muted hover:text-text',
+            lang === candidate
+              ? 'bg-primary text-primary-fg'
+              : 'bg-surface text-text-muted hover:text-text',
           )}
         >
           {t(`lang.${candidate}`)}
