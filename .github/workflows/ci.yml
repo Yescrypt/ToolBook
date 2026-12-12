@@ -94,7 +94,12 @@ jobs:
           docker volume create toolbook-ci
           trap 'docker logs toolbook-ci 2>&1 || true; docker rm -f toolbook-ci >/dev/null 2>&1 || true; docker volume rm toolbook-ci >/dev/null 2>&1 || true' EXIT
           docker run -d --name toolbook-ci -p 127.0.0.1:7777:7777 -v toolbook-ci:/data toolbook:ci
-          curl -fsS --retry 100 --retry-delay 1 --retry-connrefused http://127.0.0.1:7777/api/v1/health \
-            | jq -e '.status == "ok"'
+          health_file="$RUNNER_TEMP/toolbook-health.json"
+          if ! curl -fs --retry 100 --retry-all-errors --retry-delay 1 --retry-max-time 120 --max-time 5 \
+            -o "$health_file" http://127.0.0.1:7777/api/v1/health; then
+            echo "::error::ToolBook did not become ready on the Docker port"
+            exit 1
+          fi
+          jq -e '.status == "ok"' "$health_file"
           curl -fsS http://127.0.0.1:7777/api/v1/security \
             | jq -e '([.components[] | select(.ecosystem == "npm") | .name] | index("pdfjs-dist") != null and index("next") != null)'
