@@ -4,6 +4,15 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+- Expanded local file and text examples for awk, base64, sha256sum, sort, and strings.
+- Updated the Go networking, system, and text modules, TanStack React Query, and Lucide.
+
+### Fixed
+- Kept Apktool's catalogue focused on native APK decoding, building, and framework commands.
+- Corrected mixed command examples and help entries across the catalogue.
+- Pointed DNS Basics at the current Kali DNS tools package and made Code OSS installation stop if APT would remove an installed package.
+
 ## [0.1.23] - 2026-12-12
 
 ### Added
