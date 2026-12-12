@@ -4,6 +4,11 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+- Raise the Books PDF upload limit to 500 MiB.
+- Store PDF files in a seekable lossless archive when it saves disk space, with an option to optimize existing books.
+- Keep the book editor open until the user saves or cancels.
+- Show larger book covers in pages of nine, with a library count, search and topic filters.
+
 ## [0.1.25] - 2026-12-12
 
 ### Added

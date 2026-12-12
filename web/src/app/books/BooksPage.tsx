@@ -3,10 +3,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowLeft,
@@ -19,18 +19,25 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { apiDelete, apiGet, apiUpload, ApiError } from '@/lib/api';
+import { apiDelete, apiGet, apiPost, apiUpload, ApiError } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Modal } from '@/components/ui/Modal';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Pagination } from '@/components/ui/Pagination';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Textarea } from '@/components/ui/Textarea';
 import { BookReader } from './BookReader';
 import { coverHref, pdfHref, bookLinkStyle as linkStyle } from './model';
 import type { Book } from './model';
+
+const booksPerPage = 9;
+
+function libraryHref(page: number) {
+  return page > 1 ? `/books/?page=${page}` : '/books/';
+}
 
 const tones = [
   'from-primary/25 via-surface to-surface-2',
@@ -71,7 +78,7 @@ function BookEditor({ book, onClose }: { book?: Book; onClose: () => void }) {
     for (const name of ['pdf', 'cover']) {
       const file = data.get(name);
       if (!(file instanceof File)) continue;
-      if (file.size > (name === 'pdf' ? 200 : 5) * 1024 ** 2) {
+      if (file.size > (name === 'pdf' ? 500 : 5) * 1024 ** 2) {
         setTooLarge(true);
         return;
       }
@@ -83,12 +90,7 @@ function BookEditor({ book, onClose }: { book?: Book; onClose: () => void }) {
 
   const error = mutation.error;
   return (
-    <Modal
-      open
-      onClose={onClose}
-      title={t(book ? 'books.edit' : 'books.add')}
-      closable={!mutation.isPending}
-    >
+    <Modal open onClose={onClose} title={t(book ? 'books.edit' : 'books.add')} closable={false}>
       <form className="space-y-4" onSubmit={submit} onChange={() => setTooLarge(false)}>
         <label className="block space-y-1">
           <span>{t('books.title')}</span>
@@ -185,6 +187,8 @@ function BookEditor({ book, onClose }: { book?: Book; onClose: () => void }) {
 export function BooksPage() {
   const { t } = useI18n();
   const params = useSearchParams();
+  const router = useRouter();
+  const gridRef = useRef<HTMLUListElement>(null);
   const client = useQueryClient();
   const {
     data = [],
@@ -203,6 +207,16 @@ export function BooksPage() {
       setDeleting(undefined);
     },
   });
+  const optimize = useMutation({
+    mutationFn: () => apiPost<{ saved: number }>('/books/optimize'),
+    onSettled: () => client.invalidateQueries({ queryKey: ['books'] }),
+  });
+  const storedSize = data.reduce((total, book) => total + (book.stored_size ?? book.size), 0);
+  const originalSize = data.reduce((total, book) => total + book.size, 0);
+  const bookCountLabel = t(data.length === 1 ? 'books.count_one' : 'books.count').replace(
+    '{n}',
+    String(data.length),
+  );
   const reader = params.get('book');
   const current = data.find((book) => String(book.id) === reader);
   const categories = [...new Set(data.map((book) => book.category).filter(Boolean))].sort();
@@ -215,6 +229,24 @@ export function BooksPage() {
       ),
   );
 
+  const requestedPage = Number(params.get('page'));
+  const totalPages = Math.ceil(books.length / booksPerPage);
+  const page = Number.isSafeInteger(requestedPage)
+    ? Math.max(1, Math.min(requestedPage, totalPages))
+    : 1;
+  const firstBook = (page - 1) * booksPerPage;
+  const visibleBooks = books.slice(firstBook, firstBook + booksPerPage);
+  const bookHref = (id: number) => `/books/?book=${id}${page > 1 ? `&page=${page}` : ''}`;
+
+  function resetPage() {
+    if (params.has('page')) router.replace(libraryHref(1), { scroll: false });
+  }
+
+  function changePage(nextPage: number) {
+    router.push(libraryHref(nextPage), { scroll: false });
+    gridRef.current?.scrollIntoView({ block: 'start' });
+  }
+
   if (isPending) return <Skeleton className="h-56 w-full" />;
   if (isError)
     return (
@@ -224,10 +256,17 @@ export function BooksPage() {
       </div>
     );
   if (reader) {
-    if (current) return <BookReader key={`${current.id}:${current.revision}`} book={current} />;
+    if (current)
+      return (
+        <BookReader
+          key={`${current.id}:${current.revision}`}
+          book={current}
+          backHref={libraryHref(page)}
+        />
+      );
     return (
       <div className="space-y-4">
-        <Link href="/books/" className={linkStyle}>
+        <Link href={libraryHref(page)} className={linkStyle}>
           <ArrowLeft size={16} aria-hidden="true" />
           {t('books.back')}
         </Link>
@@ -239,7 +278,7 @@ export function BooksPage() {
     <div className="mx-auto max-w-6xl space-y-6 pb-10">
       <PageHeader
         title={t('books.library')}
-        description={t('books.hint')}
+        description={`${bookCountLabel} · ${t('books.hint')}`}
         actions={
           <Button onClick={() => setEditor('new')}>
             <Plus size={17} aria-hidden="true" />
@@ -248,12 +287,44 @@ export function BooksPage() {
         }
       />
       {data.length > 0 && (
-        <p className="text-sm text-text-muted">
-          {t('books.storage_usage')}{' '}
-          <span className="font-mono text-text">
-            {formatBookSize(data.reduce((total, book) => total + book.size, 0))}
-          </span>
-        </p>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-text-muted">
+              {t('books.storage_usage')}{' '}
+              <span className="font-mono text-text">{formatBookSize(storedSize)}</span>
+              {originalSize > storedSize && (
+                <>
+                  {' '}
+                  · {t('books.storage_saved_total')} {formatBookSize(originalSize - storedSize)}
+                </>
+              )}
+            </p>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={optimize.isPending}
+              onClick={() => optimize.mutate()}
+            >
+              {t(optimize.isPending ? 'books.optimizing' : 'books.optimize')}
+            </Button>
+          </div>
+          {optimize.isSuccess && (
+            <p role="status" className="text-sm text-text-muted">
+              {optimize.data.saved
+                ? `${t('books.storage_saved')} ${formatBookSize(optimize.data.saved)}`
+                : t('books.optimize_no_savings')}
+            </p>
+          )}
+          {optimize.isError && (
+            <p role="alert" className="text-sm text-risk-attack">
+              {t(
+                optimize.error instanceof ApiError && optimize.error.status === 507
+                  ? 'books.storage_full'
+                  : 'books.optimize_error',
+              )}
+            </p>
+          )}
+        </div>
       )}
       {data.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_15rem]">
@@ -265,7 +336,10 @@ export function BooksPage() {
             />
             <Input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                resetPage();
+              }}
               className="pl-9"
               placeholder={t('books.search')}
               aria-label={t('books.search')}
@@ -273,7 +347,10 @@ export function BooksPage() {
           </div>
           <Select
             value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            onChange={(event) => {
+              setCategory(event.target.value);
+              resetPage();
+            }}
             aria-label={t('books.category')}
           >
             <option value="">{t('books.all_categories')}</option>
@@ -286,64 +363,84 @@ export function BooksPage() {
         </div>
       )}
       {books.length ? (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {books.map((book) => (
+        <ul
+          ref={gridRef}
+          className="grid scroll-mt-(--topbar-height) gap-4 sm:grid-cols-2 xl:grid-cols-3"
+        >
+          {visibleBooks.map((book) => (
             <li
               key={book.id}
               className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm"
             >
               <Link
-                href={`/books/?book=${book.id}`}
+                href={bookHref(book.id)}
                 aria-label={book.has_cover ? book.title : undefined}
-                className={`group grid h-64 shrink-0 place-items-center overflow-hidden border-b border-border bg-linear-to-br px-5 py-6 sm:h-72 ${tones[book.id % tones.length] ?? tones[0]}`}
+                className={`group relative flex h-60 shrink-0 items-center justify-center overflow-hidden border-b border-border bg-linear-to-br p-2.5 sm:h-64 sm:p-3 ${tones[book.id % tones.length] ?? tones[0]}`}
               >
-                <div className="relative aspect-[5/7] h-full max-h-56 max-w-full overflow-hidden rounded-r-lg rounded-l-sm border border-border bg-surface-2 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">
-                  {book.has_cover ? (
-                    /* eslint-disable-next-line @next/next/no-img-element -- locally uploaded covers */
+                {book.has_cover ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-8 bg-cover bg-center opacity-40 blur-2xl"
+                      style={{ backgroundImage: `url("${coverHref(book)}")` }}
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 bg-surface/20" />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- locally uploaded covers */}
                     <img
                       src={coverHref(book)}
                       alt=""
-                      className="h-full w-full object-contain"
+                      className="relative h-full w-auto max-w-full rounded-md object-contain drop-shadow-lg transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                       loading="lazy"
                     />
-                  ) : (
-                    <div className="flex h-full flex-col justify-between border-l-4 border-primary/40 bg-linear-to-br from-primary/10 to-transparent p-4">
-                      <span className="line-clamp-4 text-sm leading-snug font-semibold text-text">
-                        {book.title}
+                  </>
+                ) : (
+                  <div className="relative flex aspect-[5/7] h-full max-w-full flex-col justify-between overflow-hidden rounded-r-lg rounded-l-sm border border-l-4 border-border border-l-primary/40 bg-linear-to-br from-primary/10 to-surface-2 p-4 shadow-lg">
+                    <span className="line-clamp-4 text-sm leading-snug font-semibold text-text">
+                      {book.title}
+                    </span>
+                    {book.author && (
+                      <span
+                        title={book.author}
+                        className="truncate font-mono text-xs text-text-muted"
+                      >
+                        {coverAuthor(book.author)}
                       </span>
-                      {book.author && (
-                        <span
-                          title={book.author}
-                          className="truncate font-mono text-xs text-text-muted"
-                        >
-                          {coverAuthor(book.author)}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
+                )}
               </Link>
-              <div className="flex flex-1 flex-col gap-3 p-4">
-                <h2 className="line-clamp-2 text-lg font-semibold leading-snug text-text">
+              <div className="flex flex-1 flex-col gap-2 p-3.5">
+                <h2 className="line-clamp-2 text-base font-semibold leading-snug text-text">
                   {book.title}
                 </h2>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-                  {book.author && <span>{book.author}</span>}
-                  {book.category && (
-                    <span className="rounded bg-surface-2 px-2 py-1">{book.category}</span>
+                <div className="flex min-w-0 items-center gap-2 text-xs text-text-muted">
+                  {book.author && (
+                    <span className="truncate" title={book.author}>
+                      {book.author}
+                    </span>
                   )}
-                  <span className="ml-auto tabular-nums">PDF · {formatBookSize(book.size)}</span>
+                  <span className="ml-auto shrink-0 tabular-nums">
+                    PDF · {formatBookSize(book.size)}
+                  </span>
                 </div>
+                {book.category && (
+                  <span
+                    className="max-w-full self-start truncate rounded bg-surface-2 px-2 py-1 text-xs text-text-muted"
+                    title={book.category}
+                  >
+                    {book.category}
+                  </span>
+                )}
                 {book.description && (
-                  <p className="line-clamp-3 text-sm text-text-muted">{book.description}</p>
+                  <p className="line-clamp-2 text-sm text-text-muted">{book.description}</p>
                 )}
                 {book.uploader && (
                   <p className="text-xs text-text-muted">
                     {t('books.uploaded_by')} <span className="text-text">{book.uploader}</span>
                   </p>
                 )}
-                <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border pt-3">
-                  <Link href={`/books/?book=${book.id}`} className={linkStyle}>
+                <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border pt-2">
+                  <Link href={bookHref(book.id)} className={linkStyle}>
                     {t('books.read')}
                   </Link>
                   <a
@@ -384,6 +481,13 @@ export function BooksPage() {
           <p>{t(data.length ? 'toolbox.no_matches' : 'books.empty')}</p>
         </div>
       )}
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        onPageChange={changePage}
+        showGoto={false}
+        className="justify-center"
+      />
       {editor && (
         <BookEditor book={editor === 'new' ? undefined : editor} onClose={() => setEditor(null)} />
       )}

@@ -125,7 +125,7 @@ Zaxira, GitHub zaxira va ulashish, xavfsizlik tekshiruvi, yangilanishlar va term
 
 ### Kitoblarni saqlash
 
-Har bir PDF **200 MiB** gacha bo‘lishi mumkin. Yangi PDF’lar ToolBook ma’lumot katalogidagi `books/` papkasida saqlanadi. Ilova bilan PDF o‘quvchi keladi. Yuklagan fayllaringiz kutubxona joylashgan diskdan joy oladi. Kitoblar sahifasida PDF’larning umumiy hajmi ko‘rinadi.
+Har bir PDF **500 MiB** gacha bo‘lishi mumkin. Yangi PDF’lar ToolBook ma’lumot katalogidagi `books/` papkasida saqlanadi. Ilova bilan PDF o‘quvchi keladi. Yuklagan fayllaringiz kutubxona joylashgan diskdan joy oladi. Kitoblar sahifasi PDF’larning diskdagi hajmi va tejalgan joyni ko‘rsatadi. Yangi PDF’lar hajmi kamayadigan bo‘lsa, sifat yo‘qolmasdan siqiladi. Avval yuklangan fayllar uchun **Mavjud PDF’larni siqish** tugmasini bosing. O‘qish va yuklab olishda asl PDF beriladi. Siqish jarayonida vaqtincha ikkinchi nusxa uchun disk joyi kerak.
 
 Alohida diskdan foydalanish uchun ToolBook’ni yoping, `books/` ichidagi fayllarni o‘sha diskdagi papkaga ko‘chiring va ilovani qayta ochishdan oldin `TOOLBOOK_BOOKS_DIR` ga shu papkaning mutlaq yo‘lini bering. Kutubxonadan foydalanayotganda disk ulangan bo‘lsin. Avval SQLite bazasiga yuklangan PDF’lar ochilaveradi. Eski PDF’ni almashtirsangiz, yangi fayl kitoblar papkasiga yoziladi va avvalgi qaydlar saqlanadi.
 
