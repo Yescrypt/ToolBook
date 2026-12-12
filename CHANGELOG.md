@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.25] - 2026-12-12
+
 ### Added
 - Full offline profile backups with PDFs, book annotations, uploaded icons, and target files.
 - An independent switch for automatic dependency checks and a bilingual public project site.
