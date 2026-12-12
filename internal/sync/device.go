@@ -21,10 +21,9 @@ import (
 // (dev, or a fork that registers its own app).
 var ClientID = "Ov23liB85F56wTJNbvPc"
 
-// deviceScope: repo = create the private backup repo, fork and open a PR;
-// workflow = sync a fork whose upstream changed .github/workflows (GitHub
-// refuses that to an OAuth token without it).
-const deviceScope = "repo workflow"
+// GitHub's OAuth apps require repo access for private backups. Contribution
+// branches inherit an existing common commit and never update workflow files.
+const deviceScope = "repo"
 
 // deviceBase is github.com (device-flow endpoints are not on the API host);
 // tests point it at an httptest server.

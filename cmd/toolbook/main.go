@@ -63,6 +63,8 @@ func main() {
 		os.Exit(runServe(os.Args[2:]))
 	case "validate":
 		os.Exit(runValidate(os.Args[2:]))
+	case "backup":
+		os.Exit(runBackup(os.Args[2:]))
 	case "restore":
 		os.Exit(runRestore(os.Args[2:]))
 	case "export":
@@ -83,7 +85,7 @@ func main() {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, "ToolBook — "+version.Author)
-	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|restore|export|validate|sync|new-id|version|help> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: toolbook <start|stop|status|serve|backup|restore|export|validate|sync|new-id|version|help> [flags]")
 }
 
 // printHelp mirrors the OS-aware cheat-sheet in Settings → Help
@@ -111,8 +113,9 @@ func printHelp() {
 	cmdLine("toolbook version", "Show the installed version")
 	fmt.Println()
 	fmt.Println(bold("Data:"))
+	cmdLine("toolbook backup NEW_DIRECTORY", "Copy the stopped profile, including PDFs and target files")
 	cmdLine("toolbook restore FILE.zip", "Restore from a backup")
-	cmdLine("toolbook sync", "Back up everything to your private GitHub repo now")
+	cmdLine("toolbook sync", "Back up catalogue and local records to your private GitHub repo")
 	cmdLine("toolbook sync --share", "Share your new/changed tools as a pull request")
 	cmdLine("toolbook export data/", "Add your new tools/workflows and uploaded icons to repo files")
 	cmdLine("toolbook validate data/", "Validate tool/workflow JSON files")
@@ -148,6 +151,18 @@ func runServe(args []string) int {
 		return 1
 	}
 
+	dir, err := filepath.Abs(dir)
+	if err != nil {
+		log.Error("resolve profile path", "error", err)
+		return 1
+	}
+	unlock, err := lockProfile(dir)
+	if err != nil {
+		log.Error("lock profile", "error", err)
+		return 1
+	}
+	defer unlock()
+
 	st, err := store.Open(filepath.Join(dir, "toolbook.db"))
 	if err != nil {
 		log.Error("open store", "error", err)
@@ -165,12 +180,6 @@ func runServe(args []string) int {
 		return 1
 	} else if changed {
 		log.Info("built-in tools and commands updated (your own entries were kept)")
-	}
-
-	if p, err := backup.AutoSnapshot(context.Background(), st, dir, time.Now()); err != nil {
-		log.Warn("automatic backup copy failed", "error", err)
-	} else if p != "" {
-		log.Info("database copy saved", "file", p)
 	}
 
 	host := app.ListenHost()
@@ -192,6 +201,28 @@ func runServe(args []string) int {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	snapshotDone := make(chan struct{})
+	go func() {
+		defer close(snapshotDone)
+		ticker := time.NewTicker(time.Hour)
+		defer ticker.Stop()
+		for {
+			if p, err := backup.AutoSnapshot(ctx, st, dir, time.Now()); err != nil && ctx.Err() == nil {
+				log.Warn("automatic backup copy failed", "error", err)
+			} else if p != "" {
+				log.Info("database copy saved", "file", p)
+			}
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+			}
+		}
+	}()
+	defer func() {
+		stop()
+		<-snapshotDone
+	}()
 
 	sync.TokenDir = dir
 	syncSvc := sync.NewService(st, dir, log)
@@ -201,7 +232,10 @@ func runServe(args []string) int {
 	assets := app.WebAssets()
 	hashes := server.LoadHashes(assets)
 	secSvc := security.New(assets)
-	secSvc.Start(ctx, dir)
+	secSvc.Start(ctx, dir, func(ctx context.Context) bool {
+		value, _, err := st.GetSetting(ctx, security.AutoCheckKey)
+		return err == nil && value != "false"
+	})
 	srv := server.New(server.Config{
 		Addr:         addr,
 		AllowedHosts: app.AllowedHosts(*port),

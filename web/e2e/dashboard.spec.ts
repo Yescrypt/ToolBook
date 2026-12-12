@@ -25,8 +25,9 @@ test('dashboard and full catalogue count Linux entries', async ({ page }) => {
 });
 
 test('dashboard renders section cards and has no serious a11y violations', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page.locator('a[href^="/section"]').first()).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('main a[href^="/section"]').first()).toBeVisible();
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
 });
@@ -34,7 +35,7 @@ test('dashboard renders section cards and has no serious a11y violations', async
 // SPEC §9.7: `/` focuses the topbar search from anywhere on the page, and
 // is one of P3's explicit acceptance-test targets ("E2E: ... `/`").
 test('pressing / focuses the topbar search input', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/');
   // Focus something else first, so the test actually proves the shortcut
   // moved focus rather than it having landed there by default.
   await page.locator('a[href^="/section"]').first().focus();

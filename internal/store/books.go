@@ -188,3 +188,22 @@ func (s *Store) DeleteBookAnnotation(ctx context.Context, bookID, id int64) erro
 	}
 	return err
 }
+
+// ExternalBookFiles lists the PDFs stored outside SQLite. Older inline PDFs
+// are already included in the database snapshot.
+func (s *Store) ExternalBookFiles(ctx context.Context) ([]string, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT DISTINCT pdf_file FROM books WHERE pdf_file <> ''")
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+	var files []string
+	for rows.Next() {
+		var file string
+		if err := rows.Scan(&file); err != nil {
+			return nil, err
+		}
+		files = append(files, file)
+	}
+	return files, rows.Err()
+}

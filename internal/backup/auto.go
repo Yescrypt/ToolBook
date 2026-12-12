@@ -43,6 +43,7 @@ func AutoSnapshot(ctx context.Context, s *store.Store, dataDir string, now time.
 	}
 	path := filepath.Join(dir, autoPrefix+now.Format(autoTimeForm)+autoSuffix)
 	if err := s.Snapshot(ctx, path); err != nil {
+		_ = os.Remove(path)
 		return "", err
 	}
 	_ = os.Chmod(path, 0o600)

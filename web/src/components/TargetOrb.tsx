@@ -33,7 +33,7 @@ export function TargetOrb() {
       </div>
       <Link
         href="/targets"
-        className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-fg shadow-[0_0_24px_var(--color-glow)] transition-transform duration-150 hover:-translate-y-px"
+        className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-fg shadow-[0_0_24px_var(--color-glow)] transition-transform duration-150 hover:-translate-y-px"
       >
         {target ? t('target.manage') : t('target.add')}
       </Link>

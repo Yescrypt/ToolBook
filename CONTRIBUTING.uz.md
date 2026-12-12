@@ -17,7 +17,7 @@ uchun bu hujjat avval shu haqida.
 
 1. Repo'ni **fork** qiling va branch oching.
 2. `data/tools/<tool>.json` ni to'g'ridan-to'g'ri tahrirlang, yoki ToolBook'ni lokal ishga
-   tushirib, buyruq/tool'ni UI orqali qo'shing. UI orqali qo'shgan bo'lsangiz: Settings → Sync
+   tushirib, buyruq/tool'ni UI orqali qo'shing. UI orqali qo'shgan bo'lsangiz: Settings → GitHub
    orqali PR avtomatik ochilishini kutib turing (§13 — xuddi `toolbook sync` CLI qiladigan export),
    yoki backup yuklab oling (Settings → Backup → "Backup'ni yuklab olish") va kerakli
    `data/tools/<slug>.json` faylini zip ichidagi `data/` papkasidan o'z fork'ingizga ko'chiring.
@@ -80,3 +80,7 @@ Loyihada ishtirok etish [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) bilan tartibga 
 ## Zaiflik haqida xabar berish
 
 Xavfsizlik zaifligi uchun ochiq issue ochmang — [SECURITY.md](SECURITY.md) ga qarang.
+
+### Himoyalangan branch orqali reliz chiqarish
+
+PR tekshiruvlari majburiy bo‘lsa, `scripts/publish.sh --pr --wait -m "release changes"` buyrug‘ini ishlating. Repozitoriyda merge commit yoqilgan bo‘lishi kerak. Skript majburiy tekshiruvlarni kutadi, PR’ni merge qiladi va merge commitga teg qo‘yadi. Review kutilayotgan bo‘lsa, tugagach shu buyruqni qayta bajaring.

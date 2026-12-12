@@ -4,6 +4,19 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.25] - 2026-12-12
+
+### Added
+- Full offline profile backups with PDFs, book annotations, uploaded icons, and target files.
+- An independent switch for automatic dependency checks and a bilingual public project site.
+
+### Fixed
+- Verify database snapshots before restoring and preserve the previous database.
+- Retain recent APT packages and verify the signed index before publishing.
+- Test the Docker image in pull requests, embed its npm component manifest, and detect incomplete OSV responses.
+- Drop the GitHub OAuth workflow scope and base contribution branches on history shared by the upstream and fork.
+- Improve mobile accessibility, reduce work on large note graphs, and wait for specific UI state in browser tests.
+
 ## [0.1.24] - 2026-12-12
 
 ### Changed

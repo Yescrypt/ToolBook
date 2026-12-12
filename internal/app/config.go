@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // DefaultDataDir returns os.UserConfigDir()/ToolBook, creating it (and
@@ -69,4 +70,21 @@ func ListenHost() string {
 		return "0.0.0.0"
 	}
 	return "127.0.0.1"
+}
+
+// BooksDir is shared by the PDF storage and the offline profile backup.
+func BooksDir(dataDir string) string {
+	if dir := os.Getenv("TOOLBOOK_BOOKS_DIR"); filepath.IsAbs(dir) {
+		return dir
+	}
+	return filepath.Join(dataDir, "books")
+}
+
+// TargetFilePath resolves a portable upload reference. Older profiles carry
+// absolute paths, which retain their existing behavior.
+func TargetFilePath(dataDir, value string) string {
+	if name, ok := strings.CutPrefix(value, "targets/"); ok && filepath.IsLocal(name) && filepath.Base(name) == name {
+		return filepath.Join(dataDir, "targets", name)
+	}
+	return value
 }

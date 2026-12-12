@@ -6,10 +6,11 @@
 import clsx from 'clsx';
 import { ExternalLink, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { useSecurityCheck, useSecurityReport } from '@/hooks/useSecurity';
+import { useSecurityCheck, useSecurityReport, useSetSecurityCheck } from '@/hooks/useSecurity';
 import type { SecurityComponent, SecurityReport } from '@/hooks/useSecurity';
 import { useUpdateInfo } from '@/hooks/useUpdate';
 import { Button } from '@/components/ui/Button';
+import { Switch } from '@/components/ui/Switch';
 import { useToast } from '@/components/ui/Toast';
 
 const KINDS: { kind: SecurityComponent['kind']; key: string }[] = [
@@ -95,15 +96,24 @@ export function SecuritySection({ onOpenUpdates }: { onOpenUpdates: () => void }
   const { error } = useToast();
   const { data: report } = useSecurityReport();
   const check = useSecurityCheck();
+  const setAuto = useSetSecurityCheck();
   const { data: update } = useUpdateInfo();
   if (!report) return null;
-  const checked = Boolean(report.checked_at);
+  const checked = Boolean(report.checked_at && !report.error);
 
   return (
     <div className="space-y-5">
       <p className="text-sm text-text-muted">{t('sec.intro')}</p>
 
       <section className="space-y-3 rounded-lg border border-border bg-surface p-4">
+        <div className="flex items-center justify-between gap-3 text-sm text-text">
+          <span>{t('sec.auto_check')}</span>
+          <Switch
+            checked={report.auto_enabled}
+            label={t('sec.auto_check')}
+            onChange={(value) => setAuto.mutate(value, { onError: () => error(t('error.load_failed')) })}
+          />
+        </div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <Summary report={report} />
           <Button
@@ -117,8 +127,8 @@ export function SecuritySection({ onOpenUpdates }: { onOpenUpdates: () => void }
         </div>
         {checked && (
           <p className="text-xs text-text-muted">
-            {t('sec.checked_at')} {new Date(report.checked_at!).toLocaleString()} ·{' '}
-            {t('sec.auto_daily')}
+            {t('sec.checked_at')} {new Date(report.checked_at!).toLocaleString()}
+            {report.auto_enabled ? ` · ${t('sec.auto_daily')}` : null}
           </p>
         )}
         {update && (

@@ -62,6 +62,7 @@ export function TargetBar() {
         id={TARGET_BAR_BUTTON_ID}
         type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-label={active?.value || t('target.none')}
         aria-expanded={open}
         aria-haspopup="true"
         className="flex h-9 items-center gap-2 rounded-md border border-border bg-surface/80 px-3 text-sm text-text transition-colors duration-150 hover:border-primary/50"

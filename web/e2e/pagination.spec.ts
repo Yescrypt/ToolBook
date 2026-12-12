@@ -4,7 +4,7 @@
 import { expect, test } from './fixtures';
 
 test('pagination moves to page 2 with different rows', async ({ page }) => {
-  await page.goto('/tool/?slug=e2e-pagination&page=1', { waitUntil: 'networkidle' });
+  await page.goto('/tool/?slug=e2e-pagination&page=1');
 
   const nav = page.getByRole('navigation', { name: 'Pagination' });
   await expect(nav).toBeVisible();

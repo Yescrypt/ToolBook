@@ -12,9 +12,10 @@
 # Uncommitted code changes are committed first (you are asked for a message,
 # or pass -m "..."). web/AGENTS.md (written by `next dev`) is never committed.
 #
-# Usage: scripts/publish.sh [--preview] [-y] [--wait] [--include-added-commands] [-m "commit message"] [vX.Y.Z]
+# Usage: scripts/publish.sh [--preview] [-y] [--pr] [--wait] [--include-added-commands] [-m "commit message"] [vX.Y.Z]
 #   --preview  export and validate a temporary copy using locally known tags
 #   -y  don't ask before pushing   (default version: next patch)
+#   --pr  publish through a PR and tag its merge commit (requires gh and protected PR checks)
 #   --wait  follow the GitHub release workflow through publication (requires gh)
 #   TOOLBOOK_DATA_DIR=...  app data dir (default: ~/.config/ToolBook)
 set -euo pipefail
@@ -23,6 +24,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 yes=0
 preview=0
 wait_for_release=0
+via_pr=0
 include_added_commands=0
 msg=""
 die() { echo "publish: $*" >&2; exit 1; }
@@ -31,6 +33,7 @@ while [ $# -gt 0 ]; do
     -y) yes=1; shift ;;
     --preview) preview=1; shift ;;
     --wait) wait_for_release=1; shift ;;
+    --pr) via_pr=1; shift ;;
     --include-added-commands) include_added_commands=1; shift ;;
     -m) [ $# -ge 2 ] && [ -n "$2" ] || die '-m requires a commit message'; msg="$2"; shift 2 ;;
     -*) die "unknown option: $1" ;;
@@ -98,9 +101,9 @@ case "$repo" in
   *) repo="" ;;
 esac
 repo="${repo%.git}"
-if [ "$wait_for_release" = 1 ]; then
-  [ -n "$repo" ] || die "--wait requires a GitHub origin"
-  command -v gh >/dev/null || die "install GitHub CLI to use --wait"
+if [ "$wait_for_release" = 1 ] || [ "$via_pr" = 1 ]; then
+  [ -n "$repo" ] || die "--pr and --wait require a GitHub origin"
+  command -v gh >/dev/null || die "install GitHub CLI to use --pr or --wait"
   gh repo view "$repo" --json nameWithOwner >/dev/null || die "connect GitHub CLI with gh auth login"
 fi
 
@@ -122,6 +125,63 @@ wait_for_github() {
   echo "✔ Released $version — $release_url"
 }
 
+release_pr() {
+  local version="$1" commit="$2" branch="publish/$1" number pr_state sha actual body attempt checks
+  number=$(gh pr list --repo "$repo" --head "$branch" --base main --state all \
+    --json number,headRefOid --jq ".[] | select(.headRefOid == \"$commit\") | .number" | sed -n '1p') \
+    || die "could not look up the release PR"
+  if [ -z "$number" ]; then
+    git push -q origin "$commit:refs/heads/$branch" || die "could not push release branch $branch"
+    body=$(mktemp)
+    printf 'Prepare ToolBook %s. The tag is published after this PR merges.\n' "$version" > "$body"
+    if ! number=$(gh pr create --repo "$repo" --base main --head "$branch" \
+      --title "chore: release $version" --body-file "$body"); then
+      rm -f "$body"
+      die "could not open the release PR. Run again with --pr to resume"
+    fi
+    rm -f "$body"
+  fi
+
+  pr_state=$(gh pr view "$number" --repo "$repo" --json state --jq .state)
+  if [ "$pr_state" = OPEN ]; then
+    echo "==> waiting for required checks on release PR $number"
+    checks=""
+    for ((attempt=0; attempt<30; attempt++)); do
+      # GitHub can take a moment to attach checks after the PR opens.
+      checks=$(gh pr checks "$number" --repo "$repo" --required --json name --jq '.[].name' 2>/dev/null || true)
+      [ -z "$checks" ] || break
+      sleep 4
+    done
+    [ -n "$checks" ] || die "GitHub has not attached the required checks to PR $number yet"
+    gh pr checks "$number" --repo "$repo" --required --watch --fail-fast --interval 10 \
+      || die "required checks did not pass for release PR $number"
+    gh pr merge "$number" --repo "$repo" --merge --match-head-commit "$commit" \
+      || die "release PR $number could not be merged. Run again with --pr after resolving the blocker"
+    pr_state=$(gh pr view "$number" --repo "$repo" --json state --jq .state)
+  fi
+  [ "$pr_state" = MERGED ] || die "release PR $number is $pr_state. Run again with --pr once it merges"
+
+  sha=$(gh pr view "$number" --repo "$repo" --json mergeCommit --jq '.mergeCommit.oid')
+  [ -n "$sha" ] || die "GitHub PR did not report a merge commit"
+  git fetch -q origin main
+  git merge-base --is-ancestor "$sha" origin/main || die "release merge commit is missing from origin/main"
+  git merge-base --is-ancestor "$commit" "$sha" || die "release PR must use a merge commit to preserve the checked history"
+  actual=$(git ls-remote --refs origin "refs/tags/$version" | awk '{print $1}') || die "could not verify the remote tag"
+  if [ -z "$actual" ]; then
+    git push -q origin "$sha:refs/tags/$version" || die "tag push failed. Run again with --pr to resume"
+  elif [ "$actual" != "$sha" ]; then
+    die "tag $version already points to another commit"
+  fi
+  if ! git rev-parse -q --verify "refs/tags/$version" >/dev/null; then
+    git tag "$version" "$sha"
+  fi
+  if [ "$wait_for_release" = 1 ]; then
+    wait_for_github "$version" "$sha"
+  else
+    echo "✔ Pushed $version from merged release PR $number"
+  fi
+}
+
 # Only the script's own release commit can be rolled back. Keep the staged
 # catalogue so the next attempt can include it and any further edits.
 undo_release() {
@@ -138,6 +198,19 @@ undo_release() {
 echo "==> fetching main and tags"
 git fetch -q --tags origin main
 prepared_version="$(git log -1 --format='%(trailers:key=ToolBook-Release,valueonly)' HEAD)"
+if [ "$via_pr" = 1 ] && [[ "$prepared_version" =~ $version_pattern ]] \
+  && ! git rev-parse -q --verify "refs/tags/$prepared_version" >/dev/null; then
+  [ -z "$requested_version" ] || [ "$prepared_version" = "$requested_version" ] \
+    || die "resume the prepared $prepared_version release before choosing a new version"
+  prepared_commit="$(git rev-parse HEAD)"
+  release_branch="$(git ls-remote --heads origin "refs/heads/publish/$prepared_version" | awk '{print $1}')" \
+    || die "could not inspect the release branch"
+  if [ "$prepared_commit" != "$release_branch" ] && ! git merge-base --is-ancestor "$prepared_commit" origin/main; then
+    scripts/ci-local.sh "$prepared_commit" || die "the prepared release did not pass CI"
+  fi
+  release_pr "$prepared_version" "$prepared_commit"
+  exit 0
+fi
 if [[ "$prepared_version" =~ $version_pattern ]] && ! git merge-base --is-ancestor HEAD origin/main; then
   echo "==> reopening the unpublished $prepared_version release"
   undo_release "$(git rev-parse HEAD)"
@@ -238,6 +311,11 @@ echo "==> CI checks on a clean clone"
 if ! scripts/ci-local.sh "$release_commit"; then
   undo_release "$release_commit"
   die "CI failed — release commit undone (changes are still staged); fix and run again"
+fi
+
+if [ "$via_pr" = 1 ]; then
+  release_pr "$ver" "$release_commit"
+  exit 0
 fi
 
 echo "==> pushing main and $ver together"

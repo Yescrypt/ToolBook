@@ -50,7 +50,8 @@ test('installation methods display all of their alternatives', async ({ page }) 
 });
 
 test('tool page: view, Info, Copy, axe', async ({ page }) => {
-  await page.goto('/tool/?slug=e2e-pagination', { waitUntil: 'networkidle' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/tool/?slug=e2e-pagination');
 
   const row = page.locator('[data-command-row]').first();
   await expect(row).toBeVisible();

@@ -20,11 +20,16 @@ jobs:
         with:
           go-version-file: go.mod
       - run: bash scripts/check-headers.sh
-      - run: gofmt -l cmd internal
+      - run: |
+          unformatted=$(gofmt -l cmd internal)
+          if [ -n "$unformatted" ]; then
+            printf "%s\n" "$unformatted"
+            exit 1
+          fi
       - run: go vet ./...
       - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
       - run: golangci-lint run ./...
-      - run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
       - run: govulncheck ./...
       - run: go build ./...
       # -short skips the two whole-data tests, which take >10 min under -race; they run below without it.
@@ -40,7 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 10.34.9
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -64,7 +69,7 @@ jobs:
           go-version-file: go.mod
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 10.34.9
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -76,3 +81,25 @@ jobs:
         working-directory: web
       - run: pnpm e2e
         working-directory: web
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and exercise the local-only image
+        run: |
+          set -euo pipefail
+          docker build -t toolbook:ci .
+          docker volume create toolbook-ci
+          trap 'docker logs toolbook-ci 2>&1 || true; docker rm -f toolbook-ci >/dev/null 2>&1 || true; docker volume rm toolbook-ci >/dev/null 2>&1 || true' EXIT
+          docker run -d --name toolbook-ci -p 127.0.0.1:7777:7777 -v toolbook-ci:/data toolbook:ci
+          health_file="$RUNNER_TEMP/toolbook-health.json"
+          if ! curl -fs --retry 100 --retry-all-errors --retry-delay 1 --retry-max-time 120 --max-time 5 \
+            -o "$health_file" http://127.0.0.1:7777/api/v1/health; then
+            echo "::error::ToolBook did not become ready on the Docker port"
+            exit 1
+          fi
+          jq -e '.status == "ok"' "$health_file"
+          curl -fsS http://127.0.0.1:7777/api/v1/security \
+            | jq -e '([.components[] | select(.ecosystem == "npm") | .name] | index("pdfjs-dist") != null and index("next") != null)'

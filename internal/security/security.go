@@ -33,8 +33,9 @@ import (
 
 // Ecosystems, as OSV names them.
 const (
-	EcoGo  = "Go"
-	EcoNPM = "npm"
+	EcoGo        = "Go"
+	EcoNPM       = "npm"
+	AutoCheckKey = "security.auto_check"
 )
 
 // Component is one third-party piece built into ToolBook.
@@ -164,7 +165,7 @@ func (s *Service) Current() Report {
 // shortly after start when the saved one is missing, stale or from another
 // build, then once a day — new versions and advisories appear all the time.
 // It sends only the public package names and versions, never user data.
-func (s *Service) Start(ctx context.Context, dataDir string) {
+func (s *Service) Start(ctx context.Context, dataDir string, enabled func(context.Context) bool) {
 	s.mu.Lock()
 	s.cacheFile = filepath.Join(dataDir, "security-report.json")
 	if b, err := os.ReadFile(s.cacheFile); err == nil {
@@ -183,7 +184,7 @@ func (s *Service) Start(ctx context.Context, dataDir string) {
 				return
 			case <-time.After(wait):
 			}
-			if s.due() {
+			if enabled(ctx) && s.due() {
 				s.Check(ctx, true)
 			}
 			wait = time.Hour // cheap re-evaluation; due() decides when a day has passed
@@ -224,6 +225,15 @@ func (s *Service) Check(ctx context.Context, force bool) Report {
 			s.mu.Unlock()
 			return r
 		}
+	}
+	if s.checking {
+		rep := Report{Components: append([]Component(nil), s.components...), Vulns: []Vuln{}}
+		if s.last != nil {
+			rep = *s.last
+		}
+		rep.Checking = true
+		s.mu.Unlock()
+		return rep
 	}
 	s.checking = true
 	s.mu.Unlock()
@@ -338,11 +348,11 @@ func (s *Service) queryOSV(ctx context.Context, comps []Component) ([]Vuln, erro
 		return nil, fmt.Errorf("OSV.dev: %w", err)
 	}
 
+	if len(out.Results) != len(comps) {
+		return nil, fmt.Errorf("OSV.dev: returned %d of %d component results", len(out.Results), len(comps))
+	}
 	var vulns []Vuln
 	for i, r := range out.Results {
-		if i >= len(comps) {
-			break
-		}
 		for _, v := range r.Vulns {
 			comps[i].Vulns = append(comps[i].Vulns, v.ID)
 			vulns = append(vulns, Vuln{ID: v.ID, Component: comps[i].Name, URL: "https://osv.dev/vulnerability/" + v.ID})

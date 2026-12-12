@@ -33,6 +33,12 @@ step "go test (whole-data)"; go test -run 'TestRealDataRoundTrips' ./internal/im
 step "validate data"; go run ./cmd/toolbook validate data
 (
   cd web
+  # Match the version in web/package.json even when the host uses another pnpm.
+  wrappers="$T/bin"
+  mkdir -p "$wrappers"
+  printf '%s\n' '#!/usr/bin/env bash' 'exec corepack pnpm "$@"' > "$wrappers/pnpm"
+  chmod +x "$wrappers/pnpm"
+  export PATH="$wrappers:$PATH"
   step "install web dependencies"; pnpm install --frozen-lockfile
   step "lint and typecheck"; pnpm lint; pnpm typecheck
   step "web unit tests"; pnpm test

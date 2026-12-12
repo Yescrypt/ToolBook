@@ -2,7 +2,7 @@
 // Copyright (c) 2026/2027 Omadbek Xusanboyev (oultris). MIT License.
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { apiGet, apiPost } from '@/lib/api';
+import { apiGet, apiPost, apiPut } from '@/lib/api';
 
 export interface SecurityComponent {
   name: string;
@@ -32,6 +32,7 @@ export interface SecurityReport {
   error?: string;
   /** a check is running right now (the server checks by itself daily) */
   checking: boolean;
+  auto_enabled: boolean;
 }
 
 const KEY = ['security'];
@@ -43,7 +44,9 @@ export function useSecurityReport() {
     queryKey: KEY,
     queryFn: () => apiGet<SecurityReport>('/security'),
     refetchInterval: (q) =>
-      q.state.data && !q.state.data.checking && q.state.data.checked_at ? false : 4000,
+      q.state.data?.checking || (q.state.data?.auto_enabled && !q.state.data.checked_at)
+        ? 4000
+        : false,
   });
 }
 
@@ -53,5 +56,14 @@ export function useSecurityCheck() {
   return useMutation({
     mutationFn: () => apiPost<SecurityReport>('/security/check?force=1'),
     onSuccess: (d) => qc.setQueryData(KEY, d),
+  });
+}
+
+
+export function useSetSecurityCheck() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (enabled: boolean) => apiPut<void>('/settings/security', { enabled }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   });
 }

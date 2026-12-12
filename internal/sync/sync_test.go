@@ -143,8 +143,6 @@ func (g *fakeGit) handle(w http.ResponseWriter, r *http.Request) {
 			g.repos[fork] = &fakeRepo{fork: true, refs: map[string]string{"main": rp.refs["main"]}}
 		}
 		writeJSON(w, 202, repoJSON(fork, g.repos[fork]))
-	case rest == "merge-upstream":
-		writeJSON(w, 200, map[string]string{})
 	case strings.HasPrefix(rest, "git/ref/heads/"):
 		sha, ok := rp.refs[strings.TrimPrefix(rest, "git/ref/heads/")]
 		if !ok {
@@ -233,7 +231,15 @@ func (g *fakeGit) handle(w http.ResponseWriter, r *http.Request) {
 		forkOwner, branch, _ := strings.Cut(head, ":")
 		baseCommit := rp.refs[base]
 		headCommit := g.repos[forkOwner+"/"+parts[2]].refs[branch]
-		baseFiles := g.trees[g.commits[baseCommit][0]]
+		ancestors := map[string]bool{}
+		for commit := baseCommit; commit != ""; commit = g.commits[commit][1] {
+			ancestors[commit] = true
+		}
+		mergeBase := headCommit
+		for mergeBase != "" && !ancestors[mergeBase] {
+			mergeBase = g.commits[mergeBase][1]
+		}
+		baseFiles := g.trees[g.commits[mergeBase][0]]
 		headFiles := g.trees[g.commits[headCommit][0]]
 		files := []map[string]string{}
 		for p, sha := range headFiles {
@@ -252,10 +258,10 @@ func (g *fakeGit) handle(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		commits := 0
-		for commit := headCommit; commit != "" && commit != baseCommit; commit = g.commits[commit][1] {
+		for commit := headCommit; commit != "" && commit != mergeBase; commit = g.commits[commit][1] {
 			commits++
 		}
-		writeJSON(w, 200, map[string]any{"total_commits": commits, "files": files})
+		writeJSON(w, 200, map[string]any{"total_commits": commits, "files": files, "merge_base_commit": map[string]string{"sha": mergeBase}})
 	case strings.HasPrefix(rest, "zipball/"):
 		var buf bytes.Buffer
 		zw := zip.NewWriter(&buf)
@@ -468,6 +474,52 @@ func TestShareOpensPRWithOnlyChangedTools(t *testing.T) {
 	}
 	if res, err := Run(ctx, st, cfg); err != nil || res.Status != StatusNoChanges {
 		t.Fatalf("second share should be a no-op: %+v, %v", res, err)
+	}
+}
+
+func TestShareLeavesForkAndUpstreamWorkflowChangesOutOfPR(t *testing.T) {
+	ctx := context.Background()
+	st, dataDir := testStore(t)
+	g := newFakeGit("alice")
+	g.addRepo("Yescrypt/ToolBook", false, map[string]string{"data/tools/git.json": "{}\n"})
+	main := g.repos["Yescrypt/ToolBook"]
+	common := main.refs["main"]
+	workflow := blobSHA([]byte("workflow metadata"))
+	g.blobs[workflow] = []byte("workflow metadata")
+	main.refs["main"] = g.commit(map[string]string{".github/workflows/ci.yml": workflow}, common)
+	fork := g.commit(map[string]string{"personal.txt": workflow}, common)
+	g.repos["alice/ToolBook"] = &fakeRepo{fork: true, refs: map[string]string{"main": fork}}
+	srv := g.server(t)
+	if err := st.ClearDirty(ctx); err != nil {
+		t.Fatal(err)
+	}
+	editTool(t, st, "git", "Shared edit.")
+	res, err := Run(ctx, st, Config{Upstream: "Yescrypt/ToolBook", Token: "tok", DataDir: dataDir, APIBase: srv.URL})
+	if err != nil || res.Status != StatusSuccess {
+		t.Fatalf("share = %+v, %v", res, err)
+	}
+	if got := g.commits[res.CommitSHA][1]; got != common {
+		t.Fatalf("contribution parent = %q, want the common commit %q", got, common)
+	}
+	if got := g.repos["alice/ToolBook"].refs["main"]; got != fork {
+		t.Fatalf("fork default branch unexpectedly changed to %q", got)
+	}
+}
+
+func TestDeviceRequestsNoWorkflowScope(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if got := r.FormValue("scope"); got != "repo" {
+			t.Errorf("device flow scope = %q, want repo", got)
+		}
+		writeJSON(w, http.StatusOK, map[string]string{"device_code": "test-only"})
+	}))
+	t.Cleanup(srv.Close)
+	old := deviceBase
+	deviceBase = srv.URL
+	t.Cleanup(func() { deviceBase = old })
+	t.Setenv("TOOLBOOK_GITHUB_CLIENT_ID", "test-client")
+	if _, err := startDevice(context.Background()); err != nil {
+		t.Fatal(err)
 	}
 }
 

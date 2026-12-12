@@ -17,6 +17,7 @@ import (
 	"context"
 	"fmt"
 	"maps"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -97,23 +98,19 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	if err != nil {
 		return fail(err)
 	}
-	if !strings.EqualFold(owner, upOwner) {
-		// Keep the fork's base up to date when GitHub can merge it cleanly.
-		_ = gh.call(ctx, "POST", repoPath(owner, repo)+"/merge-upstream", map[string]string{"branch": cfg.Base}, nil)
-	}
-
-	parent, err := gh.refSHA(ctx, upOwner, upRepo, cfg.Base)
-	if err != nil {
-		return fail(err)
-	}
 	existingPR, err := gh.findOpenPR(ctx, upOwner, upRepo, owner, cfg.Branch, cfg.Base)
 	if err != nil {
 		return fail(err)
 	}
-	if existingPR != nil { // stack on the open PR so earlier, unmerged changes stay in it
-		if sha, err := gh.refSHA(ctx, owner, repo, cfg.Branch); err == nil {
-			parent = sha
-		}
+	var parent string
+	if existingPR != nil {
+		// Stack on the open PR so earlier, unmerged changes stay in it.
+		parent, err = gh.refSHA(ctx, owner, repo, cfg.Branch)
+	} else {
+		parent, err = shareParent(ctx, gh, upOwner, upRepo, owner, repo, cfg.Base)
+	}
+	if err != nil {
+		return fail(err)
 	}
 
 	put, err := shareFiles(ctx, st, cfg.DataDir, dirty)
@@ -185,6 +182,33 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	res := Result{Status: StatusSuccess, CommitSHA: sha, PRURL: prURL, Counts: counts}
 	_ = st.InsertSyncLog(ctx, logEntry(started, res))
 	return res, nil
+}
+
+// shareParent uses a commit already shared by the upstream and fork. New
+// contribution branches then contain only ToolBook's own changes, even if
+// the fork is behind or carries unrelated work on its default branch.
+func shareParent(ctx context.Context, gh *githubClient, upOwner, upRepo, owner, repo, branch string) (string, error) {
+	upstream, err := gh.refSHA(ctx, upOwner, upRepo, branch)
+	if err != nil || strings.EqualFold(owner, upOwner) {
+		return upstream, err
+	}
+	fork, err := gh.refSHA(ctx, owner, repo, branch)
+	if err != nil || fork == upstream {
+		return fork, err
+	}
+	var comparison struct {
+		MergeBase struct {
+			SHA string `json:"sha"`
+		} `json:"merge_base_commit"`
+	}
+	ref := url.PathEscape(branch + "..." + owner + ":" + branch)
+	if err := gh.call(ctx, "GET", repoPath(upOwner, upRepo)+"/compare/"+ref+"?per_page=1", nil, &comparison); err != nil {
+		return "", fmt.Errorf("compare the fork with upstream: %w", err)
+	}
+	if comparison.MergeBase.SHA == "" {
+		return "", fmt.Errorf("GitHub did not return a common commit for the fork")
+	}
+	return comparison.MergeBase.SHA, nil
 }
 
 func shareHeadRepo(ctx context.Context, gh *githubClient, upOwner, upRepo, base string) (string, string, error) {

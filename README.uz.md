@@ -45,7 +45,7 @@
 **ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **<!-- catalogue:entries -->542<!-- /catalogue --> ta yozuvda <!-- catalogue:commands -->8 652<!-- /catalogue --> ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Buyruq clipboard’ga tayyor matn sifatida nusxalanadi.
 
 <p align="center">
-  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="Demo: Barcha toollarni aylantirish, URL target qo‘shish, curl’ga qaytish, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
+  <a href="assets/demo.gif"><img src="assets/screenshots/home-dark.png" alt="Demo: Barcha toollarni aylantirish, URL target qo‘shish, curl’ga qaytish, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
 </p>
 
 > [!WARNING]
@@ -129,7 +129,11 @@ Har bir PDF **200 MiB** gacha bo‘lishi mumkin. Yangi PDF’lar ToolBook ma’l
 
 Alohida diskdan foydalanish uchun ToolBook’ni yoping, `books/` ichidagi fayllarni o‘sha diskdagi papkaga ko‘chiring va ilovani qayta ochishdan oldin `TOOLBOOK_BOOKS_DIR` ga shu papkaning mutlaq yo‘lini bering. Kutubxonadan foydalanayotganda disk ulangan bo‘lsin. Avval SQLite bazasiga yuklangan PDF’lar ochilaveradi. Eski PDF’ni almashtirsangiz, yangi fayl kitoblar papkasiga yoziladi va avvalgi qaydlar saqlanadi.
 
-To‘liq zaxira uchun ToolBook’ni yopib, ma’lumot katalogini va alohida diskdagi kitoblar papkasini nusxalang. SQLite nusxasidan kutubxonani tiklashda PDF papkasini ham tiklang. Katalog ZIP zaxirasidan foydalansangiz, yuklangan PDF’larni alohida nusxalang.
+### To‘liq lokal zaxira
+
+ToolBook’ni to‘xtating va `toolbook backup NEW_DIRECTORY` buyrug‘ini bajaring. Iloji bo‘lsa, boshqa diskda yangi papka yo‘lini tanlang. Nusxada baza, kitoblar, tashqi papkadagi PDF’lar, yuklangan ikonkalar va target fayllari saqlanadi. GitHub kirish tokeni nusxaga kirmaydi. ZIP va GitHub zaxirasi katalog hamda lokal yozuvlarni saqlaydi. PDF va yuklangan target fayllari lokal profilda qoladi.
+
+Nusxani ko‘chirgach, Linux’da uning ichidan `sha256sum -c SHA256SUMS` yoki macOS’da `shasum -a 256 -c SHA256SUMS` bilan fayllarni tekshiring. So‘ng `toolbook serve --data-dir NEW_DIRECTORY --open` buyrug‘i bilan oching. Nusxadagi kitoblar ochilishi uchun avval `TOOLBOOK_BOOKS_DIR` o‘zgaruvchisini olib tashlang. Tiklangan profilda ishlashdan oldin zaxiraning yana bir nusxasini saqlang.
 
 ## O'z buyruqlaringizni qo'shish
 
@@ -143,7 +147,7 @@ To‘liq zaxira uchun ToolBook’ni yopib, ma’lumot katalogini va alohida disk
 
 **ToolBook buyruqlarni o'zi ishga tushiradimi?** Yo'q. U faqat nusxalaydi.
 
-**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub zaxira/ulashish, Tool markazidagi reliz tekshiruvi, xavfsizlik tekshiruvi (faqat paket nomi va versiyasi yuboriladi) va siz qo'ygan URL'dan ikonka yuklash; ularni ishlatmasangiz bo'ladi.
+**Oflayn ishlaydimi?** Ha. Shriftlar va ikonkalar ichiga joylangan. Tarmoq kerak bo'ladigan ixtiyoriy imkoniyatlar: yangilanishni tekshirish, GitHub zaxira/ulashish, Tool markazidagi reliz tekshiruvi, xavfsizlik tekshiruvi (faqat paket nomi va versiyasi yuboriladi) va siz qo'ygan URL'dan ikonka yuklash; Oflayn ishlash uchun Sozlamalar → Yangilanish va Sozlamalar → Xavfsizlik bo‘limlarida avtomatik tekshiruvlarni o‘chiring.
 
 **Qaysi tizimlar qo'llab-quvvatlanadi?** Linux va macOS (amd64, arm64), Windows 10/11 (amd64).
 
@@ -169,7 +173,7 @@ Zaiflik topdingizmi? [SECURITY.md](SECURITY.md) ga qarang.
 
 ## Boshqa o'rnatish usullari
 
-**PowerShell'siz Windows.** [Releases](https://github.com/Yescrypt/ToolBook/releases) sahifasidan `toolbook_<versiya>_windows_amd64.exe` ni yuklab, ikki marta bosing. ToolBook bilan ishlayotganda uning oynasini yopmang. SmartScreen imzosiz dastur haqida ogohlantirsa, **More info → Run anyway** ni tanlang.
+**PowerShell'siz Windows.** [Releases](https://github.com/Yescrypt/ToolBook/releases) sahifasidan `toolbook_<versiya>_windows_amd64.exe` ni yuklab, ikki marta bosing. ToolBook bilan ishlayotganda uning oynasini yopmang. Faylni ishga tushirishdan oldin uning kelib chiqishini tekshiring.
 
 **Debian / Ubuntu / Kali (apt, yangilanishlar `sudo apt update` orqali)**
 
@@ -191,7 +195,7 @@ docker run -d --name toolbook -p 127.0.0.1:7777:7777 -v toolbook:/data ghcr.io/y
 git clone https://github.com/Yescrypt/ToolBook.git && cd ToolBook && ./install.sh
 ```
 
-**Yuklangan faylni tekshirish:** `sha256sum -c SHA256SUMS --ignore-missing`
+**Yuklangan faylni tekshirish:** `sha256sum -c SHA256SUMS --ignore-missing` Build attestation mavjud relizlarda fayl qanday yig‘ilganini `gh attestation verify --repo Yescrypt/ToolBook PATH_TO_DOWNLOADED_FILE` bilan tekshiring.
 
 ## Hissa qo'shish
 

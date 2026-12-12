@@ -294,7 +294,7 @@ export function BooksPage() {
             >
               <Link
                 href={`/books/?book=${book.id}`}
-                aria-label={book.title}
+                aria-label={book.has_cover ? book.title : undefined}
                 className={`group grid h-64 shrink-0 place-items-center overflow-hidden border-b border-border bg-linear-to-br px-5 py-6 sm:h-72 ${tones[book.id % tones.length] ?? tones[0]}`}
               >
                 <div className="relative aspect-[5/7] h-full max-h-56 max-w-full overflow-hidden rounded-r-lg rounded-l-sm border border-border bg-surface-2 shadow-xl transition-transform duration-200 group-hover:-translate-y-1">

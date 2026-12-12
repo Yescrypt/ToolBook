@@ -46,6 +46,8 @@ function BackupExport() {
     <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
       <h2 className="font-medium text-text">{t('settings.backup_export_title')}</h2>
       <p className="text-sm text-text-muted">{t('backup.catalogue_contents')}</p>
+      <p className="text-sm text-text-muted">{t('backup.file_coverage')}</p>
+      <CodeBlock code="toolbook backup NEW_DIRECTORY" />
       <Checkbox
         label={t('settings.include_local_only')}
         checked={includeLocalOnly}
@@ -88,7 +90,12 @@ function BackupImport() {
     importBackup.mutate(
       { file, dryRun: false },
       {
-        onSuccess: () => {
+        onSuccess: (report) => {
+          if (report.errors.length) {
+            setPreview(report);
+            error(t('settings.import_partial'));
+            return;
+          }
           show(t('settings.import_applied'));
           setFile(null);
           setPreview(null);
@@ -124,9 +131,11 @@ function BackupImport() {
       {preview && (
         <div className="space-y-2">
           <ReportSummary report={preview} />
-          <Button onClick={handleApply} disabled={importBackup.isPending}>
-            {t('settings.apply_import')}
-          </Button>
+          {preview.dry_run && (
+            <Button onClick={handleApply} disabled={importBackup.isPending}>
+              {t('settings.apply_import')}
+            </Button>
+          )}
         </div>
       )}
     </div>

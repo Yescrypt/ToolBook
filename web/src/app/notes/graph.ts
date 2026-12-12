@@ -152,6 +152,49 @@ const SPRING = 0.08;
 const SPRING_LEN = 188;
 const CENTER = 0.008;
 const DAMP = 0.86;
+const LARGE_GRAPH = 350;
+const REPEL_RANGE = 300;
+
+function repel(first: GNode, second: GNode, alpha: number, maxDistanceSquared: number) {
+  const dx = first.x - second.x;
+  const dy = first.y - second.y;
+  const squared = dx * dx + dy * dy || 0.01;
+  if (squared > maxDistanceSquared) return;
+  const distance = Math.sqrt(squared);
+  const separation = first.r + second.r + 18;
+  const collision = Math.max(0, separation - distance) * 0.14;
+  const force = ((REPEL / squared + collision) * alpha) / distance;
+  first.vx += dx * force;
+  first.vy += dy * force;
+  second.vx -= dx * force;
+  second.vy -= dy * force;
+}
+
+function repelNearby(nodes: GNode[], alpha: number) {
+  // At this distance pairwise force is under 0.03 before cooling.
+  const cells = new Map<string, number[]>();
+  const cellFor = (x: number, y: number) => `${x},${y}`;
+  const positions = nodes.map((node, i) => {
+    const x = Math.floor(node.x / REPEL_RANGE);
+    const y = Math.floor(node.y / REPEL_RANGE);
+    const key = cellFor(x, y);
+    const cell = cells.get(key);
+    if (cell) cell.push(i);
+    else cells.set(key, [i]);
+    return { x, y };
+  });
+  positions.forEach(({ x, y }, i) => {
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        const cell = cells.get(cellFor(x + dx, y + dy));
+        if (!cell) continue;
+        for (const j of cell) {
+          if (j > i) repel(nodes[i]!, nodes[j]!, alpha, REPEL_RANGE ** 2);
+        }
+      }
+    }
+  });
+}
 
 /**
  * One tick of a small force simulation (repulsion + spring edges + a weak
@@ -170,23 +213,13 @@ export function stepSimulation(
 ) {
   const cx = width / 2;
   const cy = height / 2;
-  for (let i = 0; i < nodes.length; i++) {
-    for (let j = i + 1; j < nodes.length; j++) {
-      const ni = nodes[i]!;
-      const nj = nodes[j]!;
-      let dx = ni.x - nj.x;
-      let dy = ni.y - nj.y;
-      const d2 = dx * dx + dy * dy || 0.01;
-      const d = Math.sqrt(d2);
-      const separation = ni.r + nj.r + 18;
-      const collision = Math.max(0, separation - d) * 0.14;
-      const f = (REPEL / d2 + collision) * alpha;
-      dx /= d;
-      dy /= d;
-      ni.vx += dx * f;
-      ni.vy += dy * f;
-      nj.vx -= dx * f;
-      nj.vy -= dy * f;
+  if (nodes.length > LARGE_GRAPH) {
+    repelNearby(nodes, alpha);
+  } else {
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        repel(nodes[i]!, nodes[j]!, alpha, Infinity);
+      }
     }
   }
   for (const e of edges) {

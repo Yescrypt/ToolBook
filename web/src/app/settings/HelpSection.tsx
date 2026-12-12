@@ -41,6 +41,7 @@ const UPDATE: Record<Os, [string, string][]> = {
 
 // Same on every OS, so it is not split per-tab.
 const DATA_GROUP: [string, string][] = [
+  ['toolbook backup NEW_DIRECTORY', 'help.cmd_backup'],
   ['toolbook restore FILE.zip', 'help.cmd_restore'],
   ['toolbook sync', 'help.cmd_sync'],
   ['toolbook validate data/', 'help.cmd_validate'],

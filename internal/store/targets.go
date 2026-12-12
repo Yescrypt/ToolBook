@@ -117,3 +117,10 @@ func (s *Store) DeleteTarget(ctx context.Context, id int64) error {
 	}
 	return nil
 }
+
+// SetTargetFileReference rewrites a file target when preparing a portable
+// snapshot. Its identity, label and active state are preserved.
+func (s *Store) SetTargetFileReference(ctx context.Context, id int64, reference string) error {
+	_, err := s.db.ExecContext(ctx, "UPDATE targets SET value=? WHERE id=? AND kind=?", reference, id, model.TargetFile)
+	return err
+}

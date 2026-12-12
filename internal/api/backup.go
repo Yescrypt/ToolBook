@@ -6,9 +6,9 @@ package api
 import (
 	"errors"
 	"fmt"
-	"io"
 	"log/slog"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/Yescrypt/ToolBook/internal/backup"
@@ -32,7 +32,17 @@ func queryBool(r *http.Request, key string) bool {
 }
 
 func (d *Deps) handleExportBackup(w http.ResponseWriter, r *http.Request) {
-	data, err := backup.Export(r.Context(), d.Store, d.DataDir, queryBool(r, "include_local_only"))
+	file, err := os.CreateTemp("", "toolbook-export-*.zip")
+	if err != nil {
+		slog.ErrorContext(r.Context(), "could not spool backup", "err", err)
+		InternalError(w, "internal error")
+		return
+	}
+	defer func() {
+		_ = file.Close()
+		_ = os.Remove(file.Name())
+	}()
+	err = backup.ExportTo(r.Context(), file, d.Store, d.DataDir, queryBool(r, "include_local_only"))
 	if err != nil {
 		slog.ErrorContext(r.Context(), "backup export failed", "err", err)
 		InternalError(w, "internal error")
@@ -43,28 +53,23 @@ func (d *Deps) handleExportBackup(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("Content-Disposition", fmt.Sprintf("attachment; filename=\"toolbook-backup-%s.zip\"", time.Now().UTC().Format("2006-01-02")))
-	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write(data)
+	http.ServeContent(w, r, "backup.zip", time.Time{}, file)
 }
 
 func (d *Deps) handleImportBackup(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBackupUpload)
-	if err := r.ParseMultipartForm(maxBackupUpload); err != nil {
+	if err := r.ParseMultipartForm(8 << 20); err != nil {
 		BadRequest(w, "invalid multipart upload")
 		return
 	}
-	file, _, err := r.FormFile("file")
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
+	file, header, err := r.FormFile("file")
 	if err != nil {
 		BadRequest(w, "missing file field")
 		return
 	}
 	defer func() { _ = file.Close() }()
-	data, err := io.ReadAll(file)
-	if err != nil {
-		BadRequest(w, "invalid multipart upload")
-		return
-	}
-	report, err := backup.Import(r.Context(), d.Store, d.DataDir, data, queryBool(r, "dry_run"))
+	report, err := backup.ImportFrom(r.Context(), d.Store, d.DataDir, file, header.Size, queryBool(r, "dry_run"))
 	if err != nil {
 		BadRequest(w, err.Error())
 		return
