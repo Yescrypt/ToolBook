@@ -19,16 +19,20 @@ type Book struct {
 	Description string `json:"description"`
 	Filename    string `json:"filename"`
 	Size        int64  `json:"size"`
+	StoredSize  int64  `json:"stored_size"`
 	Updated     string `json:"updated"`
 	HasCover    bool   `json:"has_cover"`
 	Revision    int    `json:"revision"`
 }
 
-const bookCols = "id,title,author,uploader,category,description,filename,CASE WHEN pdf_file = '' THEN length(pdf) ELSE pdf_size END,updated,cover IS NOT NULL,revision"
+const bookCols = `id,title,author,uploader,category,description,filename,
+	CASE WHEN pdf_file = '' THEN length(pdf) ELSE pdf_size END,
+	CASE WHEN pdf_file = '' THEN length(pdf) ELSE coalesce(nullif(pdf_stored_size, 0), pdf_size) END,
+	updated,cover IS NOT NULL,revision`
 
 func scanBook(row scanner) (Book, error) {
 	var b Book
-	err := row.Scan(&b.ID, &b.Title, &b.Author, &b.Uploader, &b.Category, &b.Description, &b.Filename, &b.Size, &b.Updated, &b.HasCover, &b.Revision)
+	err := row.Scan(&b.ID, &b.Title, &b.Author, &b.Uploader, &b.Category, &b.Description, &b.Filename, &b.Size, &b.StoredSize, &b.Updated, &b.HasCover, &b.Revision)
 	if errors.Is(err, sql.ErrNoRows) {
 		err = ErrNotFound
 	}
@@ -54,9 +58,9 @@ func (s *Store) Books(ctx context.Context) ([]Book, error) {
 
 func (s *Store) AddBook(ctx context.Context, b Book, pdfFile string, cover []byte) (Book, error) {
 	return scanBook(s.db.QueryRowContext(ctx, `INSERT INTO books
-		(title,author,uploader,category,description,filename,pdf,pdf_file,pdf_size,cover,updated)
-		VALUES (?,?,?,?,?,?,x'',?,?,?,?) RETURNING `+bookCols,
-		b.Title, b.Author, b.Uploader, b.Category, b.Description, b.Filename, pdfFile, b.Size, cover, now()))
+		(title,author,uploader,category,description,filename,pdf,pdf_file,pdf_size,pdf_stored_size,cover,updated)
+		VALUES (?,?,?,?,?,?,x'',?,?,?,?,?) RETURNING `+bookCols,
+		b.Title, b.Author, b.Uploader, b.Category, b.Description, b.Filename, pdfFile, b.Size, b.StoredSize, cover, now()))
 }
 
 func (s *Store) UpdateBook(ctx context.Context, b Book, pdfFile string, cover []byte, removeCover bool) (Book, string, error) {
@@ -79,10 +83,11 @@ func (s *Store) UpdateBook(ctx context.Context, b Book, pdfFile string, cover []
 		SET title=?,author=?,uploader=?,category=?,description=?,filename=coalesce(nullif(?,''),filename),
 		    pdf=CASE WHEN ? THEN x'' ELSE pdf END, revision=revision+CASE WHEN ? THEN 1 ELSE 0 END,
 		    pdf_file=coalesce(nullif(?,''),pdf_file), pdf_size=CASE WHEN ? THEN ? ELSE pdf_size END,
+		    pdf_stored_size=CASE WHEN ? THEN ? ELSE pdf_stored_size END,
 		    cover=CASE WHEN ? THEN NULL ELSE coalesce(?,cover) END,updated=?
 		WHERE id=? RETURNING `+bookCols,
 		b.Title, b.Author, b.Uploader, b.Category, b.Description, b.Filename,
-		pdfFile != "", pdfFile != "", pdfFile, pdfFile != "", b.Size, removeCover, cover, now(), b.ID))
+		pdfFile != "", pdfFile != "", pdfFile, pdfFile != "", b.Size, pdfFile != "", b.StoredSize, removeCover, cover, now(), b.ID))
 	if err != nil {
 		return Book{}, "", err
 	}
@@ -101,13 +106,14 @@ func (s *Store) BookCover(ctx context.Context, id int64) ([]byte, error) {
 type BookDocument struct {
 	Name       string
 	File       string
+	Size       int64
 	LegacyData []byte
 }
 
 func (s *Store) BookPDF(ctx context.Context, id int64, revision int) (BookDocument, error) {
 	var doc BookDocument
-	err := s.db.QueryRowContext(ctx, "SELECT filename,pdf_file,pdf FROM books WHERE id=? AND (?=0 OR revision=?)", id, revision, revision).
-		Scan(&doc.Name, &doc.File, &doc.LegacyData)
+	err := s.db.QueryRowContext(ctx, "SELECT filename,pdf_file,pdf_size,pdf FROM books WHERE id=? AND (?=0 OR revision=?)", id, revision, revision).
+		Scan(&doc.Name, &doc.File, &doc.Size, &doc.LegacyData)
 	if errors.Is(err, sql.ErrNoRows) {
 		err = ErrNotFound
 	}
@@ -206,4 +212,38 @@ func (s *Store) ExternalBookFiles(ctx context.Context) ([]string, error) {
 		files = append(files, file)
 	}
 	return files, rows.Err()
+}
+
+type BookStorage struct {
+	ID   int64
+	File string
+	Size int64
+}
+
+// UncompressedBooks returns file-backed PDFs eligible for storage optimization.
+func (s *Store) UncompressedBooks(ctx context.Context) ([]BookStorage, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT id,pdf_file,pdf_size FROM books WHERE pdf_file LIKE '%.pdf' ORDER BY id")
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = rows.Close() }()
+	var files []BookStorage
+	for rows.Next() {
+		var file BookStorage
+		if err := rows.Scan(&file.ID, &file.File, &file.Size); err != nil {
+			return nil, err
+		}
+		files = append(files, file)
+	}
+	return files, rows.Err()
+}
+
+// ReplaceBookStorage only updates the representation of the same revision.
+func (s *Store) ReplaceBookStorage(ctx context.Context, id int64, original, archive string, size int64) (bool, error) {
+	result, err := s.db.ExecContext(ctx, "UPDATE books SET pdf_file=?, pdf_stored_size=? WHERE id=? AND pdf_file=?", archive, size, id, original)
+	if err != nil {
+		return false, err
+	}
+	n, err := result.RowsAffected()
+	return n == 1, err
 }

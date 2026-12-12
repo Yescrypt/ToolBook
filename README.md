@@ -123,7 +123,7 @@ Backups, GitHub backup and sharing, the security check, updates and the terminal
 
 ### Book storage
 
-Each PDF can be up to **200 MiB**. New PDFs live in the local data directory under `books/`. The app download includes the reader. Files you upload take up space on the disk that holds your library. The Books page shows the total PDF size.
+Each PDF can be up to **500 MiB**. New PDFs live in the local data directory under `books/`. The app download includes the reader. Files you upload take up space on the disk that holds your library. The Books page shows stored PDF bytes and space saved. New PDFs are compressed losslessly when it reduces storage. Use **Optimize existing PDFs** for previously uploaded files. Reading and downloads return the original PDF bytes. Optimization temporarily needs room for a second copy.
 
 For a separate drive, close ToolBook, move the contents of `books/` to a folder on that drive, and set `TOOLBOOK_BOOKS_DIR` to its absolute path before starting ToolBook again. Keep the folder available whenever you use the library. PDFs uploaded with the old SQLite storage continue to open. Replacing an old PDF moves the new file into the book folder and keeps its earlier notes.
 

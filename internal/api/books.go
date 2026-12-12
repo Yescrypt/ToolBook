@@ -6,6 +6,7 @@ package api
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"image"
 	_ "image/jpeg"
 	_ "image/png"
@@ -27,13 +28,14 @@ import (
 	"github.com/Yescrypt/ToolBook/internal/store"
 )
 
-const maxBookPDF = 200 << 20
+const maxBookPDF = 500 << 20
 const maxBookCover = 5 << 20
 const bookTransferTimeout = 10 * time.Minute
 
 func RegisterBookRoutes(mux *http.ServeMux, d *Deps) {
 	mux.HandleFunc("GET /api/v1/books", d.listBooks)
 	mux.HandleFunc("POST /api/v1/books", d.saveBook)
+	mux.HandleFunc("POST /api/v1/books/optimize", d.optimizeBooks)
 	mux.HandleFunc("PATCH /api/v1/books/{id}", d.saveBook)
 	mux.HandleFunc("DELETE /api/v1/books/{id}", d.deleteBook)
 	mux.HandleFunc("GET /api/v1/books/{id}/pdf", d.serveBook)
@@ -152,6 +154,17 @@ func (d *Deps) saveBook(w http.ResponseWriter, r *http.Request) {
 		BadRequest(w, "Choose a PDF document")
 		return
 	}
+	if pdfFile != "" {
+		name, stored, err := d.compressBookPDF(r.Context(), pdfFile, b.Size)
+		if err != nil && !errors.Is(err, syscall.ENOSPC) {
+			bookUploadError(w, r, err)
+			return
+		}
+		if name != "" {
+			d.removeBookFile(pdfFile)
+			pdfFile, b.StoredSize = name, stored
+		}
+	}
 	status := http.StatusCreated
 	var previous string
 	if editing {
@@ -178,7 +191,7 @@ func bookUploadError(w http.ResponseWriter, r *http.Request, err error) {
 	var limit *http.MaxBytesError
 	switch {
 	case errors.As(err, &limit), errors.Is(err, errBookTooLarge):
-		WriteProblem(w, http.StatusRequestEntityTooLarge, "Upload too large", "The PDF limit is 200 MiB and the cover limit is 5 MiB")
+		WriteProblem(w, http.StatusRequestEntityTooLarge, "Upload too large", fmt.Sprintf("The PDF limit is %d MiB and the cover limit is %d MiB", maxBookPDF>>20, maxBookCover>>20))
 	case errors.Is(err, syscall.ENOSPC):
 		WriteProblem(w, http.StatusInsufficientStorage, "Book storage is full", "Free disk space or choose a different book storage directory")
 	case errors.Is(err, errBookForm), errors.Is(err, io.ErrUnexpectedEOF):
@@ -385,32 +398,35 @@ func (d *Deps) serveBook(w http.ResponseWriter, r *http.Request) {
 	}
 	var content io.ReadSeeker = bytes.NewReader(doc.LegacyData)
 	if doc.File != "" {
-		if !filepath.IsLocal(doc.File) || filepath.Base(doc.File) != doc.File {
-			NotFound(w, "PDF file not found")
-			return
+		file, openErr := d.openPDFFile(doc.File)
+		if errors.Is(openErr, os.ErrNotExist) {
+			// The storage optimizer may have just switched the filename.
+			doc, err = d.Store.BookPDF(r.Context(), id, revision)
+			if err != nil {
+				fail(w, r, err, "PDF file not found")
+				return
+			}
+			file, openErr = d.openPDFFile(doc.File)
 		}
-		root, err := os.OpenRoot(d.bookDirectory())
-		if errors.Is(err, os.ErrNotExist) {
-			NotFound(w, "PDF file not found")
-			return
-		}
-		if err != nil {
-			fail(w, r, err, "")
-			return
-		}
-		defer func() { _ = root.Close() }()
-		file, err := root.Open(doc.File)
-		if errors.Is(err, os.ErrNotExist) {
-			NotFound(w, "PDF file not found")
-			return
-		}
-		if err != nil {
-			fail(w, r, err, "")
+		if openErr != nil {
+			if errors.Is(openErr, os.ErrNotExist) {
+				NotFound(w, "PDF file not found")
+			} else {
+				fail(w, r, openErr, "")
+			}
 			return
 		}
 		defer func() { _ = file.Close() }()
 		content = file
+		if strings.HasSuffix(doc.File, ".zip") {
+			content, err = openBookArchive(file, doc.Size)
+			if err != nil {
+				fail(w, r, err, "")
+				return
+			}
+		}
 	}
+
 	mode := "inline"
 	if r.URL.Query().Get("download") == "1" {
 		mode = "attachment"

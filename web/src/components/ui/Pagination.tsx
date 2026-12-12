@@ -37,11 +37,13 @@ export function Pagination({
   totalPages,
   onPageChange,
   className,
+  showGoto = true,
 }: {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
   className?: string;
+  showGoto?: boolean;
 }) {
   const { t } = useI18n();
   const [goto, setGoto] = useState('');
@@ -100,18 +102,20 @@ export function Pagination({
       >
         {t('pagination.next')} ›
       </button>
-      <label className="ml-2 flex items-center gap-1 text-sm text-text-muted">
-        {t('pagination.goto')}
-        <Input
-          type="number"
-          min={1}
-          max={totalPages}
-          value={goto}
-          onChange={(e) => setGoto(e.target.value)}
-          onKeyDown={handleGotoKeyDown}
-          className="h-8 w-16 px-2"
-        />
-      </label>
+      {showGoto && (
+        <label className="ml-2 flex items-center gap-1 text-sm text-text-muted">
+          {t('pagination.goto')}
+          <Input
+            type="number"
+            min={1}
+            max={totalPages}
+            value={goto}
+            onChange={(e) => setGoto(e.target.value)}
+            onKeyDown={handleGotoKeyDown}
+            className="h-8 w-16 px-2"
+          />
+        </label>
+      )}
     </nav>
   );
 }

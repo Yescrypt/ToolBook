@@ -10,6 +10,7 @@ export type Book = {
   description: string;
   filename: string;
   size: number;
+  stored_size?: number;
   updated: string;
   has_cover: boolean;
   revision: number;

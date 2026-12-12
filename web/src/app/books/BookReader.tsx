@@ -112,7 +112,7 @@ function AnnotationEditor({
   );
 }
 
-export function BookReader({ book }: { book: Book }) {
+export function BookReader({ book, backHref }: { book: Book; backHref: string }) {
   const { t } = useI18n();
   const client = useQueryClient();
   const [document, setDocument] = useState<PDFDocumentProxy>();
@@ -212,7 +212,7 @@ export function BookReader({ book }: { book: Book }) {
     <section className="mx-auto max-w-6xl space-y-4 pb-6">
       <header className="sticky top-(--topbar-height) z-10 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface p-2 shadow-sm">
         <Link
-          href="/books/"
+          href={backHref}
           className={bookLinkStyle}
           aria-label={t('books.back')}
           title={t('books.back')}
