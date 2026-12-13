@@ -45,7 +45,7 @@
 **ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **<!-- catalogue:entries -->542<!-- /catalogue --> ta yozuvda <!-- catalogue:commands -->8 652<!-- /catalogue --> ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Buyruq clipboard’ga tayyor matn sifatida nusxalanadi.
 
 <p align="center">
-  <a href="assets/demo.gif"><img src="assets/screenshots/home-dark.png" alt="Demo: Barcha toollarni aylantirish, URL target qo‘shish, curl’ga qaytish, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
+  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="ToolBook demosi: barcha toollarni ko‘rish, target qo‘shish, curl, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
 </p>
 
 > [!WARNING]

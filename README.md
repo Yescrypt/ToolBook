@@ -44,7 +44,7 @@
 **ToolBook** is a self-hosted, offline web app with **<!-- catalogue:commands -->8,652<!-- /catalogue --> ready-to-copy commands** across **<!-- catalogue:entries -->542<!-- /catalogue --> catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. ToolBook copies commands to your clipboard for manual use.
 
 <p align="center">
-  <a href="assets/demo.gif"><img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard. Open the demo to see All tools, targets, Map, Notes and Tool Center." width="100%"></a>
+  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="ToolBook demo showing All tools, adding a target, opening curl, and visiting Map, Notes and Tool Center." width="100%"></a>
 </p>
 
 > [!WARNING]
