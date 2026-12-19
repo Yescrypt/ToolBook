@@ -13,13 +13,16 @@ import {
   BookOpen,
   Download,
   ImagePlus,
+  LockKeyhole,
+  LockKeyholeOpen,
   Pencil,
   Plus,
   Search,
+  Share2,
   Trash2,
   Upload,
 } from 'lucide-react';
-import { apiDelete, apiGet, apiPost, apiUpload, ApiError } from '@/lib/api';
+import { apiDelete, apiGet, apiPatch, apiPost, apiUpload, ApiError } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -30,6 +33,8 @@ import { Pagination } from '@/components/ui/Pagination';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Textarea } from '@/components/ui/Textarea';
 import { BookReader } from './BookReader';
+import { CommunityBooks } from './CommunityBooks';
+import { ShareBooks } from './ShareBooks';
 import { coverHref, pdfHref, bookLinkStyle as linkStyle } from './model';
 import type { Book } from './model';
 
@@ -184,6 +189,29 @@ function BookEditor({ book, onClose }: { book?: Book; onClose: () => void }) {
   );
 }
 
+function LibraryNavigation({ community }: { community: boolean }) {
+  const { t } = useI18n();
+  const current = ' border-primary/60 bg-primary/10 text-primary';
+  return (
+    <nav aria-label={t('books.library')} className="flex flex-wrap gap-2">
+      <Link
+        href="/books/"
+        aria-current={!community ? 'page' : undefined}
+        className={linkStyle + (!community ? current : '')}
+      >
+        {t('books.local_library')}
+      </Link>
+      <Link
+        href="/books/?library=community"
+        aria-current={community ? 'page' : undefined}
+        className={linkStyle + (community ? current : '')}
+      >
+        {t('books.community_library')}
+      </Link>
+    </nav>
+  );
+}
+
 export function BooksPage() {
   const { t } = useI18n();
   const params = useSearchParams();
@@ -199,6 +227,7 @@ export function BooksPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [editor, setEditor] = useState<Book | 'new' | null>(null);
+  const [sharing, setSharing] = useState(false);
   const [deleting, setDeleting] = useState<Book>();
   const remove = useMutation({
     mutationFn: (id: number) => apiDelete(`/books/${id}`),
@@ -206,6 +235,14 @@ export function BooksPage() {
       await client.invalidateQueries({ queryKey: ['books'] });
       setDeleting(undefined);
     },
+  });
+  const privacy = useMutation({
+    mutationFn: (book: Book) =>
+      apiPatch<Book>(`/books/${book.id}/privacy`, { private_only: !book.private_only }),
+    onSuccess: (book) =>
+      client.setQueryData<Book[]>(['books'], (previous) =>
+        previous?.map((item) => (item.id === book.id ? book : item)),
+      ),
   });
   const optimize = useMutation({
     mutationFn: () => apiPost<{ saved: number }>('/books/optimize'),
@@ -247,6 +284,15 @@ export function BooksPage() {
     gridRef.current?.scrollIntoView({ block: 'start' });
   }
 
+  if (params.get('library') === 'community' && !reader) {
+    return (
+      <div className="mx-auto max-w-6xl space-y-6 pb-10">
+        <PageHeader title={t('books.community_library')} />
+        <LibraryNavigation community />
+        <CommunityBooks />
+      </div>
+    );
+  }
   if (isPending) return <Skeleton className="h-56 w-full" />;
   if (isError)
     return (
@@ -280,12 +326,26 @@ export function BooksPage() {
         title={t('books.library')}
         description={`${bookCountLabel} · ${t('books.hint')}`}
         actions={
-          <Button onClick={() => setEditor('new')}>
-            <Plus size={17} aria-hidden="true" />
-            {t('books.add')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {data.length > 0 && (
+              <Button variant="secondary" onClick={() => setSharing(true)}>
+                <Share2 size={17} aria-hidden="true" />
+                {t('books.share')}
+              </Button>
+            )}
+            <Button onClick={() => setEditor('new')}>
+              <Plus size={17} aria-hidden="true" />
+              {t('books.add')}
+            </Button>
+          </div>
         }
       />
+      <LibraryNavigation community={false} />
+      {privacy.isError && (
+        <p role="alert" className="text-sm text-risk-attack">
+          {t('books.privacy_error')}
+        </p>
+      )}
       {data.length > 0 && (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -434,6 +494,21 @@ export function BooksPage() {
                 {book.description && (
                   <p className="line-clamp-2 text-sm text-text-muted">{book.description}</p>
                 )}
+                <p className="text-xs text-text-muted">
+                  {t(
+                    book.community_id &&
+                      client
+                        .getQueryData<{ books: { id: string }[] }>(['community-books'])
+                        ?.books.some(({ id }) => id === book.community_id)
+                      ? 'books.status_public'
+                      : book.community_pr
+                        ? 'books.status_pr'
+                        : book.community_id
+                          ? 'books.status_shared'
+                          : 'books.status_private',
+                  )}
+                  {book.private_only && ` · ${t('books.status_locked')}`}
+                </p>
                 {book.uploader && (
                   <p className="text-xs text-text-muted">
                     {t('books.uploaded_by')} <span className="text-text">{book.uploader}</span>
@@ -453,6 +528,20 @@ export function BooksPage() {
                   <Button
                     size="sm"
                     className="ml-auto"
+                    variant="ghost"
+                    disabled={privacy.isPending}
+                    aria-label={`${t(book.private_only ? 'books.privacy_unlock' : 'books.privacy_lock')} · ${book.title}`}
+                    title={t(book.private_only ? 'books.privacy_unlock' : 'books.privacy_lock')}
+                    onClick={() => privacy.mutate(book)}
+                  >
+                    {book.private_only ? (
+                      <LockKeyhole size={16} aria-hidden="true" />
+                    ) : (
+                      <LockKeyholeOpen size={16} aria-hidden="true" />
+                    )}
+                  </Button>
+                  <Button
+                    size="sm"
                     variant="ghost"
                     aria-label={`${t('books.edit')} · ${book.title}`}
                     onClick={() => setEditor(book)}
@@ -488,6 +577,15 @@ export function BooksPage() {
         showGoto={false}
         className="justify-center"
       />
+      {sharing && (
+        <ShareBooks
+          books={data}
+          onClose={() => setSharing(false)}
+          onShared={() => {
+            void client.invalidateQueries({ queryKey: ['books'] });
+          }}
+        />
+      )}
       {editor && (
         <BookEditor book={editor === 'new' ? undefined : editor} onClose={() => setEditor(null)} />
       )}

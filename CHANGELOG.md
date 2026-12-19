@@ -4,6 +4,9 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+- Add a community Books catalogue and a separate GitHub PR flow for selected books with public PDF and source links.
+- Let users block sharing for individual books and preview the exact metadata before submitting a PR.
+
 ## [0.1.26] - 2026-12-13
 
 - Raise the Books PDF upload limit to 500 MiB.

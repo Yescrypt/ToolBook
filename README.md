@@ -127,6 +127,12 @@ Each PDF can be up to **500 MiB**. New PDFs live in the local data directory und
 
 For a separate drive, close ToolBook, move the contents of `books/` to a folder on that drive, and set `TOOLBOOK_BOOKS_DIR` to its absolute path before starting ToolBook again. Keep the folder available whenever you use the library. PDFs uploaded with the old SQLite storage continue to open. Replacing an old PDF moves the new file into the book folder and keeps its earlier notes.
 
+### Share a book with the community
+
+Open **Books → My library → Share books**, choose the books, and enter their public PDF URLs, publisher sources, and redistribution permissions. Review the metadata before submitting the GitHub PR. When it is merged, the books appear in **Community library** on all platforms. The PR contains catalogue metadata and public links. Local PDF files, highlights, and notes stay in your profile. Readers can save a PDF from its browser tab.
+
+Use **Block sharing** on a book to exclude it from all new selections. For an already published entry, sign into the GitHub account that added it and choose **Request removal** in the community library. The listing is removed when that PR is merged.
+
 ### Full local backup
 
 Stop ToolBook and run `toolbook backup NEW_DIRECTORY`. Use a new directory on another disk when possible. The copy contains the SQLite database, books (including an external book directory), uploaded icons and target files. Credentials are kept outside the copy. The ZIP and GitHub backups cover catalogue data and local records, with PDFs and uploaded target files kept in the local profile.
