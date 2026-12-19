@@ -4,6 +4,8 @@ All notable changes to ToolBook. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.1.27] - 2026-12-19
+
 - Add a community Books catalogue and a separate GitHub PR flow for selected books with public PDF and source links.
 - Let users block sharing for individual books and preview the exact metadata before submitting a PR.
 
