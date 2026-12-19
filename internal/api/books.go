@@ -37,6 +37,7 @@ func RegisterBookRoutes(mux *http.ServeMux, d *Deps) {
 	mux.HandleFunc("POST /api/v1/books", d.saveBook)
 	mux.HandleFunc("POST /api/v1/books/optimize", d.optimizeBooks)
 	mux.HandleFunc("PATCH /api/v1/books/{id}", d.saveBook)
+	mux.HandleFunc("PATCH /api/v1/books/{id}/privacy", d.updateBookPrivacy)
 	mux.HandleFunc("DELETE /api/v1/books/{id}", d.deleteBook)
 	mux.HandleFunc("GET /api/v1/books/{id}/pdf", d.serveBook)
 	mux.HandleFunc("GET /api/v1/books/{id}/cover", d.serveBookCover)
@@ -44,6 +45,10 @@ func RegisterBookRoutes(mux *http.ServeMux, d *Deps) {
 	mux.HandleFunc("POST /api/v1/books/{id}/annotations", d.addBookAnnotation)
 	mux.HandleFunc("PATCH /api/v1/books/{id}/annotations/{annotation}", d.changeBookAnnotation)
 	mux.HandleFunc("DELETE /api/v1/books/{id}/annotations/{annotation}", d.changeBookAnnotation)
+	mux.HandleFunc("GET /api/v1/books/community", d.listCommunityBooks)
+	mux.HandleFunc("GET /api/v1/books/community/cover/{id}", d.communityBookCover)
+	mux.HandleFunc("POST /api/v1/books/community/share", d.shareCommunityBooks)
+	mux.HandleFunc("POST /api/v1/books/community/remove", d.removeCommunityBook)
 }
 
 func bookID(w http.ResponseWriter, r *http.Request) (int64, bool) {

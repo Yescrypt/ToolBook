@@ -129,6 +129,12 @@ Har bir PDF **500 MiB** gacha bo‘lishi mumkin. Yangi PDF’lar ToolBook ma’l
 
 Alohida diskdan foydalanish uchun ToolBook’ni yoping, `books/` ichidagi fayllarni o‘sha diskdagi papkaga ko‘chiring va ilovani qayta ochishdan oldin `TOOLBOOK_BOOKS_DIR` ga shu papkaning mutlaq yo‘lini bering. Kutubxonadan foydalanayotganda disk ulangan bo‘lsin. Avval SQLite bazasiga yuklangan PDF’lar ochilaveradi. Eski PDF’ni almashtirsangiz, yangi fayl kitoblar papkasiga yoziladi va avvalgi qaydlar saqlanadi.
 
+### Kitobni hamjamiyatga ulashish
+
+**Kitoblar → Mening kutubxonam → Kitoblarni ulashish** oynasida kitoblarni tanlang. Ochiq PDF havolalari, rasmiy manbalari va tarqatish ruxsatlarini kiriting. GitHub’da PR ochishdan oldin ma’lumotlarni tekshiring. PR qo‘shilgach, yozuvlar barcha platformalarda **Umumiy kutubxona** bo‘limida ko‘rinadi. PR katalog ma’lumotlari va ochiq havolalardan iborat. Lokal PDF fayllar, belgilar va qaydlar profilingizda saqlanadi. PDF’ni brauzer oynasidan yuklab olish mumkin.
+
+Yangi tanlovlarga kirmasligi kerak bo‘lgan kitob kartasida **Ulashishni bloklash** tugmasini bosing. Nashr qilingan kitob uchun uni qo‘shgan GitHub hisobiga kiring va Umumiy kutubxonada **Olib tashlashni so‘rash** tugmasini bosing. PR qo‘shilgach, katalogdagi yozuv o‘chadi.
+
 ### To‘liq lokal zaxira
 
 ToolBook’ni to‘xtating va `toolbook backup NEW_DIRECTORY` buyrug‘ini bajaring. Iloji bo‘lsa, boshqa diskda yangi papka yo‘lini tanlang. Nusxada baza, kitoblar, tashqi papkadagi PDF’lar, yuklangan ikonkalar va target fayllari saqlanadi. GitHub kirish tokeni nusxaga kirmaydi. ZIP va GitHub zaxirasi katalog hamda lokal yozuvlarni saqlaydi. PDF va yuklangan target fayllari lokal profilda qoladi.

@@ -173,6 +173,13 @@ func (g *fakeGit) handle(w http.ResponseWriter, r *http.Request) {
 		c := g.id("commit")
 		g.commits[c] = [2]string{body["tree"].(string), body["parents"].([]any)[0].(string)}
 		writeJSON(w, 201, map[string]string{"sha": c})
+	case strings.HasPrefix(rest, "git/blobs/") && r.Method == http.MethodGet:
+		data, ok := g.blobs[strings.TrimPrefix(rest, "git/blobs/")]
+		if !ok {
+			http.NotFound(w, r)
+			return
+		}
+		writeJSON(w, 200, map[string]string{"encoding": "base64", "content": base64.StdEncoding.EncodeToString(data)})
 	case rest == "git/blobs" && r.Method == http.MethodPost:
 		raw, _ := base64.StdEncoding.DecodeString(body["content"].(string))
 		sha := blobSHA(raw)

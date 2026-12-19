@@ -20,8 +20,9 @@ import (
 // Register*Routes(mux, deps) function — see internal/server/routes.go for
 // the call sites.
 type Deps struct {
-	bookOptimizer stdsync.Mutex
-	Store         *store.Store
+	bookOptimizer  stdsync.Mutex
+	communityBooks communityCache
+	Store          *store.Store
 	// DataDir is the resolved data directory (file-target uploads live under targets/).
 	DataDir string
 	// Sync runs GitHub sync in the background (nil only in tests that don't

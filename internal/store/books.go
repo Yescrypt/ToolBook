@@ -23,16 +23,19 @@ type Book struct {
 	Updated     string `json:"updated"`
 	HasCover    bool   `json:"has_cover"`
 	Revision    int    `json:"revision"`
+	CommunityID string `json:"community_id,omitempty"`
+	CommunityPR string `json:"community_pr,omitempty"`
+	PrivateOnly bool   `json:"private_only"`
 }
 
 const bookCols = `id,title,author,uploader,category,description,filename,
 	CASE WHEN pdf_file = '' THEN length(pdf) ELSE pdf_size END,
 	CASE WHEN pdf_file = '' THEN length(pdf) ELSE coalesce(nullif(pdf_stored_size, 0), pdf_size) END,
-	updated,cover IS NOT NULL,revision`
+	updated,cover IS NOT NULL,revision,community_id,community_pr,private_only`
 
 func scanBook(row scanner) (Book, error) {
 	var b Book
-	err := row.Scan(&b.ID, &b.Title, &b.Author, &b.Uploader, &b.Category, &b.Description, &b.Filename, &b.Size, &b.StoredSize, &b.Updated, &b.HasCover, &b.Revision)
+	err := row.Scan(&b.ID, &b.Title, &b.Author, &b.Uploader, &b.Category, &b.Description, &b.Filename, &b.Size, &b.StoredSize, &b.Updated, &b.HasCover, &b.Revision, &b.CommunityID, &b.CommunityPR, &b.PrivateOnly)
 	if errors.Is(err, sql.ErrNoRows) {
 		err = ErrNotFound
 	}
@@ -54,6 +57,19 @@ func (s *Store) Books(ctx context.Context) ([]Book, error) {
 		result = append(result, book)
 	}
 	return result, rows.Err()
+}
+
+func (s *Store) GetBook(ctx context.Context, id int64) (Book, error) {
+	return scanBook(s.db.QueryRowContext(ctx, "SELECT "+bookCols+" FROM books WHERE id=?", id))
+}
+
+func (s *Store) SetBookShare(ctx context.Context, id int64, communityID, pr string) error {
+	_, err := s.db.ExecContext(ctx, "UPDATE books SET community_id=?, community_pr=? WHERE id=?", communityID, pr, id)
+	return err
+}
+
+func (s *Store) SetBookPrivacy(ctx context.Context, id int64, privateOnly bool) (Book, error) {
+	return scanBook(s.db.QueryRowContext(ctx, "UPDATE books SET private_only=? WHERE id=? RETURNING "+bookCols, privateOnly, id))
 }
 
 func (s *Store) AddBook(ctx context.Context, b Book, pdfFile string, cover []byte) (Book, error) {

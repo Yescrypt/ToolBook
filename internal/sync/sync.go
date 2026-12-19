@@ -85,8 +85,8 @@ func Run(ctx context.Context, st *store.Store, cfg Config) (Result, error) {
 	if cfg.Branch == "" {
 		cfg.Branch = "data-sync"
 	}
-	if cfg.Branch == cfg.Base || noteShareBranch(cfg.Branch) || noteShareBranch(cfg.Base) {
-		return fail(fmt.Errorf("choose a tools branch separate from the base and note branches"))
+	if cfg.Branch == cfg.Base || contributionBranch(cfg.Branch) || contributionBranch(cfg.Base) {
+		return fail(fmt.Errorf("choose a tools branch separate from the base, note and book branches"))
 	}
 	upOwner, upRepo, err := splitOwnerRepo(cfg.Upstream)
 	if err != nil {
