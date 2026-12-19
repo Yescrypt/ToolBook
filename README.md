@@ -44,7 +44,7 @@
 **ToolBook** is a self-hosted, offline web app with **<!-- catalogue:commands -->8,652<!-- /catalogue --> ready-to-copy commands** across **<!-- catalogue:entries -->542<!-- /catalogue --> catalog entries**, including `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` and Metasploit. Every command comes with a plain-language explanation in English and Uzbek. Enter your target once, the commands fill themselves in, and you press **Copy**. ToolBook copies commands to your clipboard for manual use.
 
 <p align="center">
-  <a href="assets/demo.gif"><img src="assets/screenshots/home-dark.png" alt="ToolBook dashboard. Open the demo to see All tools, targets, Map, Notes and Tool Center." width="100%"></a>
+  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="ToolBook demo showing All tools, adding a target, opening curl, and visiting Map, Notes and Tool Center." width="100%"></a>
 </p>
 
 > [!WARNING]
@@ -126,6 +126,12 @@ Backups, GitHub backup and sharing, the security check, updates and the terminal
 Each PDF can be up to **500 MiB**. New PDFs live in the local data directory under `books/`. The app download includes the reader. Files you upload take up space on the disk that holds your library. The Books page shows stored PDF bytes and space saved. New PDFs are compressed losslessly when it reduces storage. Use **Optimize existing PDFs** for previously uploaded files. Reading and downloads return the original PDF bytes. Optimization temporarily needs room for a second copy.
 
 For a separate drive, close ToolBook, move the contents of `books/` to a folder on that drive, and set `TOOLBOOK_BOOKS_DIR` to its absolute path before starting ToolBook again. Keep the folder available whenever you use the library. PDFs uploaded with the old SQLite storage continue to open. Replacing an old PDF moves the new file into the book folder and keeps its earlier notes.
+
+### Share a book with the community
+
+Open **Books → My library → Share books**, choose the books, and enter their public PDF URLs, publisher sources, and redistribution permissions. Review the metadata before submitting the GitHub PR. When it is merged, the books appear in **Community library** on all platforms. The PR contains catalogue metadata and public links. Local PDF files, highlights, and notes stay in your profile. Readers can save a PDF from its browser tab.
+
+Use **Block sharing** on a book to exclude it from all new selections. For an already published entry, sign into the GitHub account that added it and choose **Request removal** in the community library. The listing is removed when that PR is merged.
 
 ### Full local backup
 

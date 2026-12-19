@@ -45,7 +45,7 @@
 **ToolBook** — o'z kompyuteringizda oflayn ishlaydigan veb-ilova. Katalogdagi **<!-- catalogue:entries -->542<!-- /catalogue --> ta yozuvda <!-- catalogue:commands -->8 652<!-- /catalogue --> ta tayyor buyruq** bor. Ular orasida `nmap`, `ffuf`, `sqlmap`, `nuclei`, `hydra` va Metasploit ham bor. Har bir buyruqning o'zbekcha va inglizcha tushunarli izohi bor. Targetni bir marta kiritasiz, buyruqlar o'zi to'ldiriladi, siz **Copy** bosasiz. Buyruq clipboard’ga tayyor matn sifatida nusxalanadi.
 
 <p align="center">
-  <a href="assets/demo.gif"><img src="assets/screenshots/home-dark.png" alt="Demo: Barcha toollarni aylantirish, URL target qo‘shish, curl’ga qaytish, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
+  <a href="assets/demo.gif"><img src="assets/demo.gif" alt="ToolBook demosi: barcha toollarni ko‘rish, target qo‘shish, curl, Xarita, Qaydlar va Tool markazini ochish" width="100%"></a>
 </p>
 
 > [!WARNING]
@@ -128,6 +128,12 @@ Zaxira, GitHub zaxira va ulashish, xavfsizlik tekshiruvi, yangilanishlar va term
 Har bir PDF **500 MiB** gacha bo‘lishi mumkin. Yangi PDF’lar ToolBook ma’lumot katalogidagi `books/` papkasida saqlanadi. Ilova bilan PDF o‘quvchi keladi. Yuklagan fayllaringiz kutubxona joylashgan diskdan joy oladi. Kitoblar sahifasi PDF’larning diskdagi hajmi va tejalgan joyni ko‘rsatadi. Yangi PDF’lar hajmi kamayadigan bo‘lsa, sifat yo‘qolmasdan siqiladi. Avval yuklangan fayllar uchun **Mavjud PDF’larni siqish** tugmasini bosing. O‘qish va yuklab olishda asl PDF beriladi. Siqish jarayonida vaqtincha ikkinchi nusxa uchun disk joyi kerak.
 
 Alohida diskdan foydalanish uchun ToolBook’ni yoping, `books/` ichidagi fayllarni o‘sha diskdagi papkaga ko‘chiring va ilovani qayta ochishdan oldin `TOOLBOOK_BOOKS_DIR` ga shu papkaning mutlaq yo‘lini bering. Kutubxonadan foydalanayotganda disk ulangan bo‘lsin. Avval SQLite bazasiga yuklangan PDF’lar ochilaveradi. Eski PDF’ni almashtirsangiz, yangi fayl kitoblar papkasiga yoziladi va avvalgi qaydlar saqlanadi.
+
+### Kitobni hamjamiyatga ulashish
+
+**Kitoblar → Mening kutubxonam → Kitoblarni ulashish** oynasida kitoblarni tanlang. Ochiq PDF havolalari, rasmiy manbalari va tarqatish ruxsatlarini kiriting. GitHub’da PR ochishdan oldin ma’lumotlarni tekshiring. PR qo‘shilgach, yozuvlar barcha platformalarda **Umumiy kutubxona** bo‘limida ko‘rinadi. PR katalog ma’lumotlari va ochiq havolalardan iborat. Lokal PDF fayllar, belgilar va qaydlar profilingizda saqlanadi. PDF’ni brauzer oynasidan yuklab olish mumkin.
+
+Yangi tanlovlarga kirmasligi kerak bo‘lgan kitob kartasida **Ulashishni bloklash** tugmasini bosing. Nashr qilingan kitob uchun uni qo‘shgan GitHub hisobiga kiring va Umumiy kutubxonada **Olib tashlashni so‘rash** tugmasini bosing. PR qo‘shilgach, katalogdagi yozuv o‘chadi.
 
 ### To‘liq lokal zaxira
 

@@ -14,6 +14,9 @@ export type Book = {
   updated: string;
   has_cover: boolean;
   revision: number;
+  community_id?: string;
+  community_pr?: string;
+  private_only?: boolean;
 };
 
 export const bookColors = {

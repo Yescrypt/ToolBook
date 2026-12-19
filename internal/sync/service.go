@@ -34,6 +34,7 @@ type Service struct {
 	mu            sync.Mutex
 	sharing       bool
 	sharingNote   bool
+	bookShare     sync.Mutex
 	backingUp     bool
 	device        *DeviceCode
 	deviceErr     string

@@ -22,12 +22,13 @@ const noteBranchPrefix = "toolbook-note-"
 var (
 	ErrNotePreviewChanged = errors.New("note or destination changed; review the preview again")
 	ErrNoteShareBusy      = errors.New("a note publication is already in progress")
-	ErrNoteShareBase      = errors.New("choose a base branch outside the note sharing namespace")
+	ErrNoteShareBase      = errors.New("choose a base branch outside the note and book sharing namespaces")
 	githubLoginSegment    = regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
 )
 
-func noteShareBranch(branch string) bool {
-	return strings.HasPrefix(strings.ToLower(branch), noteBranchPrefix)
+func contributionBranch(branch string) bool {
+	name := strings.ToLower(branch)
+	return strings.HasPrefix(name, noteBranchPrefix) || strings.HasPrefix(name, bookBranchPrefix)
 }
 
 // NoteSharePreview is exactly what the note share action will publish.
@@ -97,7 +98,7 @@ func (svc *Service) ShareNote(ctx context.Context, id int64, revision string) (N
 }
 
 func publishNote(ctx context.Context, gh *githubClient, note NoteSharePreview) (NoteShareResult, error) {
-	if noteShareBranch(note.Base) {
+	if contributionBranch(note.Base) {
 		return NoteShareResult{}, ErrNoteShareBase
 	}
 	upOwner, upRepo, err := splitOwnerRepo(note.Upstream)
